@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-14T04:31:06Z",
+  "title": "Design System: Chinese learning",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "canonical": "#123f44",
+        "tonalRamp": [
+          "oklch(15% 0.04854 205.56)",
+          "oklch(27% 0.04854 205.56)",
+          "oklch(38% 0.04854 205.56)",
+          "oklch(49% 0.04854 205.56)",
+          "oklch(61% 0.04854 205.56)",
+          "oklch(72% 0.04854 205.56)",
+          "oklch(84% 0.04854 205.56)",
+          "oklch(95% 0.04854 205.56)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Teal Hover",
+        "canonical": "#1d555b",
+        "tonalRamp": [
+          "oklch(15% 0.05812 205.09)",
+          "oklch(27% 0.05812 205.09)",
+          "oklch(38% 0.05812 205.09)",
+          "oklch(49% 0.05812 205.09)",
+          "oklch(61% 0.05812 205.09)",
+          "oklch(72% 0.05812 205.09)",
+          "oklch(84% 0.05812 205.09)",
+          "oklch(95% 0.05812 205.09)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Primary White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.00000 0.00)",
+          "oklch(27% 0.00000 0.00)",
+          "oklch(38% 0.00000 0.00)",
+          "oklch(49% 0.00000 0.00)",
+          "oklch(61% 0.00000 0.00)",
+          "oklch(72% 0.00000 0.00)",
+          "oklch(84% 0.00000 0.00)",
+          "oklch(95% 0.00000 0.00)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Mint Selection",
+        "canonical": "#b9e6d5",
+        "tonalRamp": [
+          "oklch(15% 0.05215 170.10)",
+          "oklch(27% 0.05215 170.10)",
+          "oklch(38% 0.05215 170.10)",
+          "oklch(49% 0.05215 170.10)",
+          "oklch(61% 0.05215 170.10)",
+          "oklch(72% 0.05215 170.10)",
+          "oklch(84% 0.05215 170.10)",
+          "oklch(95% 0.05215 170.10)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Cool Study Ground",
+        "canonical": "#edf5f3",
+        "tonalRamp": [
+          "oklch(15% 0.00887 179.60)",
+          "oklch(27% 0.00887 179.60)",
+          "oklch(38% 0.00887 179.60)",
+          "oklch(49% 0.00887 179.60)",
+          "oklch(61% 0.00887 179.60)",
+          "oklch(72% 0.00887 179.60)",
+          "oklch(84% 0.00887 179.60)",
+          "oklch(95% 0.00887 179.60)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Dark Reading Ink",
+        "canonical": "#243c3d",
+        "tonalRamp": [
+          "oklch(15% 0.02990 199.18)",
+          "oklch(27% 0.02990 199.18)",
+          "oklch(38% 0.02990 199.18)",
+          "oklch(49% 0.02990 199.18)",
+          "oklch(61% 0.02990 199.18)",
+          "oklch(72% 0.02990 199.18)",
+          "oklch(84% 0.02990 199.18)",
+          "oklch(95% 0.02990 199.18)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Reading Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.00000 0.00)",
+          "oklch(27% 0.00000 0.00)",
+          "oklch(38% 0.00000 0.00)",
+          "oklch(49% 0.00000 0.00)",
+          "oklch(61% 0.00000 0.00)",
+          "oklch(72% 0.00000 0.00)",
+          "oklch(84% 0.00000 0.00)",
+          "oklch(95% 0.00000 0.00)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Soft Green",
+        "canonical": "#e0eeea",
+        "tonalRamp": [
+          "oklch(15% 0.01577 177.07)",
+          "oklch(27% 0.01577 177.07)",
+          "oklch(38% 0.01577 177.07)",
+          "oklch(49% 0.01577 177.07)",
+          "oklch(61% 0.01577 177.07)",
+          "oklch(72% 0.01577 177.07)",
+          "oklch(84% 0.01577 177.07)",
+          "oklch(95% 0.01577 177.07)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet Green Ink",
+        "canonical": "#516865",
+        "tonalRamp": [
+          "oklch(15% 0.02783 186.53)",
+          "oklch(27% 0.02783 186.53)",
+          "oklch(38% 0.02783 186.53)",
+          "oklch(49% 0.02783 186.53)",
+          "oklch(61% 0.02783 186.53)",
+          "oklch(72% 0.02783 186.53)",
+          "oklch(84% 0.02783 186.53)",
+          "oklch(95% 0.02783 186.53)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Green Divider",
+        "canonical": "#c7d9d3",
+        "tonalRamp": [
+          "oklch(15% 0.02099 173.87)",
+          "oklch(27% 0.02099 173.87)",
+          "oklch(38% 0.02099 173.87)",
+          "oklch(49% 0.02099 173.87)",
+          "oklch(61% 0.02099 173.87)",
+          "oklch(72% 0.02099 173.87)",
+          "oklch(84% 0.02099 173.87)",
+          "oklch(95% 0.02099 173.87)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Blue",
+        "canonical": "#326fe4",
+        "tonalRamp": [
+          "oklch(15% 0.18914 261.75)",
+          "oklch(27% 0.18914 261.75)",
+          "oklch(38% 0.18914 261.75)",
+          "oklch(49% 0.18914 261.75)",
+          "oklch(61% 0.18914 261.75)",
+          "oklch(72% 0.18914 261.75)",
+          "oklch(84% 0.18914 261.75)",
+          "oklch(95% 0.18914 261.75)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Destructive",
+        "canonical": "#a72d33",
+        "tonalRamp": [
+          "oklch(15% 0.15798 22.74)",
+          "oklch(27% 0.15798 22.74)",
+          "oklch(38% 0.15798 22.74)",
+          "oklch(49% 0.15798 22.74)",
+          "oklch(61% 0.15798 22.74)",
+          "oklch(72% 0.15798 22.74)",
+          "oklch(84% 0.15798 22.74)",
+          "oklch(95% 0.15798 22.74)"
+        ]
+      },
+      "danger-background": {
+        "role": "neutral",
+        "displayName": "Danger Background",
+        "canonical": "#fff0ef",
+        "tonalRamp": [
+          "oklch(15% 0.01632 22.08)",
+          "oklch(27% 0.01632 22.08)",
+          "oklch(38% 0.01632 22.08)",
+          "oklch(49% 0.01632 22.08)",
+          "oklch(61% 0.01632 22.08)",
+          "oklch(72% 0.01632 22.08)",
+          "oklch(84% 0.01632 22.08)",
+          "oklch(95% 0.01632 22.08)"
+        ]
+      },
+      "error-text": {
+        "role": "neutral",
+        "displayName": "Error Text",
+        "canonical": "#862c31",
+        "tonalRamp": [
+          "oklch(15% 0.12307 20.82)",
+          "oklch(27% 0.12307 20.82)",
+          "oklch(38% 0.12307 20.82)",
+          "oklch(49% 0.12307 20.82)",
+          "oklch(61% 0.12307 20.82)",
+          "oklch(72% 0.12307 20.82)",
+          "oklch(84% 0.12307 20.82)",
+          "oklch(95% 0.12307 20.82)"
+        ]
+      },
+      "warning-background": {
+        "role": "neutral",
+        "displayName": "Warning Background",
+        "canonical": "#f9edcc",
+        "tonalRamp": [
+          "oklch(15% 0.04504 90.39)",
+          "oklch(27% 0.04504 90.39)",
+          "oklch(38% 0.04504 90.39)",
+          "oklch(49% 0.04504 90.39)",
+          "oklch(61% 0.04504 90.39)",
+          "oklch(72% 0.04504 90.39)",
+          "oklch(84% 0.04504 90.39)",
+          "oklch(95% 0.04504 90.39)"
+        ]
+      },
+      "warning-text": {
+        "role": "neutral",
+        "displayName": "Warning Text",
+        "canonical": "#715019",
+        "tonalRamp": [
+          "oklch(15% 0.08248 76.25)",
+          "oklch(27% 0.08248 76.25)",
+          "oklch(38% 0.08248 76.25)",
+          "oklch(49% 0.08248 76.25)",
+          "oklch(61% 0.08248 76.25)",
+          "oklch(72% 0.08248 76.25)",
+          "oklch(84% 0.08248 76.25)",
+          "oklch(95% 0.08248 76.25)"
+        ]
+      },
+      "character-selected-border": {
+        "role": "primary",
+        "displayName": "Character Selected Border",
+        "canonical": "#629d87",
+        "tonalRamp": [
+          "oklch(15% 0.07048 168.49)",
+          "oklch(27% 0.07048 168.49)",
+          "oklch(38% 0.07048 168.49)",
+          "oklch(49% 0.07048 168.49)",
+          "oklch(61% 0.07048 168.49)",
+          "oklch(72% 0.07048 168.49)",
+          "oklch(84% 0.07048 168.49)",
+          "oklch(95% 0.07048 168.49)"
+        ]
+      },
+      "vocabulary-hover": {
+        "role": "neutral",
+        "displayName": "Vocabulary Hover",
+        "canonical": "#f1f7f5",
+        "tonalRamp": [
+          "oklch(15% 0.00687 174.38)",
+          "oklch(27% 0.00687 174.38)",
+          "oklch(38% 0.00687 174.38)",
+          "oklch(49% 0.00687 174.38)",
+          "oklch(61% 0.00687 174.38)",
+          "oklch(72% 0.00687 174.38)",
+          "oklch(84% 0.00687 174.38)",
+          "oklch(95% 0.00687 174.38)"
+        ]
+      },
+      "vocabulary-border": {
+        "role": "neutral",
+        "displayName": "Vocabulary Border",
+        "canonical": "#dde7e2",
+        "tonalRamp": [
+          "oklch(15% 0.01260 164.78)",
+          "oklch(27% 0.01260 164.78)",
+          "oklch(38% 0.01260 164.78)",
+          "oklch(49% 0.01260 164.78)",
+          "oklch(61% 0.01260 164.78)",
+          "oklch(72% 0.01260 164.78)",
+          "oklch(84% 0.01260 164.78)",
+          "oklch(95% 0.01260 164.78)"
+        ]
+      },
+      "writing-border": {
+        "role": "neutral",
+        "displayName": "Writing Border",
+        "canonical": "#9ebdb2",
+        "tonalRamp": [
+          "oklch(15% 0.03704 171.81)",
+          "oklch(27% 0.03704 171.81)",
+          "oklch(38% 0.03704 171.81)",
+          "oklch(49% 0.03704 171.81)",
+          "oklch(61% 0.03704 171.81)",
+          "oklch(72% 0.03704 171.81)",
+          "oklch(84% 0.03704 171.81)",
+          "oklch(95% 0.03704 171.81)"
+        ]
+      },
+      "writing-guide": {
+        "role": "neutral",
+        "displayName": "Writing Guide",
+        "canonical": "#d4e5dd",
+        "tonalRamp": [
+          "oklch(15% 0.02106 166.05)",
+          "oklch(27% 0.02106 166.05)",
+          "oklch(38% 0.02106 166.05)",
+          "oklch(49% 0.02106 166.05)",
+          "oklch(61% 0.02106 166.05)",
+          "oklch(72% 0.02106 166.05)",
+          "oklch(84% 0.02106 166.05)",
+          "oklch(95% 0.02106 166.05)"
+        ]
+      },
+      "writing-ink": {
+        "role": "primary",
+        "displayName": "Drawing Teal",
+        "canonical": "#17656a",
+        "tonalRamp": [
+          "oklch(15% 0.07176 201.47)",
+          "oklch(27% 0.07176 201.47)",
+          "oklch(38% 0.07176 201.47)",
+          "oklch(49% 0.07176 201.47)",
+          "oklch(61% 0.07176 201.47)",
+          "oklch(72% 0.07176 201.47)",
+          "oklch(84% 0.07176 201.47)",
+          "oklch(95% 0.07176 201.47)"
+        ]
+      },
+      "writing-outline": {
+        "role": "neutral",
+        "displayName": "Writing Outline",
+        "canonical": "#d4e4dc",
+        "tonalRamp": [
+          "oklch(15% 0.02018 164.55)",
+          "oklch(27% 0.02018 164.55)",
+          "oklch(38% 0.02018 164.55)",
+          "oklch(49% 0.02018 164.55)",
+          "oklch(61% 0.02018 164.55)",
+          "oklch(72% 0.02018 164.55)",
+          "oklch(84% 0.02018 164.55)",
+          "oklch(95% 0.02018 164.55)"
+        ]
+      },
+      "writing-highlight": {
+        "role": "primary",
+        "displayName": "Writing Highlight",
+        "canonical": "#397e66",
+        "tonalRamp": [
+          "oklch(15% 0.08016 167.98)",
+          "oklch(27% 0.08016 167.98)",
+          "oklch(38% 0.08016 167.98)",
+          "oklch(49% 0.08016 167.98)",
+          "oklch(61% 0.08016 167.98)",
+          "oklch(72% 0.08016 167.98)",
+          "oklch(84% 0.08016 167.98)",
+          "oklch(95% 0.08016 167.98)"
+        ]
+      },
+      "sheet-overlay": {
+        "role": "neutral",
+        "displayName": "Translucent Teal Overlay",
+        "canonical": "#092e3670",
+        "tonalRamp": [
+          "oklch(15% 0.04281 215.26 / 0.4392)",
+          "oklch(27% 0.04281 215.26 / 0.4392)",
+          "oklch(38% 0.04281 215.26 / 0.4392)",
+          "oklch(49% 0.04281 215.26 / 0.4392)",
+          "oklch(61% 0.04281 215.26 / 0.4392)",
+          "oklch(72% 0.04281 215.26 / 0.4392)",
+          "oklch(84% 0.04281 215.26 / 0.4392)",
+          "oklch(95% 0.04281 215.26 / 0.4392)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "English page headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "English section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ordinary reading text with Chinese-capable fallbacks."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Visible English field labels."
+      },
+      "chinese": {
+        "displayName": "Chinese",
+        "purpose": "Generous source Hanzi."
+      },
+      "lesson-title": {
+        "displayName": "Lesson Title",
+        "purpose": "Reader Chinese title."
+      },
+      "pinyin": {
+        "displayName": "Pinyin",
+        "purpose": "Original printed pronunciation near its Hanzi."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-color-transition",
+        "value": "background-color 150ms ease, color 150ms ease",
+        "purpose": "Button color changes; removed for reduced motion."
+      },
+      {
+        "name": "sheet-enter",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Mobile sheet enters from translateY(22px); desktop and reduced motion omit animation."
+      },
+      {
+        "name": "stroke-fade",
+        "value": "200ms",
+        "purpose": "Hanzi Writer stroke fade; reduced motion uses zero."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone-max",
+        "value": "420px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Start Lesson 1</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:8px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease;border:1px solid transparent;background:var(--primary, #123f44);color:var(--primary-foreground, #ffffff);}.ds-button-primary:hover{background:#1d555b;}.ds-button-primary:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-primary:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler.",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\">Mark studied</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:8px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease;border:1px solid var(--border, #c7d9d3);background:var(--surface, #ffffff);color:var(--primary, #123f44);}.ds-button-secondary:hover{background:var(--muted, #e0eeea);}.ds-button-secondary:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-secondary:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none;}}"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler.",
+      "html": "<button type=\"button\" class=\"ds-button-ghost\">Back to lessons</button>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:8px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease;border:1px solid transparent;background:transparent;color:var(--primary, #123f44);}.ds-button-ghost:hover{background:var(--muted, #e0eeea);}.ds-button-ghost:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-ghost:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
+    },
+    {
+      "name": "Danger button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler.",
+      "html": "<button type=\"button\" class=\"ds-button-danger\">Delete saved records</button>",
+      "css": ".ds-button-danger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:8px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease;border:1px solid transparent;background:#fff0ef;color:var(--destructive, #a72d33);}.ds-button-danger:hover{background:#fff0ef;}.ds-button-danger:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-danger:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-danger{transition:none;}}"
+    },
+    {
+      "name": "Labeled text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible English label with the shared Chinese-capable text field and focus treatment.",
+      "html": "<label for=\"ds-search\" class=\"ds-field-label\">Search the source</label><input id=\"ds-search\" class=\"ds-field\" placeholder=\"Chinese, pinyin, or a source term\"/>",
+      "css": ".ds-field-label{display:block;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;font-weight:600;line-height:1.6;margin-bottom:7px;color:var(--foreground, #243c3d);}.ds-field{width:100%;min-height:44px;border:1px solid var(--border, #c7d9d3);background:var(--surface, #ffffff);border-radius:7px;padding:10px 12px;color:var(--foreground, #243c3d);caret-color:var(--primary, #123f44);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;}.ds-field:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
+    },
+    {
+      "name": "Desktop navigation link",
+      "kind": "nav",
+      "refersTo": "navigation-item",
+      "description": "The shipped rail active, inactive, hover and focus treatments.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Study navigation\"><a href=\"#lessons\" class=\"ds-nav-link\" aria-current=\"page\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16M3 4c4-1 7-1 9 1 2-2 5-2 9-1v15c-4-1-7-1-9 2-2-3-5-3-9-2Z\"/></svg>Lessons</a><a href=\"#writing\" class=\"ds-nav-link\">Writing</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:5px;}.ds-nav-link{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;line-height:1.6;border-radius:8px;color:var(--muted-foreground, #516865);}.ds-nav-link:hover{background:var(--muted, #e0eeea);}.ds-nav-link[aria-current]{background:var(--primary, #123f44);color:var(--primary-foreground, #ffffff);}.ds-nav-link:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
+    },
+    {
+      "name": "Character chips",
+      "kind": "chip",
+      "refersTo": "character-chip",
+      "description": "One-character targets with the actual mint pressed state.",
+      "html": "<div class=\"ds-chips\"><button type=\"button\" class=\"ds-character-chip\" lang=\"zh-Hans\" aria-label=\"Practice writing 你\" aria-pressed=\"true\">你</button><button type=\"button\" class=\"ds-character-chip\" lang=\"zh-Hans\" aria-label=\"Practice writing 好\" aria-pressed=\"false\">好</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}.ds-character-chip{min-width:52px;min-height:52px;padding:6px 12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:1.5rem;line-height:1.6;border:1px solid var(--border, #c7d9d3);background:var(--surface, #ffffff);border-radius:7px;color:var(--foreground, #243c3d);text-align:center;cursor:pointer;}.ds-character-chip[aria-pressed=\"true\"]{background:var(--accent, #b9e6d5);border-color:#629d87;}.ds-character-chip:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
+    },
+    {
+      "name": "Reading panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat white study container with generous Hanzi and original printed pinyin.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Lesson 1</h2><p class=\"ds-panel-hanzi\" lang=\"zh-Hans\">你好</p><p class=\"ds-panel-pinyin\">Nǐ hǎo</p><p class=\"ds-panel-body\">Hello</p></section>",
+      "css": ".ds-panel{background:var(--surface, #ffffff);border-radius:var(--radius,14px);padding:24px;margin-bottom:26px;color:var(--foreground, #243c3d);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;}.ds-panel-title{font-size:1.375rem;font-weight:650;line-height:1.35;letter-spacing:-.025em;text-wrap:balance;margin:0 0 12px;}.ds-panel-hanzi{font-size:1.5rem;line-height:1.7;letter-spacing:.025em;font-weight:450;margin:0 0 16px;}.ds-panel-pinyin{font-size:.95rem;line-height:1.7;color:var(--muted-foreground, #516865);margin:0 0 16px;}.ds-panel-body{margin:0 0 16px;max-width:72ch;}"
+    },
+    {
+      "name": "Bilingual vocabulary row",
+      "kind": "custom",
+      "refersTo": "vocabulary-row",
+      "description": "Aligned source Hanzi and printed pinyin with the meaning beneath. Preview is a styled trigger without dialog behavior.",
+      "html": "<button type=\"button\" class=\"ds-vocab-row\" aria-label=\"Explore 你\"><span class=\"ds-vocab-hanzi\" lang=\"zh-Hans\">你</span><span class=\"ds-vocab-pinyin\">nǐ</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg><span class=\"ds-vocab-meaning\">you</span></button>",
+      "css": ".ds-vocab-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(80px,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid #dde7e2;background:transparent;color:var(--foreground, #243c3d);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;cursor:pointer;}.ds-vocab-row:hover{background:#f1f7f5;}.ds-vocab-row:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-vocab-hanzi{font-size:1.5rem;line-height:1.7;letter-spacing:.025em;font-weight:450;}.ds-vocab-pinyin{font-size:.95rem;line-height:1.7;color:var(--muted-foreground, #516865);}.ds-vocab-meaning{grid-column:1/3;font-size:.85rem;color:var(--muted-foreground, #516865);}.ds-vocab-row svg{grid-column:3;grid-row:1/3;}"
+    },
+    {
+      "name": "Writing action and canvas frame",
+      "kind": "custom",
+      "refersTo": "writing-canvas",
+      "description": "Full-width primary action above the square frame. Preview includes no textbook diagram, stroke geometry, or handwriting runtime.",
+      "html": "<section class=\"ds-writing-region\"><button class=\"ds-writing-action\" type=\"button\">Practice writing</button><div class=\"ds-writing-canvas\" role=\"img\" aria-label=\"Writing frame with centered guides\"></div></section>",
+      "css": ".ds-writing-region{max-width:580px;}.ds-writing-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:8px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease;width:100%;border:1px solid transparent;background:var(--primary, #123f44);color:var(--primary-foreground, #ffffff);}.ds-writing-action:hover{background:#1d555b;}.ds-writing-action:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-writing-canvas{width:100%;max-width:360px;aspect-ratio:1;margin:24px auto;border:1px solid #9ebdb2;background:var(--surface, #ffffff);position:relative;touch-action:none;border-radius:3px;}.ds-writing-canvas:before,.ds-writing-canvas:after{content:\"\";position:absolute;pointer-events:none;background:#d4e5dd;}.ds-writing-canvas:before{height:1px;width:100%;top:50%;}.ds-writing-canvas:after{width:1px;height:100%;left:50%;}@media(prefers-reduced-motion:reduce){.ds-writing-action{transition:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bilingual exhibition labels",
+    "overview": "The interface frames Chinese study like clear exhibition labels: generous Hanzi, nearby original printed pinyin, restrained English controls, and enough open space to read each source record. A deep teal shell establishes identity while cool white study surfaces keep attention on the material.\n\nThe system supports brief personal sessions on a phone. Buttons, lists, and navigation use familiar forms; mint identifies selection. Reading, vocabulary exploration, and one-character writing share the same typography and color vocabulary. The selected direction gives the current study task one clear primary action and uses explicit text for availability and partial content.",
+    "keyCharacteristics": [
+      "Generous Chinese with aligned, source-supplied pinyin.",
+      "Deep teal identity, cool white study surfaces, and mint selection.",
+      "English controls with visible source and availability labels.",
+      "Flat panels, compact lesson rows, and touch-sized actions.",
+      "Brief state changes that respect reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Selection Rule",
+        "body": "Use mint for selection and deep teal for the task's primary action; retain text labels for status and availability.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bilingual Label Rule",
+        "body": "Keep Chinese and its printed pinyin close and preserve their separate size and color roles; mark Chinese content with its language.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Separate reading surfaces with tone, spacing, and existing borders; retain the implementation's absence of shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep generous Hanzi and original printed pinyin visually adjacent.",
+      "Do use deep teal for the current task's primary action and mint for selection.",
+      "Do retain English controls, Chinese language attributes, and explicit availability labels.",
+      "Do preserve visible focus, touch-sized controls, and reduced motion behavior.",
+      "Do use flat white reading surfaces, shared panel corners, and the observed divider rhythm.",
+      "Do keep writing touch handling confined to the canvas and leave ordinary scrolling available."
+    ],
+    "donts": [
+      "Don't fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.",
+      "Don't present extraction status as learner progress or independent transcription verification.",
+      "Don't replace the source-backed study task with a gamified metric grid.",
+      "Don't add decorative shadows to the documented flat surface system.",
+      "Don't treat writing geometry as a reproduction of the textbook's printed diagrams."
+    ]
+  }
+}

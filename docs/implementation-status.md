@@ -1,0 +1,87 @@
+# Implementation status
+
+Updated 2026-10-14. The local learning prototype is implemented. Public deployment
+and physical mobile release acceptance remain outside the completed work.
+
+## Implemented
+
+- Next.js 16.4.0 App Router, React 19, strict TypeScript, Tailwind 4, Radix/shadcn
+  primitives, pinned npm dependencies, ESLint, Vitest, and Playwright.
+- Confirmed Impeccable product context and code-first preference. The selected
+  bilingual exhibition direction uses a deep teal shell, original Chinese/pinyin,
+  English labels, and one primary study action.
+- Fresh Impeccable review completed. The reviewer requested explicit extraction
+  labels and a writing action above the phone canvas. Both were applied together
+  and scored resolved in the final `ship` verdict; this verdict covers that fix
+  set. `DESIGN.md` and `.impeccable/design.json` record the resulting system,
+  with matched color metadata and ten self-contained component examples.
+- Home/resume, catalog, source-ordered reader, nine section renderer types, partial
+  appendix, vocabulary sheet, source details, preferences, and empty/error states.
+- Read-only corpus repository with schema-generated types and standalone AJV
+  validators, strict version/path checks, bounded deterministic search, canonical
+  lookups, private no-store envelopes, source revision and payload SHA-256 hashes.
+- Individual-character Hanzi Writer animation/quiz with locally bundled geometry,
+  abortable event listeners, responsive touch target, normalized callbacks, and
+  persisted attempts. Geometry is separate from textbook diagrams.
+- Personal ungraded exercise drafts/responses under canonical IDs. The response
+  widget is general text input; dedicated controls for every exercise subtype are
+  not implemented. The 77 source exercises without IDs remain read-only.
+- Dexie learning stores and non-destructive migration, explicit FSRS enrollment,
+  separate recognition/writing cards, immutable review logs, validated transactional
+  backup export/restore, and browser-local preferences.
+- Production Serwist worker, static offline client shells, explicit validated
+  lesson downloads, optional per-lesson geometry, readiness checks, replacement
+  confirmation, missing-asset retry, and retention of learning history on removal.
+- Non-mutating corpus reconciliation; canonical source files, generated corpus
+  indexes, Python scripts, and historical reports are preserved.
+
+## Validation evidence
+
+Node.js 22.23.2, 2026-10-14:
+
+- Corpus validation: pass, zero errors/warnings; all three rebuilt indexes match.
+- Original Python retrieval tests: six pass.
+- ESLint and strict TypeScript: pass.
+- Vitest: 28 tests across four files pass, covering repository safety/order,
+  source rendering, backup validation/migration, downloads/revisions, writing
+  sessions, and separate review scheduling.
+- Production webpack build: pass, including corpus reconciliation.
+- Production Playwright API and mobile Chromium: five scenarios pass. The HTTP
+  scenario covers actual source delivery, cache headers, error statuses, and Host
+  rejection. Browser scenarios cover source order, sheet focus restoration,
+  persisted ungraded responses/review, touch quiz attempts, character switching,
+  unavailable geometry, explicit download, cold offline page/reload, offline saved
+  writing, export/restore, and desktop/phone screenshots.
+- Chromium touch strokes are dispatched through CDP using actual stroke medians;
+  offline is browser network emulation. Neither is a physical-device result.
+- Runtime dependency audit: zero findings.
+
+## Remaining acceptance
+
+- WebKit launch is blocked by missing host libraries (GTK4, Graphene, GStreamer,
+  libevent and related packages). No Safari result is claimed.
+- Real Android/iOS touch, scrolling, PWA installation, installed cold launch,
+  airplane mode, storage eviction/recovery, and OS-specific behavior remain unrun.
+- Service-worker version rollover across two deployed builds is unverified.
+- Optional appendix downloads, dedicated inputs for each exercise subtype, and
+  cloud sync are not implemented. Source corrections and missing audio/diagrams
+  require their own source workflow.
+- Browser exports are the backup mechanism; no guarantee against storage eviction.
+
+See [mobile acceptance](mobile-acceptance.md) for the separate device checklist.
+
+## Dependency audit
+
+The full npm audit reports five high development-tool findings in
+`eslint-config-next`, `@next/eslint-plugin-next`, `fast-glob`, `micromatch`, and
+`braces` ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)).
+The registry's latest braces 3.0.3 remains affected. npm proposes an incompatible
+Next lint configuration downgrade to 14.2.35; it was not applied. Recheck when
+patched tooling is available. `npm audit --omit=dev` reports zero findings.
+
+## Privacy and source boundary
+
+The server binds to 127.0.0.1 and corpus routes reject non-loopback hosts. No
+remote authentication or deployment is configured. Source publishing rights are
+unverified. Source-wide revisions are retained for a process lifetime; restart
+on intentional corpus changes. No source anomalies were silently corrected.

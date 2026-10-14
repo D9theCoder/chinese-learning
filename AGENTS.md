@@ -1,0 +1,39 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+
+- `app/`: Next.js App Router pages, corpus API routes, and service worker.
+- `components/`: feature-grouped React components; shared primitives in `components/ui/`.
+- `lib/`: corpus retrieval, IndexedDB storage, offline downloads, review scheduling, and handwriting logic.
+- `manifest.json`, `books/`, and `schemas/`: canonical textbook corpus and JSON schemas; `generated/` contains derived search indexes.
+- `scripts/`: corpus validation, retrieval, and asset generators. `public/` holds icons and licensed stroke geometry.
+- `tests/`: unit, component, browser, and Python retrieval checks. `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
+
+## Build, Test, and Development Commands
+
+Requires Node.js 22.12+, Python 3, and Python `jsonschema`.
+
+- `npm ci`: install pinned dependencies.
+- `npm run dev`: serve development on `127.0.0.1:3000`.
+- `npm run build && npm run start`: validate corpus, build with webpack, and serve production. Offline behavior requires production; development disables the service worker.
+- `npm run lint` / `npm run typecheck`: run ESLint and strict TypeScript checks.
+- `npm test`: run Vitest unit and component tests.
+- `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
+- `npm run corpus:check`: validate source and reconcile indexes on a temporary copy.
+- `npm run corpus:types` / `npm run hanzi:prepare`: regenerate application types/validators and local stroke assets.
+
+## Coding Style & Naming Conventions
+
+Match existing two-space indentation, double quotes, and semicolons in TypeScript; use four spaces in Python. Use PascalCase component filenames, camelCase functions, and `@/` imports. Keep server corpus access separate from browser storage. ESLint uses Next.js rules; no formatter is configured. Regenerate `*.generated.*` files through scripts.
+
+## Testing Guidelines
+
+Use `*.test.ts` under `tests/unit/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and offline readiness. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
+
+## Commit & Pull Request Guidelines
+
+History contains only `init project`; no convention exists. Use imperative subjects. PRs should describe behavior, scope, validation results, and limitations; link relevant issues and include screenshots for UI changes.
+
+## Source & Configuration Safeguards
+
+Preserve canonical IDs, section order, printed pinyin, nulls, and partial coverage. Handle transcription corrections separately; never invent missing content. Keep corpus files outside `public/` and learner records in IndexedDB. Configure private mounts through `.env.local` using `.env.example`. Public hosting requires publishing-rights confirmation and access control.

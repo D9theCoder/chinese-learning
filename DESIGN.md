@@ -1,0 +1,287 @@
+---
+name: Chinese learning
+description: Bilingual exhibition labels for personal Chinese study.
+colors:
+  primary: "#123f44"
+  primary-hover: "#1d555b"
+  primary-foreground: "#ffffff"
+  accent: "#b9e6d5"
+  background: "#edf5f3"
+  foreground: "#243c3d"
+  surface: "#ffffff"
+  muted: "#e0eeea"
+  muted-foreground: "#516865"
+  border: "#c7d9d3"
+  focus: "#326fe4"
+  destructive: "#a72d33"
+  danger-background: "#fff0ef"
+  error-text: "#862c31"
+  warning-background: "#f9edcc"
+  warning-text: "#715019"
+  character-selected-border: "#629d87"
+  vocabulary-hover: "#f1f7f5"
+  vocabulary-border: "#dde7e2"
+  writing-border: "#9ebdb2"
+  writing-guide: "#d4e5dd"
+  writing-ink: "#17656a"
+  writing-outline: "#d4e4dc"
+  writing-highlight: "#397e66"
+  sheet-overlay: "#092e3670"
+typography:
+  headline:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "1.875rem"
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "1.375rem"
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "16px"
+    lineHeight: 1.6
+  label:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.6
+  chinese:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "1.5rem"
+    fontWeight: 450
+    lineHeight: 1.7
+    letterSpacing: "0.025em"
+  lesson-title:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "2rem"
+    fontWeight: 450
+    lineHeight: 1.5
+    letterSpacing: "-0.025em"
+  pinyin:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "0.95rem"
+    lineHeight: 1.7
+rounded:
+  writing: "3px"
+  status: "5px"
+  mobile-selection: "6px"
+  field: "7px"
+  control: "8px"
+  surface: "14px"
+  sheet-desktop: "16px"
+  sheet-mobile: "18px"
+spacing:
+  "4": "4px"
+  "6": "6px"
+  "8": "8px"
+  "10": "10px"
+  "12": "12px"
+  "14": "14px"
+  "16": "16px"
+  "18": "18px"
+  "22": "22px"
+  "24": "24px"
+  "28": "28px"
+  "30": "30px"
+  "32": "32px"
+  "36": "36px"
+  "40": "40px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    rounded: "{rounded.control}"
+    padding: "11px 18px"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.control}"
+    padding: "11px 18px"
+  button-secondary-hover:
+    backgroundColor: "{colors.muted}"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.control}"
+    padding: "11px 18px"
+  button-ghost-hover:
+    backgroundColor: "{colors.muted}"
+  button-danger:
+    backgroundColor: "{colors.danger-background}"
+    textColor: "{colors.destructive}"
+    rounded: "{rounded.control}"
+    padding: "11px 18px"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.field}"
+    padding: "10px 12px"
+    width: "100%"
+  panel:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.surface}"
+    padding: "24px"
+  current-lesson:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.surface}"
+    padding: "28px"
+  navigation-item:
+    textColor: "{colors.muted-foreground}"
+    rounded: "{rounded.control}"
+    padding: "13px 14px"
+  navigation-item-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+  character-chip:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.field}"
+    padding: "6px 12px"
+    size: "1.5rem"
+  character-chip-selected:
+    backgroundColor: "{colors.accent}"
+  vocabulary-row:
+    backgroundColor: "transparent"
+    padding: "14px 0"
+    width: "100%"
+  writing-canvas:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.writing}"
+    width: "100%"
+---
+
+# Design System: Chinese learning
+
+## Overview
+
+**Creative North Star: "Bilingual exhibition labels"**
+
+The interface frames Chinese study like clear exhibition labels: generous Hanzi, nearby original printed pinyin, restrained English controls, and enough open space to read each source record. A deep teal shell establishes identity while cool white study surfaces keep attention on the material.
+
+The system supports brief personal sessions on a phone. Buttons, lists, and navigation use familiar forms; mint identifies selection. Reading, vocabulary exploration, and one-character writing share the same typography and color vocabulary. The selected direction gives the current study task one clear primary action and uses explicit text for availability and partial content.
+
+**Key Characteristics:**
+
+- Generous Chinese with aligned, source-supplied pinyin.
+- Deep teal identity, cool white study surfaces, and mint selection.
+- English controls with visible source and availability labels.
+- Flat panels, compact lesson rows, and touch-sized actions.
+- Brief state changes that respect reduced motion.
+
+## Colors
+
+The palette combines quiet green neutrals with a deep teal anchor. The frontmatter preserves the implementation's hex values; synthesized tonal ramps in the sidecar are preview aids, not additional application tokens.
+
+### Primary
+
+- **Deep Teal** (`primary`): header, primary actions, active desktop navigation, writing strokes, and selected text.
+- **Teal Hover** (`primary-hover`): primary button hover.
+- **Mint Selection** (`accent`): text selection, active mobile navigation icons, and selected character chips.
+- **Drawing Teal** (`writing-ink`): live writing strokes and lesson-link hover.
+
+### Neutral
+
+- **Cool Study Ground** (`background`): the page canvas and sticky reader tools.
+- **White Reading Surface** (`surface`): panels, source sections, fields, writing canvas, and vocabulary sheet. `primary-foreground` shares this white for text on teal.
+- **Dark Reading Ink** (`foreground`): body text and Chinese content.
+- **Soft Green** (`muted`): notices, status tags, and secondary or ghost hover.
+- **Quiet Green Ink** (`muted-foreground`): pinyin, supporting text, source metadata, and inactive navigation.
+- **Green Divider** (`border`): field outlines, row boundaries, and section actions. Vocabulary rows retain their slightly lighter `vocabulary-border` and `vocabulary-hover` treatment.
+
+Focus blue identifies keyboard focus. Warning gold and destructive red appear with text describing the state. The warning, error, writing-guide, writing-outline, writing-highlight, selected-chip border, and translucent sheet-overlay tokens retain their specialized source roles.
+
+**The Selection Rule.** Use mint for selection and deep teal for the task's primary action; retain text labels for status and availability.
+
+## Typography
+
+**Display and Body Font:** the system sans stack in frontmatter, with installed Chinese-capable fallbacks. No web font asset is loaded.
+
+**Character:** English headings are compact and firm; Chinese content is larger and lighter. Pinyin uses the same stack in quiet green ink, preserving tone marks and ü.
+
+### Hierarchy
+
+- **Headline:** the page heading role, with balanced wrapping and slightly tight tracking.
+- **Title:** section headings; tertiary headings use the same weight and line height at (1.125rem).
+- **Body:** ordinary English text, with paragraphs capped at (72ch).
+- **Label:** form labels; small supporting text uses the same size with normal weight.
+- **Chinese:** source Hanzi; lesson rows reduce this role to (1.35rem), and the large reading preference increases it to (1.8rem).
+- **Lesson title:** reader title. The current-lesson title shares its size and weight but retains heading line height (1.35) and positive tracking (0.02em). Vocabulary sheet titles use the same size and weight with heading tracking.
+- **Pinyin:** printed pronunciation beside vocabulary or below titles. Never create missing pinyin to fill a visual gap.
+
+**The Bilingual Label Rule.** Keep Chinese and its printed pinyin close and preserve their separate size and color roles; mark Chinese content with its language.
+
+## Layout
+
+The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 120px), leaving room for fixed bottom navigation. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains.
+
+At (760px), navigation becomes a left rail of (205px); main content uses (40px 36px 60px). The home layout becomes two columns with a (36px) gap, minimum tracks of (340px) and (240px), and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
+
+Panels use (24px) internal padding and (26px) bottom spacing. Source sections use (28px 24px), becoming (32px) on desktop and (24px 18px) on narrow phones. Current-lesson panels use (28px), becoming (36px) on desktop and (25px 22px) on narrow phones. Numeric spacing keys in frontmatter name observed repeated CSS values; the code does not expose a spacing-variable scale.
+
+Vocabulary uses a three-column grid: Hanzi, printed pinyin, and an arrow; the meaning occupies the first two columns below. Reader tools stick to the viewport top. Source tables scroll within their own region. Source metadata and long content may wrap rather than forcing the page wider.
+
+## Elevation & Depth
+
+There are no box shadows. Depth comes from white surfaces on the cool study ground, green borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), overlay (50), sheet (51), and the focus-revealed skip link (100).
+
+The vocabulary sheet enters from below over (180ms) with `cubic-bezier(0.16, 1, 0.3, 1)` and (22px) travel on mobile. Desktop presentation has no entrance animation. Button color transitions last (150ms) with `ease`; writing stroke fade lasts (200ms). Reduced motion removes CSS animations and transitions, and sets writing stroke fade to zero.
+
+**The Flat Surface Rule.** Separate reading surfaces with tone, spacing, and existing borders; retain the implementation's absence of shadows.
+
+## Shapes
+
+Primary panels and source sections use the shared surface radius. Buttons and notices are more compact; fields and character chips use the field radius. The writing surface is nearly square, with its own minimal corner treatment and centered horizontal and vertical guides.
+
+Observed exceptions are part of the implementation: the outlined brand mark is square (34px); status tags use the smaller status radius; the active mobile icon background uses the mobile-selection radius. Vocabulary sheets use rounded top corners on mobile and complete rounded corners on desktop. The sheet is capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+
+## Components
+
+### Buttons
+
+Confident, readable controls use a minimum height of (44px), a (9px) icon gap, weight (600), size (0.9rem), and line height (1.4). Primary buttons use teal with white text. Secondary buttons use white with green borders; ghost buttons have transparent backgrounds. Destructive buttons use pale red with destructive text. Only primary, secondary, and ghost variants have explicit hover color changes; the destructive variant has no separate hover color in the source.
+
+All interactive elements share a (3px) focus-blue outline offset by (4px). Disabled buttons retain their geometry with opacity (0.55). Current-lesson actions span their panel; writing places its full-width primary action before the canvas and secondary controls after feedback.
+
+### Chips
+
+Character chips are direct one-character targets, with minimum width and height (52px). Selected buttons use mint and the selected-chip border. Vocabulary-sheet character links retain the unselected white style. Status tags are smaller informational labels with normal or warning colors; they are not touch actions.
+
+### Cards / Containers
+
+White, flat panels frame one study unit. Their shared surface radius and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a green border. Lesson catalog entries remain divider-separated rows rather than independent cards; their metadata explicitly labels `Extraction:`.
+
+### Inputs / Fields
+
+Inputs, selects, and textareas use white backgrounds, a (1px) green border, field corners, minimum height (44px), and (10px 12px) padding. Carets use teal. Labels stay visible above fields. Checkboxes are (20px) within touch-sized label rows. Feedback appears in nearby text or notices; no separate field-error border treatment is implemented.
+
+### Navigation
+
+Desktop links pair (22px) line icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar has five destinations, each at least (56px) wide and (48px) high; active icons get a mint backing and labels become bold. Mobile label text is (0.7rem), an observed compact exception to the body scale. Vocabulary and Settings are extra desktop links; Settings also appears in the header. Those two extra rail links currently lack the active-destination treatment used by the five main destinations.
+
+### Vocabulary and Writing
+
+Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. The sheet keeps the large Chinese title and quiet pinyin together, offers individual character links, and exposes source details. Writing retains the source word and printed pinyin when resolved, then presents one character selector and the primary writing action. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep generous Hanzi and original printed pinyin visually adjacent.
+- **Do** use deep teal for the current task's primary action and mint for selection.
+- **Do** retain English controls, Chinese language attributes, and explicit availability labels.
+- **Do** preserve visible focus, touch-sized controls, and reduced motion behavior.
+- **Do** use flat white reading surfaces, shared panel corners, and the observed divider rhythm.
+- **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
+
+### Don't:
+
+- **Don't** fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.
+- **Don't** present extraction status as learner progress or independent transcription verification.
+- **Don't** replace the source-backed study task with a gamified metric grid.
+- **Don't** add decorative shadows to the documented flat surface system.
+- **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.

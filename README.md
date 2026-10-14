@@ -1,3 +1,123 @@
+# Chinese learning application
+
+Private Next.js learning app built from
+[nextjs_chinese_learning_app_handoff.md](nextjs_chinese_learning_app_handoff.md).
+The study interface uses deep teal navigation, generous Chinese text, original
+printed pinyin, and English controls. See [implementation status](docs/implementation-status.md)
+for completed work and remaining release checks.
+
+[PRODUCT.md](PRODUCT.md) records the confirmed product context.
+[DESIGN.md](DESIGN.md) and `.impeccable/design.json` record the built visual system;
+the [review record](docs/design-review.md) preserves its finish verdict.
+
+## Run locally
+
+Requires Node.js **22.12 or newer**, Python 3, and Python `jsonschema`.
+Dependencies are pinned in `package.json` and `package-lock.json`.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:3000>. The corpus is read from this repository root.
+For another private mount, copy `.env.example` to `.env.local` and set an absolute
+`CHINESE_CORPUS_ROOT`. Canonical files stay outside `public/` and are read-only.
+
+Use the production build for offline study; the service worker is disabled in development:
+
+```bash
+npm run build
+npm run start
+```
+
+The build first validates the corpus and reconciles generated indexes on a temporary
+copy. It does not rewrite canonical data, indexes, or historical reports.
+
+## Study workflows
+
+- Start or resume a lesson from the home page; read sections in their original order.
+- Open vocabulary to see the source meaning and practice individual characters.
+- Save personal exercise responses, explicitly ungraded where answers are unavailable.
+- Use Writing for animation, outline hints, touch practice, and recorded attempts.
+- Enroll vocabulary or writing cards explicitly; reveal and rate cards in Review.
+- Download a lesson in Downloads, optionally including its writing geometry. The
+  readiness label checks the shell, saved content, and selected geometry.
+- Open `/study` for saved lessons after a cold offline restart. Offline search covers
+  saved vocabulary; the partial appendix is available online.
+- Set reading preferences and export/restore a local backup in Settings.
+
+Records live in this browser's IndexedDB. Downloads and learning history are separate;
+removing a downloaded lesson retains progress and attempts. Browser storage can be
+evicted, so keep exported backups independently. Restore validates a selected backup
+before a transaction; matching record IDs are replaced only after confirmation.
+
+## Source and API
+
+| Route | Purpose |
+| --- | --- |
+| `/api/health` | Local application status |
+| `/api/corpus/lessons` | Actual compact lesson catalog |
+| `/api/corpus/lessons/4` | Complete source lesson |
+| `/api/corpus/appendices/dc2-ec1-app-lp01` | Explicitly partial appendix |
+| `/api/corpus/sections/dc2-ec1-l04-s03` | Canonical section lookup |
+| `/api/corpus/items/dc2-ec1-l04-v010` | Canonical item lookup |
+| `/api/corpus/exercises/dc2-ec1-l04-ex02` | Comprehensive or nested exercise |
+| `/api/corpus/search?kind=vocabulary&q=学习&lesson=4&limit=30` | Bounded source search |
+
+Search also supports `grammar` and `sentences`. Envelopes carry schema version,
+coverage, a source-wide SHA-256 revision, and a separate payload hash. Private
+APIs are not service-worker cached. Explicit downloads use validated IndexedDB
+payloads. Source revisions are immutable for a server process: restart after an
+intentional canonical change. Existing downloads prompt before replacement.
+
+See [corpus reconciliation](docs/corpus-reconciliation.md) for source counts,
+missing exercise IDs, and defects preserved for separate review. Structural
+validation does not establish transcription accuracy. No textbook audio, invented
+translations, answer keys, or absent lessons are supplied.
+
+## Generated application assets
+
+```bash
+npm run corpus:types
+npm run hanzi:prepare
+```
+
+These generate application types, standalone validators, and selected local stroke
+assets. The 446 character files use Hanzi Writer Data / Make Me a Hanzi / Arphic
+Technology geometry and retain the [Arphic Public License](public/hanzi-data/ARPHICPL.TXT).
+They are independent of printed textbook diagrams. No CDN is used. Application
+icons use the same attributed character geometry.
+
+## Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+python3 tests/test_lookup.py
+npm run build
+npx playwright install chromium
+npm run test:e2e -- --project=api --project=mobile-chromium
+```
+
+The browser suite uses a production server and covers source order, vocabulary focus,
+ungraded response persistence, explicit review, touch quizzes, downloads, cold offline
+restart, saved progress, and backup restore. Chromium emulation is not physical-device
+acceptance. The full `npm run test:e2e` also includes WebKit; install its browser and
+required host libraries first. WebKit cannot launch on the current host because those
+libraries are absent. See [mobile acceptance](docs/mobile-acceptance.md).
+
+## Private use
+
+Development and production commands bind to loopback, and private corpus routes reject
+non-loopback hosts. Textbook publishing rights are unverified. Remote hosting needs
+rights confirmation and authentication; this setup does not deploy or configure them.
+The runtime dependency audit is clean; five development-tool findings remain documented
+in [implementation status](docs/implementation-status.md#dependency-audit).
+
+---
+
 # Chinese Textbook Verified JSON Corpus
 
 Source-faithful, validated, multi-file JSON corpus extracted from:

@@ -1,0 +1,85 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Next.js App Router, React, strict TypeScript, Tailwind CSS and shadcn/ui, as
+specified in `nextjs_chinese_learning_app_handoff.md`. Dexie provides local
+IndexedDB storage; Hanzi Writer supplies writing interaction; Serwist supplies
+the PWA integration with explicit webpack builds. Optional review uses ts-fsrs.
+Local/private hosting is the current target. No backend database or cloud sync.
+
+## Users
+
+The owner studying Chinese independently, primarily on a phone. The interface
+uses English labels. Canonical Chinese content and printed pinyin remain in
+their original languages. Confirmed by the owner on 2026-10-14.
+
+## Product Purpose
+
+Make the supplied textbook corpus usable for reading, vocabulary exploration,
+individual-character handwriting practice, personal exercise responses, and
+explicitly downloaded offline study. Success means returning to a lesson and
+continuing study with source content and personal progress intact.
+
+## Positioning
+
+The application connects source-ordered textbook content and its original
+provenance to individual-character practice and local learning records. The
+canonical corpus remains separate from all learner and application data.
+
+## Operating Context
+
+Personal, private browser use and an eventual installed PWA. Online lesson pages
+read private server files; offline study must use a client shell and explicitly
+saved IndexedDB records. Lesson and character practice are brief, repeated tasks.
+Browser storage is evictable; independent exports are the backup mechanism.
+
+## Capabilities and Constraints
+
+- Integrate the actual 15 lessons and explicitly partial appendix discovered
+  through `manifest.json` and book metadata. Never add absent lessons.
+- Preserve canonical IDs, section order, repeated section types, printed pinyin,
+  null fields, extraction status, verification metadata, and recorded issues.
+- Source content is read-only. Transcription corrections are a separate workflow.
+- Do not invent pronunciations, translations, textbook audio, answer keys,
+  illustrations, HSK levels, or claims of verified transcription.
+- Save exercise responses only under existing canonical IDs. Missing answer keys
+  mean personal ungraded practice. Some source exercises lack IDs.
+- Writing geometry is independently licensed third-party data. Its animations
+  are not representations of the textbook's printed diagrams.
+- Offline lesson and geometry downloads must be explicit, versioned, and checked.
+  Do not mark a lesson ready for offline use from a successful payload fetch alone.
+- Review cards require explicit enrollment; recognition and writing remain distinct.
+- Textbook publishing rights remain unverified. Public deployment is excluded
+  until rights and suitable access control are resolved.
+
+## Evidence on Hand
+
+The corpus is at this repository root: `manifest.json`, `books/`, `schemas/`,
+`generated/`, `reports/`, and Python retrieval/validation scripts. The actual
+indexes contain 501 vocabulary entries, 54 grammar points, and 334 sentences.
+`docs/corpus-reconciliation.md` records scope differences and source anomalies.
+The original PDF, HTML overview, licensed audio, and referenced diagrams are
+not mounted. Existing source verification labels are metadata, not independent
+proof of transcription accuracy.
+
+## Product Principles
+
+- Source truth governs content and availability.
+- Return the learner to the current task with progress intact.
+- Make missing content and ungraded outcomes understandable.
+- Keep personal learning records local and separate from source content.
+- Claim offline capability only for the assets and behaviors actually verified.
+
+## Accessibility & Inclusion
+
+Use readable Chinese-capable typography, preserve tone marks and ü, label Chinese
+content with its language, provide keyboard access and visible focus, target
+44px touch controls, and respect reduced motion. Restrict drawing touch handling
+to the writing surface so ordinary page scrolling stays available.
