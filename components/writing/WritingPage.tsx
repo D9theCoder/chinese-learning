@@ -10,8 +10,8 @@ import {
 } from "@/lib/corpus/content";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { LabeledField as Field } from "@/components/ui/labeled-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CharacterPicker } from "./CharacterPicker";
+import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
 import { Skeleton } from "@/components/ui/skeleton";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
@@ -23,13 +23,7 @@ const StrokePractice = dynamic(() => import("./StrokePractice"), {
     </div>
   ),
 });
-type Selection = {
-  character: string;
-  sourceItemId?: string;
-  revision?: string;
-  sourceWord?: string;
-  printedPinyin?: string;
-};
+type Selection = CharacterChoice;
 export function WritingPage() {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
@@ -71,6 +65,7 @@ export function WritingPage() {
         if (active)
           setSelected({
             character,
+            sources: [],
             sourceItemId: ownsCharacter ? (source ?? undefined) : undefined,
             revision: directRevision,
             sourceWord: ownsCharacter ? text(sourceRecord?.hanzi) : undefined,
@@ -88,6 +83,7 @@ export function WritingPage() {
           for (const character of ordered)
             contextual.push({
               character,
+              sources: [],
               sourceItemId: source ?? undefined,
               revision: directRevision,
               sourceWord: word,
@@ -114,10 +110,21 @@ export function WritingPage() {
       const resultRevision = text(envelope.corpus_revision);
       for (const record of records(envelope.data)) {
         const character = text(record.character);
-        if (!character || seen.has(character)) continue;
+        if (!character) continue;
+        const sources = records(record.sources).flatMap((source): CharacterSource[] =>
+          text(source.id) && text(source.hanzi) && typeof source.lesson_number === "number"
+            ? [{ id: String(source.id), hanzi: String(source.hanzi), pinyin: text(source.pinyin), english: text(source.english), lesson_number: source.lesson_number }]
+            : [],
+        );
+        if (seen.has(character)) {
+          const contextualChoice = eligible.find((choice) => choice.character === character);
+          if (contextualChoice) contextualChoice.sources = sources;
+          continue;
+        }
         seen.add(character);
         eligible.push({
           character,
+          sources,
           sourceItemId: text(record.id),
           sourceWord: text(record.hanzi),
           printedPinyin: text(record.pinyin),
@@ -179,31 +186,7 @@ export function WritingPage() {
           >
             <Icon name="previous" />
           </Button>
-          <Field label="Choose a source character" htmlFor="writing-character">
-            <Select
-              value={selected?.character ?? ""}
-              onValueChange={(value) => {
-                const choice = choices.find(
-                  (choice) => choice.character === value,
-                );
-                if (choice) choose(choice);
-              }}
-            >
-              <SelectTrigger id="writing-character" lang="zh-Hans">
-                <SelectValue placeholder="Choose a character" />
-              </SelectTrigger>
-              <SelectContent position="popper" align="start" lang="zh-Hans">
-                {selected && index < 0 ? (
-                  <SelectItem value={selected.character}>{selected.character}</SelectItem>
-                ) : null}
-                {choices.map((choice) => (
-                  <SelectItem key={choice.character} value={choice.character}>
-                    {choice.character}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <CharacterPicker choices={choices} selected={selected} onChoose={choose} />
           <Button
             variant="secondary"
             size="icon"

@@ -15,6 +15,7 @@ import {
   text,
 } from "./content";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
+import type { CharacterSource } from "@/lib/writing/character-options";
 
 export type LessonSummary = Pick<
   LessonCorpus,
@@ -326,35 +327,47 @@ export async function createRepository(
   }
   /**
    * Every practice character in the vocabulary index, in lesson order, with
-   * the first source entry that carries it. Search results are paged, so this
+   * the first source entry plus every vocabulary occurrence. Search results are paged, so this
    * is the only complete character inventory the writing surface can use.
    */
   async function listCharacters() {
-    const seen = new Set<string>();
-    const list: {
+    type CharacterEntry = {
       character: string;
       id: string;
       hanzi: string;
       pinyin?: string;
-    }[] = [];
+      sources: CharacterSource[];
+    };
+    const byCharacter = new Map<string, CharacterEntry>();
     const entries = (await index("vocabulary")).sort(
       (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
     );
     for (const entry of entries) {
       const hanzi = text(entry.hanzi);
       if (!hanzi) continue;
+      const source: CharacterSource = {
+        id: entry.id,
+        hanzi,
+        pinyin: text(entry.pinyin),
+        english: text(object(entry.definitions).en),
+        lesson_number: entry.lesson_number,
+      };
       for (const character of characters(hanzi)) {
-        if (seen.has(character)) continue;
-        seen.add(character);
-        list.push({
+        const existing = byCharacter.get(character);
+        if (existing) {
+          existing.sources.push(source);
+          continue;
+        }
+        byCharacter.set(character, {
           character,
           id: entry.id,
           hanzi,
           pinyin: text(entry.pinyin),
+          sources: [source],
         });
       }
     }
-    return list;
+    return [...byCharacter.values()];
   }
   async function envelope<T>(data: T, coverage: Record<string, unknown>) {
     const contentHash = createHash("sha256")

@@ -166,7 +166,7 @@ test("select menus and search tabs preserve preferences, character context, and 
     ).toBeVisible();
 
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
-  const character = page.getByRole("combobox", { name: "Choose a source character" });
+  const character = page.getByRole("button", { name: "Choose a source character", exact: true });
   await expect(character).toHaveText("习");
   await character.click();
   await expect(page.getByRole("option", { name: "学", exact: true })).toBeVisible();

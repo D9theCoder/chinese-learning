@@ -1169,6 +1169,107 @@ p {
 .practice-meta {
   margin: 0 0 10px;
 }
+.character-picker-trigger {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 1.35rem;
+}
+.character-picker {
+  z-index: 50;
+  width: min(400px, calc(100vw - 24px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.character-picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.character-picker-heading h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.character-picker .field {
+  margin: 0;
+  gap: 6px;
+}
+.character-picker-search {
+  position: relative;
+}
+.character-picker-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.character-picker-search input {
+  padding-left: 38px;
+  font-size: 16px;
+}
+.character-picker-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  margin-top: 10px;
+}
+.character-picker-filter .field {
+  flex: 1;
+  min-width: 110px;
+}
+.character-picker-filter .check-row {
+  flex-shrink: 0;
+}
+.character-picker-count {
+  margin: 10px 0 8px;
+}
+.character-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  margin: -6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--selected-border) var(--surface);
+}
+.character-picker-grid .character-picker-option {
+  position: relative;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 4px;
+  font-size: 1.5rem;
+  font-weight: 450;
+}
+.character-picker-grid .character-picker-option[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--selected-border);
+}
+.character-picker-option > svg {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 4px;
+  right: 4px;
+}
+.character-picker-note {
+  margin: 14px 0 0;
+}
+.character-picker-empty {
+  margin: 14px 0;
+}
 .practice-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;

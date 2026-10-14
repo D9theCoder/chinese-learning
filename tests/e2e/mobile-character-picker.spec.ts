@@ -1,0 +1,88 @@
+import { test, expect, type Page } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+
+async function inspectGrid(page: Page) {
+  const grid = page.getByRole("listbox", { name: "Source characters" });
+  const boxes = await grid.getByRole("option").evaluateAll((options) =>
+    options.slice(0, 8).map((option) => {
+      const { x, y, width, height } = option.getBoundingClientRect();
+      return { x, y, width, height };
+    }),
+  );
+  expect(boxes).toHaveLength(8);
+  expect(new Set(boxes.slice(0, 4).map((box) => box.y)).size).toBe(1);
+  expect(boxes[4].y).toBeGreaterThan(boxes[0].y);
+  for (const box of boxes) { expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); }
+  const popup = await page.getByRole("dialog", { name: "Choose a source character" }).boundingBox();
+  expect(popup!.x).toBeGreaterThanOrEqual(0);
+  expect(popup!.x + popup!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(popup!.y).toBeGreaterThanOrEqual(0);
+  expect(popup!.y + popup!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+}
+
+test("four-column picker searches source words and filters all 15 lessons on phone and desktop", async ({ page, browser, baseURL }) => {
+  await mkdir(".impeccable/review/character-picker", { recursive: true });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
+  const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });
+  await expect(trigger).toHaveText("习");
+  await trigger.click();
+  const search = page.getByRole("searchbox", { name: "Search characters" });
+  await expect(search).toBeFocused();
+  const filter = page.getByRole("checkbox", { name: "Filter by lesson" });
+  await expect(filter).not.toBeChecked();
+  await expect(page.getByRole("combobox", { name: "Lesson", exact: true })).toHaveCount(0);
+  await inspectGrid(page);
+  await page.screenshot({ path: ".impeccable/review/character-picker/phone.png" });
+  for (const term of ["xuexi", "xuéxí", "study", "学习"]) {
+    await search.fill(term);
+    await expect(page.getByRole("option", { name: "习", exact: true })).toBeVisible();
+  }
+  await search.fill("no-matching-term");
+  await expect(page.getByText("No matching characters. Try another term or turn off the lesson filter.")).toBeVisible();
+  await search.fill("");
+  await filter.click();
+  const lesson = page.getByRole("combobox", { name: "Lesson", exact: true });
+  const inventory = (await (await page.request.get("/api/corpus/characters")).json()).data;
+  for (let number = 1; number <= 15; number++) {
+    await lesson.selectOption(String(number));
+    const expected = inventory.filter((entry: { sources: { lesson_number: number }[] }) => entry.sources.some((source) => source.lesson_number === number));
+    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(expected.length);
+  }
+  await lesson.selectOption("4");
+  await search.fill("xuexi");
+  await page.getByRole("option", { name: "学", exact: true }).click();
+  await expect(trigger).toHaveText("学");
+  await expect(trigger).toBeFocused();
+  await expect(page).toHaveURL(/character=%E5%AD%A6&source=dc2-ec1-l04-v003$/);
+  await expect(page.getByText("Source word:")).toContainText("学习");
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  expect(errors).toEqual([]);
+
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+  await desktop.goto(`${baseURL}/writing`);
+  const desktopTrigger = desktop.getByRole("button", { name: "Choose a source character", exact: true });
+  await desktopTrigger.click();
+  await inspectGrid(desktop);
+  await desktop.screenshot({ path: ".impeccable/review/character-picker/desktop.png" });
+  await desktop.getByRole("searchbox").press("ArrowDown");
+  await expect(desktop.getByRole("option").nth(0)).toBeFocused();
+  await desktop.keyboard.press("ArrowRight");
+  await expect(desktop.getByRole("option").nth(1)).toBeFocused();
+  await desktop.keyboard.press("ArrowDown");
+  await expect(desktop.getByRole("option").nth(5)).toBeFocused();
+  await desktop.keyboard.press("End");
+  await expect(desktop.getByRole("option").last()).toBeFocused();
+  await desktop.keyboard.press("Enter");
+  await expect(desktopTrigger).toBeFocused();
+  await desktop.close();
+
+  await page.setViewportSize({ width: 320, height: 740 });
+  await trigger.click();
+  await page.getByRole("checkbox", { name: "Filter by lesson" }).click();
+  await inspectGrid(page);
+  await page.screenshot({ path: ".impeccable/review/character-picker/narrow-phone.png" });
+});
