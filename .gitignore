@@ -1,14 +1,72 @@
+# Dependencies and local package caches
 node_modules/
-.next/
-out/
-coverage/
-playwright-report/
-test-results/
+/.npm/
+/.cache/
+
+# Next.js and deployment output
+/.next/
+/out/
+/dist/
+/build/
+/.turbo/
+/.vercel/
 *.tsbuildinfo
+
+# Generated Serwist bundles; app/sw.ts remains tracked
+/public/sw.js
+/public/sw.js.map
+/public/swe-worker*.js
+/public/swe-worker*.js.map
+
+# Test artifacts
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# Private environment files; keep shareable examples
 .env*
 !.env.example
-public/sw*
-public/swe-worker*
-.impeccable/review/
-.impeccable/config.local.json
+!.env.*.example
+
+# Impeccable session data; keep design records, sketches, and project config
+/.impeccable/questions/
+/.impeccable/review/
+/.impeccable/build/
+/.impeccable/cache/
+/.impeccable/config.local.json
+/.impeccable/live/*
+!/.impeccable/live/config.json
+
+# Private audio and browser-exported learner backups
+/assets/audio/
+chinese-learning-backup-*.json
+
+# Python environments and generated caches
+.venv/
+venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Package-manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor, operating-system, and download metadata
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
