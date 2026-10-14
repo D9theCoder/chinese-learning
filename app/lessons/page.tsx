@@ -1,0 +1,36 @@
+import { getRepository } from "@/lib/corpus/repository.server";
+import { LessonCatalog } from "@/components/lessons/LessonCatalog";
+export const dynamic = "force-dynamic";
+export default async function LessonsPage() {
+  const repository = await getRepository();
+  const lessons = await repository.listLessons();
+  return (
+    <>
+      <div className="page-intro">
+        <h1>Your lessons</h1>
+        <p>Developing Chinese · Elementary Comprehensive Course 1</p>
+      </div>
+      <LessonCatalog lessons={lessons} />
+      <div className="section-heading">
+        <h2>Language points</h2>
+      </div>
+      {repository.book.appendices.map((appendix) => (
+        <a
+          key={appendix.id}
+          className="lesson-row"
+          href={`/appendices/${appendix.id}`}
+        >
+          <div className="lesson-row-body">
+            <div lang="zh-Hans">{appendix.title}</div>
+            <span className="status status-warning">
+              {appendix.completeness}
+            </span>
+            <p className="small muted">
+              The source includes the beginning of this summary.
+            </p>
+          </div>
+        </a>
+      ))}
+    </>
+  );
+}

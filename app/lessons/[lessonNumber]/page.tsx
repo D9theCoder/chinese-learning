@@ -1,0 +1,19 @@
+import { notFound } from "next/navigation";
+import { getRepository } from "@/lib/corpus/repository.server";
+import { LessonReader } from "@/components/lessons/LessonReader";
+export const dynamic = "force-dynamic";
+export default async function LessonPage({
+  params,
+}: {
+  params: Promise<{ lessonNumber: string }>;
+}) {
+  const { lessonNumber } = await params;
+  if (!/^[1-9]\d?$/.test(lessonNumber)) notFound();
+  const repository = await getRepository();
+  const lesson = await repository.getLesson(Number(lessonNumber));
+  if (!lesson) notFound();
+  const envelope = await repository.envelope(lesson, {
+    extraction_status: lesson.extraction.status,
+  });
+  return <LessonReader lesson={lesson} revision={envelope.corpus_revision} />;
+}

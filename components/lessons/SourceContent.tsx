@@ -1,0 +1,155 @@
+import type { ReactNode } from "react";
+import { object, text } from "@/lib/corpus/content";
+
+const omitted = new Set([
+  "id",
+  "source",
+  "verification",
+  "answer",
+  "answer_status",
+  "order_diagram_asset",
+  "source_box",
+  "audio",
+]);
+const labels: Record<string, string> = {
+  track_indicator: "Printed audio track",
+  zh: "Chinese",
+  en: "English",
+  hanzi: "Chinese",
+  pinyin: "Printed pinyin",
+  prompt_zh: "Prompt",
+  prompt_en: "Instructions",
+  explanation_zh: "Explanation",
+  explanation_en: "Explanation",
+  question_zh: "Question",
+  question_pinyin: "Printed pinyin",
+  text_zh: "Chinese",
+  text_pinyin: "Printed pinyin",
+  name_zh: "Name",
+  name_pinyin: "Printed pinyin",
+  topic_zh: "Topic",
+  topic_en: "Topic",
+  english: "Meaning",
+};
+function label(key: string) {
+  return (
+    labels[key] ??
+    key.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase())
+  );
+}
+export function SourceContent({
+  value,
+  field,
+}: {
+  value: unknown;
+  field?: string;
+}): ReactNode {
+  if (value === null || value === undefined)
+    return <span className="small muted">Not supplied</span>;
+  if (typeof value === "string")
+    return (
+      <span
+        lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
+        className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" ? "meaning" : ""}`}
+      >
+        {value}
+      </span>
+    );
+  if (typeof value === "number" || typeof value === "boolean")
+    return (
+      <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>
+    );
+  if (Array.isArray(value)) {
+    if (!value.length) return null;
+    const allObjects = value.every(
+      (item) =>
+        item !== null && typeof item === "object" && !Array.isArray(item),
+    );
+    const keys = allObjects
+      ? [...new Set(value.flatMap((item) => Object.keys(object(item))))].filter(
+          (key) => !omitted.has(key),
+        )
+      : [];
+    const tabular =
+      allObjects &&
+      keys.length > 1 &&
+      keys.length <= 7 &&
+      value.length > 1 &&
+      value.every((item) =>
+        keys.every(
+          (key) =>
+            object(item)[key] === null ||
+            object(item)[key] === undefined ||
+            typeof object(item)[key] !== "object",
+        ),
+      );
+    if (tabular)
+      return (
+        <div
+          className="table-scroll"
+          role="region"
+          aria-label={field ? label(field) : "Source table"}
+          tabIndex={0}
+        >
+          <table className="source-table">
+            <caption>{field ? label(field) : "Source table"}</caption>
+            <thead>
+              <tr>
+                {keys.map((key) => (
+                  <th key={key} scope="col">
+                    {label(key)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {value.map((row, index) => (
+                <tr key={text(object(row).id) ?? index}>
+                  {keys.map((key) => (
+                    <td key={key}>
+                      <SourceContent value={object(row)[key]} field={key} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    return (
+      <div className="source-group">
+        {value.map((item, index) => (
+          <div className="source-group" key={text(object(item).id) ?? index}>
+            <SourceContent value={item} field={field} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  const entries = Object.entries(object(value)).filter(
+    ([key, entry]) =>
+      !omitted.has(key) &&
+      !(field === undefined && key === "track_indicator") &&
+      entry !== null &&
+      entry !== undefined,
+  );
+  return (
+    <div className="source-fields">
+      {entries.map(([key, entry]) => (
+        <div key={key}>
+          {typeof entry === "object" ? (
+            <>
+              <h3>{label(key)}</h3>
+              <SourceContent value={entry} field={key} />
+            </>
+          ) : (
+            <>
+              <span className="source-label">{label(key)}</span>
+              <SourceContent value={entry} field={key} />
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}

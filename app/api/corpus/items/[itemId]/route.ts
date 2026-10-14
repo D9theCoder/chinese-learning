@@ -1,0 +1,30 @@
+import { NextResponse } from "next/server";
+import { getRepository } from "@/lib/corpus/repository.server";
+import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ itemId: string }> },
+) {
+  const { itemId } = await context.params;
+  if (!/^dc2-ec1-l\d{2}-[a-z0-9]{1,30}$/.test(itemId))
+    return NextResponse.json(
+      { error: "Invalid canonical item ID." },
+      { status: 400 },
+    );
+  try {
+    const repository = await getRepository();
+    const item = await repository.getItem(itemId);
+    if (!item)
+      return NextResponse.json(
+        { error: "Source item not found." },
+        { status: 404 },
+      );
+    return NextResponse.json(await repository.envelope(item, {}), {
+      headers: privateHeaders,
+    });
+  } catch (error) {
+    return apiError(error);
+  }
+}
