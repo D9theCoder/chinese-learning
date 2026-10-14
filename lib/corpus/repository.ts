@@ -17,7 +17,10 @@ export type LessonSummary = Pick<
   vocabularyCount: number;
   verificationStatuses: string[];
 };
-export type IndexKind = "vocabulary" | "grammar" | "sentences";
+export const SEARCH_KINDS = ["vocabulary", "grammar", "sentences"] as const;
+export type IndexKind = (typeof SEARCH_KINDS)[number];
+/** Search scopes: one index, or every index merged. */
+export type SearchScope = IndexKind | "all";
 export type SearchLanguage = "hanzi" | "pinyin" | "english" | "all";
 export type IndexEntry = Record<string, unknown> & {
   id: string;
@@ -209,12 +212,12 @@ export async function createRepository(
         typeof entry.section_id === "string",
     );
   }
-  async function search(
+  async function searchKind(
     kind: IndexKind,
     query: string,
-    lessonNumber?: number,
-    limit = 30,
-    language: SearchLanguage = "all",
+    lessonNumber: number | undefined,
+    limit: number,
+    language: SearchLanguage,
   ) {
     const normalized = query.normalize("NFC").toLocaleLowerCase();
     const normalizedPinyin = normalizePinyin(query);
@@ -277,6 +280,35 @@ export async function createRepository(
       }),
     );
     return checked.filter((entry): entry is IndexEntry => entry !== null);
+  }
+  async function search(
+    scope: SearchScope,
+    query: string,
+    lessonNumber?: number,
+    limit = 30,
+    language: SearchLanguage = "all",
+  ) {
+    const bounded = Math.min(50, Math.max(1, limit));
+    if (scope !== "all")
+      return searchKind(scope, query, lessonNumber, bounded, language);
+    const groups = await Promise.all(
+      SEARCH_KINDS.map(
+        async (kind) =>
+          [
+            kind,
+            await searchKind(kind, query, lessonNumber, bounded, language),
+          ] as const,
+      ),
+    );
+    // Tag each merged entry with its index so the reader can present it.
+    return groups
+      .flatMap(([kind, entries]) =>
+        entries.map((entry) => ({ ...entry, index_type: kind })),
+      )
+      .sort(
+        (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
+      )
+      .slice(0, bounded);
   }
   async function lookupVocabulary(hanzi: string, number?: number) {
     return (await index("vocabulary")).filter(

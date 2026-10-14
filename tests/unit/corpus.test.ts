@@ -147,6 +147,37 @@ describe("canonical corpus integration", () => {
     for (const entry of [...grammar, ...sentences])
       expect(await repository.getItem(entry.id)).not.toBeNull();
   });
+  it("merges every index for the all search scope", async () => {
+    const merged = await repository.search("all", "你", undefined, 30);
+    const kinds = merged.map((entry) => String(entry.index_type));
+    for (const kind of ["vocabulary", "grammar", "sentences"])
+      expect(kinds).toContain(kind);
+    expect(
+      kinds.every((kind) =>
+        ["vocabulary", "grammar", "sentences"].includes(kind),
+      ),
+    ).toBe(true);
+    expect(merged.length).toBeLessThanOrEqual(30);
+    expect(
+      merged.every(
+        (entry, index) =>
+          index === 0 ||
+          merged[index - 1].lesson_number <= entry.lesson_number,
+      ),
+    ).toBe(true);
+    expect(
+      await repository.search("all", "你", undefined, 3),
+    ).toHaveLength(3);
+    expect(
+      await repository.search("all", "xuexi", undefined, 30, "hanzi"),
+    ).toHaveLength(0);
+    // Only the merged scope tags entries with their index.
+    expect(
+      (await repository.search("vocabulary", "xuexi"))[0].index_type,
+    ).toBeUndefined();
+    for (const entry of merged)
+      expect(await repository.getItem(entry.id)).not.toBeNull();
+  });
   it("produces deterministic payload revisions and honest extraction status", async () => {
     const lesson = await repository.getLesson(4);
     const first = await repository.envelope(lesson, {
@@ -211,5 +242,12 @@ describe("bounded input and Unicode", () => {
       expect(
         parseSearchParams(new URLSearchParams(`language=${language}`)).language,
       ).toBe(language);
+  });
+  it("defaults the search scope to vocabulary and accepts the merged scope", () => {
+    expect(parseSearchParams(new URLSearchParams()).kind).toBe("vocabulary");
+    for (const kind of ["vocabulary", "grammar", "sentences", "all"])
+      expect(parseSearchParams(new URLSearchParams(`kind=${kind}`)).kind).toBe(
+        kind,
+      );
   });
 });

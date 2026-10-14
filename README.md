@@ -65,10 +65,11 @@ before a transaction; matching record IDs are replaced only after confirmation.
 | `/api/corpus/exercises/dc2-ec1-l04-ex02` | Comprehensive or nested exercise |
 | `/api/corpus/search?kind=vocabulary&language=all&q=学习&lesson=4&limit=30` | Bounded source search |
 
-Search also supports `grammar` and `sentences`. The search page uses tabs for
-source type and language: Hanzi, Pinyin, English, or All. Pinyin searches ignore
-tone marks and accept `v` for `ü`, so `xuexi` and `lvshi` match printed
-`xuéxí` and `lǜshī`.
+Search also supports `grammar`, `sentences`, and `all`; `all` merges every index
+and tags each result with its `index_type`, which the page groups by source type.
+The search page uses tabs for source type and language: Hanzi, Pinyin, English,
+or All. Pinyin searches ignore tone marks and accept `v` for `ü`, so `xuexi` and
+`lvshi` match printed `xuéxí` and `lǜshī`.
 
 Envelopes carry schema version, coverage, a source-wide SHA-256 revision, and a
 separate payload hash. Private APIs are not service-worker cached. Explicit

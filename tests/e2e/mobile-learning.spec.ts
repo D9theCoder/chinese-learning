@@ -88,7 +88,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
   const pinyinResponse = page.waitForResponse((value) =>
     value.url().includes(
-      "/api/corpus/search?kind=vocabulary&language=pinyin&",
+      "/api/corpus/search?kind=all&language=pinyin&",
     ),
   );
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -100,7 +100,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.getByRole("textbox", { name: "Search term" }).fill("学习");
   const hanziResponse = page.waitForResponse((value) =>
     value.url().includes(
-      "/api/corpus/search?kind=vocabulary&language=hanzi&",
+      "/api/corpus/search?kind=all&language=hanzi&",
     ),
   );
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -113,7 +113,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.getByRole("textbox", { name: "Search term" }).fill("study");
   const englishResponse = page.waitForResponse((value) =>
     value.url().includes(
-      "/api/corpus/search?kind=vocabulary&language=english&",
+      "/api/corpus/search?kind=all&language=english&",
     ),
   );
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -150,9 +150,20 @@ test("select menus and search tabs preserve preferences, character context, and 
   await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
   await kind.getByRole("tab", { name: "Sentences", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(
-    kind.getByRole("tab", { name: "Vocabulary", exact: true }),
-  ).toBeFocused();
+  await expect(kind.getByRole("tab", { name: "All", exact: true })).toBeFocused();
+
+  // The All scope searches every index and groups the merged results.
+  await language.getByRole("tab", { name: "All", exact: true }).click();
+  const allResponse = page.waitForResponse((value) =>
+    value.url().includes("/api/corpus/search?kind=all&language=all&"),
+  );
+  await page.getByRole("textbox", { name: "Search term" }).fill("你");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await allResponse).ok()).toBe(true);
+  for (const group of ["Vocabulary", "Grammar", "Sentences"])
+    await expect(
+      page.locator(".search-group-title").filter({ hasText: group }),
+    ).toBeVisible();
 
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   const character = page.getByRole("combobox", { name: "Choose a source character" });

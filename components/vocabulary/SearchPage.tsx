@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { IndexKind, SearchLanguage } from "@/lib/corpus/repository";
+import type {
+  IndexKind,
+  SearchLanguage,
+  SearchScope,
+} from "@/lib/corpus/repository";
 import { db } from "@/lib/storage/db.client";
 import {
   normalizePinyin,
@@ -22,9 +26,26 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+/** Result groups, in the order an all-source search presents them. */
+const RESULT_GROUPS: ReadonlyArray<{ kind: IndexKind; label: string }> = [
+  { kind: "vocabulary", label: "Vocabulary" },
+  { kind: "grammar", label: "Grammar" },
+  { kind: "sentences", label: "Sentences" },
+];
+const SCOPES: ReadonlyArray<{ value: SearchScope; label: string }> = [
+  ...RESULT_GROUPS.map(({ kind, label }) => ({ value: kind, label })),
+  { value: "all", label: "All" },
+];
+const LANGUAGES: ReadonlyArray<{ value: SearchLanguage; label: string }> = [
+  { value: "hanzi", label: "Hanzi" },
+  { value: "pinyin", label: "Pinyin" },
+  { value: "english", label: "English" },
+  { value: "all", label: "All" },
+];
+
 export function SearchPage() {
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<IndexKind>("vocabulary");
+  const [kind, setKind] = useState<SearchScope>("all");
   const [language, setLanguage] = useState<SearchLanguage>("all");
   const [results, setResults] = useState<SourceObject[]>([]);
   const [revision, setRevision] = useState("");
@@ -78,14 +99,14 @@ export function SearchPage() {
       const downloads = await db.lessonDownloads.toArray().catch(() => []);
       const term = query.normalize("NFC").toLocaleLowerCase();
       const pinyinTerm = normalizePinyin(query);
-      const entries =
-        kind === "vocabulary"
-          ? downloads.flatMap((download) =>
-              download.payload.sections
-                .filter((section) => section.type === "vocabulary")
-                .flatMap((section) => records(section.content.entries)),
-            )
-          : [];
+      const offlineVocabulary = kind === "vocabulary" || kind === "all";
+      const entries = offlineVocabulary
+        ? downloads.flatMap((download) =>
+            download.payload.sections
+              .filter((section) => section.type === "vocabulary")
+              .flatMap((section) => records(section.content.entries)),
+          )
+        : [];
       const matches = entries
         .filter((entry) => {
           const hanzi = text(entry.hanzi);
@@ -103,7 +124,8 @@ export function SearchPage() {
             normalizePinyin(pinyin).includes(pinyinTerm);
           return matchesHanzi || matchesPinyin || matchesEnglish;
         })
-        .slice(0, 30);
+        .slice(0, 30)
+        .map((entry) => ({ ...entry, index_type: "vocabulary" }));
       if (abort.current === controller) {
         setResults(matches);
         setRevision("");
@@ -124,18 +146,38 @@ export function SearchPage() {
           ),
         );
         setMessage(
-          kind === "vocabulary"
+          offlineVocabulary
             ? entries.length
-              ? "Searching vocabulary in downloaded lessons only."
+              ? kind === "all"
+                ? "Searching downloaded vocabulary only. Reconnect to search grammar and sentences."
+                : "Searching vocabulary in downloaded lessons only."
               : "Search is unavailable, and no downloaded vocabulary is available on this device. Reconnect and retry."
             : "Grammar and sentence index search need a connection. Read these sections in a saved lesson.",
         );
-        setTone(kind === "vocabulary" && entries.length ? "warning" : "error");
+        setTone(offlineVocabulary && entries.length ? "warning" : "error");
       }
     } finally {
       if (abort.current === controller) setBusy(false);
     }
   }
+  const sourceResult = (entry: SourceObject) => (
+    <section className="lesson-section" key={String(entry.id)}>
+      <Card className="reading-card">
+        <SourceContent
+          value={Object.fromEntries(
+            Object.entries(entry).filter(
+              ([key]) => !["lesson_id", "section_id", "index_type"].includes(key),
+            ),
+          )}
+        />
+        <Button asChild variant="secondary">
+          <a href={`/lessons/${entry.lesson_number}#${entry.section_id}`}>
+            Open source section
+          </a>
+        </Button>
+      </Card>
+    </section>
+  );
   return (
     <>
       <div className="page-intro">
@@ -146,33 +188,35 @@ export function SearchPage() {
         value={kind}
         onValueChange={(value) => {
           clearSearchResults();
-          setKind(value as IndexKind);
+          setKind(value as SearchScope);
         }}
-        className="w-full"
+        className="search-scope"
       >
-        <FieldSet className="field gap-2">
-          <FieldLegend variant="label" className="mb-0">
-            Search in
-          </FieldLegend>
-          <TabsList
-            aria-label="Search in"
-            className="search-tabs-list grid w-full grid-cols-3"
-          >
-            <TabsTrigger value="vocabulary">Vocabulary</TabsTrigger>
-            <TabsTrigger value="grammar">Grammar</TabsTrigger>
-            <TabsTrigger value="sentences">Sentences</TabsTrigger>
-          </TabsList>
-        </FieldSet>
-        <TabsContent value={kind}>
+        <TabsContent value={kind} className="search-scope-panel">
+          <FieldSet className="field search-scope-field">
+            <FieldLegend variant="label" className="mb-0">
+              Search in
+            </FieldLegend>
+            <TabsList
+              aria-label="Search in"
+              className="search-tabs-list grid w-full grid-cols-4"
+            >
+              {SCOPES.map((scope) => (
+                <TabsTrigger key={scope.value} value={scope.value}>
+                  {scope.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </FieldSet>
           <Tabs
             value={language}
             onValueChange={(value) => {
               clearSearchResults();
               setLanguage(value as SearchLanguage);
             }}
-            className="w-full"
+            className="search-scope search-scope-language"
           >
-            <FieldSet className="field gap-2">
+            <FieldSet className="field search-scope-field">
               <FieldLegend variant="label" className="mb-0">
                 Search language
               </FieldLegend>
@@ -180,13 +224,14 @@ export function SearchPage() {
                 aria-label="Search language"
                 className="search-tabs-list grid w-full grid-cols-4"
               >
-                <TabsTrigger value="hanzi">Hanzi</TabsTrigger>
-                <TabsTrigger value="pinyin">Pinyin</TabsTrigger>
-                <TabsTrigger value="english">English</TabsTrigger>
-                <TabsTrigger value="all">All</TabsTrigger>
+                {LANGUAGES.map((item) => (
+                  <TabsTrigger key={item.value} value={item.value}>
+                    {item.label}
+                  </TabsTrigger>
+                ))}
               </TabsList>
             </FieldSet>
-            <TabsContent value={language}>
+            <TabsContent value={language} className="search-results">
               <form onSubmit={(event) => void search(event)}>
                 <Field label="Search term" htmlFor="search-query">
                   <div className="search-form">
@@ -225,35 +270,39 @@ export function SearchPage() {
                   ) : null}
                 </Empty>
               ) : null}
-              {kind === "vocabulary" ? (
-                <VocabularyList
-                  entries={results}
-                  revision={revision}
-                  revisionByItemId={revisionByItemId}
-                />
-              ) : (
-                results.map((entry) => (
-                  <section className="lesson-section" key={String(entry.id)}>
-                    <Card className="reading-card">
-                      <SourceContent
-                        value={Object.fromEntries(
-                          Object.entries(entry).filter(
-                            ([key]) =>
-                              !["lesson_id", "section_id"].includes(key),
-                          ),
+              {kind === "all"
+                ? RESULT_GROUPS.map(({ kind: group, label }) => {
+                    const entries = results.filter(
+                      (entry) => text(entry.index_type) === group,
+                    );
+                    if (!entries.length) return null;
+                    return (
+                      <section className="search-group" key={group}>
+                        <h2 className="search-group-title">
+                          {label}
+                          <span className="small muted">{entries.length}</span>
+                        </h2>
+                        {group === "vocabulary" ? (
+                          <VocabularyList
+                            entries={entries}
+                            revision={revision}
+                            revisionByItemId={revisionByItemId}
+                          />
+                        ) : (
+                          entries.map(sourceResult)
                         )}
-                      />
-                      <Button asChild variant="secondary">
-                        <a
-                          href={`/lessons/${entry.lesson_number}#${entry.section_id}`}
-                        >
-                          Open source section
-                        </a>
-                      </Button>
-                    </Card>
-                  </section>
-                ))
-              )}
+                      </section>
+                    );
+                  })
+                : kind === "vocabulary" ? (
+                    <VocabularyList
+                      entries={results}
+                      revision={revision}
+                      revisionByItemId={revisionByItemId}
+                    />
+                  ) : (
+                    results.map(sourceResult)
+                  )}
             </TabsContent>
           </Tabs>
         </TabsContent>
