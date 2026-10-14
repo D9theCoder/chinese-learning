@@ -746,6 +746,23 @@ p {
 .lesson-section .reading-card > h2 {
   margin-bottom: 20px;
 }
+.reader-section-heading h2 {
+  margin-bottom: 20px;
+}
+.dialogue-content {
+  min-width: 0;
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.source-list > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .section-actions {
   display: flex;
   justify-content: space-between;
@@ -1195,6 +1212,139 @@ p {
   }
   .home-columns > .panel {
     margin-top: 30px;
+  }
+  .reader-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 240px);
+    gap: 8px 24px;
+    align-items: start;
+  }
+  .reader-header > a {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .reader-title-group {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .reader-title-group h1,
+  .reader-title-group p,
+  .reader-meta p {
+    margin: 0;
+  }
+  .reader-meta {
+    display: grid;
+    gap: 4px;
+    padding-top: 4px;
+    min-width: 0;
+  }
+  .reader .reader-tools {
+    margin: 12px 0 16px;
+  }
+  .reader-tools .toolbar {
+    margin: 0;
+  }
+  .reader .lesson-section {
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    scroll-margin-top: 80px;
+  }
+  .reader-section-heading {
+    margin-bottom: 16px;
+  }
+  .reader-section-heading h2 {
+    margin-bottom: 6px;
+  }
+  .reader-section-heading p {
+    margin: 0;
+  }
+  .reader .section-actions {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .reader .vocab-row {
+    grid-template-columns: minmax(100px, 0.8fr) minmax(120px, 1fr) minmax(0, 1.6fr) 22px;
+    gap: 12px;
+    padding: 10px 0;
+    min-height: 64px;
+  }
+  .reader .vocab-row .meaning {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .reader .vocab-row svg {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .reader .vocab-row > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .reader .dialogue-line {
+    padding: 10px 0;
+  }
+  .reader .dialogue-line.has-speaker {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+  .reader .dialogue-line .zh {
+    margin-bottom: 2px;
+  }
+  .phonetics-content .source-group,
+  .phonetics-content .source-fields {
+    margin: 12px 0;
+  }
+  .phonetics-content .source-fields > .source-field {
+    margin: 6px 0;
+  }
+  .phonetics-content h3 {
+    margin: 16px 0 8px;
+  }
+  .phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields > .source-field {
+    margin: 0;
+  }
+  .phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields > .source-field-group,
+  .phonetics-content .source-field[data-source-field="prompt_en"],
+  .phonetics-content .source-field[data-source-field="track_indicator"] {
+    flex-basis: 100%;
+  }
+  .phonetics-content .source-list {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px 16px;
+  }
+  .phonetics-content .source-group[data-source-field="contrasts"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
+  }
+  .phonetics-content .source-group[data-source-field="contrasts"] > .source-group,
+  .phonetics-content .source-group[data-source-field="contrasts"] .source-fields {
+    margin: 0;
+  }
+  .phonetics-content .source-group[data-source-field="contrasts"] .source-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .phonetics-content .source-group[data-source-field="contrasts"] h3 {
+    margin-top: 8px;
+  }
+  .phonetics-content .source-group[data-source-field="tone_drills"],
+  .phonetics-content .source-group[data-source-field="pairs"],
+  .phonetics-content .source-group[data-source-field="items"] {
+    display: grid;
+    gap: 8px;
+  }
+  .phonetics-content .source-group[data-source-field="tone_drills"] > .source-group,
+  .phonetics-content .source-group[data-source-field="pairs"] > .source-group,
+  .phonetics-content .source-group[data-source-field="items"] > .source-group {
+    margin: 0;
   }
 }
 @media (max-width: 420px) {

@@ -9,7 +9,11 @@ import type { ReactNode } from "react";
 
 type Props = { section: Section; revision: string };
 export function PhoneticsSection({ section }: Props) {
-  return <SourceContent value={section.content} />;
+  return (
+    <div className="phonetics-content">
+      <SourceContent value={section.content} compact />
+    </div>
+  );
 }
 export function VocabularySection({ section, revision }: Props) {
   return (
@@ -24,24 +28,32 @@ export function VocabularySection({ section, revision }: Props) {
 export function TextSection({ section }: Props) {
   return (
     <>
-      {records(section.content.lines).map((line, index) => (
-        <div className="dialogue-line" key={text(line.id) ?? index}>
-          {text(line.speaker) ? (
-            <div className="speaker" lang="zh-Hans">
-              {text(line.speaker)}
+      {records(section.content.lines).map((line, index) => {
+        const hasSpeaker = Boolean(text(line.speaker));
+        return (
+          <div
+            className={`dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
+            key={text(line.id) ?? index}
+          >
+            {hasSpeaker ? (
+              <div className="speaker" lang="zh-Hans">
+                {text(line.speaker)}
+              </div>
+            ) : null}
+            <div className="dialogue-content">
+              <div className="zh" lang="zh-Hans">
+                {text(line.hanzi)}
+              </div>
+              {text(line.pinyin) ? (
+                <div className="pinyin">{text(line.pinyin)}</div>
+              ) : null}
+              {text(line.translation) ? (
+                <div className="meaning">{text(line.translation)}</div>
+              ) : null}
             </div>
-          ) : null}
-          <div className="zh" lang="zh-Hans">
-            {text(line.hanzi)}
           </div>
-          {text(line.pinyin) ? (
-            <div className="pinyin">{text(line.pinyin)}</div>
-          ) : null}
-          {text(line.translation) ? (
-            <div className="meaning">{text(line.translation)}</div>
-          ) : null}
-        </div>
-      ))}
+        );
+      })}
       {records(section.content.comprehension_questions).length ? (
         <>
           <h3>Comprehension questions</h3>

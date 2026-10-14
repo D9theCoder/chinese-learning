@@ -127,29 +127,35 @@ export function LessonReader({
     <article
       className={`reader ${pinyin ? "" : "hide-pinyin"} ${meanings ? "" : "hide-meanings"} ${preferences?.find((preference) => preference.id === "fontSize")?.value === "large" ? "font-large" : ""}`}
     >
-      <Button asChild variant="ghost">
-        <a href="/lessons">Back to lessons</a>
-      </Button>
-      <h1 className="lesson-title" lang="zh-Hans">
-        {lesson.title.zh}
-      </h1>
-      {lesson.title.pinyin ? (
-        <p className="pinyin">{lesson.title.pinyin}</p>
-      ) : null}
-      <p>{lesson.title.en}</p>
-      <p className="small muted">
-        Lesson {lesson.lesson_number}{" "}
-        {lesson.extraction.status !== "completed" ? (
-          <Badge variant="secondary" className="status status-warning">
-            Extraction {lesson.extraction.status.replaceAll("_", " ")}
-          </Badge>
-        ) : null}
-      </p>
-      <SourceDetails
-        source={lesson.source}
-        extraction={lesson.extraction.status}
-        id={lesson.id}
-      />
+      <header className="reader-header">
+        <Button asChild variant="ghost">
+          <a href="/lessons">Back to lessons</a>
+        </Button>
+        <div className="reader-title-group">
+          <h1 className="lesson-title" lang="zh-Hans">
+            {lesson.title.zh}
+          </h1>
+          {lesson.title.pinyin ? (
+            <p className="pinyin">{lesson.title.pinyin}</p>
+          ) : null}
+          <p>{lesson.title.en}</p>
+        </div>
+        <div className="reader-meta">
+          <p className="small muted">
+            Lesson {lesson.lesson_number}{" "}
+            {lesson.extraction.status !== "completed" ? (
+              <Badge variant="secondary" className="status status-warning">
+                Extraction {lesson.extraction.status.replaceAll("_", " ")}
+              </Badge>
+            ) : null}
+          </p>
+          <SourceDetails
+            source={lesson.source}
+            extraction={lesson.extraction.status}
+            id={lesson.id}
+          />
+        </div>
+      </header>
       <div className="reader-tools">
         <div className="toolbar">
           <Select
@@ -217,12 +223,14 @@ export function LessonReader({
             data-section-type={section.type}
           >
             <Card className="reading-card">
-              <h2>{section.title?.en ?? section.type.replaceAll("_", " ")}</h2>
-              {section.title?.zh ? (
-                <p lang="zh-Hans" className="small muted">
-                  {section.title.zh}
-                </p>
-              ) : null}
+              <div className="reader-section-heading">
+                <h2>{section.title?.en ?? section.type.replaceAll("_", " ")}</h2>
+                {section.title?.zh ? (
+                  <p lang="zh-Hans" className="small muted">
+                    {section.title.zh}
+                  </p>
+                ) : null}
+              </div>
               <SectionRenderer section={section} revision={revision} />
               <div className="section-actions">
                 <Button

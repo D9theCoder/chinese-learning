@@ -17,6 +17,10 @@ and physical mobile release acceptance remain outside the completed work.
   with matched color metadata and ten self-contained component examples.
 - Home/resume, catalog, source-ordered reader, nine section renderer types, partial
   appendix, vocabulary sheet, source details, preferences, and empty/error states.
+- Desktop chapter density: compact phonetics comparisons and source lists,
+  aligned vocabulary columns and dialogue speakers, grouped chapter metadata,
+  and tighter section/tool spacing. Phone vocabulary and dialogue retain their
+  stacked layouts; canonical source content and section order remain intact.
 - Read-only corpus repository with schema-generated types and standalone AJV
   validators, strict version/path checks, bounded deterministic search, canonical
   lookups, private no-store envelopes, source revision and payload SHA-256 hashes.
@@ -55,6 +59,22 @@ Node.js 22.23.2, 2026-10-14:
 - Chromium touch strokes are dispatched through CDP using actual stroke medians;
   offline is browser network emulation. Neither is a physical-device result.
 - Runtime dependency audit: zero findings.
+
+### Chapter density verification
+
+- Strict TypeScript and ESLint pass; Vitest passes 29 tests across four files,
+  including canonical phonetics list grouping/order and source immutability.
+- Chromium inspected lessons 1 and 6 at 1440px and 1280px desktop widths and
+  390px emulated phone width; the 1040px desktop breakpoint also has no page
+  overflow, including expanded chapter provenance.
+- Lesson 1 at 1440×900: first section starts at 368px, sticky tools occupy 65px,
+  the first phonetics section occupies about 2181px, vocabulary rows are 64px,
+  and short dialogue turns are about 90px.
+- Browser smoke exercised section selection, studied-state and pinyin-preference
+  persistence across reload, and vocabulary-sheet focus restoration.
+- Impeccable detector: no findings in the changed chapter components. This pass
+  used the running development server; production build, offline behavior,
+  Safari, and physical-device acceptance were not rerun.
 
 ## Remaining acceptance
 

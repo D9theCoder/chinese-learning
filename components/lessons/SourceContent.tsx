@@ -40,9 +40,11 @@ function label(key: string) {
 export function SourceContent({
   value,
   field,
+  compact = false,
 }: {
   value: unknown;
   field?: string;
+  compact?: boolean;
 }): ReactNode {
   if (value === null || value === undefined)
     return <span className="small muted">Not supplied</span>;
@@ -61,6 +63,24 @@ export function SourceContent({
     );
   if (Array.isArray(value)) {
     if (!value.length) return null;
+    if (
+      compact &&
+      value.every(
+        (item) =>
+          typeof item === "string" ||
+          typeof item === "number" ||
+          typeof item === "boolean",
+      )
+    )
+      return (
+        <ul className="source-list">
+          {value.map((item, index) => (
+            <li key={index}>
+              <SourceContent value={item} field={field} compact />
+            </li>
+          ))}
+        </ul>
+      );
     const allObjects = value.every(
       (item) =>
         item !== null && typeof item === "object" && !Array.isArray(item),
@@ -107,7 +127,11 @@ export function SourceContent({
                 <tr key={text(object(row).id) ?? index}>
                   {keys.map((key) => (
                     <td key={key}>
-                      <SourceContent value={object(row)[key]} field={key} />
+                      <SourceContent
+                        value={object(row)[key]}
+                        field={key}
+                        compact={compact}
+                      />
                     </td>
                   ))}
                 </tr>
@@ -117,10 +141,10 @@ export function SourceContent({
         </div>
       );
     return (
-      <div className="source-group">
+      <div className="source-group" data-source-field={field}>
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
-            <SourceContent value={item} field={field} />
+            <SourceContent value={item} field={field} compact={compact} />
           </div>
         ))}
       </div>
@@ -136,16 +160,24 @@ export function SourceContent({
   return (
     <div className="source-fields">
       {entries.map(([key, entry]) => (
-        <div key={key}>
+        <div
+          key={key}
+          className={
+            typeof entry === "object"
+              ? "source-field source-field-group"
+              : "source-field"
+          }
+          data-source-field={key}
+        >
           {typeof entry === "object" ? (
             <>
               <h3>{label(key)}</h3>
-              <SourceContent value={entry} field={key} />
+              <SourceContent value={entry} field={key} compact={compact} />
             </>
           ) : (
             <>
               <span className="source-label">{label(key)}</span>
-              <SourceContent value={entry} field={key} />
+              <SourceContent value={entry} field={key} compact={compact} />
             </>
           )}
         </div>

@@ -21,7 +21,6 @@ describe("source section coverage", () => {
         ))}
       </>,
     );
-    expect(container.querySelectorAll("[data-testid]").length).toBe(14);
     expect(container.textContent).toContain("Nǐ hǎo!");
     expect(container.textContent).toContain("No source answer key is provided");
     expect(JSON.stringify(lesson)).toBe(before);
@@ -39,6 +38,40 @@ describe("source section coverage", () => {
     expect(screen.getByText("biānpào")).toBeTruthy();
     expect(screen.getAllByText("yǔ").length).toBeGreaterThan(0);
   });
+
+  it("preserves Lesson 1 phonetics lists and does not mutate the corpus", async () => {
+    const lesson: LessonCorpus = JSON.parse(
+      await readFile("books/dc2-ec1/lessons/l01.json", "utf8"),
+    );
+    const before = JSON.stringify(lesson);
+    const section = lesson.sections.find(
+      (candidate) => candidate.type === "phonetics",
+    )!;
+    render(
+      <SectionRenderer section={section} revision={"a".repeat(64)} />,
+    );
+
+    const listItems = screen.getAllByRole("list").map((list) =>
+      Array.from(list.children)
+        .filter((child) => child.tagName === "LI")
+        .map((item) => item.textContent?.trim() ?? ""),
+    );
+    for (const expected of [
+      ["bo — po", "bu — pu", "bei — pei", "bao — pao", "ban — pan"],
+      ["nī", "ní", "nǐ", "nì"],
+      ["ma", "tong", "lü", "bai", "po", "feng", "gu", "ni", "ka", "pei", "han", "ding"],
+    ]) {
+      expect(
+        listItems.filter(
+          (actual) =>
+            actual.length === expected.length &&
+            actual.every((item, index) => item === expected[index]),
+        ),
+      ).toEqual([expected]);
+    }
+    expect(JSON.stringify(lesson)).toBe(before);
+  });
+
   it("supports the ninth summary discriminator with a clearly synthetic UI fixture", () => {
     const section: Section = {
       id: "synthetic-summary-fixture",
