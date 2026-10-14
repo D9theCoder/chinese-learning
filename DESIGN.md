@@ -227,6 +227,27 @@ Vocabulary uses a three-column grid on phones: Hanzi, printed pinyin, and an arr
 
 Phonetic scalar arrays use semantic lists without discarding source values or nested drill groups. Desktop contrast groups form a three-column grid; tone rows and other primitive lists use compact aligned columns. Exercise number and prompt share a compact introduction, with supplied instructions and track references nearby. Narrow layouts retain a single reading flow. Other source section types keep their existing generic content presentation; canonical section order, source provenance, and study controls remain unchanged.
 
+### Curated learning and source reference
+
+Learning is the default chapter view. A touch-sized two-button view control
+switches between Learning and Original source. Core sections retain canonical
+anchors; mixed exercise sections put optional tasks in an internal disclosure,
+not a second section with a duplicate ID. Additional practice, name glossaries,
+and reference material use native disclosures. Unavailable source items are
+explained in a separate collapsed disclosure rather than repeated warning panels.
+Only core sections have the study-completion action and count toward core progress.
+
+App-added English learning aids sit beside untranslated Chinese reading,
+questions, instructions, and explanations. A single visible attribution identifies
+them as learning aids, not textbook translations. The existing Meanings control
+hides these overlays; Original source never shows them. Existing source English
+and printed pinyin remain authoritative. Measure-word associations appear in
+vocabulary rows and details, and remain visible when English meanings are hidden.
+
+Saved positions outside core study reveal the corresponding optional material or
+Original source on resume. Source omissions are not treated as deleted records.
+
+
 ## Elevation & Depth
 
 There are no box shadows. Depth comes from white surfaces on the cool study ground, green borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), overlay (50), sheet (51), and the focus-revealed skip link (100).

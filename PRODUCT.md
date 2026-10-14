@@ -42,6 +42,11 @@ individual-character handwriting practice, personal exercise responses, and
 explicitly downloaded offline study. Success means returning to a lesson and
 continuing study with source content and personal progress intact.
 
+The default Learning view curates independently usable material from the book.
+Incomplete and unavailable tasks are excluded from core study; additional
+pronunciation, handwriting, enrichment, and source reference remain optional.
+Original source preserves the complete canonical lesson and its order.
+
 ## Positioning
 
 The application connects source-ordered textbook content and its original
@@ -59,11 +64,20 @@ Browser storage is evictable; independent exports are the backup mechanism.
 
 - Integrate the actual 15 lessons and explicitly partial appendix discovered
   through `manifest.json` and book metadata. Never add absent lessons.
-- Preserve canonical IDs, section order, repeated section types, printed pinyin,
-  null fields, extraction status, verification metadata, and recorded issues.
+- Preserve canonical IDs, source section order, repeated section types, printed
+  pinyin, null fields, extraction status, verification metadata, and recorded
+  issues in the corpus and Original source. Learning uses derived selections;
+  retained core and optional sections preserve their source-order subsequences.
 - Source content is read-only. Transcription corrections are a separate workflow.
-- Do not invent pronunciations, translations, textbook audio, answer keys,
+- Do not invent textbook pronunciations, source translations, audio, answer keys,
   illustrations, HSK levels, or claims of verified transcription.
+- Owner-approved app-added English learning aids remain separate from canonical
+  records and are labeled as not textbook translations. Supplied source English
+  takes precedence; ambiguous wording must be identified rather than silently
+  corrected. Added English does not supply missing exercises or answer keys.
+- Only core Learning sections contribute to required study progress. Optional
+  work and unavailable source material do not; existing records and saved
+  positions remain accessible without destructive migrations.
 - Save exercise responses only under existing canonical IDs. Missing answer keys
   mean personal ungraded practice. Some source exercises lack IDs.
 - Writing geometry is independently licensed third-party data. Its animations

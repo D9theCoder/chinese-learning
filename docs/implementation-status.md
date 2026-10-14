@@ -21,6 +21,17 @@ and physical mobile release acceptance remain outside the completed work.
   aligned vocabulary columns and dialogue speakers, grouped chapter metadata,
   and tighter section/tool spacing. Phone vocabulary and dialogue retain their
   stacked layouts; canonical source content and section order remain intact.
+- Curated Learning and complete Original source views across all 15 lessons.
+  Missing-input/audio-only tasks and the known corrupt lesson-four example are
+  withheld from core study; complete remaining items retain their canonical IDs.
+  Optional practice/reference and mixed-section optional tasks do not count
+  toward core progress. Saved source-only and optional positions still resume.
+- 618 app-authored English learning aids in static per-lesson maps, separate
+  from canonical corpus fields. Reading lines, comprehension questions, and
+  missing-English grammar explanations are covered; source English wins.
+  The Meanings preference hides aids, and Original source has no added overlays.
+  Supplied measure words appear in vocabulary rows and details independently
+  of English visibility. Source ambiguity is identified, not silently corrected.
 - Read-only corpus repository with schema-generated types and standalone AJV
   validators, strict version/path checks, bounded deterministic search, canonical
   lookups, private no-store envelopes, source revision and payload SHA-256 hashes.
@@ -75,6 +86,33 @@ Node.js 22.23.2, 2026-10-14:
 - Impeccable detector: no findings in the changed chapter components. This pass
   used the running development server; production build, offline behavior,
   Safari, and physical-device acceptance were not rerun.
+
+### Course curation and English verification
+
+- Pre-implementation checkpoint: `5e2e736` (`fix(lessons): compact chapter study layouts`).
+- Strict TypeScript and ESLint pass. Vitest passes 43 tests in seven files,
+  including all 15 lessons/200 sections, canonical immutability, source-order
+  subsequences, unique section anchors, missing-input boundaries, valid personal
+  prompts, person names versus countries, and the quarantined example.
+- Translation regressions cover all untranslated course reading lines and
+  comprehension questions, missing-English grammar explanations, supplied
+  English precedence, nested source tables, and measure-word details.
+- Production webpack build and corpus reconciliation pass with zero corpus
+  errors/warnings; derived indexes still match their canonical inputs.
+- All eight production Playwright API/mobile-Chromium scenarios pass, including
+  curated/source switching, hideable English, optional-work completion exclusion,
+  source-only and optional resume, ungraded response persistence, and cold offline
+  reading with app-added English. Existing writing/download/backup flows also pass.
+- Actual production-browser smoke confirmed saved core progress survives a
+  source-only resume, Original source keeps all 12 lesson-15 sections without
+  authored overlays, and Chinese classifiers remain visible when Meanings is off.
+- Desktop (1440px) and emulated phone (390px/320px) surfaces were inspected;
+  inspected pages have no horizontal overflow and view controls remain 44px tall.
+  Impeccable detector reports no findings in the changed reader/vocabulary files.
+- English aids were sampled for fidelity but are not independently validated
+  textbook translations. No licensed audio, source images, answer keys, or
+  transcription corrections were invented. Physical-device/Safari acceptance
+  and public deployment remain outside this verification.
 
 ## Remaining acceptance
 
