@@ -1,0 +1,1734 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l08",
+  "book_id": "dc2-ec1",
+  "lesson_number": 8,
+  "title": {
+    "zh": "今天几号",
+    "en": "What's the Date Today",
+    "pinyin": "Jīntiān jǐ hào"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 78,
+    "pdf_page_end": 90,
+    "printed_page_start": 75,
+    "printed_page_end": 87
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l08-s01",
+      "type": "phonetics",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音练习",
+        "en": "Part One Phonetics - Phonetic Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 78,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "audio": {
+          "track_indicator": "8-1",
+          "available": false,
+          "note": "Audio CD track 8-1"
+        },
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读辨音",
+            "items": [
+              "shàng kè (上课) — xià chē (下车) — bù hē (不喝)",
+              "bózi (脖子) — kělè (可乐) — zhùhè (祝贺)",
+              "zhōumò (周末) — guǎngbō (广播)"
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "听读辨调",
+            "items": [
+              "第一声+第一声: xīyī, xīngqī, yīshēng, jīntiān, xiāngjiāo, fēijī",
+              "第一声+第二声: Zhōngguó, shēnghuó, gōngyuán, tī qiú, jīnnián, huānyíng"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s02",
+      "type": "phonetics",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音知识",
+        "en": "Part One Phonetics - Phonetic Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 78,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "notes": [
+          {
+            "title_zh": "隔音符号",
+            "title_en": "The syllable-dividing mark",
+            "explanation_zh": "以 a、o、e 开头的音节，连接在其他音节后边的时候，如果音节的界限发生混淆，要使用隔音符号 “'” 隔开。如 dì'èr (第二)、Xī'ān (西安)、pí'ǎo (皮袄)。",
+            "explanation_en": "When a syllable beginning with \"a\", \"o\" or \"e\" comes after another syllable and causes ambiguity, the syllable-dividing mark \"'\" is used to distinguish the syllables. For example, dì'èr (第二), Xī'ān (西安), pí'ǎo (皮袄)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一生词",
+        "en": "Part Two Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 79,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-3",
+        "entries": [
+          {
+            "id": "dc2-ec1-l08-v001",
+            "item_number": 1,
+            "hanzi": "今天",
+            "pinyin": "jīntiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "this day, today"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v002",
+            "item_number": 2,
+            "hanzi": "月",
+            "pinyin": "yuè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "month"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v003",
+            "item_number": 3,
+            "hanzi": "日",
+            "pinyin": "rì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "day"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v004",
+            "item_number": 4,
+            "hanzi": "星期",
+            "pinyin": "xīngqī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "week"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v005",
+            "item_number": null,
+            "hanzi": "星期一",
+            "pinyin": "xīngqīyī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Monday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v006",
+            "item_number": null,
+            "hanzi": "星期二",
+            "pinyin": "xīngqī'èr",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Tuesday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v007",
+            "item_number": null,
+            "hanzi": "星期三",
+            "pinyin": "xīngqīsān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Wednesday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v008",
+            "item_number": null,
+            "hanzi": "星期四",
+            "pinyin": "xīngqīsì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Thursday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v009",
+            "item_number": null,
+            "hanzi": "星期五",
+            "pinyin": "xīngqīwǔ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Friday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v010",
+            "item_number": null,
+            "hanzi": "星期六",
+            "pinyin": "xīngqīliù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Saturday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v011",
+            "item_number": null,
+            "hanzi": "星期日/天",
+            "pinyin": "xīngqīrì/tiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "Sunday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v012",
+            "item_number": 5,
+            "hanzi": "的",
+            "pinyin": "de",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used after an attributive word or phrase of"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v013",
+            "item_number": 6,
+            "hanzi": "生日",
+            "pinyin": "shēngrì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "birthday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v014",
+            "item_number": 7,
+            "hanzi": "下课",
+            "pinyin": "xià kè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "finish class, class is over"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v015",
+            "item_number": 8,
+            "hanzi": "以后",
+            "pinyin": "yǐhòu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "after, afterwards, later"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v016",
+            "item_number": 9,
+            "hanzi": "准备",
+            "pinyin": "zhǔnbèi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "intend, plan"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v017",
+            "item_number": 10,
+            "hanzi": "请",
+            "pinyin": "qǐng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "invite"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v018",
+            "item_number": 11,
+            "hanzi": "吃",
+            "pinyin": "chī",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "eat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v019",
+            "item_number": 12,
+            "hanzi": "饭",
+            "pinyin": "fàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "meal, cooked rice or other cereals"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 79,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一",
+        "en": "Part Two Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "8-4",
+        "lines": [
+          {
+            "id": "dc2-ec1-l08-t001",
+            "hanzi": "今天九月二十八日，星期二，是林娜的生日。下课以后，同学们准备一起请她吃饭。",
+            "pinyin": "Jīntiān jiǔ yuè èrshíbā rì, xīngqī'èr, shì Línnà de shēngrì. Xià kè yǐhòu, tóngxuémen zhǔnbèi yìqǐ qǐng tā chī fàn.",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l08-q01",
+            "number": 1,
+            "question_zh": "林娜的生日是几号？",
+            "question_pinyin": "Línnà de shēngrì shì jǐ hào?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-q02",
+            "number": 2,
+            "question_zh": "林娜的同学下课以后准备做什么？",
+            "question_pinyin": "Línnà de tóngxué xià kè yǐhòu zhǔnbèi zuò shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二生词",
+        "en": "Part Two Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-5",
+        "entries": [
+          {
+            "id": "dc2-ec1-l08-v020",
+            "item_number": 1,
+            "hanzi": "对",
+            "pinyin": "duì",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "right, correct, true"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v021",
+            "item_number": 2,
+            "hanzi": "号",
+            "pinyin": "hào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "(used mostly after numerals) ordinal number"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v022",
+            "item_number": 3,
+            "hanzi": "怎么样",
+            "pinyin": "zěnmeyàng",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "how about"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二",
+        "en": "Part Two Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "8-6",
+        "lines": [
+          {
+            "id": "dc2-ec1-l08-t002",
+            "speaker": "马丁",
+            "hanzi": "林娜，今天是你的生日，对吗？",
+            "pinyin": "Línnà, jīntiān shì nǐ de shēngrì, duì ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t003",
+            "speaker": "林娜",
+            "hanzi": "我的生日？今天几号？",
+            "pinyin": "Wǒ de shēngrì? Jīntiān jǐ hào?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t004",
+            "speaker": "马丁",
+            "hanzi": "今天九月二十八号。",
+            "pinyin": "Jīntiān jiǔ yuè èrshíbā hào.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t005",
+            "speaker": "林娜",
+            "hanzi": "对，对，今天是我的生日。",
+            "pinyin": "Duì, duì, jīntiān shì wǒ de shēngrì.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t006",
+            "speaker": "马丁",
+            "hanzi": "我们请你吃饭，怎么样？",
+            "pinyin": "Wǒmen qǐng nǐ chī fàn, zěnmeyàng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t007",
+            "speaker": "林娜",
+            "hanzi": "太好了！谢谢你们！",
+            "pinyin": "Tài hǎo le! Xièxie nǐmen!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l08-q03",
+            "number": 1,
+            "question_zh": "今天是林娜的生日吗？",
+            "question_pinyin": "Jīntiān shì Línnà de shēngrì ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-q04",
+            "number": 2,
+            "question_zh": "林娜知道今天是她的生日吗？",
+            "question_pinyin": "Línnà zhīdào jīntiān shì tā de shēngrì ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 80,
+              "printed_page": 77
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s07",
+      "type": "vocabulary",
+      "order": 7,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三生词与专名",
+        "en": "Part Two Texts - Text 3 Vocabulary and Proper Names"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 81,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-7",
+        "entries": [
+          {
+            "id": "dc2-ec1-l08-v023",
+            "item_number": 1,
+            "hanzi": "祝",
+            "pinyin": "zhù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "express good wishes, wish"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v024",
+            "item_number": 2,
+            "hanzi": "快乐",
+            "pinyin": "kuàilè",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "happy, joyful"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v025",
+            "item_number": 3,
+            "hanzi": "礼物",
+            "pinyin": "lǐwù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gift, present"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v026",
+            "item_number": 4,
+            "hanzi": "本",
+            "pinyin": "běn",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for books, dictionaries, magazines, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v027",
+            "item_number": 5,
+            "hanzi": "书",
+            "pinyin": "shū",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "book"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v028",
+            "item_number": 6,
+            "hanzi": "支",
+            "pinyin": "zhī",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for long, slender and inflexible objects"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v029",
+            "item_number": 7,
+            "hanzi": "笔",
+            "pinyin": "bǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "pen, pencil, writing brush"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v030",
+            "item_number": 8,
+            "hanzi": "啊",
+            "pinyin": "a",
+            "part_of_speech": [
+              "int."
+            ],
+            "definitions": {
+              "en": "expressing agreement or compliance"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v031",
+            "item_number": 9,
+            "hanzi": "时间",
+            "pinyin": "shíjiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "time, (the duration of) time, (a point in) time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v032",
+            "item_number": 10,
+            "hanzi": "没问题",
+            "pinyin": "méi wèntí",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "no problem"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v033",
+            "item_number": null,
+            "hanzi": "没(有)",
+            "pinyin": "méi (yǒu)",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "not have, be without"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v034",
+            "item_number": null,
+            "hanzi": "问题",
+            "pinyin": "wèntí",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "question, problem"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v035",
+            "item_number": 1,
+            "hanzi": "中文",
+            "pinyin": "Zhōngwén",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Chinese (written) language"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 81,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s08",
+      "type": "text",
+      "order": 8,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三",
+        "en": "Part Two Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "8-8",
+        "lines": [
+          {
+            "id": "dc2-ec1-l08-t008",
+            "speaker": "马丁",
+            "hanzi": "林娜，祝你生日快乐！这是我们的礼物。",
+            "pinyin": "Línnà, zhù nǐ shēngrì kuàilè! Zhè shì wǒmen de lǐwù.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t009",
+            "speaker": "林娜",
+            "hanzi": "谢谢。是什么礼物？",
+            "pinyin": "Xièxie. Shì shénme lǐwù?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t010",
+            "speaker": "马丁",
+            "hanzi": "一本中文书和一支笔。",
+            "pinyin": "Yì běn Zhōngwén shū hé yì zhī bǐ.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t011",
+            "speaker": "崔浩",
+            "hanzi": "十月十号是我的生日，你们都去我家，怎么样？",
+            "pinyin": "Shí yuè shí hào shì wǒ de shēngrì, nǐmen dōu qù wǒ jiā, zěnmeyàng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t012",
+            "speaker": "马丁",
+            "hanzi": "好啊！十月十号星期几？",
+            "pinyin": "Hǎo a! Shí yuè shí hào xīngqī jǐ?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t013",
+            "speaker": "崔浩",
+            "hanzi": "星期日。",
+            "pinyin": "Xīngqīrì.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-t014",
+            "speaker": "林娜",
+            "hanzi": "有时间，没问题。",
+            "pinyin": "Yǒu shíjiān, méi wèntí.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l08-q05",
+            "number": 1,
+            "question_zh": "林娜的同学送林娜什么礼物？",
+            "question_pinyin": "Línnà de tóngxué sòng Línnà shénme lǐwù?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-q06",
+            "number": 2,
+            "question_zh": "谁的生日是十月十号？",
+            "question_pinyin": "Shéi de shēngrì shì shí yuè shí hào?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-q07",
+            "number": 3,
+            "question_zh": "十月十号星期几？",
+            "question_pinyin": "Shí yuè shí hào xīngqī jǐ?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 82,
+              "printed_page": 79
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s09",
+      "type": "grammar",
+      "order": 9,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l08-g01",
+            "topic_zh": "今天九月二十八日 (名词谓语句)",
+            "topic_en": "Sentence with a noun predicate",
+            "explanation_zh": "名词短语、数词短语直接做谓语。否定用 “不是”。"
+          },
+          {
+            "id": "dc2-ec1-l08-g02",
+            "topic_zh": "汉语日期表达法",
+            "topic_en": "Chinese date expressions",
+            "explanation_zh": "年 -> 月 -> 日(号) -> 星期。"
+          },
+          {
+            "id": "dc2-ec1-l08-g03",
+            "topic_zh": "……，对吗？",
+            "topic_en": "Verification question with 对吗",
+            "explanation_zh": "用来向对方证实已经有的看法。"
+          },
+          {
+            "id": "dc2-ec1-l08-g04",
+            "topic_zh": "怎么样 (1)",
+            "topic_en": "\"怎么样\" for seeking opinion",
+            "explanation_zh": "征求别人的意见。"
+          },
+          {
+            "id": "dc2-ec1-l08-g05",
+            "topic_zh": "定语 (1) 和 “的”",
+            "topic_en": "Attributives (1) and \"的\"",
+            "explanation_zh": "表示所属关系的定语，后面常常用 “的”。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 85,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-9",
+        "entries": [
+          {
+            "id": "dc2-ec1-l08-v036",
+            "hanzi": "明天",
+            "pinyin": "míngtiān",
+            "definitions": {
+              "en": "tomorrow"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v037",
+            "hanzi": "后天",
+            "pinyin": "hòutiān",
+            "definitions": {
+              "en": "the day after tomorrow"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v038",
+            "hanzi": "昨天",
+            "pinyin": "zuótiān",
+            "definitions": {
+              "en": "yesterday"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v039",
+            "hanzi": "前天",
+            "pinyin": "qiántiān",
+            "definitions": {
+              "en": "the day before yesterday"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v040",
+            "hanzi": "报纸",
+            "pinyin": "bàozhǐ",
+            "definitions": {
+              "en": "newspaper"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v041",
+            "hanzi": "杂志",
+            "pinyin": "zázhì",
+            "definitions": {
+              "en": "magazine"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l08-v042",
+            "hanzi": "衣服",
+            "pinyin": "yīfu",
+            "definitions": {
+              "en": "clothes"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 85,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s11",
+      "type": "classroom_activity",
+      "order": 11,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activities"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 85,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "drills": [
+          {
+            "title_zh": "同学互相问答：你的生日是几月几号？",
+            "prompt": "你的生日是几月几号？"
+          },
+          {
+            "title_zh": "把同学们的西放在一起，然后随机拿出某件东西作问答练习：这是谁的……？",
+            "prompt": "这是谁的……？ 这是……的。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 86,
+        "printed_page": 83
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "熟读下面的词语，并写出拼音",
+            "exercise_type": "drills",
+            "items": [
+              "快乐",
+              "礼物",
+              "星期日",
+              "下课",
+              "生日",
+              "一支笔",
+              "以后",
+              "时间",
+              "没问题"
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "选择合适的量词填空",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "说出日期",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "看图说话，并写下来",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "完成对话",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "把下面的词语整理成句子",
+            "exercise_type": "sentence_rearrangement",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 7,
+            "prompt_zh": "把下面的句子改写成疑问句",
+            "exercise_type": "rewriting",
+            "answer": null,
+            "answer_status": "not_provided"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s13",
+      "type": "character_writing",
+      "order": 13,
+      "title": {
+        "zh": "第三部分 学写汉字",
+        "en": "Part Three Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 89,
+        "printed_page": 86
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "strokes": [
+          {
+            "stroke_shape": "㇇",
+            "name_zh": "横撇",
+            "name_pinyin": "héngpiě",
+            "example_characters": [
+              "又 yòu again"
+            ]
+          },
+          {
+            "stroke_shape": "㇋",
+            "name_zh": "横折折撇",
+            "name_pinyin": "héngzhézhépiě",
+            "example_characters": [
+              "运",
+              "这",
+              "道"
+            ]
+          },
+          {
+            "stroke_shape": "ㄣ",
+            "name_zh": "竖折撇",
+            "name_pinyin": "shùzhépiě",
+            "example_characters": [
+              "专 zhuān special"
+            ]
+          }
+        ],
+        "character_structures": [
+          {
+            "type_en": "fully-enclosed",
+            "type_zh": "全包围结构",
+            "examples": [
+              "四"
+            ]
+          },
+          {
+            "type_en": "semi-enclosed",
+            "type_zh": "半包围结构",
+            "examples": [
+              "医",
+              "边",
+              "问"
+            ]
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "又"
+          },
+          {
+            "character": "运"
+          },
+          {
+            "character": "这"
+          },
+          {
+            "character": "道"
+          },
+          {
+            "character": "边"
+          },
+          {
+            "character": "专"
+          },
+          {
+            "character": "医"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-s14",
+      "type": "other",
+      "order": 14,
+      "title": {
+        "zh": "课堂用语",
+        "en": "Classroom Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 90,
+        "printed_page": 87
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-12",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "你昨天怎么没来上课？",
+            "pinyin": "Nǐ zuótiān zěnme méi lái shàng kè?",
+            "english": "Why were you absent from class yesterday?",
+            "id": "dc2-ec1-l08-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "我期中考试没考好 / 不及格。",
+            "pinyin": "Wǒ qīzhōng kǎoshì méi kǎohǎo / bù jígé.",
+            "english": "I didn't do well in / pass the mid-term exam.",
+            "id": "dc2-ec1-l08-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-app-lp01",
+  "book_id": "dc2-ec1",
+  "appendix_type": "summary_of_language_points",
+  "title": {
+    "zh": "语言点小结 (一) —— 疑问句",
+    "en": "Summary of Language Points (I) — Interrogative Sentences",
+    "pinyin": "Yǔyándiǎn Xiǎojié (Yī) — Yíwènjù"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 174,
+    "pdf_page_end": 174,
+    "printed_page_start": 171,
+    "printed_page_end": 171
+  },
+  "completeness": "partial",
+  "verification": {
+    "status": "human_verified",
+    "source_origin": "textbook",
+    "issues": [
+      "Only page 171 (PDF page 174) is included in this source PDF scan. Further summary points or appendices present in the printed book are omitted from this volume."
+    ]
+  },
+  "content": {
+    "topic_zh": "疑问句",
+    "topic_en": "Interrogative Sentences",
+    "points": [
+      {
+        "number": 1,
+        "title_zh": "用 “吗” 的疑问句",
+        "title_en": "Interrogative sentences with \"吗\"",
+        "examples": [
+          {
+            "zh": "你忙吗？",
+            "pinyin": "Nǐ máng ma?"
+          },
+          {
+            "zh": "你会开车吗？",
+            "pinyin": "Nǐ huì kāi chē ma?"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title_zh": "用疑问代词（谁、什么、哪儿、哪、怎么、怎么样、多少、几）的疑问句",
+        "title_en": "Interrogative sentences with interrogative pronouns (谁, 什么, 哪儿, 哪, 怎么, 怎么样, 多少, 几)",
+        "examples": [
+          {
+            "zh": "这是谁的手机？",
+            "pinyin": "Zhè shì shéi de shǒujī?"
+          },
+          {
+            "zh": "你怎么买了这么多水果？",
+            "pinyin": "Nǐ zěnme mǎi le zhème duō shuǐguǒ?"
+          },
+          {
+            "zh": "香蕉多少钱一斤？",
+            "pinyin": "Xiāngjiāo duōshao qián yì jīn?"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title_zh": "用肯定形式加否定形式的正反疑问句",
+        "title_en": "Affirmative-negative questions",
+        "examples": [
+          {
+            "zh": "你忙不忙？",
+            "pinyin": "Nǐ máng bu máng?"
+          },
+          {
+            "zh": "你去不去超市？",
+            "pinyin": "Nǐ qù bu qù chāoshì?"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title_zh": "用 “还是” 的选择疑问句",
+        "title_en": "Alternative questions with \"还是\"",
+        "examples": [
+          {
+            "zh": "你是老师还是学生？",
+            "pinyin": "Nǐ shì lǎoshī háishi xuésheng?"
+          },
+          {
+            "zh": "你今天去还是明天去？",
+            "pinyin": "Nǐ jīntiān qù háishi míngtiān qù?"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title_zh": "用 “呢” 的省略疑问句",
+        "title_en": "Elliptical interrogative sentences with \"呢\"",
+        "examples": [
+          {
+            "zh": "我是泰国人，你呢？",
+            "pinyin": "Wǒ shì Tàiguó rén, nǐ ne?"
+          },
+          {
+            "zh": "我们班没有日本人，你们班呢？",
+            "pinyin": "Wǒmen bān méiyǒu Rìběn rén, nǐmen bān ne?"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title_zh": "用 “对吗” 提问的疑问句",
+        "title_en": "Interrogative sentences with \"对吗\"",
+        "examples": [
+          {
+            "zh": "今天是你的生日，对吗？",
+            "pinyin": "Jīntiān shì nǐ de shēngrì, duì ma?"
+          },
+          {
+            "zh": "你喜欢喝咖啡，对吗？",
+            "pinyin": "Nǐ xǐhuan hē kāfēi, duì ma?"
+          }
+        ]
+      }
+    ]
+  }
+}

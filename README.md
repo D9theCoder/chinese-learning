@@ -1,0 +1,205 @@
+# Chinese Textbook Verified JSON Corpus
+
+Source-faithful, validated, multi-file JSON corpus extracted from:
+**《发展汉语（第二版）初级综合（I）》**  
+*Developing Chinese (2nd Edition) Elementary Comprehensive Course 1*  
+Published by Beijing Language and Culture University Press.
+
+---
+
+## 1. Corpus Architecture & Design Principles
+
+This repository provides a verified, structured, multi-file JSON representation of Chinese textbook lessons for consumption by:
+1. **Interactive Chinese Learning Applications:** Web or mobile frontends rendering structured lessons, phonetics drills, vocabulary cards, dialogues, grammar explanations, character stroke order, and interactive exercises.
+2. **Hermes Agent & LLM Integrations:** Deterministic, low-latency, tool-based retrieval of specific lessons, vocabulary, grammar points, or exercises without injecting the entire textbook into context windows.
+
+### Core Architectural Decisions
+- **Deterministic Indexes over Vector Databases / RAG:** No vector embeddings, similarity search, or vector databases are used. Content retrieval is deterministic and indexed by exact IDs, Hanzi, pinyin, or grammar topic keys.
+- **Canonical vs. Generated Data Separation:** All lesson files in `books/dc2-ec1/lessons/` and appendices in `books/dc2-ec1/appendices/` are canonical and source-authoritative. All files in `generated/` (`vocabulary-index.json`, `grammar-index.json`, `sentence-index.json`) are programmatically derived and reproducible.
+- **Stable ID Scheme:** Every entity carries a globally unique stable identifier:
+  - Lessons: `dc2-ec1-l01` .. `dc2-ec1-l15`
+  - Sections: `dc2-ec1-lXX-sYY`
+  - Vocabulary: `dc2-ec1-lXX-vZZZ`
+  - Dialogue Turns / Sentences: `dc2-ec1-lXX-tZZZ`
+  - Grammar Points: `dc2-ec1-lXX-gZZZ`
+  - Exercises: `dc2-ec1-lXX-exZZ`
+  - Classroom Expressions: `dc2-ec1-lXX-expZZ`
+- **Source Fidelity:** No silent modernizations, paraphrases, translations, or missing content insertions. Unanswered exercise items have `answer: null` with `answer_status: "not_provided"`.
+- **Unicode NFC Normalization:** All Chinese characters and pinyin diacritics are normalized to Unicode Form C (NFC).
+
+---
+
+## 2. Source Provenance & Coverage Boundaries
+
+- **Source File:** `pdf-developing-chinese-2nd-edition-elementary-comprehensive-course-z-library_compress_261010145400.pdf`
+- **Source SHA256:** `82fe4dc0a94481de7e58d1f880c68d2895c233afa752722502fbaebcf18abede`
+- **Physical Page Count:** 174 pages (scanned image raster; 0 pages of embedded digital text layer).
+- **Page Number Invariant:** Printed page 1 corresponds to PDF page 4. Across the entire volume (PDF pages 4–174), the relation is:
+  $$\text{printed\_page} = \text{pdf\_page} - 3$$
+- **Available Lessons:** Lessons 1 through 15 (PDF pages 4–173, printed pages 1–170).
+- **Available Appendices:** Summary of Language Points (I) — Interrogative Sentences (PDF page 174, printed page 171). Marked as **`partial`** because the scanned PDF volume terminates at page 174.
+- **Explicit Scope Exclusions:** Lessons 16 through 30, Summaries II–IV, the final vocabulary index, and the China map are **omitted from this PDF file**. No placeholder or guessed files are created for absent lessons.
+
+---
+
+## 3. Repository Layout
+
+```text
+chinese-corpus/
+├── README.md
+├── manifest.json
+├── books/
+│   └── dc2-ec1/
+│       ├── book.json
+│       ├── lessons/
+│       │   ├── l01.json
+│       │   ├── l02.json
+│       │   ├── ...
+│       │   └── l15.json
+│       ├── appendices/
+│       │   └── language-points-01-partial.json
+│       └── assets/
+│           ├── illustrations/
+│           └── character-writing/
+├── schemas/
+│   ├── manifest.schema.json
+│   ├── book.schema.json
+│   ├── lesson.schema.json
+│   ├── appendix.schema.json
+│   └── common.schema.json
+├── scripts/
+│   ├── inspect_source.py
+│   ├── build_indexes.py
+│   ├── validate_corpus.py
+│   └── corpus_lookup.py
+├── generated/
+│   ├── vocabulary-index.json
+│   ├── grammar-index.json
+│   └── sentence-index.json
+├── tests/
+│   └── test_lookup.py
+└── reports/
+    ├── page-inventory.json
+    ├── extraction-audit.md
+    └── validation-report.json
+```
+
+---
+
+## 4. Data Contract and Section Schemas
+
+Every lesson (`books/dc2-ec1/lessons/lXX.json`) implements a strict schema validated by `schemas/lesson.schema.json`:
+
+```json
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l04",
+  "book_id": "dc2-ec1",
+  "lesson_number": 4,
+  "title": { "zh": "你学习法语吗", "en": "Do You Study French", "pinyin": "Nǐ xuéxí Fǎyǔ ma" },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 30,
+    "pdf_page_end": 41,
+    "printed_page_start": 27,
+    "printed_page_end": 38
+  },
+  "extraction": { "status": "completed", "method": "manual_transcription_from_rendered_page_images", "extracted_date": "2026-10-10" },
+  "sections": []
+}
+```
+
+### Supported Section Types
+| Section Type | Content Model |
+| :--- | :--- |
+| `phonetics` | Discriminated phonetic drills, tone sandhi tables, spelling rules, audio track references |
+| `vocabulary` | Ordered list of vocabulary entries: `hanzi`, `pinyin`, `part_of_speech`, `definitions`, `group` (`main`/`supplementary`/`proper_name`), exact page source |
+| `text` | `subtype` (`passage` or `dialogue`), line/turn array with optional printed speaker, pinyin, and comprehension questions (`Wèntí`) |
+| `grammar` | Numbered rules, formulas (e.g. $S+V+O$, $S+Adv+V+O$), syntactic tables, and analyzed examples |
+| `exercise` | Subtype (`fill_in_the_blank`, `matching`, `rewriting`, `table_completion`, `dialogue_completion`, `speaking`, `drills`), options, blanks, and unprovided answer provenance |
+| `character_writing`| Basic stroke taxonomy, stroke order rules with example character diagrams, target practice characters |
+| `classroom_activity` | Group drills, substitution drills, roleplay prompts, sample dialog models |
+| `other` | Classroom expressions (`Classroom Expressions` / `Daily Expressions`) with audio track markers |
+| `summary` | Consolidations such as appendix summaries of language points |
+
+---
+
+## 5. Retrieval Integration Contract (Hermes & Web Frontends)
+
+The corpus provides a Python module and CLI in `scripts/corpus_lookup.py` that implements fast, targeted lookups without parsing the entire corpus:
+
+### Python API
+```python
+from corpus_lookup import (
+    get_lesson,
+    get_section,
+    lookup_vocabulary,
+    search_grammar,
+    search_sentences,
+    get_exercise
+)
+
+# 1. Retrieve a full lesson
+lesson = get_lesson("dc2-ec1", 4)
+
+# 2. Retrieve a specific section
+section = get_section("dc2-ec1-l04-s03")
+
+# 3. Fast vocabulary lookup by Hanzi (with optional lesson filter)
+vocab_items = lookup_vocabulary("学习", lesson_number=4)
+
+# 4. Search grammar points by keyword or grammatical formula
+grammar_points = search_grammar("S+V+O")
+
+# 5. Search dialogue sentences and examples
+sentences = search_sentences("法国留学生")
+
+# 6. Retrieve a specific exercise without loading full lesson
+exercise = get_exercise("dc2-ec1-l04-ex02")
+```
+
+### Command Line Interface (CLI)
+```bash
+# Look up a lesson
+python3 chinese-corpus/scripts/corpus_lookup.py lesson --book dc2-ec1 --number 4
+
+# Look up vocabulary
+python3 chinese-corpus/scripts/corpus_lookup.py vocab 学习 --lesson 4
+
+# Search grammar
+python3 chinese-corpus/scripts/corpus_lookup.py grammar "S+V+O"
+
+# Search sentences
+python3 chinese-corpus/scripts/corpus_lookup.py sentence "法国"
+```
+
+---
+
+## 6. How to Validate Corpus & Rebuild Indexes
+
+### Step 1: Rebuild Derived Search Indexes
+To regenerate `generated/vocabulary-index.json`, `generated/grammar-index.json`, and `generated/sentence-index.json` from the canonical lesson files:
+```bash
+python3 chinese-corpus/scripts/build_indexes.py
+```
+
+### Step 2: Run Full Corpus Validator
+To validate all JSON files against Draft-07 schemas, verify global ID uniqueness, verify page boundaries against `reports/page-inventory.json`, and check index referential integrity:
+```bash
+python3 chinese-corpus/scripts/validate_corpus.py
+```
+Outputs `reports/validation-report.json` with comprehensive summary statistics.
+
+### Step 3: Run Test Suite
+To run automated unit tests verifying the retrieval operations:
+```bash
+python3 chinese-corpus/tests/test_lookup.py
+```
+
+---
+
+## 7. Copyright and Publishing Restrictions
+
+- **Source Copyright:** The underlying textual content, pedagogical structure, and character writing diagrams are copyright © Beijing Language and Culture University Press.
+- **Licensing Status:** Marked as `unverified` in `books/dc2-ec1/book.json`.
+- **Usage Policy:** This corpus is structured strictly for non-commercial educational research, internal linguistic analysis, and local agent assistance. Public distribution of the proprietary textbook content without authorization is prohibited.

@@ -1,0 +1,4576 @@
+{
+  "status": "pass",
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "total_files_checked": 21,
+    "schemas_validated": 5,
+    "lessons_count": 15,
+    "appendices_count": 1,
+    "total_vocabulary_items": 501,
+    "total_grammar_points": 54,
+    "total_sentences": 223,
+    "verification_counts": {
+      "human_verified": 201,
+      "machine_checked": 0,
+      "needs_review": 0,
+      "unreviewed": 0
+    }
+  },
+  "id_registry": {
+    "dc2-ec1": {
+      "type": "book",
+      "file": "books/dc2-ec1/book.json"
+    },
+    "dc2-ec1-l01": {
+      "type": "lesson",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s01": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s02": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s03": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v001": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v002": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v003": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v004": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s04": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t001": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t002": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s05": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v005": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v006": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v007": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s06": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t003": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t004": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s07": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v008": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v009": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v010": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v011": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v012": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s08": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t005": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t006": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t007": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t008": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-t009": {
+      "type": "text_line",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s09": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-g01": {
+      "type": "grammar_point",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s10": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v013": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-v014": {
+      "type": "vocabulary",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s11": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s12": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-ex01": {
+      "type": "exercise",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s13": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-s14": {
+      "type": "section",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-exp01": {
+      "type": "expression",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l01-exp02": {
+      "type": "expression",
+      "file": "l01.json"
+    },
+    "dc2-ec1-l02": {
+      "type": "lesson",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s01": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s02": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s03": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v001": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v002": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s04": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t001": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t002": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s05": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v003": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v004": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v005": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v006": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v007": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v008": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v009": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v010": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v011": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v012": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s06": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t003": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t004": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t005": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t006": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t007": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s07": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v013": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v014": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v015": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s08": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t008": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t009": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-t010": {
+      "type": "text_line",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s09": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-g01": {
+      "type": "grammar_point",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s10": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v016": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v017": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v018": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v019": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v020": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v021": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v022": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v023": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v024": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v025": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v026": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v027": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v028": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-v029": {
+      "type": "vocabulary",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s11": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s12": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-ex01": {
+      "type": "exercise",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-ex02": {
+      "type": "exercise",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-ex03": {
+      "type": "exercise",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-ex04": {
+      "type": "exercise",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s13": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-s14": {
+      "type": "section",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-exp01": {
+      "type": "expression",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l02-exp02": {
+      "type": "expression",
+      "file": "l02.json"
+    },
+    "dc2-ec1-l03": {
+      "type": "lesson",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s01": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s02": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s03": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v001": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v002": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v003": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v004": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v005": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v006": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v007": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v008": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v009": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v010": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v011": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v012": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s04": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t001": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t002": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t003": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t004": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s05": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v013": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v014": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v015": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s06": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t005": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t006": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t007": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t008": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t009": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s07": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v016": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v017": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v018": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s08": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t010": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t011": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-t012": {
+      "type": "text_line",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s09": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-g01": {
+      "type": "grammar_point",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s10": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v019": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v020": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v021": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v022": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v023": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v024": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v025": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v026": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v027": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-v028": {
+      "type": "vocabulary",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s11": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s12": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-ex01": {
+      "type": "exercise",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-ex02": {
+      "type": "exercise",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-ex03": {
+      "type": "exercise",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-ex04": {
+      "type": "exercise",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s13": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-s14": {
+      "type": "section",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-exp01": {
+      "type": "expression",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l03-exp02": {
+      "type": "expression",
+      "file": "l03.json"
+    },
+    "dc2-ec1-l04": {
+      "type": "lesson",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s01": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s02": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s03": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v001": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v002": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v003": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v004": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v005": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v006": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v007": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v008": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v009": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v010": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v011": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s04": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t001": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t002": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t003": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q01": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q02": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q03": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q04": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s05": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v012": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v013": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v014": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v015": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v016": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v017": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s06": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t004": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t005": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t006": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t007": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t008": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t009": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t010": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t011": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t012": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q05": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q06": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q07": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s07": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v018": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v019": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s08": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t013": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t014": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t015": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t016": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t017": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-t018": {
+      "type": "text_line",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q08": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-q09": {
+      "type": "comprehension_question",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s09": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-g01": {
+      "type": "grammar_point",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge01": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge02": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge03": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-g02": {
+      "type": "grammar_point",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge04": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge05": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ge06": {
+      "type": "grammar_example",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s10": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-g03": {
+      "type": "grammar_point",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s11": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v020": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v021": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v022": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v023": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-v024": {
+      "type": "vocabulary",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s12": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s13": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex01": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex02": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex03": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex04": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex05": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex06": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex07": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-ex08": {
+      "type": "exercise",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s14": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-s15": {
+      "type": "section",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-exp01": {
+      "type": "expression",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l04-exp02": {
+      "type": "expression",
+      "file": "l04.json"
+    },
+    "dc2-ec1-l05": {
+      "type": "lesson",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s01": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s02": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s03": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v001": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v002": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v003": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v004": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v005": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v006": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v007": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v008": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v009": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v010": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s04": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t001": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q01": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q02": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q03": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s05": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v011": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v012": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v013": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v014": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v015": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s06": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t002": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t003": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t004": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t005": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t006": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t007": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q04": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q05": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q06": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s07": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v016": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v017": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v018": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v019": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v020": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v021": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v022": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s08": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t008": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t009": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t010": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t011": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t012": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t013": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t014": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-t015": {
+      "type": "text_line",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q07": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-q08": {
+      "type": "comprehension_question",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s09": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-g01": {
+      "type": "grammar_point",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-g02": {
+      "type": "grammar_point",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-g03": {
+      "type": "grammar_point",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-g04": {
+      "type": "grammar_point",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-g05": {
+      "type": "grammar_point",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s10": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v023": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v024": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v025": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v026": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v027": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v028": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-v029": {
+      "type": "vocabulary",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s11": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s12": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s13": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-s14": {
+      "type": "section",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-exp01": {
+      "type": "expression",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-exp02": {
+      "type": "expression",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l06": {
+      "type": "lesson",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s01": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s02": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s03": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v001": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v002": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v003": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v004": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v005": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v006": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v007": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v008": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v009": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v010": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v011": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v012": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v013": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v014": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s04": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t001": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t002": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q01": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q02": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q03": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s05": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v015": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v016": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v017": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v018": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v019": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v020": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v021": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v022": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s06": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t003": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t004": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t005": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t006": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t007": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t008": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t009": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t010": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t011": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q04": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q05": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s07": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v023": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v024": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v025": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v026": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v027": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s08": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t012": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t013": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t014": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t015": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t016": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-t017": {
+      "type": "text_line",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q06": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q07": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-q08": {
+      "type": "comprehension_question",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s09": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-g01": {
+      "type": "grammar_point",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-g02": {
+      "type": "grammar_point",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-g03": {
+      "type": "grammar_point",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-g04": {
+      "type": "grammar_point",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s10": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v028": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v029": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v030": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v031": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v032": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v033": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v034": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v035": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v036": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-v037": {
+      "type": "vocabulary",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s11": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s12": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s13": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-s14": {
+      "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-exp01": {
+      "type": "expression",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-exp02": {
+      "type": "expression",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l07": {
+      "type": "lesson",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s01": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s02": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s03": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v001": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v002": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v003": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v004": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v005": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v006": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v007": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v008": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v009": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v010": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v011": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v012": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v013": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v014": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v015": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s04": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t001": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q01": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q02": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q03": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s05": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v016": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v017": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v018": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v019": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v020": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v021": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v022": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v023": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v024": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v025": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s06": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t002": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t003": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t004": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t005": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t006": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q04": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q05": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q06": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s07": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v026": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v027": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v028": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v029": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v030": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v031": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v032": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v033": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v034": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v035": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s08": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t007": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t008": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t009": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t010": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t011": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t012": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t013": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-t014": {
+      "type": "text_line",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q07": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-q08": {
+      "type": "comprehension_question",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s09": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-g01": {
+      "type": "grammar_point",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-g02": {
+      "type": "grammar_point",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-g03": {
+      "type": "grammar_point",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-g04": {
+      "type": "grammar_point",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-g05": {
+      "type": "grammar_point",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s10": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v036": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v037": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v038": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v039": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v040": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v041": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v042": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-v043": {
+      "type": "vocabulary",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s11": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s12": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s13": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-s14": {
+      "type": "section",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-exp01": {
+      "type": "expression",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-exp02": {
+      "type": "expression",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l08": {
+      "type": "lesson",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s01": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s02": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s03": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v001": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v002": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v003": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v004": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v005": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v006": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v007": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v008": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v009": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v010": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v011": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v012": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v013": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v014": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v015": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v016": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v017": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v018": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v019": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s04": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t001": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q01": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q02": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s05": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v020": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v021": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v022": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s06": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t002": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t003": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t004": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t005": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t006": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t007": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q03": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q04": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s07": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v023": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v024": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v025": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v026": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v027": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v028": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v029": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v030": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v031": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v032": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v033": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v034": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v035": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s08": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t008": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t009": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t010": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t011": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t012": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t013": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-t014": {
+      "type": "text_line",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q05": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q06": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-q07": {
+      "type": "comprehension_question",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s09": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-g01": {
+      "type": "grammar_point",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-g02": {
+      "type": "grammar_point",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-g03": {
+      "type": "grammar_point",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-g04": {
+      "type": "grammar_point",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-g05": {
+      "type": "grammar_point",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s10": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v036": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v037": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v038": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v039": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v040": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v041": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-v042": {
+      "type": "vocabulary",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s11": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s12": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s13": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-s14": {
+      "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-exp01": {
+      "type": "expression",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-exp02": {
+      "type": "expression",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l09": {
+      "type": "lesson",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s01": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s02": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s03": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v001": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v002": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v003": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v004": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v005": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v006": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v007": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v008": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v009": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v010": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v011": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v012": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v013": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v014": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v015": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v016": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v017": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v018": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s04": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t001": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q01": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q02": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q03": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q04": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s05": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v019": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v020": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v021": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v022": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v023": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v024": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v025": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s06": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t002": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t003": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t004": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t005": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t006": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t007": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t008": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t009": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t010": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t011": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q05": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q06": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q07": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s07": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v026": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v027": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v028": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v029": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v030": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v031": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s08": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t012": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t013": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t014": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t015": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t016": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t017": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t018": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-t019": {
+      "type": "text_line",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q08": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-q09": {
+      "type": "comprehension_question",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s09": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-g01": {
+      "type": "grammar_point",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-g02": {
+      "type": "grammar_point",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-g03": {
+      "type": "grammar_point",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-g04": {
+      "type": "grammar_point",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s10": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v032": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v033": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v034": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v035": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v036": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-v037": {
+      "type": "vocabulary",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s11": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s12": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s13": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-s14": {
+      "type": "section",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-exp01": {
+      "type": "expression",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-exp02": {
+      "type": "expression",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l10": {
+      "type": "lesson",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s01": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s02": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v001": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v002": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v003": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v004": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v005": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v006": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v007": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v008": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v009": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v010": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v011": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v012": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v013": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v014": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v015": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v016": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s03": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t001": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s04": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v017": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v018": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v019": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v020": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s05": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t002": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t003": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t004": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t005": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t006": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t007": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t008": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t009": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s06": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v021": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v022": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v023": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v024": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v025": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v026": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v027": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v028": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v029": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s07": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t010": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t011": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t012": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t013": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-t014": {
+      "type": "text_line",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s08": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-g01": {
+      "type": "grammar_point",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-g02": {
+      "type": "grammar_point",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-g03": {
+      "type": "grammar_point",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-g04": {
+      "type": "grammar_point",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s09": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v030": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v031": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v032": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v033": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v034": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-v035": {
+      "type": "vocabulary",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s10": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s11": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s12": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-s13": {
+      "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-exp01": {
+      "type": "expression",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-exp02": {
+      "type": "expression",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l11": {
+      "type": "lesson",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s01": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v001": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v002": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v003": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v004": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v005": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v006": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v007": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v008": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v009": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v010": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v011": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v012": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v013": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v014": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v015": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v016": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v017": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v018": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v019": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s02": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t001": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q01": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q02": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q03": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s03": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v020": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v021": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v022": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v023": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v024": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s04": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t002": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t003": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t004": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t005": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t006": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t007": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t008": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q04": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q05": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q06": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s05": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v025": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v026": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v027": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v028": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v029": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v030": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v031": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v032": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v033": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v034": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v035": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v036": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v037": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s06": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t009": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t010": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t011": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t012": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t013": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t014": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-t015": {
+      "type": "text_line",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q07": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-q08": {
+      "type": "comprehension_question",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s07": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-g01": {
+      "type": "grammar_point",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-g02": {
+      "type": "grammar_point",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-g03": {
+      "type": "grammar_point",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-g04": {
+      "type": "grammar_point",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-g05": {
+      "type": "grammar_point",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s08": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v038": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v039": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v040": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-v041": {
+      "type": "vocabulary",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s09": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s10": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s11": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-s12": {
+      "type": "section",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-exp01": {
+      "type": "expression",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-exp02": {
+      "type": "expression",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l12": {
+      "type": "lesson",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s01": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v001": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v002": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v003": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v004": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v005": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v006": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v007": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v008": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v009": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v010": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v011": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v012": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v013": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v014": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s02": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t001": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q01": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q02": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s03": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v015": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v016": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v017": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v018": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v019": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v020": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v021": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v022": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v023": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v024": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v025": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v026": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s04": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t002": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t003": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t004": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t005": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t006": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t007": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t008": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t009": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q03": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q04": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s05": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v027": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v028": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v029": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v030": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v031": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v032": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s06": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t010": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t011": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t012": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t013": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t014": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t015": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t016": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t017": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-t018": {
+      "type": "text_line",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q05": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-q06": {
+      "type": "comprehension_question",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s07": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-g01": {
+      "type": "grammar_point",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-g02": {
+      "type": "grammar_point",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-g03": {
+      "type": "grammar_point",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s08": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v033": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v034": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v035": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v036": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v037": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-v038": {
+      "type": "vocabulary",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s09": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s10": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s11": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-s12": {
+      "type": "section",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-exp01": {
+      "type": "expression",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-exp02": {
+      "type": "expression",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l13": {
+      "type": "lesson",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s01": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v001": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v002": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v003": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v004": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v005": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v006": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v007": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v008": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v009": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v010": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v011": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v012": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v013": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v014": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v015": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s02": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t001": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-q01": {
+      "type": "comprehension_question",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-q02": {
+      "type": "comprehension_question",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s03": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v016": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v017": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v018": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v019": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v020": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v021": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v022": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v023": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s04": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t002": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t003": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t004": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t005": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t006": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t007": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t008": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t009": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t010": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-q03": {
+      "type": "comprehension_question",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-q04": {
+      "type": "comprehension_question",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s05": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v024": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v025": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v026": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v027": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v028": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v029": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v030": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s06": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t011": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t012": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t013": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t014": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-t015": {
+      "type": "text_line",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-q05": {
+      "type": "comprehension_question",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s07": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-g01": {
+      "type": "grammar_point",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-g02": {
+      "type": "grammar_point",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-g03": {
+      "type": "grammar_point",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-g04": {
+      "type": "grammar_point",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s08": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v031": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v032": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v033": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v034": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v035": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-v036": {
+      "type": "vocabulary",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s09": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s10": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s11": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-s12": {
+      "type": "section",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-exp01": {
+      "type": "expression",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-exp02": {
+      "type": "expression",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l14": {
+      "type": "lesson",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s01": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v001": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v002": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v003": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v004": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v005": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v006": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v007": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v008": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v009": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v010": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v011": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v012": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v013": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v014": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v015": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v016": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s02": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t001": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q01": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q02": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q03": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s03": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v017": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v018": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v019": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v020": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v021": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v022": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v023": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v024": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v025": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s04": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t002": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t003": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t004": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t005": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q04": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q05": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s05": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v026": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v027": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v028": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v029": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v030": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v031": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v032": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v033": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v034": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s06": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t006": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t007": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t008": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t009": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t010": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-t011": {
+      "type": "text_line",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q06": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-q07": {
+      "type": "comprehension_question",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s07": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-g01": {
+      "type": "grammar_point",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-g02": {
+      "type": "grammar_point",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-g03": {
+      "type": "grammar_point",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-g04": {
+      "type": "grammar_point",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-g05": {
+      "type": "grammar_point",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s08": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v035": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-v036": {
+      "type": "vocabulary",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s09": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s10": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s11": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-s12": {
+      "type": "section",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-exp01": {
+      "type": "expression",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-exp02": {
+      "type": "expression",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l15": {
+      "type": "lesson",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s01": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v001": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v002": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v003": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v004": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v005": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v006": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v007": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v008": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v009": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v010": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v011": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s02": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t001": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q01": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q02": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s03": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v012": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v013": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v014": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v015": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v016": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v017": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v018": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v019": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s04": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t002": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t003": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t004": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t005": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t006": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t007": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q03": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q04": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s05": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v020": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v021": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v022": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v023": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v024": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v025": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v026": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v027": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v028": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v029": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v030": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s06": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t008": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t009": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t010": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t011": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t012": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t013": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t014": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t015": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-t016": {
+      "type": "text_line",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q05": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-q06": {
+      "type": "comprehension_question",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s07": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-g01": {
+      "type": "grammar_point",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-g02": {
+      "type": "grammar_point",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-g03": {
+      "type": "grammar_point",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-g04": {
+      "type": "grammar_point",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s08": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v031": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-v032": {
+      "type": "vocabulary",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s09": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s10": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s11": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-s12": {
+      "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-exp01": {
+      "type": "expression",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-exp02": {
+      "type": "expression",
+      "file": "l15.json"
+    },
+    "dc2-ec1-app-lp01": {
+      "type": "appendix",
+      "file": "language-points-01-partial.json"
+    }
+  },
+  "missing_assets_noted": [
+    {
+      "lesson": "dc2-ec1-l01",
+      "section": "dc2-ec1-l01-s01",
+      "type": "audio",
+      "track": "1-1"
+    },
+    {
+      "lesson": "dc2-ec1-l02",
+      "section": "dc2-ec1-l02-s01",
+      "type": "audio",
+      "track": "2-1"
+    },
+    {
+      "lesson": "dc2-ec1-l03",
+      "section": "dc2-ec1-l03-s01",
+      "type": "audio",
+      "track": "3-1"
+    },
+    {
+      "lesson": "dc2-ec1-l04",
+      "section": "dc2-ec1-l04-s01",
+      "type": "audio",
+      "track": "4-1"
+    },
+    {
+      "lesson": "dc2-ec1-l05",
+      "section": "dc2-ec1-l05-s01",
+      "type": "audio",
+      "track": "5-1"
+    },
+    {
+      "lesson": "dc2-ec1-l06",
+      "section": "dc2-ec1-l06-s01",
+      "type": "audio",
+      "track": "6-1"
+    },
+    {
+      "lesson": "dc2-ec1-l07",
+      "section": "dc2-ec1-l07-s01",
+      "type": "audio",
+      "track": "7-1"
+    },
+    {
+      "lesson": "dc2-ec1-l08",
+      "section": "dc2-ec1-l08-s01",
+      "type": "audio",
+      "track": "8-1"
+    },
+    {
+      "lesson": "dc2-ec1-l09",
+      "section": "dc2-ec1-l09-s01",
+      "type": "audio",
+      "track": "9-1"
+    },
+    {
+      "lesson": "dc2-ec1-l10",
+      "section": "dc2-ec1-l10-s01",
+      "type": "audio",
+      "track": "10-1"
+    }
+  ]
+}

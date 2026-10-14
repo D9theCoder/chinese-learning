@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1",
+  "title": {
+    "zh": "发展汉语（第二版）初级综合（I）",
+    "en": "Developing Chinese (2nd Edition) Elementary Comprehensive Course 1",
+    "pinyin": "Fāzhǎn Hànyǔ (Dì-èr Bǎn) Chūjí Zōnghé (I)"
+  },
+  "edition": "2nd Edition",
+  "course_name": "Elementary Comprehensive Course 1",
+  "source_pdf": {
+    "filename": "pdf-developing-chinese-2nd-edition-elementary-comprehensive-course-z-library_compress_261010145400.pdf",
+    "physical_page_count": 174,
+    "sha256": "82fe4dc0a94481de7e58d1f880c68d2895c233afa752722502fbaebcf18abede",
+    "has_embedded_text_layer": false
+  },
+  "physical_page_count": 174,
+  "languages": ["zh-Hans", "en"],
+  "printed_page_mapping": {
+    "formula": "printed_page = pdf_page - 3",
+    "first_printed_page_pdf": 4,
+    "last_printed_page_pdf": 174,
+    "front_matter_pages": [1, 2, 3]
+  },
+  "coverage_status": {
+    "total_planned_lessons_in_toc": 30,
+    "present_lessons_count": 15,
+    "present_lesson_ids": [
+      "dc2-ec1-l01",
+      "dc2-ec1-l02",
+      "dc2-ec1-l03",
+      "dc2-ec1-l04",
+      "dc2-ec1-l05",
+      "dc2-ec1-l06",
+      "dc2-ec1-l07",
+      "dc2-ec1-l08",
+      "dc2-ec1-l09",
+      "dc2-ec1-l10",
+      "dc2-ec1-l11",
+      "dc2-ec1-l12",
+      "dc2-ec1-l13",
+      "dc2-ec1-l14",
+      "dc2-ec1-l15"
+    ],
+    "notes": "PDF contains Lessons 1 through 15 (PDF pages 4-173, printed pages 1-170) plus the beginning of Summary of Language Points (I) on PDF page 174 (printed page 171). Lessons 16-30 and the remainder of the appendices are omitted from this source PDF volume."
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "id": "dc2-ec1-l01",
+      "file": "lessons/l01.json",
+      "title": { "zh": "你好", "en": "Hello" },
+      "pdf_page_start": 4,
+      "pdf_page_end": 11,
+      "printed_page_start": 1,
+      "printed_page_end": 8
+    },
+    {
+      "lesson_number": 2,
+      "id": "dc2-ec1-l02",
+      "file": "lessons/l02.json",
+      "title": { "zh": "你是哪国人", "en": "Which Country Are You from" },
+      "pdf_page_start": 12,
+      "pdf_page_end": 20,
+      "printed_page_start": 9,
+      "printed_page_end": 17
+    },
+    {
+      "lesson_number": 3,
+      "id": "dc2-ec1-l03",
+      "file": "lessons/l03.json",
+      "title": { "zh": "你叫什么名字", "en": "What's Your Name" },
+      "pdf_page_start": 21,
+      "pdf_page_end": 29,
+      "printed_page_start": 18,
+      "printed_page_end": 26
+    },
+    {
+      "lesson_number": 4,
+      "id": "dc2-ec1-l04",
+      "file": "lessons/l04.json",
+      "title": { "zh": "你学习法语吗", "en": "Do You Study French" },
+      "pdf_page_start": 30,
+      "pdf_page_end": 41,
+      "printed_page_start": 27,
+      "printed_page_end": 38
+    },
+    {
+      "lesson_number": 5,
+      "id": "dc2-ec1-l05",
+      "file": "lessons/l05.json",
+      "title": { "zh": "你家有几口人", "en": "How Many People Are There in Your Family" },
+      "pdf_page_start": 42,
+      "pdf_page_end": 52,
+      "printed_page_start": 39,
+      "printed_page_end": 49
+    },
+    {
+      "lesson_number": 6,
+      "id": "dc2-ec1-l06",
+      "file": "lessons/l06.json",
+      "title": { "zh": "香蕉多少钱一斤", "en": "How Much Is Half a Kilogram of Bananas" },
+      "pdf_page_start": 53,
+      "pdf_page_end": 64,
+      "printed_page_start": 50,
+      "printed_page_end": 61
+    },
+    {
+      "lesson_number": 7,
+      "id": "dc2-ec1-l07",
+      "file": "lessons/l07.json",
+      "title": { "zh": "中国银行在哪儿", "en": "Where Is the Bank of China" },
+      "pdf_page_start": 65,
+      "pdf_page_end": 77,
+      "printed_page_start": 62,
+      "printed_page_end": 74
+    },
+    {
+      "lesson_number": 8,
+      "id": "dc2-ec1-l08",
+      "file": "lessons/l08.json",
+      "title": { "zh": "今天几号", "en": "What's the Date Today" },
+      "pdf_page_start": 78,
+      "pdf_page_end": 90,
+      "printed_page_start": 75,
+      "printed_page_end": 87
+    },
+    {
+      "lesson_number": 9,
+      "id": "dc2-ec1-l09",
+      "file": "lessons/l09.json",
+      "title": { "zh": "你今天有什么安排", "en": "What's Your Plan for Today" },
+      "pdf_page_start": 91,
+      "pdf_page_end": 103,
+      "printed_page_start": 88,
+      "printed_page_end": 100
+    },
+    {
+      "lesson_number": 10,
+      "id": "dc2-ec1-l10",
+      "file": "lessons/l10.json",
+      "title": { "zh": "这个星期天你忙不忙", "en": "Are You Busy This Sunday" },
+      "pdf_page_start": 104,
+      "pdf_page_end": 115,
+      "printed_page_start": 101,
+      "printed_page_end": 112
+    },
+    {
+      "lesson_number": 11,
+      "id": "dc2-ec1-l11",
+      "file": "lessons/l11.json",
+      "title": { "zh": "我在学校食堂吃饭", "en": "I Eat at the School Canteen" },
+      "pdf_page_start": 116,
+      "pdf_page_end": 126,
+      "printed_page_start": 113,
+      "printed_page_end": 123
+    },
+    {
+      "lesson_number": 12,
+      "id": "dc2-ec1-l12",
+      "file": "lessons/l12.json",
+      "title": { "zh": "你要茶还是咖啡", "en": "What Would You Like, Tea or Coffee" },
+      "pdf_page_start": 127,
+      "pdf_page_end": 137,
+      "printed_page_start": 124,
+      "printed_page_end": 134
+    },
+    {
+      "lesson_number": 13,
+      "id": "dc2-ec1-l13",
+      "file": "lessons/l13.json",
+      "title": { "zh": "我已经搬家了", "en": "I Have Moved to a New Place" },
+      "pdf_page_start": 138,
+      "pdf_page_end": 148,
+      "printed_page_start": 135,
+      "printed_page_end": 145
+    },
+    {
+      "lesson_number": 14,
+      "id": "dc2-ec1-l14",
+      "file": "lessons/l14.json",
+      "title": { "zh": "我买了一件毛衣", "en": "I Bought a Sweater" },
+      "pdf_page_start": 149,
+      "pdf_page_end": 160,
+      "printed_page_start": 146,
+      "printed_page_end": 157
+    },
+    {
+      "lesson_number": 15,
+      "id": "dc2-ec1-l15",
+      "file": "lessons/l15.json",
+      "title": { "zh": "大学生可以打工吗", "en": "Can College Students Have Part-time Jobs" },
+      "pdf_page_start": 161,
+      "pdf_page_end": 173,
+      "printed_page_start": 158,
+      "printed_page_end": 170
+    }
+  ],
+  "appendices": [
+    {
+      "id": "dc2-ec1-app-lp01",
+      "file": "appendices/language-points-01-partial.json",
+      "title": "语言点小结 (一) —— 疑问句 Summary of Language Points (I) — Interrogative Sentences",
+      "pdf_page_start": 174,
+      "pdf_page_end": 174,
+      "printed_page_start": 171,
+      "printed_page_end": 171,
+      "completeness": "partial"
+    }
+  ],
+  "copyright_licensing": {
+    "status": "unverified",
+    "notice": "Content extracted from published educational textbook 'Developing Chinese (2nd Edition) Elementary Comprehensive Course 1'. Rights remain with Beijing Language and Culture University Press. Unauthorized commercial distribution or publication is strictly prohibited.",
+    "commercial_use_permitted": false,
+    "distribution_policy": "Internal research and educational demonstration only."
+  }
+}

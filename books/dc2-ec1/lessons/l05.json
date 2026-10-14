@@ -1,0 +1,1664 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l05",
+  "book_id": "dc2-ec1",
+  "lesson_number": 5,
+  "title": {
+    "zh": "你家有几口人",
+    "en": "How Many People Are There in Your Family",
+    "pinyin": "Nǐ jiā yǒu jǐ kǒu rén"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 42,
+    "pdf_page_end": 52,
+    "printed_page_start": 39,
+    "printed_page_end": 49
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l05-s01",
+      "type": "phonetics",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音练习",
+        "en": "Part One Phonetics - Phonetic Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 42,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "audio": {
+          "track_indicator": "5-1",
+          "available": false,
+          "note": "Audio CD track 5-1"
+        },
+        "exercises": [
+          {
+            "id": "dc2-ec1-l05-pe01",
+            "number": 1,
+            "prompt_zh": "听读下面的音节",
+            "prompt_en": "Listen and read the syllables.",
+            "track_indicator": "5-1",
+            "contrasts": [
+              {
+                "pair": "z — zh",
+                "words": [
+                  "zànzhù",
+                  "zuòzhě",
+                  "zōngzhǐ",
+                  "zhùzuò"
+                ]
+              },
+              {
+                "pair": "c — ch",
+                "words": [
+                  "cáichǎn",
+                  "cíchéng",
+                  "chācuò",
+                  "chǎocài"
+                ]
+              },
+              {
+                "pair": "s — sh",
+                "words": [
+                  "sùshè",
+                  "sìshí",
+                  "shānsè",
+                  "shōusuō"
+                ]
+              },
+              {
+                "pair": "l — r",
+                "words": [
+                  "rìlì",
+                  "rénlèi",
+                  "lěngrè",
+                  "lìrú"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dc2-ec1-l05-pe02",
+            "number": 2,
+            "prompt_zh": "朗读下面的词语",
+            "prompt_en": "Read the words and phrases aloud.",
+            "track_indicator": "5-2",
+            "words": [
+              [
+                "老师 lǎoshī",
+                "律师 lǜshī",
+                "职员 zhíyuán",
+                "都是 dōu shì"
+              ],
+              [
+                "留学生 liúxuéshēng",
+                "大学生 dàxuéshēng",
+                "几口人 jǐ kǒu rén",
+                "我们班 wǒmen bān"
+              ],
+              [
+                "你们家 nǐmen jiā",
+                "做什么 zuò shénme",
+                "多少个 duōshao ge"
+              ]
+            ]
+          },
+          {
+            "id": "dc2-ec1-l05-pe03",
+            "number": 3,
+            "prompt_zh": "读下面带轻声的词语",
+            "prompt_en": "Read the words with the neutral tone.",
+            "track_indicator": "5-3",
+            "words": [
+              [
+                "nǐmen",
+                "wǒmen",
+                "bàba",
+                "māma"
+              ],
+              [
+                "gēge",
+                "xuésheng",
+                "duōshao",
+                "shénme"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s02",
+      "type": "phonetics",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音知识",
+        "en": "Part One Phonetics - Phonetic Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 42,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "notes": [
+          {
+            "title_zh": "拼写规则 (2)",
+            "title_en": "Spelling rules (2)",
+            "explanation_zh": "以 i 开头的韵母自成音节时，除 “in” “ing” 前加 “y” 外，其他则是把 “i” 写做 “y”。以 “u” 开头的韵母自成音节时，“u” 写做 “w”。以 “ü” 开头的韵母自成音节时，“ü” 前面加 “y”，去掉 “ü” 上两点。",
+            "explanation_en": "When \"i\" starts a syllable, it is written as \"y\", except in \"in\" and \"ing\", where \"y\" is added at the beginning. When \"u\" starts a syllable, it is written as \"w\". When \"ü\" starts a syllable, \"y\" is added in front of it and \"ü\" is written as \"u\".",
+            "mappings": [
+              {
+                "type": "i-series",
+                "pairs": [
+                  [
+                    "ia",
+                    "ya"
+                  ],
+                  [
+                    "ian",
+                    "yan"
+                  ],
+                  [
+                    "iang",
+                    "yang"
+                  ],
+                  [
+                    "iao",
+                    "yao"
+                  ],
+                  [
+                    "iou",
+                    "you"
+                  ],
+                  [
+                    "iong",
+                    "yong"
+                  ],
+                  [
+                    "ie",
+                    "ye"
+                  ],
+                  [
+                    "in",
+                    "yin"
+                  ],
+                  [
+                    "ing",
+                    "ying"
+                  ]
+                ]
+              },
+              {
+                "type": "u-series",
+                "pairs": [
+                  [
+                    "ua",
+                    "wa"
+                  ],
+                  [
+                    "uai",
+                    "wai"
+                  ],
+                  [
+                    "uei",
+                    "wei"
+                  ],
+                  [
+                    "uan",
+                    "wan"
+                  ],
+                  [
+                    "uang",
+                    "wang"
+                  ],
+                  [
+                    "uen",
+                    "wen"
+                  ],
+                  [
+                    "uo",
+                    "wo"
+                  ]
+                ]
+              },
+              {
+                "type": "ü-series",
+                "pairs": [
+                  [
+                    "üe",
+                    "yue"
+                  ],
+                  [
+                    "ün",
+                    "yun"
+                  ],
+                  [
+                    "üan",
+                    "yuan"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一生词",
+        "en": "Part Two Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 43,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-4",
+        "entries": [
+          {
+            "id": "dc2-ec1-l05-v001",
+            "item_number": 1,
+            "hanzi": "家",
+            "pinyin": "jiā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "family, home"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v002",
+            "item_number": 2,
+            "hanzi": "有",
+            "pinyin": "yǒu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "have, possess, there be"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v003",
+            "item_number": 3,
+            "hanzi": "口",
+            "pinyin": "kǒu",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "a measure word"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v004",
+            "item_number": 4,
+            "hanzi": "爸爸",
+            "pinyin": "bàba",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "father, dad"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v005",
+            "item_number": 5,
+            "hanzi": "妈妈",
+            "pinyin": "māma",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mother, mom"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v006",
+            "item_number": 6,
+            "hanzi": "哥哥",
+            "pinyin": "gēge",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "elder brother"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v007",
+            "item_number": 7,
+            "hanzi": "和",
+            "pinyin": "hé",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "and"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v008",
+            "item_number": 8,
+            "hanzi": "职员",
+            "pinyin": "zhíyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "office worker, staff member"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v009",
+            "item_number": 9,
+            "hanzi": "都",
+            "pinyin": "dōu",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "all, both"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v010",
+            "item_number": 10,
+            "hanzi": "大学生",
+            "pinyin": "dàxuéshēng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "college or university student"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 43,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一",
+        "en": "Part Two Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "5-5",
+        "lines": [
+          {
+            "id": "dc2-ec1-l05-t001",
+            "hanzi": "我叫林娜，我是法国留学生。我家有四口人：爸爸、妈妈、哥哥和我。我爸爸是职员，我妈妈是老师，哥哥和我都是大学生。",
+            "pinyin": "Wǒ jiào Línnà, wǒ shì Fǎguó liúxuéshēng. Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ. Wǒ bàba shì zhíyuán, wǒ māma shì lǎoshī, gēge hé wǒ dōu shì dàxuéshēng.",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l05-q01",
+            "number": 1,
+            "question_zh": "林娜家有几口人？",
+            "question_pinyin": "Línnà jiā yǒu jǐ kǒu rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-q02",
+            "number": 2,
+            "question_zh": "林娜家有什么人？",
+            "question_pinyin": "Línnà jiā yǒu shénme rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-q03",
+            "number": 3,
+            "question_zh": "林娜的爸爸做什么工作？妈妈呢？",
+            "question_pinyin": "Línnà de bàba zuò shénme gōngzuò? Māma ne?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二生词",
+        "en": "Part Two Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-6",
+        "entries": [
+          {
+            "id": "dc2-ec1-l05-v011",
+            "item_number": 1,
+            "hanzi": "几",
+            "pinyin": "jǐ",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "how many"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v012",
+            "item_number": 2,
+            "hanzi": "做",
+            "pinyin": "zuò",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "do, engage in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v013",
+            "item_number": 3,
+            "hanzi": "工作",
+            "pinyin": "gōngzuò",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "job, work, task"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v014",
+            "item_number": 4,
+            "hanzi": "律师",
+            "pinyin": "lǜshī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "lawyer, attorney"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v015",
+            "item_number": 5,
+            "hanzi": "医生",
+            "pinyin": "yīshēng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "doctor, medical practitioner"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二",
+        "en": "Part Two Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "5-7",
+        "lines": [
+          {
+            "id": "dc2-ec1-l05-t002",
+            "speaker": "林娜",
+            "hanzi": "你家有几口人？",
+            "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t003",
+            "speaker": "朱云",
+            "hanzi": "我家有三口人。",
+            "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t004",
+            "speaker": "林娜",
+            "hanzi": "你家有什么人？",
+            "pinyin": "Nǐ jiā yǒu shénme rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t005",
+            "speaker": "朱云",
+            "hanzi": "我家有爸爸、妈妈和我。",
+            "pinyin": "Wǒ jiā yǒu bàba, māma hé wǒ.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t006",
+            "speaker": "林娜",
+            "hanzi": "你爸爸、妈妈做什么工作？",
+            "pinyin": "Nǐ bàba, māma zuò shénme gōngzuò?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t007",
+            "speaker": "朱云",
+            "hanzi": "我爸爸是律师，妈妈是医生。",
+            "pinyin": "Wǒ bàba shì lǜshī, māma shì yīshēng.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l05-q04",
+            "number": 1,
+            "question_zh": "朱云家有几口人？",
+            "question_pinyin": "Zhū Yún jiā yǒu jǐ kǒu rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-q05",
+            "number": 2,
+            "question_zh": "朱云家有什么人？",
+            "question_pinyin": "Zhū Yún jiā yǒu shénme rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-q06",
+            "number": 3,
+            "question_zh": "朱云的爸爸做什么工作？妈妈呢？",
+            "question_pinyin": "Zhū Yún de bàba zuò shénme gōngzuò? Māma ne?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 44,
+              "printed_page": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s07",
+      "type": "vocabulary",
+      "order": 7,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三生词",
+        "en": "Part Two Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-8",
+        "entries": [
+          {
+            "id": "dc2-ec1-l05-v016",
+            "item_number": 1,
+            "hanzi": "你们",
+            "pinyin": "nǐmen",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "you (plural)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v017",
+            "item_number": 2,
+            "hanzi": "班",
+            "pinyin": "bān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "class, group, team"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v018",
+            "item_number": 3,
+            "hanzi": "多少",
+            "pinyin": "duōshao",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "how much, how many"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v019",
+            "item_number": 4,
+            "hanzi": "个",
+            "pinyin": "gè",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used before nouns without a special classifier of their own"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v020",
+            "item_number": 5,
+            "hanzi": "学生",
+            "pinyin": "xuésheng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "student"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v021",
+            "item_number": 6,
+            "hanzi": "我们",
+            "pinyin": "wǒmen",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "we, us"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v022",
+            "item_number": 7,
+            "hanzi": "两",
+            "pinyin": "liǎng",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "two"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s08",
+      "type": "text",
+      "order": 8,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三",
+        "en": "Part Two Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "5-9",
+        "lines": [
+          {
+            "id": "dc2-ec1-l05-t008",
+            "speaker": "朱云",
+            "hanzi": "林娜，你们班有多少个学生？",
+            "pinyin": "Línnà, nǐmen bān yǒu duōshao ge xuésheng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t009",
+            "speaker": "林娜",
+            "hanzi": "十六个。",
+            "pinyin": "Shíliù ge.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t010",
+            "speaker": "朱云",
+            "hanzi": "你们班有几个法国人？",
+            "pinyin": "Nǐmen bān yǒu jǐ ge Fǎguó rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t011",
+            "speaker": "林娜",
+            "hanzi": "我们班有两个法国人。",
+            "pinyin": "Wǒmen bān yǒu liǎng ge Fǎguó rén.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t012",
+            "speaker": "朱云",
+            "hanzi": "你们班有韩国人吗？",
+            "pinyin": "Nǐmen bān yǒu Hánguó rén ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t013",
+            "speaker": "林娜",
+            "hanzi": "有。",
+            "pinyin": "Yǒu.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t014",
+            "speaker": "朱云",
+            "hanzi": "有几个韩国人？",
+            "pinyin": "Yǒu jǐ ge Hánguó rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-t015",
+            "speaker": "林娜",
+            "hanzi": "有四个韩国人。",
+            "pinyin": "Yǒu sì ge Hánguó rén.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 46,
+              "printed_page": 43
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l05-q07",
+            "number": 1,
+            "question_zh": "林娜的班有多少学生？",
+            "question_pinyin": "Línnà de bān yǒu duōshao xuésheng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-q08",
+            "number": 2,
+            "question_zh": "林娜的班有几个法国人？",
+            "question_pinyin": "Línnà de bān yǒu jǐ ge Fǎguó rén?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 45,
+              "printed_page": 42
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s09",
+      "type": "grammar",
+      "order": 9,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l05-g01",
+            "topic_zh": "我家有四口人。",
+            "topic_en": "Measure word \"口\"",
+            "explanation_zh": "“口”，量词，用于家庭人口数量。",
+            "explanation_en": "\"口\" here is a measure word used for the number of people in a family."
+          },
+          {
+            "id": "dc2-ec1-l05-g02",
+            "topic_zh": "你家有几口人？ / 你们班有多少个学生？",
+            "topic_en": "\"几\" and \"多少\"",
+            "explanation_zh": "“几” 和 “多少” 用来询问数量。“几” 一般用来询问十以下的数量，十以上的数量用 “多少” 来询问。",
+            "explanation_en": "\"几\" and \"多少\" are used to ask about a quantity or an amount. \"几\" is used when the number is expected to be less than 10, while \"多少\" is used if the expected number is above 10."
+          },
+          {
+            "id": "dc2-ec1-l05-g03",
+            "topic_zh": "我们班有两个法国人。",
+            "topic_en": "Measure word between numeral/demonstrative pronoun and noun",
+            "explanation_zh": "汉语中数词和名词之间，指示代词和名词之间一般都有量词。“个” 是最常用的量词。",
+            "explanation_en": "In modern Chinese, there is usually a measure word between a numeral and a noun or between a demonstrative pronoun and a noun. \"个\" is the most commonly used measure word."
+          },
+          {
+            "id": "dc2-ec1-l05-g04",
+            "topic_zh": "数字的表达 (1) 1~100称数法",
+            "topic_en": "Expressing numbers (1) Numbers 1-100",
+            "explanation_zh": "11-99 由十与一位数组合；100为一百 (yìbǎi)。",
+            "explanation_en": "Numbers 11-19 are shi + digit; multiples of 10 are digit + shi; 100 is yibai."
+          },
+          {
+            "id": "dc2-ec1-l05-g05",
+            "topic_zh": "“二” 和 “两”",
+            "topic_en": "\"二\" and \"两\"",
+            "explanation_zh": "数字 “2” 在使用中有时读做 “二”，有时读做 “两”。数数或者读数字时说 “二”，“两” 用在量词前边。例如：两口人，两个老师。",
+            "explanation_en": "The number \"2\" can be pronounced as \"二 (èr)\" or \"两 (liǎng)\". \"二\" is used when counting or reading a number, while \"两\" is used in front of a measure word."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 48,
+        "printed_page": 45
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-10",
+        "entries": [
+          {
+            "id": "dc2-ec1-l05-v023",
+            "hanzi": "姐姐",
+            "pinyin": "jiějie",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "elder sister"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v024",
+            "hanzi": "妹妹",
+            "pinyin": "mèimei",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "younger sister"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v025",
+            "hanzi": "弟弟",
+            "pinyin": "dìdi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "younger brother"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v026",
+            "hanzi": "工人",
+            "pinyin": "gōngrén",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "worker, labourer"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v027",
+            "hanzi": "农民",
+            "pinyin": "nóngmín",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "farmer, peasant"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v028",
+            "hanzi": "护士",
+            "pinyin": "hùshi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "nurse"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l05-v029",
+            "hanzi": "警察",
+            "pinyin": "jǐngchá",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "police, policeman, policewoman"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 48,
+              "printed_page": 45
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s11",
+      "type": "classroom_activity",
+      "order": 11,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activities"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 48,
+        "printed_page": 45
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activities": [
+          {
+            "number": 1,
+            "title_zh": "练习说数字",
+            "title_en": "Practice saying numbers.",
+            "instructions_en": "Prepare 10 cards numbered from 0 to 9. Work in pairs. One student chooses two cards at random, and the other student reads out the number combination."
+          },
+          {
+            "number": 2,
+            "title_zh": "分组练习会话：互相询问家庭情况",
+            "title_en": "Work in small groups. Ask about each other's families."
+          },
+          {
+            "number": 3,
+            "title_zh": "看图回答问题：他们做什么工作？",
+            "title_en": "Answer the question according to the pictures: What do they do?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 49,
+        "printed_page": 46
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "读出下列数字",
+            "prompt_en": "Read the following numbers aloud.",
+            "exercise_type": "drills",
+            "items": [
+              "9",
+              "11",
+              "40",
+              "22",
+              "35",
+              "47",
+              "56",
+              "69",
+              "71",
+              "88",
+              "90",
+              "46",
+              "100",
+              "12"
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "选词填空 (个 / 口)",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "用 “几” 和 “多少” 提问",
+            "prompt_en": "Make questions with \"几\" or \"多少\".",
+            "exercise_type": "rewriting",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "完成对话",
+            "prompt_en": "Complete the following dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "填写汉字，组词",
+            "prompt_en": "Fill in each blank with a character to make a word.",
+            "exercise_type": "drills",
+            "answer": null,
+            "answer_status": "not_provided"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s13",
+      "type": "character_writing",
+      "order": 13,
+      "title": {
+        "zh": "第三部分 学写汉字",
+        "en": "Part Three Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 51,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "strokes": [
+          {
+            "stroke_shape": "㇂",
+            "name_zh": "斜钩",
+            "name_pinyin": "xiégōu",
+            "example_characters": [
+              "我"
+            ]
+          },
+          {
+            "stroke_shape": "㇃",
+            "name_zh": "卧钩",
+            "name_pinyin": "wògōu",
+            "example_characters": [
+              "心 xīn heart"
+            ]
+          },
+          {
+            "stroke_shape": "𠃌",
+            "name_zh": "横折钩",
+            "name_pinyin": "héngzhégōu",
+            "example_characters": [
+              "问"
+            ]
+          },
+          {
+            "stroke_shape": "⺄",
+            "name_zh": "横折弯钩",
+            "name_pinyin": "héngzhéwāngōu",
+            "example_characters": [
+              "几"
+            ]
+          }
+        ],
+        "character_structures": [
+          {
+            "type_en": "Single-element",
+            "type_zh": "独体结构",
+            "examples": [
+              "生",
+              "不"
+            ]
+          },
+          {
+            "type_en": "品-shaped",
+            "type_zh": "品字形结构",
+            "examples": [
+              "品 pǐn article, goods"
+            ]
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "我"
+          },
+          {
+            "character": "心"
+          },
+          {
+            "character": "问"
+          },
+          {
+            "character": "几"
+          },
+          {
+            "character": "生"
+          },
+          {
+            "character": "不"
+          },
+          {
+            "character": "品"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-s14",
+      "type": "other",
+      "order": 14,
+      "title": {
+        "zh": "课堂用语",
+        "en": "Classroom Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 52,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-11",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "我明白了。",
+            "pinyin": "Wǒ míngbai le.",
+            "english": "I see / understand.",
+            "id": "dc2-ec1-l05-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "我不懂。",
+            "pinyin": "Wǒ bù dǒng.",
+            "english": "I don't understand.",
+            "id": "dc2-ec1-l05-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

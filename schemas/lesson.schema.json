@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://corpus.chinese-learning.org/schemas/lesson.schema.json",
+  "title": "LessonCorpus",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "book_id",
+    "lesson_number",
+    "title",
+    "source",
+    "extraction",
+    "sections"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+-l[0-9]{2}$" },
+    "book_id": { "type": "string" },
+    "lesson_number": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "title": {
+      "type": "object",
+      "required": ["zh"],
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" },
+        "pinyin": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_id", "pdf_page_start", "pdf_page_end", "printed_page_start", "printed_page_end"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "pdf_page_start": { "type": "integer", "minimum": 1, "maximum": 174 },
+        "pdf_page_end": { "type": "integer", "minimum": 1, "maximum": 174 },
+        "printed_page_start": { "type": "integer", "minimum": 1 },
+        "printed_page_end": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "extraction": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["completed", "in_progress", "verified"] },
+        "method": { "type": "string" },
+        "extracted_date": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/section"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "section": {
+      "type": "object",
+      "required": ["id", "type", "order", "source", "verification", "content"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "phonetics",
+            "vocabulary",
+            "text",
+            "grammar",
+            "exercise",
+            "character_writing",
+            "classroom_activity",
+            "summary",
+            "other"
+          ]
+        },
+        "order": { "type": "integer", "minimum": 1 },
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" },
+            "pinyin": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "required": ["source_id", "pdf_page"],
+          "properties": {
+            "source_id": { "type": "string" },
+            "pdf_page": { "type": "integer", "minimum": 1, "maximum": 174 },
+            "printed_page": { "type": ["integer", "null"] },
+            "bbox": { "type": "array", "items": { "type": "number" } }
+          },
+          "additionalProperties": false
+        },
+        "verification": {
+          "type": "object",
+          "required": ["status", "source_origin"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["unreviewed", "machine_checked", "needs_review", "human_verified"]
+            },
+            "source_origin": {
+              "type": "string",
+              "enum": ["textbook", "editorial", "generated"]
+            },
+            "issues": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "content": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,1778 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l06",
+  "book_id": "dc2-ec1",
+  "lesson_number": 6,
+  "title": {
+    "zh": "香蕉多少钱一斤",
+    "en": "How Much Is Half a Kilogram of Bananas",
+    "pinyin": "Xiāngjiāo duōshao qián yì jīn"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 53,
+    "pdf_page_end": 64,
+    "printed_page_start": 50,
+    "printed_page_end": 61
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l06-s01",
+      "type": "phonetics",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音练习",
+        "en": "Part One Phonetics - Phonetic Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 53,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "audio": {
+          "track_indicator": "6-1",
+          "available": false,
+          "note": "Audio CD track 6-1"
+        },
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读下面的音节",
+            "contrasts": [
+              {
+                "pair": "j — zh",
+                "words": [
+                  "jiǎnzhí",
+                  "zhǎngjià",
+                  "zhěngjié",
+                  "zhēnjiǔ"
+                ]
+              },
+              {
+                "pair": "q — ch",
+                "words": [
+                  "qiúchǎng",
+                  "qíchē",
+                  "cháoqì",
+                  "chúqù"
+                ]
+              },
+              {
+                "pair": "x — sh",
+                "words": [
+                  "xiāngshí",
+                  "xiǎoshòu",
+                  "xīnshǎng",
+                  "shàngxīn"
+                ]
+              },
+              {
+                "pair": "s — x",
+                "words": [
+                  "sànxīn",
+                  "sīxià",
+                  "suǒxiǎo",
+                  "xísú"
+                ]
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "听后选择正确的拼音",
+            "items": [
+              [
+                "(1) A. xiāngjiāo",
+                "B. xiāngjiào"
+              ],
+              [
+                "(2) A. píngguǒ",
+                "B. píngguó"
+              ],
+              [
+                "(3) A. xūyào",
+                "B. xūyáo"
+              ],
+              [
+                "(4) A. cídiǎn",
+                "B. cídiān"
+              ],
+              [
+                "(5) A. miǎnbǎo",
+                "B. miànbāo"
+              ],
+              [
+                "(6) A. yíngyèyuán",
+                "B. yíngyèyuán"
+              ],
+              [
+                "(7) A. zhè zhǒng",
+                "B. zhē zhǒng"
+              ],
+              [
+                "(8) A. nà zhǒng",
+                "B. nǎ zhǒng"
+              ]
+            ]
+          },
+          {
+            "number": 3,
+            "prompt_zh": "给下面的 “yi” 标上声调",
+            "items": [
+              "yi bēi kāfēi",
+              "yi bǎ shǒujī",
+              "yi ge lǎoshī",
+              "yi běn cídiǎn",
+              "yi tái diànnǎo",
+              "yi píng píjiǔ",
+              "yi jīn píngguǒ",
+              "yi zhāng guāngpán",
+              "yi jǐn cǎoméi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s02",
+      "type": "phonetics",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音知识",
+        "en": "Part One Phonetics - Phonetic Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 53,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "notes": [
+          {
+            "title_zh": "拼写规则 (3)",
+            "title_en": "Spelling rules (3)",
+            "explanation_zh": "ü 或者以 ü 开头的韵母跟 j、q、x 相拼的时候，省略 ü 上面的两点，写成 ju、qu、xu、jue、que、xue、juan、quan、xuan、jun、qun、xun。跟 n、l 相拼的时候，ü 上面的两点不能省略，写成 nǚ、lǚ、lüè、nüè。"
+          },
+          {
+            "title_zh": "“一” 的变调",
+            "title_en": "Tone sandhi of \"一\"",
+            "explanation_zh": "数词 “一” (yī) 本调是第一声。“一” 后边的音节是第一声、第二声、第三声时，“一” 读做 “yì”；“一” 后边的音节是第四声时，“一” 读做 “yí”。例如：一斤 yì jīn, 一台 yì tái, 一种 yì zhǒng, 一个 yí gè。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一生词",
+        "en": "Part Two Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 54,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-4",
+        "entries": [
+          {
+            "id": "dc2-ec1-l06-v001",
+            "item_number": 1,
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "part_of_speech": [
+              "aux."
+            ],
+            "definitions": {
+              "en": "want to, would like to, be going to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v002",
+            "item_number": 2,
+            "hanzi": "买",
+            "pinyin": "mǎi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "buy, purchase"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v003",
+            "item_number": 3,
+            "hanzi": "电子词典",
+            "pinyin": "diànzǐ cídiǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "electronic dictionary"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v004",
+            "item_number": null,
+            "hanzi": "电子",
+            "pinyin": "diànzǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "electron"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v005",
+            "item_number": null,
+            "hanzi": "词典",
+            "pinyin": "cídiǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "dictionary"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v006",
+            "item_number": 4,
+            "hanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "computer"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v007",
+            "item_number": 5,
+            "hanzi": "部",
+            "pinyin": "bù",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for books, films, machines, vehicles, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v008",
+            "item_number": 6,
+            "hanzi": "百",
+            "pinyin": "bǎi",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "hundred"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 54,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v009",
+            "item_number": 7,
+            "hanzi": "块",
+            "pinyin": "kuài",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "unit of money (equivalent to yuan)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v010",
+            "item_number": 8,
+            "hanzi": "钱",
+            "pinyin": "qián",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "money"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v011",
+            "item_number": 9,
+            "hanzi": "台",
+            "pinyin": "tái",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for certain machinery or apparatus"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v012",
+            "item_number": 10,
+            "hanzi": "千",
+            "pinyin": "qiān",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "thousand"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v013",
+            "item_number": 11,
+            "hanzi": "一共",
+            "pinyin": "yígòng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "altogether, in all"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v014",
+            "item_number": 12,
+            "hanzi": "需要",
+            "pinyin": "xūyào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "need"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一",
+        "en": "Part Two Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "6-5",
+        "lines": [
+          {
+            "id": "dc2-ec1-l06-t001",
+            "hanzi": "（马丁在商店买东西。 Martin is shopping in a store.）",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t002",
+            "hanzi": "马丁想买电子词典和电脑。一部电子词典七百八十块钱，一台电脑五千九百块钱，一共需要六千六百八十块钱。",
+            "pinyin": "Mǎdīng xiǎng mǎi diànzǐ cídiǎn hé diànnǎo. Yí bù diànzǐ cídiǎn qībǎi bāshí kuài qián, yì tái diànnǎo wǔqiān jiǔbǎi kuài qián, yígòng xūyào liùqiān liùbǎi bāshí kuài qián.",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l06-q01",
+            "number": 1,
+            "question_zh": "马丁想买什么？",
+            "question_pinyin": "Mǎdīng xiǎng mǎi shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-q02",
+            "number": 2,
+            "question_zh": "电子词典多少钱？",
+            "question_pinyin": "Diànzǐ cídiǎn duōshao qián?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-q03",
+            "number": 3,
+            "question_zh": "电脑多少钱？",
+            "question_pinyin": "Diànnǎo duōshao qián?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二生词",
+        "en": "Part Two Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-6",
+        "entries": [
+          {
+            "id": "dc2-ec1-l06-v015",
+            "item_number": 1,
+            "hanzi": "营业员",
+            "pinyin": "yíngyèyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "attendant, shop assistant"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v016",
+            "item_number": 2,
+            "hanzi": "要",
+            "pinyin": "yào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "want, need"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v017",
+            "item_number": 3,
+            "hanzi": "面包",
+            "pinyin": "miànbāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bread"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v018",
+            "item_number": 4,
+            "hanzi": "种",
+            "pinyin": "zhǒng",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "kind, sort, type, variety"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v019",
+            "item_number": 5,
+            "hanzi": "这",
+            "pinyin": "zhè",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "this"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v020",
+            "item_number": 6,
+            "hanzi": "谢谢",
+            "pinyin": "xièxie",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "thank, be grateful"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v021",
+            "item_number": 7,
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "you're welcome"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v022",
+            "item_number": null,
+            "hanzi": "客气",
+            "pinyin": "kèqi",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "polite, courteous"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 55,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二",
+        "en": "Part Two Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "6-7",
+        "lines": [
+          {
+            "id": "dc2-ec1-l06-t003",
+            "speaker": "营业员",
+            "hanzi": "你好！请问，你要什么？",
+            "pinyin": "Nǐ hǎo! Qǐngwèn, nǐ yào shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t004",
+            "speaker": "马丁",
+            "hanzi": "我要一个面包。",
+            "pinyin": "Wǒ yào yí ge miànbāo.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t005",
+            "speaker": "营业员",
+            "hanzi": "你要哪种？",
+            "pinyin": "Nǐ yào nǎ zhǒng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t006",
+            "speaker": "马丁",
+            "hanzi": "我要这种，这种多少钱一个？",
+            "pinyin": "Wǒ yào zhè zhǒng, zhè zhǒng duōshao qián yí ge?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t007",
+            "speaker": "营业员",
+            "hanzi": "这种四块五一个。",
+            "pinyin": "Zhè zhǒng sì kuài wǔ yí ge.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t008",
+            "speaker": "马丁",
+            "hanzi": "我要两个。",
+            "pinyin": "Wǒ yào liǎng ge.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t009",
+            "speaker": "营业员",
+            "hanzi": "一共九块。",
+            "pinyin": "Yígòng jiǔ kuài.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t010",
+            "speaker": "马丁",
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t011",
+            "speaker": "营业员",
+            "hanzi": "不客气！",
+            "pinyin": "Bú kèqi!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l06-q04",
+            "number": 1,
+            "question_zh": "马丁买什么？",
+            "question_pinyin": "Mǎdīng mǎi shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-q05",
+            "number": 2,
+            "question_zh": "面包多少钱一个？",
+            "question_pinyin": "Miànbāo duōshao qián yí ge?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s07",
+      "type": "vocabulary",
+      "order": 7,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三生词",
+        "en": "Part Two Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-8",
+        "entries": [
+          {
+            "id": "dc2-ec1-l06-v023",
+            "item_number": 1,
+            "hanzi": "香蕉",
+            "pinyin": "xiāngjiāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "banana"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v024",
+            "item_number": 2,
+            "hanzi": "斤",
+            "pinyin": "jīn",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "unit of weight (= 1/2 kilogram)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v025",
+            "item_number": 3,
+            "hanzi": "苹果",
+            "pinyin": "píngguǒ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "apple"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 56,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v026",
+            "item_number": 4,
+            "hanzi": "再",
+            "pinyin": "zài",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "once more, again, one more time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v027",
+            "item_number": 5,
+            "hanzi": "毛",
+            "pinyin": "máo",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "a fractional money unit in China (= 1/10 yuan)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s08",
+      "type": "text",
+      "order": 8,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三",
+        "en": "Part Two Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "6-9",
+        "lines": [
+          {
+            "id": "dc2-ec1-l06-t012",
+            "speaker": "马丁",
+            "hanzi": "请问，香蕉多少钱一斤？",
+            "pinyin": "Qǐngwèn, xiāngjiāo duōshao qián yì jīn?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t013",
+            "speaker": "营业员",
+            "hanzi": "一块八一斤。",
+            "pinyin": "Yí kuài bā yì jīn.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t014",
+            "speaker": "马丁",
+            "hanzi": "苹果呢？",
+            "pinyin": "Píngguǒ ne?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t015",
+            "speaker": "营业员",
+            "hanzi": "三块五一斤。您买多少？",
+            "pinyin": "Sān kuài wǔ yì jīn. Nín mǎi duōshao?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t016",
+            "speaker": "马丁",
+            "hanzi": "我买四斤香蕉，再买三斤苹果。一共多少钱？",
+            "pinyin": "Wǒ mǎi sì jīn xiāngjiāo, zài mǎi sān jīn píngguǒ. Yígòng duōshao qián?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-t017",
+            "speaker": "营业员",
+            "hanzi": "一共十七块七（毛）。",
+            "pinyin": "Yígòng shíqī kuài qī (máo).",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l06-q06",
+            "number": 1,
+            "question_zh": "香蕉多少钱一斤？苹果呢？",
+            "question_pinyin": "Xiāngjiāo duōshao qián yì jīn? Píngguǒ ne?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-q07",
+            "number": 2,
+            "question_zh": "马丁想买几斤香蕉，几斤苹果？",
+            "question_pinyin": "Mǎdīng xiǎng mǎi jǐ jīn xiāngjiāo, jǐ jīn píngguǒ?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-q08",
+            "number": 3,
+            "question_zh": "香蕉和苹果一共多少钱？",
+            "question_pinyin": "Xiāngjiāo hé píngguǒ yígòng duōshao qián?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 57,
+              "printed_page": 54
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s09",
+      "type": "grammar",
+      "order": 9,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l06-g01",
+            "topic_zh": "马丁想买电子词典和电脑。",
+            "topic_en": "\"想\" (hope/plan)",
+            "explanation_zh": "“想” 表示希望、打算，用在其他动词前边。",
+            "explanation_en": "\"想\" indicates a hope or a plan and is used in front of a verb."
+          },
+          {
+            "id": "dc2-ec1-l06-g02",
+            "topic_zh": "数字的表达 (2) 100以上数字读法",
+            "topic_en": "Expressing numbers (2) Numbers above 100",
+            "explanation_zh": "100以上数字读法：101 一百零一，110 一百一十，202 二百零二，1000 一千，10000 一万。"
+          },
+          {
+            "id": "dc2-ec1-l06-g03",
+            "topic_zh": "人民币表示法",
+            "topic_en": "RMB, the Chinese currency",
+            "explanation_zh": "人民币有三个单位：元 (yuán)、角 (jiǎo)、分 (fēn)，口语中分别读做：块 (kuài)、毛 (máo)、分 (fēn)。"
+          },
+          {
+            "id": "dc2-ec1-l06-g04",
+            "topic_zh": "香蕉多少钱一斤？",
+            "topic_en": "Inquiring about prices",
+            "explanation_zh": "“……多少钱 + 一 + 量词”，这是买东西时问价钱的说法。其他问法还有：“一 + 量词……多少钱？”、“……怎么卖 (zěnme mài)？”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "补充词语 - 常用搭配量词",
+        "en": "Supplementary Vocabulary - Common Collocations with Measure Words"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 60,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "entries": [
+          {
+            "id": "dc2-ec1-l06-v028",
+            "hanzi": "书",
+            "pinyin": "shū",
+            "measure_words": [
+              "本"
+            ],
+            "definitions": {
+              "en": "book"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v029",
+            "hanzi": "手机",
+            "pinyin": "shǒujī",
+            "measure_words": [
+              "个",
+              "部"
+            ],
+            "definitions": {
+              "en": "cell phone"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v030",
+            "hanzi": "咖啡",
+            "pinyin": "kāfēi",
+            "measure_words": [
+              "杯"
+            ],
+            "definitions": {
+              "en": "coffee"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v031",
+            "hanzi": "牛奶",
+            "pinyin": "niúnǎi",
+            "measure_words": [
+              "袋",
+              "盒"
+            ],
+            "definitions": {
+              "en": "milk"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v032",
+            "hanzi": "啤酒",
+            "pinyin": "píjiǔ",
+            "measure_words": [
+              "瓶"
+            ],
+            "definitions": {
+              "en": "beer"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v033",
+            "hanzi": "矿泉水",
+            "pinyin": "kuàngquánshuǐ",
+            "measure_words": [
+              "瓶"
+            ],
+            "definitions": {
+              "en": "mineral water"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v034",
+            "hanzi": "可乐",
+            "pinyin": "kělè",
+            "measure_words": [
+              "瓶"
+            ],
+            "definitions": {
+              "en": "cola, coke"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v035",
+            "hanzi": "草莓",
+            "pinyin": "cǎoméi",
+            "measure_words": [
+              "斤",
+              "公斤"
+            ],
+            "definitions": {
+              "en": "strawberry"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v036",
+            "hanzi": "西瓜",
+            "pinyin": "xīguā",
+            "measure_words": [
+              "斤",
+              "公斤"
+            ],
+            "definitions": {
+              "en": "watermelon"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l06-v037",
+            "hanzi": "橘子",
+            "pinyin": "júzi",
+            "measure_words": [
+              "斤",
+              "公斤"
+            ],
+            "definitions": {
+              "en": "orange, tangerine"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 60,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s11",
+      "type": "classroom_activity",
+      "order": 11,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activity"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 60,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "drills": [
+          {
+            "title_zh": "问答练习",
+            "model_a": "苹果多少钱一斤？",
+            "model_b": "三块五一斤。"
+          },
+          {
+            "title_zh": "看图说价格",
+            "items": [
+              "咖啡 16元/杯",
+              "牛奶 3.5元/袋",
+              "啤酒 5.5元/瓶",
+              "矿泉水 1.2元/瓶",
+              "汉语书 30元/本",
+              "草莓 5.50元/斤",
+              "橘子 2.8元/斤",
+              "西瓜 1.5元/斤"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 61,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "读出下面的数字",
+            "exercise_type": "drills",
+            "items": [
+              "897",
+              "115",
+              "201",
+              "3012",
+              "2009",
+              "5879",
+              "25600",
+              "75023",
+              "56210"
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "读出下面的钱数",
+            "exercise_type": "drills",
+            "items": [
+              "50.20元",
+              "22.22元",
+              "0.78元",
+              "18303元",
+              "0.02元",
+              "116.26元",
+              "2001.20元",
+              "305.80元",
+              "252.61元"
+            ]
+          },
+          {
+            "number": 3,
+            "prompt_zh": "根据实际情况进行问答练习",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "完成对话",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "把下面的词语整理成句子",
+            "exercise_type": "sentence_rearrangement",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "到市场和商店去调查一下下面这些东西的价格，下次告诉大家",
+            "exercise_type": "other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s13",
+      "type": "character_writing",
+      "order": 13,
+      "title": {
+        "zh": "第三部分 学写汉字",
+        "en": "Part Three Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 63,
+        "printed_page": 60
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "strokes": [
+          {
+            "stroke_shape": "㇇",
+            "name_zh": "横撇弯钩",
+            "name_pinyin": "héngpiěwāngōu",
+            "example_characters": [
+              "部"
+            ]
+          },
+          {
+            "stroke_shape": "ㄋ",
+            "name_zh": "横折折折钩",
+            "name_pinyin": "héngzhézhézhégōu",
+            "example_characters": [
+              "奶 nǎi grandmother"
+            ]
+          },
+          {
+            "stroke_shape": "ㄣ",
+            "name_zh": "竖折折钩",
+            "name_pinyin": "shùzhézhégōu",
+            "example_characters": [
+              "马 mǎ horse"
+            ]
+          },
+          {
+            "stroke_shape": "⺄",
+            "name_zh": "横折斜钩",
+            "name_pinyin": "héngzhéxiégōu",
+            "example_characters": [
+              "风 fēng wind"
+            ]
+          }
+        ],
+        "character_structures": [
+          {
+            "type_en": "top-bottom",
+            "type_zh": "上下结构",
+            "examples": [
+              "爸",
+              "学"
+            ]
+          },
+          {
+            "type_en": "top-middle-bottom",
+            "type_zh": "上中下结构",
+            "examples": [
+              "意 yì meaning"
+            ]
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "部"
+          },
+          {
+            "character": "奶"
+          },
+          {
+            "character": "马"
+          },
+          {
+            "character": "风"
+          },
+          {
+            "character": "爸"
+          },
+          {
+            "character": "学"
+          },
+          {
+            "character": "意"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-s14",
+      "type": "other",
+      "order": 14,
+      "title": {
+        "zh": "课堂用语",
+        "en": "Classroom Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 64,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-11",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "现在听写。",
+            "pinyin": "Xiànzài tīngxiě.",
+            "english": "Now it's time for dictation.",
+            "id": "dc2-ec1-l06-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "现在做练习。",
+            "pinyin": "Xiànzài zuò liànxí.",
+            "english": "Now it's time for exercises.",
+            "id": "dc2-ec1-l06-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

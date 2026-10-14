@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l11",
+  "book_id": "dc2-ec1",
+  "lesson_number": 11,
+  "title": {
+    "zh": "我在学校食堂吃饭",
+    "en": "I Eat at the School Canteen",
+    "pinyin": "Wǒ zài xuéxiào shítáng chī fàn"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 116,
+    "pdf_page_end": 126,
+    "printed_page_start": 113,
+    "printed_page_end": 123
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l11-s01",
+      "type": "vocabulary",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一生词",
+        "en": "Part One Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 116,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "11-1",
+        "entries": [
+          {
+            "id": "dc2-ec1-l11-v001",
+            "item_number": 1,
+            "hanzi": "同屋",
+            "pinyin": "tóngwū",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "roommate"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v002",
+            "item_number": 2,
+            "hanzi": "在",
+            "pinyin": "zài",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "at, in, on (a place)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v003",
+            "item_number": 3,
+            "hanzi": "家",
+            "pinyin": "jiā",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for families or business establishments"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v004",
+            "item_number": 4,
+            "hanzi": "汽车",
+            "pinyin": "qìchē",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "motor vehicle, car, auto"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v005",
+            "item_number": 5,
+            "hanzi": "公司",
+            "pinyin": "gōngsī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "company, corporation"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v006",
+            "item_number": 6,
+            "hanzi": "工作",
+            "pinyin": "gōngzuò",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "work"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v007",
+            "item_number": 7,
+            "hanzi": "从……到……",
+            "pinyin": "cóng...dào...",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "from...to / till..."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v008",
+            "item_number": null,
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "from, since"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v009",
+            "item_number": null,
+            "hanzi": "到",
+            "pinyin": "dào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "up until, up to, by"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v010",
+            "item_number": 8,
+            "hanzi": "上班",
+            "pinyin": "shàng bān",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go to work, be on duty"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v011",
+            "item_number": 9,
+            "hanzi": "周末",
+            "pinyin": "zhōumò",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "weekend"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v012",
+            "item_number": 10,
+            "hanzi": "平时",
+            "pinyin": "píngshí",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "ordinary times, normal times"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v013",
+            "item_number": 11,
+            "hanzi": "学校",
+            "pinyin": "xuéxiào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "school, educational institution"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v014",
+            "item_number": 12,
+            "hanzi": "食堂",
+            "pinyin": "shítáng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "canteen, cafeteria"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v015",
+            "item_number": 13,
+            "hanzi": "……的时候",
+            "pinyin": "......de shíhou",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "when, while"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v016",
+            "item_number": null,
+            "hanzi": "时候",
+            "pinyin": "shíhou",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "(the duration of) time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v017",
+            "item_number": 14,
+            "hanzi": "做饭",
+            "pinyin": "zuò fàn",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "prepare a meal"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v018",
+            "item_number": 15,
+            "hanzi": "菜",
+            "pinyin": "cài",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "dish, course"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v019",
+            "item_number": 16,
+            "hanzi": "聊天儿",
+            "pinyin": "liáo tiānr",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "chat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 116,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s02",
+      "type": "text",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一",
+        "en": "Part One Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "11-2",
+        "lines": [
+          {
+            "id": "dc2-ec1-l11-t001",
+            "hanzi": "我的同屋是中国人，他在一家汽车公司工作。他每天都很忙，从早上八点到下午五点都在公司上班，有时候周末也去上班。平时我在学校食堂吃饭，他也不在家吃饭。休息的时候，我们在家做饭。我做韩国菜，他做中国菜，我们一起吃饭聊天儿。",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l11-q01",
+            "number": 1,
+            "question_zh": "“我” 同屋在哪儿工作？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-q02",
+            "number": 2,
+            "question_zh": "“我” 平时在哪儿吃饭？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-q03",
+            "number": 3,
+            "question_zh": "休息的时候，“我” 和同屋做什么？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二生词",
+        "en": "Part One Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "11-3",
+        "entries": [
+          {
+            "id": "dc2-ec1-l11-v020",
+            "item_number": 1,
+            "hanzi": "晚饭",
+            "pinyin": "wǎnfàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "supper, dinner"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v021",
+            "item_number": 2,
+            "hanzi": "手机",
+            "pinyin": "shǒujī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mobile phone, cell phone"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v022",
+            "item_number": 3,
+            "hanzi": "号码",
+            "pinyin": "hàomǎ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "number"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v023",
+            "item_number": 4,
+            "hanzi": "不用",
+            "pinyin": "búyòng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "need not, no need to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v024",
+            "item_number": null,
+            "hanzi": "用",
+            "pinyin": "yòng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "(mostly used in the negative) need, have to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 117,
+              "printed_page": 114
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二",
+        "en": "Part One Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "11-4",
+        "lines": [
+          {
+            "id": "dc2-ec1-l11-t002",
+            "speaker": "王朋",
+            "hanzi": "你好！请问你找谁？",
+            "pinyin": "Nǐ hǎo! Qǐngwèn nǐ zhǎo shéi?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t003",
+            "speaker": "山田",
+            "hanzi": "你好！我是崔浩的同学山田。崔浩在吗？",
+            "pinyin": "Nǐ hǎo! Wǒ shì Cuī Hào de tóngxué Shāntián. Cuī Hào zài ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t004",
+            "speaker": "王朋",
+            "hanzi": "他不在。现在他在朋友家吃晚饭。",
+            "pinyin": "Tā bú zài. Xiànzài tā zài péngyou jiā chī wǎnfàn.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t005",
+            "speaker": "山田",
+            "hanzi": "他的手机号码是多少，你知道吗？",
+            "pinyin": "Tā de shǒujī hàomǎ shì duōshao, nǐ zhīdào ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t006",
+            "speaker": "王朋",
+            "hanzi": "知道，号码是：13261231948。",
+            "pinyin": "Zhīdào, hàomǎ shì: yāo sān èr liù yāo èr sān yāo jiǔ sì bā.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t007",
+            "speaker": "山田",
+            "hanzi": "谢谢你！",
+            "pinyin": "Xièxie nǐ!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t008",
+            "speaker": "王朋",
+            "hanzi": "不用谢。",
+            "pinyin": "Búyòng xiè.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l11-q04",
+            "number": 1,
+            "question_zh": "崔浩在家吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-q05",
+            "number": 2,
+            "question_zh": "他在哪儿？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-q06",
+            "number": 3,
+            "question_zh": "他的手机号码是多少？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三生词",
+        "en": "Part One Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "11-5",
+        "entries": [
+          {
+            "id": "dc2-ec1-l11-v025",
+            "item_number": 1,
+            "hanzi": "干",
+            "pinyin": "gàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "do, work"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v026",
+            "item_number": 2,
+            "hanzi": "宿舍",
+            "pinyin": "sùshè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "dormitory"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v027",
+            "item_number": 3,
+            "hanzi": "画",
+            "pinyin": "huà",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "draw, paint"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v028",
+            "item_number": 4,
+            "hanzi": "画儿",
+            "pinyin": "huàr",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "drawing, painting, picture"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v029",
+            "item_number": 5,
+            "hanzi": "喜欢",
+            "pinyin": "xǐhuan",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "like, love, be fond of"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 118,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v030",
+            "item_number": 6,
+            "hanzi": "中国画",
+            "pinyin": "zhōngguóhuà",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "traditional Chinese painting"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v031",
+            "item_number": 7,
+            "hanzi": "一般",
+            "pinyin": "yìbān",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "general, ordinary, usual"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v032",
+            "item_number": 8,
+            "hanzi": "听",
+            "pinyin": "tīng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "listen, hear"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v033",
+            "item_number": 9,
+            "hanzi": "音乐",
+            "pinyin": "yīnyuè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "music"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v034",
+            "item_number": 10,
+            "hanzi": "东西",
+            "pinyin": "dōngxi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "thing, stuff"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v035",
+            "item_number": 11,
+            "hanzi": "一块儿",
+            "pinyin": "yíkuàir",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "together, in company"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v036",
+            "item_number": 12,
+            "hanzi": "收拾",
+            "pinyin": "shōushi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "put in order, tidy up, clear away"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v037",
+            "item_number": 13,
+            "hanzi": "房间",
+            "pinyin": "fángjiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "room"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三",
+        "en": "Part One Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "11-6",
+        "lines": [
+          {
+            "id": "dc2-ec1-l11-t009",
+            "speaker": "阿明",
+            "hanzi": "今天星期五，周末你们都干什么？",
+            "pinyin": "Jīntiān xīngqīwǔ, zhōumò nǐmen dōu gàn shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t010",
+            "speaker": "马丁",
+            "hanzi": "没事的时候，我在宿舍上网。",
+            "pinyin": "Méi shì de shíhou, wǒ zài sùshè shàng wǎng.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t011",
+            "speaker": "林娜",
+            "hanzi": "我在一个学校学习画画儿。",
+            "pinyin": "Wǒ zài yí ge xuéxiào xuéxí huà huàr.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t012",
+            "speaker": "阿明",
+            "hanzi": "你学习中国画吗？",
+            "pinyin": "Nǐ xuéxí zhōngguóhuà ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t013",
+            "speaker": "林娜",
+            "hanzi": "对，我喜欢中国画。你们周末干什么？",
+            "pinyin": "Duì, wǒ xǐhuan zhōngguóhuà. Nǐmen zhōumò gàn shénme?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t014",
+            "speaker": "阿明",
+            "hanzi": "我一般在家看书、听音乐，有时候也去超市买东西。",
+            "pinyin": "Wǒ yìbān zài jiā kàn shū, tīng yīnyuè, yǒushíhou yě qù chāoshì mǎi dōngxi.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-t015",
+            "speaker": "崔浩",
+            "hanzi": "我和我同屋一块儿收拾房间，一块儿吃饭、聊天儿。",
+            "pinyin": "Wǒ hé wǒ tóngwū yíkuàir shōushi fángjiān, yíkuàir chī fàn, liáo tiānr.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l11-q07",
+            "number": 1,
+            "question_zh": "马丁周末干什么？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-q08",
+            "number": 2,
+            "question_zh": "林娜、阿明和崔浩周末都干什么？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 119,
+              "printed_page": 116
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s07",
+      "type": "grammar",
+      "order": 7,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l11-g01",
+            "topic_zh": "他在一家汽车公司工作 (在+地方)",
+            "topic_en": "\"在+地方\" as adverbial of place",
+            "explanation_zh": "“在” 介词，“在+地方 (location)” 放在动词前边做地点状语。"
+          },
+          {
+            "id": "dc2-ec1-l11-g02",
+            "topic_zh": "从早上八点到下午五点都在公司上班",
+            "topic_en": "\"从......到......\" structure",
+            "explanation_zh": "“从……到……” 结构连接表示时间或者处所的词语，用在动词或者形容词前边。"
+          },
+          {
+            "id": "dc2-ec1-l11-g03",
+            "topic_zh": "平时我在学校食堂吃饭 (时间和地点状语次序)",
+            "topic_en": "Adverbials of time and place in the same sentence",
+            "explanation_zh": "一个句子同时有时间状语和地点状语，时间状语在地点状语前边。"
+          },
+          {
+            "id": "dc2-ec1-l11-g04",
+            "topic_zh": "号码是：13261231948",
+            "topic_en": "Reading telephone and room numbers",
+            "explanation_zh": "直接读数字，“1” 作为号码时常常读成 “yāo”。"
+          },
+          {
+            "id": "dc2-ec1-l11-g05",
+            "topic_zh": "不用谢。",
+            "topic_en": "\"不用谢\" expression",
+            "explanation_zh": "应答别人感谢的说法，也可以说 “不客气” “不谢”。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s08",
+      "type": "vocabulary",
+      "order": 8,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 121,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "11-7",
+        "entries": [
+          {
+            "id": "dc2-ec1-l11-v038",
+            "hanzi": "北京",
+            "pinyin": "Běijīng",
+            "definitions": {
+              "en": "Beijing (city)"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 121,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v039",
+            "hanzi": "上海",
+            "pinyin": "Shànghǎi",
+            "definitions": {
+              "en": "Shanghai (city)"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 121,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v040",
+            "hanzi": "南京",
+            "pinyin": "Nánjīng",
+            "definitions": {
+              "en": "Nanjing (city)"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 121,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l11-v041",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "definitions": {
+              "en": "telephone"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 121,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s09",
+      "type": "classroom_activity",
+      "order": 9,
+      "title": {
+        "zh": "课堂活动 - 游戏：汉语滚雪球",
+        "en": "In-Class Activity - Game: Chinese snowball rolling"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 122,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "instructions_zh": "两人一组，看谁说的句子长。",
+        "instructions_en": "Work in pairs. Let's see who makes the longest sentence."
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s10",
+      "type": "exercise",
+      "order": 10,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 122,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读辨调",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 2,
+            "prompt_zh": "熟读下面的词语，并写出拼音",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "模仿例子，用合适的词语填空",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "选择适当的词语填空",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "用所给词语和 “从……到……” 造句",
+            "exercise_type": "sentence_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "“……的时候” 完成句子",
+            "exercise_type": "sentence_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 7,
+            "prompt_zh": "问答练习",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 8,
+            "prompt_zh": "朗读短文并仿写",
+            "exercise_type": "writing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s11",
+      "type": "character_writing",
+      "order": 11,
+      "title": {
+        "zh": "第二部分 学写汉字",
+        "en": "Part Two Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 125,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "radicals": [
+          {
+            "radical": "日",
+            "name_zh": "日字旁",
+            "name_pinyin": "rìzìpáng",
+            "example": "时"
+          },
+          {
+            "radical": "氵",
+            "name_zh": "三点水",
+            "name_pinyin": "sāndiǎnshuǐ",
+            "example": "汉"
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "时"
+          },
+          {
+            "character": "晚"
+          },
+          {
+            "character": "明"
+          },
+          {
+            "character": "早"
+          },
+          {
+            "character": "星"
+          },
+          {
+            "character": "汽"
+          },
+          {
+            "character": "法"
+          },
+          {
+            "character": "汉"
+          },
+          {
+            "character": "洗"
+          },
+          {
+            "character": "澡"
+          },
+          {
+            "character": "没"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-s12",
+      "type": "other",
+      "order": 12,
+      "title": {
+        "zh": "日常用语",
+        "en": "Daily Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 126,
+        "printed_page": 123
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "11-8",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "最近怎么样？",
+            "pinyin": "Zuìjìn zěnmeyàng?",
+            "english": "How are you doing these days?",
+            "id": "dc2-ec1-l11-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "你有事吗？",
+            "pinyin": "Nǐ yǒu shì ma?",
+            "english": "Can I help you (with anything)? / What's up?",
+            "id": "dc2-ec1-l11-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "index_type": "grammar",
+  "total_count": 54,
+  "generated_at": "2026-10-10T10:00:00Z",
+  "entries": [
+    {
+      "id": "dc2-ec1-l01-g01",
+      "topic_zh": "您好！",
+      "topic_en": "Nín hǎo!",
+      "explanation_zh": "“您” 是 “你” 的尊称，一般用来称长辈、年长的人、上级，也可以用来称同辈的人，表示礼貌。",
+      "explanation_en": "\"您\" is a more polite form of \"你\". It is usually used for seniors or people of an older generation or a higher rank. It can also be used for people of the same age in order to sound more formal and polite.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-g01",
+      "topic_zh": "你呢？",
+      "topic_en": "Nǐ ne?",
+      "explanation_zh": "这里的 “呢” (ne (1)) 用在省略疑问句中，疑问的内容可以根据上下文来判断。例如：我是韩国人，你呢？(= 我是韩国人，你是哪国人？)",
+      "explanation_en": "\"呢 (1)\" is here used in an abbreviated interrogative sentence where the question can be deduced from the context. For example: 我是韩国人，你呢？ (I'm from South Korea. What about you?)",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 16,
+        "printed_page": 13
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-g01",
+      "topic_zh": "您贵姓？",
+      "topic_en": "Nín guìxìng?",
+      "explanation_zh": "“贵姓” 是问对方姓的礼貌表达方式。例如：你贵姓？他贵姓？注意 NOTE: (1) 回答时不能说 “我贵姓……”。 (2) 问对方姓名还可以这样问：你姓什么？",
+      "explanation_en": "\"贵姓\" is used to ask a person's surname in a polite way. For example: 你贵姓？ 他贵姓？ NOTE: (1) To answer this question, you can NOT say \"我贵姓……\". (2) You may also ask someone's surname by saying \"你姓什么?\". ",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 25,
+        "printed_page": 22
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-g01",
+      "topic_zh": "动词谓语句的一般语序",
+      "topic_en": "Word order of a sentence with a verbal predicate (S+V+O)",
+      "explanation_zh": "动词谓语句的一般语序是：S+V+O。",
+      "explanation_en": "The word order of a sentence with a verbal predicate is mostly S+V+O.",
+      "table": null,
+      "examples": [
+        {
+          "id": "dc2-ec1-l04-ge01",
+          "hanzi": "林娜是法国留学生。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "dc2-ec1-l04-ge02",
+          "hanzi": "你叫什么名字？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "dc2-ec1-l04-ge03",
+          "hanzi": "我学习英语。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-g02",
+      "topic_zh": "副词在动词前边",
+      "topic_en": "Position of adverbs in a sentence with a verbal predicate",
+      "explanation_zh": "在动词谓语句中，副词一般放在动词前边。",
+      "explanation_en": "In a sentence with a verbal predicate, the adverb is usually put in front of the verb.",
+      "table": null,
+      "examples": [
+        {
+          "id": "dc2-ec1-l04-ge04",
+          "hanzi": "我不学习法语。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "dc2-ec1-l04-ge05",
+          "hanzi": "他也是中国人。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "dc2-ec1-l04-ge06",
+          "hanzi": "他们一起说汉语。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-g03",
+      "topic_zh": "一般疑问句",
+      "topic_en": "\"Yes-no\" questions formed with \"吗\"",
+      "explanation_zh": "“你学习法语吗？” 是一般疑问句。一般疑问句由陈述句在句尾加上语气助词 “吗” 构成。例如：",
+      "explanation_en": "\"你学习法语吗?\" is a \"yes-no\" question. It is formed by adding the modal particle \"吗\" to the end of a statement. For example,",
+      "table": [
+        {
+          "statement": "他是李老师",
+          "question": "他是李老师吗？"
+        },
+        {
+          "statement": "你叫林娜",
+          "question": "你叫林娜吗？"
+        },
+        {
+          "statement": "你是日本人",
+          "question": "你是日本人吗？"
+        }
+      ],
+      "examples": [],
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s10",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 35,
+        "printed_page": 32
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-g01",
+      "topic_zh": "我家有四口人。",
+      "topic_en": "Measure word \"口\"",
+      "explanation_zh": "“口”，量词，用于家庭人口数量。",
+      "explanation_en": "\"口\" here is a measure word used for the number of people in a family.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-g02",
+      "topic_zh": "你家有几口人？ / 你们班有多少个学生？",
+      "topic_en": "\"几\" and \"多少\"",
+      "explanation_zh": "“几” 和 “多少” 用来询问数量。“几” 一般用来询问十以下的数量，十以上的数量用 “多少” 来询问。",
+      "explanation_en": "\"几\" and \"多少\" are used to ask about a quantity or an amount. \"几\" is used when the number is expected to be less than 10, while \"多少\" is used if the expected number is above 10.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-g03",
+      "topic_zh": "我们班有两个法国人。",
+      "topic_en": "Measure word between numeral/demonstrative pronoun and noun",
+      "explanation_zh": "汉语中数词和名词之间，指示代词和名词之间一般都有量词。“个” 是最常用的量词。",
+      "explanation_en": "In modern Chinese, there is usually a measure word between a numeral and a noun or between a demonstrative pronoun and a noun. \"个\" is the most commonly used measure word.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-g04",
+      "topic_zh": "数字的表达 (1) 1~100称数法",
+      "topic_en": "Expressing numbers (1) Numbers 1-100",
+      "explanation_zh": "11-99 由十与一位数组合；100为一百 (yìbǎi)。",
+      "explanation_en": "Numbers 11-19 are shi + digit; multiples of 10 are digit + shi; 100 is yibai.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-g05",
+      "topic_zh": "“二” 和 “两”",
+      "topic_en": "\"二\" and \"两\"",
+      "explanation_zh": "数字 “2” 在使用中有时读做 “二”，有时读做 “两”。数数或者读数字时说 “二”，“两” 用在量词前边。例如：两口人，两个老师。",
+      "explanation_en": "The number \"2\" can be pronounced as \"二 (èr)\" or \"两 (liǎng)\". \"二\" is used when counting or reading a number, while \"两\" is used in front of a measure word.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-g01",
+      "topic_zh": "马丁想买电子词典和电脑。",
+      "topic_en": "\"想\" (hope/plan)",
+      "explanation_zh": "“想” 表示希望、打算，用在其他动词前边。",
+      "explanation_en": "\"想\" indicates a hope or a plan and is used in front of a verb.",
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-g02",
+      "topic_zh": "数字的表达 (2) 100以上数字读法",
+      "topic_en": "Expressing numbers (2) Numbers above 100",
+      "explanation_zh": "100以上数字读法：101 一百零一，110 一百一十，202 二百零二，1000 一千，10000 一万。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-g03",
+      "topic_zh": "人民币表示法",
+      "topic_en": "RMB, the Chinese currency",
+      "explanation_zh": "人民币有三个单位：元 (yuán)、角 (jiǎo)、分 (fēn)，口语中分别读做：块 (kuài)、毛 (máo)、分 (fēn)。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-g04",
+      "topic_zh": "香蕉多少钱一斤？",
+      "topic_en": "Inquiring about prices",
+      "explanation_zh": "“……多少钱 + 一 + 量词”，这是买东西时问价钱的说法。其他问法还有：“一 + 量词……多少钱？”、“……怎么卖 (zěnme mài)？”",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-g01",
+      "topic_zh": "存在句 (1)",
+      "topic_en": "Existential sentences (1)",
+      "explanation_zh": "Sb./Sth. 在 Positions; Positions 有 Sb./Sth.",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-g02",
+      "topic_zh": "方位词",
+      "topic_en": "Position words",
+      "explanation_zh": "东边、西边、南边、北边、上边、下边、前边、后边、里边、外边、左边、右边、旁边",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-g03",
+      "topic_zh": "“还” (1)",
+      "topic_en": "\"还\" (1) indicating increase/extension",
+      "explanation_zh": "表示数量的增加和范围的扩大。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-g04",
+      "topic_zh": "你去哪儿？",
+      "topic_en": "Inquiring about locations",
+      "explanation_zh": "“哪儿” 用来询问处所。也可说 “……在什么地方？”",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-g05",
+      "topic_zh": "我跟你一起去吧。",
+      "topic_en": "\"吧\" (1) for suggestions",
+      "explanation_zh": "“吧 (1)” 用在句末，表示商量、建议。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-g01",
+      "topic_zh": "今天九月二十八日 (名词谓语句)",
+      "topic_en": "Sentence with a noun predicate",
+      "explanation_zh": "名词短语、数词短语直接做谓语。否定用 “不是”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-g02",
+      "topic_zh": "汉语日期表达法",
+      "topic_en": "Chinese date expressions",
+      "explanation_zh": "年 -> 月 -> 日(号) -> 星期。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-g03",
+      "topic_zh": "……，对吗？",
+      "topic_en": "Verification question with 对吗",
+      "explanation_zh": "用来向对方证实已经有的看法。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-g04",
+      "topic_zh": "怎么样 (1)",
+      "topic_en": "\"怎么样\" for seeking opinion",
+      "explanation_zh": "征求别人的意见。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-g05",
+      "topic_zh": "定语 (1) 和 “的”",
+      "topic_en": "Attributives (1) and \"的\"",
+      "explanation_zh": "表示所属关系的定语，后面常常用 “的”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-g01",
+      "topic_zh": "先……，然后……",
+      "topic_en": "\"先......，然后......\" (sequence of actions)",
+      "explanation_zh": "表示动作行为发生的顺序。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 96,
+        "printed_page": 93
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-g02",
+      "topic_zh": "来/去 (+O1) + V + O2",
+      "topic_en": "Purpose with \"来/去\"",
+      "explanation_zh": "表示到某地做某事。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 96,
+        "printed_page": 93
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-g03",
+      "topic_zh": "时间词语作状语",
+      "topic_en": "Nouns of time as adverbials",
+      "explanation_zh": "时间词语可以放在动词前边做状语，一般放在主语后边，有时也可以放在主语前边。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 96,
+        "printed_page": 93
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-g04",
+      "topic_zh": "时间称说法",
+      "topic_en": "How to tell time",
+      "explanation_zh": "点、分、刻、半、差。询问时间一般用 “几点”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 96,
+        "printed_page": 93
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-g01",
+      "topic_zh": "风景非常漂亮 (形容词谓语句)",
+      "topic_en": "Sentence with an adjective predicate",
+      "explanation_zh": "主语和形容词之间不需要用 “是”，形容词前面常常加 “很” “非常” 等程度副词。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-g02",
+      "topic_zh": "这个星期天你忙不忙？ (正反疑问句)",
+      "topic_en": "Affirmative-negative questions (A not A)",
+      "explanation_zh": "正反疑问句：Adj不Adj；V不V；V1不V1 (O1) V2 (O2)。不用吗。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-g03",
+      "topic_zh": "我们休息一下吧。",
+      "topic_en": "\"一下\" after a verb",
+      "explanation_zh": "“一下” 用在动词后边，表示时间短暂，也表示做一次或者试着做的意思。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-g04",
+      "topic_zh": "我们去那儿喝一点儿茶，好不好？",
+      "topic_en": "\"一点儿\" as attributive",
+      "explanation_zh": "“一点儿 (1)” 表示数量很少，用在名词前边做定语。口语里 “一” 常常省略。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-g01",
+      "topic_zh": "他在一家汽车公司工作 (在+地方)",
+      "topic_en": "\"在+地方\" as adverbial of place",
+      "explanation_zh": "“在” 介词，“在+地方 (location)” 放在动词前边做地点状语。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-g02",
+      "topic_zh": "从早上八点到下午五点都在公司上班",
+      "topic_en": "\"从......到......\" structure",
+      "explanation_zh": "“从……到……” 结构连接表示时间或者处所的词语，用在动词或者形容词前边。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-g03",
+      "topic_zh": "平时我在学校食堂吃饭 (时间和地点状语次序)",
+      "topic_en": "Adverbials of time and place in the same sentence",
+      "explanation_zh": "一个句子同时有时间状语和地点状语，时间状语在地点状语前边。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-g04",
+      "topic_zh": "号码是：13261231948",
+      "topic_en": "Reading telephone and room numbers",
+      "explanation_zh": "直接读数字，“1” 作为号码时常常读成 “yāo”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-g05",
+      "topic_zh": "不用谢。",
+      "topic_en": "\"不用谢\" expression",
+      "explanation_zh": "应答别人感谢的说法，也可以说 “不客气” “不谢”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 120,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-g01",
+      "topic_zh": "我对书法、太极拳很感兴趣。",
+      "topic_en": "Preposition \"对\"",
+      "explanation_zh": "“对” 是介词，用于介绍动作的对象。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-g02",
+      "topic_zh": "呢 (2)",
+      "topic_en": "\"呢 (2)\" in questions",
+      "explanation_zh": "用在特殊疑问句、选择疑问句、正反疑问句等句尾，加强疑问语气。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-g03",
+      "topic_zh": "还是 (选择疑问句)",
+      "topic_en": "\"还是\" in alternative questions",
+      "explanation_zh": "“还是” 用于疑问句，表示选择。A 还是 B？",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-g01",
+      "topic_zh": "这个星期一他又去看房子了 (“又”)",
+      "topic_en": "\"又\" (repetition of past action)",
+      "explanation_zh": "“又” 表示重复，一般用于已经发生的事情。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-g02",
+      "topic_zh": "我已经搬家了 (“了” 1)",
+      "topic_en": "Modal particle \"了\" (1)",
+      "explanation_zh": "“了 (1)” 语气助词，用在句末，肯定事件已经发生或情况出现了变化。否定形式用 “没” 或 “没有”，句尾不用 “了”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-g03",
+      "topic_zh": "这套房子怎么样？ (怎么样 2)",
+      "topic_en": "\"怎么样 (2)\"",
+      "explanation_zh": "用来询问人或事物各方面的情况。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-g04",
+      "topic_zh": "他昨天请客，你怎么没去？ (怎么 1)",
+      "topic_en": "\"怎么 (1)\"",
+      "explanation_zh": "“怎么 (1)” 用来询问原因。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-g01",
+      "topic_zh": "动态助词 “了” (2)",
+      "topic_en": "Aspect particle \"了\" (2)",
+      "explanation_zh": "用在动词后面，表示动作完成或实现。句式：“动词+了+数量短语/形容词/代词+宾语”。否定式：没(有) + V (+ O)。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-g02",
+      "topic_zh": "一……就……",
+      "topic_en": "\"一......就......\" structure",
+      "explanation_zh": "连接两个动词，表示两件事紧接着发生。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-g03",
+      "topic_zh": "“就” 强调事情发生得早或快",
+      "topic_en": "\"就\" indicating earliness or quickness",
+      "explanation_zh": "强调事情发生得早或快。例如：八点上课，他七点就来了。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-g04",
+      "topic_zh": "这么",
+      "topic_en": "\"这么\" indicating degree",
+      "explanation_zh": "用来表示程度，后边用形容词或者动词。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-g05",
+      "topic_zh": "还 (2)",
+      "topic_en": "\"还 (2)\" indicating continuity",
+      "explanation_zh": "表示动作或者状态的持续。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-g01",
+      "topic_zh": "助动词 “要” (1)",
+      "topic_en": "Auxiliary verb \"要\" (1)",
+      "explanation_zh": "表示打算做某事。一般不单独回答问题。否定用 “不想”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-g02",
+      "topic_zh": "“可以” (1) 与 (2)",
+      "topic_en": "Auxiliary verb \"可以\" (1) & (2)",
+      "explanation_zh": "(1) 表示能够或可能。否定通常用 “不能”。 (2) 表示许可。多用于疑问或否定。肯定用 “可以”，否定用 “不可以” 或 “不能”。",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-g03",
+      "topic_zh": "“能”",
+      "topic_en": "Auxiliary verb \"能\"",
+      "explanation_zh": "表示有能力或者有条件做某事。否定用 “不能”。正反疑问句：“能不能+V+O？”",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-g04",
+      "topic_zh": "“会”",
+      "topic_en": "Auxiliary verb \"会\"",
+      "explanation_zh": "表示懂得怎么做或者有能力做某事，多指需要学习的事情。否定是 “不会”。正反疑问句：“会不会+V+O？”",
+      "explanation_en": null,
+      "table": null,
+      "examples": [],
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    }
+  ]
+}

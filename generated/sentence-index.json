@@ -1,0 +1,5685 @@
+{
+  "index_type": "sentences",
+  "total_count": 334,
+  "generated_at": "2026-10-10T10:00:00Z",
+  "entries": [
+    {
+      "id": "dc2-ec1-l01-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "上课！",
+      "pinyin": "Shàng kè!",
+      "translation": "Class begins.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 11,
+        "printed_page": 8
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "下课！",
+      "pinyin": "Xià kè!",
+      "translation": "Class is over.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 11,
+        "printed_page": 8
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t001",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！",
+      "pinyin": "Nǐ hǎo!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 7,
+        "printed_page": 4
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！",
+      "pinyin": "Nǐ hǎo!",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 7,
+        "printed_page": 4
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！",
+      "pinyin": "Nǐ hǎo!",
+      "speaker": "李一民",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "您好！",
+      "pinyin": "Nín hǎo!",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t005",
+      "sentence_type": "text_passage",
+      "hanzi": "零",
+      "pinyin": "líng",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t006",
+      "sentence_type": "text_passage",
+      "hanzi": "一",
+      "pinyin": "yī",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t007",
+      "sentence_type": "text_passage",
+      "hanzi": "二",
+      "pinyin": "èr",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t008",
+      "sentence_type": "text_passage",
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-t009",
+      "sentence_type": "text_passage",
+      "hanzi": "八",
+      "pinyin": "bā",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l01",
+      "lesson_number": 1,
+      "lesson_title": "你好",
+      "section_id": "dc2-ec1-l01-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "跟我读。",
+      "pinyin": "Gēn wǒ dú.",
+      "translation": "Follow me. / Read after me.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 20,
+        "printed_page": 17
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "念课文。",
+      "pinyin": "Niàn kèwén.",
+      "translation": "Read the text aloud.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 20,
+        "printed_page": 17
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t001",
+      "sentence_type": "text_dialogue",
+      "hanzi": "早上好！",
+      "pinyin": "Zǎoshang hǎo!",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 14,
+        "printed_page": 11
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "早上好！",
+      "pinyin": "Zǎoshang hǎo!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 14,
+        "printed_page": 11
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 15,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我是美国人。你呢？",
+      "pinyin": "Wǒ shì Měiguó rén. Nǐ ne?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 15,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我是韩国人。",
+      "pinyin": "Wǒ shì Hánguó rén.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 15,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他呢？",
+      "pinyin": "Tā ne?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 15,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他是日本人。",
+      "pinyin": "Tā shì Rìběn rén.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 15,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t008",
+      "sentence_type": "text_passage",
+      "hanzi": "三",
+      "pinyin": "sān",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 16,
+        "printed_page": 13
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t009",
+      "sentence_type": "text_passage",
+      "hanzi": "四",
+      "pinyin": "sì",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 16,
+        "printed_page": 13
+      }
+    },
+    {
+      "id": "dc2-ec1-l02-t010",
+      "sentence_type": "text_passage",
+      "hanzi": "十",
+      "pinyin": "shí",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l02",
+      "lesson_number": 2,
+      "lesson_title": "你是哪国人",
+      "section_id": "dc2-ec1-l02-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 16,
+        "printed_page": 13
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "有问题吗？",
+      "pinyin": "Yǒu wèntí ma?",
+      "translation": "Do you have any questions?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 29,
+        "printed_page": 26
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "请再说 / 念一遍。",
+      "pinyin": "Qǐng zài shuō / niàn yí biàn.",
+      "translation": "Please say / read it again.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 29,
+        "printed_page": 26
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t001",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！请问，你叫什么名字？",
+      "pinyin": "Nǐ hǎo! Qǐngwèn, nǐ jiào shénme míngzi?",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 23,
+        "printed_page": 20
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我叫林娜。你呢？",
+      "pinyin": "Wǒ jiào Línnà. Nǐ ne?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 23,
+        "printed_page": 20
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我叫山田佑，姓山田。认识你很高兴。",
+      "pinyin": "Wǒ jiào Shāntián Yòu, xìng Shāntián. Rènshi nǐ hěn gāoxìng.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 23,
+        "printed_page": 20
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "认识你我也很高兴。",
+      "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 23,
+        "printed_page": 20
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "老师，您贵姓？",
+      "pinyin": "Lǎoshī, nín guìxìng?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我姓李。",
+      "pinyin": "Wǒ xìng Lǐ.",
+      "speaker": "李一民",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "李老师，您好！",
+      "pinyin": "Lǐ lǎoshī, nín hǎo!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！你叫什么名字？",
+      "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+      "speaker": "李一民",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我叫马丁。",
+      "pinyin": "Wǒ jiào Mǎdīng.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t010",
+      "sentence_type": "text_passage",
+      "hanzi": "六",
+      "pinyin": "liù",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t011",
+      "sentence_type": "text_passage",
+      "hanzi": "七",
+      "pinyin": "qī",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l03-t012",
+      "sentence_type": "text_passage",
+      "hanzi": "九",
+      "pinyin": "jiǔ",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l03",
+      "lesson_number": 3,
+      "lesson_title": "你叫什么名字",
+      "section_id": "dc2-ec1-l03-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 24,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "准备好了吗？",
+      "pinyin": "Zhǔnbèihǎo le ma?",
+      "translation": "Are you ready?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s15",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 41,
+        "printed_page": 38
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "请打开书，翻到第十页。",
+      "pinyin": "Qǐng dǎkāi shū, fāndào dì shí yè.",
+      "translation": "Open your book and turn to Page 10.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s15",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 41,
+        "printed_page": 38
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge01",
+      "sentence_type": "grammar_example",
+      "hanzi": "林娜是法国留学生。",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge02",
+      "sentence_type": "grammar_example",
+      "hanzi": "你叫什么名字？",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge03",
+      "sentence_type": "grammar_example",
+      "hanzi": "我学习英语。",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge04",
+      "sentence_type": "grammar_example",
+      "hanzi": "我不学习法语。",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge05",
+      "sentence_type": "grammar_example",
+      "hanzi": "他也是中国人。",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-ge06",
+      "sentence_type": "grammar_example",
+      "hanzi": "他们一起说汉语。",
+      "pinyin": null,
+      "translation": null,
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s09",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜是哪国人？",
+      "pinyin": "Línnà shì nǎ guó rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜学习什么？",
+      "pinyin": "Línnà xuéxí shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明是哪国人？",
+      "pinyin": "Āmíng shì nǎ guó rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明学习什么？",
+      "pinyin": "Āmíng xuéxí shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云是哪国人？",
+      "pinyin": "Zhū Yún shì nǎ guó rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云学习什么？",
+      "pinyin": "Zhū Yún xuéxí shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云学习法语吗？",
+      "pinyin": "Zhū Yún xuéxí Fǎyǔ ma?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的同学是哪国人？",
+      "pinyin": "Línnà de tóngxué shì nǎ guó rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-q09",
+      "sentence_type": "comprehension_question",
+      "hanzi": "他也学习汉语吗？",
+      "pinyin": "Tā yě xuéxí Hànyǔ ma?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "林娜是法国留学生，她学习汉语。",
+      "pinyin": "Línnà shì Fǎguó liúxuéshēng, tā xuéxí Hànyǔ.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t002",
+      "sentence_type": "text_passage",
+      "hanzi": "阿明是泰国留学生，他也学习汉语。",
+      "pinyin": "Āmíng shì Tàiguó liúxuéshēng, tā yě xuéxí Hànyǔ.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t003",
+      "sentence_type": "text_passage",
+      "hanzi": "他们一起上课，一起说汉语。",
+      "pinyin": "Tāmen yìqǐ shàng kè, yìqǐ shuō Hànyǔ.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 32,
+        "printed_page": 29
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！我是中国人，我叫朱云。你叫什么名字？",
+      "pinyin": "Nǐ hǎo! Wǒ shì Zhōngguó rén, wǒ jiào Zhū Yún. Nǐ jiào shénme míngzi?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我叫林娜。",
+      "pinyin": "Wǒ jiào Línnà.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我是法国人。",
+      "pinyin": "Wǒ shì Fǎguó rén.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你学习什么？",
+      "pinyin": "Nǐ xuéxí shénme?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我学习汉语。你呢？",
+      "pinyin": "Wǒ xuéxí Hànyǔ. Nǐ ne?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我学习英语。",
+      "pinyin": "Wǒ xuéxí Yīngyǔ.",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你学习法语吗？",
+      "pinyin": "Nǐ xuéxí Fǎyǔ ma?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我不学习法语。",
+      "pinyin": "Wǒ bù xuéxí Fǎyǔ.",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 33,
+        "printed_page": 30
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "林娜，他是谁？",
+      "pinyin": "Línnà, tā shì shéi?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他是我同学。",
+      "pinyin": "Tā shì wǒ tóngxué.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他是哪国人？",
+      "pinyin": "Tā shì nǎ guó rén?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t016",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他是泰国人。",
+      "pinyin": "Tā shì Tàiguó rén.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t017",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他也学习汉语吗？",
+      "pinyin": "Tā yě xuéxí Hànyǔ ma?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l04-t018",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他也学习汉语。",
+      "pinyin": "Tā yě xuéxí Hànyǔ.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l04",
+      "lesson_number": 4,
+      "lesson_title": "你学习法语吗",
+      "section_id": "dc2-ec1-l04-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 34,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我明白了。",
+      "pinyin": "Wǒ míngbai le.",
+      "translation": "I see / understand.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 52,
+        "printed_page": 49
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我不懂。",
+      "pinyin": "Wǒ bù dǒng.",
+      "translation": "I don't understand.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 52,
+        "printed_page": 49
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜家有几口人？",
+      "pinyin": "Línnà jiā yǒu jǐ kǒu rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜家有什么人？",
+      "pinyin": "Línnà jiā yǒu shénme rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的爸爸做什么工作？妈妈呢？",
+      "pinyin": "Línnà de bàba zuò shénme gōngzuò? Māma ne?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云家有几口人？",
+      "pinyin": "Zhū Yún jiā yǒu jǐ kǒu rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云家有什么人？",
+      "pinyin": "Zhū Yún jiā yǒu shénme rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "朱云的爸爸做什么工作？妈妈呢？",
+      "pinyin": "Zhū Yún de bàba zuò shénme gōngzuò? Māma ne?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的班有多少学生？",
+      "pinyin": "Línnà de bān yǒu duōshao xuésheng?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的班有几个法国人？",
+      "pinyin": "Línnà de bān yǒu jǐ ge Fǎguó rén?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "我叫林娜，我是法国留学生。我家有四口人：爸爸、妈妈、哥哥和我。我爸爸是职员，我妈妈是老师，哥哥和我都是大学生。",
+      "pinyin": "Wǒ jiào Línnà, wǒ shì Fǎguó liúxuéshēng. Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ. Wǒ bàba shì zhíyuán, wǒ māma shì lǎoshī, gēge hé wǒ dōu shì dàxuéshēng.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你家有几口人？",
+      "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我家有三口人。",
+      "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 44,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你家有什么人？",
+      "pinyin": "Nǐ jiā yǒu shénme rén?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我家有爸爸、妈妈和我。",
+      "pinyin": "Wǒ jiā yǒu bàba, māma hé wǒ.",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你爸爸、妈妈做什么工作？",
+      "pinyin": "Nǐ bàba, māma zuò shénme gōngzuò?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我爸爸是律师，妈妈是医生。",
+      "pinyin": "Wǒ bàba shì lǜshī, māma shì yīshēng.",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "林娜，你们班有多少个学生？",
+      "pinyin": "Línnà, nǐmen bān yǒu duōshao ge xuésheng?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 45,
+        "printed_page": 42
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "十六个。",
+      "pinyin": "Shíliù ge.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你们班有几个法国人？",
+      "pinyin": "Nǐmen bān yǒu jǐ ge Fǎguó rén?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我们班有两个法国人。",
+      "pinyin": "Wǒmen bān yǒu liǎng ge Fǎguó rén.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你们班有韩国人吗？",
+      "pinyin": "Nǐmen bān yǒu Hánguó rén ma?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "有。",
+      "pinyin": "Yǒu.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "有几个韩国人？",
+      "pinyin": "Yǒu jǐ ge Hánguó rén?",
+      "speaker": "朱云",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l05-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "有四个韩国人。",
+      "pinyin": "Yǒu sì ge Hánguó rén.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l05",
+      "lesson_number": 5,
+      "lesson_title": "你家有几口人",
+      "section_id": "dc2-ec1-l05-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 46,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "现在听写。",
+      "pinyin": "Xiànzài tīngxiě.",
+      "translation": "Now it's time for dictation.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 64,
+        "printed_page": 61
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "现在做练习。",
+      "pinyin": "Xiànzài zuò liànxí.",
+      "translation": "Now it's time for exercises.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 64,
+        "printed_page": 61
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁想买什么？",
+      "pinyin": "Mǎdīng xiǎng mǎi shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "电子词典多少钱？",
+      "pinyin": "Diànzǐ cídiǎn duōshao qián?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "电脑多少钱？",
+      "pinyin": "Diànnǎo duōshao qián?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁买什么？",
+      "pinyin": "Mǎdīng mǎi shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "面包多少钱一个？",
+      "pinyin": "Miànbāo duōshao qián yí ge?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "香蕉多少钱一斤？苹果呢？",
+      "pinyin": "Xiāngjiāo duōshao qián yì jīn? Píngguǒ ne?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁想买几斤香蕉，几斤苹果？",
+      "pinyin": "Mǎdīng xiǎng mǎi jǐ jīn xiāngjiāo, jǐ jīn píngguǒ?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "香蕉和苹果一共多少钱？",
+      "pinyin": "Xiāngjiāo hé píngguǒ yígòng duōshao qián?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "（马丁在商店买东西。 Martin is shopping in a store.）",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t002",
+      "sentence_type": "text_passage",
+      "hanzi": "马丁想买电子词典和电脑。一部电子词典七百八十块钱，一台电脑五千九百块钱，一共需要六千六百八十块钱。",
+      "pinyin": "Mǎdīng xiǎng mǎi diànzǐ cídiǎn hé diànnǎo. Yí bù diànzǐ cídiǎn qībǎi bāshí kuài qián, yì tái diànnǎo wǔqiān jiǔbǎi kuài qián, yígòng xūyào liùqiān liùbǎi bāshí kuài qián.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 55,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！请问，你要什么？",
+      "pinyin": "Nǐ hǎo! Qǐngwèn, nǐ yào shénme?",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我要一个面包。",
+      "pinyin": "Wǒ yào yí ge miànbāo.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你要哪种？",
+      "pinyin": "Nǐ yào nǎ zhǒng?",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我要这种，这种多少钱一个？",
+      "pinyin": "Wǒ yào zhè zhǒng, zhè zhǒng duōshao qián yí ge?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "这种四块五一个。",
+      "pinyin": "Zhè zhǒng sì kuài wǔ yí ge.",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我要两个。",
+      "pinyin": "Wǒ yào liǎng ge.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "一共九块。",
+      "pinyin": "Yígòng jiǔ kuài.",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "谢谢！",
+      "pinyin": "Xièxie!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不客气！",
+      "pinyin": "Bú kèqi!",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 56,
+        "printed_page": 53
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "请问，香蕉多少钱一斤？",
+      "pinyin": "Qǐngwèn, xiāngjiāo duōshao qián yì jīn?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "一块八一斤。",
+      "pinyin": "Yí kuài bā yì jīn.",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "苹果呢？",
+      "pinyin": "Píngguǒ ne?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "三块五一斤。您买多少？",
+      "pinyin": "Sān kuài wǔ yì jīn. Nín mǎi duōshao?",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t016",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我买四斤香蕉，再买三斤苹果。一共多少钱？",
+      "pinyin": "Wǒ mǎi sì jīn xiāngjiāo, zài mǎi sān jīn píngguǒ. Yígòng duōshao qián?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l06-t017",
+      "sentence_type": "text_dialogue",
+      "hanzi": "一共十七块七（毛）。",
+      "pinyin": "Yígòng shíqī kuài qī (máo).",
+      "speaker": "营业员",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l06",
+      "lesson_number": 6,
+      "lesson_title": "香蕉多少钱一斤",
+      "section_id": "dc2-ec1-l06-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 57,
+        "printed_page": 54
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "周一交作业。",
+      "pinyin": "Zhōuyī jiāo zuòyè.",
+      "translation": "Hand in your homework on Monday.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 77,
+        "printed_page": 74
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "做课后练习三。",
+      "pinyin": "Zuò kè hòu liànxí sān.",
+      "translation": "Do Exercise No. 3 after the texts.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 77,
+        "printed_page": 74
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "图书馆在哪儿？",
+      "pinyin": "Túshūguǎn zài nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 67,
+        "printed_page": 64
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "体育馆在哪儿？",
+      "pinyin": "Tǐyùguǎn zài nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 67,
+        "printed_page": 64
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "留学生楼在哪儿？",
+      "pinyin": "Liúxuéshēng lóu zài nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 67,
+        "printed_page": 64
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田去哪儿？",
+      "pinyin": "Shāntián qù nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁去哪儿？",
+      "pinyin": "Mǎdīng qù nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "中国银行在哪儿？",
+      "pinyin": "Zhōngguó Yínháng zài nǎr?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "哪儿有卫生间？",
+      "pinyin": "Nǎr yǒu wèishēngjiān?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "商店在什么地方？",
+      "pinyin": "Shāngdiàn zài shénme dìfang?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "这是教学楼，我们在这儿。图书馆在教学楼北边，运动场和体育馆在教学楼西边。这是留学生楼，留学生楼在运动场南边，留学生楼西边有一个饭馆，还有一个超市。",
+      "pinyin": "Zhè shì jiàoxuélóu, wǒmen zài zhèr. Túshūguǎn zài jiàoxuélóu běibian, yùndòngchǎng hé tǐyùguǎn zài jiàoxuélóu xībian. Zhè shì liúxuéshēng lóu, liúxuéshēng lóu zài yùndòngchǎng nánbian, liúxuéshēng lóu xībian yǒu yí ge fànguǎn, hái yǒu yí ge chāoshì.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 67,
+        "printed_page": 64
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "山田，你去哪儿？",
+      "pinyin": "Shāntián, nǐ qù nǎr?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我去超市。",
+      "pinyin": "Wǒ qù chāoshì.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "中国银行在哪儿？你知道吗？",
+      "pinyin": "Zhōngguó Yínháng zài nǎr? Nǐ zhīdào ma?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "知道，在超市东边。我跟你一起去吧。",
+      "pinyin": "Zhīdào, zài chāoshì dōngbian. Wǒ gēn nǐ yìqǐ qù ba.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "太好了！",
+      "pinyin": "Tài hǎo le!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "请问，哪儿有卫生间？",
+      "pinyin": "Qǐngwèn, nǎr yǒu wèishēngjiān?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "对不起，我不知道。",
+      "pinyin": "Duìbuqǐ, wǒ bù zhīdào.",
+      "speaker": "学生A",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "没关系。请问，你知道哪儿有卫生间吗？",
+      "pinyin": "Méi guānxi. Qǐngwèn, nǐ zhīdào nǎr yǒu wèishēngjiān ma?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "商店里边有。",
+      "pinyin": "Shāngdiàn lǐbian yǒu.",
+      "speaker": "学生B",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "商店在什么地方？",
+      "pinyin": "Shāngdiàn zài shénme dìfang?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "在前边。你看，那儿就是。",
+      "pinyin": "Zài qiánbian. Nǐ kàn, nàr jiù shì.",
+      "speaker": "学生B",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "谢谢！",
+      "pinyin": "Xièxie!",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不客气。",
+      "pinyin": "Bú kèqi.",
+      "speaker": "学生B",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l07",
+      "lesson_number": 7,
+      "lesson_title": "中国银行在哪儿",
+      "section_id": "dc2-ec1-l07-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "你昨天怎么没来上课？",
+      "pinyin": "Nǐ zuótiān zěnme méi lái shàng kè?",
+      "translation": "Why were you absent from class yesterday?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 90,
+        "printed_page": 87
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我期中考试没考好 / 不及格。",
+      "pinyin": "Wǒ qīzhōng kǎoshì méi kǎohǎo / bù jígé.",
+      "translation": "I didn't do well in / pass the mid-term exam.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 90,
+        "printed_page": 87
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的生日是几号？",
+      "pinyin": "Línnà de shēngrì shì jǐ hào?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的同学下课以后准备做什么？",
+      "pinyin": "Línnà de tóngxué xià kè yǐhòu zhǔnbèi zuò shénme?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "今天是林娜的生日吗？",
+      "pinyin": "Jīntiān shì Línnà de shēngrì ma?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜知道今天是她的生日吗？",
+      "pinyin": "Línnà zhīdào jīntiān shì tā de shēngrì ma?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜的同学送林娜什么礼物？",
+      "pinyin": "Línnà de tóngxué sòng Línnà shénme lǐwù?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "谁的生日是十月十号？",
+      "pinyin": "Shéi de shēngrì shì shí yuè shí hào?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "十月十号星期几？",
+      "pinyin": "Shí yuè shí hào xīngqī jǐ?",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "今天九月二十八日，星期二，是林娜的生日。下课以后，同学们准备一起请她吃饭。",
+      "pinyin": "Jīntiān jiǔ yuè èrshíbā rì, xīngqī'èr, shì Línnà de shēngrì. Xià kè yǐhòu, tóngxuémen zhǔnbèi yìqǐ qǐng tā chī fàn.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "林娜，今天是你的生日，对吗？",
+      "pinyin": "Línnà, jīntiān shì nǐ de shēngrì, duì ma?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我的生日？今天几号？",
+      "pinyin": "Wǒ de shēngrì? Jīntiān jǐ hào?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "今天九月二十八号。",
+      "pinyin": "Jīntiān jiǔ yuè èrshíbā hào.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 80,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "对，对，今天是我的生日。",
+      "pinyin": "Duì, duì, jīntiān shì wǒ de shēngrì.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 81,
+        "printed_page": 78
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我们请你吃饭，怎么样？",
+      "pinyin": "Wǒmen qǐng nǐ chī fàn, zěnmeyàng?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 81,
+        "printed_page": 78
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "太好了！谢谢你们！",
+      "pinyin": "Tài hǎo le! Xièxie nǐmen!",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 81,
+        "printed_page": 78
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "林娜，祝你生日快乐！这是我们的礼物。",
+      "pinyin": "Línnà, zhù nǐ shēngrì kuàilè! Zhè shì wǒmen de lǐwù.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "谢谢。是什么礼物？",
+      "pinyin": "Xièxie. Shì shénme lǐwù?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "一本中文书和一支笔。",
+      "pinyin": "Yì běn Zhōngwén shū hé yì zhī bǐ.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "十月十号是我的生日，你们都去我家，怎么样？",
+      "pinyin": "Shí yuè shí hào shì wǒ de shēngrì, nǐmen dōu qù wǒ jiā, zěnmeyàng?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "好啊！十月十号星期几？",
+      "pinyin": "Hǎo a! Shí yuè shí hào xīngqī jǐ?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "星期日。",
+      "pinyin": "Xīngqīrì.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l08-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "有时间，没问题。",
+      "pinyin": "Yǒu shíjiān, méi wèntí.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天几号",
+      "section_id": "dc2-ec1-l08-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 82,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "八点集合，请大家准时。",
+      "pinyin": "Bā diǎn jíhé, qǐng dàjiā zhǔnshí.",
+      "translation": "We will meet at 8 o'clock. Please be on time.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 103,
+        "printed_page": 100
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "不用谢！",
+      "pinyin": "Búyòng xiè!",
+      "translation": "You're welcome.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s14",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 103,
+        "printed_page": 100
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 每天几点起床？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 93,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 几点开始上课？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 93,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "下午 “我” 常常做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 93,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 晚上做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 93,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁几点去图书馆？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁去图书馆做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "图书馆几点开门？几点关门？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田今天有什么安排？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-q09",
+      "sentence_type": "comprehension_question",
+      "hanzi": "电影几点开始？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "我是留学生。我每天六点半起床，起床以后先洗澡，然后吃早饭。我差一刻八点去教室上课。我们每天八点开始上课，十一点半下课。下午我常常去图书馆看书。晚上我学习汉语，有时候看电视、上网。",
+      "pinyin": "Wǒ shì liúxuéshēng. Wǒ měi tiān liù diǎn bàn qǐ chuáng, qǐ chuáng yǐhòu xiān xǐ zǎo, ránhòu chī zǎofàn. Wǒ chà yí kè bā diǎn qù jiàoshì shàng kè. Wǒmen měi tiān bā diǎn kāishǐ shàng kè, shíyī diǎn bàn xià kè. Xiàwǔ wǒ chángcháng qù túshūguǎn kàn shū. Wǎnshang wǒ xuéxí Hànyǔ, yǒushíhou kàn diànshì, shàng wǎng.",
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 93,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "现在几点？",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "一点四十。你有事吗？",
+      "pinyin": "Yì diǎn sìshí. Nǐ yǒu shì ma?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我两点去图书馆看书。",
+      "pinyin": "Wǒ liǎng diǎn qù túshūguǎn kàn shū.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你看什么书？",
+      "pinyin": "Nǐ kàn shénme shū?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我看英文书。",
+      "pinyin": "Wǒ kàn Yīngwén shū.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "图书馆每天几点开门？",
+      "pinyin": "Túshūguǎn měi tiān jǐ diǎn kāi mén?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "早上八点开门。",
+      "pinyin": "Zǎoshang bā diǎn kāi mén.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "几点关门？",
+      "pinyin": "Jǐ diǎn guān mén?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "晚上八点关门。",
+      "pinyin": "Wǎnshang bā diǎn guān mén.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "太好了，明天我也去。",
+      "pinyin": "Tài hǎo le, míngtiān wǒ yě qù.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 94,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！",
+      "pinyin": "Nǐ hǎo!",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "山田，我是崔浩。你今天有什么安排？",
+      "pinyin": "Shāntián, wǒ shì Cuī Hào. Nǐ jīntiān yǒu shénme ānpái?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "上午九点我跟中国朋友见面，下午我有时间，你有什么事？",
+      "pinyin": "Shàngwǔ jiǔ diǎn wǒ gēn Zhōngguó péngyou jiànmiàn, xiàwǔ wǒ yǒu shíjiān, nǐ yǒu shénme shì?",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我想请你看中国电影。",
+      "pinyin": "Wǒ xiǎng qǐng nǐ kàn Zhōngguó diànyǐng.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t016",
+      "sentence_type": "text_dialogue",
+      "hanzi": "好啊。电影几点开始？",
+      "pinyin": "Hǎo a. Diànyǐng jǐ diǎn kāishǐ?",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t017",
+      "sentence_type": "text_dialogue",
+      "hanzi": "下午两点半开始。我们两点一刻去吧。",
+      "pinyin": "Xiàwǔ liǎng diǎn bàn kāishǐ. Wǒmen liǎng diǎn yí kè qù ba.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t018",
+      "sentence_type": "text_dialogue",
+      "hanzi": "好。再见！",
+      "pinyin": "Hǎo. Zàijiàn!",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l09-t019",
+      "sentence_type": "text_dialogue",
+      "hanzi": "再见！",
+      "pinyin": "Zàijiàn!",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l09",
+      "lesson_number": 9,
+      "lesson_title": "你今天有什么安排",
+      "section_id": "dc2-ec1-l09-s08",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 95,
+        "printed_page": 92
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "劳驾，帮我叫辆出租车！",
+      "pinyin": "Láojià, bāng wǒ jiào liàng chūzūchē!",
+      "translation": "Excuse me, please get me a taxi.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s13",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 115,
+        "printed_page": 112
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "明天见！（不见不散！）",
+      "pinyin": "Míngtiān jiàn! (Bú jiàn bú sàn!)",
+      "translation": "See you tomorrow! (Be there or be square!)",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s13",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 115,
+        "printed_page": 112
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "这个城市西边有一个公园，叫西山公园。那里有山，有水，有树，有花，风景非常漂亮，空气也非常新鲜。每天都有很多人去那里爬山，看风景，呼吸新鲜空气。这个星期天我们也去爬山。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s03",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 105,
+        "printed_page": 102
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "这个星期天你忙不忙？",
+      "pinyin": "Zhè ge xīngqītiān nǐ máng bu máng?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我不忙。",
+      "pinyin": "Wǒ bù máng.",
+      "speaker": "朋友",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "星期天我们去爬山，你去不去？",
+      "pinyin": "Xīngqītiān wǒmen qù pá shān, nǐ qù bu qù?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你们去哪儿爬山？",
+      "pinyin": "Nǐmen qù nǎr pá shān?",
+      "speaker": "朋友",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "去西山。",
+      "pinyin": "Qù Xīshān.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "听说西山非常漂亮，我也想跟你们一起去。",
+      "pinyin": "Tīngshuō Xīshān fēicháng piàoliang, wǒ yě xiǎng gēn nǐmen yìqǐ qù.",
+      "speaker": "朋友",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "太好了。我们早上八点出发。",
+      "pinyin": "Tài hǎo le. Wǒmen zǎoshang bā diǎn chūfā.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我七点半去找你。",
+      "pinyin": "Wǒ qī diǎn bàn qù zhǎo nǐ.",
+      "speaker": "朋友",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s05",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 106,
+        "printed_page": 103
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "大家累不累？",
+      "pinyin": "Dàjiā lèi bu lèi?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 107,
+        "printed_page": 104
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "累！",
+      "pinyin": "Lèi!",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 107,
+        "printed_page": 104
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我也觉得很累，我们休息一下吧。",
+      "pinyin": "Wǒ yě juéde hěn lèi, wǒmen xiūxi yíxià ba.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 107,
+        "printed_page": 104
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "前边有一个小茶馆，我们去那儿喝一点儿茶，好不好？",
+      "pinyin": "Qiánbian yǒu yí ge xiǎo cháguǎn, wǒmen qù nàr hē yìdiǎnr chá, hǎo bu hǎo?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l10-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "好啊！",
+      "pinyin": "Hǎo a!",
+      "speaker": "大家",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l10",
+      "lesson_number": 10,
+      "lesson_title": "这个星期天你忙不忙",
+      "section_id": "dc2-ec1-l10-s07",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 108,
+        "printed_page": 105
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "最近怎么样？",
+      "pinyin": "Zuìjìn zěnmeyàng?",
+      "translation": "How are you doing these days?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 126,
+        "printed_page": 123
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "你有事吗？",
+      "pinyin": "Nǐ yǒu shì ma?",
+      "translation": "Can I help you (with anything)? / What's up?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 126,
+        "printed_page": 123
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 同屋在哪儿工作？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 平时在哪儿吃饭？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "休息的时候，“我” 和同屋做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "崔浩在家吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "他在哪儿？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "他的手机号码是多少？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁周末干什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-q08",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜、阿明和崔浩周末都干什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "我的同屋是中国人，他在一家汽车公司工作。他每天都很忙，从早上八点到下午五点都在公司上班，有时候周末也去上班。平时我在学校食堂吃饭，他也不在家吃饭。休息的时候，我们在家做饭。我做韩国菜，他做中国菜，我们一起吃饭聊天儿。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 117,
+        "printed_page": 114
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！请问你找谁？",
+      "pinyin": "Nǐ hǎo! Qǐngwèn nǐ zhǎo shéi?",
+      "speaker": "王朋",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你好！我是崔浩的同学山田。崔浩在吗？",
+      "pinyin": "Nǐ hǎo! Wǒ shì Cuī Hào de tóngxué Shāntián. Cuī Hào zài ma?",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他不在。现在他在朋友家吃晚饭。",
+      "pinyin": "Tā bú zài. Xiànzài tā zài péngyou jiā chī wǎnfàn.",
+      "speaker": "王朋",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "他的手机号码是多少，你知道吗？",
+      "pinyin": "Tā de shǒujī hàomǎ shì duōshao, nǐ zhīdào ma?",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "知道，号码是：13261231948。",
+      "pinyin": "Zhīdào, hàomǎ shì: yāo sān èr liù yāo èr sān yāo jiǔ sì bā.",
+      "speaker": "王朋",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "谢谢你！",
+      "pinyin": "Xièxie nǐ!",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不用谢。",
+      "pinyin": "Búyòng xiè.",
+      "speaker": "王朋",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 118,
+        "printed_page": 115
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "今天星期五，周末你们都干什么？",
+      "pinyin": "Jīntiān xīngqīwǔ, zhōumò nǐmen dōu gàn shénme?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "没事的时候，我在宿舍上网。",
+      "pinyin": "Méi shì de shíhou, wǒ zài sùshè shàng wǎng.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我在一个学校学习画画儿。",
+      "pinyin": "Wǒ zài yí ge xuéxiào xuéxí huà huàr.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你学习中国画吗？",
+      "pinyin": "Nǐ xuéxí zhōngguóhuà ma?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "对，我喜欢中国画。你们周末干什么？",
+      "pinyin": "Duì, wǒ xǐhuan zhōngguóhuà. Nǐmen zhōumò gàn shénme?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我一般在家看书、听音乐，有时候也去超市买东西。",
+      "pinyin": "Wǒ yìbān zài jiā kàn shū, tīng yīnyuè, yǒushíhou yě qù chāoshì mǎi dōngxi.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l11-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我和我同屋一块儿收拾房间，一块儿吃饭、聊天儿。",
+      "pinyin": "Wǒ hé wǒ tóngwū yíkuàir shōushi fángjiān, yíkuàir chī fàn, liáo tiānr.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l11",
+      "lesson_number": 11,
+      "lesson_title": "我在学校食堂吃饭",
+      "section_id": "dc2-ec1-l11-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 119,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我来介绍一下，这位是张鹏先生。",
+      "pinyin": "Wǒ lái jièshào yíxià, zhè wèi shì Zhāng Péng xiānsheng.",
+      "translation": "Let me introduce you. This is Mr. Zhang Peng.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 137,
+        "printed_page": 134
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "认识您很高兴。",
+      "pinyin": "Rènshi nín hěn gāoxìng.",
+      "translation": "Pleased to meet you.",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 137,
+        "printed_page": 134
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 对什么课感兴趣？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 128,
+        "printed_page": 125
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 想选什么课？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 128,
+        "printed_page": 125
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明喜欢什么运动？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "崔浩有什么爱好？马丁呢？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁喜欢喝茶还是喝咖啡？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明喜欢喝什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "这学期语言学院有六门兴趣课。我对书法、太极拳很感兴趣，可是这两门课上课时间一样，我选书法还是太极拳呢？这学期我想选太极拳，下学期我再选书法吧。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 128,
+        "printed_page": 125
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "阿明，你喜欢什么运动？",
+      "pinyin": "Āmíng, nǐ xǐhuan shénme yùndòng?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我喜欢跑步。我觉得跑步对身体很好。",
+      "pinyin": "Wǒ xǐhuan pǎo bù. Wǒ juéde pǎo bù duì shēntǐ hěn hǎo.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你早上跑步，还是晚上跑步？",
+      "pinyin": "Nǐ zǎoshang pǎo bù, háishi wǎnshang pǎo bù?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我一般晚上跑步。",
+      "pinyin": "Wǒ yìbān wǎnshang pǎo bù.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "崔浩，你有什么爱好？",
+      "pinyin": "Cuī Hào, nǐ yǒu shénme àihào?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我喜欢足球，也喜欢打篮球。",
+      "pinyin": "Wǒ xǐhuan zúqiú, yě xǐhuan dǎ lánqiú.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "马丁，你呢？",
+      "pinyin": "Mǎdīng, nǐ ne?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我最喜欢骑自行车。我还准备学习太极拳，明天我去报名。",
+      "pinyin": "Wǒ zuì xǐhuan qí zìxíngchē. Wǒ hái zhǔnbèi xuéxí tàijíquán, míngtiān wǒ qù bào míng.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 129,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我有咖啡和茶，两位喝点儿什么？",
+      "pinyin": "Wǒ yǒu kāfēi hé chá, liǎng wèi hē diǎnr shénme?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我喜欢喝茶。你有什么茶？",
+      "pinyin": "Wǒ xǐhuan hē chá. Nǐ yǒu shénme chá?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我有红茶和绿茶。你要红茶还是绿茶？",
+      "pinyin": "Wǒ yǒu hóngchá hé lǜchá. Nǐ yào hóngchá háishi lǜchá?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我要一杯红茶。",
+      "pinyin": "Wǒ yào yì bēi hóngchá.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "阿明，你要茶还是咖啡？",
+      "pinyin": "Āmíng, nǐ yào chá háishi kāfēi?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我要咖啡。",
+      "pinyin": "Wǒ yào kāfēi.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t016",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你也喜欢喝咖啡吗？",
+      "pinyin": "Nǐ yě xǐhuan hē kāfēi ma?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t017",
+      "sentence_type": "text_dialogue",
+      "hanzi": "是。我听说你非常喜欢喝咖啡，对吗？",
+      "pinyin": "Shì. Wǒ tīngshuō nǐ fēicháng xǐhuan hē kāfēi, duì ma?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l12-t018",
+      "sentence_type": "text_dialogue",
+      "hanzi": "没错儿。",
+      "pinyin": "Méi cuòr.",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l12",
+      "lesson_number": 12,
+      "lesson_title": "你要茶还是咖啡",
+      "section_id": "dc2-ec1-l12-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 130,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "请问，友谊宾馆在哪儿？",
+      "pinyin": "Qǐngwèn, Yǒuyì Bīnguǎn zài nǎr?",
+      "translation": "Excuse me, where's the Friendship Hotel?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 148,
+        "printed_page": 145
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "请问，这个汉语怎么说？",
+      "pinyin": "Qǐngwèn, zhè ge Hànyǔ zěnme shuō?",
+      "translation": "Excuse me, how do you say this in Chinese?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 148,
+        "printed_page": 145
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田什么时候去看房子了？那套房子怎么样？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 139,
+        "printed_page": 136
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "星期一山田又去看房子了，这套房子怎么样？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 139,
+        "printed_page": 136
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田搬家了吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田现在的家离学校远吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "山田昨天请客，崔浩怎么没去？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "山田想租一套房子，他上星期六去看房子了。那套房子在学校旁边，去学校很方便，买东西也很方便。可是，他觉得房子太大，房租也太贵，每个月需要4500块钱。最后他没租。这个星期一，他又去看房子了，他对这套房子很满意。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 139,
+        "printed_page": 136
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "听说你星期一又去看房子了，什么时候搬家啊？",
+      "pinyin": "Tīngshuō nǐ xīngqīyī yòu qù kàn fángzi le, shénme shíhou bān jiā a?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我已经搬家了。",
+      "pinyin": "Wǒ yǐjīng bān jiā le.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "这套房子怎么样？",
+      "pinyin": "Zhè tào fángzi zěnmeyàng?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不错。",
+      "pinyin": "Búcuò.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "房租贵不贵？",
+      "pinyin": "Fángzū guì bu guì?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不太贵。",
+      "pinyin": "Bú tài guì.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "离学校远吗？",
+      "pinyin": "Lí xuéxiào yuǎn ma?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不远，骑自行车、走路都行。有时间请你们去喝茶。",
+      "pinyin": "Bù yuǎn, qí zìxíngchē, zǒu lù dōu xíng. Yǒu shíjiān qǐng nǐmen qù hē chá.",
+      "speaker": "山田",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "好啊！",
+      "pinyin": "Hǎo a!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你吃早饭了吗？",
+      "pinyin": "Nǐ chī zǎofàn le ma?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "没有。你呢？",
+      "pinyin": "Méiyǒu. Nǐ ne?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我也没吃，我们一起吃吧。",
+      "pinyin": "Wǒ yě méi chī, wǒmen yìqǐ chī ba.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "山田搬家了。他昨天请客，你怎么没去？",
+      "pinyin": "Shāntián bān jiā le. Tā zuótiān qǐng kè, nǐ zěnme méi qù?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我父母来了，我们昨天去玩儿了。",
+      "pinyin": "Wǒ fùmǔ lái le, wǒmen zuótiān qù wánr le.",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l13",
+      "lesson_number": 13,
+      "lesson_title": "我已经搬家了",
+      "section_id": "dc2-ec1-l13-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我们机场（哈尔滨）见。",
+      "pinyin": "Wǒmen jīchǎng (Hā'ěrbīn) jiàn.",
+      "translation": "See you at the airport (in Harbin).",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 160,
+        "printed_page": 157
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我们电话（邮件）联系。",
+      "pinyin": "Wǒmen diànhuà (yóujiàn) liánxì.",
+      "translation": "Keep in touch by phone (e-mail).",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 160,
+        "printed_page": 157
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "北京今年冬天冷不冷？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "泰国的冬天冷不冷？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "“我” 去商场买了什么东西？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "崔浩什么时候去医院看病？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明感冒好了吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "林娜也生病了吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-q07",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明每天跑步吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "今年冬天北京特别冷，很多同学都感冒了，我也感冒了。我们泰国冬天不太冷，不用穿很厚的衣服，可是在北京不行。昨天我去了一趟商场。商场里，冬天的衣服真多。我买了一件毛衣，还买了一件羽绒服。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你去医院看病了吗？",
+      "pinyin": "Nǐ qù yīyuàn kàn bìng le ma?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "还没有，我想一下课就去。你怎么了？",
+      "pinyin": "Hái méiyǒu, wǒ xiǎng yí xià kè jiù qù. Nǐ zěnme le?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我吃了很多药，又穿了一件新羽绒服，感冒昨天就好了。",
+      "pinyin": "Wǒ chī le hěn duō yào, yòu chuān le yí jiàn xīn yǔróngfú, gǎnmào zuótiān jiù hǎo le.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "这么快呀！",
+      "pinyin": "Zhème kuài ya!",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "林娜，你怎么买了这么多水果？",
+      "pinyin": "Línnà, nǐ zěnme mǎi le zhème duō shuǐguǒ?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我朋友生病了，我去看她。你去哪儿？",
+      "pinyin": "Wǒ péngyou shēng bìng le, wǒ qù kàn tā. Nǐ qù nǎr?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我去跑步。",
+      "pinyin": "Wǒ qù pǎo bù.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "天气这么冷，你还每天跑步吗？",
+      "pinyin": "Tiānqì zhème lěng, nǐ hái měi tiān pǎo bù ma?",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不是每天跑，但是我一有空儿就去跑。",
+      "pinyin": "Bú shì měi tiān pǎo, dànshì wǒ yì yǒu kòngr jiù qù pǎo.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你真行！",
+      "pinyin": "Nǐ zhēn xíng!",
+      "speaker": "林娜",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l14",
+      "lesson_number": 14,
+      "lesson_title": "我买了一件毛衣",
+      "section_id": "dc2-ec1-l14-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-exp01",
+      "sentence_type": "classroom_expression",
+      "hanzi": "下星期一到泰国的航班还有票吗？",
+      "pinyin": "Xià xīngqīyī dào Tàiguó de hángbān hái yǒu piào ma?",
+      "translation": "Are there any tickets available for next Monday's flight to Thailand?",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 173,
+        "printed_page": 170
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-exp02",
+      "sentence_type": "classroom_expression",
+      "hanzi": "我要两张11号到成都的硬卧。",
+      "pinyin": "Wǒ yào liǎng zhāng shíyī hào dào Chéngdū de yìngwò.",
+      "translation": "I want two semi-cushioned berth tickets to Chengdu on the 11th (of this month).",
+      "speaker": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s12",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 173,
+        "printed_page": 170
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q01",
+      "sentence_type": "comprehension_question",
+      "hanzi": "这学期朱云想做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 161,
+        "printed_page": 158
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q02",
+      "sentence_type": "comprehension_question",
+      "hanzi": "汉思要学习什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 161,
+        "printed_page": 158
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q03",
+      "sentence_type": "comprehension_question",
+      "hanzi": "在美国，大学生可以打工吗？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 162,
+        "printed_page": 159
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q04",
+      "sentence_type": "comprehension_question",
+      "hanzi": "美国大学生打工一般做什么工作？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 162,
+        "printed_page": 159
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q05",
+      "sentence_type": "comprehension_question",
+      "hanzi": "马丁假期想做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-q06",
+      "sentence_type": "comprehension_question",
+      "hanzi": "阿明假期要做什么？",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t001",
+      "sentence_type": "text_passage",
+      "hanzi": "朱云这学期不太忙，她想打工挣点儿钱。林娜告诉朱云，她的朋友汉思要想找一个汉语老师。汉思会英语和法语，不会汉语，他要学习汉语。林娜觉得朱云当汉思的老师很合适，她可以辅导汉思学习汉语，她和汉思也可以互相学习。",
+      "pinyin": null,
+      "speaker": null,
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s02",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 161,
+        "printed_page": 158
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t002",
+      "sentence_type": "text_dialogue",
+      "hanzi": "马丁，在美国，大学生可以打工吗？",
+      "pinyin": "Mǎdīng, zài Měiguó, dàxuéshēng kěyǐ dǎ gōng ma?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 162,
+        "printed_page": 159
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t003",
+      "sentence_type": "text_dialogue",
+      "hanzi": "可以，很多大学生都打工。",
+      "pinyin": "Kěyǐ, hěn duō dàxuéshēng dōu dǎ gōng.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 163,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t004",
+      "sentence_type": "text_dialogue",
+      "hanzi": "学生一般能做什么工作？",
+      "pinyin": "Xuésheng yìbān néng zuò shénme gōngzuò?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 163,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t005",
+      "sentence_type": "text_dialogue",
+      "hanzi": "学生可以在大学的餐厅、图书馆或者办公室帮忙，可以到公司去工作，也可以去当老师。",
+      "pinyin": "Xuésheng kěyǐ zài dàxué de cāntīng, túshūguǎn huòzhě bàngōngshì bāngmáng, kěyǐ dào gōngsī qù gōngzuò, yě kěyǐ qù dāng lǎoshī.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 163,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t006",
+      "sentence_type": "text_dialogue",
+      "hanzi": "放假的时候你也要打工吗？",
+      "pinyin": "Fàng jià de shíhou nǐ yě yào dǎ gōng ma?",
+      "speaker": "崔浩",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 163,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t007",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我不想打工，我想去旅游。",
+      "pinyin": "Wǒ bù xiǎng dǎ gōng, wǒ xiǎng qù lǚyóu.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s04",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 163,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t008",
+      "sentence_type": "text_dialogue",
+      "hanzi": "放假以后，我想去泰国玩儿，可是我不会说泰语，有问题吗？",
+      "pinyin": "Fàng jià yǐhòu, wǒ xiǎng qù Tàiguó wánr, kěshì wǒ bú huì shuō Tàiyǔ, yǒu wèntí ma?",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t009",
+      "sentence_type": "text_dialogue",
+      "hanzi": "没问题。很多泰国人都能说一点儿英语。",
+      "pinyin": "Méi wèntí. Hěn duō Tàiguó rén dōu néng shuō yìdiǎnr Yīngyǔ.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t010",
+      "sentence_type": "text_dialogue",
+      "hanzi": "太好了！",
+      "pinyin": "Tài hǎo le!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t011",
+      "sentence_type": "text_dialogue",
+      "hanzi": "假期我也回家，我可以开车陪你玩儿。",
+      "pinyin": "Jiàqī wǒ yě huí jiā, wǒ kěyǐ kāi chē péi nǐ wánr.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t012",
+      "sentence_type": "text_dialogue",
+      "hanzi": "不用，我知道你假期还要去工作。",
+      "pinyin": "Búyòng, wǒ zhīdào nǐ jiàqī hái yào qù gōngzuò.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t013",
+      "sentence_type": "text_dialogue",
+      "hanzi": "你会不会开车？",
+      "pinyin": "Nǐ huì bu huì kāi chē?",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t014",
+      "sentence_type": "text_dialogue",
+      "hanzi": "会。",
+      "pinyin": "Huì.",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t015",
+      "sentence_type": "text_dialogue",
+      "hanzi": "我可以帮你租一辆汽车，开车比较方便。",
+      "pinyin": "Wǒ kěyǐ bāng nǐ zū yí liàng qìchē, kāi chē bǐjiào fāngbiàn.",
+      "speaker": "阿明",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    },
+    {
+      "id": "dc2-ec1-l15-t016",
+      "sentence_type": "text_dialogue",
+      "hanzi": "非常感谢！",
+      "pinyin": "Fēicháng gǎnxiè!",
+      "speaker": "马丁",
+      "translation": null,
+      "lesson_id": "dc2-ec1-l15",
+      "lesson_number": 15,
+      "lesson_title": "大学生可以打工吗",
+      "section_id": "dc2-ec1-l15-s06",
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 164,
+        "printed_page": 161
+      }
+    }
+  ]
+}

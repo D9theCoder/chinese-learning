@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://corpus.chinese-learning.org/schemas/common.schema.json",
+  "title": "CommonDefinitions",
+  "description": "Shared definitions for Chinese textbook corpus",
+  "definitions": {
+    "source_reference": {
+      "type": "object",
+      "required": ["source_id", "pdf_page"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "pdf_page": { "type": "integer", "minimum": 1, "maximum": 174 },
+        "printed_page": { "type": ["integer", "null"], "minimum": 1 },
+        "bbox": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Normalized bounding box [ymin, xmin, ymax, xmax]"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification_metadata": {
+      "type": "object",
+      "required": ["status", "source_origin"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unreviewed", "machine_checked", "needs_review", "human_verified"]
+        },
+        "source_origin": {
+          "type": "string",
+          "enum": ["textbook", "editorial", "generated"]
+        },
+        "issues": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "bilingual_title": {
+      "type": "object",
+      "required": ["zh"],
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" },
+        "pinyin": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "audio_meta": {
+      "type": "object",
+      "required": ["track_indicator", "available"],
+      "properties": {
+        "track_indicator": { "type": ["string", "null"] },
+        "available": { "type": "boolean" },
+        "asset_uri": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

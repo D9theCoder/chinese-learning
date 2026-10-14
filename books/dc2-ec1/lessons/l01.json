@@ -1,0 +1,1189 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l01",
+  "book_id": "dc2-ec1",
+  "lesson_number": 1,
+  "title": {
+    "zh": "你好",
+    "en": "Hello",
+    "pinyin": "Nǐ hǎo"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 4,
+    "pdf_page_end": 11,
+    "printed_page_start": 1,
+    "printed_page_end": 8
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l01-s01",
+      "type": "phonetics",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音练习",
+        "en": "Part One Phonetics - Phonetic Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 4,
+        "printed_page": 1
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "audio": {
+          "track_indicator": "1-1",
+          "available": false,
+          "note": "Audio CD track 1-1"
+        },
+        "exercises": [
+          {
+            "id": "dc2-ec1-l01-pe01",
+            "number": 1,
+            "prompt_zh": "听读辨音",
+            "prompt_en": "Listen, read and discriminate the sounds.",
+            "track_indicator": "1-1",
+            "contrasts": [
+              {
+                "pair": "b — p",
+                "words": [
+                  "bo — po",
+                  "bu — pu",
+                  "bei — pei",
+                  "bao — pao",
+                  "ban — pan"
+                ]
+              },
+              {
+                "pair": "d — t",
+                "words": [
+                  "da — ta",
+                  "dan — tan",
+                  "dou — tou",
+                  "ding — ting",
+                  "dong — tong"
+                ]
+              },
+              {
+                "pair": "g — k",
+                "words": [
+                  "ge — ke",
+                  "gu — ku",
+                  "gai — kai",
+                  "geng — keng",
+                  "gang — kang"
+                ]
+              },
+              {
+                "pair": "f — h",
+                "words": [
+                  "fa — ha",
+                  "fu — hu",
+                  "fei — hei",
+                  "fan — han",
+                  "fou — hou"
+                ]
+              },
+              {
+                "pair": "n — l",
+                "words": [
+                  "ni — li",
+                  "nu — lu",
+                  "nei — lei",
+                  "nín — lín",
+                  "nang — lang"
+                ]
+              },
+              {
+                "pair": "o — e",
+                "words": [
+                  "mo — me",
+                  "bo — ge",
+                  "fo — he",
+                  "po — ke"
+                ]
+              },
+              {
+                "pair": "o — u",
+                "words": [
+                  "bo — bu",
+                  "po — pu",
+                  "mo — mu",
+                  "fo — fu"
+                ]
+              },
+              {
+                "pair": "an — ang",
+                "words": [
+                  "pan — pang",
+                  "tan — tang",
+                  "gan — gang",
+                  "kan — kang"
+                ]
+              },
+              {
+                "pair": "en — eng",
+                "words": [
+                  "ben — beng",
+                  "men — meng",
+                  "nen — neng",
+                  "ken — keng"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dc2-ec1-l01-pe02",
+            "number": 2,
+            "prompt_zh": "唱读四声",
+            "prompt_en": "Practice the four tones.",
+            "track_indicator": "1-2",
+            "tone_drills": [
+              [
+                "nī",
+                "ní",
+                "nǐ",
+                "nì"
+              ],
+              [
+                "lī",
+                "lí",
+                "lǐ",
+                "lì"
+              ],
+              [
+                "hāo",
+                "háo",
+                "hǎo",
+                "hào"
+              ],
+              [
+                "gē",
+                "gé",
+                "gě",
+                "gè"
+              ],
+              [
+                "mā",
+                "má",
+                "mǎ",
+                "mà"
+              ],
+              [
+                "lōu",
+                "lóu",
+                "lǒu",
+                "lòu"
+              ],
+              [
+                "mō",
+                "mó",
+                "mǒ",
+                "mò"
+              ],
+              [
+                "fēn",
+                "fén",
+                "fěn",
+                "fèn"
+              ],
+              [
+                "pū",
+                "pú",
+                "pǔ",
+                "pù"
+              ],
+              [
+                "pēng",
+                "péng",
+                "pěng",
+                "pèng"
+              ],
+              [
+                "bāi",
+                "bái",
+                "bǎi",
+                "bài"
+              ],
+              [
+                "hōng",
+                "hóng",
+                "hǒng",
+                "hòng"
+              ]
+            ]
+          },
+          {
+            "id": "dc2-ec1-l01-pe03",
+            "number": 3,
+            "prompt_zh": "听读辨调",
+            "prompt_en": "Listen, read and discriminate the tones.",
+            "track_indicator": "1-3",
+            "pairs": [
+              [
+                "ní — nǐ",
+                "mīn — mín",
+                "míng — mǐng",
+                "ké — kè"
+              ],
+              [
+                "lī — lí",
+                "háo — hǎo",
+                "dīng — dǐng",
+                "tá — tà"
+              ],
+              [
+                "nǎ — nà",
+                "yī — yí",
+                "mā — mǎ",
+                "bù — bú"
+              ],
+              [
+                "līn — lín",
+                "ěr — èr",
+                "lǖ — lù",
+                "mò — mó"
+              ]
+            ]
+          },
+          {
+            "id": "dc2-ec1-l01-pe04",
+            "number": 4,
+            "prompt_zh": "听后标上声调",
+            "prompt_en": "Listen and add the tone marks.",
+            "track_indicator": "1-4",
+            "items": [
+              "ma",
+              "tong",
+              "lü",
+              "bai",
+              "po",
+              "feng",
+              "gu",
+              "ni",
+              "ka",
+              "pei",
+              "han",
+              "ding"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s02",
+      "type": "phonetics",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音知识",
+        "en": "Part One Phonetics - Phonetic Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 5,
+        "printed_page": 2
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "notes": [
+          {
+            "title_zh": "音节",
+            "title_en": "Syllables",
+            "explanation_zh": "汉语的音节一般由声母、韵母和声调组成，音节开头的辅音是声母，声母后面的部分是韵母。在音节 “lǐ” 中，“l” 是声母，“i” 是韵母，“ˇ” 是声调。音节也可以没有声母，只有韵母和声调，例如 “é”。",
+            "explanation_en": "A pinyin syllable is usually composed of an initial, a final and a tone. The consonant that starts a syllable is called the initial, and the part after the initial is the final. For example, in \"lǐ\", \"l\" is the initial, \"i\" is the final, and \"ˇ\" is the tone mark. Some syllables do not have initials. A final and a tone can also make a syllable, such as \"é\"."
+          },
+          {
+            "title_zh": "声母和韵母",
+            "title_en": "Initials and finals",
+            "initials": [
+              "b [p]",
+              "p [p']",
+              "m [m]",
+              "f [f]",
+              "d [t]",
+              "t [t']",
+              "n [n]",
+              "l [l]",
+              "g [k]",
+              "k [k']",
+              "h [x]"
+            ],
+            "finals": [
+              "a [a]",
+              "o [o]",
+              "e [ɤ]",
+              "i [i]",
+              "u [u]",
+              "ü [y]",
+              "er [ər]",
+              "ai [ai]",
+              "ei [ei]",
+              "ao [au]",
+              "ou [ou]",
+              "an [an]",
+              "en [ən]",
+              "ang [aŋ]",
+              "eng [əŋ]",
+              "ing [iŋ]",
+              "ong [uŋ]"
+            ]
+          },
+          {
+            "title_zh": "声调",
+            "title_en": "Tones",
+            "explanation_zh": "汉语是有声调的语言，声调不同，意义就可能不一样。汉语普通话有四个基本声调。表示声调的符号有四个：“ˉ” 表示第一声，“ˊ” 表示第二声，“ˇ” 表示第三声，“ˋ” 表示第四声。如：mā, má, mǎ, mà。调号标在主要元音的上面。",
+            "explanation_en": "Chinese is a tone language. Different tones may result in different meanings. There are four basic tones in Chinese. They are marked as \"ˉ\" (the 1st tone), \"ˊ\" (the 2nd tone), \"ˇ\" (the 3rd tone) and \"ˋ\" (the 4th tone) respectively. For example, mā, má, mǎ, mà. Tones are marked above the main vowel of the pinyin syllable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一生词与专名",
+        "en": "Part Two Texts - Text 1 Vocabulary and Proper Names"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 7,
+        "printed_page": 4
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "1-7",
+        "entries": [
+          {
+            "id": "dc2-ec1-l01-v001",
+            "item_number": 1,
+            "hanzi": "你",
+            "pinyin": "nǐ",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "you (singular)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v002",
+            "item_number": 2,
+            "hanzi": "好",
+            "pinyin": "hǎo",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "good, fine, nice"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v003",
+            "item_number": 1,
+            "hanzi": "马丁",
+            "pinyin": "Mǎdīng",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Martin, name of an American student"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v004",
+            "item_number": 2,
+            "hanzi": "林娜",
+            "pinyin": "Línnà",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Linna, name of a French student"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一",
+        "en": "Part Two Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 7,
+        "printed_page": 4
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "1-8",
+        "lines": [
+          {
+            "id": "dc2-ec1-l01-t001",
+            "speaker": "马丁",
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "translation": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t002",
+            "speaker": "林娜",
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "translation": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二生词与专名",
+        "en": "Part Two Texts - Text 2 Vocabulary and Proper Names"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 7,
+        "printed_page": 4
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "1-9",
+        "entries": [
+          {
+            "id": "dc2-ec1-l01-v005",
+            "item_number": null,
+            "hanzi": "您",
+            "pinyin": "nín",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "you (polite singular)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v006",
+            "item_number": 1,
+            "hanzi": "李一民",
+            "pinyin": "Lǐ Yīmín",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Li Yimin, name of a Chinese teacher"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v007",
+            "item_number": 2,
+            "hanzi": "阿明",
+            "pinyin": "Āmíng",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "A'ming, name of a Thai student"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 7,
+              "printed_page": 4
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二",
+        "en": "Part Two Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "1-10",
+        "lines": [
+          {
+            "id": "dc2-ec1-l01-t003",
+            "speaker": "李一民",
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "translation": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t004",
+            "speaker": "阿明",
+            "hanzi": "您好！",
+            "pinyin": "Nín hǎo!",
+            "translation": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s07",
+      "type": "vocabulary",
+      "order": 7,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三生词",
+        "en": "Part Two Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "1-11",
+        "entries": [
+          {
+            "id": "dc2-ec1-l01-v008",
+            "item_number": 1,
+            "hanzi": "零",
+            "pinyin": "líng",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "zero"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v009",
+            "item_number": 2,
+            "hanzi": "一",
+            "pinyin": "yī",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "one"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v010",
+            "item_number": 3,
+            "hanzi": "二",
+            "pinyin": "èr",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "two"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v011",
+            "item_number": 4,
+            "hanzi": "五",
+            "pinyin": "wǔ",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "five"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v012",
+            "item_number": 5,
+            "hanzi": "八",
+            "pinyin": "bā",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "eight"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s08",
+      "type": "text",
+      "order": 8,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三 (学数字)",
+        "en": "Part Two Texts - Text Three (Numbers)"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "1-12",
+        "lines": [
+          {
+            "id": "dc2-ec1-l01-t005",
+            "hanzi": "零",
+            "pinyin": "líng",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t006",
+            "hanzi": "一",
+            "pinyin": "yī",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t007",
+            "hanzi": "二",
+            "pinyin": "èr",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t008",
+            "hanzi": "五",
+            "pinyin": "wǔ",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-t009",
+            "hanzi": "八",
+            "pinyin": "bā",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 8,
+              "printed_page": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s09",
+      "type": "grammar",
+      "order": 9,
+      "title": {
+        "zh": "综合注释 - 您好！",
+        "en": "Comprehensive Notes - Nín hǎo!"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 8,
+        "printed_page": 5
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l01-g01",
+            "topic_zh": "您好！",
+            "topic_en": "Nín hǎo!",
+            "explanation_zh": "“您” 是 “你” 的尊称，一般用来称长辈、年长的人、上级，也可以用来称同辈的人，表示礼貌。",
+            "explanation_en": "\"您\" is a more polite form of \"你\". It is usually used for seniors or people of an older generation or a higher rank. It can also be used for people of the same age in order to sound more formal and polite."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 9,
+        "printed_page": 6
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "1-13",
+        "entries": [
+          {
+            "id": "dc2-ec1-l01-v013",
+            "item_number": 1,
+            "hanzi": "你们",
+            "pinyin": "nǐmen",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "you (plural)"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 9,
+              "printed_page": 6
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l01-v014",
+            "item_number": 2,
+            "hanzi": "老师",
+            "pinyin": "lǎoshī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "teacher"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 9,
+              "printed_page": 6
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s11",
+      "type": "classroom_activity",
+      "order": 11,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activity"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 9,
+        "printed_page": 6
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "instructions_zh": "两人一组进行声母和韵母拼读练习：一个人说一个声母和一个韵母，另一个人拼读出来",
+        "instructions_en": "Work in pairs to practice spelling the syllables with the initials and finals. One student provides an initial and a final, and the other spells out the complete syllable and reads it aloud.",
+        "example": "b ao -> bao"
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "综合练习 - 怎样跟他们打招呼",
+        "en": "Comprehensive Exercises - How do you greet them?"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 9,
+        "printed_page": 6
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "dc2-ec1-l01-ex01",
+            "number": 1,
+            "prompt_zh": "怎样跟他们打招呼",
+            "prompt_en": "How do you greet them?",
+            "exercise_type": "dialogue_completion",
+            "items": [
+              {
+                "number": 1,
+                "prompt_a": "你好！ Nǐ hǎo!",
+                "blank_b": "B: ________ !",
+                "answer": null,
+                "answer_status": "not_provided"
+              },
+              {
+                "number": 2,
+                "prompt_a": "老师好！ Lǎoshī hǎo!",
+                "blank_b": "B: ________ !",
+                "answer": null,
+                "answer_status": "not_provided"
+              },
+              {
+                "number": 3,
+                "prompt_a": "您好！ Nín hǎo!",
+                "blank_b": "B: ________ !",
+                "answer": null,
+                "answer_status": "not_provided"
+              },
+              {
+                "number": 4,
+                "prompt_a": "A: ________ !",
+                "prompt_b": "B: 你好！ Nǐ hǎo!",
+                "answer": null,
+                "answer_status": "not_provided"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s13",
+      "type": "character_writing",
+      "order": 13,
+      "title": {
+        "zh": "第三部分 学写汉字",
+        "en": "Part Three Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 10,
+        "printed_page": 7
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "strokes": [
+          {
+            "stroke_shape": "一",
+            "name_zh": "横",
+            "name_pinyin": "héng",
+            "example_characters": [
+              "一",
+              "二"
+            ]
+          },
+          {
+            "stroke_shape": "丨",
+            "name_zh": "竖",
+            "name_pinyin": "shù",
+            "example_characters": [
+              "十 shí ten"
+            ]
+          },
+          {
+            "stroke_shape": "丿",
+            "name_zh": "撇",
+            "name_pinyin": "piě",
+            "example_characters": [
+              "人 rén person"
+            ]
+          },
+          {
+            "stroke_shape": "丶",
+            "name_zh": "捺",
+            "name_pinyin": "nà",
+            "example_characters": [
+              "八"
+            ]
+          }
+        ],
+        "stroke_order_rules": [
+          {
+            "rule_zh": "先横后竖",
+            "rule_en": "\"héng\" precedes \"shù\"",
+            "examples": [
+              "十"
+            ]
+          },
+          {
+            "rule_zh": "先撇后捺",
+            "rule_en": "\"piě\" precedes \"nà\"",
+            "examples": [
+              "人",
+              "八"
+            ]
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "一"
+          },
+          {
+            "character": "二"
+          },
+          {
+            "character": "十"
+          },
+          {
+            "character": "八"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l01-s14",
+      "type": "other",
+      "order": 14,
+      "title": {
+        "zh": "课堂用语",
+        "en": "Classroom Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 11,
+        "printed_page": 8
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "1-14",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "上课！",
+            "pinyin": "Shàng kè!",
+            "english": "Class begins.",
+            "id": "dc2-ec1-l01-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "下课！",
+            "pinyin": "Xià kè!",
+            "english": "Class is over.",
+            "id": "dc2-ec1-l01-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

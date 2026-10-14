@@ -1,0 +1,1471 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l14",
+  "book_id": "dc2-ec1",
+  "lesson_number": 14,
+  "title": {
+    "zh": "我买了一件毛衣",
+    "en": "I Bought a Sweater",
+    "pinyin": "Wǒ mǎi le yí jiàn máoyī"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 149,
+    "pdf_page_end": 160,
+    "printed_page_start": 146,
+    "printed_page_end": 157
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l14-s01",
+      "type": "vocabulary",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一生词与专名",
+        "en": "Part One Texts - Text 1 Vocabulary and Proper Names"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 149,
+        "printed_page": 146
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-1",
+        "entries": [
+          {
+            "id": "dc2-ec1-l14-v001",
+            "item_number": 1,
+            "hanzi": "今年",
+            "pinyin": "jīnnián",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "this year"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v002",
+            "item_number": 2,
+            "hanzi": "冬天",
+            "pinyin": "dōngtiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "winter"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v003",
+            "item_number": 3,
+            "hanzi": "特别",
+            "pinyin": "tèbié",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "especially, particularly"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v004",
+            "item_number": 4,
+            "hanzi": "冷",
+            "pinyin": "lěng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "cold"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v005",
+            "item_number": 5,
+            "hanzi": "感冒",
+            "pinyin": "gǎnmào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "catch a cold"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v006",
+            "item_number": 6,
+            "hanzi": "穿",
+            "pinyin": "chuān",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "wear, put on"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v007",
+            "item_number": 7,
+            "hanzi": "厚",
+            "pinyin": "hòu",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "thick"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v008",
+            "item_number": 8,
+            "hanzi": "衣服",
+            "pinyin": "yīfu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "clothing, clothes"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v009",
+            "item_number": 9,
+            "hanzi": "趟",
+            "pinyin": "tàng",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for a round trip, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v010",
+            "item_number": 10,
+            "hanzi": "商场",
+            "pinyin": "shāngchǎng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "shopping mall, department store"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v011",
+            "item_number": 11,
+            "hanzi": "里",
+            "pinyin": "lǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "inside, in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v012",
+            "item_number": 12,
+            "hanzi": "真",
+            "pinyin": "zhēn",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "really, truly"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v013",
+            "item_number": 13,
+            "hanzi": "件",
+            "pinyin": "jiàn",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "piece"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v014",
+            "item_number": 14,
+            "hanzi": "毛衣",
+            "pinyin": "máoyī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "(woolen) sweater"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v015",
+            "item_number": 15,
+            "hanzi": "羽绒服",
+            "pinyin": "yǔróngfú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "down jacket"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v016",
+            "item_number": 1,
+            "hanzi": "北京",
+            "pinyin": "Běijīng",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Beijing (city)"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 149,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s02",
+      "type": "text",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一",
+        "en": "Part One Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "14-2",
+        "lines": [
+          {
+            "id": "dc2-ec1-l14-t001",
+            "hanzi": "今年冬天北京特别冷，很多同学都感冒了，我也感冒了。我们泰国冬天不太冷，不用穿很厚的衣服，可是在北京不行。昨天我去了一趟商场。商场里，冬天的衣服真多。我买了一件毛衣，还买了一件羽绒服。",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l14-q01",
+            "number": 1,
+            "question_zh": "北京今年冬天冷不冷？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-q02",
+            "number": 2,
+            "question_zh": "泰国的冬天冷不冷？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-q03",
+            "number": 3,
+            "question_zh": "“我” 去商场买了什么东西？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二生词",
+        "en": "Part One Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 150,
+        "printed_page": 147
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-3",
+        "entries": [
+          {
+            "id": "dc2-ec1-l14-v017",
+            "item_number": 1,
+            "hanzi": "医院",
+            "pinyin": "yīyuàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "hospital"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v018",
+            "item_number": 2,
+            "hanzi": "看病",
+            "pinyin": "kàn bìng",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "see a doctor, consult a doctor"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v019",
+            "item_number": 3,
+            "hanzi": "就",
+            "pinyin": "jiù",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "as soon as, right after"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v020",
+            "item_number": 4,
+            "hanzi": "药",
+            "pinyin": "yào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "medicine, drug"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v021",
+            "item_number": 5,
+            "hanzi": "新",
+            "pinyin": "xīn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "new"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v022",
+            "item_number": 6,
+            "hanzi": "好",
+            "pinyin": "hǎo",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "get well, be recovered"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v023",
+            "item_number": 7,
+            "hanzi": "这么",
+            "pinyin": "zhème",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "so, such"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v024",
+            "item_number": 8,
+            "hanzi": "快",
+            "pinyin": "kuài",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "fast, quick, rapid"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v025",
+            "item_number": 9,
+            "hanzi": "呀",
+            "pinyin": "ya",
+            "part_of_speech": [
+              "int."
+            ],
+            "definitions": {
+              "en": "used at the end of a sentence to express surprise"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 150,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二",
+        "en": "Part One Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "14-4",
+        "lines": [
+          {
+            "id": "dc2-ec1-l14-t002",
+            "speaker": "阿明",
+            "hanzi": "你去医院看病了吗？",
+            "pinyin": "Nǐ qù yīyuàn kàn bìng le ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t003",
+            "speaker": "崔浩",
+            "hanzi": "还没有，我想一下课就去。你怎么了？",
+            "pinyin": "Hái méiyǒu, wǒ xiǎng yí xià kè jiù qù. Nǐ zěnme le?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t004",
+            "speaker": "阿明",
+            "hanzi": "我吃了很多药，又穿了一件新羽绒服，感冒昨天就好了。",
+            "pinyin": "Wǒ chī le hěn duō yào, yòu chuān le yí jiàn xīn yǔróngfú, gǎnmào zuótiān jiù hǎo le.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t005",
+            "speaker": "崔浩",
+            "hanzi": "这么快呀！",
+            "pinyin": "Zhème kuài ya!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l14-q04",
+            "number": 1,
+            "question_zh": "崔浩什么时候去医院看病？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-q05",
+            "number": 2,
+            "question_zh": "阿明感冒好了吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三生词",
+        "en": "Part One Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 151,
+        "printed_page": 148
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-5",
+        "entries": [
+          {
+            "id": "dc2-ec1-l14-v026",
+            "item_number": 1,
+            "hanzi": "水果",
+            "pinyin": "shuǐguǒ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "fruit"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v027",
+            "item_number": 2,
+            "hanzi": "生病",
+            "pinyin": "shēng bìng",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "fall ill, be ill, be sick"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v028",
+            "item_number": 3,
+            "hanzi": "天气",
+            "pinyin": "tiānqì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "weather"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v029",
+            "item_number": 4,
+            "hanzi": "还",
+            "pinyin": "hái",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "still, yet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v030",
+            "item_number": 5,
+            "hanzi": "跑",
+            "pinyin": "pǎo",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "run"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v031",
+            "item_number": 6,
+            "hanzi": "但是",
+            "pinyin": "dànshì",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "but, however"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v032",
+            "item_number": 7,
+            "hanzi": "有空儿",
+            "pinyin": "yǒu kòngr",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "have time off, be free"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v033",
+            "item_number": null,
+            "hanzi": "空儿",
+            "pinyin": "kòngr",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "unoccupied time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v034",
+            "item_number": 8,
+            "hanzi": "行",
+            "pinyin": "xíng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "capable, competent"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 151,
+              "printed_page": 148
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三",
+        "en": "Part One Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "14-6",
+        "lines": [
+          {
+            "id": "dc2-ec1-l14-t006",
+            "speaker": "阿明",
+            "hanzi": "林娜，你怎么买了这么多水果？",
+            "pinyin": "Línnà, nǐ zěnme mǎi le zhème duō shuǐguǒ?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t007",
+            "speaker": "林娜",
+            "hanzi": "我朋友生病了，我去看她。你去哪儿？",
+            "pinyin": "Wǒ péngyou shēng bìng le, wǒ qù kàn tā. Nǐ qù nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t008",
+            "speaker": "阿明",
+            "hanzi": "我去跑步。",
+            "pinyin": "Wǒ qù pǎo bù.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t009",
+            "speaker": "林娜",
+            "hanzi": "天气这么冷，你还每天跑步吗？",
+            "pinyin": "Tiānqì zhème lěng, nǐ hái měi tiān pǎo bù ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t010",
+            "speaker": "阿明",
+            "hanzi": "不是每天跑，但是我一有空儿就去跑。",
+            "pinyin": "Bú shì měi tiān pǎo, dànshì wǒ yì yǒu kòngr jiù qù pǎo.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-t011",
+            "speaker": "林娜",
+            "hanzi": "你真行！",
+            "pinyin": "Nǐ zhēn xíng!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l14-q06",
+            "number": 1,
+            "question_zh": "林娜也生病了吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-q07",
+            "number": 2,
+            "question_zh": "阿明每天跑步吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 152,
+              "printed_page": 149
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s07",
+      "type": "grammar",
+      "order": 7,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 152,
+        "printed_page": 149
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l14-g01",
+            "topic_zh": "动态助词 “了” (2)",
+            "topic_en": "Aspect particle \"了\" (2)",
+            "explanation_zh": "用在动词后面，表示动作完成或实现。句式：“动词+了+数量短语/形容词/代词+宾语”。否定式：没(有) + V (+ O)。"
+          },
+          {
+            "id": "dc2-ec1-l14-g02",
+            "topic_zh": "一……就……",
+            "topic_en": "\"一......就......\" structure",
+            "explanation_zh": "连接两个动词，表示两件事紧接着发生。"
+          },
+          {
+            "id": "dc2-ec1-l14-g03",
+            "topic_zh": "“就” 强调事情发生得早或快",
+            "topic_en": "\"就\" indicating earliness or quickness",
+            "explanation_zh": "强调事情发生得早或快。例如：八点上课，他七点就来了。"
+          },
+          {
+            "id": "dc2-ec1-l14-g04",
+            "topic_zh": "这么",
+            "topic_en": "\"这么\" indicating degree",
+            "explanation_zh": "用来表示程度，后边用形容词或者动词。"
+          },
+          {
+            "id": "dc2-ec1-l14-g05",
+            "topic_zh": "还 (2)",
+            "topic_en": "\"还 (2)\" indicating continuity",
+            "explanation_zh": "表示动作或者状态的持续。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s08",
+      "type": "vocabulary",
+      "order": 8,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 154,
+        "printed_page": 151
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-7",
+        "entries": [
+          {
+            "id": "dc2-ec1-l14-v035",
+            "hanzi": "暖和",
+            "pinyin": "nuǎnhuo",
+            "definitions": {
+              "en": "warm"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 154,
+              "printed_page": 151
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l14-v036",
+            "hanzi": "凉快",
+            "pinyin": "liángkuai",
+            "definitions": {
+              "en": "cool"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 154,
+              "printed_page": 151
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s09",
+      "type": "classroom_activity",
+      "order": 9,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activity"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 154,
+        "printed_page": 151
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "drills": [
+          {
+            "title_zh": "模仿例子说一说",
+            "example": "我看了一个电影。"
+          },
+          {
+            "title_zh": "请问问你的同学，他/她昨天做了什么事",
+            "example": "你昨天做什么了？ 我昨天去超市买东西了。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s10",
+      "type": "exercise",
+      "order": 10,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 155,
+        "printed_page": 152
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读辨调",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 2,
+            "prompt_zh": "熟读下面的词语，并写出拼音",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "根据课文内容填空",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "把下面的句子改写成疑问句和否定句",
+            "exercise_type": "rewriting",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "用 “一……就……” 完成句子",
+            "exercise_type": "sentence_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "用所给的词语完成对话",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 7,
+            "prompt_zh": "回答下面的问题",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 8,
+            "prompt_zh": "朗读短文并仿写",
+            "exercise_type": "writing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s11",
+      "type": "character_writing",
+      "order": 11,
+      "title": {
+        "zh": "第二部分 学写汉字",
+        "en": "Part Two Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 159,
+        "printed_page": 156
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "radicals": [
+          {
+            "radical": "木",
+            "name_zh": "木字旁",
+            "name_pinyin": "mùzìpáng",
+            "example": "树"
+          },
+          {
+            "radical": "纟",
+            "name_zh": "绞丝旁",
+            "name_pinyin": "jiǎosīpáng",
+            "example": "红"
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "树"
+          },
+          {
+            "character": "机"
+          },
+          {
+            "character": "极"
+          },
+          {
+            "character": "杯"
+          },
+          {
+            "character": "校"
+          },
+          {
+            "character": "样"
+          },
+          {
+            "character": "经"
+          },
+          {
+            "character": "红"
+          },
+          {
+            "character": "绿"
+          },
+          {
+            "character": "绒"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l14-s12",
+      "type": "other",
+      "order": 12,
+      "title": {
+        "zh": "日常用语",
+        "en": "Daily Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 160,
+        "printed_page": 157
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-8",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "我们机场（哈尔滨）见。",
+            "pinyin": "Wǒmen jīchǎng (Hā'ěrbīn) jiàn.",
+            "english": "See you at the airport (in Harbin).",
+            "id": "dc2-ec1-l14-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "我们电话（邮件）联系。",
+            "pinyin": "Wǒmen diànhuà (yóujiàn) liánxì.",
+            "english": "Keep in touch by phone (e-mail).",
+            "id": "dc2-ec1-l14-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

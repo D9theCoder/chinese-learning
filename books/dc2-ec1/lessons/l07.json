@@ -1,0 +1,1835 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l07",
+  "book_id": "dc2-ec1",
+  "lesson_number": 7,
+  "title": {
+    "zh": "中国银行在哪儿",
+    "en": "Where Is the Bank of China",
+    "pinyin": "Zhōngguó Yínháng zài nǎr"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 65,
+    "pdf_page_end": 77,
+    "printed_page_start": 62,
+    "printed_page_end": 74
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l07-s01",
+      "type": "phonetics",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音练习",
+        "en": "Part One Phonetics - Phonetic Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 65,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "audio": {
+          "track_indicator": "7-1",
+          "available": false,
+          "note": "Audio CD track 7-1"
+        },
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读辨音",
+            "pairs": [
+              [
+                "xīshēng (牺牲) — shīshēng (师生)",
+                "zájì (杂技) — zázhì (杂志)"
+              ],
+              [
+                "xīqì (吸气) — shīqì (湿气)",
+                "yùxí (预习) — yùshí (玉石)"
+              ],
+              [
+                "jídù (嫉妒) — zhìdù (制度)",
+                "zǔjī (阻击) — zǔzhī (组织)"
+              ],
+              [
+                "qízi (棋子) — chízi (池子)",
+                "báiqī (白漆) — báichī (白痴)"
+              ],
+              [
+                "xī fàn (稀饭) — chī fàn (吃饭)",
+                "bù jí (不急) — bù zhí (不直)"
+              ],
+              [
+                "jīxīn (鸡心) — zhīxīn (知心)",
+                "dàxǐ (大喜) — dàshǐ (大使)"
+              ]
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "听读辨调",
+            "pairs": [
+              [
+                "jiàoshī (教师) — jiàoshì (教室)",
+                "běi fēng (北风) — bèi fēng (背风)"
+              ],
+              [
+                "mǎi huā (买花) — mài huā (卖花)",
+                "chīlì (吃力) — chī lí (吃梨)"
+              ],
+              [
+                "Hànyǔ (汉语) — Hányǔ (韩语)",
+                "tǔdì (土地) — túdì (徒弟)"
+              ],
+              [
+                "dàrén (大人) — dǎ rén (打人)",
+                "jiǎnzhí (简直) — jiānzhí (兼职)"
+              ],
+              [
+                "chāoshì (超市) — cháo shí (潮湿)",
+                "shíjiān (时间) — shíjiàn (实践)"
+              ]
+            ]
+          },
+          {
+            "number": 3,
+            "prompt_zh": "读下面的儿化词语",
+            "prompt_en": "Read the following words with retroflex finals.",
+            "track_indicator": "7-3",
+            "items": [
+              [
+                "nǎ — nǎr",
+                "zài nǎr"
+              ],
+              [
+                "nà — nàr",
+                "zài nàr"
+              ],
+              [
+                "zhè — zhèr",
+                "zài zhèr"
+              ],
+              [
+                "huā — huār",
+                "zāi huār"
+              ],
+              [
+                "diǎn — diǎnr",
+                "yìdiǎnr"
+              ],
+              [
+                "huì — huìr",
+                "yíhuìr"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s02",
+      "type": "phonetics",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习语音 - 语音知识",
+        "en": "Part One Phonetics - Phonetic Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 66,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "notes": [
+          {
+            "title_zh": "拼写规则 (4)",
+            "title_en": "Spelling rules (4)",
+            "explanation_zh": "iou、uei、uen前面有声母时，写成 iu、ui、un。例如：niú, guǐ, lùn。"
+          },
+          {
+            "title_zh": "儿化",
+            "title_en": "Retroflex finals",
+            "explanation_zh": "卷舌元音 er 与其他韵母结合成儿化韵，这种现象称为 “儿化”。“儿化” 具有区别词义、区分词性和表示感情色彩的作用。儿化时，“儿” 与前面的音节读成一个音节。拼写时在前面音节末尾加上 “r”，汉字写法是在原来的汉字后边加 “儿”。例如：哪儿 (nǎr)、这儿 (zhèr)。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一生词",
+        "en": "Part Two Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 66,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-4",
+        "entries": [
+          {
+            "id": "dc2-ec1-l07-v001",
+            "item_number": 1,
+            "hanzi": "教学楼",
+            "pinyin": "jiàoxuélóu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "classroom building"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v002",
+            "item_number": null,
+            "hanzi": "教学",
+            "pinyin": "jiàoxué",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "teach, educate"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v003",
+            "item_number": null,
+            "hanzi": "楼",
+            "pinyin": "lóu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "storeyed building"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v004",
+            "item_number": 2,
+            "hanzi": "在",
+            "pinyin": "zài",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "indicating where a person or thing is"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v005",
+            "item_number": 3,
+            "hanzi": "这儿",
+            "pinyin": "zhèr",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "here"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v006",
+            "item_number": 4,
+            "hanzi": "图书馆",
+            "pinyin": "túshūguǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "library"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v007",
+            "item_number": 5,
+            "hanzi": "……边",
+            "pinyin": "biān",
+            "part_of_speech": [
+              "suf."
+            ],
+            "definitions": {
+              "en": "side"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v008",
+            "item_number": null,
+            "hanzi": "北边",
+            "pinyin": "běibian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "north"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v009",
+            "item_number": null,
+            "hanzi": "西边",
+            "pinyin": "xībian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "west"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 66,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v010",
+            "item_number": null,
+            "hanzi": "南边",
+            "pinyin": "nánbian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "south"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v011",
+            "item_number": 6,
+            "hanzi": "运动场",
+            "pinyin": "yùndòngchǎng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "sports ground, sports venue"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v012",
+            "item_number": 7,
+            "hanzi": "体育馆",
+            "pinyin": "tǐyùguǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gymnasium, gym"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v013",
+            "item_number": 8,
+            "hanzi": "饭馆",
+            "pinyin": "fànguǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "restaurant"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v014",
+            "item_number": 9,
+            "hanzi": "还",
+            "pinyin": "hái",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "also, too, as well, in addition"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v015",
+            "item_number": 10,
+            "hanzi": "超市",
+            "pinyin": "chāoshì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "supermarket"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文一",
+        "en": "Part Two Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 67,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "7-5",
+        "lines": [
+          {
+            "id": "dc2-ec1-l07-t001",
+            "hanzi": "这是教学楼，我们在这儿。图书馆在教学楼北边，运动场和体育馆在教学楼西边。这是留学生楼，留学生楼在运动场南边，留学生楼西边有一个饭馆，还有一个超市。",
+            "pinyin": "Zhè shì jiàoxuélóu, wǒmen zài zhèr. Túshūguǎn zài jiàoxuélóu běibian, yùndòngchǎng hé tǐyùguǎn zài jiàoxuélóu xībian. Zhè shì liúxuéshēng lóu, liúxuéshēng lóu zài yùndòngchǎng nánbian, liúxuéshēng lóu xībian yǒu yí ge fànguǎn, hái yǒu yí ge chāoshì.",
+            "speaker": null,
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l07-q01",
+            "number": 1,
+            "question_zh": "图书馆在哪儿？",
+            "question_pinyin": "Túshūguǎn zài nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-q02",
+            "number": 2,
+            "question_zh": "体育馆在哪儿？",
+            "question_pinyin": "Tǐyùguǎn zài nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-q03",
+            "number": 3,
+            "question_zh": "留学生楼在哪儿？",
+            "question_pinyin": "Liúxuéshēng lóu zài nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 67,
+              "printed_page": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二生词与专名",
+        "en": "Part Two Texts - Text 2 Vocabulary and Proper Names"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-6",
+        "entries": [
+          {
+            "id": "dc2-ec1-l07-v016",
+            "item_number": 1,
+            "hanzi": "去",
+            "pinyin": "qù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go, leave, depart"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v017",
+            "item_number": 2,
+            "hanzi": "哪儿",
+            "pinyin": "nǎr",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "where"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v018",
+            "item_number": 3,
+            "hanzi": "银行",
+            "pinyin": "yínháng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bank, banking house"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v019",
+            "item_number": 4,
+            "hanzi": "知道",
+            "pinyin": "zhīdào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "know"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v020",
+            "item_number": 5,
+            "hanzi": "东边",
+            "pinyin": "dōngbian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "east"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v021",
+            "item_number": 6,
+            "hanzi": "跟",
+            "pinyin": "gēn",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "with"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v022",
+            "item_number": 7,
+            "hanzi": "吧",
+            "pinyin": "ba",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used at the end of a sentence to indicate a mild suggestion"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v023",
+            "item_number": 8,
+            "hanzi": "太",
+            "pinyin": "tài",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "too, much too"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v024",
+            "item_number": 9,
+            "hanzi": "了",
+            "pinyin": "le",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "a modal particle"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v025",
+            "item_number": 1,
+            "hanzi": "中国银行",
+            "pinyin": "Zhōngguó Yínháng",
+            "part_of_speech": [
+              "prop."
+            ],
+            "definitions": {
+              "en": "Bank of China"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文二",
+        "en": "Part Two Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 68,
+        "printed_page": 65
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "7-7",
+        "lines": [
+          {
+            "id": "dc2-ec1-l07-t002",
+            "speaker": "马丁",
+            "hanzi": "山田，你去哪儿？",
+            "pinyin": "Shāntián, nǐ qù nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t003",
+            "speaker": "山田",
+            "hanzi": "我去超市。",
+            "pinyin": "Wǒ qù chāoshì.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t004",
+            "speaker": "马丁",
+            "hanzi": "中国银行在哪儿？你知道吗？",
+            "pinyin": "Zhōngguó Yínháng zài nǎr? Nǐ zhīdào ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t005",
+            "speaker": "山田",
+            "hanzi": "知道，在超市东边。我跟你一起去吧。",
+            "pinyin": "Zhīdào, zài chāoshì dōngbian. Wǒ gēn nǐ yìqǐ qù ba.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t006",
+            "speaker": "马丁",
+            "hanzi": "太好了！",
+            "pinyin": "Tài hǎo le!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l07-q04",
+            "number": 1,
+            "question_zh": "山田去哪儿？",
+            "question_pinyin": "Shāntián qù nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-q05",
+            "number": 2,
+            "question_zh": "马丁去哪儿？",
+            "question_pinyin": "Mǎdīng qù nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-q06",
+            "number": 3,
+            "question_zh": "中国银行在哪儿？",
+            "question_pinyin": "Zhōngguó Yínháng zài nǎr?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 68,
+              "printed_page": 65
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s07",
+      "type": "vocabulary",
+      "order": 7,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三生词",
+        "en": "Part Two Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-8",
+        "entries": [
+          {
+            "id": "dc2-ec1-l07-v026",
+            "item_number": 1,
+            "hanzi": "卫生间",
+            "pinyin": "wèishēngjiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "toilet, washroom"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v027",
+            "item_number": 2,
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "I'm sorry, sorry, excuse me"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v028",
+            "item_number": 3,
+            "hanzi": "没关系",
+            "pinyin": "méi guānxi",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "it doesn't matter, never mind, that's all right"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v029",
+            "item_number": 4,
+            "hanzi": "商店",
+            "pinyin": "shāngdiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "shop, store"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v030",
+            "item_number": 5,
+            "hanzi": "里边",
+            "pinyin": "lǐbian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "inside, interior"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v031",
+            "item_number": 6,
+            "hanzi": "地方",
+            "pinyin": "dìfang",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "place, location"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v032",
+            "item_number": 7,
+            "hanzi": "前边",
+            "pinyin": "qiánbian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "in front, ahead, before"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v033",
+            "item_number": 8,
+            "hanzi": "看",
+            "pinyin": "kàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "see, look, watch"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v034",
+            "item_number": 9,
+            "hanzi": "那儿",
+            "pinyin": "nàr",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "there"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v035",
+            "item_number": 10,
+            "hanzi": "就",
+            "pinyin": "jiù",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "exactly, precisely"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s08",
+      "type": "text",
+      "order": 8,
+      "title": {
+        "zh": "第二部分 学习课文 - 课文三",
+        "en": "Part Two Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 69,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "7-9",
+        "lines": [
+          {
+            "id": "dc2-ec1-l07-t007",
+            "speaker": "阿明",
+            "hanzi": "请问，哪儿有卫生间？",
+            "pinyin": "Qǐngwèn, nǎr yǒu wèishēngjiān?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t008",
+            "speaker": "学生A",
+            "hanzi": "对不起，我不知道。",
+            "pinyin": "Duìbuqǐ, wǒ bù zhīdào.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t009",
+            "speaker": "阿明",
+            "hanzi": "没关系。请问，你知道哪儿有卫生间吗？",
+            "pinyin": "Méi guānxi. Qǐngwèn, nǐ zhīdào nǎr yǒu wèishēngjiān ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t010",
+            "speaker": "学生B",
+            "hanzi": "商店里边有。",
+            "pinyin": "Shāngdiàn lǐbian yǒu.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t011",
+            "speaker": "阿明",
+            "hanzi": "商店在什么地方？",
+            "pinyin": "Shāngdiàn zài shénme dìfang?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t012",
+            "speaker": "学生B",
+            "hanzi": "在前边。你看，那儿就是。",
+            "pinyin": "Zài qiánbian. Nǐ kàn, nàr jiù shì.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t013",
+            "speaker": "阿明",
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-t014",
+            "speaker": "学生B",
+            "hanzi": "不客气。",
+            "pinyin": "Bú kèqi.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 70,
+              "printed_page": 67
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l07-q07",
+            "number": 1,
+            "question_zh": "哪儿有卫生间？",
+            "question_pinyin": "Nǎr yǒu wèishēngjiān?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-q08",
+            "number": 2,
+            "question_zh": "商店在什么地方？",
+            "question_pinyin": "Shāngdiàn zài shénme dìfang?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 69,
+              "printed_page": 66
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s09",
+      "type": "grammar",
+      "order": 9,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 70,
+        "printed_page": 67
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l07-g01",
+            "topic_zh": "存在句 (1)",
+            "topic_en": "Existential sentences (1)",
+            "explanation_zh": "Sb./Sth. 在 Positions; Positions 有 Sb./Sth."
+          },
+          {
+            "id": "dc2-ec1-l07-g02",
+            "topic_zh": "方位词",
+            "topic_en": "Position words",
+            "explanation_zh": "东边、西边、南边、北边、上边、下边、前边、后边、里边、外边、左边、右边、旁边"
+          },
+          {
+            "id": "dc2-ec1-l07-g03",
+            "topic_zh": "“还” (1)",
+            "topic_en": "\"还\" (1) indicating increase/extension",
+            "explanation_zh": "表示数量的增加和范围的扩大。"
+          },
+          {
+            "id": "dc2-ec1-l07-g04",
+            "topic_zh": "你去哪儿？",
+            "topic_en": "Inquiring about locations",
+            "explanation_zh": "“哪儿” 用来询问处所。也可说 “……在什么地方？”"
+          },
+          {
+            "id": "dc2-ec1-l07-g05",
+            "topic_zh": "我跟你一起去吧。",
+            "topic_en": "\"吧\" (1) for suggestions",
+            "explanation_zh": "“吧 (1)” 用在句末，表示商量、建议。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 72,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "entries": [
+          {
+            "id": "dc2-ec1-l07-v036",
+            "hanzi": "上边",
+            "pinyin": "shàngbian",
+            "definitions": {
+              "en": "above, over, on the surface of"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v037",
+            "hanzi": "后边",
+            "pinyin": "hòubian",
+            "definitions": {
+              "en": "behind"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v038",
+            "hanzi": "旁边",
+            "pinyin": "pángbiān",
+            "definitions": {
+              "en": "beside"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v039",
+            "hanzi": "书店",
+            "pinyin": "shūdiàn",
+            "definitions": {
+              "en": "bookstore"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v040",
+            "hanzi": "邮局",
+            "pinyin": "yóujú",
+            "definitions": {
+              "en": "post office"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v041",
+            "hanzi": "桌子",
+            "pinyin": "zhuōzi",
+            "definitions": {
+              "en": "table, desk"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v042",
+            "hanzi": "书包",
+            "pinyin": "shūbāo",
+            "definitions": {
+              "en": "schoolbag, satchel"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l07-v043",
+            "hanzi": "宿舍",
+            "pinyin": "sùshè",
+            "definitions": {
+              "en": "dormitory"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 72,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s11",
+      "type": "classroom_activity",
+      "order": 11,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activity"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 72,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "drills": [
+          {
+            "title_zh": "同学互相问答：你去哪儿？",
+            "prompt_a": "你去哪儿？ Nǐ qù nǎr?",
+            "prompt_b": "我去……。 Wǒ qù......"
+          },
+          {
+            "title_zh": "……在哪儿？",
+            "items": [
+              "你在哪儿？",
+              "你同学在哪儿？"
+            ]
+          },
+          {
+            "title_zh": "……有……",
+            "items": [
+              "我的桌子上边有……",
+              "我的书包里边有……"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 73,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "熟读下面的词语，并写出拼音",
+            "exercise_type": "drills",
+            "items": [
+              "图书馆",
+              "体育馆",
+              "对不起",
+              "去银行",
+              "运动场",
+              "卫生间",
+              "没关系",
+              "不知道"
+            ]
+          },
+          {
+            "number": 2,
+            "prompt_zh": "看图说一说",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "看图完成句子 (根据地图)",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "用所给的词语完成对话",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "用 “一起” 或者 “跟……一起” 完成句子",
+            "exercise_type": "sentence_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "画出你家或者你的宿舍的方位图，然后请用 “……在……” “……有……” 说说你家或者宿舍周围的环境",
+            "exercise_type": "other"
+          },
+          {
+            "number": 7,
+            "prompt_zh": "在括号里填上合适的汉字",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s13",
+      "type": "character_writing",
+      "order": 13,
+      "title": {
+        "zh": "第三部分 学写汉字",
+        "en": "Part Three Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 76,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "strokes": [
+          {
+            "stroke_shape": "乚",
+            "name_zh": "竖弯",
+            "name_pinyin": "shùwān",
+            "example_characters": [
+              "四"
+            ]
+          },
+          {
+            "stroke_shape": "𠃊",
+            "name_zh": "横折弯",
+            "name_pinyin": "héngzhéwān",
+            "example_characters": [
+              "没"
+            ]
+          }
+        ],
+        "character_structures": [
+          {
+            "type_en": "left-right",
+            "type_zh": "左右结构",
+            "examples": [
+              "银",
+              "饭"
+            ]
+          },
+          {
+            "type_en": "left-middle-right",
+            "type_zh": "左中右结构",
+            "examples": [
+              "谢",
+              "谁"
+            ]
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "四"
+          },
+          {
+            "character": "没"
+          },
+          {
+            "character": "银"
+          },
+          {
+            "character": "饭"
+          },
+          {
+            "character": "谢"
+          },
+          {
+            "character": "谁"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l07-s14",
+      "type": "other",
+      "order": 14,
+      "title": {
+        "zh": "课堂用语",
+        "en": "Classroom Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 77,
+        "printed_page": 74
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-11",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "周一交作业。",
+            "pinyin": "Zhōuyī jiāo zuòyè.",
+            "english": "Hand in your homework on Monday.",
+            "id": "dc2-ec1-l07-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "做课后练习三。",
+            "pinyin": "Zuò kè hòu liànxí sān.",
+            "english": "Do Exercise No. 3 after the texts.",
+            "id": "dc2-ec1-l07-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://corpus.chinese-learning.org/schemas/manifest.schema.json",
+  "title": "CorpusManifest",
+  "type": "object",
+  "required": ["schema_version", "corpus_id", "title", "books", "schemas", "generated_indexes", "reports"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "corpus_id": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "path", "lesson_count", "coverage"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "path": { "type": "string" },
+          "lesson_count": { "type": "integer", "minimum": 1 },
+          "coverage": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "generated_indexes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "reports": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "created_at": { "type": "string" },
+    "last_updated": { "type": "string" }
+  },
+  "additionalProperties": false
+}

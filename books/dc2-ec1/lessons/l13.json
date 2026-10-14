@@ -1,0 +1,1466 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dc2-ec1-l13",
+  "book_id": "dc2-ec1",
+  "lesson_number": 13,
+  "title": {
+    "zh": "我已经搬家了",
+    "en": "I Have Moved to a New Place",
+    "pinyin": "Wǒ yǐjīng bān jiā le"
+  },
+  "source": {
+    "source_id": "dc2-ec1-pdf",
+    "pdf_page_start": 138,
+    "pdf_page_end": 148,
+    "printed_page_start": 135,
+    "printed_page_end": 145
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "manual_transcription_from_rendered_page_images",
+    "extracted_date": "2026-10-10"
+  },
+  "sections": [
+    {
+      "id": "dc2-ec1-l13-s01",
+      "type": "vocabulary",
+      "order": 1,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一生词",
+        "en": "Part One Texts - Text 1 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 138,
+        "printed_page": 135
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-1",
+        "entries": [
+          {
+            "id": "dc2-ec1-l13-v001",
+            "item_number": 1,
+            "hanzi": "租",
+            "pinyin": "zū",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "rent, hire, lease"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v002",
+            "item_number": 2,
+            "hanzi": "套",
+            "pinyin": "tào",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used for books, rooms, furniture, etc., set, suit, suite"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v003",
+            "item_number": 3,
+            "hanzi": "房子",
+            "pinyin": "fángzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "house, building"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v004",
+            "item_number": 4,
+            "hanzi": "上",
+            "pinyin": "shàng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "preceding, previous"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v005",
+            "item_number": 5,
+            "hanzi": "了",
+            "pinyin": "le",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used at the end of a sentence to indicate sth. has happened or occurred"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v006",
+            "item_number": 6,
+            "hanzi": "那",
+            "pinyin": "nà",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "that"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v007",
+            "item_number": 7,
+            "hanzi": "旁边",
+            "pinyin": "pángbiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "side, beside"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v008",
+            "item_number": 8,
+            "hanzi": "方便",
+            "pinyin": "fāngbiàn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "convenient"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v009",
+            "item_number": 9,
+            "hanzi": "大",
+            "pinyin": "dà",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "big, large"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v010",
+            "item_number": 10,
+            "hanzi": "房租",
+            "pinyin": "fángzū",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "rent, charge for renting a house, room or an apartment, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v011",
+            "item_number": 11,
+            "hanzi": "贵",
+            "pinyin": "guì",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "expensive"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v012",
+            "item_number": 12,
+            "hanzi": "每",
+            "pinyin": "měi",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "every, each"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v013",
+            "item_number": 13,
+            "hanzi": "最后",
+            "pinyin": "zuìhòu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "final, last"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v014",
+            "item_number": 14,
+            "hanzi": "又",
+            "pinyin": "yòu",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "again"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v015",
+            "item_number": 15,
+            "hanzi": "满意",
+            "pinyin": "mǎnyì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be satisfied, be pleased"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 138,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s02",
+      "type": "text",
+      "order": 2,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文一",
+        "en": "Part One Texts - Text One"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 139,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "track_indicator": "13-2",
+        "lines": [
+          {
+            "id": "dc2-ec1-l13-t001",
+            "hanzi": "山田想租一套房子，他上星期六去看房子了。那套房子在学校旁边，去学校很方便，买东西也很方便。可是，他觉得房子太大，房租也太贵，每个月需要4500块钱。最后他没租。这个星期一，他又去看房子了，他对这套房子很满意。",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l13-q01",
+            "number": 1,
+            "question_zh": "山田什么时候去看房子了？那套房子怎么样？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-q02",
+            "number": 2,
+            "question_zh": "星期一山田又去看房子了，这套房子怎么样？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s03",
+      "type": "vocabulary",
+      "order": 3,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二生词",
+        "en": "Part One Texts - Text 2 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 139,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-3",
+        "entries": [
+          {
+            "id": "dc2-ec1-l13-v016",
+            "item_number": 1,
+            "hanzi": "搬家",
+            "pinyin": "bān jiā",
+            "part_of_speech": [
+              "phrase"
+            ],
+            "definitions": {
+              "en": "move (house)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v017",
+            "item_number": 2,
+            "hanzi": "已经",
+            "pinyin": "yǐjīng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "already"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v018",
+            "item_number": 3,
+            "hanzi": "不错",
+            "pinyin": "búcuò",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "not bad, pretty good"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v019",
+            "item_number": 4,
+            "hanzi": "离",
+            "pinyin": "lí",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "from, away from"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v020",
+            "item_number": 5,
+            "hanzi": "远",
+            "pinyin": "yuǎn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "far, faraway"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v021",
+            "item_number": 6,
+            "hanzi": "走",
+            "pinyin": "zǒu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "walk, go"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v022",
+            "item_number": 7,
+            "hanzi": "路",
+            "pinyin": "lù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "road, way"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v023",
+            "item_number": 8,
+            "hanzi": "行",
+            "pinyin": "xíng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be all right, will do"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 139,
+              "printed_page": 136
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文二",
+        "en": "Part One Texts - Text Two"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "13-4",
+        "lines": [
+          {
+            "id": "dc2-ec1-l13-t002",
+            "speaker": "马丁",
+            "hanzi": "听说你星期一又去看房子了，什么时候搬家啊？",
+            "pinyin": "Tīngshuō nǐ xīngqīyī yòu qù kàn fángzi le, shénme shíhou bān jiā a?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t003",
+            "speaker": "山田",
+            "hanzi": "我已经搬家了。",
+            "pinyin": "Wǒ yǐjīng bān jiā le.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t004",
+            "speaker": "马丁",
+            "hanzi": "这套房子怎么样？",
+            "pinyin": "Zhè tào fángzi zěnmeyàng?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t005",
+            "speaker": "山田",
+            "hanzi": "不错。",
+            "pinyin": "Búcuò.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t006",
+            "speaker": "马丁",
+            "hanzi": "房租贵不贵？",
+            "pinyin": "Fángzū guì bu guì?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t007",
+            "speaker": "山田",
+            "hanzi": "不太贵。",
+            "pinyin": "Bú tài guì.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t008",
+            "speaker": "马丁",
+            "hanzi": "离学校远吗？",
+            "pinyin": "Lí xuéxiào yuǎn ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t009",
+            "speaker": "山田",
+            "hanzi": "不远，骑自行车、走路都行。有时间请你们去喝茶。",
+            "pinyin": "Bù yuǎn, qí zìxíngchē, zǒu lù dōu xíng. Yǒu shíjiān qǐng nǐmen qù hē chá.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t010",
+            "speaker": "马丁",
+            "hanzi": "好啊！",
+            "pinyin": "Hǎo a!",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l13-q03",
+            "number": 1,
+            "question_zh": "山田搬家了吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-q04",
+            "number": 2,
+            "question_zh": "山田现在的家离学校远吗？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三生词",
+        "en": "Part One Texts - Text 3 Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 140,
+        "printed_page": 137
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-5",
+        "entries": [
+          {
+            "id": "dc2-ec1-l13-v024",
+            "item_number": 1,
+            "hanzi": "没有",
+            "pinyin": "méiyǒu",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "not yet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v025",
+            "item_number": 2,
+            "hanzi": "昨天",
+            "pinyin": "zuótiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "yesterday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 140,
+              "printed_page": 137
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v026",
+            "item_number": 3,
+            "hanzi": "请客",
+            "pinyin": "qǐng kè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "treat sb. (to a dinner, performance, etc.), entertain guests"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v027",
+            "item_number": 4,
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "used to inquire about nature, condition, cause, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v028",
+            "item_number": 5,
+            "hanzi": "父母",
+            "pinyin": "fùmǔ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "parents, father and mother"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v029",
+            "item_number": 6,
+            "hanzi": "来",
+            "pinyin": "lái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v030",
+            "item_number": 7,
+            "hanzi": "玩儿",
+            "pinyin": "wánr",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "play, have fun"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s06",
+      "type": "text",
+      "order": 6,
+      "title": {
+        "zh": "第一部分 学习课文 - 课文三",
+        "en": "Part One Texts - Text Three"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "track_indicator": "13-6",
+        "lines": [
+          {
+            "id": "dc2-ec1-l13-t011",
+            "speaker": "崔浩",
+            "hanzi": "你吃早饭了吗？",
+            "pinyin": "Nǐ chī zǎofàn le ma?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t012",
+            "speaker": "马丁",
+            "hanzi": "没有。你呢？",
+            "pinyin": "Méiyǒu. Nǐ ne?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t013",
+            "speaker": "崔浩",
+            "hanzi": "我也没吃，我们一起吃吧。",
+            "pinyin": "Wǒ yě méi chī, wǒmen yìqǐ chī ba.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t014",
+            "speaker": "马丁",
+            "hanzi": "山田搬家了。他昨天请客，你怎么没去？",
+            "pinyin": "Shāntián bān jiā le. Tā zuótiān qǐng kè, nǐ zěnme méi qù?",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-t015",
+            "speaker": "崔浩",
+            "hanzi": "我父母来了，我们昨天去玩儿了。",
+            "pinyin": "Wǒ fùmǔ lái le, wǒmen zuótiān qù wánr le.",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "dc2-ec1-l13-q05",
+            "number": 1,
+            "question_zh": "山田昨天请客，崔浩怎么没去？",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 141,
+              "printed_page": 138
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s07",
+      "type": "grammar",
+      "order": 7,
+      "title": {
+        "zh": "综合注释",
+        "en": "Comprehensive Notes"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 141,
+        "printed_page": 138
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "dc2-ec1-l13-g01",
+            "topic_zh": "这个星期一他又去看房子了 (“又”)",
+            "topic_en": "\"又\" (repetition of past action)",
+            "explanation_zh": "“又” 表示重复，一般用于已经发生的事情。"
+          },
+          {
+            "id": "dc2-ec1-l13-g02",
+            "topic_zh": "我已经搬家了 (“了” 1)",
+            "topic_en": "Modal particle \"了\" (1)",
+            "explanation_zh": "“了 (1)” 语气助词，用在句末，肯定事件已经发生或情况出现了变化。否定形式用 “没” 或 “没有”，句尾不用 “了”。"
+          },
+          {
+            "id": "dc2-ec1-l13-g03",
+            "topic_zh": "这套房子怎么样？ (怎么样 2)",
+            "topic_en": "\"怎么样 (2)\"",
+            "explanation_zh": "用来询问人或事物各方面的情况。"
+          },
+          {
+            "id": "dc2-ec1-l13-g04",
+            "topic_zh": "他昨天请客，你怎么没去？ (怎么 1)",
+            "topic_en": "\"怎么 (1)\"",
+            "explanation_zh": "“怎么 (1)” 用来询问原因。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s08",
+      "type": "vocabulary",
+      "order": 8,
+      "title": {
+        "zh": "补充词语",
+        "en": "Supplementary Vocabulary"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 143,
+        "printed_page": 140
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-7",
+        "entries": [
+          {
+            "id": "dc2-ec1-l13-v031",
+            "hanzi": "生病",
+            "pinyin": "shēng bìng",
+            "definitions": {
+              "en": "fall ill"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v032",
+            "hanzi": "感冒",
+            "pinyin": "gǎnmào",
+            "definitions": {
+              "en": "catch a cold"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v033",
+            "hanzi": "写汉字",
+            "pinyin": "xiě Hànzì",
+            "definitions": {
+              "en": "write Chinese characters"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v034",
+            "hanzi": "念课文",
+            "pinyin": "niàn kèwén",
+            "definitions": {
+              "en": "read a text"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v035",
+            "hanzi": "做练习",
+            "pinyin": "zuò liànxí",
+            "definitions": {
+              "en": "do exercises"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "dc2-ec1-l13-v036",
+            "hanzi": "换钱",
+            "pinyin": "huàn qián",
+            "definitions": {
+              "en": "change money"
+            },
+            "group": "supplementary",
+            "source": {
+              "source_id": "dc2-ec1-pdf",
+              "pdf_page": 143,
+              "printed_page": 140
+            },
+            "verification": {
+              "status": "human_verified",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s09",
+      "type": "classroom_activity",
+      "order": 9,
+      "title": {
+        "zh": "课堂活动",
+        "en": "In-Class Activities"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 143,
+        "printed_page": 140
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "drills": [
+          {
+            "title_zh": "用所给词语进行替换练习",
+            "items": [
+              "昨天我去买东西了。",
+              "他已经吃早饭了。"
+            ]
+          },
+          {
+            "title_zh": "请每人准备五个问题写在卡片上，然后互相问答",
+            "example": "你吃饭了吗？ 吃了。/ 没吃。/ 没有。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s10",
+      "type": "exercise",
+      "order": 10,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 144,
+        "printed_page": 141
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "number": 1,
+            "prompt_zh": "听读辨调",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 2,
+            "prompt_zh": "熟读下面的词语，并写出拼音",
+            "exercise_type": "drills"
+          },
+          {
+            "number": 3,
+            "prompt_zh": "选择适当的词语填空",
+            "exercise_type": "fill_in_the_blank",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 4,
+            "prompt_zh": "把下面的句子改写成疑问句和否定句",
+            "exercise_type": "rewriting",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 5,
+            "prompt_zh": "用所给的词语完成对话",
+            "exercise_type": "dialogue_completion",
+            "answer": null,
+            "answer_status": "not_provided"
+          },
+          {
+            "number": 6,
+            "prompt_zh": "师生问答",
+            "exercise_type": "speaking"
+          },
+          {
+            "number": 7,
+            "prompt_zh": "朗读短文并仿写",
+            "exercise_type": "writing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s11",
+      "type": "character_writing",
+      "order": 11,
+      "title": {
+        "zh": "第二部分 学写汉字",
+        "en": "Part Two Writing Chinese Characters"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 147,
+        "printed_page": 144
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "radicals": [
+          {
+            "radical": "辶",
+            "name_zh": "走之旁",
+            "name_pinyin": "zǒuzhīpáng",
+            "example": "远"
+          },
+          {
+            "radical": "扌",
+            "name_zh": "提手旁",
+            "name_pinyin": "tíshǒupáng",
+            "example": "搬"
+          }
+        ],
+        "practice_characters": [
+          {
+            "character": "远"
+          },
+          {
+            "character": "选"
+          },
+          {
+            "character": "还"
+          },
+          {
+            "character": "打"
+          },
+          {
+            "character": "拾"
+          },
+          {
+            "character": "报"
+          },
+          {
+            "character": "找"
+          },
+          {
+            "character": "排"
+          },
+          {
+            "character": "搬"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc2-ec1-l13-s12",
+      "type": "other",
+      "order": 12,
+      "title": {
+        "zh": "日常用语",
+        "en": "Daily Expressions"
+      },
+      "source": {
+        "source_id": "dc2-ec1-pdf",
+        "pdf_page": 148,
+        "printed_page": 145
+      },
+      "verification": {
+        "status": "human_verified",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-8",
+        "expressions": [
+          {
+            "number": 1,
+            "hanzi": "请问，友谊宾馆在哪儿？",
+            "pinyin": "Qǐngwèn, Yǒuyì Bīnguǎn zài nǎr?",
+            "english": "Excuse me, where's the Friendship Hotel?",
+            "id": "dc2-ec1-l13-exp01"
+          },
+          {
+            "number": 2,
+            "hanzi": "请问，这个汉语怎么说？",
+            "pinyin": "Qǐngwèn, zhè ge Hànyǔ zěnme shuō?",
+            "english": "Excuse me, how do you say this in Chinese?",
+            "id": "dc2-ec1-l13-exp02"
+          }
+        ]
+      }
+    }
+  ]
+}

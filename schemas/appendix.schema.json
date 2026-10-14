@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://corpus.chinese-learning.org/schemas/appendix.schema.json",
+  "title": "AppendixRecord",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "book_id",
+    "appendix_type",
+    "title",
+    "source",
+    "completeness",
+    "verification",
+    "content"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "book_id": { "type": "string" },
+    "appendix_type": { "type": "string" },
+    "title": {
+      "type": "object",
+      "required": ["zh"],
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" },
+        "pinyin": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_id", "pdf_page_start", "pdf_page_end", "printed_page_start", "printed_page_end"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "pdf_page_start": { "type": "integer" },
+        "pdf_page_end": { "type": "integer" },
+        "printed_page_start": { "type": "integer" },
+        "printed_page_end": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "completeness": {
+      "type": "string",
+      "enum": ["complete", "partial"]
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status", "source_origin"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unreviewed", "machine_checked", "needs_review", "human_verified"]
+        },
+        "source_origin": {
+          "type": "string",
+          "enum": ["textbook", "editorial", "generated"]
+        },
+        "issues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

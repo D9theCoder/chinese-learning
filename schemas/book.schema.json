@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://corpus.chinese-learning.org/schemas/book.schema.json",
+  "title": "BookMetadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "edition",
+    "course_name",
+    "source_pdf",
+    "physical_page_count",
+    "languages",
+    "printed_page_mapping",
+    "coverage_status",
+    "lessons",
+    "appendices",
+    "copyright_licensing"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "title": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" },
+        "pinyin": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "edition": { "type": "string" },
+    "course_name": { "type": "string" },
+    "source_pdf": {
+      "type": "object",
+      "required": ["filename", "physical_page_count", "sha256"],
+      "properties": {
+        "filename": { "type": "string" },
+        "physical_page_count": { "type": "integer" },
+        "sha256": { "type": "string" },
+        "has_embedded_text_layer": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "physical_page_count": { "type": "integer" },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "printed_page_mapping": {
+      "type": "object",
+      "required": ["formula", "first_printed_page_pdf", "last_printed_page_pdf"],
+      "properties": {
+        "formula": { "type": "string" },
+        "first_printed_page_pdf": { "type": "integer" },
+        "last_printed_page_pdf": { "type": "integer" },
+        "front_matter_pages": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage_status": {
+      "type": "object",
+      "required": ["total_planned_lessons_in_toc", "present_lessons_count", "present_lesson_ids", "notes"],
+      "properties": {
+        "total_planned_lessons_in_toc": { "type": "integer" },
+        "present_lessons_count": { "type": "integer" },
+        "present_lesson_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lesson_number", "id", "file", "title", "pdf_page_start", "pdf_page_end", "printed_page_start", "printed_page_end"],
+        "properties": {
+          "lesson_number": { "type": "integer" },
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "title": {
+            "type": "object",
+            "required": ["zh", "en"],
+            "properties": {
+              "zh": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "pdf_page_start": { "type": "integer" },
+          "pdf_page_end": { "type": "integer" },
+          "printed_page_start": { "type": "integer" },
+          "printed_page_end": { "type": "integer" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "appendices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "title", "pdf_page_start", "pdf_page_end", "printed_page_start", "printed_page_end", "completeness"],
+        "properties": {
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "title": { "type": "string" },
+          "pdf_page_start": { "type": "integer" },
+          "pdf_page_end": { "type": "integer" },
+          "printed_page_start": { "type": "integer" },
+          "printed_page_end": { "type": "integer" },
+          "completeness": { "type": "string", "enum": ["complete", "partial"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "copyright_licensing": {
+      "type": "object",
+      "required": ["status", "notice", "commercial_use_permitted"],
+      "properties": {
+        "status": { "type": "string" },
+        "notice": { "type": "string" },
+        "commercial_use_permitted": { "type": "boolean" },
+        "distribution_policy": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
