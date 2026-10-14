@@ -1,5 +1,6 @@
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { Icon } from "@/components/layout/Icon";
+import { Badge } from "@/components/ui/badge";
 export function LessonCatalog({
   lessons,
   limit,
@@ -23,11 +24,11 @@ export function LessonCatalog({
             <div className="small">
               {lesson.title.en ?? "English title not supplied"}
             </div>
-            <div className="small">
-              {lesson.sectionCount} sections · {lesson.vocabularyCount}{" "}
-              vocabulary entries · Extraction:{" "}
-              {lesson.extraction.status.replaceAll("_", " ")}
-            </div>
+            {lesson.extraction.status !== "completed" ? (
+              <Badge variant="secondary" className="status status-warning">
+                Extraction {lesson.extraction.status.replaceAll("_", " ")}
+              </Badge>
+            ) : null}
           </div>
           <Icon name="arrow" />
         </a>

@@ -1,5 +1,6 @@
 import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
+import { Badge } from "@/components/ui/badge";
 export const dynamic = "force-dynamic";
 export default async function LessonsPage() {
   const repository = await getRepository();
@@ -22,9 +23,7 @@ export default async function LessonsPage() {
         >
           <div className="lesson-row-body">
             <div lang="zh-Hans">{appendix.title}</div>
-            <span className="status status-warning">
-              {appendix.completeness}
-            </span>
+            <Badge variant="secondary" className="status status-warning">{appendix.completeness}</Badge>
             <p className="small muted">
               The source includes the beginning of this summary.
             </p>

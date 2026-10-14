@@ -1,0 +1,10 @@
+{
+  "name": "select",
+  "path": "components/ui/select.tsx",
+  "registryItem": "@shadcn/select",
+  "registryPath": "registry/new-york-v4/ui/select.tsx",
+  "registrySourceSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+  "installedSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+  "cliAliasRewrite": false,
+  "retrievedAt": "2026-10-14T07:54:48.631039+00:00"
+}

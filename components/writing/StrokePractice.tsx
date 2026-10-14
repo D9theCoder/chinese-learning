@@ -6,6 +6,7 @@ import { createManagedTarget } from "@/lib/writing/render-target";
 import { PracticeSession } from "@/lib/writing/practice-model";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
 
 export default function StrokePractice({
   character,
@@ -17,14 +18,20 @@ export default function StrokePractice({
   revision?: string;
 }) {
   const target = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const writer = useRef<HanziWriter | null>(null);
   const session = useRef<PracticeSession | null>(null);
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
-  const [feedback, setFeedback] = useState("Loading local stroke geometry…");
+  const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
+  const [failed, setFailed] = useState(false);
+  function setFeedback(value: string, error = false) {
+    setFailed(error);
+    setFeedbackText(value);
+  }
   const [ready, setReady] = useState(false);
   const [outline, setOutline] = useState(true);
-  const [mistakes, setMistakes] = useState(0);
+  const [started, setStarted] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     const node = target.current;
@@ -46,16 +53,17 @@ export default function StrokePractice({
           total: loaded.data.strokes.length,
           revision: loaded.revision,
         };
+        const colors = getComputedStyle(document.documentElement);
         instance = module.default.create(node, character, {
           width: size,
           height: size,
           padding: 24,
           showOutline: true,
           showCharacter: true,
-          strokeColor: "#123f44",
-          outlineColor: "#d4e4dc",
-          drawingColor: "#17656a",
-          highlightColor: "#397e66",
+          strokeColor: colors.getPropertyValue("--primary").trim(),
+          outlineColor: colors.getPropertyValue("--writing-outline").trim(),
+          drawingColor: colors.getPropertyValue("--writing-ink").trim(),
+          highlightColor: colors.getPropertyValue("--writing-highlight").trim(),
           highlightOnComplete: false,
           showHintAfterMisses: false,
           strokeFadeDuration: window.matchMedia(
@@ -95,6 +103,7 @@ export default function StrokePractice({
             error instanceof Error
               ? error.message
               : "Stroke data could not be loaded.",
+            true,
           );
         }
       });
@@ -123,7 +132,7 @@ export default function StrokePractice({
           : "This character is already enrolled in writing review.",
       );
     } catch {
-      setFeedback("Writing review could not be saved. Check browser storage.");
+      setFeedback("Writing review could not be saved. Check browser storage.", true);
     }
   }
   function practice() {
@@ -142,8 +151,9 @@ export default function StrokePractice({
     );
     session.current = attempt;
     const activeGeneration = generation.current;
-    setMistakes(0);
+    setStarted(true);
     setFeedback("Draw the first stroke.");
+    frame.current?.scrollIntoView({ block: "start", behavior: "instant" });
     void instance.hideCharacter();
     void instance.quiz({
       showHintAfterMisses: false,
@@ -155,7 +165,6 @@ export default function StrokePractice({
         )
           return;
         attempt.correct(stroke.strokeNum, stroke.totalMistakes);
-        setMistakes(stroke.totalMistakes);
         setFeedback(
           `${attempt.completedStrokes} of ${data.total} strokes complete.`,
         );
@@ -166,7 +175,6 @@ export default function StrokePractice({
           session.current === attempt
         ) {
           attempt.mistake(stroke.totalMistakes);
-          setMistakes(stroke.totalMistakes);
           setFeedback(
             `Try that stroke again. ${stroke.totalMistakes} ${stroke.totalMistakes === 1 ? "mistake" : "mistakes"} so far.`,
           );
@@ -193,6 +201,7 @@ export default function StrokePractice({
               if (generation.current === activeGeneration)
                 setFeedback(
                   "Character complete, but this device could not save the attempt. Check browser storage.",
+                  true,
                 );
             });
       },
@@ -200,27 +209,21 @@ export default function StrokePractice({
   }
   return (
     <>
-      <div className="practice-controls">
-        <Button
-          className="primary-practice"
-          disabled={!ready}
-          onClick={practice}
-        >
-          Practice writing
-        </Button>
-      </div>
+      <Button className="button-block" disabled={!ready} onClick={practice}>
+        {started ? "Restart practice" : "Practice writing"}
+      </Button>
       <div
+        ref={frame}
         className="writing-canvas"
         aria-label={`Writing surface for ${character}`}
       >
         <div className="writer-target" ref={target} />
       </div>
-      <p role="status" className="practice-feedback">
-        {feedback}
-      </p>
-      <p className="small muted" style={{ textAlign: "center" }}>
-        Mistakes this attempt: {mistakes}
-      </p>
+      {failed ? (
+        <Alert variant="error" className="practice-feedback">{feedback}</Alert>
+      ) : (
+        <p role="status" className="practice-feedback">{feedback}</p>
+      )}
       <div className="practice-controls">
         <Button
           variant="secondary"
@@ -249,12 +252,10 @@ export default function StrokePractice({
         >
           Outline: {outline ? "shown" : "hidden"}
         </Button>
-        <Button variant="secondary" disabled={!ready} onClick={practice}>
-          Retry practice
-        </Button>
         {!ready ? (
           <Button
             variant="secondary"
+            className="primary-practice"
             onClick={() => {
               setFeedback("Loading local stroke geometry…");
               setRetry((value) => value + 1);
@@ -265,15 +266,11 @@ export default function StrokePractice({
         ) : null}
       </div>
       {sourceItemId && revision ? (
-        <Button
-          variant="secondary"
-          style={{ marginTop: 18 }}
-          onClick={() => void enroll()}
-        >
+        <Button variant="secondary" onClick={() => void enroll()}>
           Add to writing review
         </Button>
       ) : null}
-      <p className="small muted" style={{ marginTop: 22 }}>
+      <p className="small muted practice-note">
         Stroke matching is writing practice, not a fluency or textbook exercise
         score. Geometry: Hanzi Writer Data / Make Me a Hanzi / Arphic
         Technology.

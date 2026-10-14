@@ -1,0 +1,507 @@
+{
+  "timestamp": "2026-10-14T07:42:25.603Z",
+  "cliVersion": "4.21.4",
+  "mcpServer": {
+    "name": "shadcn",
+    "version": "1.0.0"
+  },
+  "registry": "@shadcn",
+  "registryStyle": "new-york-v4",
+  "method": "MCP registry membership and audit checklist, followed by official CLI view for full source; AST export comparison and SHA-256 snapshots.",
+  "components": [
+    {
+      "name": "alert",
+      "localPath": "components/ui/alert.tsx",
+      "registryPath": "registry/new-york-v4/ui/alert.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "1a02ef5c55a4172fdd570efb79eab12c49974a9a916c2b93c88ec67d54f2d947",
+      "registrySha256": "d03dcae5cdb63c381c1144ca9a0c49ba0e46466967d7deb94662034042acb034",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle"
+      ],
+      "registryExports": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "class-variance-authority",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "badge",
+      "localPath": "components/ui/badge.tsx",
+      "registryPath": "registry/new-york-v4/ui/badge.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "f3ee892079351321eb6b7d7632f3149189797935bcd047d18da4e3357882b8eb",
+      "registrySha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Badge",
+        "badgeVariants"
+      ],
+      "registryExports": [
+        "Badge",
+        "badgeVariants"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "button",
+      "localPath": "components/ui/button.tsx",
+      "registryPath": "registry/new-york-v4/ui/button.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "114b15e554e2b68ad9d20147c1a123cf135eeda9324e63831c1cf57a708e0e6a",
+      "registrySha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "registryExports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "@/lib/utils",
+        "react"
+      ]
+    },
+    {
+      "name": "card",
+      "localPath": "components/ui/card.tsx",
+      "registryPath": "registry/new-york-v4/ui/card.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "ba1f1f44b771afe792b3de95b9fc977c8b4c71116ccb98c9f74b1d638373464f",
+      "registrySha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Card",
+        "CardAction",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "registryExports": [
+        "Card",
+        "CardAction",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@radix-ui/react-slot",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "localPath": "components/ui/checkbox.tsx",
+      "registryPath": "registry/new-york-v4/ui/checkbox.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "e5010c0bd9a9fc436749ad93a5347fd48ca928493e7d3806e21f3621d190746c",
+      "registrySha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Checkbox",
+        "CheckboxField"
+      ],
+      "registryExports": [
+        "Checkbox"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [
+        "CheckboxField"
+      ],
+      "localImports": [
+        "react",
+        "lucide-react",
+        "radix-ui",
+        "@/lib/utils",
+        "@/components/ui/label"
+      ]
+    },
+    {
+      "name": "dialog",
+      "localPath": "components/ui/dialog.tsx",
+      "registryPath": "registry/new-york-v4/ui/dialog.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "95094e007508afa5389c389dc1146bacb6e6d3f2c51b883d21dae610ea2306d1",
+      "registrySha256": "2ade6074e5fad0a4eb171ead44c43d3301a3c83d186d7236fb1fdbea80ee556b",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "registryExports": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@radix-ui/react-dialog",
+        "lucide-react",
+        "@/lib/utils",
+        "@/components/ui/button"
+      ]
+    },
+    {
+      "name": "empty",
+      "localPath": "components/ui/empty.tsx",
+      "registryPath": "registry/new-york-v4/ui/empty.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "a8a7dd7fd5937a5587a3a2bff537090b0b1a421d4074317afd8531b63553022b",
+      "registrySha256": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Empty",
+        "EmptyContent",
+        "EmptyDescription",
+        "EmptyHeader",
+        "EmptyTitle"
+      ],
+      "registryExports": [
+        "Empty",
+        "EmptyContent",
+        "EmptyDescription",
+        "EmptyHeader",
+        "EmptyMedia",
+        "EmptyTitle"
+      ],
+      "missingRegistryExports": [
+        "EmptyMedia"
+      ],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "field",
+      "localPath": "components/ui/field.tsx",
+      "registryPath": "registry/new-york-v4/ui/field.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [
+        "label",
+        "separator"
+      ],
+      "localSha256": "ef633e6d1809827ae18c9b3840f1f39a55199a83367bc8e6500b3ba94b5faccc",
+      "registrySha256": "4a4d17fcb933513f637f9f7e2daf5d8348f7de086b29738337dec7e6dd1819a0",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Field",
+        "FieldDescription",
+        "FieldLabel",
+        "LabeledField"
+      ],
+      "registryExports": [
+        "Field",
+        "FieldContent",
+        "FieldDescription",
+        "FieldError",
+        "FieldGroup",
+        "FieldLabel",
+        "FieldLegend",
+        "FieldSeparator",
+        "FieldSet",
+        "FieldTitle"
+      ],
+      "missingRegistryExports": [
+        "FieldContent",
+        "FieldError",
+        "FieldGroup",
+        "FieldLegend",
+        "FieldSeparator",
+        "FieldSet",
+        "FieldTitle"
+      ],
+      "additionalLocalExports": [
+        "LabeledField"
+      ],
+      "localImports": [
+        "react",
+        "@/lib/utils",
+        "@/components/ui/label"
+      ]
+    },
+    {
+      "name": "input",
+      "localPath": "components/ui/input.tsx",
+      "registryPath": "registry/new-york-v4/ui/input.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "0926c927bc440a68a330db7f28b7a493fa67cb7bc697cb75539d0f363fedfbfa",
+      "registrySha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Input"
+      ],
+      "registryExports": [
+        "Input"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "label",
+      "localPath": "components/ui/label.tsx",
+      "registryPath": "registry/new-york-v4/ui/label.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "26193f1379aa878eee62cb92ddd87b96496fe814023eed0493a2049309db4827",
+      "registrySha256": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Label"
+      ],
+      "registryExports": [
+        "Label"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "radix-ui",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "native-select",
+      "localPath": "components/ui/native-select.tsx",
+      "registryPath": "registry/new-york-v4/ui/native-select.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "e94176ab4ef71bf03721ac06c893a0df170cd3272d610a46ff0ef07d9d7623f3",
+      "registrySha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
+      "exactSourceMatch": false,
+      "localExports": [
+        "NativeSelect"
+      ],
+      "registryExports": [
+        "NativeSelect",
+        "NativeSelectOptGroup",
+        "NativeSelectOption"
+      ],
+      "missingRegistryExports": [
+        "NativeSelectOptGroup",
+        "NativeSelectOption"
+      ],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "separator",
+      "localPath": "components/ui/separator.tsx",
+      "registryPath": "registry/new-york-v4/ui/separator.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "f182e9141742739a7da67f0e636629b7d4608809edfc097cc48f485a98120dd5",
+      "registrySha256": "ad7d5403fe337160e41dbf04147896e448ae3a747b8d06660d627d74d60021bc",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Separator"
+      ],
+      "registryExports": [
+        "Separator"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "radix-ui",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "sheet",
+      "localPath": "components/ui/sheet.tsx",
+      "registryPath": "registry/new-york-v4/ui/sheet.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "123ee83b3d42a5c5efc62ee2158ba145908908403f997a02250ecefd18ecb640",
+      "registrySha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Sheet",
+        "SheetClose",
+        "SheetContent",
+        "SheetDescription",
+        "SheetFooter",
+        "SheetHeader",
+        "SheetTitle",
+        "SheetTrigger"
+      ],
+      "registryExports": [
+        "Sheet",
+        "SheetClose",
+        "SheetContent",
+        "SheetDescription",
+        "SheetFooter",
+        "SheetHeader",
+        "SheetTitle",
+        "SheetTrigger"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils",
+        "@/components/ui/dialog"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "localPath": "components/ui/skeleton.tsx",
+      "registryPath": "registry/new-york-v4/ui/skeleton.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "beeb01d44d45ec6aee72cb85208471229d8fd766a7985358e7900bd32e884279",
+      "registrySha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Skeleton"
+      ],
+      "registryExports": [
+        "Skeleton"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils"
+      ]
+    },
+    {
+      "name": "textarea",
+      "localPath": "components/ui/textarea.tsx",
+      "registryPath": "registry/new-york-v4/ui/textarea.tsx",
+      "registryType": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "registryComponentDependencies": [],
+      "localSha256": "9206edf532780bc98c7bf7f8c4b2973d5242c4a0c6e94ee57b698520bccfab73",
+      "registrySha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "exactSourceMatch": false,
+      "localExports": [
+        "Textarea"
+      ],
+      "registryExports": [
+        "Textarea"
+      ],
+      "missingRegistryExports": [],
+      "additionalLocalExports": [],
+      "localImports": [
+        "react",
+        "@/lib/utils"
+      ]
+    }
+  ]
+}

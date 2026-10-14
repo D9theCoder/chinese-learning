@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Item Details:\n\n## alert\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## badge\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## button\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## card\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## checkbox\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## dialog\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## empty\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## field\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## input\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## label\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## native-select\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## separator\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## sheet\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn, radix-ui\n\n---\n\n## skeleton\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn\n\n---\n\n## textarea\n**Type:** registry:ui\n**Files:** 1 file(s)\n**Dependencies:** cn"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
+import { Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <div role="status" aria-label="Loading your study page">
-      <div className="skeleton" style={{ width: "55%" }} />
-      <div className="skeleton" style={{ width: "80%" }} />
-      <div className="skeleton large" />
+      <Skeleton style={{ width: "55%" }} />
+      <Skeleton style={{ width: "80%" }} />
+      <Skeleton className="large" />
       <span className="small muted">Loading your study page…</span>
     </div>
   );

@@ -4,6 +4,8 @@ import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Empty } from "@/components/ui/empty";
 import { Icon } from "@/components/layout/Icon";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
@@ -18,13 +20,13 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     lessons.find((lesson) => lesson.id === progress?.lessonId) ?? lessons[0];
   if (!current)
     return (
-      <div className="empty">
+      <Empty className="study-empty">
         <h1>Your study space</h1>
         <p>
-          The private corpus is not available. Check its mount before starting a
-          lesson.
+          Your lessons could not be loaded. Check that the textbook files are
+          connected, then reload.
         </p>
-      </div>
+      </Empty>
     );
   return (
     <>
@@ -33,18 +35,14 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <p>Read at your pace. Practice what you learn.</p>
       </div>
       <div className="home-columns">
-        <section className="panel current-lesson">
+        <Card className="panel current-lesson">
           <span className="small muted">Lesson {current.lesson_number}</span>
           <h2 lang="zh-Hans">{current.title.zh}</h2>
           {current.title.pinyin ? (
             <p className="pinyin">{current.title.pinyin}</p>
           ) : null}
           <p>{current.title.en}</p>
-          <div className="small muted">
-            {current.sectionCount} sections · {current.vocabularyCount}{" "}
-            vocabulary entries
-          </div>
-          <Button asChild>
+          <Button asChild className="button-block">
             <a
               href={`/lessons/${current.lesson_number}${progress ? "?resume=1" : ""}`}
             >
@@ -54,19 +52,21 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               <Icon name="arrow" />
             </a>
           </Button>
-        </section>
+        </Card>
         <section>
           <div className="section-heading">
             <h2>Explore lessons</h2>
-            <a className="button button-ghost" href="/lessons">
-              View all
-            </a>
+            <Button asChild variant="ghost">
+              <a href="/lessons">View all</a>
+            </Button>
           </div>
           <LessonCatalog lessons={lessons} limit={3} />
-          <a className="button button-ghost" href="/vocabulary">
-            <Icon name="search" />
-            Explore vocabulary
-          </a>
+          <Button asChild variant="ghost">
+            <a href="/vocabulary">
+              <Icon name="search" />
+              Explore vocabulary
+            </a>
+          </Button>
         </section>
       </div>
       <div className="section-heading">
@@ -81,9 +81,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               : "Save a lesson to read when you are offline."}
           </p>
         </div>
-        <a className="button button-secondary" href="/downloads">
-          Downloads
-        </a>
+        <Button asChild variant="secondary">
+          <a href="/downloads">Downloads</a>
+        </Button>
       </div>
       <div className="storage-row">
         <div>
@@ -94,9 +94,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               : "Add vocabulary to review when you want to revisit it."}
           </p>
         </div>
-        <a className="button button-secondary" href="/review">
-          Review
-        </a>
+        <Button asChild variant="secondary">
+          <a href="/review">Review</a>
+        </Button>
       </div>
     </>
   );

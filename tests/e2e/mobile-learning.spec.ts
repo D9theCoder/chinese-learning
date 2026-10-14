@@ -57,6 +57,99 @@ async function drawCharacter(
   await cdp.detach();
 }
 
+test("select menus preserve preferences, search type, character context, and section navigation", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await mkdir(".impeccable/review", { recursive: true });
+  await page.goto("/settings");
+  const size = page.getByRole("combobox", { name: "Chinese text size" });
+  await expect(size).toHaveText("Regular");
+  await size.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("option", { name: "Larger", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(size).toHaveText("Larger");
+  await expect(size).toBeFocused();
+  await expect.poll(async () => (await records(page, "preferences"))
+    .find((preference) => preference.id === "fontSize")?.value).toBe("large");
+  await page.reload();
+  await expect(size).toHaveText("Larger");
+
+  await page.goto("/vocabulary");
+  const kind = page.getByRole("combobox", { name: "Search in" });
+  await kind.click();
+  await page.getByRole("option", { name: "Grammar", exact: true }).click();
+  await expect(kind).toHaveText("Grammar");
+  const response = page.waitForResponse((value) =>
+    value.url().includes("/api/corpus/search?kind=grammar&"));
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await response).ok()).toBe(true);
+  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
+  await kind.click();
+  await page.getByRole("option", { name: "Sentences", exact: true }).click();
+  await expect(page.getByText("Up to 30 matching source records.")).toHaveCount(0);
+  await kind.click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(kind).toBeFocused();
+
+  await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
+  const character = page.getByRole("combobox", { name: "Choose a source character" });
+  await expect(character).toHaveText("习");
+  await character.click();
+  await expect(page.getByRole("option", { name: "学", exact: true })).toBeVisible();
+  await page.screenshot({ path: ".impeccable/review/mobile-select-writing.png", animations: "disabled" });
+  const menu = await page.getByRole("listbox").boundingBox();
+  expect(menu!.x).toBeGreaterThanOrEqual(0);
+  expect(menu!.x + menu!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(menu!.height).toBeLessThanOrEqual(321);
+  await page.getByRole("option", { name: "学", exact: true }).click();
+  await expect(character).toHaveText("学");
+  await expect(page).toHaveURL(/character=%E5%AD%A6&source=dc2-ec1-l04-v003$/);
+  await expect(page.getByText("Source word:")).toContainText("学习");
+
+  await page.goto("/lessons/4");
+  await expect(page.locator(".reader")).toHaveClass(/font-large/);
+  const source = await (await page.request.get("/api/corpus/lessons/4")).json();
+  const jump = page.getByRole("combobox", { name: "Jump to a source section" });
+  await jump.click();
+  await expect(page.getByRole("option")).toHaveCount(source.data.sections.length);
+  await page.getByRole("option").nth(2).click();
+  await expect(jump).toBeFocused();
+  await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
+    .toBe(source.data.sections[2].id);
+  const target = page.locator(`[id="${source.data.sections[2].id}"]`);
+  await expect.poll(async () => (await target.boundingBox())!.y)
+    .toBeLessThan(page.viewportSize()!.height / 2);
+  expect((await target.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  await page.locator(`[id="${source.data.sections[0].id}"]`)
+    .evaluate((section) => section.scrollIntoView());
+  await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
+    .toBe(source.data.sections[0].id);
+
+  await page.route("**/api/corpus/lessons", (route) => route.fulfill({ status: 503, body: "Unavailable" }));
+  await page.goto("/downloads");
+  const unavailable = page.getByRole("combobox", { name: "Choose an available lesson" });
+  await expect(unavailable).toBeDisabled();
+  await expect(unavailable).toHaveText("Catalog unavailable offline");
+  await expect(page.getByRole("alert").filter({ hasText: "The online catalog is unavailable." })).toBeVisible();
+
+  // The portal is also bounded on desktop, with a distinct highlighted choice.
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await desktop.goto(`${baseURL}/settings`);
+  await desktop.getByRole("combobox", { name: "Chinese text size" }).click();
+  await expect(desktop.getByRole("listbox")).toBeVisible();
+  await desktop.screenshot({ path: ".impeccable/review/desktop-select-settings.png", animations: "disabled" });
+  await desktop.close();
+  expect(errors).toEqual([]);
+});
+
 test("source order, vocabulary focus, ungraded responses, and persisted review", async ({
   page,
 }) => {
@@ -72,6 +165,15 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
       .locator(".lesson-section")
       .evaluateAll((nodes) => nodes.map((node) => node.id)),
   ).toEqual(source.data.sections.map((section: { id: string }) => section.id));
+  const pinyin = page.getByRole("checkbox", { name: "Pinyin", exact: true });
+  await expect(pinyin).toBeChecked();
+  await page.getByText("Pinyin", { exact: true }).click();
+  await expect(pinyin).not.toBeChecked();
+  await page.reload();
+  await expect(pinyin).not.toBeChecked();
+  await pinyin.click();
+  await expect(pinyin).toBeChecked();
+  await expect(page.locator(".reader")).not.toHaveClass(/hide-pinyin/);
   const vocabulary = page.getByRole("button", {
     name: "Explore 学习",
     exact: true,
@@ -90,7 +192,9 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
   await page.getByRole("button", { name: "Close vocabulary" }).click();
   await expect(vocabulary).toBeFocused();
   await page.locator("#response-dc2-ec1-l04-ex02").fill("1. 呢\n2. 吗");
-  const exercise = page.locator("#response-dc2-ec1-l04-ex02").locator("..");
+  const exercise = page
+    .locator("#response-dc2-ec1-l04-ex02")
+    .locator("xpath=../..");
   await exercise
     .getByRole("button", { name: "Save response", exact: true })
     .click();
@@ -107,6 +211,16 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
   );
   await page.goto("/review");
   await page.getByRole("button", { name: "Reveal source meaning" }).click();
+  const ratings = page.locator(".rating-buttons button");
+  await expect(ratings).toHaveCount(4);
+  for (const rating of await ratings.all()) {
+    await expect(rating).toHaveAttribute("data-variant", "secondary");
+  }
+  const ratingColors = await ratings.evaluateAll((buttons) => buttons.map((button) => {
+    const style = getComputedStyle(button);
+    return `${style.color}|${style.backgroundColor}|${style.borderColor}`;
+  }));
+  expect(new Set(ratingColors).size).toBe(1);
   await page.getByRole("button", { name: "Good", exact: true }).click();
   await expect
     .poll(async () => (await records(page, "reviewLogs")).length)
@@ -182,7 +296,12 @@ test("download, cold offline restart, saved writing, and backup restore", async 
   browserName,
 }) => {
   test.setTimeout(90000);
-  await page.goto("/downloads?lesson=4");
+  await page.goto("/downloads?lesson=1");
+  const lesson = page.getByRole("combobox", { name: "Choose an available lesson" });
+  await expect(lesson).toBeEnabled();
+  await lesson.click();
+  await page.getByRole("option", { name: /^Lesson 4 ·/ }).click();
+  await expect(lesson).toContainText("Lesson 4 ·");
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
@@ -231,6 +350,11 @@ test("download, cold offline restart, saved writing, and backup restore", async 
       .locator("#dc2-ec1-l04-s03")
       .getByRole("button", { name: "Studied · undo", exact: true }),
   ).toBeVisible();
+  const offlineJump = cold.getByRole("combobox", { name: "Jump to a source section" });
+  await offlineJump.click();
+  await expect(cold.getByRole("option")).not.toHaveCount(0);
+  await cold.keyboard.press("Escape");
+  await expect(offlineJump).toBeFocused();
   await cold.goto("/writing?character=习&source=dc2-ec1-l04-s14");
   await expect(
     cold.getByRole("button", { name: "Practice writing", exact: true }),
@@ -259,6 +383,7 @@ test("download, cold offline restart, saved writing, and backup restore", async 
 test("desktop and phone capture in one inspection batch", async ({
   page,
   browser,
+  baseURL,
 }) => {
   await mkdir(".impeccable/review", { recursive: true });
   await page.goto("/");
@@ -274,11 +399,33 @@ test("desktop and phone capture in one inspection batch", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+
+  // Verify tablet widths: 760px, 768px, 820px have no overflow
+  const tablet = await browser.newPage({
+    viewport: { width: 768, height: 1024 },
+  });
+  for (const width of [760, 768, 820]) {
+    await tablet.setViewportSize({ width, height: 1024 });
+    await tablet.goto(`${baseURL}/`);
+    await expect(tablet.getByRole("heading", { name: "Your study space" })).toBeVisible();
+    await expect(tablet.locator(".lesson-row")).toHaveCount(3);
+    expect(
+      await tablet.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await tablet.screenshot({
+    path: ".impeccable/review/tablet.png",
+    fullPage: true,
+  });
+  await tablet.close();
+
   const desktop = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "reduce",
   });
-  await desktop.goto("http://127.0.0.1:3000/");
+  await desktop.goto(`${baseURL}/`);
   await expect(
     desktop.getByRole("heading", { name: "Your study space" }),
   ).toBeVisible();
@@ -291,6 +438,17 @@ test("desktop and phone capture in one inspection batch", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+
+  // Check desktop active indicators for Vocabulary and Settings
+  await desktop.goto(`${baseURL}/vocabulary`);
+  await expect(
+    desktop.locator('.desktop-nav a[href="/vocabulary"][aria-current="page"]'),
+  ).toBeVisible();
+  await desktop.goto(`${baseURL}/settings`);
+  await expect(
+    desktop.locator('.desktop-nav a[href="/settings"][aria-current="page"]'),
+  ).toBeVisible();
+
   await page.goto("/lessons/4");
   await expect(
     page.getByRole("heading", { name: "你学习法语吗", exact: true }),
@@ -298,10 +456,45 @@ test("desktop and phone capture in one inspection batch", async ({
   await page.screenshot({ path: ".impeccable/review/mobile-reader.png" });
   await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
   await page.screenshot({ path: ".impeccable/review/mobile-vocabulary.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeFocused();
+
+  // Mobile writing positioning check
   await page.goto("/writing?character=习&source=dc2-ec1-l04-s14");
   await expect(
     page.getByRole("button", { name: "Practice writing", exact: true }),
   ).toBeEnabled();
+  await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+  const canvasBox = await page.locator(".writing-canvas").boundingBox();
+  const navBox = await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .boundingBox();
+  expect(canvasBox).not.toBeNull();
+  expect(navBox).not.toBeNull();
+  expect(canvasBox!.y).toBeGreaterThanOrEqual(0);
+  expect(canvasBox!.y + canvasBox!.height).toBeLessThan(navBox!.y);
   await page.screenshot({ path: ".impeccable/review/mobile-writing.png" });
+
+  // Mobile active indicators for Vocabulary and Settings
+  await page.goto("/vocabulary");
+  await expect(
+    page.locator('.bottom-nav a[href="/vocabulary"][aria-current="page"]'),
+  ).toBeVisible();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const labelsFit = await page.locator(".bottom-nav a").evaluateAll((links) => {
+      const labels = links.map((link) => link.querySelector("span")!.getBoundingClientRect());
+      return links.every((link, index) => {
+        const label = labels[index];
+        return label.left >= 0 && label.right <= window.innerWidth &&
+          link.getBoundingClientRect().width >= 44 &&
+          (index === 0 || label.left - labels[index - 1].right >= 4);
+      });
+    });
+    expect(labelsFit).toBe(true);
+  }
+  await page.goto("/settings");
+  await expect(page.locator('.header-settings[aria-current="page"]')).toBeVisible();
+
   await desktop.close();
 });

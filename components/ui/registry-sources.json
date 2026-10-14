@@ -1,0 +1,159 @@
+{
+  "registry": "@shadcn",
+  "registryStyle": "new-york-v4",
+  "cliVersion": "4.21.4",
+  "retrievedAt": "2026-10-14T07:10:55.748482+00:00",
+  "installation": "Official shadcn add with overwrite. The only source transformation is the CLI import alias rewrite. Theme and app compositions are separate.",
+  "components": [
+    {
+      "name": "alert",
+      "path": "components/ui/alert.tsx",
+      "registryItem": "@shadcn/alert",
+      "registryPath": "registry/new-york-v4/ui/alert.tsx",
+      "registrySourceSha256": "d03dcae5cdb63c381c1144ca9a0c49ba0e46466967d7deb94662034042acb034",
+      "installedSha256": "d03dcae5cdb63c381c1144ca9a0c49ba0e46466967d7deb94662034042acb034",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "badge",
+      "path": "components/ui/badge.tsx",
+      "registryItem": "@shadcn/badge",
+      "registryPath": "registry/new-york-v4/ui/badge.tsx",
+      "registrySourceSha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "installedSha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "button",
+      "path": "components/ui/button.tsx",
+      "registryItem": "@shadcn/button",
+      "registryPath": "registry/new-york-v4/ui/button.tsx",
+      "registrySourceSha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "installedSha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "card",
+      "path": "components/ui/card.tsx",
+      "registryItem": "@shadcn/card",
+      "registryPath": "registry/new-york-v4/ui/card.tsx",
+      "registrySourceSha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "installedSha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "checkbox",
+      "path": "components/ui/checkbox.tsx",
+      "registryItem": "@shadcn/checkbox",
+      "registryPath": "registry/new-york-v4/ui/checkbox.tsx",
+      "registrySourceSha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
+      "installedSha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "dialog",
+      "path": "components/ui/dialog.tsx",
+      "registryItem": "@shadcn/dialog",
+      "registryPath": "registry/new-york-v4/ui/dialog.tsx",
+      "registrySourceSha256": "2ade6074e5fad0a4eb171ead44c43d3301a3c83d186d7236fb1fdbea80ee556b",
+      "installedSha256": "0d2e82ed5e7040abda714a0471aff54535e05bad6249da049cc0c3bf3ae024e5",
+      "cliAliasRewrite": true
+    },
+    {
+      "name": "empty",
+      "path": "components/ui/empty.tsx",
+      "registryItem": "@shadcn/empty",
+      "registryPath": "registry/new-york-v4/ui/empty.tsx",
+      "registrySourceSha256": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d",
+      "installedSha256": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "field",
+      "path": "components/ui/field.tsx",
+      "registryItem": "@shadcn/field",
+      "registryPath": "registry/new-york-v4/ui/field.tsx",
+      "registrySourceSha256": "4a4d17fcb933513f637f9f7e2daf5d8348f7de086b29738337dec7e6dd1819a0",
+      "installedSha256": "1b6a3690282be83c0f0b1424ef89fbc93ce124117ade3d2758e2ce972ee96c59",
+      "cliAliasRewrite": true
+    },
+    {
+      "name": "input",
+      "path": "components/ui/input.tsx",
+      "registryItem": "@shadcn/input",
+      "registryPath": "registry/new-york-v4/ui/input.tsx",
+      "registrySourceSha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "installedSha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "label",
+      "path": "components/ui/label.tsx",
+      "registryItem": "@shadcn/label",
+      "registryPath": "registry/new-york-v4/ui/label.tsx",
+      "registrySourceSha256": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+      "installedSha256": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "native-select",
+      "path": "components/ui/native-select.tsx",
+      "registryItem": "@shadcn/native-select",
+      "registryPath": "registry/new-york-v4/ui/native-select.tsx",
+      "registrySourceSha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
+      "installedSha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "separator",
+      "path": "components/ui/separator.tsx",
+      "registryItem": "@shadcn/separator",
+      "registryPath": "registry/new-york-v4/ui/separator.tsx",
+      "registrySourceSha256": "ad7d5403fe337160e41dbf04147896e448ae3a747b8d06660d627d74d60021bc",
+      "installedSha256": "ad7d5403fe337160e41dbf04147896e448ae3a747b8d06660d627d74d60021bc",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "sheet",
+      "path": "components/ui/sheet.tsx",
+      "registryItem": "@shadcn/sheet",
+      "registryPath": "registry/new-york-v4/ui/sheet.tsx",
+      "registrySourceSha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "installedSha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "skeleton",
+      "path": "components/ui/skeleton.tsx",
+      "registryItem": "@shadcn/skeleton",
+      "registryPath": "registry/new-york-v4/ui/skeleton.tsx",
+      "registrySourceSha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "installedSha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "textarea",
+      "path": "components/ui/textarea.tsx",
+      "registryItem": "@shadcn/textarea",
+      "registryPath": "registry/new-york-v4/ui/textarea.tsx",
+      "registrySourceSha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "installedSha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "cliAliasRewrite": false
+    },
+    {
+      "name": "select",
+      "path": "components/ui/select.tsx",
+      "registryItem": "@shadcn/select",
+      "registryPath": "registry/new-york-v4/ui/select.tsx",
+      "registrySourceSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+      "installedSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+      "cliAliasRewrite": false,
+      "retrievedAt": "2026-10-14T07:54:48.631039+00:00"
+    }
+  ],
+  "appCompositions": [
+    "components/ui/labeled-field.tsx",
+    "components/ui/checkbox-field.tsx",
+    "components/ui/study-alert.tsx"
+  ]
+}

@@ -10,9 +10,19 @@ import {
 } from "@/lib/corpus/content";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Icon } from "@/components/layout/Icon";
+import { Skeleton } from "@/components/ui/skeleton";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ssr: false,
-  loading: () => <p role="status">Loading writing practice…</p>,
+  loading: () => (
+    <div role="status">
+      <p>Loading writing practice…</p>
+      <Skeleton className="large" />
+    </div>
+  ),
 });
 type Selection = {
   character: string;
@@ -27,6 +37,7 @@ export function WritingPage() {
   const [message, setMessage] = useState(
     "Loading characters from your source vocabulary…",
   );
+  const [tone, setTone] = useState<"info" | "warning" | "error">("info");
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
@@ -130,6 +141,7 @@ export function WritingPage() {
       if (active) {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
+        setTone("warning");
         setMessage(
           eligible.length
             ? ""
@@ -137,10 +149,12 @@ export function WritingPage() {
         );
       }
     })().catch(() => {
-      if (active)
+      if (active) {
+        setTone("error");
         setMessage(
           "Source characters are unavailable offline. Open writing from a downloaded lesson.",
         );
+      }
     });
     return () => {
       active = false;
@@ -165,7 +179,7 @@ export function WritingPage() {
         <p>Watch its strokes. Then write it yourself.</p>
       </div>
       {selected?.sourceWord ? (
-        <p className="small muted">
+        <p className="small muted practice-meta">
           Source word: <span lang="zh-Hans">{selected.sourceWord}</span>
           {selected.printedPinyin ? (
             <span className="pinyin"> · {selected.printedPinyin}</span>
@@ -173,58 +187,68 @@ export function WritingPage() {
         </p>
       ) : null}
       {choices.length ? (
-        <label className="field-label">
-          Choose a source character
-          <select
-            value={selected?.character ?? ""}
-            onChange={(event) => {
-              const choice = choices.find(
-                (choice) => choice.character === event.target.value,
-              );
-              if (choice) choose(choice);
-            }}
+        <div className="practice-nav">
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Previous character"
+            disabled={index <= 0}
+            onClick={() => choose(choices[index - 1])}
           >
-            {selected && index < 0 ? (
-              <option value={selected.character}>{selected.character}</option>
-            ) : null}
-            {choices.map((choice) => (
-              <option key={choice.character} value={choice.character}>
-                {choice.character}
-              </option>
-            ))}
-          </select>
-        </label>
+            <Icon name="previous" />
+          </Button>
+          <Field label="Choose a source character" htmlFor="writing-character">
+            <Select
+              value={selected?.character ?? ""}
+              onValueChange={(value) => {
+                const choice = choices.find(
+                  (choice) => choice.character === value,
+                );
+                if (choice) choose(choice);
+              }}
+            >
+              <SelectTrigger id="writing-character" lang="zh-Hans">
+                <SelectValue placeholder="Choose a character" />
+              </SelectTrigger>
+              <SelectContent position="popper" align="start" lang="zh-Hans">
+                {selected && index < 0 ? (
+                  <SelectItem value={selected.character}>{selected.character}</SelectItem>
+                ) : null}
+                {choices.map((choice) => (
+                  <SelectItem key={choice.character} value={choice.character}>
+                    {choice.character}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Next character"
+            disabled={index < 0 || index >= choices.length - 1}
+            onClick={() => choose(choices[index + 1])}
+          >
+            <Icon name="next" />
+          </Button>
+        </div>
       ) : null}
-      {message ? <p className="notice">{message}</p> : null}
+      {message ? (
+        <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
+          {message}
+        </Alert>
+      ) : null}
       {selected ? (
-        <>
-          <div className="toolbar">
-            <Button
-              variant="secondary"
-              disabled={index <= 0}
-              onClick={() => choose(choices[index - 1])}
-            >
-              Previous character
-            </Button>
-            <Button
-              variant="secondary"
-              disabled={index < 0 || index >= choices.length - 1}
-              onClick={() => choose(choices[index + 1])}
-            >
-              Next character
-            </Button>
-          </div>
-          <StrokePractice
-            key={selected.character}
-            character={selected.character}
-            sourceItemId={selected.sourceItemId}
-            revision={selected.revision}
-          />
-        </>
+        <StrokePractice
+          key={selected.character}
+          character={selected.character}
+          sourceItemId={selected.sourceItemId}
+          revision={selected.revision}
+        />
       ) : (
-        <a className="button button-primary" href="/lessons">
-          Choose a lesson
-        </a>
+        <Button asChild>
+          <a href="/lessons">Choose a lesson</a>
+        </Button>
       )}
     </div>
   );

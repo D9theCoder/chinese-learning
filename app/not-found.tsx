@@ -1,11 +1,13 @@
+import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
 export default function NotFound() {
   return (
-    <div className="empty">
+    <Empty className="study-empty">
       <h1>This content is not available</h1>
-      <p>The requested lesson or item is not in your mounted corpus.</p>
-      <a href="/lessons" className="button button-primary">
-        Return to lessons
-      </a>
-    </div>
+      <p>This lesson or item is not in your textbook files.</p>
+      <Button asChild>
+        <a href="/lessons">Return to lessons</a>
+      </Button>
+    </Empty>
   );
 }

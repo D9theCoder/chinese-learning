@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
 
 export function ServiceWorkerRegistration() {
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
@@ -52,18 +53,18 @@ export function ServiceWorkerRegistration() {
     waiting.postMessage({ type: "SKIP_WAITING" });
   }
   return waiting ? (
-    <div className="notice">
+    <Alert role="status">
       <p>
         An app update is ready. Your local learning records will be retained.
       </p>
       <Button variant="secondary" onClick={update}>
         Update app
       </Button>
-    </div>
+    </Alert>
   ) : failed ? (
-    <p className="notice error">
+    <Alert variant="error">
       The offline app could not be installed. Reconnect and reload before
       relying on downloaded study.
-    </p>
+    </Alert>
   ) : null;
 }

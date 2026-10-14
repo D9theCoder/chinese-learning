@@ -3,11 +3,13 @@ export function SourceDetails({
   source,
   verification,
   extraction,
+  content,
   id,
 }: {
   source: SourceObject;
   verification?: SourceObject;
   extraction?: string;
+  content?: SourceObject;
   id?: string;
 }) {
   const issues = strings(verification?.issues);
@@ -56,6 +58,7 @@ export function SourceDetails({
           </>
         ) : null}
       </dl>
+      {content ? <AudioNotice content={content} /> : null}
       {issues.length ? (
         <ul>
           {issues.map((issue) => (
@@ -75,11 +78,10 @@ export function AudioNotice({ content }: { content: SourceObject }) {
   if (!content.track_indicator && !audio.track_indicator) return null;
   return (
     <p className="small muted">
-      Printed audio track{" "}
-      {String(audio.track_indicator ?? content.track_indicator)}.{" "}
+      Audio track {String(audio.track_indicator ?? content.track_indicator)}:{" "}
       {audio.available === true
-        ? "Audio playback is unavailable until a licensed asset is configured."
-        : "Audio is not included in the supplied source."}
+        ? "playback is unavailable until a licensed asset is configured."
+        : "not included in the supplied source."}
     </p>
   );
 }

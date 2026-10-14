@@ -3,9 +3,20 @@ import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Card } from "@/components/ui/card";
+import { CheckboxField } from "@/components/ui/checkbox-field";
+import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 export function SettingsPage() {
   const preferences = useLiveQuery(() => db.preferences.toArray());
-  const [message, setMessage] = useState("");
+  const [message, setMessageText] = useState("");
+  const [failed, setFailed] = useState(false);
+  const setMessage = (value: string, error = true) => {
+    setFailed(error);
+    setMessageText(value);
+  };
   const [backup, setBackup] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   async function exportBackup() {
@@ -21,7 +32,7 @@ export function SettingsPage() {
       anchor.download = `chinese-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage("Backup exported. Keep it outside browser storage.");
+      setMessage("Backup exported. Keep it outside browser storage.", false);
     } catch {
       setMessage("Export failed. Check browser storage and retry.");
     } finally {
@@ -37,6 +48,7 @@ export function SettingsPage() {
       setBackup(null);
       setMessage(
         `Restored ${count} records. Existing records with the same IDs were replaced.`,
+        false,
       );
     } catch {
       setMessage(
@@ -52,58 +64,56 @@ export function SettingsPage() {
         <h1>Settings &amp; your data</h1>
         <p>Keep study preferences and independent backups on your terms.</p>
       </div>
-      <div className="panel">
+      <Card className="panel">
         <h2>Reading preferences</h2>
         <div className="toolbar">
-          <label>
-            <input
-              type="checkbox"
-              checked={
-                preferences?.find((preference) => preference.id === "pinyin")
-                  ?.value !== false
-              }
-              onChange={(event) =>
-                void db.preferences
-                  .put({ id: "pinyin", value: event.target.checked })
-                  .catch(() => setMessage("Preference could not be saved."))
-              }
-            />
+          <CheckboxField
+            checked={
+              preferences?.find((preference) => preference.id === "pinyin")
+                ?.value !== false
+            }
+            onCheckedChange={(checked) =>
+              void db.preferences
+                .put({ id: "pinyin", value: checked === true })
+                .catch(() => setMessage("Preference could not be saved."))
+            }
+          >
             Show printed pinyin
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={
-                preferences?.find((preference) => preference.id === "meanings")
-                  ?.value !== false
-              }
-              onChange={(event) =>
-                void db.preferences
-                  .put({ id: "meanings", value: event.target.checked })
-                  .catch(() => setMessage("Preference could not be saved."))
-              }
-            />
+          </CheckboxField>
+          <CheckboxField
+            checked={
+              preferences?.find((preference) => preference.id === "meanings")
+                ?.value !== false
+            }
+            onCheckedChange={(checked) =>
+              void db.preferences
+                .put({ id: "meanings", value: checked === true })
+                .catch(() => setMessage("Preference could not be saved."))
+            }
+          >
             Show source meanings
-          </label>
+          </CheckboxField>
         </div>
-        <label className="field-label">
-          Chinese text size
-          <select
+        <Field label="Chinese text size" htmlFor="font-size">
+          <Select
             value={String(
               preferences?.find((preference) => preference.id === "fontSize")
                 ?.value ?? "regular",
             )}
-            onChange={(event) =>
+            onValueChange={(value) =>
               void db.preferences
-                .put({ id: "fontSize", value: event.target.value })
+                .put({ id: "fontSize", value })
                 .catch(() => setMessage("Preference could not be saved."))
             }
           >
-            <option value="regular">Regular</option>
-            <option value="large">Larger</option>
-          </select>
-        </label>
-      </div>
+            <SelectTrigger id="font-size"><SelectValue /></SelectTrigger>
+            <SelectContent position="popper" align="start">
+              <SelectItem value="regular">Regular</SelectItem>
+              <SelectItem value="large">Larger</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+      </Card>
       <h2>Export and restore</h2>
       <p className="muted">
         Browser storage can be evicted. A backup includes downloaded textbook
@@ -112,13 +122,18 @@ export function SettingsPage() {
       <Button onClick={() => void exportBackup()} disabled={busy}>
         Export backup
       </Button>
-      <label className="field-label file-input">
-        Choose a backup to restore
-        <input
+      <Field
+        className="file-input"
+        label="Choose a backup to restore"
+        htmlFor="backup-file"
+      >
+        <Input
+          id="backup-file"
           type="file"
           accept="application/json,.json"
           disabled={busy}
           onChange={(event) => {
+            setBackup(null);
             const file = event.target.files?.[0];
             if (file && file.size <= 50 * 1024 * 1024)
               void file
@@ -128,9 +143,9 @@ export function SettingsPage() {
             else if (file) setMessage("Choose a backup smaller than 50 MB.");
           }}
         />
-      </label>
+      </Field>
       {backup ? (
-        <div className="notice">
+        <Alert variant="warning">
           <p>
             Restore will merge records by ID and replace matching local records.
             Export your current data first if you want to retain a separate
@@ -148,12 +163,15 @@ export function SettingsPage() {
               Cancel restore
             </Button>
           </div>
-        </div>
+        </Alert>
       ) : null}
       {message ? (
-        <p className="notice" role="status">
+        <Alert
+          variant={failed ? "error" : "success"}
+          role={failed ? undefined : "status"}
+        >
           {message}
-        </p>
+        </Alert>
       ) : null}
       <h2 style={{ marginTop: 36 }}>Source &amp; licenses</h2>
       <p className="small muted">

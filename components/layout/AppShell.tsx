@@ -2,16 +2,45 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
+import { Separator } from "@/components/ui/separator";
 
-const destinations: { label: string; href: string; icon: IconName }[] = [
+type Destination = {
+  label: string;
+  href: string;
+  icon: IconName;
+  mobileLabel?: string;
+  /** Extra path prefixes that belong to this destination. */
+  also?: string[];
+};
+const destinations: Destination[] = [
   { label: "Home", href: "/", icon: "home" },
-  { label: "Lessons", href: "/lessons", icon: "book" },
-  { label: "Writing", href: "/writing", icon: "pen" },
+  {
+    label: "Lessons",
+    mobileLabel: "Read",
+    href: "/lessons",
+    icon: "book",
+    also: ["/study", "/appendices"],
+  },
+  { label: "Vocabulary", mobileLabel: "Search", href: "/vocabulary", icon: "search" },
+  { label: "Writing", mobileLabel: "Write", href: "/writing", icon: "pen" },
   { label: "Review", href: "/review", icon: "review" },
-  { label: "Downloads", href: "/downloads", icon: "download" },
+  { label: "Downloads", mobileLabel: "Offline", href: "/downloads", icon: "download" },
 ];
+const settings: Destination = {
+  label: "Settings",
+  href: "/settings",
+  icon: "settings",
+};
+function matches(pathname: string, item: Destination) {
+  if (item.href === "/") return pathname === "/";
+  return [item.href, ...(item.also ?? [])].some(
+    (base) => pathname === base || pathname.startsWith(`${base}/`),
+  );
+}
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const current = (item: Destination) =>
+    matches(pathname, item) ? ("page" as const) : undefined;
   return (
     <>
       <a className="skip-link" href="#main">
@@ -24,36 +53,28 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
           <span>Chinese learning</span>
         </a>
-        <a href="/settings" className="header-settings" aria-label="Settings">
-          <Icon name="settings" />
+        <a
+          href={settings.href}
+          className="header-settings"
+          aria-label="Settings"
+          aria-current={current(settings)}
+        >
+          <Icon name={settings.icon} />
           <span>Settings</span>
         </a>
       </header>
       <div className="app-layout">
         <nav className="desktop-nav" aria-label="Main navigation">
           {destinations.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={
-                pathname === item.href ||
-                (item.href === "/lessons" &&
-                  (pathname.startsWith("/lessons/") || pathname === "/study"))
-                  ? "page"
-                  : undefined
-              }
-            >
+            <a key={item.href} href={item.href} aria-current={current(item)}>
               <Icon name={item.icon} />
               {item.label}
             </a>
           ))}
-          <a href="/vocabulary">
-            <Icon name="search" />
-            Vocabulary
-          </a>
-          <a href="/settings">
-            <Icon name="settings" />
-            Settings
+          <Separator className="separator" />
+          <a href={settings.href} aria-current={current(settings)}>
+            <Icon name={settings.icon} />
+            {settings.label}
           </a>
           <p>Your learning records stay on this device.</p>
         </nav>
@@ -63,19 +84,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <nav className="bottom-nav" aria-label="Mobile navigation">
         {destinations.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            aria-current={
-              pathname === item.href ||
-              (item.href === "/lessons" &&
-                (pathname.startsWith("/lessons/") || pathname === "/study"))
-                ? "page"
-                : undefined
-            }
-          >
+          <a key={item.href} href={item.href} aria-current={current(item)} aria-label={item.label}>
             <Icon name={item.icon} />
-            <span>{item.label}</span>
+            <span>{item.mobileLabel ?? item.label}</span>
           </a>
         ))}
       </nav>

@@ -1,0 +1,356 @@
+{
+  "timestamp": "2026-10-14T07:38:40.918Z",
+  "browser": "Chromium",
+  "production": true,
+  "consoleErrors": [],
+  "checks": {
+    "searchField": {
+      "placeholder": "rgb(81, 104, 101)",
+      "background": "rgb(255, 255, 255)",
+      "height": 47.59375,
+      "contrast": 5.969455211044057
+    },
+    "phoneNavigation": [
+      {
+        "width": 320,
+        "targets": [
+          {
+            "text": "Home",
+            "target": {
+              "x": 0,
+              "y": 784,
+              "width": 53.328125,
+              "height": 48,
+              "top": 784,
+              "right": 53.328125,
+              "bottom": 832,
+              "left": 0
+            },
+            "label": {
+              "x": 7.1875,
+              "y": 812,
+              "width": 38.9375,
+              "height": 15.59375,
+              "top": 812,
+              "right": 46.125,
+              "bottom": 827.59375,
+              "left": 7.1875
+            }
+          },
+          {
+            "text": "Read",
+            "target": {
+              "x": 53.328125,
+              "y": 784,
+              "width": 53.34375,
+              "height": 48,
+              "top": 784,
+              "right": 106.671875,
+              "bottom": 832,
+              "left": 53.328125
+            },
+            "label": {
+              "x": 62.953125,
+              "y": 812,
+              "width": 34.078125,
+              "height": 15.59375,
+              "top": 812,
+              "right": 97.03125,
+              "bottom": 827.59375,
+              "left": 62.953125
+            }
+          },
+          {
+            "text": "Search",
+            "target": {
+              "x": 106.671875,
+              "y": 784,
+              "width": 53.328125,
+              "height": 48,
+              "top": 784,
+              "right": 160,
+              "bottom": 832,
+              "left": 106.671875
+            },
+            "label": {
+              "x": 110.109375,
+              "y": 812,
+              "width": 46.453125,
+              "height": 15.59375,
+              "top": 812,
+              "right": 156.5625,
+              "bottom": 827.59375,
+              "left": 110.109375
+            }
+          },
+          {
+            "text": "Write",
+            "target": {
+              "x": 160,
+              "y": 784,
+              "width": 53.34375,
+              "height": 48,
+              "top": 784,
+              "right": 213.34375,
+              "bottom": 832,
+              "left": 160
+            },
+            "label": {
+              "x": 168.203125,
+              "y": 812,
+              "width": 36.9375,
+              "height": 15.59375,
+              "top": 812,
+              "right": 205.140625,
+              "bottom": 827.59375,
+              "left": 168.203125
+            }
+          },
+          {
+            "text": "Review",
+            "target": {
+              "x": 213.34375,
+              "y": 784,
+              "width": 53.328125,
+              "height": 48,
+              "top": 784,
+              "right": 266.671875,
+              "bottom": 832,
+              "left": 213.34375
+            },
+            "label": {
+              "x": 215.734375,
+              "y": 812,
+              "width": 48.546875,
+              "height": 15.59375,
+              "top": 812,
+              "right": 264.28125,
+              "bottom": 827.59375,
+              "left": 215.734375
+            }
+          },
+          {
+            "text": "Offline",
+            "target": {
+              "x": 266.671875,
+              "y": 784,
+              "width": 53.328125,
+              "height": 48,
+              "top": 784,
+              "right": 320,
+              "bottom": 832,
+              "left": 266.671875
+            },
+            "label": {
+              "x": 271.140625,
+              "y": 812,
+              "width": 44.390625,
+              "height": 15.59375,
+              "top": 812,
+              "right": 315.53125,
+              "bottom": 827.59375,
+              "left": 271.140625
+            }
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "targets": [
+          {
+            "text": "Home",
+            "target": {
+              "x": 0,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 65,
+              "bottom": 832,
+              "left": 0
+            },
+            "label": {
+              "x": 13.03125,
+              "y": 812,
+              "width": 38.9375,
+              "height": 15.59375,
+              "top": 812,
+              "right": 51.96875,
+              "bottom": 827.59375,
+              "left": 13.03125
+            }
+          },
+          {
+            "text": "Read",
+            "target": {
+              "x": 65,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 130,
+              "bottom": 832,
+              "left": 65
+            },
+            "label": {
+              "x": 80.453125,
+              "y": 812,
+              "width": 34.078125,
+              "height": 15.59375,
+              "top": 812,
+              "right": 114.53125,
+              "bottom": 827.59375,
+              "left": 80.453125
+            }
+          },
+          {
+            "text": "Search",
+            "target": {
+              "x": 130,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 195,
+              "bottom": 832,
+              "left": 130
+            },
+            "label": {
+              "x": 139.265625,
+              "y": 812,
+              "width": 46.453125,
+              "height": 15.59375,
+              "top": 812,
+              "right": 185.71875,
+              "bottom": 827.59375,
+              "left": 139.265625
+            }
+          },
+          {
+            "text": "Write",
+            "target": {
+              "x": 195,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 260,
+              "bottom": 832,
+              "left": 195
+            },
+            "label": {
+              "x": 209.03125,
+              "y": 812,
+              "width": 36.9375,
+              "height": 15.59375,
+              "top": 812,
+              "right": 245.96875,
+              "bottom": 827.59375,
+              "left": 209.03125
+            }
+          },
+          {
+            "text": "Review",
+            "target": {
+              "x": 260,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 325,
+              "bottom": 832,
+              "left": 260
+            },
+            "label": {
+              "x": 268.21875,
+              "y": 812,
+              "width": 48.546875,
+              "height": 15.59375,
+              "top": 812,
+              "right": 316.765625,
+              "bottom": 827.59375,
+              "left": 268.21875
+            }
+          },
+          {
+            "text": "Offline",
+            "target": {
+              "x": 325,
+              "y": 784,
+              "width": 65,
+              "height": 48,
+              "top": 784,
+              "right": 390,
+              "bottom": 832,
+              "left": 325
+            },
+            "label": {
+              "x": 335.296875,
+              "y": 812,
+              "width": 44.390625,
+              "height": 15.59375,
+              "top": 812,
+              "right": 379.6875,
+              "bottom": 827.59375,
+              "left": 335.296875
+            }
+          }
+        ]
+      }
+    ],
+    "searchError": {
+      "text": "Search is unavailable, and no downloaded vocabulary is available on this device. Reconnect and retry.",
+      "color": "rgb(134, 44, 49)",
+      "background": "rgb(255, 240, 239)"
+    },
+    "shortViewportCanvases": [
+      {
+        "viewport": {
+          "width": 390,
+          "height": 600
+        },
+        "canvas": {
+          "x": 18,
+          "y": 99.5,
+          "width": 354,
+          "height": 354
+        },
+        "navigationTop": 531
+      },
+      {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "canvas": {
+          "x": 18,
+          "y": 100.25,
+          "width": 284,
+          "height": 284
+        },
+        "navigationTop": 499
+      },
+      {
+        "viewport": {
+          "width": 700,
+          "height": 390
+        },
+        "canvas": {
+          "x": 207,
+          "y": 99.5,
+          "width": 210,
+          "height": 210
+        },
+        "navigationTop": 321
+      }
+    ],
+    "settingsError": {
+      "text": "This backup could not be restored. Its format or records failed validation; existing data was retained.",
+      "color": "rgb(134, 44, 49)",
+      "background": "rgb(255, 240, 239)"
+    },
+    "settingsInputWidth": 448,
+    "cardShadow": "none",
+    "exercisePlaceholderContrast": 5.969455211044057
+  }
+}

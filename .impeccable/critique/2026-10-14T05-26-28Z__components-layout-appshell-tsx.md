@@ -10,6 +10,7 @@ target_fingerprint: "sha256:12783fdc0bcaee444fc3facfeb92c3281ec855d961a73c8ff5ff
 target_path: /home/kevin/coding/chinese-learning/components/layout/AppShell.tsx
 timestamp: 2026-10-14T05-26-28Z
 slug: components-layout-appshell-tsx
+closed: true
 ---
 ⚠️ DEGRADED: single-context (sub-agents declined by user)
 

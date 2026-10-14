@@ -10,6 +10,13 @@ import {
   SourceRevisionChanged,
 } from "@/lib/offline/download-manager";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Card } from "@/components/ui/card";
+import { Empty } from "@/components/ui/empty";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CheckboxField } from "@/components/ui/checkbox-field";
+import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 export function DownloadsPage() {
   const downloads = useLiveQuery(() => db.lessonDownloads.toArray());
   const [catalog, setCatalog] = useState<{ number: number; title: string }[]>(
@@ -19,6 +26,7 @@ export function DownloadsPage() {
   const [writing, setWriting] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
   const [replacement, setReplacement] = useState(false);
   const [storage, setStorage] = useState("");
   const [statuses, setStatuses] = useState<Record<string, string>>({});
@@ -45,10 +53,12 @@ export function DownloadsPage() {
         );
       })
       .catch(() => {
-        if (!abort.signal.aborted)
+        if (!abort.signal.aborted) {
+          setFailed(true);
           setMessage(
-            "The online catalog is unavailable. Your saved lessons are listed below.",
+            "The online catalog is unavailable. Your saved lessons are listed below. Reconnect to download another lesson.",
           );
+        }
       });
     if (navigator.storage?.estimate)
       void navigator.storage.estimate().then((estimate) => {
@@ -78,10 +88,12 @@ export function DownloadsPage() {
         if (active) setStatuses(Object.fromEntries(entries));
       })
       .catch(() => {
-        if (active)
+        if (active) {
+          setFailed(true);
           setMessage(
             "Some offline assets could not be checked. Retry while online.",
           );
+        }
       });
     return () => {
       active = false;
@@ -91,13 +103,18 @@ export function DownloadsPage() {
     if (!selected) return;
     setBusy(true);
     setReplacement(false);
+    setFailed(false);
     try {
       await downloadLesson(Number(selected), {
         writing,
         replace,
-        onProgress: setMessage,
+        onProgress: (value) => {
+          setFailed(false);
+          setMessage(value);
+        },
       });
     } catch (error) {
+      setFailed(true);
       setMessage(
         error instanceof Error
           ? error.message
@@ -117,37 +134,32 @@ export function DownloadsPage() {
           only when you ask for writing practice.
         </p>
       </div>
-      <div className="panel">
-        <label className="field-label" htmlFor="download-lesson">
-          Choose an available lesson
-        </label>
-        <select
-          id="download-lesson"
-          value={selected}
-          onChange={(event) => setSelected(event.target.value)}
-          disabled={!catalog.length || busy}
+      <Card className="panel">
+        <Field label="Choose an available lesson" htmlFor="download-lesson">
+          <Select
+            value={selected}
+            onValueChange={setSelected}
+            disabled={!catalog.length || busy}
+          >
+            <SelectTrigger id="download-lesson">
+              <SelectValue placeholder="Catalog unavailable offline" />
+            </SelectTrigger>
+            <SelectContent position="popper" align="start">
+              {catalog.map((lesson) => (
+                <SelectItem value={String(lesson.number)} key={lesson.number}>
+                  Lesson {lesson.number} · {lesson.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <CheckboxField
+          checked={writing}
+          onCheckedChange={(checked) => setWriting(checked === true)}
+          disabled={busy}
         >
-          {catalog.length ? (
-            catalog.map((lesson) => (
-              <option value={lesson.number} key={lesson.number}>
-                Lesson {lesson.number} · {lesson.title}
-              </option>
-            ))
-          ) : (
-            <option value="">Catalog unavailable offline</option>
-          )}
-        </select>
-        <div className="toolbar">
-          <label>
-            <input
-              type="checkbox"
-              checked={writing}
-              onChange={(event) => setWriting(event.target.checked)}
-              disabled={busy}
-            />
-            Include character data for writing
-          </label>
-        </div>
+          Include character data for writing
+        </CheckboxField>
         <Button onClick={() => void save()} disabled={busy || !selected}>
           {busy ? "Saving lesson…" : "Download lesson"}
         </Button>
@@ -161,13 +173,21 @@ export function DownloadsPage() {
           </Button>
         ) : null}
         {message ? (
-          <p className="notice" role="status">
+          <Alert
+            variant={failed ? "error" : "info"}
+            role={failed ? undefined : "status"}
+          >
             {message}
-          </p>
+          </Alert>
         ) : null}
-      </div>
+      </Card>
       <h2>Saved lessons</h2>
-      {downloads?.length ? (
+      {downloads === undefined ? (
+        <div role="status" aria-label="Checking saved lessons">
+          <p>Checking saved lessons…</p>
+          <Skeleton className="large" />
+        </div>
+      ) : downloads.length ? (
         downloads.map((download) => (
           <div className="storage-row" key={download.key}>
             <div>
@@ -184,19 +204,19 @@ export function DownloadsPage() {
                   writing data.
                 </p>
               ) : null}
-              <a
-                className="button button-secondary"
-                href={`/study?lesson=${download.payload.lesson_number}`}
-              >
-                Read saved lesson
-              </a>
+              <Button asChild variant="secondary">
+                <a href={`/study?lesson=${download.payload.lesson_number}`}>
+                  Read saved lesson
+                </a>
+              </Button>
             </div>
             <Button
               variant="destructive"
               onClick={() =>
-                void deleteDownload(download.key).catch(() =>
-                  setMessage("This download could not be removed. Retry."),
-                )
+                void deleteDownload(download.key).catch(() => {
+                  setFailed(true);
+                  setMessage("This download could not be removed. Retry.");
+                })
               }
             >
               Remove
@@ -204,18 +224,18 @@ export function DownloadsPage() {
           </div>
         ))
       ) : (
-        <div className="empty">
+        <Empty className="study-empty">
           <p>No lessons are saved yet. Choose a lesson above while online.</p>
-        </div>
+        </Empty>
       )}
       {storage ? (
         <p className="small muted" style={{ marginTop: 24 }}>
           {storage}
         </p>
       ) : null}
-      <a className="button button-ghost" href="/settings">
-        Export or restore your learning records
-      </a>
+      <Button asChild variant="ghost">
+        <a href="/settings">Export or restore your learning records</a>
+      </Button>
     </>
   );
 }

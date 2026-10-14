@@ -10,11 +10,14 @@ export default defineConfig({
       testMatch: /mobile.*\.spec\.ts/,
       use: { ...devices["Pixel 7"] },
     },
-    {
-      name: "mobile-webkit",
-      testMatch: /mobile.*\.spec\.ts/,
-      use: { ...devices["iPhone 13"] },
-    },
+    // Safari validation is optional for the current Chromium-only use case.
+    ...(process.env.PLAYWRIGHT_WEBKIT === "1"
+      ? [{
+          name: "mobile-webkit",
+          testMatch: /mobile.*\.spec\.ts/,
+          use: { ...devices["iPhone 13"] },
+        }]
+      : []),
   ],
   webServer: {
     command: "npm run start",

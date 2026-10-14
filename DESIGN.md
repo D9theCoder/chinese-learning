@@ -253,8 +253,9 @@ the component and icon migrations below are pending.
   components from feature code. Extend shared variants when a repeated need
   arises, rather than duplicating markup and styles in each feature.
 - Build on the existing Radix primitives when selecting shadcn implementations.
-  Keep simple native interactions where they improve phone usability, including
-  native select menus through a shared `NativeSelect` component.
+  Use the official `Select` for selection menus, as requested by the owner on
+  2026-10-14. Preserve visible labels, keyboard operation, focus restoration,
+  touch-sized options, and bounded scrolling menus on phones.
 - Route both buttons and links styled as actions through the shared `Button`
   component and its variants. Consolidate manually assembled `.button-*` usage
   during the remediation pass.
@@ -271,7 +272,7 @@ the component and icon migrations below are pending.
 | Interface pattern | Required shared foundation | Implementation purpose |
 |---|---|---|
 | Buttons and action links | `Button` and common variants | Consistent size, spacing, focus, disabled and loading states |
-| Form controls | `Input`, `Textarea`, `Checkbox`, `NativeSelect`, `Field`, `Label` | Consistent labels, descriptions, validation and keyboard behavior |
+| Form controls | `Input`, `Textarea`, `Checkbox`, `Select`, `Field`, `Label` | Consistent labels, descriptions, validation and keyboard behavior |
 | Informational and failure notices | `Alert` with explicit variants | Consistent severity, recovery guidance and status announcements |
 | Vocabulary overlay | Shared `Dialog` / `Sheet` composition | Consistent overlay, title, description, close control and focus restoration |
 | Panels and informational tags | `Card`, `Badge`, `Separator` | Flat surfaces, meaningful status labels and predictable spacing |

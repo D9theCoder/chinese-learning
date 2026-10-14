@@ -2,10 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { Textarea } from "@/components/ui/textarea";
 
 export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
   const draft = useRef<ExerciseAttempt | null>(null);
   const edited = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -23,10 +27,12 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         }
       })
       .catch(() => {
-        if (active)
+        if (active) {
+          setFailed(true);
           setMessage(
             "Saved responses could not be read. Check browser storage.",
           );
+        }
       });
     return () => {
       active = false;
@@ -39,12 +45,14 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
     if (!draft.current) return;
     try {
       await db.exerciseAttempts.put({ ...draft.current, completed });
+      setFailed(false);
       setMessage(
         completed
           ? "Response saved. This exercise is ungraded."
           : "Draft saved on this device.",
       );
     } catch {
+      setFailed(true);
       setMessage(
         "Your response could not be saved. Keep a copy and check browser storage.",
       );
@@ -70,25 +78,26 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   }
   return (
     <div className="source-group">
-      <label className="field-label" htmlFor={`response-${exerciseId}`}>
-        Your response to this exercise
-      </label>
-      <textarea
-        id={`response-${exerciseId}`}
-        rows={4}
-        value={answer}
-        onBlur={() => {
-          if (timer.current) clearTimeout(timer.current);
-          void persist(false);
-        }}
-        onChange={(event) => change(event.target.value)}
-        maxLength={10000}
-        placeholder="Write your responses here. You can number them to match the source questions."
-      />
-      <p className="small muted">
-        No source answer key is provided. Responses are saved as personal
-        practice, without a correctness score.
-      </p>
+      <Field
+        label="Your response to this exercise"
+        htmlFor={`response-${exerciseId}`}
+        helpId={`response-help-${exerciseId}`}
+        help="You can number your answers to match the source questions. No source answer key is provided; responses are saved as personal practice, without a correctness score."
+      >
+        <Textarea
+          id={`response-${exerciseId}`}
+          aria-describedby={`response-help-${exerciseId}`}
+          rows={4}
+          value={answer}
+          onBlur={() => {
+            if (timer.current) clearTimeout(timer.current);
+            void persist(false);
+          }}
+          onChange={(event) => change(event.target.value)}
+          maxLength={10000}
+          placeholder="Write your response here"
+        />
+      </Field>
       <Button
         variant="secondary"
         onClick={() => {
@@ -100,9 +109,12 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         Save response
       </Button>
       {message ? (
-        <p className="small" role="status">
+        <Alert
+          variant={failed ? "error" : "success"}
+          role={failed ? undefined : "status"}
+        >
           {message}
-        </p>
+        </Alert>
       ) : null}
     </div>
   );

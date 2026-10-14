@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
+import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Card } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
 export default async function AppendixPage({
   params,
@@ -14,24 +17,24 @@ export default async function AppendixPage({
   if (!appendix) notFound();
   return (
     <article className="reader">
-      <a className="button button-ghost" href="/lessons">
-        Back to lessons
-      </a>
+      <Button asChild variant="ghost">
+        <a href="/lessons">Back to lessons</a>
+      </Button>
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>
       <p>{appendix.title.en}</p>
-      <p className="notice">
+      <Alert variant={appendix.completeness === "partial" ? "warning" : "info"}>
         {appendix.completeness === "partial"
           ? "Partial appendix: the supplied source ends after this page. The remaining summary is not included."
           : "Complete appendix as recorded in the source."}
-      </p>
-      <div className="panel">
+      </Alert>
+      <Card className="panel">
         <SourceContent value={appendix.content} />
         <SourceDetails
           source={appendix.source}
           verification={appendix.verification}
           id={appendix.id}
         />
-      </div>
+      </Card>
     </article>
   );
 }

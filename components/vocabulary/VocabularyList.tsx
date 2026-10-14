@@ -1,5 +1,4 @@
 "use client";
-import * as Dialog from "@radix-ui/react-dialog";
 import { useRef, useState } from "react";
 import {
   object,
@@ -11,6 +10,14 @@ import {
 import { Icon } from "@/components/layout/Icon";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import {
+  Sheet,
+  SheetContent,
+  SheetClose,
+  SheetDescription,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 
 export function VocabularyList({
@@ -24,13 +31,19 @@ export function VocabularyList({
 }) {
   const [selected, setSelected] = useState<SourceObject | null>(null);
   const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const notify = (value: string, error = false) => {
+    setFailed(error);
+    setMessage(value);
+  };
   const trigger = useRef<HTMLButtonElement | null>(null);
   async function enroll() {
     if (!selected || !text(selected.id) || !text(selected.hanzi)) return;
     const itemRevision = revisionByItemId?.[String(selected.id)] ?? revision;
     if (!/^[a-f0-9]{64}$/.test(itemRevision)) {
-      setMessage(
+      notify(
         "The source revision is unavailable. Reopen the entry from a lesson or retry while online.",
+        true,
       );
       return;
     }
@@ -40,8 +53,9 @@ export function VocabularyList({
         `vocab:${selected.id}:recognition`,
       );
       if (existing && existing.corpusRevision !== itemRevision) {
-        setMessage(
+        notify(
           "This card was saved from a different corpus revision. Its saved meaning is retained; review it before replacing.",
+          true,
         );
         return;
       }
@@ -54,14 +68,15 @@ export function VocabularyList({
         },
         itemRevision,
       );
-      setMessage(
+      notify(
         added
           ? "Added to your vocabulary review."
           : "This entry is already in your review.",
       );
     } catch {
-      setMessage(
+      notify(
         "This device could not save the review card. Check browser storage and retry.",
+        true,
       );
     }
   }
@@ -76,7 +91,7 @@ export function VocabularyList({
             onClick={(event) => {
               trigger.current = event.currentTarget;
               setSelected(entry);
-              setMessage("");
+              notify("");
             }}
             aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
           >
@@ -97,76 +112,80 @@ export function VocabularyList({
           </button>
         ))}
       </div>
-      <Dialog.Root
+      <Sheet
         open={selected !== null}
         onOpenChange={(open) => {
           if (!open) setSelected(null);
         }}
       >
-        <Dialog.Portal>
-          <Dialog.Overlay className="sheet-overlay" />
-          <Dialog.Content
-            className="sheet"
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              trigger.current?.focus();
-            }}
-          >
-            <Dialog.Close className="sheet-close" aria-label="Close vocabulary">
+        <SheetContent
+          side="bottom"
+          className="vocabulary-sheet"
+          showCloseButton={false}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            trigger.current?.focus();
+          }}
+        >
+          <SheetClose asChild>
+            <Button variant="ghost" size="icon" className="sheet-close" aria-label="Close vocabulary">
               <Icon name="close" />
-            </Dialog.Close>
-            <Dialog.Title className="sheet-title" lang="zh-Hans">
-              {text(selected?.hanzi) ?? "Vocabulary"}
-            </Dialog.Title>
-            <Dialog.Description className="pinyin">
-              {text(selected?.pinyin) ?? "Printed pinyin not supplied"}
-            </Dialog.Description>
-            <p className="meaning">
-              {text(object(selected?.definitions).en) ??
-                "Meaning not supplied in the source."}
+            </Button>
+          </SheetClose>
+          <SheetTitle className="sheet-title" lang="zh-Hans">
+            {text(selected?.hanzi) ?? "Vocabulary"}
+          </SheetTitle>
+          <SheetDescription className="pinyin">
+            {text(selected?.pinyin) ?? "Printed pinyin not supplied"}
+          </SheetDescription>
+          <p className="meaning">
+            {text(object(selected?.definitions).en) ??
+              "Meaning not supplied in the source."}
+          </p>
+          {strings(selected?.part_of_speech).length ? (
+            <p className="small muted">
+              {strings(selected?.part_of_speech).join(", ")}
             </p>
-            {strings(selected?.part_of_speech).length ? (
-              <p className="small muted">
-                {strings(selected?.part_of_speech).join(", ")}
-              </p>
-            ) : null}
-            <h3>Practice one character</h3>
-            <div className="chips">
-              {characters(text(selected?.hanzi) ?? "").map((character) => (
+          ) : null}
+          <h3>Practice one character</h3>
+          <div className="chips">
+            {characters(text(selected?.hanzi) ?? "").map((character) => (
+              <Button asChild variant="outline" className="character-chip" key={character}>
                 <a
-                  key={character}
-                  className="character-chip"
                   href={`/writing?character=${encodeURIComponent(character)}${text(selected?.id) ? `&source=${encodeURIComponent(String(selected?.id))}` : ""}`}
                   lang="zh-Hans"
                   aria-label={`Practice writing ${character}`}
                 >
                   {character}
                 </a>
-              ))}
-            </div>
-            {text(selected?.id) ? (
-              <Button variant="secondary" onClick={enroll}>
-                Add to vocabulary review
               </Button>
-            ) : (
-              <p className="small muted">
-                This source entry has no canonical ID; review enrollment is
-                unavailable.
-              </p>
-            )}
-            {message ? (
-              <p role="status" className="notice">
-                {message}
-              </p>
-            ) : null}
-            <SourceDetails
-              source={object(selected?.source)}
-              verification={object(selected?.verification)}
-              id={text(selected?.id)}
-            />
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+            ))}
+          </div>
+          {text(selected?.id) ? (
+            <Button variant="secondary" onClick={enroll}>
+              Add to vocabulary review
+            </Button>
+          ) : (
+            <p className="small muted">
+              This source entry has no canonical ID; review enrollment is
+              unavailable.
+            </p>
+          )}
+          {message ? (
+            <Alert
+              variant={failed ? "error" : "success"}
+              role={failed ? undefined : "status"}
+            >
+              {message}
+            </Alert>
+          ) : null}
+          <SourceDetails
+            source={object(selected?.source)}
+            verification={object(selected?.verification)}
+            id={text(selected?.id)}
+          />
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

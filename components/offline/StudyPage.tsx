@@ -4,6 +4,10 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type LessonDownload } from "@/lib/storage/db.client";
 import { validateLesson } from "@/lib/corpus/validation.generated";
 import { LessonReader } from "@/components/lessons/LessonReader";
+import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Empty } from "@/components/ui/empty";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function StudyPage() {
   const [number, setNumber] = useState<number | null>(null);
@@ -40,17 +44,17 @@ export function StudyPage() {
     return (
       <div role="status">
         <h1>Opening your downloaded study</h1>
-        <div className="skeleton large" />
+        <Skeleton className="large" />
       </div>
     );
   if (record && validateLesson(record.payload))
     return (
       <>
-        <p className="notice">
+        <Alert>
           Downloaded lesson · saved{" "}
           {new Date(record.downloadedAt).toLocaleDateString()}. Progress stays
           on this device.
-        </p>
+        </Alert>
         <LessonReader
           lesson={record.payload}
           revision={record.corpusRevision}
@@ -63,12 +67,12 @@ export function StudyPage() {
       <p className="muted">
         Choose a saved lesson to continue without a connection.
       </p>
-      {message ? <p className="notice error">{message}</p> : null}
+      {message ? <Alert variant="error">{message}</Alert> : null}
       {number ? (
-        <p className="notice">
+        <Alert variant="warning" role="status">
           Lesson {number} is not downloaded on this device. Reconnect and save
           it from Downloads.
-        </p>
+        </Alert>
       ) : null}
       {downloads?.length ? (
         downloads.map((download) => (
@@ -89,15 +93,15 @@ export function StudyPage() {
           </a>
         ))
       ) : (
-        <div className="empty">
+        <Empty className="study-empty">
           <p>
             No lessons are saved yet. While online, open Downloads and save a
             lesson explicitly.
           </p>
-          <a className="button button-primary" href="/downloads">
-            Open Downloads
-          </a>
-        </div>
+          <Button asChild>
+            <a href="/downloads">Open Downloads</a>
+          </Button>
+        </Empty>
       )}
     </>
   );

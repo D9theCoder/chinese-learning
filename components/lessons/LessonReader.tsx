@@ -6,6 +6,11 @@ import { db } from "@/lib/storage/db.client";
 import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "./SourceDetails";
 import { Button } from "@/components/ui/button";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { CheckboxField } from "@/components/ui/checkbox-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export function LessonReader({
   lesson,
@@ -22,6 +27,7 @@ export function LessonReader({
   );
   const [active, setActive] = useState(lesson.sections[0]?.id ?? "");
   const didRestore = useRef(false);
+  const selectedSection = useRef<string | null>(null);
   const pinyin =
     preferences?.find((preference) => preference.id === "pinyin")?.value !==
     false;
@@ -62,10 +68,18 @@ export function LessonReader({
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       (entries) => {
+        if (selectedSection.current) {
+          const selected = entries.find(
+            (entry) => entry.target.id === selectedSection.current,
+          );
+          if (!selected || selected.isIntersecting) return;
+          selectedSection.current = null;
+        }
         const entry = entries.find((entry) => entry.isIntersecting);
         if (entry) {
           if (timer) clearTimeout(timer);
           timer = setTimeout(() => {
+            if (selectedSection.current) return;
             setActive(entry.target.id);
             void db
               .transaction("rw", db.lessonProgress, async () => {
@@ -113,9 +127,9 @@ export function LessonReader({
     <article
       className={`reader ${pinyin ? "" : "hide-pinyin"} ${meanings ? "" : "hide-meanings"} ${preferences?.find((preference) => preference.id === "fontSize")?.value === "large" ? "font-large" : ""}`}
     >
-      <a className="button button-ghost" href="/lessons">
-        Back to lessons
-      </a>
+      <Button asChild variant="ghost">
+        <a href="/lessons">Back to lessons</a>
+      </Button>
       <h1 className="lesson-title" lang="zh-Hans">
         {lesson.title.zh}
       </h1>
@@ -124,8 +138,12 @@ export function LessonReader({
       ) : null}
       <p>{lesson.title.en}</p>
       <p className="small muted">
-        Lesson {lesson.lesson_number} · Extraction:{" "}
-        {lesson.extraction.status.replaceAll("_", " ")}
+        Lesson {lesson.lesson_number}{" "}
+        {lesson.extraction.status !== "completed" ? (
+          <Badge variant="secondary" className="status status-warning">
+            Extraction {lesson.extraction.status.replaceAll("_", " ")}
+          </Badge>
+        ) : null}
       </p>
       <SourceDetails
         source={lesson.source}
@@ -134,64 +152,61 @@ export function LessonReader({
       />
       <div className="reader-tools">
         <div className="toolbar">
-          <select
-            aria-label="Jump to a source section"
+          <Select
             value={active}
-            onChange={(event) => {
-              const id = event.target.value;
+            disabled={!lesson.sections.length}
+            onValueChange={(id) => {
+              selectedSection.current = id;
               document.getElementById(id)?.scrollIntoView();
               void saveSection(id);
             }}
           >
-            {lesson.sections.map((section) => (
-              <option key={section.id} value={section.id}>
-                {section.order}.{" "}
-                {section.title?.en ??
-                  section.title?.zh ??
-                  section.type.replaceAll("_", " ")}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger aria-label="Jump to a source section">
+              <SelectValue placeholder="No source sections" />
+            </SelectTrigger>
+            <SelectContent position="popper" align="start">
+              {lesson.sections.map((section) => (
+                <SelectItem key={section.id} value={section.id}>
+                  {section.order}.{" "}
+                  {section.title?.en ??
+                    section.title?.zh ??
+                    section.type.replaceAll("_", " ")}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           {hasPinyin ? (
-            <label>
-              <input
-                type="checkbox"
-                checked={pinyin}
-                onChange={(event) =>
-                  void db.preferences
-                    .put({ id: "pinyin", value: event.target.checked })
-                    .catch(() => setMessage("Preference could not be saved."))
-                }
-              />
+            <CheckboxField
+              checked={pinyin}
+              onCheckedChange={(checked) =>
+                void db.preferences
+                  .put({ id: "pinyin", value: checked === true })
+                  .catch(() => setMessage("Preference could not be saved."))
+              }
+            >
               Pinyin
-            </label>
+            </CheckboxField>
           ) : null}
           {hasMeaning ? (
-            <label>
-              <input
-                type="checkbox"
-                checked={meanings}
-                onChange={(event) =>
-                  void db.preferences
-                    .put({ id: "meanings", value: event.target.checked })
-                    .catch(() => setMessage("Preference could not be saved."))
-                }
-              />
+            <CheckboxField
+              checked={meanings}
+              onCheckedChange={(checked) =>
+                void db.preferences
+                  .put({ id: "meanings", value: checked === true })
+                  .catch(() => setMessage("Preference could not be saved."))
+              }
+            >
               Meanings
-            </label>
+            </CheckboxField>
           ) : null}
         </div>
       </div>
-      {message ? (
-        <p className="notice error" role="status">
-          {message}
-        </p>
-      ) : null}
+      {message ? <Alert variant="error">{message}</Alert> : null}
       {absentProgress ? (
-        <p className="notice">
+        <Alert variant="warning" role="status">
           Saved progress refers to {absentProgress} sections absent from this
           source revision. Those records are retained.
-        </p>
+        </Alert>
       ) : null}
       {lesson.sections.length ? (
         lesson.sections.map((section) => (
@@ -201,44 +216,46 @@ export function LessonReader({
             className="lesson-section"
             data-section-type={section.type}
           >
-            <h2>{section.title?.en ?? section.type.replaceAll("_", " ")}</h2>
-            {section.title?.zh ? (
-              <p lang="zh-Hans" className="small muted">
-                {section.title.zh}
-              </p>
-            ) : null}
-            <SectionRenderer section={section} revision={revision} />
-            <div className="section-actions">
-              <Button
-                variant="secondary"
-                aria-pressed={
-                  progress?.completedSectionIds.includes(section.id) ?? false
-                }
-                onClick={() => void saveSection(section.id, true)}
-              >
-                {progress?.completedSectionIds.includes(section.id)
-                  ? "Studied · undo"
-                  : "Mark studied"}
-              </Button>
-              <SourceDetails
-                source={section.source}
-                verification={section.verification}
-                id={section.id}
-              />
-            </div>
+            <Card className="reading-card">
+              <h2>{section.title?.en ?? section.type.replaceAll("_", " ")}</h2>
+              {section.title?.zh ? (
+                <p lang="zh-Hans" className="small muted">
+                  {section.title.zh}
+                </p>
+              ) : null}
+              <SectionRenderer section={section} revision={revision} />
+              <div className="section-actions">
+                <Button
+                  variant="secondary"
+                  aria-pressed={
+                    progress?.completedSectionIds.includes(section.id) ?? false
+                  }
+                  onClick={() => void saveSection(section.id, true)}
+                >
+                  {progress?.completedSectionIds.includes(section.id)
+                    ? "Studied · undo"
+                    : "Mark studied"}
+                </Button>
+                <SourceDetails
+                  source={section.source}
+                  verification={section.verification}
+                  content={section.content}
+                  id={section.id}
+                />
+              </div>
+            </Card>
           </section>
         ))
       ) : (
-        <p className="notice">
+        <Alert variant="warning" role="status">
           No sections are supplied in this source record.
-        </p>
+        </Alert>
       )}
-      <a
-        className="button button-secondary"
-        href={`/downloads?lesson=${lesson.lesson_number}`}
-      >
-        Save this lesson for offline study
-      </a>
+      <Button asChild variant="secondary">
+        <a href={`/downloads?lesson=${lesson.lesson_number}`}>
+          Save this lesson for offline study
+        </a>
+      </Button>
     </article>
   );
 }
