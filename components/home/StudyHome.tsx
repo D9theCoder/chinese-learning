@@ -12,7 +12,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const progress = useLiveQuery(() =>
     db.lessonProgress.orderBy("updatedAt").last(),
   );
-  const downloaded = useLiveQuery(() => db.lessonDownloads.toArray());
+  const downloaded = useLiveQuery(() => db.lessonDownloads.count());
   const due = useLiveQuery(() =>
     db.reviewCards.where("due").belowOrEqual(Date.now()).count(),
   );
@@ -76,8 +76,8 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <div>
           <strong>Downloaded lessons</strong>
           <p className="small muted">
-            {downloaded?.length
-              ? `${downloaded.length} saved for your study library.`
+            {downloaded
+              ? `${downloaded} saved for your study library.`
               : "Save a lesson to read when you are offline."}
           </p>
         </div>

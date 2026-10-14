@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonReader } from "@/components/lessons/LessonReader";
+import { getLessonTranslations } from "@/lib/learning/translations";
 export const dynamic = "force-dynamic";
 export default async function LessonPage({
   params,
@@ -15,5 +16,11 @@ export default async function LessonPage({
   const envelope = await repository.envelope(lesson, {
     extraction_status: lesson.extraction.status,
   });
-  return <LessonReader lesson={lesson} revision={envelope.corpus_revision} />;
+  return (
+    <LessonReader
+      lesson={lesson}
+      revision={envelope.corpus_revision}
+      translations={getLessonTranslations(lesson.id)}
+    />
+  );
 }

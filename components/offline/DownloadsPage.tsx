@@ -6,7 +6,7 @@ import { object, records, text } from "@/lib/corpus/content";
 import {
   downloadLesson,
   deleteDownload,
-  offlineStatus,
+  offlineStatuses,
   SourceRevisionChanged,
 } from "@/lib/offline/download-manager";
 import { Button } from "@/components/ui/button";
@@ -71,9 +71,10 @@ export function DownloadsPage() {
   }, []);
   useEffect(() => {
     let active = true;
-    void Promise.all(
-      (downloads ?? []).map(async (download) => {
-        const status = await offlineStatus(download);
+    const saved = downloads ?? [];
+    void offlineStatuses(saved)
+      .then((statuses) => saved.map((download, index) => {
+        const status = statuses[index];
         return [
           download.key,
           status.writingReady
@@ -82,8 +83,7 @@ export function DownloadsPage() {
               ? "Text ready offline · writing incomplete"
               : "Saved · offline shell not ready",
         ];
-      }),
-    )
+      }))
       .then((entries) => {
         if (active) setStatuses(Object.fromEntries(entries));
       })

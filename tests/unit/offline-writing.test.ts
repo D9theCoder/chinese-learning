@@ -5,6 +5,7 @@ import {
   downloadLesson,
   lessonCharacters,
   payloadHash,
+  offlineStatuses,
   SourceRevisionChanged,
 } from "@/lib/offline/download-manager";
 import { PracticeSession } from "@/lib/writing/practice-model";
@@ -40,6 +41,28 @@ function readyShell() {
 }
 
 describe("explicit lesson downloads", () => {
+  it("checks shared assets once while keeping revisions and corrupt geometry distinct", async () => {
+    readyShell();
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(await envelope())));
+    const { record } = await downloadLesson(4, { writing: false });
+    const characters = lessonCharacters(lesson);
+    const valid = { strokes: ["M0 0L1 1"], medians: [[[0, 0], [1, 1]]] };
+    await db.assetInventory.bulkPut(characters.map((character, index) => ({
+      key: `stroke-v1:${character}`,
+      character,
+      revision: "stroke-v1",
+      data: index === 0 ? { strokes: [], medians: [] } : valid,
+    })));
+    const first = { ...record, strokeDataRevision: "stroke-v1" };
+    const second = { ...record, key: "different-revision", strokeDataRevision: "stroke-v2" };
+    const statuses = await offlineStatuses([first, first, second]);
+    expect(statuses[0]).toMatchObject({ ready: true, writingReady: false, missing: [characters[0]] });
+    expect(statuses[1]).toEqual(statuses[0]);
+    expect(statuses[2].missing).toEqual(characters);
+    // An incomplete shell must keep text and writing unavailable even with valid geometry.
+    vi.stubGlobal("caches", { open: async () => ({ match: async (url: string) => url === "/study" ? new Response() : undefined }) });
+    expect((await offlineStatuses([first]))[0].ready).toBe(false);
+  });
   it("saves exact text but does not claim offline readiness without a worker", async () => {
     const source = await envelope();
     vi.stubGlobal(

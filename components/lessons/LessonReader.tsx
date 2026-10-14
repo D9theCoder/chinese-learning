@@ -13,10 +13,7 @@ import { CheckboxField } from "@/components/ui/checkbox-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
-import {
-  getLessonTranslations,
-  type LearningTranslations,
-} from "@/lib/learning/translations";
+import type { LearningTranslations } from "@/lib/learning/translations";
 
 function containsTranslation(value: unknown, translations: LearningTranslations): boolean {
   if (typeof value === "string") return Boolean(translations[value]);
@@ -31,9 +28,11 @@ function containsTranslation(value: unknown, translations: LearningTranslations)
 function LessonReaderContent({
   lesson,
   revision,
+  translations,
 }: {
   lesson: LessonCorpus;
   revision: string;
+  translations: LearningTranslations;
 }) {
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"learning" | "source">("learning");
@@ -46,10 +45,6 @@ function LessonReaderContent({
     [lesson.id],
   );
   const plan = useMemo(() => buildLearningPlan(lesson), [lesson]);
-  const translations = useMemo(
-    () => getLessonTranslations(lesson.id),
-    [lesson.id],
-  );
   const [active, setActive] = useState(
     plan.core[0]?.section.id ?? lesson.sections[0]?.id ?? "",
   );
@@ -584,6 +579,10 @@ function LessonReaderContent({
   );
 }
 
-export function LessonReader(props: { lesson: LessonCorpus; revision: string }) {
+export function LessonReader(props: {
+  lesson: LessonCorpus;
+  revision: string;
+  translations: LearningTranslations;
+}) {
   return <LessonReaderContent key={props.lesson.id} {...props} />;
 }

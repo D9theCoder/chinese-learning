@@ -42,7 +42,8 @@ export function lessonCharacters(lesson: LessonDownload["payload"]) {
     ),
   ];
 }
-export async function offlineStatus(download: LessonDownload) {
+export async function offlineStatuses(downloads: readonly LessonDownload[]) {
+  if (!downloads.length) return [];
   let shell = false;
   if (
     typeof caches !== "undefined" &&
@@ -50,29 +51,45 @@ export async function offlineStatus(download: LessonDownload) {
     navigator.serviceWorker?.controller
   ) {
     const cache = await caches.open("chinese-learning-shell");
-    shell =
-      Boolean(await cache.match("/study", { ignoreSearch: true })) &&
-      Boolean(await cache.match("/writing", { ignoreSearch: true }));
+    const pages = await Promise.all(
+      ["/study", "/writing"].map((url) => cache.match(url, { ignoreSearch: true })),
+    );
+    shell = pages.every(Boolean);
   }
-  const inventory = await db.assetInventory.toArray();
+  const required = downloads.map((download) => ({
+    download,
+    characters: lessonCharacters(download.payload),
+  }));
+  const keys = [...new Set(required.flatMap(({ download, characters }) =>
+    download.strokeDataRevision
+      ? characters.map((character) => `${download.strokeDataRevision}:${character}`)
+      : [],
+  ))];
+  const inventory = await db.assetInventory.bulkGet(keys);
   const cached = new Set(
     inventory
       .filter(
         (asset) =>
-          asset.revision === download.strokeDataRevision &&
+          asset !== undefined &&
+          asset.key === `${asset.revision}:${asset.character}` &&
           validGeometry(asset.data),
       )
-      .map((asset) => asset.character),
+      .map((asset) => asset!.key),
   );
-  const missing = lessonCharacters(download.payload).filter(
-    (character) => !cached.has(character),
-  );
-  return {
-    shell,
-    missing,
-    ready: shell && validateLesson(download.payload),
-    writingReady: shell && missing.length === 0,
-  };
+  return required.map(({ download, characters }) => {
+    const missing = characters.filter(
+      (character) => !cached.has(`${download.strokeDataRevision}:${character}`),
+    );
+    return {
+      shell,
+      missing,
+      ready: shell && validateLesson(download.payload),
+      writingReady: shell && missing.length === 0,
+    };
+  });
+}
+export async function offlineStatus(download: LessonDownload) {
+  return (await offlineStatuses([download]))[0];
 }
 export async function downloadLesson(
   number: number,

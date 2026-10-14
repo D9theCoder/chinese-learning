@@ -39,6 +39,9 @@ const withSerwist = withSerwistInit({
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: ["radix-ui"],
+  },
   outputFileTracingIncludes: {
     "/api/corpus/**/*": [
       "./manifest.json",

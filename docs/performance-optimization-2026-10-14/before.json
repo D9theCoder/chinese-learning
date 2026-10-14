@@ -1,0 +1,180 @@
+{
+  "baseURL": "http://127.0.0.1:3100",
+  "cpuSlowdown": 4,
+  "samples": 3,
+  "pages": {
+    "/": {
+      "lcp": 576,
+      "cls": 0,
+      "longTaskMs": 146,
+      "fcp": 140,
+      "scriptBytes": 643110,
+      "scriptRequests": 12,
+      "domElements": 173,
+      "overflow": false
+    },
+    "/lessons/4": {
+      "lcp": 832,
+      "cls": 0.1197314203796286,
+      "longTaskMs": 190,
+      "fcp": 156,
+      "scriptBytes": 839553,
+      "scriptRequests": 17,
+      "domElements": 2540,
+      "overflow": false
+    },
+    "/study": {
+      "lcp": 124,
+      "cls": 0,
+      "longTaskMs": 178,
+      "fcp": 124,
+      "scriptBytes": 867369,
+      "scriptRequests": 18,
+      "domElements": 118,
+      "overflow": false
+    },
+    "/downloads": {
+      "lcp": 480,
+      "cls": 0.00014832571748625312,
+      "longTaskMs": 176,
+      "fcp": 128,
+      "scriptBytes": 780925,
+      "scriptRequests": 16,
+      "domElements": 140,
+      "overflow": false
+    },
+    "/writing": {
+      "lcp": 540,
+      "cls": 0,
+      "longTaskMs": 240,
+      "fcp": 132,
+      "scriptBytes": 745266,
+      "scriptRequests": 14,
+      "domElements": 120,
+      "overflow": false
+    }
+  },
+  "api": {
+    "/api/corpus/lessons": {
+      "medianMs": 33.3791829999991
+    },
+    "/api/corpus/search?kind=all&q=study&language=all": {
+      "medianMs": 32.63336700000036
+    },
+    "/api/corpus/characters": {
+      "medianMs": 21.992126000001008
+    }
+  },
+  "storage": {
+    "/": [
+      {
+        "store": "lessonDownloads",
+        "method": "getAll",
+        "ms": 3.1999999955296516,
+        "bytes": 372708
+      }
+    ],
+    "/downloads": [
+      {
+        "store": "lessonDownloads",
+        "method": "getAll",
+        "ms": 4.600000001490116,
+        "bytes": 372708
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 27.700000002980232,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 45.5,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 63.5,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 76.60000000149012,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 92.09999999403954,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 106.5,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 121.80000000447035,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 136.5,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 157.79999999701977,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 172.29999999701977,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 188.40000000596046,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 215.5,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 236.70000000298023,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 249.89999999850988,
+        "bytes": 1019462
+      },
+      {
+        "store": "assetInventory",
+        "method": "getAll",
+        "ms": 261.79999999701977,
+        "bytes": 1019462
+      }
+    ],
+    "fixture": {
+      "lessons": 15,
+      "assets": 446
+    }
+  }
+}

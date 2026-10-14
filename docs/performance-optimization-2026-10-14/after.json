@@ -1,0 +1,2766 @@
+{
+  "baseURL": "http://127.0.0.1:3100",
+  "cpuSlowdown": 4,
+  "samples": 3,
+  "pages": {
+    "/": {
+      "lcp": 548,
+      "cls": 0,
+      "longTaskMs": 163,
+      "fcp": 172,
+      "scriptBytes": 643432,
+      "scriptRequests": 11,
+      "domElements": 172,
+      "overflow": false
+    },
+    "/lessons/4": {
+      "lcp": 836,
+      "cls": 0.1197314203796286,
+      "longTaskMs": 185,
+      "fcp": 136,
+      "scriptBytes": 780514,
+      "scriptRequests": 16,
+      "domElements": 2539,
+      "overflow": false
+    },
+    "/study": {
+      "lcp": 124,
+      "cls": 0,
+      "longTaskMs": 161,
+      "fcp": 124,
+      "scriptBytes": 665260,
+      "scriptRequests": 12,
+      "domElements": 118,
+      "overflow": false
+    },
+    "/downloads": {
+      "lcp": 476,
+      "cls": 0.00014832571748625312,
+      "longTaskMs": 200,
+      "fcp": 124,
+      "scriptBytes": 771068,
+      "scriptRequests": 14,
+      "domElements": 140,
+      "overflow": false
+    },
+    "/writing": {
+      "lcp": 512,
+      "cls": 0,
+      "longTaskMs": 512,
+      "fcp": 128,
+      "scriptBytes": 785826,
+      "scriptRequests": 15,
+      "domElements": 211,
+      "overflow": false
+    }
+  },
+  "api": {
+    "/api/corpus/lessons": {
+      "medianMs": 11.877490999999281
+    },
+    "/api/corpus/search?kind=all&q=study&language=all": {
+      "medianMs": 11.427574999997887
+    },
+    "/api/corpus/characters": {
+      "medianMs": 7.946938000000955
+    }
+  },
+  "storage": {
+    "/": [
+      {
+        "store": "lessonDownloads",
+        "method": "count",
+        "ms": 1.1000000014901161,
+        "bytes": 2
+      }
+    ],
+    "/downloads": [
+      {
+        "store": "lessonDownloads",
+        "method": "getAll",
+        "ms": 2.899999998509884,
+        "bytes": 372708
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.100000001490116,
+        "bytes": 2081
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.399999998509884,
+        "bytes": 2341
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 1614
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 777
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 2114
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 3448
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 2980
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.5,
+        "bytes": 2116
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.600000001490116,
+        "bytes": 439
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.700000002980232,
+        "bytes": 1895
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.700000002980232,
+        "bytes": 2290
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.700000002980232,
+        "bytes": 2455
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.799999997019768,
+        "bytes": 3169
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.799999997019768,
+        "bytes": 639
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.799999997019768,
+        "bytes": 1388
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 631
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 1648
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 2121
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 1993
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 730
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 12.899999998509884,
+        "bytes": 2836
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13,
+        "bytes": 1700
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13,
+        "bytes": 1325
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13,
+        "bytes": 2303
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 2356
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 2077
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13,
+        "bytes": 1013
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 1396
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 2543
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 2223
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 1583
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.100000001490116,
+        "bytes": 3036
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.199999995529652,
+        "bytes": 1979
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.199999995529652,
+        "bytes": 3081
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.199999995529652,
+        "bytes": 3660
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.299999997019768,
+        "bytes": 2758
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.299999997019768,
+        "bytes": 1999
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.299999997019768,
+        "bytes": 1420
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.399999998509884,
+        "bytes": 3273
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.399999998509884,
+        "bytes": 3762
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.399999998509884,
+        "bytes": 1847
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.299999997019768,
+        "bytes": 2507
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 2290
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 2352
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 2169
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 1679
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 1937
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.400000005960464,
+        "bytes": 2704
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.400000005960464,
+        "bytes": 1700
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.400000005960464,
+        "bytes": 1954
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 2370
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.5,
+        "bytes": 1060
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 2717
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 3156
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 2679
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 2916
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.700000002980232,
+        "bytes": 1752
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.700000002980232,
+        "bytes": 2709
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 915
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 870
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.600000001490116,
+        "bytes": 2368
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.700000002980232,
+        "bytes": 3236
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.700000002980232,
+        "bytes": 3591
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.800000004470348,
+        "bytes": 2042
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.800000004470348,
+        "bytes": 877
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.800000004470348,
+        "bytes": 1926
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.899999998509884,
+        "bytes": 2987
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 13.899999998509884,
+        "bytes": 3305
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14,
+        "bytes": 3469
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.100000001490116,
+        "bytes": 2668
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.100000001490116,
+        "bytes": 2945
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 2089
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.100000001490116,
+        "bytes": 2544
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.100000001490116,
+        "bytes": 2627
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.100000001490116,
+        "bytes": 2540
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 2072
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 1929
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 1346
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 3150
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.200000002980232,
+        "bytes": 1727
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.299999997019768,
+        "bytes": 1899
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.299999997019768,
+        "bytes": 2586
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.299999997019768,
+        "bytes": 1878
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 1936
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 1596
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 1641
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 938
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 1241
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 2292
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 902
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 2474
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.399999998509884,
+        "bytes": 2448
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 1542
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 1341
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 2034
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 2373
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.600000001490116,
+        "bytes": 2505
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.600000001490116,
+        "bytes": 2503
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.600000001490116,
+        "bytes": 2820
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.600000001490116,
+        "bytes": 2531
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.5,
+        "bytes": 2795
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.599999994039536,
+        "bytes": 2402
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.599999994039536,
+        "bytes": 2775
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.599999994039536,
+        "bytes": 3089
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.699999995529652,
+        "bytes": 1237
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.699999995529652,
+        "bytes": 3421
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.699999995529652,
+        "bytes": 1381
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.699999995529652,
+        "bytes": 1943
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.699999995529652,
+        "bytes": 1783
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 2758
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 1305
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 1712
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 989
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 2989
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.799999997019768,
+        "bytes": 2140
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.899999998509884,
+        "bytes": 2304
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.899999998509884,
+        "bytes": 3113
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.899999998509884,
+        "bytes": 1981
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 14.899999998509884,
+        "bytes": 1414
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15,
+        "bytes": 2291
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15,
+        "bytes": 3321
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15,
+        "bytes": 2169
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15,
+        "bytes": 1661
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15,
+        "bytes": 1531
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 2225
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 2050
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 2588
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 2332
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 2076
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 1674
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.100000001490116,
+        "bytes": 2016
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 2975
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 2598
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 1960
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 2385
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 1858
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.200000002980232,
+        "bytes": 2538
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.300000004470348,
+        "bytes": 2155
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.300000004470348,
+        "bytes": 1538
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.399999998509884,
+        "bytes": 2448
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.399999998509884,
+        "bytes": 3960
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 15.399999998509884,
+        "bytes": 2232
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.100000001490116,
+        "bytes": 3126
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.100000001490116,
+        "bytes": 1015
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.100000001490116,
+        "bytes": 1517
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.100000001490116,
+        "bytes": 3905
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.100000001490116,
+        "bytes": 3003
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.200000002980232,
+        "bytes": 1691
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.200000002980232,
+        "bytes": 1636
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.299999997019768,
+        "bytes": 1311
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.299999997019768,
+        "bytes": 2601
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.299999997019768,
+        "bytes": 2902
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.299999997019768,
+        "bytes": 3360
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 1570
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2366
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2481
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2839
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2138
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2632
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 1660
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.5,
+        "bytes": 2889
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.5,
+        "bytes": 2116
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.5,
+        "bytes": 2134
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 3595
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 1832
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.399999998509884,
+        "bytes": 2077
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.5,
+        "bytes": 2035
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.5,
+        "bytes": 3017
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.600000001490116,
+        "bytes": 4059
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.600000001490116,
+        "bytes": 1797
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.600000001490116,
+        "bytes": 2743
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.69999999552965,
+        "bytes": 1603
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.69999999552965,
+        "bytes": 3887
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.69999999552965,
+        "bytes": 3261
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.69999999552965,
+        "bytes": 3387
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.799999997019768,
+        "bytes": 1710
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.799999997019768,
+        "bytes": 1670
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.799999997019768,
+        "bytes": 2632
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 1736
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 2481
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 2729
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 1721
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 3170
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 2120
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 3598
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 2870
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 2039
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 26.899999998509884,
+        "bytes": 1652
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 1504
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 1816
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 1453
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 3045
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 3796
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 3430
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27,
+        "bytes": 4234
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.099999994039536,
+        "bytes": 3049
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.099999994039536,
+        "bytes": 2280
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.099999994039536,
+        "bytes": 1381
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.19999999552965,
+        "bytes": 1980
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.19999999552965,
+        "bytes": 2468
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.19999999552965,
+        "bytes": 2548
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.19999999552965,
+        "bytes": 3553
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.299999997019768,
+        "bytes": 2509
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.299999997019768,
+        "bytes": 2769
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.299999997019768,
+        "bytes": 1382
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.299999997019768,
+        "bytes": 964
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.299999997019768,
+        "bytes": 2732
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 2058
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 1374
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 2461
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 1729
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 920
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.400000005960464,
+        "bytes": 3718
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.400000005960464,
+        "bytes": 3137
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.400000005960464,
+        "bytes": 4224
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 1173
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 2305
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 3103
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 2320
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.399999998509884,
+        "bytes": 1833
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 3510
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 1844
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 2462
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 2596
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 2278
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 1045
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 1218
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 1909
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 1872
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 2189
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.5,
+        "bytes": 1443
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 2759
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.600000001490116,
+        "bytes": 2467
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 1927
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 1958
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 2140
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 1274
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 2670
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 1049
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 3191
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 3084
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.69999999552965,
+        "bytes": 1259
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 1788
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 1682
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 2829
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 2345
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.899999998509884,
+        "bytes": 2617
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.899999998509884,
+        "bytes": 2820
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.700000002980232,
+        "bytes": 1750
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.700000002980232,
+        "bytes": 2722
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.700000002980232,
+        "bytes": 3978
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.80000000447035,
+        "bytes": 2911
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.80000000447035,
+        "bytes": 2354
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.899999998509884,
+        "bytes": 2653
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.899999998509884,
+        "bytes": 1829
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 2971
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 2061
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 27.799999997019768,
+        "bytes": 2670
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28,
+        "bytes": 3125
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28,
+        "bytes": 2790
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28,
+        "bytes": 2174
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2144
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2116
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2343
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 1959
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 3522
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28,
+        "bytes": 2075
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2426
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 3213
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 1857
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2227
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 3089
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 1742
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 1553
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.099999994039536,
+        "bytes": 1598
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 2655
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 1282
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 3503
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 2026
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.19999999552965,
+        "bytes": 1474
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.100000001490116,
+        "bytes": 2449
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.200000002980232,
+        "bytes": 2498
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.200000002980232,
+        "bytes": 3207
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.200000002980232,
+        "bytes": 4164
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.200000002980232,
+        "bytes": 1278
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.200000002980232,
+        "bytes": 2292
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.30000000447035,
+        "bytes": 2318
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.30000000447035,
+        "bytes": 1432
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.30000000447035,
+        "bytes": 2507
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.30000000447035,
+        "bytes": 3219
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.400000005960464,
+        "bytes": 2405
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.400000005960464,
+        "bytes": 3200
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 2911
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 3260
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 1841
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 1463
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 2739
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 3588
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.5,
+        "bytes": 1531
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.600000001490116,
+        "bytes": 2851
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.600000001490116,
+        "bytes": 3332
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.600000001490116,
+        "bytes": 2741
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.600000001490116,
+        "bytes": 2280
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 3286
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.600000001490116,
+        "bytes": 3486
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 2886
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 2482
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 2959
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 700
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.700000002980232,
+        "bytes": 2447
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.80000000447035,
+        "bytes": 2422
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.80000000447035,
+        "bytes": 2338
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.80000000447035,
+        "bytes": 3616
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.80000000447035,
+        "bytes": 1319
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.899999998509884,
+        "bytes": 1531
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.899999998509884,
+        "bytes": 770
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.899999998509884,
+        "bytes": 1800
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 28.899999998509884,
+        "bytes": 3816
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 1765
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 2747
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 1960
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 971
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 923
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 1804
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.100000001490116,
+        "bytes": 1546
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.100000001490116,
+        "bytes": 2605
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.100000001490116,
+        "bytes": 2680
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1629
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1590
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 2126
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 893
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1201
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1220
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 2518
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1646
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.100000001490116,
+        "bytes": 2408
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29,
+        "bytes": 2395
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.100000001490116,
+        "bytes": 1847
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 3025
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 1732
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 1404
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 3103
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 2831
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.19999999552965,
+        "bytes": 2238
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 1764
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 1179
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 2850
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 1353
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 1367
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 2475
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.399999998509884,
+        "bytes": 2586
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.399999998509884,
+        "bytes": 2669
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 2143
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 3231
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 1091
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.299999997019768,
+        "bytes": 2962
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.200000002980232,
+        "bytes": 1077
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.30000000447035,
+        "bytes": 948
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.30000000447035,
+        "bytes": 2366
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 2456
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 2575
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 2461
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 1982
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 2100
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 995
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.400000005960464,
+        "bytes": 5120
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 3494
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1134
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 2391
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 2458
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2923
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2785
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1748
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1564
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1094
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1640
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 3587
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2933
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 1350
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2513
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.399999998509884,
+        "bytes": 1913
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2591
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.5,
+        "bytes": 2402
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1213
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 2113
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 2123
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 1296
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 2327
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.600000001490116,
+        "bytes": 3257
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 2840
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 2089
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 2676
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.799999997019768,
+        "bytes": 3294
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 1567
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 4401
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 3483
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 3695
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 2555
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.69999999552965,
+        "bytes": 2360
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.799999997019768,
+        "bytes": 3213
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.799999997019768,
+        "bytes": 1527
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.799999997019768,
+        "bytes": 3151
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.799999997019768,
+        "bytes": 2161
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.80000000447035,
+        "bytes": 3355
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2203
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 1186
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 1669
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2171
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2133
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2308
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2420
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2535
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 29.900000005960464,
+        "bytes": 2248
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30,
+        "bytes": 2631
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.100000001490116,
+        "bytes": 2562
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.100000001490116,
+        "bytes": 2562
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.100000001490116,
+        "bytes": 1960
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.100000001490116,
+        "bytes": 2587
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.100000001490116,
+        "bytes": 1694
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.200000002980232,
+        "bytes": 2753
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.30000000447035,
+        "bytes": 1442
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.30000000447035,
+        "bytes": 2841
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.30000000447035,
+        "bytes": 3038
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.200000002980232,
+        "bytes": 3940
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.200000002980232,
+        "bytes": 2477
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.30000000447035,
+        "bytes": 2101
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.200000002980232,
+        "bytes": 1920
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.200000002980232,
+        "bytes": 1589
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 1437
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 1966
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 1832
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 2895
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 2404
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.299999997019768,
+        "bytes": 2204
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 2637
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 1112
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 2582
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 2447
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.5,
+        "bytes": 2937
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 2109
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.399999998509884,
+        "bytes": 2446
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.5,
+        "bytes": 1526
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.5,
+        "bytes": 1561
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.5,
+        "bytes": 3846
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.600000001490116,
+        "bytes": 2243
+      },
+      {
+        "store": "assetInventory",
+        "method": "get",
+        "ms": 30.600000001490116,
+        "bytes": 3641
+      }
+    ],
+    "fixture": {
+      "lessons": 15,
+      "assets": 446
+    }
+  }
+}

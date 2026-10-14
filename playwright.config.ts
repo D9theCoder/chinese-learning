@@ -1,8 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Allow production acceptance beside an existing local development server.
+const port = process.env.PLAYWRIGHT_PORT ?? "3000";
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
-  use: { baseURL: "http://127.0.0.1:3000", trace: "retain-on-failure" },
+  use: { baseURL, trace: "retain-on-failure" },
   projects: [
     { name: "api", testMatch: /foundation\.spec\.ts/ },
     {
@@ -20,8 +24,8 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: "npm run start",
-    url: "http://127.0.0.1:3000/api/health",
+    command: `npm run start -- --port ${port}`,
+    url: `${baseURL}/api/health`,
     reuseExistingServer: false,
     timeout: 60000,
   },

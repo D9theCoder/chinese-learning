@@ -1,13 +1,26 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type LessonDownload } from "@/lib/storage/db.client";
 import { validateLesson } from "@/lib/corpus/validation.generated";
-import { LessonReader } from "@/components/lessons/LessonReader";
+import { loadLessonTranslations } from "@/lib/learning/translations-loader";
+import type { LearningTranslations } from "@/lib/learning/translations";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+
+const LessonReader = dynamic(() =>
+  import("@/components/lessons/LessonReader").then((module) => module.LessonReader),
+  {
+    loading: () => (
+      <div role="status" aria-label="Opening your downloaded lesson">
+        <Skeleton className="large" />
+      </div>
+    ),
+  },
+);
 
 export function StudyPage() {
   const [number, setNumber] = useState<number | null>(null);
@@ -15,6 +28,7 @@ export function StudyPage() {
     undefined,
   );
   const [message, setMessage] = useState("");
+  const [translations, setTranslations] = useState<LearningTranslations>({});
   const downloads = useLiveQuery(() => db.lessonDownloads.toArray());
   useEffect(() => {
     let active = true;
@@ -24,7 +38,11 @@ export function StudyPage() {
         requested && /^\d+$/.test(requested)
           ? await db.lessonDownloads.get(`dc2-ec1:${Number(requested)}`)
           : undefined;
+      const aids = saved && validateLesson(saved.payload)
+        ? await loadLessonTranslations(saved.lessonId)
+        : {};
       if (active) {
+        setTranslations(aids);
         setNumber(requested ? Number(requested) : null);
         setRecord(saved ?? null);
       }
@@ -58,6 +76,7 @@ export function StudyPage() {
         <LessonReader
           lesson={record.payload}
           revision={record.corpusRevision}
+          translations={translations}
         />
       </>
     );
