@@ -14,6 +14,21 @@ IndexedDB storage; Hanzi Writer supplies writing interaction; Serwist supplies
 the PWA integration with explicit webpack builds. Optional review uses ts-fsrs.
 Local/private hosting is the current target. No backend database or cloud sync.
 
+### UI implementation policy
+
+Use shadcn/ui as the default foundation for shared controls and surfaces, with
+owned component source under `components/ui/`. Use Lucide React for every
+interface icon. Theme the primitives with the existing design tokens and compose
+them into the lesson reader, vocabulary, writing, review, and phone navigation
+flows. [DESIGN.md](DESIGN.md#required-component-foundation) defines the component
+mapping, icon mapping, visual constraints, and remediation sequence.
+
+This policy is an owner-approved requirement for future UI work. Broader shadcn
+adoption and replacing the current custom icon paths are pending implementation.
+The migration must address the current critique's layout, clarity, navigation,
+and state-consistency findings in the same pass, with source fidelity, local
+records, and offline behavior preserved.
+
 ## Users
 
 The owner studying Chinese independently, primarily on a phone. The interface

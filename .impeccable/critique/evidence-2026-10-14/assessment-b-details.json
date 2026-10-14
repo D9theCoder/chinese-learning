@@ -1,0 +1,99 @@
+[
+  {
+    "route": "/lessons/1",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+        "type": "log",
+        "text": "[HMR] connected"
+      },
+      {
+        "type": "startGroup",
+        "text": "%c[impeccable] 2 anti-patterns found color: oklch(84% 0.19 80.46); font-weight: bold"
+      },
+      {
+        "type": "log",
+        "text": "%clow-contrast%c placeholder \"Write your responses here. You can number them to match the source questions.\" 2.8:1 (need 4.5:1) — text #929e9e on #ffffff color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node"
+      },
+      {
+        "type": "log",
+        "text": "%cem-dash-overuse%c 66 em-dashes in body text color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node"
+      },
+      {
+        "type": "endGroup",
+        "text": "console.groupEnd"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": [
+        "Lessons",
+        "Lessons"
+      ]
+    },
+    "userVisible": false
+  },
+  {
+    "route": "/vocabulary",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+        "type": "log",
+        "text": "[HMR] connected"
+      },
+      {
+        "type": "startGroup",
+        "text": "%c[impeccable] 1 anti-pattern found color: oklch(84% 0.19 80.46); font-weight: bold"
+      },
+      {
+        "type": "log",
+        "text": "%clow-contrast%c placeholder \"Chinese, pinyin, or a source term\" 2.8:1 (need 4.5:1) — text #929e9e on #ffffff color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node"
+      },
+      {
+        "type": "endGroup",
+        "text": "console.groupEnd"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": []
+    },
+    "userVisible": false
+  }
+]

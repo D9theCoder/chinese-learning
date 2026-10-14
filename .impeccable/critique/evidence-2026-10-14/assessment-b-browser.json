@@ -1,0 +1,166 @@
+[
+  {
+    "route": "/",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "log",
+        "text": "%c[impeccable] No anti-patterns found. color: #22c55e; font-weight: bold"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": [
+        "Home",
+        "Home"
+      ]
+    },
+    "userVisible": false
+  },
+  {
+    "route": "/lessons/1",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "startGroup",
+        "text": "%c[impeccable] 2 anti-patterns found color: oklch(84% 0.19 80.46); font-weight: bold"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": [
+        "Lessons",
+        "Lessons"
+      ]
+    },
+    "userVisible": false
+  },
+  {
+    "route": "/writing",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "log",
+        "text": "%c[impeccable] No anti-patterns found. color: #22c55e; font-weight: bold"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "canvas": {
+        "x": 18,
+        "y": 524.796875,
+        "width": 354,
+        "height": 354,
+        "top": 524.796875,
+        "right": 372,
+        "bottom": 878.796875,
+        "left": 18
+      },
+      "scriptLoaded": true,
+      "activeNavigation": [
+        "Writing",
+        "Writing"
+      ]
+    },
+    "userVisible": false
+  },
+  {
+    "route": "/vocabulary",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "startGroup",
+        "text": "%c[impeccable] 1 anti-pattern found color: oklch(84% 0.19 80.46); font-weight: bold"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": []
+    },
+    "userVisible": false
+  },
+  {
+    "route": "/settings",
+    "preflight": true,
+    "injected": true,
+    "failure": null,
+    "messages": [
+      {
+        "type": "log",
+        "text": "%c[impeccable] No anti-patterns found. color: #22c55e; font-weight: bold"
+      }
+    ],
+    "geometry": {
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "nav": {
+        "x": 0,
+        "y": 774.078125,
+        "width": 390,
+        "height": 69.921875,
+        "top": 774.078125,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scriptLoaded": true,
+      "activeNavigation": []
+    },
+    "userVisible": false
+  }
+]

@@ -241,6 +241,81 @@ Observed exceptions are part of the implementation: the outlined brand mark is s
 
 ## Components
 
+### Required component foundation
+
+Owner-approved implementation policy, added on 2026-10-14. This section defines
+the required direction for future UI work and the current critique remediation.
+The measurements elsewhere in this document describe the inspected implementation;
+the component and icon migrations below are pending.
+
+- Use shadcn/ui as the default foundation for standard controls and surfaces.
+  Own and customize its source in `components/ui/`, and import these shared
+  components from feature code. Extend shared variants when a repeated need
+  arises, rather than duplicating markup and styles in each feature.
+- Build on the existing Radix primitives when selecting shadcn implementations.
+  Keep simple native interactions where they improve phone usability, including
+  native select menus through a shared `NativeSelect` component.
+- Route both buttons and links styled as actions through the shared `Button`
+  component and its variants. Consolidate manually assembled `.button-*` usage
+  during the remediation pass.
+- Theme the primitives with the existing teal, mint, white, focus, warning, and
+  error tokens. Keep the flat surface treatment, Chinese-capable typography,
+  Hanzi/pinyin hierarchy, and touch-sized controls. Centralize shared sizes,
+  spacing, radii, colors, and interaction states; do not paste a new palette or
+  add default card shadows when adopting components.
+- Keep lesson readers, vocabulary rows, character selectors, handwriting
+  canvases, and phone navigation as product-specific compositions of shared
+  primitives. Component adoption must preserve canonical content and order,
+  local persistence, offline behavior, explicit enrollment, and source provenance.
+
+| Interface pattern | Required shared foundation | Implementation purpose |
+|---|---|---|
+| Buttons and action links | `Button` and common variants | Consistent size, spacing, focus, disabled and loading states |
+| Form controls | `Input`, `Textarea`, `Checkbox`, `NativeSelect`, `Field`, `Label` | Consistent labels, descriptions, validation and keyboard behavior |
+| Informational and failure notices | `Alert` with explicit variants | Consistent severity, recovery guidance and status announcements |
+| Vocabulary overlay | Shared `Dialog` / `Sheet` composition | Consistent overlay, title, description, close control and focus restoration |
+| Panels and informational tags | `Card`, `Badge`, `Separator` | Flat surfaces, meaningful status labels and predictable spacing |
+| Loading and empty states | `Skeleton`, `Empty` | Consistent feedback and useful next actions |
+
+Use visible labels and help text for essential instructions. Placeholder text
+must meet normal text contrast requirements. Give peer review ratings equal
+visual priority and explain them through recall; reserve primary emphasis for
+the current task's action. Render failures through the shared error variant.
+
+Adopting shadcn does not resolve layout or information hierarchy automatically.
+The same implementation pass must fix tablet overflow, phone writing layout,
+metadata clutter, navigation location feedback, color semantics, and the smaller
+consistency findings recorded in the current critique. Start with theme tokens,
+icons, buttons, fields and alerts, then consolidate overlays and surfaces, and
+finish with the feature layout and interaction corrections.
+
+### Required iconography
+
+Use `lucide-react` for every interface icon. Replace the current custom SVG path
+definitions; use Lucide components directly or one thin shared mapping. This is
+an explicit owner requirement following the Review and Settings glyph critique.
+
+| Current icon key | Lucide component |
+|---|---|
+| `home` | `House` |
+| `book` | `BookOpen` |
+| `pen` | `PencilLine` |
+| `review` | `History` |
+| `download` | `Download` |
+| `settings` | `Settings` |
+| `arrow` | `ArrowRight` |
+| `close` | `X` |
+| `search` | `Search` |
+| `check` | `Check` |
+
+Use 22px navigation icons, a shared 2px stroke width, inherited control colors,
+and centered alignment. Express any purposeful size changes through shared
+variants. Keep decorative icons hidden from assistive technology and label
+icon-only controls. Check actual rendered glyphs in active, inactive, disabled,
+and focus states on phone and desktop. The interface-icon rule applies to UI
+symbols; Hanzi Writer geometry and canonical textbook material retain their
+separate content and licensing requirements.
+
 ### Buttons
 
 Confident, readable controls use a minimum height of (44px), a (9px) icon gap, weight (600), size (0.9rem), and line height (1.4). Primary buttons use teal with white text. Secondary buttons use white with green borders; ghost buttons have transparent backgrounds. Destructive buttons use pale red with destructive text. Only primary, secondary, and ghost variants have explicit hover color changes; the destructive variant has no separate hover color in the source.
@@ -277,6 +352,8 @@ Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath,
 - **Do** preserve visible focus, touch-sized controls, and reduced motion behavior.
 - **Do** use flat white reading surfaces, shared panel corners, and the observed divider rhythm.
 - **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
+- **Do** use themed shadcn primitives for shared UI and Lucide for interface icons.
+- **Do** address the full current critique alongside the shared-component migration.
 
 ### Don't:
 
@@ -285,3 +362,5 @@ Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath,
 - **Don't** replace the source-backed study task with a gamified metric grid.
 - **Don't** add decorative shadows to the documented flat surface system.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
+- **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths.
+- **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.
