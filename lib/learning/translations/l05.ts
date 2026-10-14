@@ -1,0 +1,32 @@
+/** App-authored English learning aids; not validated textbook translations. */
+const translations: Record<string, string> = {
+  "我叫林娜，我是法国留学生。我家有四口人：爸爸、妈妈、哥哥和我。我爸爸是职员，我妈妈是老师，哥哥和我都是大学生。": "My name is Linna, and I'm a French international student. There are four people in my family: my father, mother, older brother, and me. My father is an office worker, my mother is a teacher, and my older brother and I are both university students.",
+  "你家有几口人？": "How many people are there in your family?",
+  "我家有三口人。": "There are three people in my family.",
+  "你家有什么人？": "Who is in your family?",
+  "我家有爸爸、妈妈和我。": "There are my father, mother, and me in my family.",
+  "你爸爸、妈妈做什么工作？": "What do your father and mother do for work?",
+  "我爸爸是律师，妈妈是医生。": "My father is a lawyer, and my mother is a doctor.",
+  "林娜，你们班有多少个学生？": "Linna, how many students are there in your class?",
+  "十六个。": "Sixteen students.",
+  "你们班有几个法国人？": "How many French people are there in your class?",
+  "我们班有两个法国人。": "There are two French people in our class.",
+  "你们班有韩国人吗？": "Are there any South Korean students in your class?",
+  "有。": "Yes, there are.",
+  "有几个韩国人？": "How many South Korean students are there?",
+  "有四个韩国人。": "There are four South Korean students.",
+  "林娜家有几口人？": "How many people are there in Linna's family?",
+  "林娜家有什么人？": "Who is in Linna's family?",
+  "林娜的爸爸做什么工作？妈妈呢？": "What does Linna's father do for work? And her mother?",
+  "朱云家有几口人？": "How many people are there in Zhu Yun's family?",
+  "朱云家有什么人？": "Who is in Zhu Yun's family?",
+  "朱云的爸爸做什么工作？妈妈呢？": "What does Zhu Yun's father do for work? And her mother?",
+  "林娜的班有多少学生？": "How many students are there in Linna's class?",
+  "林娜的班有几个法国人？": "How many French people are there in Linna's class?",
+  "斜钩": "slanting-hook stroke",
+  "卧钩": "reclining-hook stroke",
+  "横折钩": "horizontal-turn-hook stroke",
+  "横折弯钩": "horizontal-turn-bend-hook stroke",
+};
+
+export default translations;

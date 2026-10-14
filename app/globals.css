@@ -716,6 +716,60 @@ p {
 .reader {
   max-width: 900px;
 }
+.reader-view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.reader-view-controls button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.learning-translation-note,
+.learning-availability,
+.resume-source-notice {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+.learning-availability > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.learning-translation {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.optional-practice {
+  margin: 24px 0;
+}
+.optional-practice > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  cursor: pointer;
+}
+.optional-practice[open] > summary {
+  margin-bottom: 16px;
+}
+.vocab-measure-words {
+  display: block;
+  margin-top: 4px;
+}
+.vocab-measure-words [lang="zh-Hans"] {
+  font-size: 1rem;
+  color: var(--foreground);
+}
 .lesson-title {
   font-size: 2rem;
   line-height: 1.5;
@@ -813,7 +867,7 @@ p {
 .vocab-row .zh {
   font-size: 1.5rem;
 }
-.vocab-row .meaning {
+.vocab-row .vocab-context {
   grid-column: 1/3;
   font-size: 0.85rem;
   color: var(--muted-foreground);
@@ -1269,7 +1323,7 @@ p {
     padding: 10px 0;
     min-height: 64px;
   }
-  .reader .vocab-row .meaning {
+  .reader .vocab-row .vocab-context {
     grid-column: 3;
     grid-row: 1;
   }

@@ -116,8 +116,9 @@ test("select menus preserve preferences, search type, character context, and sec
 
   await page.goto("/lessons/4");
   await expect(page.locator(".reader")).toHaveClass(/font-large/);
+  await page.getByRole("button", { name: "Original source", exact: true }).click();
   const source = await (await page.request.get("/api/corpus/lessons/4")).json();
-  const jump = page.getByRole("combobox", { name: "Jump to a source section" });
+  const jump = page.getByRole("combobox", { name: "Jump to an original source section" });
   await jump.click();
   await expect(page.getByRole("option")).toHaveCount(source.data.sections.length);
   await page.getByRole("option").nth(2).click();
@@ -156,6 +157,7 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/lessons/4");
+  await page.getByRole("button", { name: "Original source", exact: true }).click();
   const source = await (await page.request.get("/api/corpus/lessons/4")).json();
   await expect(page.locator(".lesson-section")).toHaveCount(
     source.data.sections.length,
@@ -165,6 +167,7 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
       .locator(".lesson-section")
       .evaluateAll((nodes) => nodes.map((node) => node.id)),
   ).toEqual(source.data.sections.map((section: { id: string }) => section.id));
+  await page.getByRole("button", { name: "Learning", exact: true }).click();
   const pinyin = page.getByRole("checkbox", { name: "Pinyin", exact: true });
   await expect(pinyin).toBeChecked();
   await page.getByText("Pinyin", { exact: true }).click();
@@ -340,6 +343,10 @@ test("download, cold offline restart, saved writing, and backup restore", async 
   await expect(
     cold.getByRole("heading", { name: "你学习法语吗", exact: true }),
   ).toBeVisible();
+  await expect(
+    cold.locator("#dc2-ec1-l04-s06 .learning-translation")
+      .filter({ hasText: /French/ }).first(),
+  ).toBeVisible();
   await cold
     .locator("#dc2-ec1-l04-s03")
     .getByRole("button", { name: "Mark studied", exact: true })
@@ -350,7 +357,7 @@ test("download, cold offline restart, saved writing, and backup restore", async 
       .locator("#dc2-ec1-l04-s03")
       .getByRole("button", { name: "Studied · undo", exact: true }),
   ).toBeVisible();
-  const offlineJump = cold.getByRole("combobox", { name: "Jump to a source section" });
+  const offlineJump = cold.getByRole("combobox", { name: "Jump to a learning section" });
   await offlineJump.click();
   await expect(cold.getByRole("option")).not.toHaveCount(0);
   await cold.keyboard.press("Escape");
@@ -497,4 +504,71 @@ test("desktop and phone capture in one inspection batch", async ({
   await expect(page.locator('.header-settings[aria-current="page"]')).toBeVisible();
 
   await desktop.close();
+});
+
+test("curated learning keeps usable material, labeled English, and complete source access", async ({ page }) => {
+  await page.goto("/lessons/15");
+  await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#dc2-ec1-l15-s10")).toHaveCount(0);
+  const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content .learning-translation");
+  await expect(readingEnglish).toContainText("Zhu Yun");
+  await expect(page.getByText("App-added English translations are learning aids, not textbook translations.", { exact: true })).toBeVisible();
+  const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
+  await meanings.click();
+  await expect(readingEnglish).toBeHidden();
+
+  await page.getByRole("button", { name: "Original source", exact: true }).click();
+  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("选择合适的助动词填空");
+  await expect(page.locator(".learning-translation")).toHaveCount(0);
+  const canonical = await (await page.request.get("/api/corpus/lessons/15")).json();
+  expect(canonical.data.sections[1].content.lines[0].translation).toBeUndefined();
+  await page.getByRole("button", { name: "Learning", exact: true }).click();
+  await meanings.click();
+  await page.locator(".reader > .optional-practice > summary").click();
+  await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
+  await expect(page.locator(".reader > .optional-practice").getByRole("button", { name: "Mark studied", exact: true })).toHaveCount(0);
+
+  await page.goto("/lessons/6");
+  const measureWord = page.locator("#dc2-ec1-l06-s10").getByRole("button", { name: "Explore 书", exact: true });
+  await expect(measureWord).toContainText("Measure words: 本");
+  await measureWord.click();
+  await expect(page.getByRole("dialog")).toContainText("Measure words: 本");
+  await page.getByRole("button", { name: "Close vocabulary" }).click();
+
+  await page.goto("/lessons/12");
+  await expect(page.locator("#dc2-ec1-l12-s10")).toContainText("你的爱好是什么？请把你的爱好写下来");
+});
+
+test("resume reveals saved reference and optional positions without losing core progress", async ({ page }) => {
+  await page.goto("/lessons/15");
+  const studied = page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Mark studied", exact: true });
+  await studied.click();
+  await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Original source", exact: true }).click();
+  const originalJump = page.getByRole("combobox", { name: "Jump to an original source section" });
+  await originalJump.click();
+  await page.getByRole("option", { name: "10. Comprehensive Exercises", exact: true }).click();
+  await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
+    .toBe("dc2-ec1-l15-s10");
+  await page.goto("/lessons/15?resume=1");
+  await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(originalJump).toHaveText("10. Comprehensive Exercises");
+  expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
+    .toContain("dc2-ec1-l15-s01");
+  await expect(page.locator(".learning-translation")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Learning", exact: true }).click();
+  await page.locator(".reader > .optional-practice > summary").click();
+  const learningJump = page.getByRole("combobox", { name: "Jump to a learning section" });
+  await learningJump.click();
+  await page.getByRole("option", { name: "11. Part Two Writing Chinese Characters", exact: true }).click();
+  await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
+    .toBe("dc2-ec1-l15-s11");
+  await page.goto("/lessons/15?resume=1");
+  await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
+  await expect(learningJump).toHaveText("11. Part Two Writing Chinese Characters");
+  await expect(page.locator(".reader > .optional-practice").getByRole("button", { name: "Mark studied", exact: true })).toHaveCount(0);
+  expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
+    .toContain("dc2-ec1-l15-s01");
 });

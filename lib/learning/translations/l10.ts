@@ -1,0 +1,38 @@
+/** App-authored English learning aids; not validated textbook translations. */
+const translations: Record<string, string> = {
+  "听读辨调": "Listen and read, distinguishing the tones.",
+  "读下面的词语，并在 “bu” 上边标上声调": "Read the following words and mark the tone above “bu”.",
+  "这个城市西边有一个公园，叫西山公园。那里有山，有水，有树，有花，风景非常漂亮，空气也非常新鲜。每天都有很多人去那里爬山，看风景，呼吸新鲜空气。这个星期天我们也去爬山。": "There is a park west of this city called Xishan Park. It has mountains, water, trees, and flowers; the scenery is very beautiful and the air is very fresh. Many people go there every day to climb the mountain, enjoy the scenery, and breathe fresh air. We're going mountain climbing there this Sunday too.",
+  "这个星期天你忙不忙？": "Are you busy this Sunday?",
+  "我不忙。": "I'm not busy.",
+  "星期天我们去爬山，你去不去？": "We're going mountain climbing on Sunday. Are you coming?",
+  "你们去哪儿爬山？": "Where are you going mountain climbing?",
+  "去西山。": "We're going to Xishan.",
+  "听说西山非常漂亮，我也想跟你们一起去。": "I hear Xishan is very beautiful. I'd like to go with you too.",
+  "太好了。我们早上八点出发。": "Great. We'll set off at eight in the morning.",
+  "我七点半去找你。": "I'll come get you at seven thirty.",
+  "大家累不累？": "Is everyone tired?",
+  "累！": "Tired!",
+  "我也觉得很累，我们休息一下吧。": "I feel very tired too. Let's take a short rest.",
+  "前边有一个小茶馆，我们去那儿喝一点儿茶，好不好？": "There's a small teahouse up ahead. Shall we go there and have some tea?",
+  "好啊！": "Sure!",
+  "主语和形容词之间不需要用 “是”，形容词前面常常加 “很” “非常” 等程度副词。": "No 是 is needed between the subject and an adjective. Degree adverbs such as 很 and 非常 often precede the adjective.",
+  "正反疑问句：Adj不Adj；V不V；V1不V1 (O1) V2 (O2)。不用吗。": "Affirmative-negative questions use patterns such as Adj不Adj, V不V, and V1不V1 (O1) V2 (O2). Do not add 吗.",
+  "“一下” 用在动词后边，表示时间短暂，也表示做一次或者试着做的意思。": "一下 is used after a verb to indicate a short duration, doing something once, or trying something.",
+  "“一点儿 (1)” 表示数量很少，用在名词前边做定语。口语里 “一” 常常省略。": "一点儿 (1) indicates a small quantity and is used before a noun as an attributive. In colloquial speech, 一 is often omitted.",
+  "小组问答练习：西山漂亮不漂亮？": "Group question-and-answer practice: Is Xishan beautiful?",
+  "西山漂亮不漂亮？": "Is Xishan beautiful?",
+  "西山非常漂亮。": "Xishan is very beautiful.",
+  "熟读下面的词语，并写出拼音": "Read the following words aloud until familiar, and write their pinyin.",
+  "看图说话，并写下来": "Describe the picture and write it down.",
+  "说一说": "Talk about it.",
+  "把下面的句子改写成正反疑问句并回答": "Rewrite the following sentences as affirmative-negative questions and answer them.",
+  "用 “V+一下” 完成句子": "Complete the sentences using “V + 一下”.",
+  "用所给词语和 “一点儿” 造句": "Make sentences using the given words and “一点儿”.",
+  "把下面的词语整理成句子": "Arrange the following words into sentences.",
+  "游戏：看谁说得好": "Game: See who can say it best.",
+  "女字旁": "The female radical on the left side.",
+  "单人旁": "The person radical on the left side."
+};
+
+export default translations;

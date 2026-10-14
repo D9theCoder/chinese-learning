@@ -1,5 +1,6 @@
+import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
-import { object, text } from "@/lib/corpus/content";
+import { object, text, type SourceObject } from "@/lib/corpus/content";
 
 const omitted = new Set([
   "id",
@@ -37,26 +38,45 @@ function label(key: string) {
     key.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase())
   );
 }
+function hasEnglishSibling(record: SourceObject, key: string) {
+  if (key === "hanzi")
+    return Boolean(text(record.translation)?.trim() || text(record.english)?.trim());
+  const sibling = key === "zh" ? "en" : key.endsWith("_zh") ? `${key.slice(0, -3)}_en` : undefined;
+  return sibling !== undefined && Boolean(text(record[sibling])?.trim());
+}
 export function SourceContent({
   value,
   field,
   compact = false,
+  translations,
+  suppressTranslation = false,
 }: {
   value: unknown;
   field?: string;
   compact?: boolean;
+  translations?: LearningTranslations;
+  suppressTranslation?: boolean;
 }): ReactNode {
   if (value === null || value === undefined)
     return <span className="small muted">Not supplied</span>;
-  if (typeof value === "string")
+  if (typeof value === "string") {
+    const translation = suppressTranslation ? undefined : translations?.[value];
     return (
-      <span
-        lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
-        className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" ? "meaning" : ""}`}
-      >
-        {value}
-      </span>
+      <>
+        <span
+          lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
+          className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" ? "meaning" : ""}`}
+        >
+          {value}
+        </span>
+        {translation ? (
+          <span className="meaning learning-translation" lang="en">
+            {translation}
+          </span>
+        ) : null}
+      </>
     );
+  }
   if (typeof value === "number" || typeof value === "boolean")
     return (
       <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>
@@ -76,7 +96,13 @@ export function SourceContent({
         <ul className="source-list">
           {value.map((item, index) => (
             <li key={index}>
-              <SourceContent value={item} field={field} compact />
+              <SourceContent
+                value={item}
+                field={field}
+                compact
+                translations={translations}
+                suppressTranslation={suppressTranslation}
+              />
             </li>
           ))}
         </ul>
@@ -131,6 +157,8 @@ export function SourceContent({
                         value={object(row)[key]}
                         field={key}
                         compact={compact}
+                        translations={translations}
+                        suppressTranslation={hasEnglishSibling(object(row), key)}
                       />
                     </td>
                   ))}
@@ -144,7 +172,13 @@ export function SourceContent({
       <div className="source-group" data-source-field={field}>
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
-            <SourceContent value={item} field={field} compact={compact} />
+            <SourceContent
+              value={item}
+              field={field}
+              compact={compact}
+              translations={translations}
+              suppressTranslation={suppressTranslation}
+            />
           </div>
         ))}
       </div>
@@ -172,12 +206,24 @@ export function SourceContent({
           {typeof entry === "object" ? (
             <>
               <h3>{label(key)}</h3>
-              <SourceContent value={entry} field={key} compact={compact} />
+              <SourceContent
+                value={entry}
+                field={key}
+                compact={compact}
+                translations={translations}
+                suppressTranslation={hasEnglishSibling(object(value), key)}
+              />
             </>
           ) : (
             <>
               <span className="source-label">{label(key)}</span>
-              <SourceContent value={entry} field={key} compact={compact} />
+              <SourceContent
+                value={entry}
+                field={key}
+                compact={compact}
+                translations={translations}
+                suppressTranslation={hasEnglishSibling(object(value), key)}
+              />
             </>
           )}
         </div>

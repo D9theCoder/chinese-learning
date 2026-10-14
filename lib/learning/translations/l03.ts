@@ -1,0 +1,33 @@
+/** App-authored English learning aids; not validated textbook translations. */
+const translations: Record<string, string> = {
+  "你好！请问，你叫什么名字？": "Hello! May I ask your name?",
+  "我叫林娜。你呢？": "My name is Linna. And you?",
+  "我叫山田佑，姓山田。认识你很高兴。": "My name is Yamada Yu, and my surname is Yamada. Nice to meet you.",
+  "认识你我也很高兴。": "Nice to meet you, too.",
+  "老师，您贵姓？": "Teacher, may I ask your surname?",
+  "我姓李。": "My surname is Li.",
+  "李老师，您好！": "Hello, Teacher Li!",
+  "你好！你叫什么名字？": "Hello! What's your name?",
+  "我叫马丁。": "My name is Martin.",
+  "六": "six",
+  "七": "seven",
+  "九": "nine",
+  "您贵姓？": "May I ask your surname?",
+  "拼读练习": "Syllable-blending practice",
+  "你姓什么？": "What's your surname?",
+  "我姓……。": "My surname is …",
+  "你叫什么名字？": "What's your name?",
+  "我叫……。": "My name is …",
+  "______ ！请问，______ ？(贵姓)": "______! Excuse me, ______? (贵姓)",
+  "我姓王。": "My surname is Wang.",
+  "你 ______ ？(什么)": "You ______? (什么)",
+  "我叫阿明。______ ？(呢)": "My name is A'ming. ______? (呢)",
+  "我叫马丁。认识你很高兴。": "My name is Martin. Nice to meet you.",
+  "认识你 ______ 。(也)": "Nice to meet you ______. (也)",
+  "横钩": "horizontal-hook stroke",
+  "竖钩": "vertical-hook stroke",
+  "弯钩": "curved-hook stroke",
+  "竖弯钩": "vertical-bend-hook stroke",
+};
+
+export default translations;

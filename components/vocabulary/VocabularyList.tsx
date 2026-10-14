@@ -80,37 +80,46 @@ export function VocabularyList({
       );
     }
   }
+  const selectedMeasureWords = strings(selected?.measure_words);
   return (
     <>
       <div>
-        {entries.map((entry, index) => (
-          <button
-            key={text(entry.id) ?? index}
-            type="button"
-            className="vocab-row"
-            onClick={(event) => {
-              trigger.current = event.currentTarget;
-              setSelected(entry);
-              notify("");
-            }}
-            aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
-          >
-            <span lang="zh-Hans" className="zh">
-              {text(entry.hanzi) ?? "Word not supplied"}
-            </span>
-            {text(entry.pinyin) ? (
-              <span className="pinyin">{text(entry.pinyin)}</span>
-            ) : (
-              <span className="small muted">Pinyin not supplied</span>
-            )}
-            <Icon name="arrow" />
-            {text(object(entry.definitions).en) ? (
-              <span className="meaning">
-                {text(object(entry.definitions).en)}
+        {entries.map((entry, index) => {
+          const measureWords = strings(entry.measure_words);
+          return (
+            <button
+              key={text(entry.id) ?? index}
+              type="button"
+              className="vocab-row"
+              onClick={(event) => {
+                trigger.current = event.currentTarget;
+                setSelected(entry);
+                notify("");
+              }}
+              aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
+            >
+              <span lang="zh-Hans" className="zh">
+                {text(entry.hanzi) ?? "Word not supplied"}
               </span>
-            ) : null}
-          </button>
-        ))}
+              {text(entry.pinyin) ? (
+                <span className="pinyin">{text(entry.pinyin)}</span>
+              ) : (
+                <span className="small muted">Pinyin not supplied</span>
+              )}
+              <Icon name="arrow" />
+              {text(object(entry.definitions).en) || measureWords.length ? (
+                <span className="vocab-context">
+                  <span className="meaning">{text(object(entry.definitions).en)}</span>
+                  {measureWords.length ? (
+                    <span className="vocab-measure-words">
+                      Measure words: <span lang="zh-Hans">{measureWords.join(" / ")}</span>
+                    </span>
+                  ) : null}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
       <Sheet
         open={selected !== null}
@@ -142,6 +151,11 @@ export function VocabularyList({
             {text(object(selected?.definitions).en) ??
               "Meaning not supplied in the source."}
           </p>
+          {selectedMeasureWords.length ? (
+            <p className="meaning">
+              Measure words: <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
+            </p>
+          ) : null}
           {strings(selected?.part_of_speech).length ? (
             <p className="small muted">
               {strings(selected?.part_of_speech).join(", ")}
