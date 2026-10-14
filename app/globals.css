@@ -1171,10 +1171,14 @@ p {
 }
 .character-picker-trigger {
   width: 100%;
+  height: 44px;
+  padding-block: 0;
   justify-content: space-between;
   font-size: 1.35rem;
 }
 .character-picker {
+  display: flex;
+  flex-direction: column;
   z-index: 50;
   width: min(400px, calc(100vw - 24px));
   max-height: var(--radix-popover-content-available-height);
@@ -1185,6 +1189,7 @@ p {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--foreground);
+  box-shadow: none;
 }
 .character-picker-heading {
   display: flex;
@@ -1201,20 +1206,39 @@ p {
   margin: 0;
   gap: 6px;
 }
-.character-picker-search {
-  position: relative;
+.character-picker > :not(.character-picker-grid) {
+  flex-shrink: 0;
 }
-.character-picker-search > svg {
-  position: absolute;
-  top: 50%;
-  left: 12px;
-  transform: translateY(-50%);
-  color: var(--muted-foreground);
-  pointer-events: none;
+[data-slot="input-group"] {
+  min-height: 44px;
+  height: auto;
+  border-color: var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: none;
 }
-.character-picker-search input {
-  padding-left: 38px;
+[data-slot="input-group"] input[data-slot="input-group-control"] {
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-size: 16px;
+  box-shadow: none;
+  outline: none;
+}
+[data-slot="input-group"]:has([data-slot="input-group-control"]:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+[data-slot="input-group-addon"] {
+  color: var(--muted-foreground);
+}
+[data-slot="input-group-addon"] svg {
+  width: 18px;
+  height: 18px;
 }
 .character-picker-filter {
   display: flex;
@@ -1238,6 +1262,8 @@ p {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   max-height: 260px;
+  min-height: 60px;
+  flex-shrink: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px;

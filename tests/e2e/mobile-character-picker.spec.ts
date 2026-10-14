@@ -27,10 +27,30 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });
   await expect(trigger).toHaveText("习");
+  await expect(trigger).toHaveAttribute("data-slot", "button");
+  const navBoxes = await page.locator(".practice-nav > button, #writing-character").evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      height: button.getBoundingClientRect().height,
+      bottom: button.getBoundingClientRect().bottom,
+      borderWidth: getComputedStyle(button).borderTopWidth,
+      borderColor: getComputedStyle(button).borderTopColor,
+      radius: getComputedStyle(button).borderTopLeftRadius,
+    })),
+  );
+  expect(navBoxes).toHaveLength(3);
+  for (const box of navBoxes) {
+    expect(box.height).toBe(44);
+    expect(box.bottom).toBe(navBoxes[0].bottom);
+    expect(box.borderWidth).toBe(navBoxes[0].borderWidth);
+    expect(box.borderColor).toBe(navBoxes[0].borderColor);
+    expect(box.radius).toBe(navBoxes[0].radius);
+  }
   await trigger.click();
   const search = page.getByRole("searchbox", { name: "Search characters" });
   await expect(search).toBeFocused();
+  await expect(search).toHaveAttribute("data-slot", "input-group-control");
   const filter = page.getByRole("checkbox", { name: "Filter by lesson" });
+  await expect(filter).toHaveAttribute("data-slot", "checkbox");
   await expect(filter).not.toBeChecked();
   await expect(page.getByRole("combobox", { name: "Lesson", exact: true })).toHaveCount(0);
   await inspectGrid(page);
@@ -44,13 +64,17 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await search.fill("");
   await filter.click();
   const lesson = page.getByRole("combobox", { name: "Lesson", exact: true });
+  await expect(lesson).toHaveAttribute("data-slot", "select-trigger");
   const inventory = (await (await page.request.get("/api/corpus/characters")).json()).data;
   for (let number = 1; number <= 15; number++) {
-    await lesson.selectOption(String(number));
+    await lesson.click();
+    await page.getByRole("option", { name: `Lesson ${number}`, exact: true }).click();
+    await expect(lesson).toBeFocused();
     const expected = inventory.filter((entry: { sources: { lesson_number: number }[] }) => entry.sources.some((source) => source.lesson_number === number));
-    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(expected.length);
+    await expect(page.getByRole("listbox", { name: "Source characters" }).getByRole("option")).toHaveCount(expected.length);
   }
-  await lesson.selectOption("4");
+  await lesson.click();
+  await page.getByRole("option", { name: "Lesson 4", exact: true }).click();
   await search.fill("xuexi");
   await page.getByRole("option", { name: "学", exact: true }).click();
   await expect(trigger).toHaveText("学");

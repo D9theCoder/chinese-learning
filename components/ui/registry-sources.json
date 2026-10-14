@@ -149,6 +149,26 @@
       "installedSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
       "cliAliasRewrite": false,
       "retrievedAt": "2026-10-14T07:54:48.631039+00:00"
+    },
+    {
+      "name": "input-group",
+      "path": "components/ui/input-group.tsx",
+      "registryItem": "@shadcn/input-group",
+      "registryPath": "registry/new-york-v4/ui/input-group.tsx",
+      "registrySourceSha256": "e379899ac50d6cabc9d9eb1668f265176951c62b1fe83a6f23ee97fe8074d526",
+      "installedSha256": "6996cb984a8464ea026254581fa3947ce02dd54c28e4f188dbcb7b8a3671676a",
+      "cliAliasRewrite": true,
+      "retrievedAt": "2026-10-14T16:26:58.945Z"
+    },
+    {
+      "name": "popover",
+      "path": "components/ui/popover.tsx",
+      "registryItem": "@shadcn/popover",
+      "registryPath": "registry/new-york-v4/ui/popover.tsx",
+      "registrySourceSha256": "3f99d3add6c9fa4f03721e81297ee10e1310785ee1d9d9d4c82a114d84ab0757",
+      "installedSha256": "3f99d3add6c9fa4f03721e81297ee10e1310785ee1d9d9d4c82a114d84ab0757",
+      "cliAliasRewrite": false,
+      "retrievedAt": "2026-10-14T16:26:58.947Z"
     }
   ],
   "appCompositions": [
