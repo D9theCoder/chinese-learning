@@ -570,11 +570,6 @@ function LessonReaderContent({
           ) : null}
         </>
       )}
-      <Button asChild variant="secondary">
-        <a href={`/downloads?lesson=${lesson.lesson_number}`}>
-          Save this lesson for offline study
-        </a>
-      </Button>
     </article>
   );
 }

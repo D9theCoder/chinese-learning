@@ -4,7 +4,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Download,
   History,
   House,
   PencilLine,
@@ -18,7 +17,6 @@ export type IconName =
   | "book"
   | "pen"
   | "review"
-  | "download"
   | "settings"
   | "arrow"
   | "close"
@@ -31,7 +29,6 @@ const icons = {
   book: BookOpen,
   pen: PencilLine,
   review: History,
-  download: Download,
   settings: Settings,
   arrow: ArrowRight,
   close: X,

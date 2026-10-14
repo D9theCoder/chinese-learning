@@ -26,8 +26,8 @@ mapping, icon mapping, visual constraints, and remediation sequence.
 This policy is an owner-approved requirement for future UI work. Broader shadcn
 adoption and replacing the current custom icon paths are pending implementation.
 The migration must address the current critique's layout, clarity, navigation,
-and state-consistency findings in the same pass, with source fidelity, local
-records, and offline behavior preserved.
+and state-consistency findings in the same pass, with source fidelity and local
+records preserved.
 
 ## Users
 
@@ -38,9 +38,9 @@ their original languages. Confirmed by the owner on 2026-10-14.
 ## Product Purpose
 
 Make the supplied textbook corpus usable for reading, vocabulary exploration,
-individual-character handwriting practice, personal exercise responses, and
-explicitly downloaded offline study. Success means returning to a lesson and
-continuing study with source content and personal progress intact.
+individual-character handwriting practice, and personal exercise responses.
+Success means returning to a lesson and continuing study with source content and
+personal progress intact.
 
 The default Learning view curates independently usable material from the book.
 Incomplete and unavailable tasks are excluded from core study; additional
@@ -55,10 +55,11 @@ canonical corpus remains separate from all learner and application data.
 
 ## Operating Context
 
-Personal, private browser use and an eventual installed PWA. Online lesson pages
-read private server files; offline study must use a client shell and explicitly
-saved IndexedDB records. Lesson and character practice are brief, repeated tasks.
-Browser storage is evictable; independent exports are the backup mechanism.
+Personal, private browser use and an installable PWA. Pages read private server
+files, so reading, search, and practice need a connection; the installed shell
+loads without one and says so. Lesson and character practice are brief, repeated
+tasks. Local learner records stay in IndexedDB; browser storage is evictable, so
+independent exports are the backup mechanism.
 
 ## Capabilities and Constraints
 
@@ -81,9 +82,14 @@ Browser storage is evictable; independent exports are the backup mechanism.
 - Save exercise responses only under existing canonical IDs. Missing answer keys
   mean personal ungraded practice. Some source exercises lack IDs.
 - Writing geometry is independently licensed third-party data. Its animations
-  are not representations of the textbook's printed diagrams.
-- Offline lesson and geometry downloads must be explicit, versioned, and checked.
-  Do not mark a lesson ready for offline use from a successful payload fetch alone.
+  are not representations of the textbook's printed diagrams. Geometry loads
+  from the served assets; it is not cached for offline use.
+- The offline download system was removed by owner decision on 2026-10-14:
+  lessons are read with a connection, `/downloads` and `/study` no longer exist,
+  and the IndexedDB download and geometry-cache stores were dropped in schema
+  version 3. The installable PWA shell and its offline notice remain. Backups
+  written before the removal still restore learner records; their download
+  entries are ignored rather than restored.
 - Review cards require explicit enrollment; recognition and writing remain distinct.
 - Textbook publishing rights remain unverified. Public deployment is excluded
   until rights and suitable access control are resolved.
@@ -104,7 +110,7 @@ proof of transcription accuracy.
 - Return the learner to the current task with progress intact.
 - Make missing content and ungraded outcomes understandable.
 - Keep personal learning records local and separate from source content.
-- Claim offline capability only for the assets and behaviors actually verified.
+- Say what needs a connection instead of implying study that is not available.
 
 ## Accessibility & Inclusion
 

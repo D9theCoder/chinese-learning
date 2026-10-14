@@ -200,13 +200,6 @@ test("select menus and search tabs preserve preferences, character context, and 
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe(source.data.sections[0].id);
 
-  await page.route("**/api/corpus/lessons", (route) => route.fulfill({ status: 503, body: "Unavailable" }));
-  await page.goto("/downloads");
-  const unavailable = page.getByRole("combobox", { name: "Choose an available lesson" });
-  await expect(unavailable).toBeDisabled();
-  await expect(unavailable).toHaveText("Catalog unavailable offline");
-  await expect(page.getByRole("alert").filter({ hasText: "The online catalog is unavailable." })).toBeVisible();
-
   // The portal is also bounded on desktop, with a distinct highlighted choice.
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await desktop.goto(`${baseURL}/settings`);
@@ -352,105 +345,65 @@ test("touch quiz, separate writing review, rapid switching, and unsupported geom
   ).toBe("auto");
   await page.goto("/writing?character=𠮷");
   await expect(page.locator(".practice-feedback")).toContainText(
-    "No local stroke geometry",
+    "No stroke geometry",
   );
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
   ).toBeVisible();
 });
 
-test("download, cold offline restart, saved writing, and backup restore", async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.setTimeout(90000);
-  await page.goto("/downloads?lesson=1");
-  const lesson = page.getByRole("combobox", { name: "Choose an available lesson" });
-  await expect(lesson).toBeEnabled();
-  await lesson.click();
-  await page.getByRole("option", { name: /^Lesson 4 ·/ }).click();
-  await expect(lesson).toContainText("Lesson 4 ·");
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener(
-          "controllerchange",
-          () => resolve(),
-          { once: true },
-        ),
-      );
-  });
+test("backup export and restore keep learner records", async ({ page }) => {
+  await page.goto("/lessons/4");
   await page
-    .getByRole("button", { name: "Download lesson", exact: true })
-    .click();
-  await expect(
-    page.getByText("Ready offline, including writing.", { exact: true }),
-  ).toBeVisible({ timeout: 30000 });
-  const download = (await records(page, "lessonDownloads"))[0];
-  expect(download.lessonId).toBe("dc2-ec1-l04");
-  const cacheRequests = await page.evaluate(async () => {
-    const cache = await caches.open("chinese-learning-shell");
-    return (await cache.keys()).map((request) => new URL(request.url).pathname);
-  });
-  expect(cacheRequests.some((path) => path.startsWith("/api/corpus"))).toBe(
-    false,
-  );
-  expect(
-    cacheRequests.some(
-      (path) => path.startsWith("/hanzi-data/") && path.endsWith(".json"),
-    ),
-  ).toBe(false);
-  await context.setOffline(true);
-  await page.close();
-  const cold = await context.newPage();
-  await cold.goto("/study?lesson=4");
-  await expect(
-    cold.getByRole("heading", { name: "你学习法语吗", exact: true }),
-  ).toBeVisible();
-  await expect(
-    cold.locator("#dc2-ec1-l04-s06 .learning-translation")
-      .filter({ hasText: /French/ }).first(),
-  ).toBeVisible();
-  await cold
     .locator("#dc2-ec1-l04-s03")
     .getByRole("button", { name: "Mark studied", exact: true })
     .click();
-  await cold.reload();
-  await expect(
-    cold
-      .locator("#dc2-ec1-l04-s03")
-      .getByRole("button", { name: "Studied · undo", exact: true }),
-  ).toBeVisible();
-  const offlineJump = cold.getByRole("combobox", { name: "Jump to a learning section" });
-  await offlineJump.click();
-  await expect(cold.getByRole("option")).not.toHaveCount(0);
-  await cold.keyboard.press("Escape");
-  await expect(offlineJump).toBeFocused();
-  await cold.goto("/writing?character=习&source=dc2-ec1-l04-s14");
-  await expect(
-    cold.getByRole("button", { name: "Practice writing", exact: true }),
-  ).toBeEnabled();
-  if (browserName === "chromium") {
-    await cold
-      .getByRole("button", { name: "Practice writing", exact: true })
-      .click();
-    await drawCharacter(cold, context, "习");
-    await expect(cold.locator(".practice-feedback")).toContainText(
-      "Practice saved.",
-    );
-  }
-  await context.setOffline(false);
-  await cold.goto("/settings");
-  const exported = cold.waitForEvent("download");
-  await cold.getByRole("button", { name: "Export backup" }).click();
+  await expect
+    .poll(async () => (await records(page, "lessonProgress")).length)
+    .toBe(1);
+  await page.goto("/vocabulary");
+  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
+  await page.getByRole("button", { name: "Add to vocabulary review" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Added to your vocabulary review.",
+  );
+  const exported = page.waitForEvent("download");
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Export backup" }).click();
   const file = await exported;
   const path = await file.path();
   if (!path) throw new Error("Backup file missing");
-  await cold.locator("input[type=file]").setInputFiles(path);
-  await cold.getByRole("button", { name: "Restore selected backup" }).click();
-  await expect(cold.getByRole("status")).toContainText("Restored");
+  // Clear local learner records, then restore them from the exported file.
+  await page.evaluate(async () => {
+    const opened = Promise.withResolvers<IDBDatabase>();
+    const request = indexedDB.open("chinese-learning-v1");
+    request.onsuccess = () => opened.resolve(request.result);
+    request.onerror = () => opened.reject(request.error);
+    const database = await opened.promise;
+    const names = ["lessonProgress", "reviewCards", "reviewLogs"];
+    const transaction = database.transaction(names, "readwrite");
+    for (const name of names) transaction.objectStore(name).clear();
+    const complete = Promise.withResolvers<void>();
+    transaction.oncomplete = () => complete.resolve();
+    await complete.promise;
+    database.close();
+  });
+  await expect
+    .poll(async () => (await records(page, "lessonProgress")).length)
+    .toBe(0);
+  await page.locator("input[type=file]").setInputFiles(path);
+  await page.getByRole("button", { name: "Restore selected backup" }).click();
+  await expect(page.getByRole("status")).toContainText("Restored");
+  expect((await records(page, "lessonProgress")).length).toBe(1);
+  expect((await records(page, "reviewCards")).length).toBe(1);
+  await page.goto("/lessons/4");
+  await expect(
+    page
+      .locator("#dc2-ec1-l04-s03")
+      .getByRole("button", { name: "Studied · undo", exact: true }),
+  ).toBeVisible();
 });
 
 test("desktop and phone capture in one inspection batch", async ({

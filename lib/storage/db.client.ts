@@ -1,20 +1,8 @@
 "use client";
 
 import Dexie, { type EntityTable } from "dexie";
-import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import type { Card, ReviewLog } from "ts-fsrs";
 
-export type LessonDownload = {
-  key: string;
-  lessonId: string;
-  payload: LessonCorpus;
-  corpusRevision: string;
-  downloadedAt: string;
-  strokeDataRevision: string | null;
-  contentHash?: string;
-  availableCharacters: string[];
-  missingCharacters: string[];
-};
 export type LessonProgress = {
   lessonId: string;
   lessonNumber: number;
@@ -63,22 +51,14 @@ export type ReviewHistory = {
   algorithmVersion: string;
 };
 export type Preference = { id: string; value: string | boolean | number };
-export type AssetRecord = {
-  key: string;
-  character: string;
-  revision: string;
-  data: { strokes: string[]; medians: number[][][]; radStrokes?: number[] };
-};
 
 export class LearningDatabase extends Dexie {
-  lessonDownloads!: EntityTable<LessonDownload, "key">;
   lessonProgress!: EntityTable<LessonProgress, "lessonId">;
   exerciseAttempts!: EntityTable<ExerciseAttempt, "id">;
   writingAttempts!: EntityTable<WritingAttempt, "id">;
   reviewCards!: EntityTable<ReviewCard, "id">;
   reviewLogs!: EntityTable<ReviewHistory, "id">;
   preferences!: EntityTable<Preference, "id">;
-  assetInventory!: EntityTable<AssetRecord, "key">;
 
   constructor(name = "chinese-learning-v1") {
     super(name);
@@ -105,6 +85,13 @@ export class LearningDatabase extends Dexie {
               progress.lessonNumber = Number(match[1]);
           }),
       );
+    // Version 3 drops the download and stroke-geometry caches that the removed
+    // download system owned. Learner records are untouched: progress,
+    // attempts, review cards and logs, and preferences survive the upgrade.
+    this.version(3).stores({
+      lessonDownloads: null,
+      assetInventory: null,
+    });
   }
 }
 

@@ -63,8 +63,8 @@ export function ServiceWorkerRegistration() {
     </Alert>
   ) : failed ? (
     <Alert variant="error">
-      The offline app could not be installed. Reconnect and reload before
-      relying on downloaded study.
+      The offline app could not be installed. Reconnect and reload to install
+      it.
     </Alert>
   ) : null;
 }

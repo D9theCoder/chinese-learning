@@ -5,11 +5,11 @@ export default function Page() {
     <Empty className="study-empty">
       <h1>You are offline</h1>
       <p>
-        Online source pages need a connection. Your downloaded lessons and local
-        practice records are available through the offline study screen.
+        Reading the textbook and searching need a connection. Your progress,
+        attempts, and review records stay on this device.
       </p>
       <Button asChild>
-        <a href="/study">Open downloaded study</a>
+        <a href="/">Try the home page</a>
       </Button>
     </Empty>
   );

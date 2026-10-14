@@ -41,16 +41,43 @@ and physical mobile release acceptance remain outside the completed work.
 - Personal ungraded exercise drafts/responses under canonical IDs. The response
   widget is general text input; dedicated controls for every exercise subtype are
   not implemented. The 77 source exercises without IDs remain read-only.
-- Dexie learning stores and non-destructive migration, explicit FSRS enrollment,
+- Dexie learning stores with non-destructive migrations, explicit FSRS enrollment,
   separate recognition/writing cards, immutable review logs, validated transactional
-  backup export/restore, and browser-local preferences.
-- Production Serwist worker, static offline client shells, explicit validated
-  lesson downloads, optional per-lesson geometry, readiness checks, replacement
-  confirmation, missing-asset retry, and retention of learning history on removal.
+  backup export/restore, and browser-local preferences. Schema version 3 dropped the
+  download and geometry-cache stores; older backups still restore learner records.
+- Production Serwist worker with the app-shell precache and an offline notice. The
+  download system was removed on 2026-10-14: lessons, search, and practice read the
+  private corpus API and need a connection.
 - Non-mutating corpus reconciliation; canonical source files, generated corpus
   indexes, Python scripts, and historical reports are preserved.
 
 ## Validation evidence
+
+### Download system removal (2026-10-14)
+
+- Removed the `/downloads` and `/study` routes, their components, the download
+  manager, the `download` icon, the lesson download call to action, and the home
+  download row. The installable shell, the service-worker registration, and the
+  offline notice page remain; the manifest start URL is now `/`.
+- Dexie schema version 3 deletes `lessonDownloads` and `assetInventory`. Verified in a
+  Chromium profile that held version 2: the database reports the six learner stores
+  and neither cache store, with progress, attempts, review records, and preferences
+  intact.
+- Backup export no longer writes download or geometry entries; import accepts and
+  ignores them, so backups written before the removal still restore learner records.
+- Failure states name the connection they need. A failed search shows one error alert
+  with no contradicting empty state; writing and stroke-data loading follow the same
+  shape, and writing still practices a source character when the character index is
+  unreachable.
+- Checks: ESLint and strict TypeScript pass; Vitest passes 46 tests across seven
+  files; the six Python retrieval tests pass; corpus reconciliation reports zero
+  errors; eight Playwright API/mobile-Chromium scenarios pass against a running
+  server, including the rewritten backup export/restore scenario.
+- Limits: the production build and the configured production-server Playwright run
+  were not repeated in this pass because the development server owns port 3000.
+  Offline behavior is now the app shell and the notice page only; no offline study is
+  claimed, and the historical evidence below records capabilities that no longer
+  exist.
 
 Node.js 22.23.2, 2026-10-14:
 
@@ -121,8 +148,8 @@ Node.js 22.23.2, 2026-10-14:
 - Real Android/iOS touch, scrolling, PWA installation, installed cold launch,
   airplane mode, storage eviction/recovery, and OS-specific behavior remain unrun.
 - Service-worker version rollover across two deployed builds is unverified.
-- Optional appendix downloads, dedicated inputs for each exercise subtype, and
-  cloud sync are not implemented. Source corrections and missing audio/diagrams
+- Dedicated inputs for each exercise subtype and cloud sync are not implemented.
+  Source corrections and missing audio/diagrams
   require their own source workflow.
 - Browser exports are the backup mechanism; no guarantee against storage eviction.
 

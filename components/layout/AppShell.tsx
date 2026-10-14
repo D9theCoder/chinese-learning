@@ -19,12 +19,11 @@ const destinations: Destination[] = [
     mobileLabel: "Read",
     href: "/lessons",
     icon: "book",
-    also: ["/study", "/appendices"],
+    also: ["/appendices"],
   },
   { label: "Vocabulary", mobileLabel: "Search", href: "/vocabulary", icon: "search" },
   { label: "Writing", mobileLabel: "Write", href: "/writing", icon: "pen" },
   { label: "Review", href: "/review", icon: "review" },
-  { label: "Downloads", mobileLabel: "Offline", href: "/downloads", icon: "download" },
 ];
 const settings: Destination = {
   label: "Settings",

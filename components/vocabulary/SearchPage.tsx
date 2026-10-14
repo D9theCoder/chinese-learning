@@ -5,14 +5,7 @@ import type {
   SearchLanguage,
   SearchScope,
 } from "@/lib/corpus/repository";
-import { db } from "@/lib/storage/db.client";
-import {
-  normalizePinyin,
-  object,
-  records,
-  text,
-  type SourceObject,
-} from "@/lib/corpus/content";
+import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { VocabularyList } from "./VocabularyList";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { Button } from "@/components/ui/button";
@@ -49,9 +42,6 @@ export function SearchPage() {
   const [language, setLanguage] = useState<SearchLanguage>("all");
   const [results, setResults] = useState<SourceObject[]>([]);
   const [revision, setRevision] = useState("");
-  const [revisionByItemId, setRevisionByItemId] = useState<
-    Record<string, string>
-  >({});
   const [message, setMessage] = useState("");
   const [tone, setTone] = useState<"info" | "warning" | "error">("info");
   const [busy, setBusy] = useState(false);
@@ -88,7 +78,6 @@ export function SearchPage() {
       if (abort.current !== controller) return;
       setResults(records(value.data));
       setRevision(text(value.corpus_revision) ?? "");
-      setRevisionByItemId({});
       setMessage(
         records(value.data).length
           ? "Up to 30 matching source records."
@@ -96,65 +85,10 @@ export function SearchPage() {
       );
     } catch {
       if (controller.signal.aborted) return;
-      const downloads = await db.lessonDownloads.toArray().catch(() => []);
-      const term = query.normalize("NFC").toLocaleLowerCase();
-      const pinyinTerm = normalizePinyin(query);
-      const offlineVocabulary = kind === "vocabulary" || kind === "all";
-      const entries = offlineVocabulary
-        ? downloads.flatMap((download) =>
-            download.payload.sections
-              .filter((section) => section.type === "vocabulary")
-              .flatMap((section) => records(section.content.entries)),
-          )
-        : [];
-      const matches = entries
-        .filter((entry) => {
-          const hanzi = text(entry.hanzi);
-          const pinyin = text(entry.pinyin);
-          const english = text(object(entry.definitions).en);
-          const matchesHanzi =
-            (language === "hanzi" || language === "all") &&
-            Boolean(hanzi?.toLocaleLowerCase().includes(term));
-          const matchesEnglish =
-            (language === "english" || language === "all") &&
-            Boolean(english?.toLocaleLowerCase().includes(term));
-          const matchesPinyin =
-            (language === "pinyin" || language === "all") &&
-            pinyin !== undefined &&
-            normalizePinyin(pinyin).includes(pinyinTerm);
-          return matchesHanzi || matchesPinyin || matchesEnglish;
-        })
-        .slice(0, 30)
-        .map((entry) => ({ ...entry, index_type: "vocabulary" }));
       if (abort.current === controller) {
-        setResults(matches);
         setRevision("");
-        setRevisionByItemId(
-          Object.fromEntries(
-            downloads.flatMap((download) =>
-              download.payload.sections
-                .filter((section) => section.type === "vocabulary")
-                .flatMap((section) =>
-                  records(section.content.entries)
-                    .filter((entry) => text(entry.id))
-                    .map((entry) => [
-                      String(entry.id),
-                      download.corpusRevision,
-                    ]),
-                ),
-            ),
-          ),
-        );
-        setMessage(
-          offlineVocabulary
-            ? entries.length
-              ? kind === "all"
-                ? "Searching downloaded vocabulary only. Reconnect to search grammar and sentences."
-                : "Searching vocabulary in downloaded lessons only."
-              : "Search is unavailable, and no downloaded vocabulary is available on this device. Reconnect and retry."
-            : "Grammar and sentence index search need a connection. Read these sections in a saved lesson.",
-        );
-        setTone(offlineVocabulary && entries.length ? "warning" : "error");
+        setMessage("Search needs a connection. Reconnect and try again.");
+        setTone("error");
       }
     } finally {
       if (abort.current === controller) setBusy(false);
@@ -255,19 +189,10 @@ export function SearchPage() {
                   <Skeleton />
                   <Skeleton />
                 </div>
-              ) : message && results.length === 0 ? (
+              ) : tone !== "error" && message && results.length === 0 ? (
                 <Empty className="study-empty">
                   <h2>No matching results</h2>
-                  <p>
-                    {tone === "error"
-                      ? "Reconnect to search the full source, or open a downloaded lesson."
-                      : "Try another term."}
-                  </p>
-                  {tone === "error" ? (
-                    <Button asChild variant="secondary">
-                      <a href="/study">Open downloaded study</a>
-                    </Button>
-                  ) : null}
+                  <p>Try another term.</p>
                 </Empty>
               ) : null}
               {kind === "all"
@@ -286,7 +211,6 @@ export function SearchPage() {
                           <VocabularyList
                             entries={entries}
                             revision={revision}
-                            revisionByItemId={revisionByItemId}
                           />
                         ) : (
                           entries.map(sourceResult)
@@ -298,7 +222,6 @@ export function SearchPage() {
                     <VocabularyList
                       entries={results}
                       revision={revision}
-                      revisionByItemId={revisionByItemId}
                     />
                   ) : (
                     results.map(sourceResult)

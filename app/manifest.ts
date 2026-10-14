@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Chinese learning",
     short_name: "Chinese study",
     description: "Your private Chinese study library.",
-    start_url: "/study",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#edf5f3",

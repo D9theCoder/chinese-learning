@@ -116,8 +116,8 @@ export function SettingsPage() {
       </Card>
       <h2>Export and restore</h2>
       <p className="muted">
-        Browser storage can be evicted. A backup includes downloaded textbook
-        text and your learning records; keep it private.
+        Browser storage can be evicted. A backup includes your learning records;
+        keep it private.
       </p>
       <Button onClick={() => void exportBackup()} disabled={busy}>
         Export backup

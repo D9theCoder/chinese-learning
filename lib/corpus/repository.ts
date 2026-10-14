@@ -6,7 +6,14 @@ import type { BookMetadata } from "./book.generated";
 import type { LessonCorpus, Section } from "./lesson.generated";
 import type { AppendixRecord } from "./appendix.generated";
 import { createValidator } from "./schema-validation";
-import { findRecord, normalizePinyin, object, records, text } from "./content";
+import {
+  characters,
+  findRecord,
+  normalizePinyin,
+  object,
+  records,
+  text,
+} from "./content";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
 
 export type LessonSummary = Pick<
@@ -317,6 +324,38 @@ export async function createRepository(
         (number === undefined || entry.lesson_number === number),
     );
   }
+  /**
+   * Every practice character in the vocabulary index, in lesson order, with
+   * the first source entry that carries it. Search results are paged, so this
+   * is the only complete character inventory the writing surface can use.
+   */
+  async function listCharacters() {
+    const seen = new Set<string>();
+    const list: {
+      character: string;
+      id: string;
+      hanzi: string;
+      pinyin?: string;
+    }[] = [];
+    const entries = (await index("vocabulary")).sort(
+      (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
+    );
+    for (const entry of entries) {
+      const hanzi = text(entry.hanzi);
+      if (!hanzi) continue;
+      for (const character of characters(hanzi)) {
+        if (seen.has(character)) continue;
+        seen.add(character);
+        list.push({
+          character,
+          id: entry.id,
+          hanzi,
+          pinyin: text(entry.pinyin),
+        });
+      }
+    }
+    return list;
+  }
   async function envelope<T>(data: T, coverage: Record<string, unknown>) {
     const contentHash = createHash("sha256")
       .update(JSON.stringify(data))
@@ -341,6 +380,7 @@ export async function createRepository(
     index,
     search,
     lookupVocabulary,
+    listCharacters,
     searchGrammar: (query: string) => search("grammar", query),
     searchSentences: (query: string) => search("sentences", query),
     envelope,

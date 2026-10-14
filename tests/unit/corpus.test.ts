@@ -178,6 +178,31 @@ describe("canonical corpus integration", () => {
     for (const entry of merged)
       expect(await repository.getItem(entry.id)).not.toBeNull();
   });
+  it("lists every vocabulary practice character with its first source", async () => {
+    const list = await repository.listCharacters();
+    const entries = (await repository.index("vocabulary")).sort(
+      (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
+    );
+    const expected: string[] = [];
+    const seen = new Set<string>();
+    for (const entry of entries)
+      for (const character of characters(String(entry.hanzi ?? "")))
+        if (!seen.has(character)) {
+          seen.add(character);
+          expected.push(character);
+        }
+    expect(list.map((item) => item.character)).toEqual(expected);
+    // Paged search results once capped this list at the first three lessons.
+    expect(list.length).toBeGreaterThan(400);
+    for (const item of list) {
+      expect(item.hanzi).toContain(item.character);
+      expect(item.id).toMatch(/^dc2-ec1-l\d+-v\d+$/);
+    }
+    expect(await repository.getItem(list[0].id)).not.toBeNull();
+    expect(
+      await repository.getItem(list[list.length - 1].id),
+    ).not.toBeNull();
+  });
   it("produces deterministic payload revisions and honest extraction status", async () => {
     const lesson = await repository.getLesson(4);
     const first = await repository.envelope(lesson, {

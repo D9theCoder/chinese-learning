@@ -6,9 +6,8 @@ import {
   records,
   text,
   characters,
-  findRecord,
+  type SourceObject,
 } from "@/lib/corpus/content";
-import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -45,18 +44,11 @@ export function WritingPage() {
     const character = query.get("character");
     const source = query.get("source");
     void (async () => {
-      const downloaded = await db.lessonDownloads.toArray().catch(() => []);
       const contextual: Selection[] = [];
       if (character && /^\p{Script=Han}$/u.test(character)) {
-        const localSource = source
-          ? downloaded.find((download) => findRecord(download.payload, source))
-          : undefined;
-        let sourceRecord =
-          localSource && source
-            ? findRecord(localSource.payload, source)
-            : undefined;
-        let directRevision = localSource?.corpusRevision;
-        if (source && !sourceRecord && /^dc2-ec1-[a-z0-9-]+$/.test(source)) {
+        let sourceRecord: SourceObject | undefined;
+        let directRevision: string | undefined;
+        if (source && /^dc2-ec1-[a-z0-9-]+$/.test(source)) {
           try {
             const result = await fetch(`/api/corpus/items/${source}`, {
               signal: abort.signal,
@@ -103,57 +95,47 @@ export function WritingPage() {
             });
         }
       }
-      let entries = downloaded.flatMap((download) =>
-        download.payload.sections
-          .filter((section) => section.type === "vocabulary")
-          .flatMap((section) => records(section.content.entries)),
-      );
-      let resultRevision: string | undefined;
-      if (!entries.length) {
-        const response = await fetch(
-          "/api/corpus/search?kind=vocabulary&limit=50",
-          { signal: abort.signal },
-        );
-        if (response.ok) {
-          const envelope = object(await response.json());
-          entries = records(envelope.data);
-          resultRevision = text(envelope.corpus_revision);
-        }
-      }
+      // One selection per character, in lesson order, from the corpus
+      // character index. The contextual source word leads the list.
       const eligible: Selection[] = [...contextual];
       const seen = new Set(contextual.map((choice) => choice.character));
-      for (const entry of entries)
-        for (const character of characters(text(entry.hanzi) ?? ""))
-          if (!seen.has(character)) {
-            seen.add(character);
-            eligible.push({
-              character,
-              sourceItemId: text(entry.id),
-              sourceWord: text(entry.hanzi),
-              printedPinyin: text(entry.pinyin),
-              revision:
-                resultRevision ??
-                downloaded.find((download) =>
-                  findRecord(download.payload, String(entry.id)),
-                )?.corpusRevision,
-            });
-          }
+      const response = await fetch("/api/corpus/characters", {
+        signal: abort.signal,
+      }).catch(() => null);
+      if (abort.signal.aborted) return;
+      if (!response?.ok) {
+        if (active) {
+          setTone("error");
+          setMessage("Source characters need a connection. Reconnect and try again.");
+        }
+        return;
+      }
+      const envelope = object(await response.json());
+      const resultRevision = text(envelope.corpus_revision);
+      for (const record of records(envelope.data)) {
+        const character = text(record.character);
+        if (!character || seen.has(character)) continue;
+        seen.add(character);
+        eligible.push({
+          character,
+          sourceItemId: text(record.id),
+          sourceWord: text(record.hanzi),
+          printedPinyin: text(record.pinyin),
+          revision: resultRevision,
+        });
+      }
       if (active) {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
         setTone("warning");
         setMessage(
-          eligible.length
-            ? ""
-            : "No source characters are available. Open a vocabulary entry while online, or download a lesson.",
+          eligible.length ? "" : "No source characters are available.",
         );
       }
     })().catch(() => {
       if (active) {
         setTone("error");
-        setMessage(
-          "Source characters are unavailable offline. Open writing from a downloaded lesson.",
-        );
+        setMessage("Source characters need a connection. Reconnect and try again.");
       }
     });
     return () => {

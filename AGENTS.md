@@ -4,7 +4,7 @@
 
 - `app/`: Next.js App Router pages, corpus API routes, and service worker.
 - `components/`: feature-grouped React components; shared primitives in `components/ui/`.
-- `lib/`: corpus retrieval, IndexedDB storage, offline downloads, review scheduling, and handwriting logic.
+- `lib/`: corpus retrieval, IndexedDB storage, review scheduling, and handwriting logic.
 - `manifest.json`, `books/`, and `schemas/`: canonical textbook corpus and JSON schemas; `generated/` contains derived search indexes.
 - `scripts/`: corpus validation, retrieval, and asset generators. `public/` holds icons and licensed stroke geometry.
 - `tests/`: unit, component, browser, and Python retrieval checks. `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
@@ -15,7 +15,7 @@ Requires Node.js 22.12+, Python 3, and Python `jsonschema`.
 
 - `npm ci`: install pinned dependencies.
 - `npm run dev`: serve development on `127.0.0.1:3000`.
-- `npm run build && npm run start`: validate corpus, build with webpack, and serve production. Offline behavior requires production; development disables the service worker.
+- `npm run build && npm run start`: validate corpus, build with webpack, and serve production. The service worker is enabled in production only; development serves the app without it.
 - `npm run lint` / `npm run typecheck`: run ESLint and strict TypeScript checks.
 - `npm test`: run Vitest unit and component tests.
 - `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
@@ -28,7 +28,7 @@ Match existing two-space indentation, double quotes, and semicolons in TypeScrip
 
 ## Testing Guidelines
 
-Use `*.test.ts` under `tests/unit/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and offline readiness. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
+Use `*.test.ts` under `tests/unit/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
 
 ## Commit & Pull Request Guidelines
 

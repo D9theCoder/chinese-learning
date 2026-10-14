@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
-import { readFile } from "node:fs/promises";
 import { LearningDatabase } from "@/lib/storage/db.client";
 import { exportData, importData } from "@/lib/storage/export-import";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
@@ -80,24 +79,61 @@ describe("local learning storage", () => {
     expect(await restored.preferences.count()).toBe(0);
     expect(await restored.exerciseAttempts.count()).toBe(0);
   });
-  it("rejects downloaded payloads with mismatched identities", async () => {
-    const db = database();
-    const backup = JSON.parse(await exportData(db));
-    const payload = JSON.parse(
-      await readFile("books/dc2-ec1/lessons/l04.json", "utf8"),
-    );
-    backup.records.lessonDownloads.push({
-      key: "dc2-ec1:5",
-      lessonId: payload.id,
-      payload,
-      corpusRevision: "a".repeat(64),
-      downloadedAt: new Date().toISOString(),
-      strokeDataRevision: null,
-      availableCharacters: [],
-      missingCharacters: [],
+  it("restores learner records from a backup written before downloads were removed", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.put({ id: "pinyin", value: false });
+    await original.lessonProgress.put({
+      lessonId: "dc2-ec1-l04",
+      lessonNumber: 4,
+      lastSectionId: "dc2-ec1-l04-s03",
+      completedSectionIds: ["dc2-ec1-l04-s01"],
+      updatedAt: new Date().toISOString(),
     });
-    await expect(importData(JSON.stringify(backup), db)).rejects.toThrow();
-    expect(await db.lessonDownloads.count()).toBe(0);
+    const backup = JSON.parse(await exportData(original));
+    backup.records.lessonDownloads = [{ key: "dc2-ec1-l04@rev" }];
+    backup.records.assetInventory = [{ key: "学@rev" }];
+    expect(await importData(JSON.stringify(backup), restored)).toBe(2);
+    expect(await restored.preferences.count()).toBe(1);
+    expect(
+      (await restored.lessonProgress.get("dc2-ec1-l04"))?.lessonNumber,
+    ).toBe(4);
+  });
+  it("drops the download caches when an existing database upgrades", async () => {
+    const name = `test-upgrade-${crypto.randomUUID()}`;
+    const old = new Dexie(name);
+    old.version(2).stores({
+      lessonDownloads: "&key,lessonId,downloadedAt",
+      lessonProgress: "&lessonId,lessonNumber,updatedAt",
+      exerciseAttempts: "&id,exerciseId,createdAt",
+      writingAttempts: "&id,character,completedAt",
+      reviewCards: "&id,sourceItemId,due,kind",
+      reviewLogs: "&id,cardId,reviewedAt",
+      preferences: "&id",
+      assetInventory: "&key,character,revision",
+    });
+    await old.table("lessonDownloads").put({
+      key: "dc2-ec1-l04@rev",
+      lessonId: "dc2-ec1-l04",
+    });
+    await old.table("assetInventory").put({
+      key: "学@rev",
+      character: "学",
+      revision: "rev",
+      data: { strokes: ["M0 0L1 1"], medians: [[[0, 0], [1, 1]]] },
+    });
+    await old.table("preferences").put({ id: "pinyin", value: true });
+    old.close();
+    const upgraded = new LearningDatabase(name);
+    databases.push(upgraded);
+    await upgraded.open();
+    const names = upgraded.tables.map((table) => table.name);
+    expect(names).not.toContain("lessonDownloads");
+    expect(names).not.toContain("assetInventory");
+    expect(await upgraded.preferences.get("pinyin")).toEqual({
+      id: "pinyin",
+      value: true,
+    });
   });
   it("migrates v1 progress while preserving completed sections", async () => {
     const name = `test-migration-${crypto.randomUUID()}`;

@@ -24,7 +24,8 @@ Open <http://127.0.0.1:3000>. The corpus is read from this repository root.
 For another private mount, copy `.env.example` to `.env.local` and set an absolute
 `CHINESE_CORPUS_ROOT`. Canonical files stay outside `public/` and are read-only.
 
-Use the production build for offline study; the service worker is disabled in development:
+Use the production build for the installed app; the service worker is disabled in
+development:
 
 ```bash
 npm run build
@@ -41,16 +42,15 @@ copy. It does not rewrite canonical data, indexes, or historical reports.
 - Save personal exercise responses, explicitly ungraded where answers are unavailable.
 - Use Writing for animation, outline hints, touch practice, and recorded attempts.
 - Enroll vocabulary or writing cards explicitly; reveal and rate cards in Review.
-- Download a lesson in Downloads, optionally including its writing geometry. The
-  readiness label checks the shell, saved content, and selected geometry.
-- Open `/study` for saved lessons after a cold offline restart. Offline search covers
-  saved vocabulary; the partial appendix is available online.
 - Set reading preferences and export/restore a local backup in Settings.
 
-Records live in this browser's IndexedDB. Downloads and learning history are separate;
-removing a downloaded lesson retains progress and attempts. Browser storage can be
-evicted, so keep exported backups independently. Restore validates a selected backup
-before a transaction; matching record IDs are replaced only after confirmation.
+Pages read the private corpus files on the server, so reading, search, and practice
+need a connection. The installed app shell and the offline notice still load without
+one. Records live in this browser's IndexedDB; browser storage can be evicted, so keep
+exported backups independently. Restore validates a selected backup before a
+transaction; matching record IDs are replaced only after confirmation. Backups written
+before the download system was removed still restore learner records; their download
+and geometry-cache entries are ignored.
 
 ## Source and API
 
@@ -64,6 +64,7 @@ before a transaction; matching record IDs are replaced only after confirmation.
 | `/api/corpus/items/dc2-ec1-l04-v010` | Canonical item lookup |
 | `/api/corpus/exercises/dc2-ec1-l04-ex02` | Comprehensive or nested exercise |
 | `/api/corpus/search?kind=vocabulary&language=all&q=学习&lesson=4&limit=30` | Bounded source search |
+| `/api/corpus/characters` | Complete practice-character inventory with each first source word |
 
 Search also supports `grammar`, `sentences`, and `all`; `all` merges every index
 and tags each result with its `index_type`, which the page groups by source type.
@@ -72,10 +73,8 @@ or All. Pinyin searches ignore tone marks and accept `v` for `ü`, so `xuexi` an
 `lvshi` match printed `xuéxí` and `lǜshī`.
 
 Envelopes carry schema version, coverage, a source-wide SHA-256 revision, and a
-separate payload hash. Private APIs are not service-worker cached. Explicit
-downloads use validated IndexedDB payloads. Source revisions are immutable for a
-server process: restart after an intentional canonical change. Existing
-downloads prompt before replacement.
+separate payload hash. Private APIs are not service-worker cached. Source revisions
+are immutable for a server process: restart after an intentional canonical change.
 
 See [corpus reconciliation](docs/corpus-reconciliation.md) for source counts,
 missing exercise IDs, and defects preserved for separate review. Structural
@@ -108,8 +107,8 @@ npm run test:e2e -- --project=api --project=mobile-chromium
 ```
 
 The browser suite uses a production server and covers source order, vocabulary focus,
-ungraded response persistence, explicit review, touch quizzes, downloads, cold offline
-restart, saved progress, and backup restore. Chromium emulation is not physical-device
+ungraded response persistence, explicit review, touch quizzes, saved progress, and
+backup export/restore. Chromium emulation is not physical-device
 acceptance. The full `npm run test:e2e` also includes WebKit; install its browser and
 required host libraries first. WebKit cannot launch on the current host because those
 libraries are absent. See [mobile acceptance](docs/mobile-acceptance.md).

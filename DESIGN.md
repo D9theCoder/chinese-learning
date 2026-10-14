@@ -293,7 +293,7 @@ implementation.
 - Keep lesson readers, vocabulary rows, character selectors, handwriting
   canvases, and phone navigation as product-specific compositions of shared
   primitives. Component adoption must preserve canonical content and order,
-  local persistence, offline behavior, explicit enrollment, and source provenance.
+  local persistence, explicit enrollment, and source provenance.
 
 | Interface pattern | Required shared foundation | Implementation purpose |
 |---|---|---|
@@ -328,7 +328,6 @@ an explicit owner requirement following the Review and Settings glyph critique.
 | `book` | `BookOpen` |
 | `pen` | `PencilLine` |
 | `review` | `History` |
-| `download` | `Download` |
 | `settings` | `Settings` |
 | `arrow` | `ArrowRight` |
 | `close` | `X` |

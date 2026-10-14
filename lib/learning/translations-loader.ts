@@ -1,7 +1,7 @@
 import type { LearningTranslations } from "./translations";
 
-// Separate imports let offline study load only the selected lesson's aids.
-// Serwist precaches these local chunks so a cold offline open also works.
+// One chunk per lesson keeps a lesson page from loading every English aid.
+// Serwist precaches these local chunks with the app shell.
 const loaders: Record<string, () => Promise<{ default: LearningTranslations }>> = {
   "dc2-ec1-l01": () => import("./translations/l01"),
   "dc2-ec1-l02": () => import("./translations/l02"),

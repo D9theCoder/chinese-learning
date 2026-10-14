@@ -10,16 +10,8 @@ export default function ErrorPage({
   return (
     <Empty className="study-empty">
       <h1>This page could not be opened</h1>
-      <p>
-        Check that your textbook files are available, or open a downloaded
-        lesson.
-      </p>
-      <div className="toolbar">
-        <Button onClick={reset}>Try again</Button>
-        <Button asChild variant="secondary">
-          <a href="/study">Open downloaded study</a>
-        </Button>
-      </div>
+      <p>Check that your textbook files are available, then try again.</p>
+      <Button onClick={reset}>Try again</Button>
     </Empty>
   );
 }

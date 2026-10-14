@@ -23,4 +23,9 @@ test("private corpus API serves validated Lesson 4 and rejects invalid lookups",
   ).toBe(403);
   const appendix = await request.get("/api/corpus/appendices/dc2-ec1-app-lp01");
   expect((await appendix.json()).coverage.completeness).toBe("partial");
+  const characters = await request.get("/api/corpus/characters");
+  expect(characters.ok()).toBe(true);
+  const characterPayload = await characters.json();
+  expect(characterPayload.coverage.returned).toBeGreaterThan(400);
+  expect(characterPayload.data.length).toBe(characterPayload.coverage.returned);
 });

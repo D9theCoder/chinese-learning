@@ -13,7 +13,7 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 // Generic shell assets only. Private textbook API payloads are intentionally
-// excluded from runtime caching; downloads will be explicitly saved in Dexie.
+// excluded from runtime caching: they are read online through the corpus API.
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
   precacheOptions: {

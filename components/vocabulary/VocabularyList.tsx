@@ -23,11 +23,9 @@ import { SourceDetails } from "@/components/lessons/SourceDetails";
 export function VocabularyList({
   entries,
   revision,
-  revisionByItemId,
 }: {
   entries: SourceObject[];
   revision: string;
-  revisionByItemId?: Record<string, string>;
 }) {
   const [selected, setSelected] = useState<SourceObject | null>(null);
   const [message, setMessage] = useState("");
@@ -39,7 +37,7 @@ export function VocabularyList({
   const trigger = useRef<HTMLButtonElement | null>(null);
   async function enroll() {
     if (!selected || !text(selected.id) || !text(selected.hanzi)) return;
-    const itemRevision = revisionByItemId?.[String(selected.id)] ?? revision;
+    const itemRevision = revision;
     if (!/^[a-f0-9]{64}$/.test(itemRevision)) {
       notify(
         "The source revision is unavailable. Reopen the entry from a lesson or retry while online.",

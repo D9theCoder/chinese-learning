@@ -1,8 +1,5 @@
 import { z } from "zod";
-import { validateLesson } from "@/lib/corpus/validation.generated";
 import { LearningDatabase, db } from "./db.client";
-import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
-import { payloadHash } from "@/lib/offline/download-manager";
 
 const canonicalId = z.string().regex(/^dc2-ec1-[a-z0-9-]+$/);
 const timestamp = z.iso.datetime();
@@ -39,45 +36,7 @@ const log = z
     learning_steps: numeric,
   })
   .strict();
-export const assetSchema = z
-  .object({
-    strokes: z.array(z.string().min(1)).min(1),
-    medians: z
-      .array(z.array(z.array(z.number().finite()).length(2)).min(2))
-      .min(1),
-    radStrokes: z.array(z.number().int().nonnegative()).optional(),
-  })
-  .strict()
-  .refine(
-    (value) => value.strokes.length === value.medians.length,
-    "Stroke counts do not match",
-  );
-
-const downloadSchema = z
-  .object({
-    key: z.string(),
-    lessonId: canonicalId,
-    payload: z.custom<LessonCorpus>(validateLesson),
-    corpusRevision: z.string().regex(/^[a-f0-9]{64}$/),
-    downloadedAt: timestamp,
-    strokeDataRevision: z.string().nullable(),
-    availableCharacters: z.array(character),
-    missingCharacters: z.array(character),
-    contentHash: z
-      .string()
-      .regex(/^[a-f0-9]{64}$/)
-      .optional(),
-  })
-  .strict()
-  .refine(
-    (value) =>
-      value.lessonId === value.payload.id &&
-      value.key === `${value.payload.book_id}:${value.payload.lesson_number}`,
-    "Download identity does not match its payload",
-  );
-
 const schemas = {
-  lessonDownloads: downloadSchema,
   lessonProgress: z
     .object({
       lessonId: canonicalId,
@@ -141,36 +100,31 @@ const schemas = {
       value: z.union([z.string(), z.boolean(), z.number().finite()]),
     })
     .strict(),
-  assetInventory: z
-    .object({
-      key: z.string(),
-      character,
-      revision: z.string(),
-      data: assetSchema,
-    })
-    .strict(),
 };
+/** Stores restored from a backup. Older backups may carry extra keys. */
+const tables = Object.keys(schemas);
 export const backupSchema = z
   .object({
     schemaVersion: z.literal(1),
     exportedAt: timestamp,
     records: z
       .object({
-        lessonDownloads: z.array(schemas.lessonDownloads),
         lessonProgress: z.array(schemas.lessonProgress),
         exerciseAttempts: z.array(schemas.exerciseAttempts),
         writingAttempts: z.array(schemas.writingAttempts),
         reviewCards: z.array(schemas.reviewCards),
         reviewLogs: z.array(schemas.reviewLogs),
         preferences: z.array(schemas.preferences),
-        assetInventory: z.array(schemas.assetInventory),
+        // Removed with the download system; accepted and ignored so backups
+        // written before its removal still restore learner records.
+        lessonDownloads: z.array(z.unknown()).optional(),
+        assetInventory: z.array(z.unknown()).optional(),
       })
       .strict(),
   })
   .strict();
 
 export async function exportData(database: LearningDatabase = db) {
-  const tables = Object.keys(schemas);
   const entries = await database.transaction("r", tables, () =>
     Promise.all(
       tables.map(async (name) => [name, await database.table(name).toArray()]),
@@ -193,21 +147,16 @@ export async function importData(
   if (new TextEncoder().encode(input).length > 50 * 1024 * 1024)
     throw new Error("Backup exceeds 50 MB");
   const backup = backupSchema.parse(JSON.parse(input));
-  for (const download of backup.records.lessonDownloads)
-    if (
-      download.contentHash &&
-      (await payloadHash(download.payload)) !== download.contentHash
-    )
-      throw new Error(
-        "Downloaded lesson content hash does not match the backup",
-      );
+  let restored = 0;
   // Validate everything before opening a single atomic restore transaction.
-  await database.transaction("rw", Object.keys(schemas), async () => {
-    for (const [name, records] of Object.entries(backup.records))
-      await database.table(name).bulkPut(records);
+  await database.transaction("rw", tables, async () => {
+    const available = backup.records as Record<string, unknown[] | undefined>;
+    for (const name of tables) {
+      const values = available[name] ?? [];
+      if (!values.length) continue;
+      await database.table(name).bulkPut(values);
+      restored += values.length;
+    }
   });
-  return Object.values(backup.records).reduce(
-    (total, records) => total + records.length,
-    0,
-  );
+  return restored;
 }
