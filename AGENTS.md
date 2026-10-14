@@ -37,3 +37,12 @@ History contains only `init project`; no convention exists. Use imperative subje
 ## Source & Configuration Safeguards
 
 Preserve canonical IDs, section order, printed pinyin, nulls, and partial coverage. Handle transcription corrections separately; never invent missing content. Keep corpus files outside `public/` and learner records in IndexedDB. Configure private mounts through `.env.local` using `.env.example`. Public hosting requires publishing-rights confirmation and access control.
+
+## UI Design Guidelines
+
+- Read `DESIGN.md` before making UI changes.
+- Follow the established design tokens, typography, spacing, colors, and component patterns.
+- For minor UI adjustments, modify the relevant components directly.
+- Invoke Impeccable skills for broader design reviews, refinements, or when explicitly requested.
+- Do not modify `DESIGN.md` unless the design system itself is intentionally changed through explicit user instructions or through Impeccable commands.
+- Preserve existing responsive behavior and accessibility.
