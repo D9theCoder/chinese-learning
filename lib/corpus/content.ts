@@ -16,6 +16,14 @@ export function records(value: unknown): SourceObject[] {
 export function text(value: unknown): string | undefined {
   return typeof value === "string" && value.length > 0 ? value : undefined;
 }
+export function normalizePinyin(value: string) {
+  return value
+    .toLocaleLowerCase()
+    .replace(/v/gu, "ü")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, (mark) => (mark === "\u0308" ? mark : ""))
+    .normalize("NFC");
+}
 export function strings(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((entry): entry is string => typeof entry === "string")

@@ -57,7 +57,7 @@ async function drawCharacter(
   await cdp.detach();
 }
 
-test("select menus preserve preferences, search type, character context, and section navigation", async ({
+test("select menus and search tabs preserve preferences, character context, and section navigation", async ({
   page,
   browser,
   baseURL,
@@ -82,22 +82,77 @@ test("select menus preserve preferences, search type, character context, and sec
   await expect(size).toHaveText("Larger");
 
   await page.goto("/vocabulary");
-  const kind = page.getByRole("combobox", { name: "Search in" });
-  await kind.click();
-  await page.getByRole("option", { name: "Grammar", exact: true }).click();
-  await expect(kind).toHaveText("Grammar");
-  const response = page.waitForResponse((value) =>
-    value.url().includes("/api/corpus/search?kind=grammar&"));
+  const kind = page.getByRole("tablist", { name: "Search in" });
+  const language = page.getByRole("tablist", { name: "Search language" });
+  await language.getByRole("tab", { name: "Pinyin", exact: true }).click();
+  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
+  const pinyinResponse = page.waitForResponse((value) =>
+    value.url().includes(
+      "/api/corpus/search?kind=vocabulary&language=pinyin&",
+    ),
+  );
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await response).ok()).toBe(true);
+  expect((await pinyinResponse).ok()).toBe(true);
+  await expect(
+    page.getByRole("button", { name: "Explore 学习", exact: true }),
+  ).toBeVisible();
+  await language.getByRole("tab", { name: "Hanzi", exact: true }).click();
+  await page.getByRole("textbox", { name: "Search term" }).fill("学习");
+  const hanziResponse = page.waitForResponse((value) =>
+    value.url().includes(
+      "/api/corpus/search?kind=vocabulary&language=hanzi&",
+    ),
+  );
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await hanziResponse).ok()).toBe(true);
+  await expect(
+    page.getByRole("button", { name: "Explore 学习", exact: true }),
+  ).toBeVisible();
+
+  await language.getByRole("tab", { name: "English", exact: true }).click();
+  await page.getByRole("textbox", { name: "Search term" }).fill("study");
+  const englishResponse = page.waitForResponse((value) =>
+    value.url().includes(
+      "/api/corpus/search?kind=vocabulary&language=english&",
+    ),
+  );
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await englishResponse).ok()).toBe(true);
+  await expect(
+    page.getByRole("button", { name: "Explore 学习", exact: true }),
+  ).toBeVisible();
+
+
+  await kind.getByRole("tab", { name: "Grammar", exact: true }).click();
+  await language.getByRole("tab", { name: "All", exact: true }).click();
+  const grammarResponse = page.waitForResponse((value) =>
+    value.url().includes(
+      "/api/corpus/search?kind=grammar&language=all&",
+    ),
+  );
+  await page.getByRole("textbox", { name: "Search term" }).fill("S+V+O");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await grammarResponse).ok()).toBe(true);
   await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
-  await kind.click();
-  await page.getByRole("option", { name: "Sentences", exact: true }).click();
+
+  await kind.getByRole("tab", { name: "Sentences", exact: true }).click();
   await expect(page.getByText("Up to 30 matching source records.")).toHaveCount(0);
-  await kind.click();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("listbox")).toHaveCount(0);
-  await expect(kind).toBeFocused();
+
+  await language.getByRole("tab", { name: "English", exact: true }).click();
+  const sentenceResponse = page.waitForResponse((value) =>
+    value.url().includes(
+      "/api/corpus/search?kind=sentences&language=english&",
+    ),
+  );
+  await page.getByRole("textbox", { name: "Search term" }).fill("Class begins");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  expect((await sentenceResponse).ok()).toBe(true);
+  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
+  await kind.getByRole("tab", { name: "Sentences", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    kind.getByRole("tab", { name: "Vocabulary", exact: true }),
+  ).toBeFocused();
 
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   const character = page.getByRole("combobox", { name: "Choose a source character" });

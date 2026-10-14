@@ -63,13 +63,18 @@ before a transaction; matching record IDs are replaced only after confirmation.
 | `/api/corpus/sections/dc2-ec1-l04-s03` | Canonical section lookup |
 | `/api/corpus/items/dc2-ec1-l04-v010` | Canonical item lookup |
 | `/api/corpus/exercises/dc2-ec1-l04-ex02` | Comprehensive or nested exercise |
-| `/api/corpus/search?kind=vocabulary&q=学习&lesson=4&limit=30` | Bounded source search |
+| `/api/corpus/search?kind=vocabulary&language=all&q=学习&lesson=4&limit=30` | Bounded source search |
 
-Search also supports `grammar` and `sentences`. Envelopes carry schema version,
-coverage, a source-wide SHA-256 revision, and a separate payload hash. Private
-APIs are not service-worker cached. Explicit downloads use validated IndexedDB
-payloads. Source revisions are immutable for a server process: restart after an
-intentional canonical change. Existing downloads prompt before replacement.
+Search also supports `grammar` and `sentences`. The search page uses tabs for
+source type and language: Hanzi, Pinyin, English, or All. Pinyin searches ignore
+tone marks and accept `v` for `ü`, so `xuexi` and `lvshi` match printed
+`xuéxí` and `lǜshī`.
+
+Envelopes carry schema version, coverage, a source-wide SHA-256 revision, and a
+separate payload hash. Private APIs are not service-worker cached. Explicit
+downloads use validated IndexedDB payloads. Source revisions are immutable for a
+server process: restart after an intentional canonical change. Existing
+downloads prompt before replacement.
 
 See [corpus reconciliation](docs/corpus-reconciliation.md) for source counts,
 missing exercise IDs, and defects preserved for separate review. Structural

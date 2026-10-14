@@ -73,6 +73,69 @@ describe("canonical corpus integration", () => {
       id: "dc2-ec1-l04-v003",
       pinyin: "xuéxí",
     });
+    expect(
+      (await repository.search("vocabulary", "xuexi")).some(
+        (entry) => entry.id === "dc2-ec1-l04-v003",
+      ),
+    ).toBe(true);
+    expect(
+      (await repository.search("vocabulary", "lvshi")).some(
+        (entry) => entry.hanzi === "律师",
+      ),
+    ).toBe(true);
+    expect(
+      (
+        await repository.search(
+          "vocabulary",
+          "xuexi",
+          undefined,
+          30,
+          "pinyin",
+        )
+      ).some((entry) => entry.id === "dc2-ec1-l04-v003"),
+    ).toBe(true);
+    expect(
+      await repository.search("vocabulary", "xuexi", undefined, 30, "hanzi"),
+    ).toHaveLength(0);
+    expect(
+      await repository.search("vocabulary", "xuexi", undefined, 30, "english"),
+    ).toHaveLength(0);
+    expect(
+      (
+        await repository.search(
+          "vocabulary",
+          "study",
+          undefined,
+          30,
+          "english",
+        )
+      ).some((entry) => entry.id === "dc2-ec1-l04-v003"),
+    ).toBe(true);
+    expect(
+      (
+        await repository.search(
+          "sentences",
+          "Class begins",
+          undefined,
+          30,
+          "english",
+        )
+      ).some((entry) => entry.id === "dc2-ec1-l01-exp01"),
+    ).toBe(true);
+    expect(
+      (
+        await repository.search(
+          "grammar",
+          "nin hao",
+          undefined,
+          30,
+          "pinyin",
+        )
+      ).some((entry) => entry.id === "dc2-ec1-l01-g01"),
+    ).toBe(true);
+    expect(
+      await repository.search("grammar", "nin hao", undefined, 30, "english"),
+    ).toHaveLength(0);
     expect(await repository.lookupVocabulary("学", 4)).toHaveLength(0);
     const grammar = await repository.searchGrammar("S+V+O");
     expect(grammar.some((entry) => entry.id === "dc2-ec1-l04-g01")).toBe(true);
@@ -137,8 +200,16 @@ describe("bounded input and Unicode", () => {
     "limit=100",
     "limit=0",
     "kind=unknown",
+    "language=unknown",
     "lesson=../../4",
   ])("rejects malformed search %s", (query) => {
     expect(() => parseSearchParams(new URLSearchParams(query))).toThrow();
+  });
+  it("defaults the search language to all and accepts each language filter", () => {
+    expect(parseSearchParams(new URLSearchParams()).language).toBe("all");
+    for (const language of ["hanzi", "pinyin", "english", "all"])
+      expect(
+        parseSearchParams(new URLSearchParams(`language=${language}`)).language,
+      ).toBe(language);
   });
 });

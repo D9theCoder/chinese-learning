@@ -279,6 +279,9 @@ implementation.
   Use the official `Select` for selection menus, as requested by the owner on
   2026-10-14. Preserve visible labels, keyboard operation, focus restoration,
   touch-sized options, and bounded scrolling menus on phones.
+  Use shadcn `Tabs` for compact in-page scopes such as the vocabulary source
+  search's type and language filters. Keep visible labels, keyboard operation,
+  and touch-sized triggers.
 - Route both buttons and links styled as actions through the shared `Button`
   component and its variants. Consolidate manually assembled `.button-*` usage
   during the remediation pass.
@@ -296,6 +299,7 @@ implementation.
 |---|---|---|
 | Buttons and action links | `Button` and common variants | Consistent size, spacing, focus, disabled and loading states |
 | Form controls | `Input`, `Textarea`, `Checkbox`, `Select`, `Field`, `Label` | Consistent labels, descriptions, validation and keyboard behavior |
+| Search scope filters | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Compact, mutually exclusive in-page search scopes with accessible panels |
 | Informational and failure notices | `Alert` with explicit variants | Consistent severity, recovery guidance and status announcements |
 | Vocabulary overlay | Shared `Dialog` / `Sheet` composition | Consistent overlay, title, description, close control and focus restoration |
 | Panels and informational tags | `Card`, `Badge`, `Separator` | Flat surfaces, meaningful status labels and predictable spacing |

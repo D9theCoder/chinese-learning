@@ -713,6 +713,17 @@ p {
 .search-form [data-slot="input"] {
   min-width: 0;
 }
+.search-tabs-list {
+  height: 48px;
+}
+.search-tabs-list [data-slot="tabs-trigger"] {
+  min-height: 44px;
+  box-shadow: none;
+}
+.search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--accent);
+  color: var(--primary);
+}
 .reader {
   max-width: 900px;
 }

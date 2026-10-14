@@ -6,7 +6,7 @@ import type { BookMetadata } from "./book.generated";
 import type { LessonCorpus, Section } from "./lesson.generated";
 import type { AppendixRecord } from "./appendix.generated";
 import { createValidator } from "./schema-validation";
-import { findRecord, object, records, text } from "./content";
+import { findRecord, normalizePinyin, object, records, text } from "./content";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
 
 export type LessonSummary = Pick<
@@ -18,10 +18,39 @@ export type LessonSummary = Pick<
   verificationStatuses: string[];
 };
 export type IndexKind = "vocabulary" | "grammar" | "sentences";
+export type SearchLanguage = "hanzi" | "pinyin" | "english" | "all";
 export type IndexEntry = Record<string, unknown> & {
   id: string;
   lesson_number: number;
   section_id: string;
+};
+const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
+  vocabulary: {
+    all: ["hanzi", "pinyin", "definitions"],
+    hanzi: ["hanzi"],
+    pinyin: ["pinyin"],
+    english: ["definitions.en"],
+  },
+  grammar: {
+    all: [
+      "topic_zh",
+      "topic_en",
+      "explanation_zh",
+      "explanation_en",
+      "examples.hanzi",
+      "examples.pinyin",
+      "examples.translation",
+    ],
+    hanzi: ["topic_zh", "explanation_zh", "examples.hanzi"],
+    pinyin: ["topic_en", "examples.pinyin"],
+    english: ["topic_en", "explanation_en", "examples.translation"],
+  },
+  sentences: {
+    all: ["hanzi", "speaker", "pinyin", "translation"],
+    hanzi: ["hanzi", "speaker"],
+    pinyin: ["pinyin"],
+    english: ["translation"],
+  },
 };
 
 export async function createRepository(
@@ -185,25 +214,48 @@ export async function createRepository(
     query: string,
     lessonNumber?: number,
     limit = 30,
+    language: SearchLanguage = "all",
   ) {
     const normalized = query.normalize("NFC").toLocaleLowerCase();
-    const fields =
-      kind === "vocabulary"
-        ? ["hanzi", "pinyin", "definitions"]
-        : kind === "grammar"
-          ? ["topic_zh", "topic_en", "explanation_zh", "explanation_en"]
-          : ["hanzi", "pinyin"];
+    const normalizedPinyin = normalizePinyin(query);
+    const fields = SEARCH_FIELDS[kind][language];
     const results = (await index(kind))
       .filter(
         (entry) =>
           (lessonNumber === undefined ||
             entry.lesson_number === lessonNumber) &&
           fields.some((field) => {
-            const value =
-              typeof entry[field] === "object"
-                ? Object.values(object(entry[field])).join(" ")
-                : (text(entry[field]) ?? "");
-            return value.toLocaleLowerCase().includes(normalized);
+            const values = field.startsWith("examples.")
+              ? records(entry.examples).map((example) =>
+                  text(example[field.slice("examples.".length)]),
+                )
+              : field === "definitions.en"
+                ? [text(object(entry.definitions).en)]
+                : field === "definitions"
+                  ? Object.values(object(entry.definitions)).map((value) =>
+                      text(value),
+                    )
+                  : [text(entry[field])];
+            return values.some((value) => {
+              if (value === undefined) return false;
+              const pinyinField =
+                field === "pinyin" ||
+                field === "examples.pinyin" ||
+                (field === "topic_en" &&
+                  /[\u0300\u0301\u0304\u030c]/u.test(
+                    value.normalize("NFD"),
+                  ));
+              if (
+                (language === "pinyin" && !pinyinField) ||
+                (language === "english" && pinyinField)
+              )
+                return false;
+              return (
+                value.toLocaleLowerCase().includes(normalized) ||
+                (pinyinField &&
+                  normalizePinyin(value).includes(normalizedPinyin))
+              );
+            });
           }),
       )
       .sort(

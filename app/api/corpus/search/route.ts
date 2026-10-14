@@ -22,11 +22,13 @@ export async function GET(request: Request) {
       params.query,
       params.lessonNumber,
       params.limit,
+      params.language,
     );
     return NextResponse.json(
       await repository.envelope(results, {
         kind: params.kind,
         returned: results.length,
+        language: params.language,
         limit: params.limit,
       }),
       { headers: privateHeaders },
