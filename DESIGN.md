@@ -243,10 +243,10 @@ Observed exceptions are part of the implementation: the outlined brand mark is s
 
 ### Required component foundation
 
-Owner-approved implementation policy, added on 2026-10-14. This section defines
-the required direction for future UI work and the current critique remediation.
-The measurements elsewhere in this document describe the inspected implementation;
-the component and icon migrations below are pending.
+Owner-approved implementation policy, added on 2026-10-14. This section records
+the adopted component foundation and requirements for future UI work. Historical
+measurements elsewhere retain the context of the critique that informed the
+implementation.
 
 - Use shadcn/ui as the default foundation for standard controls and surfaces.
   Own and customize its source in `components/ui/`, and import these shared
@@ -284,11 +284,10 @@ visual priority and explain them through recall; reserve primary emphasis for
 the current task's action. Render failures through the shared error variant.
 
 Adopting shadcn does not resolve layout or information hierarchy automatically.
-The same implementation pass must fix tablet overflow, phone writing layout,
+The 2026-10-14 remediation addressed tablet overflow, phone writing layout,
 metadata clutter, navigation location feedback, color semantics, and the smaller
-consistency findings recorded in the current critique. Start with theme tokens,
-icons, buttons, fields and alerts, then consolidate overlays and surfaces, and
-finish with the feature layout and interaction corrections.
+consistency findings recorded in the critique. Apply the same care to future
+layout and interaction work.
 
 ### Required iconography
 
