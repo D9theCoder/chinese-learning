@@ -10,6 +10,10 @@ for completed work and remaining release checks.
 [DESIGN.md](DESIGN.md) and `.impeccable/design.json` record the built visual system;
 the [review record](docs/design-review.md) preserves its finish verdict.
 
+For contributions, read [AGENTS.md](AGENTS.md) and the
+[commit-message convention](docs/commit-conventions.md). An optional editor
+template is available in [.gitmessage](.gitmessage).
+
 ## Run locally
 
 Requires Node.js **22.12 or newer**, Python 3, and Python `jsonschema`.
