@@ -119,9 +119,21 @@ libraries are absent. See [mobile acceptance](docs/mobile-acceptance.md).
 
 ## Private use
 
-Development and production commands bind to loopback, and private corpus routes reject
-non-loopback hosts. Textbook publishing rights are unverified. Remote hosting needs
-rights confirmation and authentication; this setup does not deploy or configure them.
+Local development and production commands bind to loopback. Remote corpus access
+is blocked by default. The owner confirmed authorization for private hosting on
+2026-10-15; public textbook distribution remains outside that authorization.
+The `chinese-learning` Vercel project uses Vercel Authentication for all deployments.
+Previews opt in with `CHINESE_VERCEL_PROTECTED_PREVIEW=1`. Production uses
+`CHINESE_VERCEL_PROTECTED_PRODUCTION=1` and the explicitly configured hostname
+`CHINESE_VERCEL_PRODUCTION_HOST=chinese.kevinpurnomo.my.id`. The app also checks
+Vercel's runtime, environment, and deployment hostname. Keep Deployment Protection
+enabled: these flags rely on Vercel Authentication and do not authenticate requests
+themselves.
+
+`vercel.json` installs the Python corpus validator at build time. Server traces
+include the private corpus and Express catalog inputs for page and API functions;
+these files remain outside `public/`. Deployment uploads exclude environment files
+and local tool configuration. See [private Vercel hosting](docs/vercel-deployment.md).
 The runtime dependency audit is clean; five development-tool findings remain documented
 in [implementation status](docs/implementation-status.md#dependency-audit).
 

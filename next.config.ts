@@ -42,12 +42,13 @@ const config: NextConfig = {
     optimizePackageImports: ["radix-ui"],
   },
   outputFileTracingIncludes: {
-    "/api/corpus/**/*": [
+    "/*": [
       "./manifest.json",
       "./books/**/*",
       "./schemas/*.json",
       "./generated/*.json",
       "./lib/express/curation/*.json",
+      "./lib/learning/translations.ts",
       "./lib/learning/translations/*.ts",
       "./scripts/build_express_catalog.py",
     ],

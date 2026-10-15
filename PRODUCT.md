@@ -12,7 +12,9 @@ Next.js App Router, React, strict TypeScript, Tailwind CSS and shadcn/ui, as
 specified in `nextjs_chinese_learning_app_handoff.md`. Dexie provides local
 IndexedDB storage; Hanzi Writer supplies writing interaction; Serwist supplies
 the PWA integration with explicit webpack builds. Optional review uses ts-fsrs.
-Local/private hosting is the current target. No backend database or cloud sync.
+Local/private hosting is the current target, including Vercel previews and
+Production at `chinese.kevinpurnomo.my.id`, protected by Vercel Authentication.
+No backend database or cloud sync.
 
 ### UI implementation policy
 
@@ -111,8 +113,9 @@ independent exports are the backup mechanism.
   pinyin, definitions, part of speech, and measure words) into one result with
   links to each original occurrence. Different senses remain distinct. Canonical
   records and chapter lists retain their original IDs and source order.
-- Textbook publishing rights remain unverified. Public deployment is excluded
-  until rights and suitable access control are resolved.
+- The owner confirmed authorization for private textbook hosting on 2026-10-15.
+  Vercel previews and Production require Vercel Authentication; public textbook
+  distribution remains excluded.
 
 ## Evidence on Hand
 

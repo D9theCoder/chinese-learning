@@ -1,7 +1,8 @@
 # Implementation status
 
-Updated 2026-10-14. The local learning prototype is implemented. Public deployment
-and physical mobile release acceptance remain outside the completed work.
+Updated 2026-10-15. The learning prototype is implemented. Private Vercel preview
+and Production hosting are configured; public distribution and physical mobile
+release acceptance remain outside the completed work.
 
 ## Implemented
 
@@ -166,7 +167,11 @@ patched tooling is available. `npm audit --omit=dev` reports zero findings.
 
 ## Privacy and source boundary
 
-The server binds to 127.0.0.1 and corpus routes reject non-loopback hosts. No
-remote authentication or deployment is configured. Source publishing rights are
-unverified. Source-wide revisions are retained for a process lifetime; restart
-on intentional corpus changes. No source anomalies were silently corrected.
+Local servers bind to 127.0.0.1. The owner confirmed authorization for private
+hosting on 2026-10-15. The Vercel project requires Vercel Authentication for all
+deployments. Explicitly enabled previews accept their Vercel deployment
+hostnames. Production has a separate opt-in and custom hostname allowlist for
+`chinese.kevinpurnomo.my.id`; other remote corpus access remains blocked. Public textbook
+distribution is outside the authorization. See [private Vercel hosting](vercel-deployment.md).
+Source-wide revisions are retained for a process lifetime; restart on intentional
+corpus changes. No source anomalies were silently corrected.
