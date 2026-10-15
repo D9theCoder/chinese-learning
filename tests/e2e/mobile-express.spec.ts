@@ -38,6 +38,7 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect(page.getByRole("heading", { name: "Chapter 4", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Device pronunciation: 学习", exact: true })).toBeVisible();
+  await page.getByText("Find and filter").click();
   await page.getByRole("textbox", { name: "Find in this chapter" }).fill("no-such-source-word");
   await page.getByRole("button", { name: "Search this collection" }).click();
   await expect(page.getByRole("heading", { name: "No matching entries" })).toBeVisible();
@@ -47,6 +48,7 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeFocused();
+  // The disclosure stays open when query state changes and the sheet closes.
   await page.getByRole("textbox", { name: "Find in this chapter" }).fill("xuexi");
   await page.getByRole("button", { name: "Search this collection" }).click();
   await expect(page).toHaveURL(/q=xuexi/);

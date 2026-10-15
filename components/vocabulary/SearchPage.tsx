@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type {
   IndexKind,
   SearchLanguage,
@@ -18,6 +19,7 @@ import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useScrollMemory } from "@/components/express/use-scroll-memory";
 
 /** Result groups, in the order an all-source search presents them. */
 const RESULT_GROUPS: ReadonlyArray<{ kind: IndexKind; label: string }> = [
@@ -37,63 +39,115 @@ const LANGUAGES: ReadonlyArray<{ value: SearchLanguage; label: string }> = [
 ];
 
 export function SearchPage() {
-  const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<SearchScope>("all");
-  const [language, setLanguage] = useState<SearchLanguage>("all");
-  const [results, setResults] = useState<SourceObject[]>([]);
-  const [revision, setRevision] = useState("");
-  const [message, setMessage] = useState("");
-  const [tone, setTone] = useState<"info" | "warning" | "error">("info");
-  const [busy, setBusy] = useState(false);
-  const abort = useRef<AbortController | null>(null);
-  useEffect(() => () => abort.current?.abort(), []);
-  function clearSearchResults() {
-    abort.current?.abort();
-    abort.current = null;
-    setResults([]);
-    setMessage("");
-    setBusy(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  // The submitted term, scope, language, and selected entry live in the URL, so
+  // reload, Back/Forward, and the return from writing restore the same search.
+  const submitted = params.has("q");
+  const term = params.get("q") ?? "";
+  const kind = SCOPES.find((scope) => scope.value === params.get("kind"))?.value ?? "all";
+  const language = LANGUAGES.find((option) => option.value === params.get("language"))?.value ?? "all";
+  const selectedId = params.get("item");
+  const currentRoute = params.toString() ? `${pathname}?${params}` : pathname;
+  const [draft, setDraft] = useState(term);
+  const [draftSource, setDraftSource] = useState(term);
+  const [attempt, setAttempt] = useState(0);
+  // Each response is stored under the request that produced it. Loading and
+  // visible results are derived from whether that key is the current request,
+  // so a stale or aborted response never appears for a different search.
+  const requestKey = submitted ? `${kind}|${language}|${term}|${attempt}` : "";
+  const [settled, setSettled] = useState<{
+    key: string;
+    results: SourceObject[];
+    revision: string;
+    message: string;
+    tone: "info" | "warning" | "error";
+  } | null>(null);
+  if (draftSource !== term) {
+    setDraftSource(term);
+    setDraft(term);
   }
-  async function search(event?: React.FormEvent) {
-    event?.preventDefault();
-    abort.current?.abort();
+  const current = settled?.key === requestKey ? settled : null;
+  const busy = submitted && current === null;
+  const results = current?.results ?? [];
+  const revision = current?.revision ?? "";
+  const message = current?.message ?? "";
+  const tone = current?.tone ?? "info";
+  useEffect(() => {
+    if (!submitted) return;
     const controller = new AbortController();
-    abort.current = controller;
-    setBusy(true);
-    setMessage("");
-    setResults([]);
-    setTone("info");
-    try {
-      const params = new URLSearchParams({
-        kind,
-        language,
-        q: query,
-        limit: "30",
-      });
-      const response = await fetch(`/api/corpus/search?${params}`, {
-        signal: controller.signal,
-      });
-      if (!response.ok) throw new Error("Search is unavailable");
-      const value = object(await response.json());
-      if (abort.current !== controller) return;
-      setResults(records(value.data));
-      setRevision(text(value.corpus_revision) ?? "");
-      setMessage(
-        records(value.data).length
-          ? "Up to 30 matching source records."
-          : "No source matches. Try another spelling or term.",
-      );
-    } catch {
-      if (controller.signal.aborted) return;
-      if (abort.current === controller) {
-        setRevision("");
-        setMessage("Search needs a connection. Reconnect and try again.");
-        setTone("error");
+    const query = new URLSearchParams({ kind, language, q: term, limit: "30" });
+    async function load() {
+      try {
+        const response = await fetch(`/api/corpus/search?${query}`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Search is unavailable");
+        const value = object(await response.json());
+        if (controller.signal.aborted) return;
+        const data = records(value.data);
+        setSettled({
+          key: requestKey,
+          results: data,
+          revision: text(value.corpus_revision) ?? "",
+          message: data.length
+            ? "Up to 30 matching source records."
+            : "No source matches. Try another spelling or term.",
+          tone: "info",
+        });
+      } catch {
+        if (controller.signal.aborted) return;
+        setSettled({
+          key: requestKey,
+          results: [],
+          revision: "",
+          message: "Search needs a connection. Reconnect and try again.",
+          tone: "error",
+        });
       }
-    } finally {
-      if (abort.current === controller) setBusy(false);
     }
+    void load();
+    return () => controller.abort();
+  }, [submitted, requestKey, kind, language, term]);
+  // Restores list position once the matching results are ready. The key
+  // includes the search, so a new search starts at its own results.
+  useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
+  function navigate(next: URLSearchParams) {
+    router.replace(`${pathname}?${next}`, { scroll: false });
   }
+  function chooseScope(key: "kind" | "language", value: string) {
+    const next = new URLSearchParams(params);
+    next.set(key, value);
+    next.delete("item");
+    navigate(next);
+  }
+  function selectEntry(id: string | null) {
+    const next = new URLSearchParams(params);
+    if (id) {
+      next.set("item", id);
+    } else {
+      next.delete("item");
+    }
+    navigate(next);
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const next = new URLSearchParams(params);
+    next.set("q", draft);
+    next.delete("item");
+    router.push(`${pathname}?${next}`, { scroll: false });
+    setAttempt((count) => count + 1);
+  }
+  const selectionUnavailable =
+    Boolean(selectedId) &&
+    !busy &&
+    tone !== "error" &&
+    (kind === "all" || kind === "vocabulary") &&
+    !results.some(
+      (entry) =>
+        String(entry.id) === selectedId && text(entry.index_type) === "vocabulary",
+    );
   const sourceResult = (entry: SourceObject) => (
     <section className="lesson-section" key={String(entry.id)}>
       <Card className="reading-card">
@@ -121,10 +175,7 @@ export function SearchPage() {
       </div>
       <Tabs
         value={kind}
-        onValueChange={(value) => {
-          clearSearchResults();
-          setKind(value as SearchScope);
-        }}
+        onValueChange={(value) => chooseScope("kind", value)}
         className="search-scope"
       >
         <TabsContent value={kind} className="search-scope-panel">
@@ -145,10 +196,7 @@ export function SearchPage() {
           </FieldSet>
           <Tabs
             value={language}
-            onValueChange={(value) => {
-              clearSearchResults();
-              setLanguage(value as SearchLanguage);
-            }}
+            onValueChange={(value) => chooseScope("language", value)}
             className="search-scope search-scope-language"
           >
             <FieldSet className="field search-scope-field">
@@ -167,24 +215,38 @@ export function SearchPage() {
               </TabsList>
             </FieldSet>
             <TabsContent value={language} className="search-results">
-              <form onSubmit={(event) => void search(event)}>
+              <form onSubmit={submit}>
                 <Field label="Search term" htmlFor="search-query">
                   <div className="search-form">
                     <Input
                       id="search-query"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
+                      value={draft}
+                      onChange={(event) => setDraft(event.target.value)}
                       maxLength={100}
                       placeholder="Enter a term"
                     />
                     <Button disabled={busy} type="submit">
                       <Icon name="search" size={18} />
-                      {busy ? "Searching…" : "Search"}
+                      {busy ? "Searching..." : "Search"}
                     </Button>
                   </div>
                 </Field>
               </form>
-              {message ? <Alert variant={tone}>{message}</Alert> : null}
+              {message ? (
+                <Alert variant={tone}>
+                  {message}
+                  {tone === "error" ? (
+                    <Button variant="secondary" onClick={() => setAttempt((count) => count + 1)}>
+                      Try again
+                    </Button>
+                  ) : null}
+                </Alert>
+              ) : null}
+              {selectionUnavailable ? (
+                <Alert variant="warning">
+                  That vocabulary entry is not in these results. Search again or choose another entry.
+                </Alert>
+              ) : null}
               {busy ? (
                 <div role="status" aria-label="Searching the source">
                   <Skeleton />
@@ -212,6 +274,9 @@ export function SearchPage() {
                           <VocabularyList
                             entries={entries}
                             revision={revision}
+                            returnTo={currentRoute}
+                            selectedId={selectedId}
+                            onSelectedChange={selectEntry}
                           />
                         ) : (
                           entries.map(sourceResult)
@@ -223,6 +288,9 @@ export function SearchPage() {
                     <VocabularyList
                       entries={results}
                       revision={revision}
+                      returnTo={currentRoute}
+                      selectedId={selectedId}
+                      onSelectedChange={selectEntry}
                     />
                   ) : (
                     results.map(sourceResult)

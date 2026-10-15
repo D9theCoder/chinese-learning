@@ -78,22 +78,23 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   const lesson = await context.newPage();
   await lesson.goto("/lessons/1");
   const lessonWord = lesson.getByRole("button", { name: "Explore 你", exact: true });
-  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "neutral");
+  await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-state", "neutral");
   await page.getByRole("button", { name: "Practice writing", exact: true }).click();
   await draw(page, context, "你", true);
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "practiced");
-  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "practiced");
+  await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-state", "practiced");
   await page.getByRole("button", { name: "Restart practice", exact: true }).click();
   await draw(page, context, "你");
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "perfect");
-  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "perfect");
+  await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-state", "perfect");
   // An interrupted repeat must not erase the last finished attempt.
   await page.getByRole("button", { name: "Restart practice", exact: true }).click();
   await page.goto("/express/words/dc2-ec1/1");
   const word = page.getByRole("button", { name: "Explore 你", exact: true });
-  await expect(word.locator(".writing-status")).toHaveAttribute("data-state", "perfect");
+  await expect(word.locator(".writing-cue")).toHaveAttribute("data-state", "perfect");
   await page.getByRole("button", { name: "Flag 你", exact: true }).click();
-  await page.getByRole("checkbox", { name: "Flagged only" }).check();
+  await page.getByText("Find and filter").click();
+  await page.getByRole("checkbox", { name: "Flagged only" }).click();
   await expect(page.locator(".vocab-row")).toHaveCount(1);
   await page.reload();
   await expect(page.getByRole("button", { name: "Unflag 你", exact: true })).toHaveAttribute("aria-pressed", "true");

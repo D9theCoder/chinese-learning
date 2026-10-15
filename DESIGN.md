@@ -221,7 +221,7 @@ Focus blue identifies keyboard focus. Warning gold and destructive red appear wi
 
 The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 120px), leaving room for fixed bottom navigation. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains.
 
-At (760px), navigation becomes a left rail of (205px); main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
+At (760px), navigation becomes a left rail of (205px) that stays available while content scrolls: it is sticky at the viewport top with a (100dvh) height bound and its own overflow scroll, so every destination stays reachable at short window heights. Main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
 
 Panels use (24px) internal padding and (26px) bottom spacing. Source sections use (28px 24px), becoming (32px) at tablet widths and (24px 18px) on narrow phones. At (1040px), chapter-reader sections use (24px 28px), a (16px) section gap, and tighter bilingual heading and footer spacing. Current-lesson panels use (28px), becoming (36px) on desktop and (25px 22px) on narrow phones. Numeric spacing keys in frontmatter name observed repeated CSS values; the code does not expose a spacing-variable scale.
 
@@ -410,14 +410,19 @@ stop, at the existing shared stroke and control sizes.
 
 Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. The sheet keeps the large Chinese title and quiet pinyin together, offers individual character links, and exposes source details. Writing retains the source word and printed pinyin when resolved, then presents one character selector and the primary writing action. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
 
+Reading-list rows carry writing status as a compact cue inside the meaning cell: an icon with hidden text when neutral, icon plus text when finished, so lists stay dense and finished work stays distinguishable without color alone. The full badge remains in the sheet, the picker, and practice summaries, and the explanatory key is a labeled disclosure (inside Find and filter on Express word lists). Character-practice links carry a validated same-origin return destination, and writing shows a contextual Back action built from it; the source search keeps its submitted term, scopes, and selected entry in the URL so Back, reload, and the practice return restore the study context.
+
 ### Saved study status and flags
 
 Success green (`success-background` / `success-text`) identifies studied reading
 sections and finished writing with no mistakes. Warning gold identifies finished
 writing with one or more mistakes. Soft green neutrals identify unfinished work.
-The restore flow previews filename, export time, schema version, and per-store
-additions/replacements before its confirmation is enabled. A changed local
-overlap re-opens the preview for fresh confirmation.
+Review presents loading, storage failure, no enrollment, cards due, and caught-up
+as distinct states; caught-up names the next scheduled review, and enrollment
+guidance appears only when nothing is enrolled. The restore flow previews
+filename, export time, schema version, and per-store additions/replacements
+before its confirmation is enabled, and a changed local overlap re-opens the
+preview for fresh confirmation.
 These status colors use explicit words and icons; mint continues to identify
 selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.
@@ -471,14 +476,18 @@ grammar/sentence reading and lesson sections retain explicit studied controls.
   The title **40 essential sentences** requires 40 validated distinct selections;
   partial collections use their actual count and explicit draft status.
 - **Pronunciation:** compose `Button` with a labeled Lucide sound icon. A screen
-  note says **Device pronunciation**, with an explanation of synthesized audio.
+  note says **Device pronunciation** with a short availability status; the
+  explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
+  live in a labeled disclosure, while failures keep announcing outside it. The disclosure remains available when a voice is ready.
   Allow one active item, show a stop control while speaking, and announce failure
-  without moving focus. Use visible **Pronunciation unavailable** text when a
-  compatible voice is absent. Never autoplay on page, row, or category entry.
+  without moving focus. Never autoplay on page, row, or category entry.
 - **Feedback:** shared `Skeleton`, `Empty`, and error `Alert` distinguish loading,
   no matching results, uncovered material, and source-access failure. Missing
   pinyin says **Pinyin not supplied**; missing English says **Meaning not
   supplied**. Place connection and retry guidance near the affected list.
+  Material search, chapter, and flag controls sit behind a labeled disclosure
+  whose summary names the active query and filter state; opening it never resets
+  the learner's input.
 - **Accessibility:** retain 44px controls, language attributes, visible labels,
   keyboard focus and sheet focus restoration. Meanings and text-size preferences
   apply to the new learning entries. Do not require audio, color recognition,

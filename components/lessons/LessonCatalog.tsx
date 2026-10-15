@@ -10,10 +10,8 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 export function LessonCatalog({
   lessons,
-  limit,
 }: {
   lessons: LessonSummary[];
-  limit?: number;
 }) {
   const lessonProgress = useLiveQuery(() => db.lessonProgress.toArray(), []);
   const {
@@ -27,8 +25,6 @@ export function LessonCatalog({
   );
   const marksLoadingState = lessonProgress === undefined || marksLoading;
   const marksUnavailable = marksLoadingState || Boolean(marksError);
-  const visibleLessons = limit ? lessons.slice(0, limit) : lessons;
-
   return (
     <div aria-busy={marksLoadingState}>
       {marksError ? (
@@ -48,7 +44,7 @@ export function LessonCatalog({
           Loading saved study marks…
         </p>
       ) : null}
-      {visibleLessons.map((lesson) => {
+      {lessons.map((lesson) => {
         const sectionPrefix = `${lesson.id}-s`;
         const studiedCount =
           progressByLesson

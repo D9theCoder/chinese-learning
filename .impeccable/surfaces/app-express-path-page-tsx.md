@@ -22,3 +22,13 @@ FORM: Brief-pinned extension of Bilingual exhibition labels, existing seed 408ac
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 Confirmed: proposed Home, Read, Express, Write, Review navigation. Source search remains in Express and on the secondary desktop rail. Canonical records, local progress and review enrollment stay separate. Existing English aids remain attributed. HSK alignment unverified; configured later levels Upcoming. No deployment or commit requested. Physical-device speech validation remains outside browser emulation evidence.
+
+## Remediation contract — 2026-10-15
+
+Chapter discovery includes a manifest-derived jump selector. The HSK hub opens
+its only published level directly when configuration permits; All HSK levels
+retains Upcoming entries. Material pages keep a compact heading and labeled
+Find and filter disclosure, retaining query and flag state in the URL. The word
+writing-status key lives inside those tools; pronunciation keeps a visible
+availability label and a disclosure with synthesis limitations and setup.
+Practice links retain the originating collection and its filters.

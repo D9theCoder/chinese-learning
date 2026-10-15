@@ -50,12 +50,14 @@ export function SourceContent({
   compact = false,
   translations,
   suppressTranslation = false,
+  presentation = "learning",
 }: {
   value: unknown;
   field?: string;
   compact?: boolean;
   translations?: LearningTranslations;
   suppressTranslation?: boolean;
+  presentation?: "learning" | "source";
 }): ReactNode {
   if (value === null || value === undefined)
     return <span className="small muted">Not supplied</span>;
@@ -97,6 +99,7 @@ export function SourceContent({
           {value.map((item, index) => (
             <li key={index}>
               <SourceContent
+                  presentation={presentation}
                 value={item}
                 field={field}
                 compact
@@ -154,6 +157,7 @@ export function SourceContent({
                   {keys.map((key) => (
                     <td key={key}>
                       <SourceContent
+                  presentation={presentation}
                         value={object(row)[key]}
                         field={key}
                         compact={compact}
@@ -173,6 +177,7 @@ export function SourceContent({
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
             <SourceContent
+                  presentation={presentation}
               value={item}
               field={field}
               compact={compact}
@@ -188,9 +193,65 @@ export function SourceContent({
     ([key, entry]) =>
       !omitted.has(key) &&
       !(field === undefined && key === "track_indicator") &&
-      entry !== null &&
-      entry !== undefined,
+      (presentation === "source" || (entry !== null && entry !== undefined)),
   );
+  // Paired bilingual titles read as one heading, not two schema labels.
+  const pairKey = ["title_zh", "topic_zh"].find(
+    (key) => typeof object(value)[key] === "string" && text(object(value)[key]),
+  );
+  const pairTitle = pairKey ? String(object(value)[pairKey]) : null;
+  const pairEnglish = pairKey
+    ? text(object(value)[pairKey.replace(/_zh$/, "_en")]) ?? translations?.[pairTitle ?? ""] ?? null
+    : null;
+  if (presentation === "learning" && pairTitle) {
+    const skip = [pairKey, pairKey!.replace(/_zh$/, "_en")];
+    const rest = entries.filter(([key]) => !skip.includes(key));
+    return (
+      <div className="source-fields">
+        <div className="source-field" data-source-field={pairKey}>
+          <h3 lang="zh-Hans">{pairTitle}</h3>
+          {pairEnglish ? <p className={/[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"}>{pairEnglish}</p> : null}
+        </div>
+        {rest.map(([key, entry]) => (
+          <div
+            key={key}
+            className={
+              typeof entry === "object"
+                ? "source-field source-field-group"
+                : "source-field"
+            }
+            data-source-field={key}
+          >
+            {typeof entry === "object" ? (
+              <>
+                <h3>{label(key)}</h3>
+                <SourceContent
+                  presentation={presentation}
+                  value={entry}
+                  field={key}
+                  compact={compact}
+                  translations={translations}
+                  suppressTranslation={hasEnglishSibling(object(value), key)}
+                />
+              </>
+            ) : (
+              <>
+                <span className="source-label">{label(key)}</span>
+                <SourceContent
+                  presentation={presentation}
+                  value={entry}
+                  field={key}
+                  compact={compact}
+                  translations={translations}
+                  suppressTranslation={hasEnglishSibling(object(value), key)}
+                />
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="source-fields">
       {entries.map(([key, entry]) => (
@@ -207,6 +268,7 @@ export function SourceContent({
             <>
               <h3>{label(key)}</h3>
               <SourceContent
+                  presentation={presentation}
                 value={entry}
                 field={key}
                 compact={compact}
@@ -218,6 +280,7 @@ export function SourceContent({
             <>
               <span className="source-label">{label(key)}</span>
               <SourceContent
+                  presentation={presentation}
                 value={entry}
                 field={key}
                 compact={compact}

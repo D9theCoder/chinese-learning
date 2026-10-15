@@ -1,0 +1,24 @@
+
+> chinese-learning@0.1.0 test:e2e
+> playwright test --last-failed --workers=2 --reporter=line
+
+[WebServer] (node:28469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 2 workers
+
+(node:28503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:28504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:66:1 › real strokes synchronize neutral, yellow, and green across all study surfaces
+[2/5] [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:354:1 › backup export and restore keep learner records
+[3/5] [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (desktop)
+[4/5] [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (phone, storage blocked)
+[5/5] [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:139:1 › long search restores scroll and lesson/Express practice retains context
+  5 passed (11.8s)

@@ -9,6 +9,7 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Rating } from "ts-fsrs";
 import { rateCard } from "@/lib/review/fsrs";
+import { summarizeReviewCards } from "@/lib/review/summary";
 
 const ratings = [
   { rating: Rating.Again, label: "Again", recall: "I could not recall it." },
@@ -22,10 +23,17 @@ const ratings = [
 ] as const;
 export function ReviewPage() {
   const [now, setNow] = useState(() => Date.now());
+  const [attempt, setAttempt] = useState(0);
+  // One snapshot of every enrolled card; due/caught-up states derive from it,
+  // so loading is never presented as an empty enrollment.
   const cards = useLiveQuery(
-    () => db.reviewCards.where("due").belowOrEqual(now).sortBy("due"),
-    [now],
+    async () => {
+      try { return await db.reviewCards.toArray(); }
+      catch { return null; }
+    },
+    [attempt],
   );
+  const cardsFailed = cards === null;
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -34,8 +42,12 @@ export function ReviewPage() {
     const timer = setInterval(() => setNow(Date.now()), 60000);
     return () => clearInterval(timer);
   }, []);
-  const current = cards?.[0];
+  const summary = cards === undefined || cards === null
+    ? null
+    : summarizeReviewCards(cards, now);
+  const current = summary?.due[0];
   const back = (current?.back ?? "").split("\n");
+  const nextDue = summary?.nextDueAt ?? null;
   async function rate(rating: Rating) {
     if (!current || rating === Rating.Manual) return;
     setBusy(true);
@@ -69,15 +81,22 @@ export function ReviewPage() {
           {message}
         </Alert>
       ) : null}
-      {cards === undefined ? (
+      {cardsFailed ? (
+        <Alert variant="error">
+          Your saved review cards could not be read. Check browser storage and retry.
+          <Button variant="secondary" onClick={() => setAttempt((count) => count + 1)}>
+            Retry
+          </Button>
+        </Alert>
+      ) : cards === undefined ? (
         <div role="status" aria-label="Checking your cards">
-          <p>Checking your cards…</p>
+          <p>Checking your cards...</p>
           <Skeleton className="large" />
         </div>
       ) : current ? (
         <Card className="panel">
           <span className="small muted">
-            {cards?.length} cards due ·{" "}
+            {summary?.due.length} cards due · {summary?.enrolled} enrolled ·{" "}
             {current.kind === "writing" ? "Writing" : "Recognition"}
           </span>
           <div className="review-front" lang="zh-Hans">
@@ -146,16 +165,25 @@ export function ReviewPage() {
             separate from writing practice.
           </p>
         </Card>
-      ) : (
+      ) : summary && summary.enrolled === 0 ? (
         <Empty className="study-empty">
-          <h2>No vocabulary cards are due</h2>
+          <h2>No review cards yet</h2>
           <p>
-            Add a source vocabulary entry to review from its detail sheet.
-            Enrollment is always your choice.
+            Enrollment is always your choice. Add a source vocabulary entry to
+            review from its detail sheet.
           </p>
           <Button asChild>
             <a href="/vocabulary">Explore vocabulary</a>
           </Button>
+        </Empty>
+      ) : (
+        <Empty className="study-empty">
+          <h2>All caught up</h2>
+          <p>
+            {nextDue !== null
+              ? `Your next review opens ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(nextDue))}.`
+              : "Your next review opens when a scheduled card is due."}
+          </p>
         </Empty>
       )}
     </div>

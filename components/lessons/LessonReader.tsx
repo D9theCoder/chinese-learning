@@ -297,6 +297,7 @@ function LessonReaderContent({
     learningEntry?: LearningSection,
     core = false,
   ) => {
+    const returnTo = `/lessons/${lesson.lesson_number}${mode === "source" ? "?view=source" : ""}#${section.id}`;
     const translatedTitle =
       mode === "learning" &&
       meanings &&
@@ -365,6 +366,7 @@ function LessonReaderContent({
             referenceEntries={
               mode === "learning" ? learningEntry?.referenceEntries : undefined
             }
+            returnTo={returnTo}
           />
           {mode === "learning" && learningEntry?.optionalExercises?.length ? (
             <details className="optional-practice">

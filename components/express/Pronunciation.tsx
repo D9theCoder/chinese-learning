@@ -20,13 +20,29 @@ export function PronunciationProvider({ children }: { children: ReactNode }) {
   }, [path, query]);
   return <SpeechContext.Provider value={{ state, speak: (id, value) => adapter.current?.speak(id, value), recheck: () => adapter.current?.discover() }}>{children}</SpeechContext.Provider>;
 }
+const shortStatus: Record<SpeechState["status"], string> = {
+  unsupported: "Unavailable",
+  loading_voices: "Checking…",
+  ready: "Available",
+  speaking: "Speaking…",
+  unavailable: "Unavailable",
+  error: "Failed",
+};
 export function PronunciationNotice() {
   const speech = useContext(SpeechContext);
+  const unavailable = !speech?.state.available;
+  const failed = speech?.state.status === "error";
   return <div className="express-audio-note">
     <Volume2 size={18} aria-hidden="true" />
-    <div><p><strong>Device pronunciation</strong><span className="small muted"> · Synthesized from Hanzi; may differ from printed pinyin.</span></p>
-      <p className="small muted" role="status">{speech?.state.message}</p>
-      {!speech?.state.available && <Button variant="link" onClick={() => speech?.recheck()}>Recheck voices</Button>}
+    <div>
+      <p><strong>Device pronunciation</strong><span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span></p>
+      {failed && <p className="small muted" role="alert">{speech?.state.message}</p>}
+      <details className="express-audio-setup">
+        <summary>{unavailable ? "Voice setup" : "About device pronunciation"}</summary>
+        <p className="small muted">Synthesized from Hanzi; may differ from printed pinyin. This is device speech, not textbook audio.</p>
+        <p className="small muted" role="status">{speech?.state.message}</p>
+        <Button variant="link" onClick={() => speech?.recheck()}>Recheck voices</Button>
+      </details>
     </div>
   </div>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
@@ -7,14 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Icon } from "@/components/layout/Icon";
+import { exploreWindow } from "@/lib/learning/explore";
+import { summarizeReviewCards } from "@/lib/review/summary";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const progress = useLiveQuery(() =>
     db.lessonProgress.orderBy("updatedAt").last(),
   );
-  const due = useLiveQuery(() =>
-    db.reviewCards.where("due").belowOrEqual(Date.now()).count(),
-  );
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const reviewCards = useLiveQuery(async () => {
+    try { return await db.reviewCards.toArray(); }
+    catch { return null; }
+  }, []);
+  const review = reviewCards ? summarizeReviewCards(reviewCards, now) : null;
   const current =
     lessons.find((lesson) => lesson.id === progress?.lessonId) ?? lessons[0];
   if (!current)
@@ -59,7 +69,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               <a href="/lessons">View all</a>
             </Button>
           </div>
-          <LessonCatalog lessons={lessons} limit={3} />
+          <LessonCatalog lessons={exploreWindow(lessons, lessons.indexOf(current))} />
           <Button asChild variant="ghost">
             <a href="/vocabulary">
               <Icon name="search" />
@@ -75,9 +85,15 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <div>
           <strong>Vocabulary review</strong>
           <p className="small muted">
-            {due
-              ? `${due} enrolled cards are due.`
-              : "Add vocabulary to review when you want to revisit it."}
+            {review
+              ? review.due.length
+                ? `${review.due.length} enrolled cards are due.`
+                : review.enrolled
+                  ? `${review.enrolled} enrolled. All caught up for now.`
+                  : "Add vocabulary to review when you want to revisit it."
+              : reviewCards === null
+                ? "Saved review cards could not be read. Open review to retry."
+                : "Checking your review cards..."}
           </p>
         </div>
         <Button asChild variant="secondary">

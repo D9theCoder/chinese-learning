@@ -205,6 +205,7 @@ describe("canonical corpus integration", () => {
           id: "dc2-ec1-l15-v005",
           lesson_number: 15,
           section_id: "dc2-ec1-l15-s01",
+          lesson_title: "大学生可以打工吗",
         },
       ],
       [
@@ -212,6 +213,7 @@ describe("canonical corpus integration", () => {
           id: "dc2-ec1-l15-v020",
           lesson_number: 15,
           section_id: "dc2-ec1-l15-s05",
+          lesson_title: "大学生可以打工吗",
         },
       ],
     ]);

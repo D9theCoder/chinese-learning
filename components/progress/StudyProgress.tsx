@@ -7,6 +7,7 @@ import { StudyAlert } from "@/components/ui/study-alert";
 import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
 import { toggleStudyMark, type StudyMarkState } from "@/lib/progress/study-marks";
+import { writingHref } from "@/lib/navigation/return-context";
 
 export const writingLabels: Record<WritingStatus, string> = {
   neutral: "Writing not finished",
@@ -17,6 +18,20 @@ export const writingLabels: Record<WritingStatus, string> = {
 export function WritingBadge({ status }: { status: WritingStatus }) {
   const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
   return <span className="writing-status study-state" data-state={status}>
+    <StatusIcon size={15} aria-hidden="true" />{writingLabels[status]}
+  </span>;
+}
+
+/** Reading-list cue: icon-only when neutral, text retained when finished. */
+export function WritingCue({ status }: { status: WritingStatus }) {
+  const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
+  if (status === "neutral") {
+    return <span className="writing-cue study-state" data-state={status}>
+      <StatusIcon size={15} aria-hidden="true" />
+      <span className="sr-only">{writingLabels.neutral}</span>
+    </span>;
+  }
+  return <span className="writing-cue study-state" data-state={status}>
     <StatusIcon size={15} aria-hidden="true" />{writingLabels[status]}
   </span>;
 }
@@ -57,7 +72,7 @@ export function StudyActions({ id, label, mark, allowStudied = false, compact = 
   </div>;
 }
 
-export function CharacterPracticeLinks({ word, sourceId }: { word: string; sourceId?: string }) {
+export function CharacterPracticeLinks({ word, sourceId, returnTo }: { word: string; sourceId?: string; returnTo?: string }) {
   const id = useId();
   const chars = characters(word);
   const writing = useWritingProgress(chars);
@@ -66,7 +81,7 @@ export function CharacterPracticeLinks({ word, sourceId }: { word: string; sourc
   <div className="chips writing-character-links">{chars.map((character) => {
     const status = progress[character] ?? "neutral";
     return <Button asChild variant="outline" className="character-chip study-state" data-state={status} key={character}>
-      <a href={`/writing?character=${encodeURIComponent(character)}${sourceId ? `&source=${encodeURIComponent(sourceId)}` : ""}`}
+      <a href={writingHref(character, { sourceId, returnTo })}
         aria-label={`Practice writing ${character}`} aria-describedby={`${id}-${character}-status`} title={`${character} · ${writingLabels[status]}`}>
         <span lang="zh-Hans">{character}</span>
         <span id={`${id}-${character}-status`} className="sr-only">{writingLabels[status]}</span>

@@ -46,3 +46,15 @@ authoritative implementation contract.
   location feedback, color/contrast corrections, and smaller consistency issues.
   Establish tokens, buttons, fields and alerts first; overlays/surfaces and
   feature layouts follow. Component adoption alone is not acceptance.
+
+## Remediation contract — 2026-10-15
+
+Desktop global navigation stays in a viewport-bounded sticky rail. Home explores
+the next available lessons relative to the saved current lesson, filling from
+nearby preceding lessons at the end. Review distinguishes enrollment from
+scheduled availability and storage failure. Writing carries a validated
+contextual return to the search, lesson section/view, or Express route; its
+server snapshot and first client render match before reading browser context.
+Search restores submitted filters, selected entry, row focus and list position
+from its URL and optional numeric scroll memory. Restore previews effective
+additions/replacements before confirmation and invalidates superseded reads.

@@ -15,11 +15,14 @@ type Props = {
   translations?: LearningTranslations;
   learning?: boolean;
   referenceEntries?: SourceObject[];
+  /** Same-origin lesson route to return to from practice links. */
+  returnTo?: string;
 };
 export function PhoneticsSection({ section, translations, learning }: Props) {
   return (
     <div className="phonetics-content">
       <SourceContent
+        presentation={learning ? "learning" : "source"}
         value={section.content}
         compact
         translations={learning ? translations : undefined}
@@ -32,17 +35,19 @@ export function VocabularySection({
   revision,
   referenceEntries,
   learning,
+  returnTo,
 }: Props) {
   return (
     <>
       <VocabularyList
         entries={records(section.content.entries)}
         revision={revision}
+        returnTo={returnTo}
       />
       {learning && referenceEntries?.length ? (
         <details className="optional-practice source-reference">
           <summary>Names in the source ({referenceEntries.length})</summary>
-          <VocabularyList entries={referenceEntries} revision={revision} />
+          <VocabularyList entries={referenceEntries} revision={revision} returnTo={returnTo} />
         </details>
       ) : null}
     </>
@@ -92,6 +97,7 @@ export function TextSection({ section, translations, learning }: Props) {
         <>
           <h3>Comprehension questions</h3>
           <SourceContent
+        presentation={learning ? "learning" : "source"}
             value={section.content.comprehension_questions}
             translations={learning ? translations : undefined}
           />
@@ -103,6 +109,7 @@ export function TextSection({ section, translations, learning }: Props) {
 export function GrammarSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+        presentation={learning ? "learning" : "source"}
       value={section.content}
       translations={learning ? translations : undefined}
     />
@@ -119,6 +126,7 @@ export function ExerciseSection({ section, translations, learning }: Props) {
               : "Source exercise"}
           </h3>
           <SourceContent
+        presentation={learning ? "learning" : "source"}
             value={exercise}
             translations={learning ? translations : undefined}
           />
@@ -138,10 +146,12 @@ export function CharacterWritingSection({
   section,
   translations,
   learning,
+  returnTo,
 }: Props) {
   return (
     <>
       <SourceContent
+        presentation={learning ? "learning" : "source"}
         value={Object.fromEntries(
           Object.entries(section.content).filter(
             ([key]) => key !== "practice_characters",
@@ -155,7 +165,7 @@ export function CharacterWritingSection({
       </p>
       <h3>Practice characters</h3>
       <WritingLegend />
-      <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} />
+      <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} returnTo={returnTo} />
     </>
   );
 }
@@ -166,6 +176,7 @@ export function ClassroomActivitySection({
 }: Props) {
   return (
     <SourceContent
+        presentation={learning ? "learning" : "source"}
       value={section.content}
       translations={learning ? translations : undefined}
     />
@@ -174,6 +185,7 @@ export function ClassroomActivitySection({
 export function SummarySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+        presentation={learning ? "learning" : "source"}
       value={section.content}
       translations={learning ? translations : undefined}
     />
@@ -182,6 +194,7 @@ export function SummarySection({ section, translations, learning }: Props) {
 export function OtherSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+        presentation={learning ? "learning" : "source"}
       value={section.content}
       translations={learning ? translations : undefined}
     />
@@ -204,6 +217,7 @@ export function SectionRenderer(props: Props) {
     <Renderer {...props} />
   ) : (
     <SourceContent
+        presentation={props.learning ? "learning" : "source"}
       value={object(props.section.content)}
       translations={props.learning ? props.translations : undefined}
     />

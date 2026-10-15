@@ -38,7 +38,10 @@ export type IndexEntry = Record<string, unknown> & {
 export type SourceOccurrence = Pick<
   IndexEntry,
   "id" | "lesson_number" | "section_id"
->;
+> & {
+  /** Lesson title from the source index, for readable occurrence labels. */
+  lesson_title?: string;
+};
 export type VocabularySearchEntry = IndexEntry & {
   source_occurrences: SourceOccurrence[];
 };
@@ -82,6 +85,7 @@ function groupVocabularyOccurrences(
       id: entry.id,
       lesson_number: entry.lesson_number,
       section_id: entry.section_id,
+      lesson_title: text(entry.lesson_title) ?? undefined,
     };
     const existing = grouped.get(key);
     if (existing) {

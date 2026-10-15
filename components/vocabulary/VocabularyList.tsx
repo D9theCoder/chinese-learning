@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { SoundButton } from "@/components/express/Pronunciation";
-import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
+import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingCue, WritingLegend } from "@/components/progress/StudyProgress";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 
@@ -34,6 +34,11 @@ type VocabularyProps = {
   revision: string;
   pronunciation?: boolean;
   sourceLinks?: Record<string, string>;
+  /** Same-origin return destination for practice links opened from this list. */
+  returnTo?: string;
+  /** When provided, the open entry is controlled by the caller (for URL restore). */
+  selectedId?: string | null;
+  onSelectedChange?: (id: string | null) => void;
 };
 
 export function VocabularyList({ progressSnapshot, ...props }: VocabularyProps & { progressSnapshot?: VocabularyProgress }) {
@@ -53,9 +58,20 @@ function VocabularyRows({
   revision,
   pronunciation = false,
   sourceLinks = {},
+  returnTo,
+  selectedId,
+  onSelectedChange,
   snapshot: { writing, study },
 }: VocabularyProps & { snapshot: VocabularyProgress }) {
-  const [selected, setSelected] = useState<SourceObject | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const controlled = onSelectedChange !== undefined;
+  const activeId = controlled ? (selectedId ?? null) : openId;
+  const selected = activeId ? (entries.find((entry) => String(entry.id) === activeId) ?? null) : null;
+  function setSelected(entry: SourceObject | null) {
+    const id = entry?.id === undefined ? null : String(entry.id);
+    if (controlled) onSelectedChange(id);
+    else setOpenId(id);
+  }
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const { progress } = writing;
@@ -112,6 +128,7 @@ function VocabularyRows({
   return (
     <>
       {(writing.error || study.error) && <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert>}
+      {!pronunciation && entries.length > 0 && <details className="writing-status-key"><summary>Writing status key</summary><WritingLegend /></details>}
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
@@ -120,6 +137,9 @@ function VocabularyRows({
             <button
               type="button"
               className="vocab-row"
+              ref={(node) => {
+                if (node && String(entry.id) === activeId) trigger.current = node;
+              }}
               onClick={(event) => {
                 trigger.current = event.currentTarget;
                 setSelected(entry);
@@ -136,18 +156,19 @@ function VocabularyRows({
                 <span className="small muted">Pinyin not supplied</span>
               )}
               <Icon name="arrow" />
-              {text(object(entry.definitions).en) || measureWords.length ? (
-                <span className="vocab-context">
-                  <span className="meaning">{text(object(entry.definitions).en) ?? (pronunciation ? "Meaning not supplied" : "")}</span>
-                  {pronunciation && entry.group === "proper_name" ? <span className="small muted">Proper name</span> : null}
-                  {measureWords.length ? (
-                    <span className="vocab-measure-words">
-                      Measure words: <span lang="zh-Hans">{measureWords.join(" / ")}</span>
-                    </span>
-                  ) : null}
-                </span>
-              ) : null}
-              <span className="vocab-progress"><WritingBadge status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
+              <span className="vocab-context">
+                {text(object(entry.definitions).en) ? (
+                  <span className="meaning">{text(object(entry.definitions).en)}</span>
+                ) : pronunciation ? (
+                  <span className="meaning muted">Meaning not supplied</span>
+                ) : null}
+                {pronunciation && entry.group === "proper_name" ? <span className="small muted">Proper name</span> : null}
+                {measureWords.length ? (
+                  <span className="vocab-measure-words">
+                    Measure words: <span lang="zh-Hans">{measureWords.join(" / ")}</span>
+                  </span>
+                ) : null}
+                <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                 {records(entry.source_occurrences).length > 1 && <span className="small muted">{records(entry.source_occurrences).length} source occurrences</span>}
               </span>
             </button>
@@ -199,7 +220,7 @@ function VocabularyRows({
           ) : null}
           <h3>Practice one character</h3>
           <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
-          <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} />
+          <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} returnTo={returnTo} />
           {text(selected?.id) ? (
             <Button variant="secondary" onClick={enroll}>
               Add to vocabulary review
@@ -223,9 +244,14 @@ function VocabularyRows({
           ) : null}
           {records(selected?.source_occurrences).length ? <div className="vocabulary-occurrences">
             <h3>In your lessons</h3>
-            {records(selected?.source_occurrences).map((occurrence) => <Button asChild variant="link" key={String(occurrence.id)}>
-              <a href={`/lessons/${occurrence.lesson_number}#${occurrence.section_id}`}>Lesson {String(occurrence.lesson_number)} · {String(occurrence.id)}</a>
-            </Button>)}
+            {records(selected?.source_occurrences).map((occurrence) => {
+              const title = text(occurrence.lesson_title);
+              return <Button asChild variant="link" key={String(occurrence.id)}>
+                <a href={`/lessons/${occurrence.lesson_number}#${occurrence.section_id}`}>
+                  {title ? <><span lang="zh-Hans">{title}</span> · Lesson {String(occurrence.lesson_number)}</> : `Lesson ${String(occurrence.lesson_number)}`}
+                </a>
+              </Button>;
+            })}
           </div> : null}
           <SourceDetails
             source={object(selected?.source)}

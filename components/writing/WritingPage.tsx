@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   object,
   records,
@@ -13,6 +13,8 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPicker } from "./CharacterPicker";
 import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
+import { useRouter } from "next/navigation";
+import { readReturnPath, returnLabel } from "@/lib/navigation/return-context";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
@@ -27,11 +29,21 @@ const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ),
 });
 type Selection = CharacterChoice;
+function subscribeToLocation(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  return () => window.removeEventListener("popstate", notify);
+}
+function currentReturnPath() {
+  return readReturnPath(new URLSearchParams(window.location.search));
+}
 export function WritingPage() {
+  const router = useRouter();
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
   const writing = useWritingProgress([...choices.map((choice) => choice.character), ...(selected ? [selected.character] : [])]);
   const study = useStudyMarks([...choices.map((choice) => `character:${choice.character}`), ...(selected ? [`character:${selected.character}`] : [])]);
+  // The server snapshot also governs the first hydration render.
+  const returnTo = useSyncExternalStore(subscribeToLocation, currentReturnPath, () => null);
   const [message, setMessage] = useState(
     "Loading characters from your source vocabulary…",
   );
@@ -169,6 +181,12 @@ export function WritingPage() {
   return (
     <div className="practice-region">
       <div className="page-intro">
+        {returnTo ? <Button asChild variant="link"><a href={returnTo} onClick={(event) => {
+          event.preventDefault();
+          const referrer = document.referrer ? new URL(document.referrer) : null;
+          if (referrer?.origin === window.location.origin && `${referrer.pathname}${referrer.search}${referrer.hash}` === returnTo && window.history.length > 1) router.back();
+          else router.replace(returnTo);
+        }}><Icon name="previous" size={17} />{returnLabel(returnTo)}</a></Button> : null}
         <h1>Practice a character</h1>
         <p>Watch its strokes. Then write it yourself.</p>
       </div>
