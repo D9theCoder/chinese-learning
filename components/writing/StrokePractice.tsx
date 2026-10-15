@@ -289,11 +289,6 @@ export default function StrokePractice({
           Add to writing review
         </Button>
       ) : null}
-      <p className="small muted practice-note">
-        Stroke matching is writing practice, not a fluency or textbook exercise
-        score. Geometry: Hanzi Writer Data / Make Me a Hanzi / Arphic
-        Technology.
-      </p>
     </>
   );
 }

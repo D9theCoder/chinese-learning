@@ -116,24 +116,19 @@ export function SettingsPage() {
           >
             Show printed pinyin
           </CheckboxField>
-          <div>
-            <CheckboxField
-              checked={
-                preferences?.find((preference) => preference.id === "meanings")
-                  ?.value !== false
-              }
-              onCheckedChange={(checked) =>
-                void db.preferences
-                  .put({ id: "meanings", value: checked === true })
-                  .catch(() => setMessage("Preference could not be saved."))
-              }
-            >
-              Show English meanings and explanations
-            </CheckboxField>
-            <p className="small muted">
-              Includes supplied translations and app-added English learning aids.
-            </p>
-          </div>
+          <CheckboxField
+            checked={
+              preferences?.find((preference) => preference.id === "meanings")
+                ?.value !== false
+            }
+            onCheckedChange={(checked) =>
+              void db.preferences
+                .put({ id: "meanings", value: checked === true })
+                .catch(() => setMessage("Preference could not be saved."))
+            }
+          >
+            Show English meanings and explanations
+          </CheckboxField>
         </div>
         <Field label="Chinese text size" htmlFor="font-size">
           <Select
@@ -258,20 +253,6 @@ export function SettingsPage() {
           {message}
         </Alert>
       ) : null}
-      <h2 style={{ marginTop: 36 }}>Source &amp; licenses</h2>
-      <p className="small muted">
-        Textbook content remains private and read-only. Textbook audio and printed
-        character diagrams are not included. Stroke geometry comes from Hanzi
-        Writer Data / Make Me a Hanzi / Arphic Technology.
-      </p>
-      <a href="/hanzi-data/ARPHICPL.TXT">Read the stroke data license</a>
-      <p className="small muted" style={{ marginTop: 16 }}>
-        Recorded syllable examples are app-added learning aids from
-        {" "}<a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">mp3-chinese-pinyin-sound</a>
-        {" "}(Unlicense), separate from textbook audio and device pronunciation.
-        {" "}<a href="/phonetics/ATTRIBUTION.md">Recording attribution</a>
-        {" · "}<a href="/phonetics/LICENSE">Recording license</a>
-      </p>
     </>
   );
 }

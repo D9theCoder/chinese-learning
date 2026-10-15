@@ -24,7 +24,6 @@ describe("browser app installation", () => {
     view();
     expect(screen.queryByRole("button", { name: "Install app" })).toBeNull();
     expect(screen.getByText("Install from your browser menu")).toBeTruthy();
-    expect(screen.getByText(/Installation does not download the course/)).toBeTruthy();
   });
   it("opens a one-use prompt only on request and waits for installation confirmation", async () => {
     view();

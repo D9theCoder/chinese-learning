@@ -129,6 +129,12 @@ Technology geometry and retain the [Arphic Public License](public/hanzi-data/ARP
 They are independent of printed textbook diagrams. No CDN is used. Application
 icons use the same attributed character geometry.
 
+The locally served syllable recordings retain their
+[attribution](public/phonetics/ATTRIBUTION.md) and
+[Unlicense](public/phonetics/LICENSE). Study screens omit repeated provenance and
+license disclaimers; these documents and the original license files remain part
+of the application.
+
 ## Checks
 
 ```bash

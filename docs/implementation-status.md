@@ -59,6 +59,35 @@ release acceptance remain outside the completed work.
 
 ## Validation evidence
 
+### Interface disclaimer cleanup (2026-10-15)
+
+- Removed the Settings Source & licenses block and redundant translation helper;
+  ready-state About device pronunciation, synthesis caveats, recording
+  explanations/attribution disclosures; repeated lesson/Express translation
+  banners; writing/diagram caveats; Express source, classification, and HSK
+  alignment boilerplate; the installation footnote; and the generic transcription
+  accuracy paragraph inside source details. Deleted obsolete styling and
+  copy-pinning assertions.
+- Kept canonical source details and issues, concise provenance labels, partial
+  coverage/missing-content states, ungraded practice, backup/restore safeguards,
+  offline/failure feedback, and voice setup/recheck when unavailable or failed.
+  License/attribution files remain served and linked from the README.
+- All 166 Vitest tests, strict TypeScript, focused ESLint, corpus reconciliation,
+  and production build passed. The full production browser run passed 28 of 29
+  scenarios; the search-tabs scenario timed out with All still selected instead
+  of Grammar, then passed unchanged in isolation with one worker.
+- Running production checks covered Settings, Lessons 1/15, Express hub/grammar,
+  HSK topics/essential sentences, and Writing at 390px and 1280px with no
+  horizontal overflow. A stale previous-build worker was cleared in the managed
+  smoke browser before inspecting the new copy.
+- Browser interaction also verified unavailable-voice setup, ready speech without
+  an About disclosure, playback-error announcements, successful recheck, and
+  recorded-example Play/Stop without a synthesis voice. All three existing
+  stroke/recording attribution and license URLs returned 200.
+- No design tokens, canonical content, learner storage, licenses, or attribution
+  files were changed. Historical audit/design records remain historical; the
+  current copy policy is recorded in PRODUCT.md.
+
 ### Browser app installation (2026-10-15)
 
 - All 166 Vitest tests across 25 files passed, including six installation behavior

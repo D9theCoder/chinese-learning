@@ -174,10 +174,6 @@ export function CharacterWritingSection({
         )}
         translations={learning ? translations : undefined}
       />
-      <p className="small muted">
-        Printed writing diagrams are not included. Interactive practice uses
-        separately attributed stroke geometry.
-      </p>
       <h3>Practice characters</h3>
       <WritingLegend />
       <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} returnTo={returnTo} />

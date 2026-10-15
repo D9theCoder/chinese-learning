@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const evidence = "docs/evidence/audit-remediation-2026-10-15";
 
-test("visible labels, study semantics, titles and recording licenses remain accessible", async ({ page }) => {
+test("visible labels, study semantics and titles remain accessible", async ({ page }) => {
   await page.goto("/writing?character=习");
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(navigation.getByRole("link", { name: "Read", exact: true })).toHaveAttribute("href", "/lessons");
@@ -40,14 +40,6 @@ test("visible labels, study semantics, titles and recording licenses remain acce
   expect(labels.length).toBeGreaterThan(1);
   expect(new Set(labels).size).toBe(labels.length);
   expect(labels.every((label) => label && label !== "Source table")).toBe(true);
-
-  await page.goto("/settings");
-  await expect(page.getByText(/Textbook audio and printed character diagrams are not included/)).toBeVisible();
-  for (const name of ["Recording attribution", "Recording license"]) {
-    const link = page.getByRole("link", { name, exact: true });
-    await expect(link).toBeVisible();
-    expect((await page.request.get((await link.getAttribute("href"))!)).ok()).toBe(true);
-  }
 });
 
 test("phone navigation and study pages reflow at 200 percent text", async ({ browser, baseURL }) => {

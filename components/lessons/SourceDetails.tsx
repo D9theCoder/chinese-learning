@@ -66,10 +66,6 @@ export function SourceDetails({
           ))}
         </ul>
       ) : null}
-      <p>
-        Source labels are retained as recorded. Structural validation does not
-        independently establish transcription accuracy.
-      </p>
     </details>
   );
 }

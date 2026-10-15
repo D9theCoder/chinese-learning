@@ -530,7 +530,6 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(page.locator("#dc2-ec1-l15-s10")).toHaveCount(0);
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content .learning-translation");
   await expect(readingEnglish).toContainText("Zhu Yun");
-  await expect(page.getByText("App-added English translations are learning aids, not textbook translations.", { exact: true })).toBeVisible();
   const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
   await meanings.click();
   await expect(readingEnglish).toBeHidden();

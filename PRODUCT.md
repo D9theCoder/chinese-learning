@@ -78,9 +78,10 @@ independent exports are the backup mechanism.
 - Do not invent textbook pronunciations, source translations, audio, answer keys,
   illustrations, HSK levels, or claims of verified transcription.
 - Owner-approved app-added English learning aids remain separate from canonical
-  records and are labeled as not textbook translations. Supplied source English
-  takes precedence; ambiguous wording must be identified rather than silently
-  corrected. Added English does not supply missing exercises or answer keys.
+  records. Their provenance is documented rather than repeated in study-screen
+  disclaimers. Supplied source English takes precedence; ambiguous wording must
+  be identified rather than silently corrected. Added English does not supply
+  missing exercises or answer keys.
 - Only core Learning sections contribute to required study progress. Optional
   work and unavailable source material do not; existing records and saved
   positions remain accessible without destructive migrations.
@@ -196,7 +197,7 @@ are implemented. Validation and remaining device limits are recorded in
 - All Chinese learning material resolves to canonical corpus records. Curated
   titles, category assignments, ordering, and eligibility decisions live in
   separate app metadata containing source references, not copied learning text.
-  Reuse existing English aids with visible attribution and source-English
+  Reuse existing English aids with documented provenance and source-English
   precedence; add no external lessons, dictionary definitions, or generated
   learning content as part of Express Learn.
 - Pronunciation is a separate synthetic aid generated from source Hanzi, labeled
@@ -228,6 +229,15 @@ implementation request also authorized feature code and the proposed five-slot
 navigation. Corpus corrections, deployment, and commits remain separate work.
 
 ## Product Principles
+
+Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks
+from Settings, Lessons, Express, Writing, and installation. Attribution and
+source limitations remain in documentation and shipped license files, not
+repeated throughout study. Preserve source metadata, concise provenance labels,
+ungraded-practice status, missing-content states, and actionable connection,
+playback, storage, backup, and destructive-action guidance. Device pronunciation
+keeps its availability status; Voice setup and Recheck appear only when
+unavailable or failed. Recording notices render only for playback errors.
 
 - Source truth governs content and availability.
 - Return the learner to the current task with progress intact.

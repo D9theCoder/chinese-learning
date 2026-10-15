@@ -57,11 +57,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
 
 export function PhoneticPronunciationNotice() {
   const speech = useContext(SpeechContext);
-  return <div className="phonetic-audio-note small muted">
-    <p>Recorded syllable examples are app-added learning aids, not textbook audio or recordings of isolated initials and finals. Each control names the complete syllable it plays.</p>
-    <details><summary>About these recordings</summary><p>Audio from <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound" target="_blank" rel="noreferrer">mp3-chinese-pinyin-sound</a> (Unlicense). Recordings play at their original speed and do not require an installed device voice.</p></details>
-    {speech?.recording.error && <p role="alert">{speech.recording.error}</p>}
-  </div>;
+  return speech?.recording.error ? <p className="phonetic-audio-note small muted" role="alert">{speech.recording.error}</p> : null;
 }
 
 /** Stable identity for source text without a canonical item ID of its own. */
@@ -87,12 +83,11 @@ export function PronunciationNotice() {
     <div>
       <p><strong>Device pronunciation</strong><span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span></p>
       {failed && <p className="small muted" role="alert">{speech?.state.message}</p>}
-      <details className="express-audio-setup">
-        <summary>{unavailable ? "Voice setup" : "About device pronunciation"}</summary>
-        <p className="small muted">Synthesized from Hanzi; may differ from printed pinyin. This is device speech, not textbook audio.</p>
-        <p className="small muted" role="status">{speech?.state.message}</p>
+      {(unavailable || failed) && <details className="express-audio-setup">
+        <summary>Voice setup</summary>
+        {!failed && <p className="small muted" role="status">{speech?.state.message}</p>}
         <Button variant="link" onClick={() => speech?.recheck()}>Recheck voices</Button>
-      </details>
+      </details>}
     </div>
   </div>;
 }

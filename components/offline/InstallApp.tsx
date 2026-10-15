@@ -104,6 +104,5 @@ export function InstallApp() {
         <p className="small muted">If no install option appears, this browser may not support installation, the app may already be installed, or browser policy may prevent it.</p>
       </details>}
     </>}
-    <p className="small muted">Lessons, search, and stroke geometry still need a connection. Installation does not download the course. Learning records stay in this browser; keep independent backups.</p>
   </Card>;
 }

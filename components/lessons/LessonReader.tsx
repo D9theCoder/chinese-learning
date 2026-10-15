@@ -492,12 +492,6 @@ function LessonReaderContent({
           </Button>
         </div>
         <PronunciationNotice />
-        {mode === "learning" && meanings && hasAddedTranslations ? (
-          <p className="learning-translation-note">
-            App-added English translations are learning aids, not textbook
-            translations.
-          </p>
-        ) : null}
         {mode === "learning" && (hasPinyin || hasMeaning) ? (
           <div className="reader-tools">
             <div className="toolbar">

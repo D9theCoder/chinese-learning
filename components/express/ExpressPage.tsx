@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import { characters, object, text } from "@/lib/corpus/content";
@@ -73,9 +73,6 @@ function PageHeading({ title, description, back }: { title: string; description?
     <Button asChild variant="link"><Link href="/vocabulary"><Search size={17} aria-hidden="true" />Search source</Link></Button>
   </div>}<div className="page-intro express-intro"><h1 lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>{description && <p>{description}</p>}</div></>;
 }
-function CourseNote({ course }: { course: Course }) {
-  return <details className="express-coverage"><summary>App-curated collection · HSK alignment unverified</summary><p>{course.coverage}</p></details>;
-}
 
 export function ExpressPage({ path }: { path: string[] }) {
   const overview = useResource<ExpressOverview>("/api/corpus/express");
@@ -109,7 +106,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
       <MenuRow href={hskHref} title="Specialized HSK topics" icon={<MessagesSquare aria-hidden="true" />} description={hskDescription} detail={publishedCourses.length === 1 ? `App-curated collections · HSK ${publishedCourses[0].level}` : "App-curated collections"} />
     </Card>
     <Button asChild variant="link"><Link href="/vocabulary"><Search size={18} aria-hidden="true" />Search source</Link></Button>
-    <div className="express-source-note"><BookOpen size={20} aria-hidden="true" /><p>From your textbook corpus.<br /><span className="small muted">Read with a connection. Practice at your own pace.</span></p></div>
   </>;
   }
   if (path[0] === "words" && path.length === 1) return <>
@@ -129,7 +125,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     <PageHeading title="Grammar" description="Find the pattern behind the sentence." back={{ href: "/express", label: "Express Learn" }} />
     <Card className="express-menu">{overview.categories.map((category) => <MenuRow key={category.id} href={`/express/grammar/${category.id}?book=${overview.books[0]?.id ?? ""}`} title={category.title}
       description={{ word: "How an individual word is used.", phrase: "How words combine into a phrase.", sentence: "Word order, questions, and sentence patterns." }[category.id]} detail={`${category.count} points`} />)}</Card>
-    <p className="small muted express-footnote">These categories are app classifications. The original explanations stay with their source.</p>
     {overview.coverage.unclassified > 0 && <p className="small muted">{overview.coverage.unclassified} further points await classification and remain in the source reader.</p>}
   </>;
   if (path[0] === "topics" && path.length === 1) return <>
@@ -137,7 +132,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     <Card className="express-menu">{overview.courses.map((course) => course.status === "published"
       ? <MenuRow key={course.id} href={`/express/topics/${course.id}`} title={`HSK ${course.level}`} description="Everyday Chinese, curated from your textbook." detail={`${course.topicCount} collections · ${course.entryCount} source entries`} />
       : <div className="express-menu-row express-upcoming" key={course.id}><span className="express-menu-copy"><span className="express-menu-title">HSK {course.level}</span><span className="express-menu-description">Material has not been curated yet.</span></span><Badge variant="secondary">Upcoming</Badge></div>)}</Card>
-    <p className="small muted express-footnote">HSK labels organize app study collections. Official syllabus alignment has not been verified.</p>
   </>;
   if (path[0] === "topics" && path.length === 2) return <CourseTopics courseId={path[1]} />;
   return <PronunciationProvider><MaterialSurface path={path} overview={overview} /></PronunciationProvider>;
@@ -150,7 +144,6 @@ function CourseTopics({ courseId }: { courseId: string }) {
   useScrollMemory(Boolean(value));
   return <><PageHeading title={value ? `HSK ${value.course.level}` : "HSK topics"} description="Choose what you want to say." back={{ href: "/express/topics", label: "All HSK levels" }} />
     {resource.error ? <Failure message={resource.error} retry={resource.retry} /> : !value ? <ExpressLoading /> : <>
-      <CourseNote course={value.course} />
       {value.course.status === "upcoming" ? <Empty className="study-empty"><h2>Upcoming</h2><p>This level has no published material yet.</p></Empty> :
         <Card className="express-menu">{value.topics.map((topic) => <MenuRow key={topic.id} featured={topic.id === "essentials"}
           href={`/express/topics/${courseId}/${topic.id}`} title={topic.title} description={topic.description}
@@ -212,7 +205,6 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   const title = branch === "words" ? `Chapter ${path[2]}` : branch === "topics" ? topic?.title ?? "Topic material" : grammarDetail ? text(detail?.record.topic_zh) ?? "Grammar" : categoryLabels[category] ?? "Grammar";
   return <>
     <PageHeading title={title} description={branch === "words" && chapter ? <><span lang="zh-Hans">{text(chapter.title.zh)}</span><span className="pinyin">{text(chapter.title.pinyin)}</span><span className="meaning">{text(chapter.title.en)}</span></> : detail ? <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}>{text(detail.record.topic_en)}</span> : topic?.description} back={back} />
-    {branch === "topics" && topicResource.value && <CourseNote course={topicResource.value.data.course} />}
     {!grammarDetail && <details className="express-tools">
       <summary>
         Find and filter
@@ -243,7 +235,6 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
     </details>}
     {!grammarDetail && branch !== "grammar" && <PronunciationNotice />}
     {study.error && <Failure message={study.error} retry={study.retry} />}
-    {(branch === "topics" || branch === "grammar") && <p className="small muted express-aid-note meaning">English learning aids are app-added, not textbook translations. Source English takes precedence.</p>}
     {resource.error && <Failure message={resource.error} retry={resource.retry}>{resource.status === 409 && <Button variant="link" onClick={() => { setCursor(null); setPages(null); resource.retry(); }}>Refresh collection</Button>}</Failure>}
     {grammarDetail ? detail ? <GrammarDetail entry={detail} /> : !resource.error && <ExpressLoading />
       : current ? <>
