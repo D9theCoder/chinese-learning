@@ -14,6 +14,10 @@ For contributions, read [AGENTS.md](AGENTS.md) and the
 [commit-message convention](docs/commit-conventions.md). An optional editor
 template is available in [.gitmessage](.gitmessage).
 
+To add another textbook or organize HSK 2, HSK 3, and later collections, see
+[Importing HSK content](docs/importing-hsk-content.md) for JSON formats,
+generation commands, and the current multi-book integration requirements.
+
 ## Run locally
 
 Requires Node.js **22.12 or newer**, Python 3, and Python `jsonschema`.
