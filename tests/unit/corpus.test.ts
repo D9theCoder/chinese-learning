@@ -2,7 +2,10 @@ import { beforeAll, afterAll, describe, expect, it } from "vitest";
 import { mkdtemp, cp, rm, writeFile, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { createRepository } from "@/lib/corpus/repository";
+import {
+  createRepository,
+  type VocabularySearchEntry,
+} from "@/lib/corpus/repository";
 import {
   validateLesson,
   validateAppendix,
@@ -146,6 +149,72 @@ describe("canonical corpus integration", () => {
     ).toHaveLength(2);
     for (const entry of [...grammar, ...sentences])
       expect(await repository.getItem(entry.id)).not.toBeNull();
+  });
+  it("groups equivalent vocabulary hits only in search and before applying its limit", async () => {
+    const results = await repository.search(
+      "vocabulary",
+      "你们",
+      undefined,
+      1,
+      "hanzi",
+    );
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({
+      id: "dc2-ec1-l01-v013",
+      hanzi: "你们",
+      source_occurrences: [
+        {
+          id: "dc2-ec1-l01-v013",
+          lesson_number: 1,
+          section_id: "dc2-ec1-l01-s10",
+        },
+        {
+          id: "dc2-ec1-l05-v016",
+          lesson_number: 5,
+          section_id: "dc2-ec1-l05-s07",
+        },
+      ],
+    });
+
+    // Search metadata does not alter canonical records or exact lookup results.
+    const canonical = await repository.getItem("dc2-ec1-l01-v013");
+    expect(canonical).not.toHaveProperty("source_occurrences");
+    expect(
+      (await repository.lookupVocabulary("你们")).map((entry) => entry.id),
+    ).toEqual(["dc2-ec1-l01-v013", "dc2-ec1-l05-v016"]);
+  });
+  it("keeps same-hanzi entries with different definitions as separate search results", async () => {
+    const results = await repository.search(
+      "vocabulary",
+      "会",
+      15,
+      30,
+      "hanzi",
+    );
+    const senses = (results as VocabularySearchEntry[]).filter(
+      (entry) => entry.hanzi === "会",
+    );
+    expect(senses).toHaveLength(2);
+    expect(senses.map((entry) => entry.id)).toEqual([
+      "dc2-ec1-l15-v005",
+      "dc2-ec1-l15-v020",
+    ]);
+    expect(senses.map((entry) => entry.source_occurrences)).toEqual([
+      [
+        {
+          id: "dc2-ec1-l15-v005",
+          lesson_number: 15,
+          section_id: "dc2-ec1-l15-s01",
+        },
+      ],
+      [
+        {
+          id: "dc2-ec1-l15-v020",
+          lesson_number: 15,
+          section_id: "dc2-ec1-l15-s05",
+        },
+      ],
+    ]);
   });
   it("merges every index for the all search scope", async () => {
     const merged = await repository.search("all", "你", undefined, 30);

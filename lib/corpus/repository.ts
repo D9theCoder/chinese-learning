@@ -35,6 +35,64 @@ export type IndexEntry = Record<string, unknown> & {
   lesson_number: number;
   section_id: string;
 };
+export type SourceOccurrence = Pick<
+  IndexEntry,
+  "id" | "lesson_number" | "section_id"
+>;
+export type VocabularySearchEntry = IndexEntry & {
+  source_occurrences: SourceOccurrence[];
+};
+
+function stableJson(value: unknown): string {
+  if (value === undefined) return "undefined";
+  if (value === null || typeof value !== "object")
+    return JSON.stringify(value) ?? String(value);
+  if (Array.isArray(value))
+    return `[${value.map((item) => stableJson(item)).join(",")}]`;
+  return `{${Object.entries(value)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([key, item]) => `${JSON.stringify(key)}:${stableJson(item)}`)
+    .join(",")}}`;
+}
+
+function vocabularySearchKey(entry: IndexEntry) {
+  return [
+    "hanzi",
+    "pinyin",
+    "definitions",
+    "part_of_speech",
+    "measure_words",
+  ]
+    .map((field) =>
+      Object.hasOwn(entry, field)
+        ? `${field}:${stableJson(entry[field])}`
+        : `${field}:<missing>`,
+    )
+    .join("|");
+}
+
+function groupVocabularyOccurrences(
+  entries: IndexEntry[],
+  limit: number,
+): VocabularySearchEntry[] {
+  const grouped = new Map<string, VocabularySearchEntry>();
+  for (const entry of entries) {
+    const key = vocabularySearchKey(entry);
+    const occurrence: SourceOccurrence = {
+      id: entry.id,
+      lesson_number: entry.lesson_number,
+      section_id: entry.section_id,
+    };
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.source_occurrences.push(occurrence);
+    } else {
+      grouped.set(key, { ...entry, source_occurrences: [occurrence] });
+    }
+  }
+  return [...grouped.values()].slice(0, limit);
+}
+
 const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
   vocabulary: {
     all: ["hanzi", "pinyin", "definitions"],
@@ -232,7 +290,7 @@ export async function createRepository(
     const normalized = query.normalize("NFC").toLocaleLowerCase();
     const normalizedPinyin = normalizePinyin(query);
     const fields = SEARCH_FIELDS[kind][language];
-    const results = (await index(kind))
+    const matches = (await index(kind))
       .filter(
         (entry) =>
           (lessonNumber === undefined ||
@@ -273,8 +331,12 @@ export async function createRepository(
       )
       .sort(
         (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
-      )
-      .slice(0, Math.min(50, Math.max(1, limit)));
+      );
+    const boundedLimit = Math.min(50, Math.max(1, limit));
+    // Vocabulary search groups all matching source occurrences before paging.
+    // Other indexes retain their existing per-kind limit behavior.
+    const results =
+      kind === "vocabulary" ? matches : matches.slice(0, boundedLimit);
     // A search result must resolve to its canonical record and section.
     const lessonPromises = new Map<number, Promise<LessonCorpus | null>>();
     for (const entry of results)
@@ -289,7 +351,12 @@ export async function createRepository(
         return section && findRecord(section.content, entry.id) ? entry : null;
       }),
     );
-    return checked.filter((entry): entry is IndexEntry => entry !== null);
+    const canonicalMatches = checked.filter(
+      (entry): entry is IndexEntry => entry !== null,
+    );
+    return kind === "vocabulary"
+      ? groupVocabularyOccurrences(canonicalMatches, boundedLimit)
+      : canonicalMatches;
   }
   async function search(
     scope: SearchScope,
