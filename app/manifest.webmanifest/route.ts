@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
-export default function manifest(): MetadataRoute.Manifest {
-  return {
+
+export const dynamic = "force-static";
+
+export function GET() {
+  return Response.json({
     id: "/",
     name: "Chinese learning",
     short_name: "Chinese study",
@@ -30,5 +33,7 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: "maskable",
       },
     ],
-  };
+  } satisfies MetadataRoute.Manifest, {
+    headers: { "Content-Type": "application/manifest+json" },
+  });
 }

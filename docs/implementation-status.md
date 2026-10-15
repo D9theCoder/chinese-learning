@@ -88,6 +88,24 @@ release acceptance remain outside the completed work.
   files were changed. Historical audit/design records remain historical; the
   current copy policy is recorded in PRODUCT.md.
 
+### Authenticated/public installation metadata (2026-10-16)
+
+- The root layout emits one same-origin manifest link with
+  `crossorigin="use-credentials"`. An explicit static route replaces the automatic
+  metadata-file link, which Next.js only credentialed for Vercel previews.
+  `/manifest.webmanifest`, the manifest identity, and the start URL are unchanged.
+- Production Chromium smoke observed one manifest link, a valid parsed manifest,
+  no native installability errors, an active service worker, and the native
+  Install app control in Settings.
+- A cookie-gated manifest request sent the session cookie and passed native
+  installability checks. The mobile-Chromium Playwright regression also passed
+  after disabling the simulated authentication and clearing all cookies.
+- Production build/corpus reconciliation, ESLint, all six existing installation
+  component checks, and the focused mobile-Chromium regression passed.
+- Vercel protection and corpus-access policy are unchanged. No deployment,
+  physical Android installation, or WebAPK packaging result is claimed; the
+  protected/public transition was checked locally without publishing the corpus.
+
 ### Browser app installation (2026-10-15)
 
 - All 166 Vitest tests across 25 files passed, including six installation behavior

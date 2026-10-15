@@ -61,9 +61,14 @@ If the button is absent, expand **Install from your browser menu**:
 The browser decides whether installation is available; installed apps, private
 browsing, device policy, and browser support can affect the offer. Loopback
 (`localhost`/`127.0.0.1`) is suitable for local checks; an HTTP LAN address is
-not a secure installation origin. Private deployment authentication remains
-required and may affect installability until the browser can access the manifest,
-icons, and app shell. Installation does not bypass that authentication.
+not a secure installation origin.
+
+For protected deployments, sign in in the same browser before installing. The
+manifest link includes existing authentication cookies and also works without
+cookies if the deployment is later made public; no PWA-specific configuration
+switch is needed. This does not bypass authentication or change the separate
+corpus-hosting access policy. The browser must still be able to load the manifest,
+icons, and app shell.
 
 Installation does not download lessons or enable offline corpus access. Learning
 records remain in browser storage; export backups independently. Safari home-screen
