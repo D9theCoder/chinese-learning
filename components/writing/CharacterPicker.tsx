@@ -158,7 +158,7 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
             ))}
           </div>
           {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <p className="character-picker-empty">{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p> : null}
-          <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p>
+          {/* <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p> */}
           <WritingLegend />
         </PopoverContent>
       </Popover>
