@@ -17,6 +17,8 @@
   --error-text: #862c31;
   --warning-background: #f9edcc;
   --warning-text: #715019;
+  --success-background: #e1f2e6;
+  --success-text: #235639;
   --selected-border: #629d87;
   --vocabulary-hover: #f1f7f5;
   --vocabulary-border: #dde7e2;
@@ -351,7 +353,7 @@ a.express-menu-row:focus-visible {
   grid-column: 1;
   overflow-wrap: anywhere;
 }
-.express-word-row .vocab-row svg {
+.express-word-row .vocab-row > svg {
   grid-column: 2;
   grid-row: 1 / 4;
 }
@@ -1257,7 +1259,7 @@ a.express-menu-row:focus-visible {
   font-size: 0.85rem;
   color: var(--muted-foreground);
 }
-.vocab-row svg {
+.vocab-row > svg {
   grid-column: 3;
   grid-row: 1/3;
 }
@@ -1633,6 +1635,142 @@ a.express-menu-row:focus-visible {
 .practice-note {
   margin-top: 22px;
 }
+/* Saved study state is distinct from the mint selection treatment. */
+.study-state {
+  --state-background: var(--muted);
+  --state-foreground: var(--muted-foreground);
+  background: var(--state-background);
+  color: var(--state-foreground);
+}
+.study-state[data-state="perfect"] {
+  --state-background: var(--success-background);
+  --state-foreground: var(--success-text);
+}
+.study-state[data-state="practiced"] {
+  --state-background: var(--warning-background);
+  --state-foreground: var(--warning-text);
+}
+.study-flagged,
+.study-state.study-flagged {
+  background: var(--danger-background);
+  color: var(--error-text);
+}
+.writing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.writing-status svg { flex: none; }
+.writing-legend { margin: 8px 0 14px; }
+.study-actions,
+.writing-summary,
+.reader-section-title,
+.lesson-row-progress,
+.lesson-map-heading,
+.lesson-map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.study-actions { min-width: 0; }
+.study-actions [role="alert"] { flex-basis: 100%; }
+.writing-summary { justify-content: space-between; margin: -4px 0 12px; }
+.writing-summary .study-actions [data-slot="button"] { padding: 8px; }
+.writing-character-links { margin-top: 12px; }
+.character-chip.study-state[data-state="neutral"] { background: var(--surface); }
+.character-chip.study-state:hover { background: var(--state-background); }
+.vocabulary-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--vocabulary-border);
+  min-width: 0;
+}
+.vocabulary-entry:last-child { border-bottom: 0; }
+.vocabulary-entry .vocab-row { flex: 1; min-width: 0; border-bottom: 0; }
+.vocabulary-entry > .study-actions { flex: 0 0 44px; }
+.vocab-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.vocabulary-occurrences [data-slot="button"] {
+  display: flex;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  text-align: left;
+}
+.express-grammar-row { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.express-grammar-row .express-menu-row { border-bottom: 0; }
+.express-grammar-row:last-child { border-bottom: 0; }
+.sentence-writing { margin-top: 14px; }
+.sentence-writing > summary { min-height: 44px; cursor: pointer; padding: 10px 0; }
+.character-picker-grid .character-picker-option.study-state { background: var(--state-background); color: var(--state-foreground); }
+.character-picker-grid .character-picker-option[aria-selected="true"] { outline: 2px solid var(--selected-border); outline-offset: -2px; }
+.character-picker-grid .character-picker-option.study-flagged { border-color: var(--destructive); }
+.character-picker-option > .character-flag-icon { top: auto; right: 4px; bottom: 4px; color: var(--destructive); }
+.reader-section-title { justify-content: space-between; align-items: flex-start; }
+.reader-section-title h2 { flex: 1 1 200px; }
+.study-flag-button { min-height: 44px; }
+.lesson-row-progress { margin-top: 8px; }
+.lesson-map {
+  margin: 16px 0 22px;
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+}
+.lesson-map-heading { justify-content: space-between; margin-bottom: 12px; }
+.lesson-map-heading h2 { font-size: 1.125rem; margin-bottom: 4px; }
+.lesson-map-heading p { margin: 0; }
+.lesson-map-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  max-height: 252px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--selected-border) var(--background);
+}
+.lesson-map-link {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-content: center;
+  gap: 0 8px;
+  min-height: 64px;
+  height: 100%;
+  padding: 8px 12px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.lesson-map-link:hover { text-decoration: underline; }
+.lesson-map-link[aria-current] { outline: 2px solid var(--selected-border); outline-offset: -2px; }
+.lesson-map-order { grid-row: 1 / 3; font-variant-numeric: tabular-nums; font-weight: 650; }
+.lesson-map-title { font-size: 0.875rem; overflow-wrap: anywhere; }
+.lesson-map-status { grid-column: 2; font-size: 0.75rem; font-weight: 600; }
+.lesson-map-legend { margin-top: 12px; font-size: 0.75rem; }
+.lesson-map-legend .study-state { padding: 2px 6px; border-radius: 5px; }
+@media (max-width: 759px) {
+  .vocabulary-entry .vocab-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px; gap: 4px 8px; }
+  .vocabulary-entry .vocab-row > span { min-width: 0; overflow-wrap: anywhere; }
+  .express-word-row .vocab-row { grid-template-columns: minmax(0, 1fr) 20px; }
+  .express-word-row .vocab-row > .vocab-progress { grid-column: 1 / -1; }
+  .lesson-map-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-map-title { font-size: 0.8rem; }
+  .lesson-map-link { padding: 8px; grid-template-columns: 16px minmax(0, 1fr); gap: 0 6px; }
+}
 @media (max-width: 759px) {
   .practice-region .page-intro {
     margin-bottom: 14px;
@@ -1839,7 +1977,7 @@ a.express-menu-row:focus-visible {
     grid-column: 3;
     grid-row: 1;
   }
-  .reader .vocab-row svg {
+  .reader .vocab-row > svg {
     grid-column: 4;
     grid-row: 1;
   }

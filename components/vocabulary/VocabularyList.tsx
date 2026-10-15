@@ -5,6 +5,7 @@ import {
   text,
   strings,
   characters,
+  records,
   type SourceObject,
 } from "@/lib/corpus/content";
 import { Icon } from "@/components/layout/Icon";
@@ -20,21 +21,45 @@ import {
 } from "@/components/ui/sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { SoundButton } from "@/components/express/Pronunciation";
+import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
+import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
+import { useStudyMarks } from "@/lib/progress/study-marks";
 
-export function VocabularyList({
-  entries,
-  revision,
-  pronunciation = false,
-  sourceLinks = {},
-}: {
+export type VocabularyProgress = {
+  writing: ReturnType<typeof useWritingProgress>;
+  study: ReturnType<typeof useStudyMarks>;
+};
+type VocabularyProps = {
   entries: SourceObject[];
   revision: string;
   pronunciation?: boolean;
   sourceLinks?: Record<string, string>;
-}) {
+};
+
+export function VocabularyList({ progressSnapshot, ...props }: VocabularyProps & { progressSnapshot?: VocabularyProgress }) {
+  return progressSnapshot
+    ? <VocabularyRows {...props} snapshot={progressSnapshot} />
+    : <ConnectedVocabularyList {...props} />;
+}
+
+function ConnectedVocabularyList(props: VocabularyProps) {
+  const writing = useWritingProgress(props.entries.flatMap((entry) => characters(text(entry.hanzi) ?? "")));
+  const study = useStudyMarks(props.entries.flatMap((entry) => text(entry.id) ? [String(entry.id)] : []));
+  return <VocabularyRows {...props} snapshot={{ writing, study }} />;
+}
+
+function VocabularyRows({
+  entries,
+  revision,
+  pronunciation = false,
+  sourceLinks = {},
+  snapshot: { writing, study },
+}: VocabularyProps & { snapshot: VocabularyProgress }) {
   const [selected, setSelected] = useState<SourceObject | null>(null);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
+  const { progress } = writing;
+  const { marks } = study;
   const notify = (value: string, error = false) => {
     setFailed(error);
     setMessage(value);
@@ -86,11 +111,12 @@ export function VocabularyList({
   const selectedMeasureWords = strings(selected?.measure_words);
   return (
     <>
+      {(writing.error || study.error) && <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert>}
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
           return (
-            <div key={text(entry.id) ?? index} className={pronunciation ? "express-word-row" : undefined}>
+            <div key={text(entry.id) ?? index} className={`vocabulary-entry${pronunciation ? " express-word-row" : ""}`}>
             <button
               type="button"
               className="vocab-row"
@@ -121,8 +147,12 @@ export function VocabularyList({
                   ) : null}
                 </span>
               ) : null}
+              <span className="vocab-progress"><WritingBadge status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
+                {records(entry.source_occurrences).length > 1 && <span className="small muted">{records(entry.source_occurrences).length} source occurrences</span>}
+              </span>
             </button>
             {pronunciation && text(entry.hanzi) ? <SoundButton id={String(entry.id)} hanzi={String(entry.hanzi)} /> : null}
+            {text(entry.id) && <StudyActions compact id={String(entry.id)} label={text(entry.hanzi) ?? "vocabulary entry"} mark={marks[String(entry.id)]} unavailable={study.isLoading || Boolean(study.error)} />}
             </div>
           );
         })}
@@ -168,19 +198,8 @@ export function VocabularyList({
             </p>
           ) : null}
           <h3>Practice one character</h3>
-          <div className="chips">
-            {characters(text(selected?.hanzi) ?? "").map((character) => (
-              <Button asChild variant="outline" className="character-chip" key={character}>
-                <a
-                  href={`/writing?character=${encodeURIComponent(character)}${text(selected?.id) ? `&source=${encodeURIComponent(String(selected?.id))}` : ""}`}
-                  lang="zh-Hans"
-                  aria-label={`Practice writing ${character}`}
-                >
-                  {character}
-                </a>
-              </Button>
-            ))}
-          </div>
+          <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
+          <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} />
           {text(selected?.id) ? (
             <Button variant="secondary" onClick={enroll}>
               Add to vocabulary review
@@ -202,6 +221,12 @@ export function VocabularyList({
           {selected && sourceLinks[String(selected.id)] ? (
             <Button asChild variant="link"><a href={sourceLinks[String(selected.id)]}>Open original source</a></Button>
           ) : null}
+          {records(selected?.source_occurrences).length ? <div className="vocabulary-occurrences">
+            <h3>In your lessons</h3>
+            {records(selected?.source_occurrences).map((occurrence) => <Button asChild variant="link" key={String(occurrence.id)}>
+              <a href={`/lessons/${occurrence.lesson_number}#${occurrence.section_id}`}>Lesson {String(occurrence.lesson_number)} · {String(occurrence.id)}</a>
+            </Button>)}
+          </div> : null}
           <SourceDetails
             source={object(selected?.source)}
             verification={object(selected?.verification)}

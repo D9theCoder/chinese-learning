@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { Bookmark, Check, ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -9,20 +9,28 @@ import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { filterCharacterChoices, type CharacterChoice } from "@/lib/writing/character-options";
+import type { WritingProgress } from "@/lib/progress/writing";
+import type { StudyMarks } from "@/lib/progress/study-marks";
+import { writingLabels, WritingLegend } from "@/components/progress/StudyProgress";
 
-export function CharacterPicker({ choices, selected, onChoose }: {
+export function CharacterPicker({ choices, selected, onChoose, progress = {}, marks = {}, marksLoading = false, marksError = false }: {
   choices: CharacterChoice[];
   selected: CharacterChoice | null;
   onChoose: (choice: CharacterChoice) => void;
+  progress?: WritingProgress;
+  marks?: StudyMarks;
+  marksLoading?: boolean;
+  marksError?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [lesson, setLesson] = useState<number | null>(null);
+  const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const options = useRef(new Map<string, HTMLButtonElement>());
   const id = useId();
-  const filtered = useMemo(() => filterCharacterChoices(choices, query, lesson), [choices, query, lesson]);
+  const filtered = useMemo(() => filterCharacterChoices(choices, query, lesson).filter((choice) => !flaggedOnly || marks[`character:${choice.character}`]?.flagged), [choices, query, lesson, flaggedOnly, marks]);
   const tabCharacter = filtered.find((choice) => choice.character === focused)?.character ??
     filtered.find((choice) => choice.character === selected?.character)?.character ?? filtered[0]?.character;
 
@@ -56,7 +64,7 @@ export function CharacterPicker({ choices, selected, onChoose }: {
         if (!value) { setQuery(""); setFocused(null); }
       }}>
         <PopoverTrigger asChild data-slot="button">
-          <Button id="writing-character" variant="secondary" className="character-picker-trigger">
+          <Button id="writing-character" variant="secondary" className="character-picker-trigger study-state" data-state={progress[selected?.character ?? ""] ?? "neutral"}>
             <span lang="zh-Hans">{selected?.character ?? "Choose a character"}</span>
             <ChevronDown size={18} aria-hidden="true" />
           </Button>
@@ -99,6 +107,7 @@ export function CharacterPicker({ choices, selected, onChoose }: {
             </InputGroup>
           </Field>
           <div className="character-picker-filter">
+            <CheckboxField checked={flaggedOnly} disabled={marksLoading || marksError} onCheckedChange={(checked) => { setFlaggedOnly(checked === true); setFocused(null); }}>Flagged only</CheckboxField>
             <CheckboxField checked={lesson !== null} onCheckedChange={(checked) => {
               setLesson(checked === true ? 1 : null);
               setFocused(null);
@@ -110,8 +119,8 @@ export function CharacterPicker({ choices, selected, onChoose }: {
                 }}>
                   <SelectTrigger id={`${id}-lesson`}><SelectValue /></SelectTrigger>
                   <SelectContent position="popper" align="start">
-                    {Array.from({ length: 15 }, (_, index) => (
-                      <SelectItem key={index + 1} value={String(index + 1)}>Lesson {index + 1}</SelectItem>
+                    {[...new Set(choices.flatMap((choice) => choice.sources.map((source) => source.lesson_number)))].sort((a, b) => a - b).map((number) => (
+                      <SelectItem key={number} value={String(number)}>Lesson {number}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -119,7 +128,7 @@ export function CharacterPicker({ choices, selected, onChoose }: {
             ) : null}
           </div>
           <p className="character-picker-count small muted" role="status">
-            {filtered.length} {filtered.length === 1 ? "character" : "characters"}{lesson !== null ? ` · Lesson ${lesson}` : " · All lessons"}
+            {flaggedOnly && (marksLoading || marksError) ? "Reading saved flags…" : <>{filtered.length} {filtered.length === 1 ? "character" : "characters"}{lesson !== null ? ` · Lesson ${lesson}` : " · All lessons"}</>}
           </p>
           <div id={`${id}-results`} className="character-picker-grid" role="listbox" aria-label="Source characters" onKeyDown={navigate}>
             {filtered.map((choice) => (
@@ -132,20 +141,25 @@ export function CharacterPicker({ choices, selected, onChoose }: {
                 role="option"
                 aria-selected={selected?.character === choice.character}
                 aria-label={choice.character}
+                aria-describedby={`${id}-${choice.character}-status`}
                 tabIndex={choice.character === tabCharacter ? 0 : -1}
                 variant="outline"
-                className="character-picker-option"
+                className={`character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
+                data-state={progress[choice.character] ?? "neutral"}
                 onFocus={() => setFocused(choice.character)}
                 onClick={() => { onChoose(choice); setOpen(false); setQuery(""); setFocused(null); }}
                 title={[choice.sourceWord, choice.printedPinyin, choice.sources.find((source) => source.id === choice.sourceItemId)?.english].filter(Boolean).join(" · ")}
               >
                 <span lang="zh-Hans">{choice.character}</span>
+                <span id={`${id}-${choice.character}-status`} className="sr-only">{writingLabels[progress[choice.character] ?? "neutral"]}{marks[`character:${choice.character}`]?.flagged ? " · Flagged" : ""}</span>
                 {selected?.character === choice.character ? <Check size={12} aria-hidden="true" /> : null}
+                {marks[`character:${choice.character}`]?.flagged && <Bookmark className="character-flag-icon" size={12} fill="currentColor" aria-hidden="true" />}
               </Button>
             ))}
           </div>
-          {!filtered.length ? <p className="character-picker-empty">No matching characters. Try another term or turn off the lesson filter.</p> : null}
+          {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <p className="character-picker-empty">{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p> : null}
           <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p>
+          <WritingLegend />
         </PopoverContent>
       </Popover>
     </Field>

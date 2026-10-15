@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
+import { Bookmark } from "lucide-react";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
 import { db } from "@/lib/storage/db.client";
+import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "./SourceDetails";
 import { Button } from "@/components/ui/button";
@@ -39,14 +41,24 @@ function LessonReaderContent({
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"learning" | "source">(initialMode);
   const [optionalOpen, setOptionalOpen] = useState(false);
+  const [flaggedOnly, setFlaggedOnly] = useState(false);
+  const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
   const preferences = useLiveQuery(() => db.preferences.toArray());
-  const progress = useLiveQuery(
-    () => db.lessonProgress.get(lesson.id),
-    [lesson.id],
-  );
+  const progressRecords = useLiveQuery(() => db.lessonProgress.toArray());
+  const progress = progressRecords?.find((record) => record.lessonId === lesson.id);
   const plan = useMemo(() => buildLearningPlan(lesson), [lesson]);
+  const sectionIds = useMemo(
+    () => lesson.sections.map((section) => section.id),
+    [lesson.sections],
+  );
+  const {
+    marks,
+    isLoading: marksLoading,
+    error: marksError,
+    retry: retryStudyMarks,
+  } = useStudyMarks(sectionIds);
   const [active, setActive] = useState(
     plan.core[0]?.section.id ?? lesson.sections[0]?.id ?? "",
   );
@@ -141,6 +153,16 @@ function LessonReaderContent({
       setMessage(
         "Progress could not be saved. Check browser storage and retry.",
       );
+    }
+  }
+  async function toggleFlag(id: string) {
+    setPendingFlagId(id);
+    try {
+      await toggleStudyMark(id, "flagged");
+    } catch {
+      setMessage("Section flag could not be saved. Check browser storage and retry.");
+    } finally {
+      setPendingFlagId(null);
     }
   }
   useEffect(() => {
@@ -251,6 +273,32 @@ function LessonReaderContent({
       progress?.lessonId === lesson.id &&
       progress.completedSectionIds.includes(item.section.id),
   ).length;
+  const sectionTitle = (section: Section) => {
+    const translatedTitle =
+      mode === "learning" &&
+      meanings &&
+      !section.title?.en &&
+      section.title?.zh
+        ? translations[section.title.zh]
+        : undefined;
+    if (section.title?.en) return { text: section.title.en, lang: "en" };
+    if (translatedTitle) return { text: translatedTitle, lang: "en" };
+    if (section.title?.zh) {
+      return { text: section.title.zh, lang: "zh-Hans" };
+    }
+    return { text: section.type.replaceAll("_", " "), lang: "en" };
+  };
+  const sectionIsStudied = (id: string) =>
+    progress?.lessonId === lesson.id &&
+    progress.completedSectionIds.includes(id);
+  const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
+  const mapSections = visibleSections.filter(
+    (section) => !flaggedOnly || sectionIsFlagged(section.id),
+  );
+  const flaggedSectionCount = visibleSections.filter((section) =>
+    sectionIsFlagged(section.id),
+  ).length;
+  const progressLoading = progressRecords === undefined || marksLoading;
   const renderSection = (
     section: Section,
     learningEntry?: LearningSection,
@@ -263,9 +311,8 @@ function LessonReaderContent({
       section.title?.zh
         ? translations[section.title.zh]
         : undefined;
-    const studied =
-      progress?.lessonId === lesson.id &&
-      progress.completedSectionIds.includes(section.id);
+    const studied = sectionIsStudied(section.id);
+    const flagged = sectionIsFlagged(section.id);
     return (
       <section
         key={section.id}
@@ -275,17 +322,32 @@ function LessonReaderContent({
       >
         <Card className="reading-card">
           <div className="reader-section-heading">
-            <h2>
-              {section.title?.en ? (
-                section.title.en
-              ) : translatedTitle ? (
-                <span className="meaning learning-translation" lang="en">
-                  {translatedTitle}
-                </span>
-              ) : (
-                section.type.replaceAll("_", " ")
-              )}
-            </h2>
+            <div className="reader-section-title">
+              <h2>
+                {section.title?.en ? (
+                  section.title.en
+                ) : translatedTitle ? (
+                  <span className="meaning learning-translation" lang="en">
+                    {translatedTitle}
+                  </span>
+                ) : (
+                  section.type.replaceAll("_", " ")
+                )}
+              </h2>
+              {studied || flagged ? (
+                <Badge
+                  variant="secondary"
+                  className={`study-state${flagged ? " study-flagged" : ""}`}
+                  data-state={flagged ? "practiced" : "perfect"}
+                >
+                  {flagged && studied
+                    ? "Flagged · studied"
+                    : flagged
+                      ? "Flagged"
+                      : "Studied"}
+                </Badge>
+              ) : null}
+            </div>
             {section.title?.zh ? (
               <p lang="zh-Hans" className="small muted">
                 {section.title.zh}
@@ -330,12 +392,27 @@ function LessonReaderContent({
             {mode === "learning" && core ? (
               <Button
                 variant="secondary"
+                className={studied ? "study-state" : undefined}
+                data-state={studied ? "perfect" : undefined}
                 aria-pressed={studied}
                 onClick={() => void saveSection(section.id, true)}
               >
                 {studied ? "Studied · undo" : "Mark studied"}
               </Button>
             ) : null}
+            <Button
+              variant={flagged ? "secondary" : "ghost"}
+              size="lg"
+              className={`study-flag-button${flagged ? " study-flagged" : ""}`}
+              aria-pressed={flagged}
+              disabled={
+                marksLoading || Boolean(marksError) || pendingFlagId !== null
+              }
+              onClick={() => void toggleFlag(section.id)}
+            >
+              <Bookmark aria-hidden="true" />
+              {flagged ? "Remove flag" : "Flag for later"}
+            </Button>
             <SourceDetails
               source={section.source}
               verification={section.verification}
@@ -487,12 +564,122 @@ function LessonReaderContent({
           ) : null}
         </div>
       </div>
+      {visibleSections.length ? (
+        <nav
+          className="lesson-map"
+          aria-label="Section quick navigation"
+          aria-busy={progressLoading}
+        >
+          <div className="lesson-map-heading">
+            <div>
+              <h2>Sections</h2>
+              <p className="small muted">
+                Jump to a section and see its saved status.
+              </p>
+            </div>
+            {flaggedSectionCount || flaggedOnly ? (
+              <Button
+                type="button"
+                size="sm"
+                variant={flaggedOnly ? "default" : "secondary"}
+                aria-pressed={flaggedOnly}
+                disabled={progressLoading && !flaggedOnly}
+                onClick={() => setFlaggedOnly((current) => !current)}
+              >
+                {flaggedOnly
+                  ? "Show all sections"
+                  : `Flagged only (${flaggedSectionCount})`}
+              </Button>
+            ) : null}
+          </div>
+          {mapSections.length ? (
+            <ul className="lesson-map-items">
+              {mapSections.map((section) => {
+                const studied = sectionIsStudied(section.id);
+                const flagged = sectionIsFlagged(section.id);
+                const title = sectionTitle(section);
+                const status = progressLoading
+                  ? "Loading status"
+                  : marksError
+                    ? studied
+                      ? "Studied · flag status unavailable"
+                      : "Status unavailable"
+                    : flagged
+                      ? studied
+                        ? "Flagged · studied"
+                        : "Flagged"
+                      : studied
+                        ? "Studied"
+                        : "Unfinished";
+                const dataState = flagged
+                  ? "practiced"
+                  : studied
+                    ? "perfect"
+                    : "neutral";
+                return (
+                  <li key={section.id}>
+                    <a
+                      className={`study-state lesson-map-link${
+                        flagged ? " study-flagged" : ""
+                      }`}
+                      data-state={dataState}
+                      aria-current={
+                        selectedId === section.id ? "location" : undefined
+                      }
+                      href={`#${section.id}`}
+                      onClick={() => void saveSection(section.id)}
+                    >
+                      <span className="lesson-map-order">{section.order}</span>
+                      <span className="lesson-map-title">
+                        <span lang={title.lang}>{title.text}</span>
+                      </span>
+                      <span className="lesson-map-status">{status}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="small muted" role="status">
+              No visible sections are flagged. Show all sections to continue.
+            </p>
+          )}
+          <div
+            className="lesson-map-legend"
+            role="group"
+            aria-label="Section status key"
+          >
+            <span className="study-state" data-state="perfect">
+              Studied
+            </span>
+            <span className="study-state study-flagged" data-state="practiced">
+              Flagged
+            </span>
+            <span className="study-state" data-state="neutral">
+              Unfinished
+            </span>
+          </div>
+        </nav>
+      ) : null}
       {mode === "learning" && plan.core.length ? (
         <p className="small muted" aria-live="polite">
           {completedCore} of {plan.core.length} core sections studied
         </p>
       ) : null}
       {message ? <Alert variant="error">{message}</Alert> : null}
+      {marksError ? (
+        <Alert variant="error">
+          {marksError}{" "}
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={retryStudyMarks}
+          >
+            Retry saved marks
+          </Button>
+        </Alert>
+      ) : null}
       {resumeNotice ? (
         <Alert variant="info" className="resume-source-notice">
           {resumeNotice}

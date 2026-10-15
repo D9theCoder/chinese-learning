@@ -18,6 +18,8 @@ colors:
   error-text: "#862c31"
   warning-background: "#f9edcc"
   warning-text: "#715019"
+  success-background: "#e1f2e6"
+  success-text: "#235639"
   character-selected-border: "#629d87"
   vocabulary-hover: "#f1f7f5"
   vocabulary-border: "#dde7e2"
@@ -407,6 +409,34 @@ stop, at the existing shared stroke and control sizes.
 ### Vocabulary and Writing
 
 Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. The sheet keeps the large Chinese title and quiet pinyin together, offers individual character links, and exposes source details. Writing retains the source word and printed pinyin when resolved, then presents one character selector and the primary writing action. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
+
+### Saved study status and flags
+
+Success green (`success-background` / `success-text`) identifies studied reading
+sections and finished writing with no mistakes. Warning gold identifies finished
+writing with one or more mistakes. Soft green neutrals identify unfinished work.
+These status colors use explicit words and icons; mint continues to identify
+selection, and an inset outline identifies the selected writing character
+without replacing its saved status color.
+
+Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
+Flagged label. Lesson map tiles prioritize a red flag while retaining the Studied
+label when both apply. Character picker flags use a red icon and border, preserving
+the green/yellow/neutral writing background. Every flag is a separate 44px control
+with `aria-pressed`; never nest it inside a vocabulary detail trigger.
+
+The lesson reader includes a bounded, scrollable section map with source order,
+section titles, and explicit Studied, Flagged, or Unfinished labels. Its grid
+adapts to two columns on phones and the available reading width on desktop.
+Map links jump to the section and save the reading position. Flagged-only filters
+on the map, Express collections, and character picker support quick return.
+Lesson catalog rows show saved studied-section counts and independent flag counts.
+
+Vocabulary rows and character practice links use the same saved writing status
+in Lessons, Express, and Writing. The writing picker and selected-character
+summary repeat that status. Words remain unfinished until all their Han
+characters have finished practice. Handwriting has no manual completion toggle;
+grammar/sentence reading and lesson sections retain explicit studied controls.
 
 ### Express Learn compositions
 

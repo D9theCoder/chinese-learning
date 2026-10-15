@@ -94,6 +94,23 @@ independent exports are the backup mechanism.
   written before the removal still restore learner records; their download
   entries are ignored rather than restored.
 - Review cards require explicit enrollment; recognition and writing remain distinct.
+- Learner bookmarks flag individual source sections, vocabulary, grammar, and
+  sentences, or individual writing characters, for return visits. Flags are
+  independent of study completion and live in local IndexedDB backups.
+- Lesson core sections retain explicit **Mark studied** controls. Express
+  grammar and sentences have their own explicit studied controls under canonical
+  item IDs. Reading or flagging an item never finishes handwriting practice.
+- Handwriting status is shared by Han character across Lessons, Express Learn,
+  and Writing, regardless of the source entry used to start practice. Only an
+  actually finished stroke quiz counts: zero mistakes is green; one or more
+  mistakes is yellow; no finished attempt is neutral. The latest finished
+  attempt determines the status; a later interrupted attempt does not erase it.
+  A word is finished only after every distinct Han character is finished.
+  These colors describe practice, not language proficiency or review scheduling.
+- Source vocabulary search groups equivalent occurrences (same Hanzi, printed
+  pinyin, definitions, part of speech, and measure words) into one result with
+  links to each original occurrence. Different senses remain distinct. Canonical
+  records and chapter lists retain their original IDs and source order.
 - Textbook publishing rights remain unverified. Public deployment is excluded
   until rights and suitable access control are resolved.
 
@@ -173,6 +190,8 @@ are implemented. Validation and remaining device limits are recorded in
   A device voice does not make corpus study available offline. Express browsing
   does not mark lessons complete or enroll review cards automatically; existing
   vocabulary-review enrollment and character-writing actions remain explicit.
+  Flagged-only filters apply to loaded collection entries; Load more retains
+  reviewed pagination and lets the learner inspect the remaining entries.
 
 ### Reference and delivery boundary
 

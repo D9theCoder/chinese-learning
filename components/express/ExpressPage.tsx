@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
-import { object, text } from "@/lib/corpus/content";
+import { characters, object, text } from "@/lib/corpus/content";
 import { categoryLabels, type BrowsePage, type Course, type ExpressEnvelope, type ExpressOverview, type GrammarCategory, type LearningEntry } from "@/lib/express/types";
 import { VocabularyList } from "@/components/vocabulary/VocabularyList";
 import { SourceContent } from "@/components/lessons/SourceContent";
@@ -21,6 +21,10 @@ import { StudyAlert } from "@/components/ui/study-alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PronunciationNotice, PronunciationProvider, SoundButton } from "./Pronunciation";
 import { useScrollMemory } from "./use-scroll-memory";
+import { useStudyMarks } from "@/lib/progress/study-marks";
+import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
+import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingLegend } from "@/components/progress/StudyProgress";
+import { CheckboxField } from "@/components/ui/checkbox-field";
 
 function useResource<T>(url: string | null) {
   const [resource, setResource] = useState<{ url: string; value?: ExpressEnvelope<T>; error?: string; status?: number } | null>(null);
@@ -173,6 +177,9 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
       next: data.next_cursor, available: data.available, revision: resource.value!.corpus_revision }));
   }
   const current = pages?.scope === scope ? pages : null;
+  const [flaggedOnly, setFlaggedOnly] = useState(false);
+  const study = useStudyMarks(current?.entries.map((entry) => entry.locator.itemId) ?? []);
+  const displayed = current?.entries.filter((entry) => !flaggedOnly || study.marks[entry.locator.itemId]?.flagged) ?? [];
   useScrollMemory(Boolean(current || detail));
   function updateFilter(key: string, value: string) {
     const next = new URLSearchParams(search.toString());
@@ -197,51 +204,74 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
       <form onSubmit={(event) => { event.preventDefault(); updateFilter("q", query); }}><LabeledField label={branch === "words" ? "Find in this chapter" : "Find in this collection"} htmlFor="express-query"><div className="express-search"><Input id="express-query" maxLength={100} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Hanzi, pinyin, or English" /><Button variant="secondary" type="submit" aria-label="Search this collection"><Search size={18} aria-hidden="true" /></Button></div></LabeledField></form>
     </div>}
     {!grammarDetail && branch !== "grammar" && <PronunciationNotice />}
+    {!grammarDetail && <CheckboxField checked={flaggedOnly} disabled={study.isLoading || Boolean(study.error)} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>}
+    {study.error && <Failure message={study.error} retry={study.retry} />}
+    {branch === "words" && <WritingLegend />}
     {(branch === "topics" || branch === "grammar") && <p className="small muted express-aid-note meaning">English learning aids are app-added, not textbook translations. Source English takes precedence.</p>}
     {resource.error && <Failure message={resource.error} retry={resource.retry}>{resource.status === 409 && <Button variant="link" onClick={() => { setCursor(null); setPages(null); resource.retry(); }}>Refresh collection</Button>}</Failure>}
     {grammarDetail ? detail ? <GrammarDetail entry={detail} /> : !resource.error && <ExpressLoading />
       : current ? <>
-        <p className="small muted express-result-count" role="status">{current.entries.length} of {current.available} {branch === "words" ? "words" : branch === "grammar" ? "points" : "entries"}{search.get("q") ? ` matching “${search.get("q")}”` : ""}</p>
+        <p className="small muted express-result-count" role="status">{flaggedOnly ? study.isLoading ? "Reading saved flags…" : study.error ? "Flag status unavailable" : `${displayed.length} flagged · ${current.entries.length} loaded of ${current.available}` : `${current.entries.length} of ${current.available}`} {branch === "words" ? "words" : branch === "grammar" ? "points" : "entries"}{search.get("q") ? ` matching “${search.get("q")}”` : ""}</p>
         {!current.entries.length ? <Empty className="study-empty"><h2>No matching entries</h2><p>Try another spelling or clear your search.</p>{search.get("q") && <Button variant="secondary" onClick={() => { setQuery(""); updateFilter("q", ""); }}>Clear search</Button>}</Empty>
-          : branch === "words" ? <WordGroups entries={current.entries} revision={current.revision} />
-          : branch === "grammar" ? <Card className="express-menu">{current.entries.map((entry) => <MenuRow key={entry.locator.itemId}
+          : flaggedOnly && study.isLoading ? <Skeleton aria-label="Reading saved flags" />
+          : flaggedOnly && study.error ? null
+          : !displayed.length ? <Empty className="study-empty"><h2>No flagged entries here</h2><p>Flag an entry to return to it here. Load more to check the rest of this collection.</p><Button variant="secondary" onClick={() => setFlaggedOnly(false)}>Show all entries</Button></Empty>
+          : branch === "words" ? <WordGroups entries={displayed} revision={current.revision} />
+          : branch === "grammar" ? <Card className="express-menu">{displayed.map((entry) => <div className="express-grammar-row" key={entry.locator.itemId}><MenuRow
             href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
-            title={text(entry.record.topic_zh) ?? "Grammar point"} description={<span className={/[\u0300\u0301\u0304\u030c]/u.test(String(entry.record.topic_en).normalize("NFD")) ? "pinyin" : "meaning"}>{text(entry.record.topic_en)}</span>} detail={`Chapter ${entry.locator.lessonNumber}`} />)}</Card>
-          : <TopicEntries entries={current.entries} revision={current.revision} />}
+            title={text(entry.record.topic_zh) ?? "Grammar point"} description={<span className={/[\u0300\u0301\u0304\u030c]/u.test(String(entry.record.topic_en).normalize("NFD")) ? "pinyin" : "meaning"}>{text(entry.record.topic_en)}</span>} detail={`Chapter ${entry.locator.lessonNumber}`} />
+            <StudyActions id={entry.locator.itemId} label={text(entry.record.topic_zh) ?? "grammar point"} mark={study.marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />
+          </div>)}</Card>
+          : <TopicEntries entries={displayed} revision={current.revision} />}
         {current.next && <Button variant="secondary" className="express-more" disabled={!resource.value} onClick={() => setCursor(current.next)}> {resource.value ? "Load more" : "Loading…"}<ArrowRight size={18} aria-hidden="true" /></Button>}
       </> : !resource.error && <ExpressLoading />}
   </>;
 }
 
 function WordGroups({ entries, revision }: { entries: LearningEntry[]; revision: string }) {
+  const writing = useWritingProgress(entries.flatMap((entry) => characters(text(entry.record.hanzi) ?? "")));
+  const study = useStudyMarks(entries.map((entry) => entry.locator.itemId));
   const groups = entries.reduce<{ id: string; title: string; entries: LearningEntry[] }[]>((groups, entry) => {
     let group = groups[groups.length - 1];
     if (!group || group.id !== entry.locator.sectionId) { group = { id: entry.locator.sectionId, title: entry.group, entries: [] }; groups.push(group); }
     group.entries.push(entry); return groups;
   }, []);
   return <>{groups.map((group) => <section className="express-word-group" key={group.id}><h2>{group.title}</h2><Card className="express-word-list">
-    <VocabularyList pronunciation entries={group.entries.map((entry) => ({ ...entry.record, source: entry.source, verification: entry.verification }))} revision={revision}
+    <VocabularyList pronunciation progressSnapshot={{ writing, study }} entries={group.entries.map((entry) => ({ ...entry.record, source: entry.source, verification: entry.verification }))} revision={revision}
       sourceLinks={Object.fromEntries(group.entries.filter((entry) => entry.sourceHref).map((entry) => [entry.locator.itemId, entry.sourceHref!]))} />
   </Card></section>)}</>;
 }
 function TopicEntries({ entries, revision }: { entries: LearningEntry[]; revision: string }) {
+  const study = useStudyMarks(entries.map((entry) => entry.locator.itemId));
+  const { marks } = study;
+  const writing = useWritingProgress(entries.flatMap((entry) => characters(text(entry.record.hanzi) ?? "")));
+  const { progress } = writing;
   // Keep reviewed interleaving/order, including vocabulary in mixed collections.
   return <div className="express-topic-entries">{entries.map((entry) => entry.locator.kind === "word"
-    ? <Card className="express-word-list" key={entry.locator.itemId}><VocabularyList pronunciation entries={[{ ...entry.record, source: entry.source, verification: entry.verification }]} revision={revision} sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}} /></Card>
+    ? <Card className="express-word-list" key={entry.locator.itemId}><VocabularyList pronunciation progressSnapshot={{ writing, study }} entries={[{ ...entry.record, source: entry.source, verification: entry.verification }]} revision={revision} sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}} /></Card>
     : <Card className="express-sentence" key={entry.locator.itemId}>
       {entry.context && entry.context.length > 0 && <div className="express-context"><span className="small muted">Previous source turn</span>{entry.context.map((context) => <div key={context.locator.itemId}><p lang="zh-Hans">{text(context.record.hanzi)}</p><p className="pinyin">{text(context.record.pinyin) ?? "Pinyin not supplied"}</p><p className="meaning">{context.english.text ?? "Meaning not supplied"}</p></div>)}</div>}
       <div className="express-utterance"><div><p className="zh" lang="zh-Hans">{text(entry.record.hanzi)}</p><p className="pinyin">{text(entry.record.pinyin) ?? "Pinyin not supplied"}</p></div><SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} /></div>
       <p className="meaning">{entry.english.text ?? "Meaning not supplied"}</p>
+      <StudyActions id={entry.locator.itemId} label={text(entry.record.hanzi) ?? "sentence"} mark={marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />
+      <details className="sentence-writing"><summary>Practice writing these characters</summary>
+        <WritingBadge status={getWordWritingStatus(text(entry.record.hanzi) ?? "", progress)} />
+        <CharacterPracticeLinks word={text(entry.record.hanzi) ?? ""} sourceId={entry.locator.itemId} />
+      </details>
       <div className="express-entry-footer"><span className="small muted">Chapter {entry.locator.lessonNumber}{text(entry.record.speaker) ? ` · ${text(entry.record.speaker)}` : ""}{entry.english.provenance === "learning_aid" ? " · English learning aid" : ""}</span>{entry.sourceHref && <Button asChild variant="link"><Link href={entry.sourceHref}>Original source<ChevronRight size={16} aria-hidden="true" /></Link></Button>}</div>
       <SourceDetails source={entry.source} verification={entry.verification} id={entry.locator.itemId} />
     </Card>)}</div>;
 }
 function GrammarDetail({ entry }: { entry: LearningEntry }) {
+  const study = useStudyMarks([entry.locator.itemId]);
+  const { marks } = study;
   const examples = entry.record.examples;
   const exampleRows = Array.isArray(examples) && examples.every((example) => text(object(example).hanzi))
     ? examples.map(object) : null;
   const speakable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…]/u.test(value);
   return <Card className="express-grammar-detail">
+    {study.error && <Failure message={study.error} retry={study.retry} />}
+    <StudyActions id={entry.locator.itemId} label={text(entry.record.topic_zh) ?? "grammar point"} mark={marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />
     <SourceContent value={Object.fromEntries(Object.entries(entry.record).filter(([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key)))} translations={entry.aids} />
     {!entry.english.text && <p className="meaning muted">English explanation not supplied.</p>}
     {examples !== undefined && examples !== null && <section className="express-grammar-examples">

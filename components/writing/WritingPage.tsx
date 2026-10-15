@@ -14,6 +14,9 @@ import { CharacterPicker } from "./CharacterPicker";
 import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useWritingProgress } from "@/lib/progress/writing";
+import { useStudyMarks } from "@/lib/progress/study-marks";
+import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ssr: false,
   loading: () => (
@@ -27,6 +30,8 @@ type Selection = CharacterChoice;
 export function WritingPage() {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
+  const writing = useWritingProgress([...choices.map((choice) => choice.character), ...(selected ? [selected.character] : [])]);
+  const study = useStudyMarks([...choices.map((choice) => `character:${choice.character}`), ...(selected ? [`character:${selected.character}`] : [])]);
   const [message, setMessage] = useState(
     "Loading characters from your source vocabulary…",
   );
@@ -186,7 +191,7 @@ export function WritingPage() {
           >
             <Icon name="previous" />
           </Button>
-          <CharacterPicker choices={choices} selected={selected} onChoose={choose} />
+          <CharacterPicker choices={choices} selected={selected} onChoose={choose} progress={writing.progress} marks={study.marks} marksLoading={study.isLoading} marksError={Boolean(study.error)} />
           <Button
             variant="secondary"
             size="icon"
@@ -198,6 +203,11 @@ export function WritingPage() {
           </Button>
         </div>
       ) : null}
+      {writing.error || study.error ? <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert> : null}
+      {selected && <div className="writing-summary" aria-live="polite">
+        <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
+        <StudyActions id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
+      </div>}
       {message ? (
         <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
           {message}

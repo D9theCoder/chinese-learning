@@ -1,0 +1,101 @@
+import { expect, test, type Page, type BrowserContext } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+
+async function draw(page: Page, context: BrowserContext, character: string, wrong = false) {
+  const geometry = await (await page.request.get(`/hanzi-data/${encodeURIComponent(character)}.json`)).json();
+  const surface = page.locator(".writer-target svg");
+  await surface.scrollIntoViewIfNeeded();
+  const box = await surface.boundingBox();
+  if (!box) throw new Error("Writing surface missing");
+  const cdp = await context.newCDPSession(page);
+  const scale = (box.width - 48) / 1024;
+  async function stroke(points: { x: number; y: number; id: number }[]) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [points[0]] });
+    for (const point of points.slice(1)) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point] });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  }
+  if (wrong) {
+    await stroke([{ x: box.x + 30, y: box.y + 30, id: 1 }, { x: box.x + box.width - 30, y: box.y + box.height - 30, id: 1 }]);
+    await expect(page.locator(".practice-feedback")).toContainText("mistake");
+  }
+  for (const median of geometry.medians as number[][][]) {
+    await stroke(median.map(([x, y]) => ({ x: box.x + 24 + x * scale, y: box.y + 24 + (900 - y) * scale, id: 1 })));
+  }
+  await cdp.detach();
+  await expect(page.locator(".practice-feedback")).toContainText("Practice saved.");
+}
+
+test("search groups repeated words and keeps their original lesson links", async ({ page }) => {
+  await page.goto("/vocabulary");
+  await page.getByRole("textbox", { name: "Search term" }).fill("nimen");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Explore 你们", exact: true })).toHaveCount(1);
+  await page.getByRole("button", { name: "Explore 你们", exact: true }).click();
+  const occurrences = page.locator(".vocabulary-occurrences a");
+  await expect(occurrences).toHaveCount(2);
+  await expect(occurrences.nth(0)).toHaveAttribute("href", /\/lessons\/1#/);
+  await expect(occurrences.nth(1)).toHaveAttribute("href", /\/lessons\/5#/);
+});
+
+test("section study and flags survive reload and support quick return", async ({ page }) => {
+  await page.goto("/lessons/1");
+  const section = page.locator(".lesson-section").first();
+  const id = await section.getAttribute("id");
+  const jump = page.locator(`.lesson-map-link[href="#${id}"]`);
+  await section.getByRole("button", { name: "Mark studied", exact: true }).click();
+  await expect(jump).toHaveAttribute("data-state", "perfect");
+  await section.getByRole("button", { name: "Flag for later", exact: true }).click();
+  await expect(jump).toHaveClass(/study-flagged/);
+  await page.reload();
+  await expect(jump).toContainText("Flagged · studied");
+  await page.getByRole("button", { name: /Flagged only/ }).click();
+  await expect(page.locator(".lesson-map-link")).toHaveCount(1);
+  await jump.click();
+  await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  await page.goto("/lessons");
+  await expect(page.locator('.lesson-row[href="/lessons/1"]')).toContainText("1 section studied");
+  await expect(page.locator('.lesson-row[href="/lessons/1"]')).toContainText("1 flagged");
+});
+
+test("real strokes synchronize neutral, yellow, and green across all study surfaces", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Uses Chromium CDP to synthesize touch strokes.");
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
+  await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
+  await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "neutral");
+  await page.getByRole("button", { name: "Flag 你", exact: true }).click();
+  await page.getByRole("button", { name: "Choose a source character" }).click();
+  await page.getByRole("checkbox", { name: "Flagged only" }).check();
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.getByRole("option", { name: "你", exact: true }).click();
+  const lesson = await context.newPage();
+  await lesson.goto("/lessons/1");
+  const lessonWord = lesson.getByRole("button", { name: "Explore 你", exact: true });
+  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "neutral");
+  await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+  await draw(page, context, "你", true);
+  await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "practiced");
+  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "practiced");
+  await page.getByRole("button", { name: "Restart practice", exact: true }).click();
+  await draw(page, context, "你");
+  await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "perfect");
+  await expect(lessonWord.locator(".writing-status")).toHaveAttribute("data-state", "perfect");
+  // An interrupted repeat must not erase the last finished attempt.
+  await page.getByRole("button", { name: "Restart practice", exact: true }).click();
+  await page.goto("/express/words/dc2-ec1/1");
+  const word = page.getByRole("button", { name: "Explore 你", exact: true });
+  await expect(word.locator(".writing-status")).toHaveAttribute("data-state", "perfect");
+  await page.getByRole("button", { name: "Flag 你", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Flagged only" }).check();
+  await expect(page.locator(".vocab-row")).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Unflag 你", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
+  await page.getByRole("button", { name: "Choose a source character" }).click();
+  await expect(page.getByRole("option", { name: "你", exact: true })).toHaveAttribute("data-state", "perfect");
+  await mkdir(".impeccable/review/study-progress", { recursive: true });
+  await page.screenshot({ path: ".impeccable/review/study-progress/mobile-picker.png" });
+  await lesson.close();
+  expect(errors).toEqual([]);
+});

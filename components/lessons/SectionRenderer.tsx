@@ -6,8 +6,8 @@ import { SourceContent } from "./SourceContent";
 import { VocabularyList } from "@/components/vocabulary/VocabularyList";
 import { ExerciseResponse } from "@/components/exercises/ExerciseResponse";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
+import { CharacterPracticeLinks, WritingLegend } from "@/components/progress/StudyProgress";
 
 type Props = {
   section: Section;
@@ -154,20 +154,8 @@ export function CharacterWritingSection({
         separately attributed stroke geometry.
       </p>
       <h3>Practice characters</h3>
-      <div className="chips">
-        {records(section.content.practice_characters).map((entry, index) =>
-          text(entry.character) ? (
-            <Button asChild variant="outline" className="character-chip" key={index}>
-              <a
-                lang="zh-Hans"
-                href={`/writing?character=${encodeURIComponent(String(entry.character))}&source=${section.id}`}
-              >
-                {String(entry.character)}
-              </a>
-            </Button>
-          ) : null,
-        )}
-      </div>
+      <WritingLegend />
+      <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} />
     </>
   );
 }
