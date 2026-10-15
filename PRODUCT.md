@@ -95,6 +95,12 @@ independent exports are the backup mechanism.
   version 3. The installable PWA shell and its offline notice remain. Backups
   written before the removal still restore learner records; their download
   entries are ignored rather than restored.
+- Settings offers browser app installation: a native prompt when the browser
+  supplies one, manual Android/desktop/Safari guidance otherwise, and an
+  installed state in standalone windows. Production uses a stable app identity,
+  standalone manifest, regular and maskable icons, and an Apple touch icon.
+  Installation retains authentication and online-course requirements; it does
+  not restore the removed download system or synchronize learner records.
 - Review cards require explicit enrollment; recognition and writing remain distinct.
 - Learner bookmarks flag individual source sections, vocabulary, grammar, and
   sentences, or individual writing characters, for return visits. Flags are

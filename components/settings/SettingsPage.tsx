@@ -11,6 +11,7 @@ import { CheckboxField } from "@/components/ui/checkbox-field";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { InstallApp } from "@/components/offline/InstallApp";
 export function SettingsPage() {
   const preferences = useLiveQuery(() => db.preferences.toArray());
   const [message, setMessageText] = useState("");
@@ -98,6 +99,7 @@ export function SettingsPage() {
         <h1>Settings &amp; your data</h1>
         <p>Keep study preferences and independent backups on your terms.</p>
       </div>
+      <InstallApp />
       <Card className="panel">
         <h2>Reading preferences</h2>
         <div className="toolbar">

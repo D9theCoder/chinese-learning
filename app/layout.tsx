@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/offline/ServiceWorkerRegistration";
+import { InstallAppProvider } from "@/components/offline/InstallApp";
 
 export const metadata: Metadata = {
   title: { default: "Chinese learning", template: "%s | Chinese learning" },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   formatDetection: { telephone: false },
+  icons: { apple: "/icons/icon-192.png" },
 };
 export const viewport: Viewport = {
   width: "device-width",
@@ -23,10 +25,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <AppShell>
-          <ServiceWorkerRegistration />
-          {children}
-        </AppShell>
+        <InstallAppProvider>
+          <AppShell>
+            <ServiceWorkerRegistration />
+            {children}
+          </AppShell>
+        </InstallAppProvider>
       </body>
     </html>
   );

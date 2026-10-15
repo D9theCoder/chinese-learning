@@ -43,6 +43,33 @@ npm run start
 The build first validates the corpus and reconciles generated indexes on a temporary
 copy. It does not rewrite canonical data, indexes, or historical reports.
 
+## Install as an app
+
+Open **Settings → Install Chinese learning** on the production site over HTTPS.
+When Chrome, Edge, or Brave offers a native install prompt, choose **Install app**
+and confirm in the browser. The app opens from your home screen or desktop in a
+standalone window, without the usual browser toolbar.
+
+If the button is absent, expand **Install from your browser menu**:
+
+- Android Chrome/Brave: browser menu → **Install app** or **Add to Home screen**,
+  if offered.
+- iPhone/iPad: open in Safari → **Share → Add to Home Screen**; enable **Open as
+  Web App** if shown.
+- Desktop Chrome/Edge/Brave: use the address-bar install icon or browser menu.
+
+The browser decides whether installation is available; installed apps, private
+browsing, device policy, and browser support can affect the offer. Loopback
+(`localhost`/`127.0.0.1`) is suitable for local checks; an HTTP LAN address is
+not a secure installation origin. Private deployment authentication remains
+required and may affect installability until the browser can access the manifest,
+icons, and app shell. Installation does not bypass that authentication.
+
+Installation does not download lessons or enable offline corpus access. Learning
+records remain in browser storage; export backups independently. Safari home-screen
+apps may use separate storage from browser tabs, so export/restore when moving
+existing records between those contexts.
+
 ## Study workflows
 
 - Start or resume a lesson from the home page; read sections in their original order.

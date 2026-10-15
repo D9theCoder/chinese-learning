@@ -49,10 +49,32 @@ release acceptance remain outside the completed work.
 - Production Serwist worker with the app-shell precache and an offline notice. The
   download system was removed on 2026-10-14: lessons, search, and practice read the
   private corpus API and need a connection.
+- Browser installation in Settings: one-use native install prompts, cancellation
+  and failure feedback, browser-menu/Safari instructions, and standalone-window
+  detection. The manifest has a stable identity and 192/512px regular icons plus
+  a maskable icon; iOS uses the Apple touch icon. Installation retains private
+  authentication, browser-local records, and online-course requirements.
 - Non-mutating corpus reconciliation; canonical source files, generated corpus
   indexes, Python scripts, and historical reports are preserved.
 
 ## Validation evidence
+
+### Browser app installation (2026-10-15)
+
+- All 166 Vitest tests across 25 files passed, including six installation behavior
+  checks. Strict TypeScript, focused ESLint, corpus reconciliation, and the
+  production webpack/Serwist build passed.
+- All 29 production Playwright API/mobile-Chromium scenarios passed.
+- Running production Chromium returned no manifest or installability errors and
+  supplied the native `beforeinstallprompt` event. The manifest, icons, Apple
+  touch-icon link, and active production worker were observed.
+- Synthetic prompt events exercised accepted/dismissed/error outcomes, one-use
+  consumption, and installation confirmation in the actual Settings surface.
+  The final build also passed dismissal/confirmation and 320/390/1280px overflow
+  checks; phone/desktop captures retained the established controls and tokens.
+- Native OS installation, physical Android Chrome/Brave, iOS home-screen
+  installation, and protected deployment installability remain unverified.
+  See [installation instructions](../README.md#install-as-an-app).
 
 ### Download system removal (2026-10-14)
 
