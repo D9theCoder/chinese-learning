@@ -184,11 +184,10 @@ test("select menus and search tabs preserve preferences, character context, and 
   await expect(page.locator(".reader")).toHaveClass(/font-large/);
   await page.getByRole("button", { name: "Original source", exact: true }).click();
   const source = await (await page.request.get("/api/corpus/lessons/4")).json();
-  const jump = page.getByRole("combobox", { name: "Jump to an original source section" });
-  await jump.click();
-  await expect(page.getByRole("option")).toHaveCount(source.data.sections.length);
-  await page.getByRole("option").nth(2).click();
-  await expect(jump).toBeFocused();
+  await page.getByRole("button", { name: "Open section map" }).click();
+  const map = page.getByRole("dialog", { name: "Lesson sections" });
+  await expect(map.locator(".lesson-map-link")).toHaveCount(source.data.sections.length);
+  await map.locator(".lesson-map-link").nth(2).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe(source.data.sections[2].id);
   const target = page.locator(`[id="${source.data.sections[2].id}"]`);
@@ -564,29 +563,33 @@ test("resume reveals saved reference and optional positions without losing core 
   await studied.click();
   await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Original source", exact: true }).click();
-  const originalJump = page.getByRole("combobox", { name: "Jump to an original source section" });
-  await originalJump.click();
-  await page.getByRole("option", { name: "10. Comprehensive Exercises", exact: true }).click();
+  const mapTrigger = page.getByRole("button", { name: "Open section map" });
+  const map = page.getByRole("dialog", { name: "Lesson sections" });
+  await mapTrigger.click();
+  await map.getByRole("link", { name: /^10\. Comprehensive Exercises/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe("dc2-ec1-l15-s10");
   await page.goto("/lessons/15?resume=1");
   await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(originalJump).toHaveText("10. Comprehensive Exercises");
+  await mapTrigger.click();
+  await expect(map.locator('[aria-current="location"]')).toHaveAttribute("href", "#dc2-ec1-l15-s10");
+  await page.keyboard.press("Escape");
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");
   await expect(page.locator(".learning-translation")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Learning", exact: true }).click();
   await page.locator(".reader > .optional-practice > summary").click();
-  const learningJump = page.getByRole("combobox", { name: "Jump to a learning section" });
-  await learningJump.click();
-  await page.getByRole("option", { name: "11. Part Two Writing Chinese Characters", exact: true }).click();
+  await mapTrigger.click();
+  await map.getByRole("link", { name: /^11\. Part Two Writing Chinese Characters/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe("dc2-ec1-l15-s11");
   await page.goto("/lessons/15?resume=1");
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
-  await expect(learningJump).toHaveText("11. Part Two Writing Chinese Characters");
+  await mapTrigger.click();
+  await expect(map.locator('[aria-current="location"]')).toHaveAttribute("href", "#dc2-ec1-l15-s11");
+  await page.keyboard.press("Escape");
   await expect(page.locator(".reader > .optional-practice").getByRole("button", { name: "Mark studied", exact: true })).toHaveCount(0);
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");

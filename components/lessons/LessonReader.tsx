@@ -12,7 +12,7 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { CheckboxField } from "@/components/ui/checkbox-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LessonMinimap } from "./LessonMinimap";
 
 import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -41,7 +41,6 @@ function LessonReaderContent({
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"learning" | "source">(initialMode);
   const [optionalOpen, setOptionalOpen] = useState(false);
-  const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
@@ -292,12 +291,6 @@ function LessonReaderContent({
     progress?.lessonId === lesson.id &&
     progress.completedSectionIds.includes(id);
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
-  const mapSections = visibleSections.filter(
-    (section) => !flaggedOnly || sectionIsFlagged(section.id),
-  );
-  const flaggedSectionCount = visibleSections.filter((section) =>
-    sectionIsFlagged(section.id),
-  ).length;
   const progressLoading = progressRecords === undefined || marksLoading;
   const renderSection = (
     section: Section,
@@ -317,6 +310,7 @@ function LessonReaderContent({
       <section
         key={section.id}
         id={section.id}
+        tabIndex={-1}
         className="lesson-section"
         data-section-type={section.type}
       >
@@ -425,341 +419,230 @@ function LessonReaderContent({
     );
   };
   return (
-    <article
-      className={[
-        "reader",
-        mode === "learning" && !pinyin ? "hide-pinyin" : "",
-        mode === "learning" && !meanings ? "hide-meanings" : "",
-        preferences?.find((preference) => preference.id === "fontSize")
-          ?.value === "large"
-          ? "font-large"
-          : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <header className="reader-header">
-        <Button asChild variant="ghost">
-          <a href="/lessons">Back to lessons</a>
-        </Button>
-        <div className="reader-title-group">
-          <h1 className="lesson-title" lang="zh-Hans">
-            {lesson.title.zh}
-          </h1>
-          {lesson.title.pinyin ? (
-            <p className="pinyin">{lesson.title.pinyin}</p>
-          ) : null}
-          <p>{lesson.title.en}</p>
-        </div>
-        <div className="reader-meta">
-          <p className="small muted">
-            Lesson {lesson.lesson_number}{" "}
-            {lesson.extraction.status !== "completed" ? (
-              <Badge variant="secondary" className="status status-warning">
-                Extraction {lesson.extraction.status.replaceAll("_", " ")}
-              </Badge>
+    <div className="reader-layout">
+      <article
+        className={[
+          "reader",
+          mode === "learning" && !pinyin ? "hide-pinyin" : "",
+          mode === "learning" && !meanings ? "hide-meanings" : "",
+          preferences?.find((preference) => preference.id === "fontSize")
+            ?.value === "large"
+            ? "font-large"
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <header className="reader-header">
+          <Button asChild variant="ghost">
+            <a href="/lessons">Back to lessons</a>
+          </Button>
+          <div className="reader-title-group">
+            <h1 className="lesson-title" lang="zh-Hans">
+              {lesson.title.zh}
+            </h1>
+            {lesson.title.pinyin ? (
+              <p className="pinyin">{lesson.title.pinyin}</p>
             ) : null}
-          </p>
-          <SourceDetails
-            source={lesson.source}
-            extraction={lesson.extraction.status}
-            id={lesson.id}
-          />
-        </div>
-      </header>
-      <div className="reader-view-controls" role="group" aria-label="Lesson view">
-        <Button
-          size="lg"
-          variant={mode === "learning" ? "default" : "secondary"}
-          aria-pressed={mode === "learning"}
-          onClick={() => {
-            setMode("learning");
-            setResumeNotice("");
-          }}
-        >
-          Learning
-        </Button>
-        <Button
-          size="lg"
-          variant={mode === "source" ? "default" : "secondary"}
-          aria-pressed={mode === "source"}
-          onClick={() => {
-            setMode("source");
-            setResumeNotice("");
-          }}
-        >
-          Original source
-        </Button>
-      </div>
-      {mode === "learning" && meanings && hasAddedTranslations ? (
-        <p className="learning-translation-note">
-          App-added English translations are learning aids, not textbook
-          translations.
-        </p>
-      ) : null}
-      <div className="reader-tools">
-        <div className="toolbar">
-          <Select
-            value={selectedId}
-            disabled={!visibleSections.length}
-            onValueChange={(id) => {
-              selectedSection.current = id;
-              document.getElementById(id)?.scrollIntoView();
-              void saveSection(id);
+            <p>{lesson.title.en}</p>
+          </div>
+          <div className="reader-meta">
+            <p className="small muted">
+              Lesson {lesson.lesson_number}{" "}
+              {lesson.extraction.status !== "completed" ? (
+                <Badge variant="secondary" className="status status-warning">
+                  Extraction {lesson.extraction.status.replaceAll("_", " ")}
+                </Badge>
+              ) : null}
+            </p>
+            <SourceDetails
+              source={lesson.source}
+              extraction={lesson.extraction.status}
+              id={lesson.id}
+            />
+          </div>
+        </header>
+        <div className="reader-view-controls" role="group" aria-label="Lesson view">
+          <Button
+            size="lg"
+            variant={mode === "learning" ? "default" : "secondary"}
+            aria-pressed={mode === "learning"}
+            onClick={() => {
+              setMode("learning");
+              setResumeNotice("");
             }}
           >
-            <SelectTrigger
-              aria-label={
-                mode === "learning"
-                  ? "Jump to a learning section"
-                  : "Jump to an original source section"
-              }
-            >
-              <SelectValue placeholder="No sections" />
-            </SelectTrigger>
-            <SelectContent position="popper" align="start">
-              {visibleSections.map((section) => {
-                const translatedTitle =
-                  mode === "learning" &&
-                  meanings &&
-                  !section.title?.en &&
-                  section.title?.zh
-                    ? translations[section.title.zh]
-                    : undefined;
-                return (
-                  <SelectItem key={section.id} value={section.id}>
-                    {section.order}.{" "}
-                    {section.title?.en ??
-                      translatedTitle ??
-                      section.title?.zh ??
-                      section.type.replaceAll("_", " ")}
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
-          {mode === "learning" && hasPinyin ? (
-            <CheckboxField
-              checked={pinyin}
-              onCheckedChange={(checked) =>
-                void db.preferences
-                  .put({ id: "pinyin", value: checked === true })
-                  .catch(() => setMessage("Preference could not be saved."))
-              }
-            >
-              Pinyin
-            </CheckboxField>
-          ) : null}
-          {mode === "learning" && hasMeaning ? (
-            <CheckboxField
-              checked={meanings}
-              onCheckedChange={(checked) =>
-                void db.preferences
-                  .put({ id: "meanings", value: checked === true })
-                  .catch(() => setMessage("Preference could not be saved."))
-              }
-            >
-              Meanings
-            </CheckboxField>
-          ) : null}
-        </div>
-      </div>
-      {visibleSections.length ? (
-        <nav
-          className="lesson-map"
-          aria-label="Section quick navigation"
-          aria-busy={progressLoading}
-        >
-          <div className="lesson-map-heading">
-            <div>
-              <h2>Sections</h2>
-              <p className="small muted">
-                Jump to a section and see its saved status.
-              </p>
-            </div>
-            {flaggedSectionCount || flaggedOnly ? (
-              <Button
-                type="button"
-                size="sm"
-                variant={flaggedOnly ? "default" : "secondary"}
-                aria-pressed={flaggedOnly}
-                disabled={progressLoading && !flaggedOnly}
-                onClick={() => setFlaggedOnly((current) => !current)}
-              >
-                {flaggedOnly
-                  ? "Show all sections"
-                  : `Flagged only (${flaggedSectionCount})`}
-              </Button>
-            ) : null}
-          </div>
-          {mapSections.length ? (
-            <ul className="lesson-map-items">
-              {mapSections.map((section) => {
-                const studied = sectionIsStudied(section.id);
-                const flagged = sectionIsFlagged(section.id);
-                const title = sectionTitle(section);
-                const status = progressLoading
-                  ? "Loading status"
-                  : marksError
-                    ? studied
-                      ? "Studied · flag status unavailable"
-                      : "Status unavailable"
-                    : flagged
-                      ? studied
-                        ? "Flagged · studied"
-                        : "Flagged"
-                      : studied
-                        ? "Studied"
-                        : "Unfinished";
-                const dataState = flagged
-                  ? "practiced"
-                  : studied
-                    ? "perfect"
-                    : "neutral";
-                return (
-                  <li key={section.id}>
-                    <a
-                      className={`study-state lesson-map-link${
-                        flagged ? " study-flagged" : ""
-                      }`}
-                      data-state={dataState}
-                      aria-current={
-                        selectedId === section.id ? "location" : undefined
-                      }
-                      href={`#${section.id}`}
-                      onClick={() => void saveSection(section.id)}
-                    >
-                      <span className="lesson-map-order">{section.order}</span>
-                      <span className="lesson-map-title">
-                        <span lang={title.lang}>{title.text}</span>
-                      </span>
-                      <span className="lesson-map-status">{status}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="small muted" role="status">
-              No visible sections are flagged. Show all sections to continue.
-            </p>
-          )}
-          <div
-            className="lesson-map-legend"
-            role="group"
-            aria-label="Section status key"
-          >
-            <span className="study-state" data-state="perfect">
-              Studied
-            </span>
-            <span className="study-state study-flagged" data-state="practiced">
-              Flagged
-            </span>
-            <span className="study-state" data-state="neutral">
-              Unfinished
-            </span>
-          </div>
-        </nav>
-      ) : null}
-      {mode === "learning" && plan.core.length ? (
-        <p className="small muted" aria-live="polite">
-          {completedCore} of {plan.core.length} core sections studied
-        </p>
-      ) : null}
-      {message ? <Alert variant="error">{message}</Alert> : null}
-      {marksError ? (
-        <Alert variant="error">
-          {marksError}{" "}
+            Learning
+          </Button>
           <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={retryStudyMarks}
+            size="lg"
+            variant={mode === "source" ? "default" : "secondary"}
+            aria-pressed={mode === "source"}
+            onClick={() => {
+              setMode("source");
+              setResumeNotice("");
+            }}
           >
-            Retry saved marks
+            Original source
           </Button>
-        </Alert>
-      ) : null}
-      {resumeNotice ? (
-        <Alert variant="info" className="resume-source-notice">
-          {resumeNotice}
-        </Alert>
-      ) : null}
-      {absentProgress ? (
-        <Alert variant="warning" role="status">
-          Saved progress refers to {absentProgress} sections absent from this
-          source revision. Those records are retained.
-        </Alert>
-      ) : null}
-      {mode === "source" ? (
-        lesson.sections.length ? (
-          lesson.sections.map((section) => renderSection(section))
-        ) : (
-          <Alert variant="warning" role="status">
-            No sections are supplied in this source record.
-          </Alert>
-        )
-      ) : (
-        <>
-          {plan.core.map((item) =>
-            renderSection(item.section, learningSectionById.get(item.section.id), true),
-          )}
-      {mode === "learning" &&
-      (plan.unavailable.length > 0 || plan.excludedItems > 0) ? (
-        <details className="learning-availability">
-          <summary>
-            Source material outside Learning ({plan.unavailable.length}{" "}
-            unavailable, {plan.excludedItems} items outside core study)
-          </summary>
-          <p>
-            Optional/reference items and activities requiring unsupplied source
-            materials stay outside core completion. Original source preserves
-            the complete textbook record.
+        </div>
+        {mode === "learning" && meanings && hasAddedTranslations ? (
+          <p className="learning-translation-note">
+            App-added English translations are learning aids, not textbook
+            translations.
           </p>
-          {plan.unavailable.length ? (
-            <ul>
-              {plan.unavailable.map((item, index) => (
-                <li key={`${item.sectionId}-${index}`}>
-                  <strong>{item.title}</strong>: {item.reason}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <Button variant="secondary" onClick={() => setMode("source")}>
-            Open Original source
-          </Button>
-        </details>
-      ) : null}
-          {!plan.core.length &&
-          !plan.optional.length &&
-          !plan.unavailable.length &&
-          !plan.excludedItems ? (
-            <Alert variant="info">
-              No core or optional material is available in Learning.
-            </Alert>
-          ) : null}
-          {plan.optional.length ? (
-            <details
-              className="optional-practice"
-              open={optionalOpen}
-              onToggle={(event) => {
-                setOptionalOpen(event.currentTarget.open);
-              }}
+        ) : null}
+        {mode === "learning" && (hasPinyin || hasMeaning) ? (
+          <div className="reader-tools">
+            <div className="toolbar">
+              {hasPinyin ? (
+                <CheckboxField
+                  checked={pinyin}
+                  onCheckedChange={(checked) =>
+                    void db.preferences
+                      .put({ id: "pinyin", value: checked === true })
+                      .catch(() => setMessage("Preference could not be saved."))
+                  }
+                >
+                  Pinyin
+                </CheckboxField>
+              ) : null}
+              {hasMeaning ? (
+                <CheckboxField
+                  checked={meanings}
+                  onCheckedChange={(checked) =>
+                    void db.preferences
+                      .put({ id: "meanings", value: checked === true })
+                      .catch(() => setMessage("Preference could not be saved."))
+                  }
+                >
+                  Meanings
+                </CheckboxField>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        {mode === "learning" && plan.core.length ? (
+          <p className="small muted" aria-live="polite">
+            {completedCore} of {plan.core.length} core sections studied
+          </p>
+        ) : null}
+        {message ? <Alert variant="error">{message}</Alert> : null}
+        {marksError ? (
+          <Alert variant="error">
+            {marksError}{" "}
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={retryStudyMarks}
             >
-              <summary>
-                Optional practice and reference ({plan.optional.length})
-              </summary>
-              {plan.optional.map((item) =>
-                renderSection(
-                  item.section,
-                  learningSectionById.get(item.section.id),
-                ),
-              )}
-            </details>
-          ) : null}
-        </>
-      )}
-    </article>
+              Retry saved marks
+            </Button>
+          </Alert>
+        ) : null}
+        {resumeNotice ? (
+          <Alert variant="info" className="resume-source-notice">
+            {resumeNotice}
+          </Alert>
+        ) : null}
+        {absentProgress ? (
+          <Alert variant="warning" role="status">
+            Saved progress refers to {absentProgress} sections absent from this
+            source revision. Those records are retained.
+          </Alert>
+        ) : null}
+        {mode === "source" ? (
+          lesson.sections.length ? (
+            lesson.sections.map((section) => renderSection(section))
+          ) : (
+            <Alert variant="warning" role="status">
+              No sections are supplied in this source record.
+            </Alert>
+          )
+        ) : (
+          <>
+            {plan.core.map((item) =>
+              renderSection(item.section, learningSectionById.get(item.section.id), true),
+            )}
+        {mode === "learning" &&
+        (plan.unavailable.length > 0 || plan.excludedItems > 0) ? (
+          <details className="learning-availability">
+            <summary>
+              Source material outside Learning ({plan.unavailable.length}{" "}
+              unavailable, {plan.excludedItems} items outside core study)
+            </summary>
+            <p>
+              Optional/reference items and activities requiring unsupplied source
+              materials stay outside core completion. Original source preserves
+              the complete textbook record.
+            </p>
+            {plan.unavailable.length ? (
+              <ul>
+                {plan.unavailable.map((item, index) => (
+                  <li key={`${item.sectionId}-${index}`}>
+                    <strong>{item.title}</strong>: {item.reason}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <Button variant="secondary" onClick={() => setMode("source")}>
+              Open Original source
+            </Button>
+          </details>
+        ) : null}
+            {!plan.core.length &&
+            !plan.optional.length &&
+            !plan.unavailable.length &&
+            !plan.excludedItems ? (
+              <Alert variant="info">
+                No core or optional material is available in Learning.
+              </Alert>
+            ) : null}
+            {plan.optional.length ? (
+              <details
+                className="optional-practice"
+                open={optionalOpen}
+                onToggle={(event) => {
+                  setOptionalOpen(event.currentTarget.open);
+                }}
+              >
+                <summary>
+                  Optional practice and reference ({plan.optional.length})
+                </summary>
+                {plan.optional.map((item) =>
+                  renderSection(
+                    item.section,
+                    learningSectionById.get(item.section.id),
+                  ),
+                )}
+              </details>
+            ) : null}
+          </>
+        )}
+      </article>
+      <LessonMinimap
+        sections={visibleSections.map((section) => {
+          const title = sectionTitle(section);
+          return {
+            id: section.id,
+            order: section.order,
+            title: title.text,
+            lang: title.lang,
+            studied: Boolean(sectionIsStudied(section.id)),
+            flagged: sectionIsFlagged(section.id),
+          };
+        })}
+        selectedId={selectedId}
+        loading={progressLoading}
+        flagsUnavailable={Boolean(marksError)}
+        onNavigate={(id) => {
+          selectedSection.current = id;
+          document.getElementById(id)?.focus({ preventScroll: true });
+          void saveSection(id);
+        }}
+      />
+    </div>
   );
 }
 

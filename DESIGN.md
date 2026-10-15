@@ -420,17 +420,29 @@ selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.
 
 Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
-Flagged label. Lesson map tiles prioritize a red flag while retaining the Studied
-label when both apply. Character picker flags use a red icon and border, preserving
+Flagged label. Lesson map tiles keep their studied background and check mark when flagged,
+with a separate red bookmark in the corner. Character picker flags use a red icon and border, preserving
 the green/yellow/neutral writing background. Every flag is a separate 44px control
 with `aria-pressed`; never nest it inside a vocabulary detail trigger.
 
-The lesson reader includes a bounded, scrollable section map with source order,
-section titles, and explicit Studied, Flagged, or Unfinished labels. Its grid
-adapts to two columns on phones and the available reading width on desktop.
-Map links jump to the section and save the reading position. Flagged-only filters
-on the map, Express collections, and character picker support quick return.
-Lesson catalog rows show saved studied-section counts and independent flag counts.
+The lesson minimap is a compact five-column grid of 44px numbered links, retaining
+canonical section order and numbering even when Learning omits source sections.
+At widths of 1100px and above it occupies a 244px sticky right sidebar beside the
+reader. Below that breakpoint it opens in a shared nonmodal Popover from a 52px
+circular Lucide grid button. On phones the button clears the bottom navigation
+and safe area; tablets without the bottom bar use a 24px bottom offset.
+
+A deep-teal inset outline identifies the current section. Green with a check
+identifies studied sections; a red bookmark independently identifies flagged
+sections. Unfinished sections stay white. Full titles and status are accessible
+on every link, with a shared title/status preview for the current, hovered, or
+focused section and a compact icon key. The numbered grid has bounded scrolling
+for long lessons; it replaces the redundant section dropdown and full-width map
+with its paired dividers. A flagged-only filter preserves source numbers and has
+an explicit empty state. Map links jump to and focus the section, save the reading
+position, and close the mobile popover. Escape restores focus to the circular
+trigger; clicking outside dismisses the nonmodal popover. Lesson catalog rows retain saved studied-section
+counts and independent flag counts.
 
 Vocabulary rows and character practice links use the same saved writing status
 in Lessons, Express, and Writing. The writing picker and selected-character
