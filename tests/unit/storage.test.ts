@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
 import { LearningDatabase } from "@/lib/storage/db.client";
-import { exportData, importData } from "@/lib/storage/export-import";
+import { exportData, importData, parseBackup, previewBackup } from "@/lib/storage/export-import";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 
 const databases: LearningDatabase[] = [];
@@ -135,6 +135,138 @@ describe("local learning storage", () => {
       value: true,
     });
   });
+  it("previews a backup without writing and reports effective counts", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.put({ id: "pinyin", value: true });
+    await original.preferences.put({ id: "meanings", value: false });
+    await restored.preferences.put({ id: "pinyin", value: false });
+    const backup = parseBackup(await exportData(original));
+    const before = await restored.preferences.toArray();
+    const preview = await previewBackup(backup, restored);
+    expect(preview.restored).toBe(2);
+    expect(preview.stores.preferences).toEqual({
+      incoming: 2,
+      unique: 2,
+      replaced: 1,
+      added: 1,
+      duplicates: 0,
+    });
+    // A preview reads; it must never write.
+    expect(await restored.preferences.toArray()).toEqual(before);
+    expect(await importData(await exportData(original), restored, preview.fingerprint)).toBe(2);
+    expect(await restored.preferences.count()).toBe(2);
+  });
+
+  it("counts duplicate incoming IDs once and keeps the importer's last write", async () => {
+    const restored = database();
+    const backup = parseBackup(await exportData(database()));
+    backup.records.preferences = [
+      { id: "pinyin", value: true },
+      { id: "pinyin", value: false },
+    ];
+    const preview = await previewBackup(backup, restored);
+    expect(preview.stores.preferences).toEqual({
+      incoming: 2,
+      unique: 1,
+      replaced: 0,
+      added: 1,
+      duplicates: 1,
+    });
+    expect(await importData(JSON.stringify(backup), restored)).toBe(1);
+    expect((await restored.preferences.get("pinyin"))?.value).toBe(false);
+  });
+
+  it("counts duplicate overlapping keys as one replacement", async () => {
+    const restored = database();
+    await restored.preferences.put({ id: "pinyin", value: true });
+    const backup = parseBackup(await exportData(database()));
+    backup.records.preferences = [
+      { id: "pinyin", value: true },
+      { id: "pinyin", value: false },
+    ];
+    const preview = await previewBackup(backup, restored);
+    expect(preview.stores.preferences).toEqual({ incoming: 2, unique: 1, replaced: 1, added: 0, duplicates: 1 });
+    expect(await importData(JSON.stringify(backup), restored, preview.fingerprint)).toBe(1);
+    expect((await restored.preferences.get("pinyin"))?.value).toBe(false);
+  });
+
+  it("rolls back earlier stores if a later write fails", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.put({ id: "pinyin", value: false });
+    await original.lessonProgress.put({ lessonId: "dc2-ec1-l04", lessonNumber: 4, lastSectionId: "dc2-ec1-l04-s01", completedSectionIds: [], updatedAt: new Date().toISOString() });
+    restored.preferences.hook("creating", () => { throw new Error("write failed"); });
+    await expect(importData(await exportData(original), restored)).rejects.toThrow("write failed");
+    expect(await restored.lessonProgress.count()).toBe(0);
+    expect(await restored.preferences.count()).toBe(0);
+  });
+
+  it("ignores legacy download stores in preview counts and restore", async () => {
+    const restored = database();
+    const backup = parseBackup(await exportData(database()));
+    (backup.records as Record<string, unknown[]>).lessonDownloads = [
+      { key: "dc2-ec1-l04@rev" },
+    ];
+    const preview = await previewBackup(backup, restored);
+    expect(Object.keys(preview.stores)).not.toContain("lessonDownloads");
+    expect(preview.restored).toBe(0);
+    expect(await importData(JSON.stringify(backup), restored)).toBe(0);
+  });
+
+  it("accepts backups predating study marks", async () => {
+    const restored = database();
+    const backup = JSON.parse(await exportData(database()));
+    delete backup.records.studyMarks;
+    backup.records.preferences = [{ id: "pinyin", value: false }];
+    const preview = await previewBackup(parseBackup(JSON.stringify(backup)), restored);
+    expect(preview.stores.studyMarks.unique).toBe(0);
+    expect(await importData(JSON.stringify(backup), restored, preview.fingerprint)).toBe(1);
+  });
+
+  it("detects a different replacement set even when counts stay the same", async () => {
+    const restored = database();
+    const backup = parseBackup(await exportData(database()));
+    backup.records.preferences = [{ id: "pinyin", value: true }, { id: "meanings", value: true }];
+    await restored.preferences.put({ id: "pinyin", value: false });
+    const first = await previewBackup(backup, restored);
+    await restored.preferences.delete("pinyin");
+    await restored.preferences.put({ id: "meanings", value: false });
+    const second = await previewBackup(backup, restored);
+    expect(first.stores).toEqual(second.stores);
+    expect(first.fingerprint).not.toBe(second.fingerprint);
+    await expect(importData(JSON.stringify(backup), restored, first.fingerprint)).rejects.toThrow(/out of date/);
+    expect(await restored.preferences.toArray()).toEqual([{ id: "meanings", value: false }]);
+  });
+
+  it("rejects oversized and malformed backups in the preview path", async () => {
+    expect(() => parseBackup(`${" ".repeat(51 * 1024 * 1024)}{}`)).toThrow();
+    expect(() => parseBackup("{not-json")).toThrow();
+  });
+
+  it("aborts an out-of-date restore before writing and preserves the database", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.put({ id: "pinyin", value: true });
+    await restored.preferences.put({ id: "fontSize", value: "large" });
+    const backup = await exportData(original);
+    const stale = await previewBackup(parseBackup(backup), restored);
+    // The local overlap changes after the preview was taken: the incoming key
+    // now collides locally, flipping an addition into a replacement.
+    await restored.preferences.put({ id: "pinyin", value: false });
+    await expect(
+      importData(backup, restored, stale.fingerprint),
+    ).rejects.toThrow(/out of date/);
+    expect(await restored.preferences.get("fontSize")).toEqual({
+      id: "fontSize",
+      value: "large",
+    });
+    expect(await restored.preferences.get("pinyin")).toEqual({
+      id: "pinyin",
+      value: false,
+    });
+  });
+
   it("migrates v1 progress while preserving completed sections", async () => {
     const name = `test-migration-${crypto.randomUUID()}`;
     const old = new Dexie(name);

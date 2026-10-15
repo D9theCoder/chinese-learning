@@ -415,6 +415,9 @@ Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath,
 Success green (`success-background` / `success-text`) identifies studied reading
 sections and finished writing with no mistakes. Warning gold identifies finished
 writing with one or more mistakes. Soft green neutrals identify unfinished work.
+The restore flow previews filename, export time, schema version, and per-store
+additions/replacements before its confirmation is enabled. A changed local
+overlap re-opens the preview for fresh confirmation.
 These status colors use explicit words and icons; mint continues to identify
 selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.

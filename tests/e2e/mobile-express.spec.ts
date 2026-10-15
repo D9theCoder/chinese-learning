@@ -59,8 +59,8 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await source.click();
   await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/settings");
-  await page.getByRole("checkbox", { name: "Show source meanings" }).click();
-  await expect(page.getByRole("checkbox", { name: "Show source meanings" })).not.toBeChecked();
+  await page.getByRole("checkbox", { name: "Show English meanings and explanations" }).click();
+  await expect(page.getByRole("checkbox", { name: "Show English meanings and explanations" })).not.toBeChecked();
   await page.goto("/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1");
   await expect(page.getByRole("heading", { name: "动词谓语句的一般语序", exact: true })).toHaveAttribute("lang", "zh-Hans");
   await expect(page.getByText("The word order of a sentence with a verbal predicate is mostly S+V+O.", { exact: true })).toBeHidden();

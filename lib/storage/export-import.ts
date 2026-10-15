@@ -152,22 +152,139 @@ export async function exportData(database: LearningDatabase = db) {
     2,
   );
 }
+const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
+const RESTORED_STORES = tables;
+
+export type ParsedBackup = z.infer<typeof backupSchema>;
+
+export function parseBackup(input: string): ParsedBackup {
+  if (new TextEncoder().encode(input).length > MAX_BACKUP_BYTES)
+    throw new Error("Backup exceeds 50 MB");
+  return backupSchema.parse(JSON.parse(input));
+}
+
+export type BackupStorePreview = {
+  incoming: number;
+  unique: number;
+  replaced: number;
+  added: number;
+  duplicates: number;
+};
+
+export type BackupPreview = {
+  schemaVersion: number;
+  exportedAt: string;
+  stores: Record<string, BackupStorePreview>;
+  restored: number;
+  fingerprint: string;
+};
+
+function keyOf(entry: unknown): string {
+  if (entry && typeof entry === "object") {
+    if ("lessonId" in entry && typeof entry.lessonId === "string") return entry.lessonId;
+    if ("id" in entry && typeof entry.id === "string") return entry.id;
+  }
+  return "";
+}
+
+function effectiveKeyCounts(
+  incoming: readonly unknown[],
+  existingKeys: ReadonlySet<string>,
+): BackupStorePreview {
+  const keys = incoming.map(keyOf);
+  const uniqueKeys = new Set(keys);
+  const replaced = [...uniqueKeys].filter((key) => existingKeys.has(key)).length;
+  return {
+    incoming: incoming.length,
+    unique: uniqueKeys.size,
+    replaced,
+    added: uniqueKeys.size - replaced,
+    duplicates: keys.length - uniqueKeys.size,
+  };
+}
+
+/**
+ * Compact description of the effective replacement set, to detect staleness.
+ * Includes the replaced key identities, so two different overlaps with the
+ * same counts can never produce the same fingerprint.
+ */
+function overlapFingerprint(
+  stores: Record<string, BackupStorePreview>,
+  replacedKeys: Record<string, string[]>,
+): string {
+  const parts: string[] = [];
+  for (const name of RESTORED_STORES) {
+    const store = stores[name];
+    if (store) {
+      const keys = [...(replacedKeys[name] ?? [])].sort();
+      parts.push(JSON.stringify([name, keys, store.added]));
+    }
+  }
+  return parts.join("|");
+}
+
+/**
+ * Reads the current database for overlap inside the caller's transaction.
+ * Performs no writes; `previewBackup` wraps it in a read transaction.
+ */
+async function inspectBackup(
+  backup: ParsedBackup,
+  database: LearningDatabase,
+): Promise<BackupPreview> {
+  const available = backup.records as Record<string, unknown[] | undefined> | undefined;
+  const stores: Record<string, BackupStorePreview> = {};
+  const replacedKeys: Record<string, string[]> = {};
+  let restored = 0;
+  for (const name of RESTORED_STORES) {
+    const incoming = available?.[name] ?? [];
+    const existingKeys = new Set(
+      (await database.table(name).toCollection().primaryKeys()).map(String),
+    );
+    stores[name] = effectiveKeyCounts(incoming, existingKeys);
+    const keys = incoming.map(keyOf);
+    replacedKeys[name] = [...new Set(keys.filter((key) => existingKeys.has(key)))];
+    restored += stores[name].unique;
+  }
+  return {
+    schemaVersion: backup.schemaVersion,
+    exportedAt: backup.exportedAt,
+    stores,
+    restored,
+    fingerprint: overlapFingerprint(stores, replacedKeys),
+  };
+}
+
+/** Reads the current database for overlap. Performs no writes. */
+export async function previewBackup(
+  backup: ParsedBackup,
+  database: LearningDatabase = db,
+): Promise<BackupPreview> {
+  return database.transaction("r", RESTORED_STORES, () => inspectBackup(backup, database));
+}
+
 export async function importData(
   input: string,
   database: LearningDatabase = db,
+  expectedFingerprint?: string,
 ) {
-  if (new TextEncoder().encode(input).length > 50 * 1024 * 1024)
-    throw new Error("Backup exceeds 50 MB");
-  const backup = backupSchema.parse(JSON.parse(input));
+  const backup = parseBackup(input);
   let restored = 0;
   // Validate everything before opening a single atomic restore transaction.
   await database.transaction("rw", tables, async () => {
     const available = backup.records as Record<string, unknown[] | undefined>;
+    // The preview's overlap must still match; otherwise the learner confirms a
+    // stale replacement set. Checked inside the write transaction, so any
+    // abort leaves the current database untouched.
+    if (expectedFingerprint !== undefined) {
+      const preview = await inspectBackup(backup, database);
+      if (preview.fingerprint !== expectedFingerprint)
+        throw new Error("The backup preview is out of date. Review the updated preview and restore again.");
+    }
     for (const name of tables) {
       const values = available[name] ?? [];
       if (!values.length) continue;
       await database.table(name).bulkPut(values);
-      restored += values.length;
+      restored += new Set(values.map(keyOf)).size;
     }
   });
   return restored;

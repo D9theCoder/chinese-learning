@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
+import { exportData, importData, parseBackup, previewBackup } from "@/lib/storage/export-import";
+import type { BackupPreview } from "@/lib/storage/export-import";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
@@ -17,12 +19,18 @@ export function SettingsPage() {
     setFailed(error);
     setMessageText(value);
   };
-  const [backup, setBackup] = useState<string | null>(null);
+  type BackupSelection = {
+    file: string;
+    name: string;
+    preview: BackupPreview | null;
+    error: string | null;
+  };
+  const selectionRequest = useRef(0);
+  const [selection, setSelection] = useState<BackupSelection | null>(null);
   const [busy, setBusy] = useState(false);
   async function exportBackup() {
     setBusy(true);
     try {
-      const { exportData } = await import("@/lib/storage/export-import");
       const data = await exportData();
       const url = URL.createObjectURL(
         new Blob([data], { type: "application/json" }),
@@ -40,22 +48,48 @@ export function SettingsPage() {
     }
   }
   async function restore() {
-    if (!backup) return;
+    if (!selection?.preview || !selection.file) return;
     setBusy(true);
     try {
-      const { importData } = await import("@/lib/storage/export-import");
-      const count = await importData(backup);
-      setBackup(null);
+      const count = await importData(selection.file, db, selection.preview.fingerprint);
+      setSelection(null);
       setMessage(
         `Restored ${count} records. Existing records with the same IDs were replaced.`,
         false,
       );
-    } catch {
-      setMessage(
-        "This backup could not be restored. Its format or records failed validation; existing data was retained.",
-      );
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith("The backup preview is out of date")) {
+        // Local overlap changed since the preview: refresh it and require a
+        // fresh confirmation before applying a changed replacement set.
+        await previewSelection(selection.file, selection.name);
+        setMessage("The backup preview is out of date. Review the updated preview and restore again.");
+      } else {
+        setMessage(
+          "This backup could not be restored. Its format or records failed validation; existing data was retained.",
+        );
+      }
     } finally {
       setBusy(false);
+    }
+  }
+  async function previewSelection(file: string, name: string, request = ++selectionRequest.current) {
+    if (request !== selectionRequest.current) return;
+    setSelection({ file, name, preview: null, error: null });
+    try {
+      const backup = parseBackup(file);
+      const preview = await previewBackup(backup);
+      if (request !== selectionRequest.current) return;
+      setSelection({ file, name, preview, error: null });
+    } catch (error) {
+      if (request !== selectionRequest.current) return;
+      setSelection({
+        file,
+        name,
+        preview: null,
+        error: error instanceof Error && error.message === "Backup exceeds 50 MB"
+          ? "Choose a backup smaller than 50 MB."
+          : "This backup could not be read. Its format or records failed validation.",
+      });
     }
   }
   return (
@@ -80,19 +114,24 @@ export function SettingsPage() {
           >
             Show printed pinyin
           </CheckboxField>
-          <CheckboxField
-            checked={
-              preferences?.find((preference) => preference.id === "meanings")
-                ?.value !== false
-            }
-            onCheckedChange={(checked) =>
-              void db.preferences
-                .put({ id: "meanings", value: checked === true })
-                .catch(() => setMessage("Preference could not be saved."))
-            }
-          >
-            Show source meanings
-          </CheckboxField>
+          <div>
+            <CheckboxField
+              checked={
+                preferences?.find((preference) => preference.id === "meanings")
+                  ?.value !== false
+              }
+              onCheckedChange={(checked) =>
+                void db.preferences
+                  .put({ id: "meanings", value: checked === true })
+                  .catch(() => setMessage("Preference could not be saved."))
+              }
+            >
+              Show English meanings and explanations
+            </CheckboxField>
+            <p className="small muted">
+              Includes supplied translations and app-added English learning aids.
+            </p>
+          </div>
         </div>
         <Field label="Chinese text size" htmlFor="font-size">
           <Select
@@ -133,31 +172,75 @@ export function SettingsPage() {
           accept="application/json,.json"
           disabled={busy}
           onChange={(event) => {
-            setBackup(null);
+            // Invalidate pending file reads/previews as well as the visible selection.
+            const request = ++selectionRequest.current;
+            setSelection(null);
             const file = event.target.files?.[0];
             if (file && file.size <= 50 * 1024 * 1024)
               void file
                 .text()
-                .then(setBackup)
-                .catch(() => setMessage("This backup could not be read."));
+                .then((text) => previewSelection(text, file.name, request))
+                .catch(() => {
+                  if (request === selectionRequest.current) setMessage("This backup could not be read.");
+                });
             else if (file) setMessage("Choose a backup smaller than 50 MB.");
           }}
         />
       </Field>
-      {backup ? (
+      {selection?.error ? (
+        <Alert variant="error">{selection.error}</Alert>
+      ) : null}
+      {selection && !selection.error ? (
         <Alert variant="warning">
           <p>
             Restore will merge records by ID and replace matching local records.
             Export your current data first if you want to retain a separate
             copy.
           </p>
+          {selection.preview ? (
+            <div className="backup-preview">
+              <p><strong>{selection.name}</strong></p>
+              <p className="small muted">
+                Exported {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(selection.preview.exportedAt))} ·
+                schema version {selection.preview.schemaVersion}
+              </p>
+              <table className="backup-preview-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Records</th>
+                    <th scope="col">Incoming</th>
+                    <th scope="col">Additions</th>
+                    <th scope="col">Replacements</th>
+                    <th scope="col">Duplicate IDs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(selection.preview.stores).map(([store, counts]) => (
+                    <tr key={store}>
+                      <th scope="row">{store.replace(/([A-Z])/gu, " $1").toLowerCase()}</th>
+                      <td>{counts.incoming}</td>
+                      <td>{counts.added}</td>
+                      <td>{counts.replaced}</td>
+                      <td>{counts.duplicates}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="small muted">
+                {selection.preview.restored} records will be added or replaced in
+                total. Duplicate incoming IDs keep their last value.
+              </p>
+            </div>
+          ) : (
+            <p className="small muted" role="status">Reading the backup preview...</p>
+          )}
           <div className="toolbar">
-            <Button onClick={() => void restore()} disabled={busy}>
+            <Button onClick={() => void restore()} disabled={busy || !selection.preview}>
               Restore selected backup
             </Button>
             <Button
               variant="secondary"
-              onClick={() => setBackup(null)}
+              onClick={() => { selectionRequest.current++; setSelection(null); }}
               disabled={busy}
             >
               Cancel restore

@@ -394,7 +394,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     .toBe(0);
   await page.locator("input[type=file]").setInputFiles(path);
   await page.getByRole("button", { name: "Restore selected backup" }).click();
-  await expect(page.getByRole("status")).toContainText("Restored");
+  await expect(page.getByRole("status").filter({ hasText: /^Restored/ })).toContainText("Restored");
   expect((await records(page, "lessonProgress")).length).toBe(1);
   expect((await records(page, "reviewCards")).length).toBe(1);
   await page.goto("/lessons/4");

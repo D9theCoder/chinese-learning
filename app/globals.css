@@ -1662,6 +1662,16 @@ a.express-menu-row:focus-visible {
   font-weight: 600;
 }
 .writing-status svg { flex: none; }
+.backup-preview { margin-block: 8px; }
+.backup-preview p { margin: 4px 0; }
+.backup-preview-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.backup-preview-table th,
+.backup-preview-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+}
+.backup-preview-table thead th { color: var(--muted-foreground); font-weight: 600; }
 .writing-legend { margin: 8px 0 14px; }
 .study-actions,
 .writing-summary,
@@ -2134,3 +2144,5 @@ a.express-menu-row:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.backup-preview { overflow-x: auto; }
