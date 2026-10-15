@@ -51,6 +51,12 @@ export type ReviewHistory = {
   algorithmVersion: string;
 };
 export type Preference = { id: string; value: string | boolean | number };
+export type StudyMark = {
+  id: string;
+  studied: boolean;
+  flagged: boolean;
+  updatedAt: string;
+};
 
 export class LearningDatabase extends Dexie {
   lessonProgress!: EntityTable<LessonProgress, "lessonId">;
@@ -59,6 +65,7 @@ export class LearningDatabase extends Dexie {
   reviewCards!: EntityTable<ReviewCard, "id">;
   reviewLogs!: EntityTable<ReviewHistory, "id">;
   preferences!: EntityTable<Preference, "id">;
+  studyMarks!: EntityTable<StudyMark, "id">;
 
   constructor(name = "chinese-learning-v1") {
     super(name);
@@ -92,6 +99,9 @@ export class LearningDatabase extends Dexie {
       lessonDownloads: null,
       assetInventory: null,
     });
+    // Study and flag marks are learner-owned and keyed by canonical corpus
+    // identifiers (or the explicit character:<Han> convention).
+    this.version(4).stores({ studyMarks: "&id" });
   }
 }
 

@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { LearningDatabase, db } from "./db.client";
+import { isStudyMarkId } from "@/lib/progress/ids";
 
 const canonicalId = z.string().regex(/^dc2-ec1-[a-z0-9-]+$/);
 const timestamp = z.iso.datetime();
 const character = z.string().refine((value) => /^\p{Script=Han}$/u.test(value));
+const studyMarkId = z.string().refine(isStudyMarkId);
 const numeric = z.number().finite().nonnegative();
 const fsrsDate = z
   .union([z.date(), z.iso.datetime()])
@@ -100,6 +102,14 @@ const schemas = {
       value: z.union([z.string(), z.boolean(), z.number().finite()]),
     })
     .strict(),
+  studyMarks: z
+    .object({
+      id: studyMarkId,
+      studied: z.boolean(),
+      flagged: z.boolean(),
+      updatedAt: timestamp,
+    })
+    .strict(),
 };
 /** Stores restored from a backup. Older backups may carry extra keys. */
 const tables = Object.keys(schemas);
@@ -115,6 +125,8 @@ export const backupSchema = z
         reviewCards: z.array(schemas.reviewCards),
         reviewLogs: z.array(schemas.reviewLogs),
         preferences: z.array(schemas.preferences),
+        // Older schemaVersion 1 backups predate shared study marks.
+        studyMarks: z.array(schemas.studyMarks).optional(),
         // Removed with the download system; accepted and ignored so backups
         // written before its removal still restore learner records.
         lessonDownloads: z.array(z.unknown()).optional(),
