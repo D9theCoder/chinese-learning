@@ -1,0 +1,1730 @@
+[
+  {
+    "route": "/",
+    "configuredWidth": 320,
+    "scale": 1,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 64,
+        "top": 840,
+        "height": 48,
+        "textLeft": 12.53125,
+        "textRight": 51.46875
+      },
+      {
+        "left": 64,
+        "right": 128,
+        "top": 840,
+        "height": 48,
+        "textLeft": 78.953125,
+        "textRight": 113.03125
+      },
+      {
+        "left": 128,
+        "right": 192,
+        "top": 840,
+        "height": 48,
+        "textLeft": 133.5625,
+        "textRight": 186.4375
+      },
+      {
+        "left": 192,
+        "right": 256,
+        "top": 840,
+        "height": 48,
+        "textLeft": 205.53125,
+        "textRight": 242.46875
+      },
+      {
+        "left": 256,
+        "right": 320,
+        "top": 840,
+        "height": 48,
+        "textLeft": 263.71875,
+        "textRight": 312.265625
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 320,
+    "scale": 1,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 64,
+        "top": 840,
+        "height": 48,
+        "textLeft": 12.53125,
+        "textRight": 51.46875
+      },
+      {
+        "left": 64,
+        "right": 128,
+        "top": 840,
+        "height": 48,
+        "textLeft": 78.953125,
+        "textRight": 113.03125
+      },
+      {
+        "left": 128,
+        "right": 192,
+        "top": 840,
+        "height": 48,
+        "textLeft": 133.5625,
+        "textRight": 186.4375
+      },
+      {
+        "left": 192,
+        "right": 256,
+        "top": 840,
+        "height": 48,
+        "textLeft": 205.53125,
+        "textRight": 242.46875
+      },
+      {
+        "left": 256,
+        "right": 320,
+        "top": 840,
+        "height": 48,
+        "textLeft": 263.71875,
+        "textRight": 312.265625
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 320,
+    "scale": 1,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 64,
+        "top": 840,
+        "height": 48,
+        "textLeft": 12.53125,
+        "textRight": 51.46875
+      },
+      {
+        "left": 64,
+        "right": 128,
+        "top": 840,
+        "height": 48,
+        "textLeft": 78.953125,
+        "textRight": 113.03125
+      },
+      {
+        "left": 128,
+        "right": 192,
+        "top": 840,
+        "height": 48,
+        "textLeft": 133.5625,
+        "textRight": 186.4375
+      },
+      {
+        "left": 192,
+        "right": 256,
+        "top": 840,
+        "height": 48,
+        "textLeft": 205.53125,
+        "textRight": 242.46875
+      },
+      {
+        "left": 256,
+        "right": 320,
+        "top": 840,
+        "height": 48,
+        "textLeft": 263.71875,
+        "textRight": 312.265625
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 320,
+    "scale": 1,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 64,
+        "top": 840,
+        "height": 48,
+        "textLeft": 12.53125,
+        "textRight": 51.46875
+      },
+      {
+        "left": 64,
+        "right": 128,
+        "top": 840,
+        "height": 48,
+        "textLeft": 78.953125,
+        "textRight": 113.03125
+      },
+      {
+        "left": 128,
+        "right": 192,
+        "top": 840,
+        "height": 48,
+        "textLeft": 133.5625,
+        "textRight": 186.4375
+      },
+      {
+        "left": 192,
+        "right": 256,
+        "top": 840,
+        "height": 48,
+        "textLeft": 205.53125,
+        "textRight": 242.46875
+      },
+      {
+        "left": 256,
+        "right": 320,
+        "top": 840,
+        "height": 48,
+        "textLeft": 263.71875,
+        "textRight": 312.265625
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 320,
+    "scale": 2,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 103.125,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 12.625,
+        "textRight": 90.484375
+      },
+      {
+        "left": 103.125,
+        "right": 206.25,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 120.609375,
+        "textRight": 188.75
+      },
+      {
+        "left": 206.25,
+        "right": 320,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 210.25,
+        "textRight": 316
+      },
+      {
+        "left": 0,
+        "right": 160,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 43.0625,
+        "textRight": 116.9375
+      },
+      {
+        "left": 160,
+        "right": 320,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 191.453125,
+        "textRight": 288.53125
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 320,
+    "scale": 2,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 103.125,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 12.625,
+        "textRight": 90.484375
+      },
+      {
+        "left": 103.125,
+        "right": 206.25,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 120.609375,
+        "textRight": 188.75
+      },
+      {
+        "left": 206.25,
+        "right": 320,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 210.25,
+        "textRight": 316
+      },
+      {
+        "left": 0,
+        "right": 160,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 43.0625,
+        "textRight": 116.9375
+      },
+      {
+        "left": 160,
+        "right": 320,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 191.453125,
+        "textRight": 288.53125
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 320,
+    "scale": 2,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 103.125,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 12.625,
+        "textRight": 90.484375
+      },
+      {
+        "left": 103.125,
+        "right": 206.25,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 120.609375,
+        "textRight": 188.75
+      },
+      {
+        "left": 206.25,
+        "right": 320,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 210.25,
+        "textRight": 316
+      },
+      {
+        "left": 0,
+        "right": 160,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 43.0625,
+        "textRight": 116.9375
+      },
+      {
+        "left": 160,
+        "right": 320,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 191.453125,
+        "textRight": 288.53125
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 320,
+    "scale": 2,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 103.125,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 12.625,
+        "textRight": 90.484375
+      },
+      {
+        "left": 103.125,
+        "right": 206.25,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 120.609375,
+        "textRight": 188.75
+      },
+      {
+        "left": 206.25,
+        "right": 320,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 210.25,
+        "textRight": 316
+      },
+      {
+        "left": 0,
+        "right": 160,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 43.0625,
+        "textRight": 116.9375
+      },
+      {
+        "left": 160,
+        "right": 320,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 191.453125,
+        "textRight": 288.53125
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 390,
+    "scale": 1,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 78,
+        "top": 840,
+        "height": 48,
+        "textLeft": 19.53125,
+        "textRight": 58.46875
+      },
+      {
+        "left": 78,
+        "right": 156,
+        "top": 840,
+        "height": 48,
+        "textLeft": 99.953125,
+        "textRight": 134.03125
+      },
+      {
+        "left": 156,
+        "right": 234,
+        "top": 840,
+        "height": 48,
+        "textLeft": 168.5625,
+        "textRight": 221.4375
+      },
+      {
+        "left": 234,
+        "right": 312,
+        "top": 840,
+        "height": 48,
+        "textLeft": 254.53125,
+        "textRight": 291.46875
+      },
+      {
+        "left": 312,
+        "right": 390,
+        "top": 840,
+        "height": 48,
+        "textLeft": 326.71875,
+        "textRight": 375.265625
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 390,
+    "scale": 1,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 78,
+        "top": 840,
+        "height": 48,
+        "textLeft": 19.53125,
+        "textRight": 58.46875
+      },
+      {
+        "left": 78,
+        "right": 156,
+        "top": 840,
+        "height": 48,
+        "textLeft": 99.953125,
+        "textRight": 134.03125
+      },
+      {
+        "left": 156,
+        "right": 234,
+        "top": 840,
+        "height": 48,
+        "textLeft": 168.5625,
+        "textRight": 221.4375
+      },
+      {
+        "left": 234,
+        "right": 312,
+        "top": 840,
+        "height": 48,
+        "textLeft": 254.53125,
+        "textRight": 291.46875
+      },
+      {
+        "left": 312,
+        "right": 390,
+        "top": 840,
+        "height": 48,
+        "textLeft": 326.71875,
+        "textRight": 375.265625
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 390,
+    "scale": 1,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 78,
+        "top": 840,
+        "height": 48,
+        "textLeft": 19.53125,
+        "textRight": 58.46875
+      },
+      {
+        "left": 78,
+        "right": 156,
+        "top": 840,
+        "height": 48,
+        "textLeft": 99.953125,
+        "textRight": 134.03125
+      },
+      {
+        "left": 156,
+        "right": 234,
+        "top": 840,
+        "height": 48,
+        "textLeft": 168.5625,
+        "textRight": 221.4375
+      },
+      {
+        "left": 234,
+        "right": 312,
+        "top": 840,
+        "height": 48,
+        "textLeft": 254.53125,
+        "textRight": 291.46875
+      },
+      {
+        "left": 312,
+        "right": 390,
+        "top": 840,
+        "height": 48,
+        "textLeft": 326.71875,
+        "textRight": 375.265625
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 390,
+    "scale": 1,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 78,
+        "top": 840,
+        "height": 48,
+        "textLeft": 19.53125,
+        "textRight": 58.46875
+      },
+      {
+        "left": 78,
+        "right": 156,
+        "top": 840,
+        "height": 48,
+        "textLeft": 99.953125,
+        "textRight": 134.03125
+      },
+      {
+        "left": 156,
+        "right": 234,
+        "top": 840,
+        "height": 48,
+        "textLeft": 168.5625,
+        "textRight": 221.4375
+      },
+      {
+        "left": 234,
+        "right": 312,
+        "top": 840,
+        "height": 48,
+        "textLeft": 254.53125,
+        "textRight": 291.46875
+      },
+      {
+        "left": 312,
+        "right": 390,
+        "top": 840,
+        "height": 48,
+        "textLeft": 326.71875,
+        "textRight": 375.265625
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 390,
+    "scale": 2,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 130,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 26.0625,
+        "textRight": 103.921875
+      },
+      {
+        "left": 130,
+        "right": 260,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 160.921875,
+        "textRight": 229.0625
+      },
+      {
+        "left": 260,
+        "right": 390,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 272.125,
+        "textRight": 377.875
+      },
+      {
+        "left": 0,
+        "right": 195,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 60.5625,
+        "textRight": 134.4375
+      },
+      {
+        "left": 195,
+        "right": 390,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 243.953125,
+        "textRight": 341.03125
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 390,
+    "scale": 2,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 130,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 26.0625,
+        "textRight": 103.921875
+      },
+      {
+        "left": 130,
+        "right": 260,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 160.921875,
+        "textRight": 229.0625
+      },
+      {
+        "left": 260,
+        "right": 390,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 272.125,
+        "textRight": 377.875
+      },
+      {
+        "left": 0,
+        "right": 195,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 60.5625,
+        "textRight": 134.4375
+      },
+      {
+        "left": 195,
+        "right": 390,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 243.953125,
+        "textRight": 341.03125
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 390,
+    "scale": 2,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 130,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 26.0625,
+        "textRight": 103.921875
+      },
+      {
+        "left": 130,
+        "right": 260,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 160.921875,
+        "textRight": 229.0625
+      },
+      {
+        "left": 260,
+        "right": 390,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 272.125,
+        "textRight": 377.875
+      },
+      {
+        "left": 0,
+        "right": 195,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 60.5625,
+        "textRight": 134.4375
+      },
+      {
+        "left": 195,
+        "right": 390,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 243.953125,
+        "textRight": 341.03125
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 390,
+    "scale": 2,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "brandHeight": 107.5,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 130,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 26.0625,
+        "textRight": 103.921875
+      },
+      {
+        "left": 130,
+        "right": 260,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 160.921875,
+        "textRight": 229.0625
+      },
+      {
+        "left": 260,
+        "right": 390,
+        "top": 763.625,
+        "height": 62.1875,
+        "textLeft": 272.125,
+        "textRight": 377.875
+      },
+      {
+        "left": 0,
+        "right": 195,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 60.5625,
+        "textRight": 134.4375
+      },
+      {
+        "left": 195,
+        "right": 390,
+        "top": 825.8125,
+        "height": 62.1875,
+        "textLeft": 243.953125,
+        "textRight": 341.03125
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 768,
+    "scale": 1,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 768,
+    "scale": 1,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 768,
+    "scale": 1,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 768,
+    "scale": 1,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 768,
+    "scale": 2,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 768,
+    "scale": 2,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 768,
+    "scale": 2,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 768,
+    "scale": 2,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 1440,
+    "scale": 1,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 1440,
+    "scale": 1,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 1440,
+    "scale": 1,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 1440,
+    "scale": 1,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 44,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "configuredWidth": 1440,
+    "scale": 2,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/lessons/15",
+    "configuredWidth": 1440,
+    "scale": 2,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/vocabulary",
+    "configuredWidth": 1440,
+    "scale": 2,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  },
+  {
+    "route": "/settings",
+    "configuredWidth": 1440,
+    "scale": 2,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "brandHeight": 53.75,
+    "brandWordLines": [
+      1,
+      1
+    ],
+    "navigation": [
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      },
+      {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "height": 0,
+        "textLeft": 0,
+        "textRight": 0
+      }
+    ]
+  }
+]

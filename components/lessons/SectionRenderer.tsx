@@ -24,6 +24,7 @@ export function PhoneticsSection({ section, translations, learning }: Props) {
     <div className="phonetics-content">
       {records(section.content.notes).some((note) => Array.isArray(note.initials) || Array.isArray(note.finals)) && <PhoneticPronunciationNotice />}
       <SourceContent
+        context={section.title?.en ?? section.title?.zh ?? section.id}
         pronunciation
         presentation={learning ? "learning" : "source"}
         value={section.content}
@@ -103,6 +104,7 @@ export function TextSection({ section, translations, learning }: Props) {
         <>
           <h3>Comprehension questions</h3>
           <SourceContent
+            context={section.title?.en ?? section.title?.zh ?? section.id}
             pronunciation
             presentation={learning ? "learning" : "source"}
             value={section.content.comprehension_questions}
@@ -116,6 +118,7 @@ export function TextSection({ section, translations, learning }: Props) {
 export function GrammarSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+      context={section.title?.en ?? section.title?.zh ?? section.id}
       pronunciation
       presentation={learning ? "learning" : "source"}
       value={section.content}
@@ -134,6 +137,7 @@ export function ExerciseSection({ section, translations, learning }: Props) {
               : "Source exercise"}
           </h3>
           <SourceContent
+            context={section.title?.en ?? section.title?.zh ?? section.id}
             pronunciation
             presentation={learning ? "learning" : "source"}
             value={exercise}
@@ -160,6 +164,7 @@ export function CharacterWritingSection({
   return (
     <>
       <SourceContent
+        context={section.title?.en ?? section.title?.zh ?? section.id}
         pronunciation
         presentation={learning ? "learning" : "source"}
         value={Object.fromEntries(
@@ -186,6 +191,7 @@ export function ClassroomActivitySection({
 }: Props) {
   return (
     <SourceContent
+      context={section.title?.en ?? section.title?.zh ?? section.id}
       pronunciation
       presentation={learning ? "learning" : "source"}
       value={section.content}
@@ -196,6 +202,7 @@ export function ClassroomActivitySection({
 export function SummarySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+      context={section.title?.en ?? section.title?.zh ?? section.id}
       pronunciation
       presentation={learning ? "learning" : "source"}
       value={section.content}
@@ -206,6 +213,7 @@ export function SummarySection({ section, translations, learning }: Props) {
 export function OtherSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
+      context={section.title?.en ?? section.title?.zh ?? section.id}
       pronunciation
       presentation={learning ? "learning" : "source"}
       value={section.content}
@@ -230,6 +238,7 @@ export function SectionRenderer(props: Props) {
     <Renderer {...props} />
   ) : (
     <SourceContent
+      context={props.section.title?.en ?? props.section.title?.zh ?? props.section.id}
       pronunciation
       presentation={props.learning ? "learning" : "source"}
       value={object(props.section.content)}

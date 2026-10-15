@@ -63,7 +63,9 @@ export function StudyActions({ id, label, mark, allowStudied = false, compact = 
       onClick={() => void toggle("studied")}><Check size={16} aria-hidden="true" />{mark?.studied ? "Studied · undo" : "Mark studied"}</Button>}
     <Button variant="ghost" size={compact ? "icon" : "default"} disabled={busy || unavailable}
       className={mark?.flagged ? "study-flagged" : undefined}
-      aria-label={`${mark?.flagged ? "Unflag" : "Flag"} ${label}`}
+      aria-label={compact
+        ? `${mark?.flagged ? "Unflag" : "Flag"} ${label}`
+        : `${mark?.flagged ? "Flagged" : "Flag for later"}: ${label}`}
       aria-pressed={mark?.flagged ?? false} onClick={() => void toggle("flagged")}>
       <Bookmark size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
       {!compact && (mark?.flagged ? "Flagged" : "Flag for later")}

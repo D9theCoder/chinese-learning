@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
@@ -6,15 +7,23 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
+const readAppendix = cache(async (appendixId: string) => {
+  const repository = await getRepository();
+  const appendix = await repository.getAppendix(appendixId);
+  if (!appendix) notFound();
+  return appendix;
+});
+export async function generateMetadata({ params }: { params: Promise<{ appendixId: string }> }) {
+  const appendix = await readAppendix((await params).appendixId);
+  return { title: appendix.title.zh };
+}
 export default async function AppendixPage({
   params,
 }: {
   params: Promise<{ appendixId: string }>;
 }) {
   const { appendixId } = await params;
-  const repository = await getRepository();
-  const appendix = await repository.getAppendix(appendixId);
-  if (!appendix) notFound();
+  const appendix = await readAppendix(appendixId);
   return (
     <article className="reader">
       <Button asChild variant="ghost">
@@ -28,7 +37,7 @@ export default async function AppendixPage({
           : "Complete appendix as recorded in the source."}
       </Alert>
       <Card className="panel">
-        <SourceContent value={appendix.content} />
+        <SourceContent value={appendix.content} context={appendix.title.zh} />
         <SourceDetails
           source={appendix.source}
           verification={appendix.verification}

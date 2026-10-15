@@ -219,7 +219,7 @@ Focus blue identifies keyboard focus. Warning gold and destructive red appear wi
 
 ## Layout
 
-The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 120px), leaving room for fixed bottom navigation. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains.
+The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 7.5rem), plus the bottom safe area, leaving room for fixed navigation as text grows. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains. The brand link has a 44px minimum activation height. Its decorative monogram retains the existing 34px square and 20px glyph while the adjacent product name grows and wraps at word boundaries with enlarged text.
 
 At (760px), navigation becomes a left rail of (205px) that stays available while content scrolls: it is sticky at the viewport top with a (100dvh) height bound and its own overflow scroll, so every destination stays reachable at short window heights. Main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
 
@@ -395,7 +395,15 @@ Inputs, selects, and textareas use white backgrounds, a (1px) green border, fiel
 
 ### Navigation
 
-Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar currently contains Home, Read, Express, Write, and Review. Its five flexible items have minimum width (0px), allowing each to shrink within narrow screens, and minimum height (48px). Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar contains Home, Read, Express, Write, and Review. Its flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+
+Each document title identifies its task. Lesson, Express chapter, grammar-detail,
+and topic titles use the corresponding source or reviewed collection heading;
+titles never include learner records or search terms. Scrollable source-table
+regions include their section and entry context so repeated tables remain
+distinguishable in landmark navigation.
+Status badges wrap within their available width when text is enlarged; a
+status label must never expand the document beyond the viewport.
 
 Express uses five primary destinations: Home, Read, Express, Write,
 and Review. Its desktop label is **Express Learn** and its mobile label is
@@ -473,6 +481,8 @@ Flagged label. Lesson map tiles keep their studied background and check mark whe
 with a separate red bookmark in the corner. Character picker flags use a red icon and border, preserving
 the green/yellow/neutral writing background. Every flag is a separate 44px control
 with `aria-pressed`; never nest it inside a vocabulary detail trigger.
+For text-labeled flags, the accessible name includes the complete visible
+**Flag for later** or **Flagged** wording before the source-item context.
 
 The lesson minimap is a compact five-column grid of 44px numbered links, retaining
 canonical section order and numbering even when Learning omits source sections.
@@ -498,6 +508,18 @@ in Lessons, Express, and Writing. The writing picker and selected-character
 summary repeat that status. Words remain unfinished until all their Han
 characters have finished practice. Handwriting has no manual completion toggle;
 grammar/sentence reading and lesson sections retain explicit studied controls.
+
+The named writing-surface group refers to its live feedback. If touch input is
+cancelled or the window loses focus during a stroke, discard that unfinished
+stroke and resume at the same stroke number without adding a mistake. Keep the
+same attempt, previously completed strokes, and existing mistake count. A second
+finger cannot take over the active stroke. The next valid gesture works without
+requiring Restart.
+
+Settings distinguishes unavailable textbook audio and printed diagrams from
+app-added recorded syllable examples and device pronunciation. Its source and
+license summary links the existing recording attribution and Unlicense file as
+well as the stroke-data license.
 
 ### Express Learn compositions
 

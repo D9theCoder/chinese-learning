@@ -1,0 +1,150 @@
+BUILD
+
+> chinese-learning@0.1.0 build
+> npm run corpus:check && next build --webpack
+
+
+> chinese-learning@0.1.0 corpus:check
+> node scripts/check-corpus.mjs
+
+Generated vocabulary index: 501 entries -> /tmp/chinese-corpus-check-NWHho0/generated/vocabulary-index.json
+Generated grammar index: 54 points -> /tmp/chinese-corpus-check-NWHho0/generated/grammar-index.json
+Generated sentence index: 334 sentences -> /tmp/chinese-corpus-check-NWHho0/generated/sentence-index.json
+Validation complete: Status = pass. Errors: 0, Warnings: 0
+Report written to /tmp/chinese-corpus-check-NWHho0/reports/validation-report.json
+vocabulary: 501 records; rebuild matches.
+grammar: 54 records; rebuild matches.
+sentence: 334 records; rebuild matches.
+{
+  "total_files_checked": 21,
+  "schemas_validated": 5,
+  "lessons_count": 15,
+  "appendices_count": 1,
+  "total_vocabulary_items": 501,
+  "total_grammar_points": 54,
+  "total_sentences": 223,
+  "verification_counts": {
+    "human_verified": 201,
+    "machine_checked": 0,
+    "needs_review": 0,
+    "unreviewed": 0
+  }
+}
+▲ Next.js 16.4.0 (webpack)
+- Environments: .env.local
+✓ Running next.config.ts took 425ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+○ (serwist) The service worker will not be automatically registered, please call 'window.serwist.register()' in 'componentDidMount' or 'useEffect'.
+○ (serwist) You may also want to add '@serwist/next/typings' to your TypeScript/JavaScript configuration file at 'compilerOptions.types'.
+✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...
+✓ Compiled successfully in 3.0s
+  Running TypeScript ...
+  Finished TypeScript in 1888ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/7) ...
+  Generating static pages using 11 workers (1/7)
+  Generating static pages using 11 workers (3/7)
+  Generating static pages using 11 workers (5/7)
+✓ Generating static pages using 11 workers (7/7) in 337ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/corpus/appendices/[appendixId]
+├ ƒ /api/corpus/characters
+├ ƒ /api/corpus/exercises/[exerciseId]
+├ ƒ /api/corpus/express/[[...path]]
+├ ƒ /api/corpus/items/[itemId]
+├ ƒ /api/corpus/lessons
+├ ƒ /api/corpus/lessons/[lessonNumber]
+├ ƒ /api/corpus/search
+├ ƒ /api/corpus/sections/[sectionId]
+├ ƒ /api/health
+├ ƒ /appendices/[appendixId]
+├ ƒ /express/[[...path]]
+├ ƒ /lessons
+├ ƒ /lessons/[lessonNumber]
+├ ○ /manifest.webmanifest
+├ ○ /offline
+├ ○ /review
+├ ○ /settings
+├ ƒ /vocabulary
+└ ○ /writing
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+
+LINT
+
+> chinese-learning@0.1.0 lint
+> eslint .
+
+
+
+TYPECHECK
+
+> chinese-learning@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+E2E
+
+> chinese-learning@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:63532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 6 workers
+
+(node:63566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63573) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [api] › tests/e2e/foundation.spec.ts:3:1 › private corpus API serves validated Lesson 4 and rejects invalid lookups (366ms)
+  ✓   3 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:4:1 › Express private API preserves scope, paging, availability and source provenance (519ms)
+(node:63949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:28:1 › search groups repeated words and keeps their original lesson links (1.5s)
+  ✓   8 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (desktop) (3.7s)
+  ✓   9 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:40:1 › section study and flags survive reload and support quick return (3.2s)
+  ✓   1 [mobile-chromium] › tests/e2e/mobile-minimap.spec.ts:3:1 › mobile map stays behind a circle, clears navigation, and supports keyboard dismissal and section focus (6.2s)
+  ✓  10 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (phone, storage blocked) (2.9s)
+  ✓   7 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:29:1 › Express navigation, chapter controls, source details and curated topics work on a phone (7.6s)
+  ✓   6 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:60:1 › select menus and search tabs preserve preferences, character context, and section navigation (8.7s)
+  ✓  12 [mobile-chromium] › tests/e2e/mobile-minimap.spec.ts:49:1 › desktop map is a compact sticky right sidebar without duplicate navigation or overflow (3.1s)
+  ✓  14 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:85:1 › Express handles unavailable source, retries, and cancels explicit device speech on navigation (1.5s)
+  ✓  13 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:56:1 › chapter jump and configured HSK shortcuts retain complete level access (3.5s)
+  ✓  11 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:66:1 › real strokes synchronize neutral, yellow, and green across all study surfaces (7.6s)
+  ✓  15 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:212:1 › source order, vocabulary focus, ungraded responses, and persisted review (4.2s)
+  ✓  18 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:292:1 › touch quiz, separate writing review, rapid switching, and unsupported geometry (1.9s)
+  ✓   5 [mobile-chromium] › tests/e2e/mobile-character-picker.spec.ts:23:1 › four-column picker searches source words and filters all 15 lessons on phone and desktop (15.3s)
+  ✓  19 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:354:1 › backup export and restore keep learner records (2.7s)
+  ✓  20 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:408:1 › desktop and phone capture in one inspection batch (4.1s)
+  ✓  17 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:81:1 › whole first material fits above navigation with either speech fixture (10.9s)
+  ✓  22 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:117:1 › short desktop rail supports keyboard traversal after long scrolling (1.8s)
+  ✓  21 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:527:1 › curated learning keeps usable material, labeled English, and complete source access (2.3s)
+  ✓  16 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:119:1 › Express layouts fit phones, tablets and desktop with large text (14.8s)
+  ✓  24 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:560:1 › resume reveals saved reference and optional positions without losing core progress (2.8s)
+  ✓  23 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:139:1 › long search restores scroll and lesson/Express practice retains context (2.9s)
+
+  24 passed (28.4s)

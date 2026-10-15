@@ -59,6 +59,7 @@ export function SourceContent({
   suppressTranslation = false,
   presentation = "learning",
   pronunciation = false,
+  context = "",
 }: {
   value: unknown;
   field?: string;
@@ -67,6 +68,8 @@ export function SourceContent({
   suppressTranslation?: boolean;
   presentation?: "learning" | "source";
   pronunciation?: boolean;
+  /** Human-readable section and entry context for scrollable source tables. */
+  context?: string;
 }): ReactNode {
   if (value === null || value === undefined)
     return <span className="small muted">Not supplied</span>;
@@ -111,6 +114,7 @@ export function SourceContent({
           {value.map((item, index) => (
             <li key={index}>
               <SourceContent
+                context={context}
                 presentation={presentation}
                 pronunciation={pronunciation}
                 value={item}
@@ -150,7 +154,7 @@ export function SourceContent({
         <div
           className="table-scroll"
           role="region"
-          aria-label={field ? label(field) : "Source table"}
+          aria-label={[context, field ? label(field) : "Source table"].filter(Boolean).join(" · ")}
           tabIndex={0}
         >
           <table className="source-table">
@@ -170,6 +174,7 @@ export function SourceContent({
                   {keys.map((key) => (
                     <td key={key}>
                       <SourceContent
+                        context={context}
                         presentation={presentation}
                         pronunciation={pronunciation}
                         value={object(row)[key]}
@@ -191,6 +196,7 @@ export function SourceContent({
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
             <SourceContent
+              context={[context, `${field ? label(field) : "Entry"} ${index + 1}`].filter(Boolean).join(" · ")}
               presentation={presentation}
               pronunciation={pronunciation}
               value={item}
@@ -246,6 +252,7 @@ export function SourceContent({
               <>
                 <h3>{label(key)}</h3>
                 <SourceContent
+                  context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
                   pronunciation={pronunciation}
                   value={entry}
@@ -259,6 +266,7 @@ export function SourceContent({
               <>
                 <span className="source-label">{label(key)}</span>
                 <SourceContent
+                  context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
                   pronunciation={pronunciation}
                   value={entry}
@@ -290,6 +298,7 @@ export function SourceContent({
             <>
               <h3>{label(key)}</h3>
               <SourceContent
+                context={context}
                 presentation={presentation}
                 pronunciation={pronunciation}
                 value={entry}
@@ -303,6 +312,7 @@ export function SourceContent({
             <>
               <span className="source-label">{label(key)}</span>
               <SourceContent
+                context={context}
                 presentation={presentation}
                 pronunciation={pronunciation}
                 value={entry}

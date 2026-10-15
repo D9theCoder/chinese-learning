@@ -1,0 +1,258 @@
+BUILD
+
+> chinese-learning@0.1.0 build
+> npm run corpus:check && next build --webpack
+
+
+> chinese-learning@0.1.0 corpus:check
+> node scripts/check-corpus.mjs
+
+Generated vocabulary index: 501 entries -> /tmp/chinese-corpus-check-kjfw0C/generated/vocabulary-index.json
+Generated grammar index: 54 points -> /tmp/chinese-corpus-check-kjfw0C/generated/grammar-index.json
+Generated sentence index: 334 sentences -> /tmp/chinese-corpus-check-kjfw0C/generated/sentence-index.json
+Validation complete: Status = pass. Errors: 0, Warnings: 0
+Report written to /tmp/chinese-corpus-check-kjfw0C/reports/validation-report.json
+vocabulary: 501 records; rebuild matches.
+grammar: 54 records; rebuild matches.
+sentence: 334 records; rebuild matches.
+{
+  "total_files_checked": 21,
+  "schemas_validated": 5,
+  "lessons_count": 15,
+  "appendices_count": 1,
+  "total_vocabulary_items": 501,
+  "total_grammar_points": 54,
+  "total_sentences": 223,
+  "verification_counts": {
+    "human_verified": 201,
+    "machine_checked": 0,
+    "needs_review": 0,
+    "unreviewed": 0
+  }
+}
+▲ Next.js 16.4.0 (webpack)
+- Environments: .env.local
+✓ Running next.config.ts took 765ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+○ (serwist) The service worker will not be automatically registered, please call 'window.serwist.register()' in 'componentDidMount' or 'useEffect'.
+○ (serwist) You may also want to add '@serwist/next/typings' to your TypeScript/JavaScript configuration file at 'compilerOptions.types'.
+✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...
+✓ Compiled successfully in 5.1s
+  Running TypeScript ...
+  Finished TypeScript in 3.0s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/7) ...
+  Generating static pages using 11 workers (1/7)
+  Generating static pages using 11 workers (3/7)
+  Generating static pages using 11 workers (5/7)
+✓ Generating static pages using 11 workers (7/7) in 689ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/corpus/appendices/[appendixId]
+├ ƒ /api/corpus/characters
+├ ƒ /api/corpus/exercises/[exerciseId]
+├ ƒ /api/corpus/express/[[...path]]
+├ ƒ /api/corpus/items/[itemId]
+├ ƒ /api/corpus/lessons
+├ ƒ /api/corpus/lessons/[lessonNumber]
+├ ƒ /api/corpus/search
+├ ƒ /api/corpus/sections/[sectionId]
+├ ƒ /api/health
+├ ƒ /appendices/[appendixId]
+├ ƒ /express/[[...path]]
+├ ƒ /lessons
+├ ƒ /lessons/[lessonNumber]
+├ ○ /manifest.webmanifest
+├ ○ /offline
+├ ○ /review
+├ ○ /settings
+├ ƒ /vocabulary
+└ ○ /writing
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+
+LINT
+
+> chinese-learning@0.1.0 lint
+> eslint .
+
+
+
+TYPECHECK
+
+> chinese-learning@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+UNIT/COMPONENT TESTS
+
+> chinese-learning@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.4 /home/kevin/coding/chinese-learning
+
+
+ Test Files  24 passed (24)
+      Tests  147 passed (147)
+   Start at  14:36:28
+   Duration  4.26s (tests 37%, environment 33%, import 20%, transform 7%, setup 3%)
+
+    Isolate  24 workers spawned · ~628ms startup each (spawn + environment, per file)
+             at least ~742ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+
+PYTHON RETRIEVAL
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK
+
+
+SHARED COMPONENT REGISTRY
+
+> chinese-learning@0.1.0 ui:registry:check
+> node scripts/check-shadcn-registry.mjs
+
+18 official new-york-v4 components match their recorded registry installation.
+
+
+FULL BROWSER SUITE
+
+> chinese-learning@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:74046) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 29 tests using 6 workers
+
+(node:74132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74126) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74121) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [api] › tests/e2e/foundation.spec.ts:3:1 › private corpus API serves validated Lesson 4 and rejects invalid lookups (610ms)
+  ✓   2 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:4:1 › Express private API preserves scope, paging, availability and source provenance (851ms)
+(node:74487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:28:1 › search groups repeated words and keeps their original lesson links (2.5s)
+  ✓   6 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:6:1 › visible labels, study semantics, titles and recording licenses remain accessible (7.7s)
+  ✓   9 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:40:1 › section study and flags survive reload and support quick return (4.3s)
+  ✓   1 [mobile-chromium] › tests/e2e/mobile-minimap.spec.ts:3:1 › mobile map stays behind a circle, clears navigation, and supports keyboard dismissal and section focus (8.7s)
+  ✓   7 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:29:1 › Express navigation, chapter controls, source details and curated topics work on a phone (10.2s)
+  ✓  13 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:85:1 › Express handles unavailable source, retries, and cancels explicit device speech on navigation (2.0s)
+  ✓  12 [mobile-chromium] › tests/e2e/mobile-minimap.spec.ts:49:1 › desktop map is a compact sticky right sidebar without duplicate navigation or overflow (4.9s)
+  ✓  11 [mobile-chromium] › tests/e2e/mobile-study-progress.spec.ts:66:1 › real strokes synchronize neutral, yellow, and green across all study surfaces (10.3s)
+  ✓  15 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (desktop) (5.7s)
+  ✓   5 [mobile-chromium] › tests/e2e/mobile-character-picker.spec.ts:23:1 › four-column picker searches source words and filters all 15 lessons on phone and desktop (20.8s)
+  ✓  16 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:5:3 › search practice returns without hydration errors (phone, storage blocked) (3.7s)
+  ✓  17 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:56:1 › chapter jump and configured HSK shortcuts retain complete level access (3.2s)
+  ✓  10 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:53:1 › phone navigation and study pages reflow at 200 percent text (20.8s)
+  ✓  19 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:139:3 › touchcancel discards unfinished ink and preserves the same scored attempt (1.8s)
+  ✓  20 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:139:3 › blur discards unfinished ink and preserves the same scored attempt (2.0s)
+  ✘   4 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:60:1 › select menus and search tabs preserve preferences, character context, and section navigation (31.0s)
+(node:75683) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:172:1 › a second finger cannot take over or finish the active writing stroke (1.6s)
+  ✓  22 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:212:1 › source order, vocabulary focus, ungraded responses, and persisted review (5.5s)
+  ✓  14 [mobile-chromium] › tests/e2e/mobile-express.spec.ts:119:1 › Express layouts fit phones, tablets and desktop with large text (27.2s)
+  ✓  18 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:81:1 › whole first material fits above navigation with either speech fixture (14.5s)
+  ✓  23 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:292:1 › touch quiz, separate writing review, rapid switching, and unsupported geometry (2.3s)
+  ✓  24 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:117:1 › short desktop rail supports keyboard traversal after long scrolling (2.9s)
+  ✓  25 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:354:1 › backup export and restore keep learner records (3.4s)
+  ✓  26 [mobile-chromium] › tests/e2e/mobile-ui-remediation.spec.ts:139:1 › long search restores scroll and lesson/Express practice retains context (4.6s)
+  ✓  27 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:408:1 › desktop and phone capture in one inspection batch (6.2s)
+  ✓  28 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:527:1 › curated learning keeps usable material, labeled English, and complete source access (2.8s)
+  ✓  29 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:560:1 › resume reveals saved reference and optional positions without losing core progress (3.6s)
+
+
+  1) [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:60:1 › select menus and search tabs preserve preferences, character context, and section navigation
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+      126 |   await kind.getByRole("tab", { name: "Grammar", exact: true }).click();
+      127 |   await language.getByRole("tab", { name: "All", exact: true }).click();
+    > 128 |   const grammarResponse = page.waitForResponse((value) =>
+          |                                ^
+      129 |     value.url().includes(
+      130 |       "/api/corpus/search?kind=grammar&language=all&",
+      131 |     ),
+        at /home/kevin/coding/chinese-learning/tests/e2e/mobile-learning.spec.ts:128:32
+
+    Error Context: test-results/mobile-learning-select-men-eb431-text-and-section-navigation-mobile-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/mobile-learning-select-men-eb431-text-and-section-navigation-mobile-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/mobile-learning-select-men-eb431-text-and-section-navigation-mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:60:1 › select menus and search tabs preserve preferences, character context, and section navigation
+  28 passed (59.7s)
+
+
+ISOLATED RETRY OF EXISTING TEST
+
+> chinese-learning@0.1.0 test:e2e
+> playwright test --project=mobile-chromium tests/e2e/mobile-learning.spec.ts --grep select menus and search tabs preserve preferences --workers=1
+
+[WebServer] (node:76386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:76410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › tests/e2e/mobile-learning.spec.ts:60:1 › select menus and search tabs preserve preferences, character context, and section navigation (6.9s)
+
+  1 passed (9.4s)
+
+
+FINAL FIVE AUDIT REGRESSIONS
+
+> chinese-learning@0.1.0 test:e2e
+> playwright test --project=mobile-chromium tests/e2e/mobile-audit-fixes.spec.ts --workers=1
+
+[WebServer] (node:77443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:77470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:6:1 › visible labels, study semantics, titles and recording licenses remain accessible (4.7s)
+  ✓  2 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:53:1 › phone navigation and study pages reflow at 200 percent text (11.7s)
+  ✓  3 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:147:3 › touchcancel discards unfinished ink and preserves the same scored attempt (1.4s)
+  ✓  4 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:147:3 › blur discards unfinished ink and preserves the same scored attempt (1.4s)
+  ✓  5 [mobile-chromium] › tests/e2e/mobile-audit-fixes.spec.ts:180:1 › a second finger cannot take over or finish the active writing stroke (1.1s)
+
+  5 passed (23.5s)

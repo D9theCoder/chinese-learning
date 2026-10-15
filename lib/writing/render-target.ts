@@ -5,7 +5,14 @@ import type { RenderTargetInitFunction, Point } from "hanzi-writer";
 // listener share an AbortSignal, including document listeners.
 export function createManagedTarget(
   signal: AbortSignal,
+  onCancel: () => void = () => {},
 ): RenderTargetInitFunction<SVGSVGElement | SVGGElement> {
+  let input: { kind: "mouse" } | { kind: "touch"; identifier: number } | null = null;
+  function cancelInput() {
+    if (!input) return;
+    input = null;
+    onCancel();
+  }
   class Target {
     constructor(
       readonly node: SVGSVGElement | SVGGElement,
@@ -39,7 +46,8 @@ export function createManagedTarget(
       return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
     }
     _getTouchPoint(event: TouchEvent): Point {
-      const touch = event.touches[0];
+      const identifier = input?.kind === "touch" ? input.identifier : undefined;
+      const touch = Array.from(event.touches).find((touch) => touch.identifier === identifier) ?? event.touches[0];
       return this._getMousePoint({
         clientX: touch.clientX,
         clientY: touch.clientY,
@@ -56,22 +64,30 @@ export function createManagedTarget(
     ) {
       this.node.addEventListener(
         "mousedown",
-        (event) =>
+        (event) => {
+          if (input || (event as MouseEvent).button !== 0) return;
+          input = { kind: "mouse" };
           callback(
             this._eventify(event as MouseEvent, (event) =>
               this._getMousePoint(event),
             ),
-          ),
+          );
+        },
         { signal },
       );
       this.node.addEventListener(
         "touchstart",
-        (event) =>
+        (event) => {
+          if (input) return;
+          const touch = (event as TouchEvent).changedTouches[0];
+          if (!touch) return;
+          input = { kind: "touch", identifier: touch.identifier };
           callback(
             this._eventify(event as TouchEvent, (event) =>
               this._getTouchPoint(event),
             ),
-          ),
+          );
+        },
         { signal, passive: false },
       );
     }
@@ -80,28 +96,53 @@ export function createManagedTarget(
     ) {
       this.node.addEventListener(
         "mousemove",
-        (event) =>
+        (event) => {
+          if (input?.kind !== "mouse") return;
           callback(
             this._eventify(event as MouseEvent, (event) =>
               this._getMousePoint(event),
             ),
-          ),
+          );
+        },
         { signal },
       );
       this.node.addEventListener(
         "touchmove",
-        (event) =>
+        (event) => {
+          if (input?.kind !== "touch") return;
+          const identifier = input.identifier;
+          if (!Array.from((event as TouchEvent).changedTouches).some((touch) => touch.identifier === identifier)) return;
           callback(
             this._eventify(event as TouchEvent, (event) =>
               this._getTouchPoint(event),
             ),
-          ),
+          );
+        },
         { signal, passive: false },
       );
     }
     addPointerEndListener(callback: () => void) {
-      document.addEventListener("mouseup", callback, { signal });
-      document.addEventListener("touchend", callback, { signal });
+      document.addEventListener("mouseup", (event) => {
+        if (input?.kind !== "mouse" || event.button !== 0) return;
+        input = null;
+        callback();
+      }, { signal });
+      document.addEventListener("touchend", (event) => {
+        if (input?.kind !== "touch") return;
+        const identifier = input.identifier;
+        if (Array.from(event.touches).some((touch) => touch.identifier === identifier)) return;
+        input = null;
+        callback();
+      }, { signal });
+      document.addEventListener("touchcancel", (event) => {
+        if (input?.kind !== "touch") return;
+        const identifier = input.identifier;
+        if (!Array.from(event.touches).some((touch) => touch.identifier === identifier)) cancelInput();
+      }, { signal });
+      window.addEventListener("blur", cancelInput, { signal });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelInput();
+      }, { signal });
     }
   }
   return (element, width = 300, height = 300) => {

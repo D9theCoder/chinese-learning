@@ -21,6 +21,7 @@ export default function StrokePractice({
   const frame = useRef<HTMLDivElement>(null);
   const writer = useRef<HanziWriter | null>(null);
   const session = useRef<PracticeSession | null>(null);
+  const resumeQuiz = useRef<(() => void) | null>(null);
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
   const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
@@ -72,7 +73,7 @@ export default function StrokePractice({
             ? 0
             : 200,
           rendererOverride: {
-            createRenderTarget: createManagedTarget(abort.signal),
+            createRenderTarget: createManagedTarget(abort.signal, () => resumeQuiz.current?.()),
           },
           charDataLoader: () => loaded.data,
           onLoadCharDataSuccess: () => {
@@ -115,6 +116,7 @@ export default function StrokePractice({
       void instance?.pauseAnimation();
       const attempt = session.current?.finish(false);
       session.current = null;
+      resumeQuiz.current = null;
       if (attempt) void db.writingAttempts.put(attempt).catch(() => {});
       writer.current = null;
       geometry.current = null;
@@ -155,57 +157,71 @@ export default function StrokePractice({
     setFeedback("Draw the first stroke.");
     frame.current?.scrollIntoView({ block: "start", behavior: "instant" });
     void instance.hideCharacter();
-    void instance.quiz({
-      showHintAfterMisses: false,
-      highlightOnComplete: false,
-      onCorrectStroke: (stroke) => {
-        if (
-          generation.current !== activeGeneration ||
-          session.current !== attempt
-        )
-          return;
-        attempt.correct(stroke.strokeNum, stroke.totalMistakes);
-        setFeedback(
-          `${attempt.completedStrokes} of ${data.total} strokes complete.`,
-        );
-      },
-      onMistake: (stroke) => {
-        if (
-          generation.current === activeGeneration &&
-          session.current === attempt
-        ) {
-          attempt.mistake(stroke.totalMistakes);
+    const startQuiz = () => {
+      if (attempt.closed || session.current !== attempt || generation.current !== activeGeneration) return;
+      // Restart only the interrupted stroke through the public API. Completed
+      // strokes and mistakes still belong to the same saved practice attempt.
+      const mistakesBeforeResume = attempt.mistakes;
+      void instance.quiz({
+        quizStartStrokeNum: attempt.completedStrokes,
+        showHintAfterMisses: false,
+        highlightOnComplete: false,
+        onCorrectStroke: (stroke) => {
+          if (
+            generation.current !== activeGeneration ||
+            session.current !== attempt
+          )
+            return;
+          attempt.correct(stroke.strokeNum, mistakesBeforeResume + stroke.totalMistakes);
           setFeedback(
-            `Try that stroke again. ${stroke.totalMistakes} ${stroke.totalMistakes === 1 ? "mistake" : "mistakes"} so far.`,
+            `${attempt.completedStrokes} of ${data.total} strokes complete.`,
           );
-        }
-      },
-      onComplete: (summary) => {
-        if (
-          generation.current !== activeGeneration ||
-          session.current !== attempt
-        )
-          return;
-        attempt.mistake(summary.totalMistakes);
-        const record = attempt.finish(true);
-        if (record)
-          void db.writingAttempts
-            .put(record)
-            .then(() => {
-              if (generation.current === activeGeneration)
-                setFeedback(
-                  `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
-                );
-            })
-            .catch(() => {
-              if (generation.current === activeGeneration)
-                setFeedback(
-                  "Character complete, but this device could not save the attempt. Check browser storage.",
-                  true,
-                );
-            });
-      },
-    });
+        },
+        onMistake: (stroke) => {
+          if (
+            generation.current === activeGeneration &&
+            session.current === attempt
+          ) {
+            const mistakes = mistakesBeforeResume + stroke.totalMistakes;
+            attempt.mistake(mistakes);
+            setFeedback(
+              `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
+            );
+          }
+        },
+        onComplete: (summary) => {
+          if (
+            generation.current !== activeGeneration ||
+            session.current !== attempt
+          )
+            return;
+          resumeQuiz.current = null;
+          attempt.mistake(mistakesBeforeResume + summary.totalMistakes);
+          const record = attempt.finish(true);
+          if (record)
+            void db.writingAttempts
+              .put(record)
+              .then(() => {
+                if (generation.current === activeGeneration)
+                  setFeedback(
+                    `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
+                  );
+              })
+              .catch(() => {
+                if (generation.current === activeGeneration)
+                  setFeedback(
+                    "Character complete, but this device could not save the attempt. Check browser storage.",
+                    true,
+                  );
+              });
+        },
+      });
+    };
+    resumeQuiz.current = () => {
+      startQuiz();
+      setFeedback(`Stroke interrupted. Continue with stroke ${attempt.completedStrokes + 1} of ${data.total}; no mistake added.`);
+    };
+    startQuiz();
   }
   return (
     <>
@@ -215,14 +231,16 @@ export default function StrokePractice({
       <div
         ref={frame}
         className="writing-canvas"
+        role="group"
         aria-label={`Writing surface for ${character}`}
+        aria-describedby="writing-feedback"
       >
         <div className="writer-target" ref={target} />
       </div>
       {failed ? (
-        <Alert variant="error" className="practice-feedback">{feedback}</Alert>
+        <Alert id="writing-feedback" variant="error" className="practice-feedback">{feedback}</Alert>
       ) : (
-        <p role="status" className="practice-feedback">{feedback}</p>
+        <p id="writing-feedback" role="status" className="practice-feedback">{feedback}</p>
       )}
       <div className="practice-controls">
         <Button
@@ -232,6 +250,7 @@ export default function StrokePractice({
             writer.current?.cancelQuiz();
             const record = session.current?.finish(false);
             session.current = null;
+            resumeQuiz.current = null;
             if (record) void db.writingAttempts.put(record).catch(() => {});
             void writer.current?.animateCharacter();
             setFeedback("Watch the stroke order.");

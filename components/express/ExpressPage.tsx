@@ -308,7 +308,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
   return <Card className="express-grammar-detail">
     {study.error && <Failure message={study.error} retry={study.retry} />}
     {marks[entry.locator.itemId]?.studied ? <p className="small muted">Studied</p> : null}
-    <SourceContent value={Object.fromEntries(Object.entries(entry.record).filter(([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key)))} translations={entry.aids} />
+    <SourceContent context={text(entry.record.topic_zh) ?? "Grammar point"} value={Object.fromEntries(Object.entries(entry.record).filter(([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key)))} translations={entry.aids} />
     {!entry.english.text && <p className="meaning muted">English explanation not supplied.</p>}
     {examples !== undefined && examples !== null && <section className="express-grammar-examples">
       <h2>Source examples</h2>
@@ -319,8 +319,8 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </div>
         <p className="pinyin">{text(example.pinyin) ?? "Pinyin not supplied"}</p>
         <p className="meaning">{text(example.translation) ?? text(example.english) ?? entry.aids[String(example.hanzi)] ?? "Meaning not supplied"}</p>
-        <SourceContent value={Object.fromEntries(Object.entries(example).filter(([key]) => !["id", "hanzi", "pinyin", "translation", "english"].includes(key)))} translations={entry.aids} />
-      </div>) : <SourceContent value={examples} field="examples" translations={entry.aids} />}
+        <SourceContent context={`${text(entry.record.topic_zh) ?? "Grammar point"} · Example ${index + 1}`} value={Object.fromEntries(Object.entries(example).filter(([key]) => !["id", "hanzi", "pinyin", "translation", "english"].includes(key)))} translations={entry.aids} />
+      </div>) : <SourceContent context={text(entry.record.topic_zh) ?? "Grammar point"} value={examples} field="examples" translations={entry.aids} />}
     </section>}
     <div className="express-entry-footer"><span className="small muted">Chapter {entry.locator.lessonNumber} · App-classified grammar</span>{entry.sourceHref && <Button asChild variant="link"><Link href={entry.sourceHref}>Original source<ChevronRight size={16} aria-hidden="true" /></Link></Button>}</div>
     <StudyActions id={entry.locator.itemId} label={text(entry.record.topic_zh) ?? "grammar point"} mark={marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />

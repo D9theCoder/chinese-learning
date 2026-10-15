@@ -2,6 +2,7 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { Badge } from "@/components/ui/badge";
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Your lessons" };
 export default async function LessonsPage() {
   const repository = await getRepository();
   const lessons = await repository.listLessons();

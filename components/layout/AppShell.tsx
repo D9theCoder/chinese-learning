@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <nav className="bottom-nav" aria-label="Mobile navigation">
         {destinations.map((item) => (
-          <a key={item.href} href={item.href} aria-current={current(item)} aria-label={item.label}>
+          <a key={item.href} href={item.href} aria-current={current(item)}>
             <Icon name={item.icon} />
             <span>{item.mobileLabel ?? item.label}</span>
           </a>

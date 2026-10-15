@@ -152,6 +152,7 @@ export function SearchPage() {
     <section className="lesson-section" key={String(entry.id)}>
       <Card className="reading-card">
         <SourceContent
+          context={`Lesson ${entry.lesson_number} · ${text(entry.topic_zh) ?? text(entry.hanzi) ?? String(entry.id)}`}
           value={Object.fromEntries(
             Object.entries(entry).filter(
               ([key]) => !["lesson_id", "section_id", "index_type"].includes(key),

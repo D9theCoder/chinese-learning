@@ -525,6 +525,8 @@ a.express-menu-row:focus-visible {
 }
 .brand {
   display: flex;
+  min-width: 0;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   text-decoration: none;
@@ -537,8 +539,13 @@ a.express-menu-row:focus-visible {
   border: 1px solid var(--brand-border);
   width: 34px;
   height: 34px;
-  font-size: 1.25rem;
+  flex: none;
+  font-size: 20px;
   font-weight: 400;
+}
+.brand > span:last-child {
+  min-width: 0;
+  overflow-wrap: normal;
 }
 .header-settings {
   display: flex;
@@ -563,9 +570,10 @@ a.express-menu-row:focus-visible {
   display: flex;
 }
 .main-content {
-  padding: 32px 22px 120px;
+  padding: 32px 22px calc(7.5rem + env(safe-area-inset-bottom));
   min-width: 0;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 .desktop-nav {
   display: none;
@@ -578,16 +586,17 @@ a.express-menu-row:focus-visible {
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
   z-index: 20;
   padding: 8px 0 max(12px, env(safe-area-inset-bottom));
 }
 .bottom-nav a {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 4em;
+  min-width: min-content;
   min-height: 48px;
-  padding: 3px 0;
+  padding: 3px 4px;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -597,7 +606,9 @@ a.express-menu-row:focus-visible {
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
+  text-align: center;
 }
+.bottom-nav a span { white-space: nowrap; }
 .bottom-nav a[aria-current] {
   color: var(--primary);
 }
@@ -691,6 +702,7 @@ a.express-menu-row:focus-visible {
   align-items: center;
   gap: 9px;
   min-height: 44px;
+  max-width: 100%;
   height: auto;
   white-space: normal;
   box-shadow: none;
@@ -765,6 +777,7 @@ a.express-menu-row:focus-visible {
 }
 .section-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -868,6 +881,8 @@ a.express-menu-row:focus-visible {
 [data-slot="badge"] {
   border-radius: 5px;
   box-shadow: none;
+  max-width: 100%;
+  white-space: normal;
 }
 .alert-title {
   font-weight: 600;
@@ -1919,7 +1934,7 @@ a.express-menu-row:focus-visible {
 .lesson-map-toggle {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
-  bottom: calc(88px + env(safe-area-inset-bottom));
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
   z-index: 21;
   width: 52px;
   height: 52px;
@@ -2013,12 +2028,14 @@ a.express-menu-row:focus-visible {
 }
 .storage-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 18px;
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
+.storage-row > div { flex: 1 1 12ch; min-width: 0; }
 .storage-row > [data-slot="button"] {
   flex: none;
 }
@@ -2041,7 +2058,7 @@ a.express-menu-row:focus-visible {
 }
 @media (min-width: 760px) {
   .app-header {
-    padding: 18px max(28px, calc((100vw - 1280px) / 2));
+    padding: 16px max(28px, calc((100vw - 1280px) / 2));
   }
   .main-content {
     padding: 40px 36px 60px;
