@@ -67,6 +67,7 @@ const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
 export async function createRepository(
   rootPath: string,
   sourceRevision?: string,
+  bookId = "dc2-ec1",
 ) {
   const root = await realpath(rootPath);
   async function safePath(path: string) {
@@ -95,18 +96,19 @@ export async function createRepository(
     await read("manifest.json"),
     "manifest.json",
   );
-  const bookRef = manifest.books.find((book) => book.id === "dc2-ec1");
+  const bookRef = manifest.books.find((book) => book.id === bookId);
   if (manifest.schema_version !== SUPPORTED_SCHEMA_VERSION)
     throw new Error(
       "This corpus schema version is unsupported. Review and regenerate application types before upgrading.",
     );
-  if (!bookRef) throw new Error("The supplied book dc2-ec1 is not mounted");
+  if (!bookRef) throw new Error("The requested book is not mounted");
   const book = validate<BookMetadata>(
     "book",
     await read(bookRef.path),
     bookRef.path,
   );
   const base = dirname(bookRef.path);
+  if (book.id !== bookRef.id) throw new Error("Book identity does not match its manifest");
   if (book.schema_version !== manifest.schema_version)
     throw new Error("Book schema version does not match its manifest");
   async function getLesson(number: number): Promise<LessonCorpus | null> {

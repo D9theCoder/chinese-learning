@@ -5,8 +5,10 @@ import { getLessonTranslations } from "@/lib/learning/translations";
 export const dynamic = "force-dynamic";
 export default async function LessonPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lessonNumber: string }>;
+  searchParams: Promise<{ view?: string }>;
 }) {
   const { lessonNumber } = await params;
   if (!/^[1-9]\d?$/.test(lessonNumber)) notFound();
@@ -21,6 +23,7 @@ export default async function LessonPage({
       lesson={lesson}
       revision={envelope.corpus_revision}
       translations={getLessonTranslations(lesson.id)}
+      initialMode={(await searchParams).view === "source" ? "source" : "learning"}
     />
   );
 }

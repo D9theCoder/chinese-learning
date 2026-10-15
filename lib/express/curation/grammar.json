@@ -1,0 +1,380 @@
+[
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l01-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers respectful address through a single lexical choice."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l02-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Explains an elliptical question pattern whose meaning depends on prior discourse."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l03-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats the conventional honorific surname inquiry as a fixed phrase."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l04-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines the basic subject, verb, and object clause order."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l04-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains adverb placement within a verbal predicate construction."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l04-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines the whole yes or no question pattern."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l05-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains one classifier used for counting family members."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l05-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Contrasts two quantity question words and their expected ranges."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l05-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the numeral or demonstrative, classifier, and noun sequence."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l05-g04",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains conventional spoken forms for numerals from one to one hundred."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l05-g05",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Contrasts two lexical forms for the number two."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l06-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains the prospective auxiliary before another verb."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l06-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers spoken forms for larger numerals."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l06-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains currency units and their common spoken forms."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l06-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines a complete price inquiry pattern used when shopping."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l07-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Covers clauses that locate an entity or state that one exists."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l07-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Groups lexical terms that specify relative position."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l07-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains one adverb that extends quantity or scope."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l07-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines a complete question pattern for asking a location."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l07-g05",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Explains a sentence-final proposal pattern."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l08-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Covers clauses whose predicate is a noun or numeral phrase."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l08-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains the ordering of elements in a date expression."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l08-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines a complete confirmation question."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l08-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Covers a full question used to request an opinion."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l08-g05",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains the attributive and marker construction."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l09-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Combines two actions in a marked sequence."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l09-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a movement verb followed by an action expressing purpose."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l09-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains how time expressions attach as clause adverbials."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l09-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Groups the units and combinations used to tell clock time."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l10-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines the whole adjective predicate sentence pattern."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l10-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines affirmative and negative alternatives as a question pattern."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l10-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains a short duration or attempt complement after a verb."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l10-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a small-quantity phrase used before a noun."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l11-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains a location prepositional phrase before the main verb."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l11-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a paired range construction for time or place."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l11-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains the relative order of time and place adverbials."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l11-g04",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers digit reading conventions within a telephone number."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l11-g05",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats a conventional response to thanks as a fixed expression."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l12-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Explains a preposition together with its object."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l12-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a question particle used with special and alternative questions."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l12-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines the complete alternative question pattern."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l13-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains an adverb that marks repetition of a past action."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l13-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a sentence-final particle indicating a completed change."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l13-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Defines a complete question requesting a person or thing description."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l13-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Covers a full question pattern that asks for a reason."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l14-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains an aspect marker after the verb."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l14-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Connects two actions that occur in immediate sequence."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l14-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains one adverb that emphasizes an early or quick occurrence."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l14-g04",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a degree demonstrative used with an adjective or verb."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l14-g05",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains an adverb that marks continuation of an action or state."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l15-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers an auxiliary that expresses intention."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l15-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains an auxiliary used for ability, possibility, or permission."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l15-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers an auxiliary for ability or favorable conditions."
+  },
+  {
+    "bookId": "dc2-ec1",
+    "pointId": "dc2-ec1-l15-g04",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Explains an auxiliary for learned ability."
+  }
+]

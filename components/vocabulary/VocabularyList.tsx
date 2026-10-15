@@ -19,13 +19,18 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
+import { SoundButton } from "@/components/express/Pronunciation";
 
 export function VocabularyList({
   entries,
   revision,
+  pronunciation = false,
+  sourceLinks = {},
 }: {
   entries: SourceObject[];
   revision: string;
+  pronunciation?: boolean;
+  sourceLinks?: Record<string, string>;
 }) {
   const [selected, setSelected] = useState<SourceObject | null>(null);
   const [message, setMessage] = useState("");
@@ -85,8 +90,8 @@ export function VocabularyList({
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
           return (
+            <div key={text(entry.id) ?? index} className={pronunciation ? "express-word-row" : undefined}>
             <button
-              key={text(entry.id) ?? index}
               type="button"
               className="vocab-row"
               onClick={(event) => {
@@ -107,7 +112,8 @@ export function VocabularyList({
               <Icon name="arrow" />
               {text(object(entry.definitions).en) || measureWords.length ? (
                 <span className="vocab-context">
-                  <span className="meaning">{text(object(entry.definitions).en)}</span>
+                  <span className="meaning">{text(object(entry.definitions).en) ?? (pronunciation ? "Meaning not supplied" : "")}</span>
+                  {pronunciation && entry.group === "proper_name" ? <span className="small muted">Proper name</span> : null}
                   {measureWords.length ? (
                     <span className="vocab-measure-words">
                       Measure words: <span lang="zh-Hans">{measureWords.join(" / ")}</span>
@@ -116,6 +122,8 @@ export function VocabularyList({
                 </span>
               ) : null}
             </button>
+            {pronunciation && text(entry.hanzi) ? <SoundButton id={String(entry.id)} hanzi={String(entry.hanzi)} /> : null}
+            </div>
           );
         })}
       </div>
@@ -190,6 +198,9 @@ export function VocabularyList({
             >
               {message}
             </Alert>
+          ) : null}
+          {selected && sourceLinks[String(selected.id)] ? (
+            <Button asChild variant="link"><a href={sourceLinks[String(selected.id)]}>Open original source</a></Button>
           ) : null}
           <SourceDetails
             source={object(selected?.source)}

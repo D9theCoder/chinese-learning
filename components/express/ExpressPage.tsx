@@ -1,0 +1,266 @@
+"use client";
+import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "@/lib/storage/db.client";
+import { object, text } from "@/lib/corpus/content";
+import { categoryLabels, type BrowsePage, type Course, type ExpressEnvelope, type ExpressOverview, type GrammarCategory, type LearningEntry } from "@/lib/express/types";
+import { VocabularyList } from "@/components/vocabulary/VocabularyList";
+import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceDetails } from "@/components/lessons/SourceDetails";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { LabeledField } from "@/components/ui/labeled-field";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Empty } from "@/components/ui/empty";
+import { StudyAlert } from "@/components/ui/study-alert";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PronunciationNotice, PronunciationProvider, SoundButton } from "./Pronunciation";
+import { useScrollMemory } from "./use-scroll-memory";
+
+function useResource<T>(url: string | null) {
+  const [resource, setResource] = useState<{ url: string; value?: ExpressEnvelope<T>; error?: string; status?: number } | null>(null);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
+      const value = await response.json();
+      if (!response.ok) {
+        if (!controller.signal.aborted) setResource({ url, error: response.status === 503
+          ? "The private source is unavailable. Check your connection and source mount, then retry."
+          : value.error ?? "This material is unavailable.", status: response.status });
+      } else if (!controller.signal.aborted) setResource({ url, value });
+    }).catch(() => {
+      if (!controller.signal.aborted) setResource({ url, error: "Express Learn needs a connection to your private source. Reconnect and retry." });
+    });
+    return () => controller.abort();
+  }, [url, retry]);
+  return { value: resource?.url === url ? resource.value : undefined,
+    error: resource?.url === url ? resource.error : undefined,
+    status: resource?.url === url ? resource.status : undefined,
+    retry: () => { setResource(null); setRetry((value) => value + 1); } };
+}
+
+export function ExpressLoading() {
+  return <div className="express-loading" role="status" aria-label="Loading Express Learn"><Skeleton className="express-title-skeleton" /><Skeleton /><Skeleton /><Skeleton /></div>;
+}
+function Failure({ message, retry, children }: { message: string; retry: () => void; children?: ReactNode }) {
+  return <StudyAlert variant="error"><p>{message}</p><Button variant="secondary" onClick={retry}>Retry</Button>{children}</StudyAlert>;
+}
+function MenuRow({ href, title, description, detail, icon, featured = false }: {
+  href: string; title: string; description?: ReactNode; detail?: string; icon?: ReactNode; featured?: boolean;
+}) {
+  return <Link className={`express-menu-row${featured ? " express-featured" : ""}`} href={href}>
+    {icon && <span className="express-menu-icon">{icon}</span>}
+    <span className="express-menu-copy"><span className="express-menu-title" lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</span>
+      {description && <span className="express-menu-description">{description}</span>}
+      {detail && <span className="express-menu-detail">{detail}</span>}
+    </span><ChevronRight size={20} aria-hidden="true" />
+  </Link>;
+}
+function PageHeading({ title, description, back }: { title: string; description?: ReactNode; back?: { href: string; label: string } }) {
+  return <>{back && <div className="express-wayfinding">
+    <Button asChild variant="link"><Link href={back.href}><ArrowLeft size={17} aria-hidden="true" />{back.label}</Link></Button>
+    <Button asChild variant="link"><Link href="/vocabulary"><Search size={17} aria-hidden="true" />Search source</Link></Button>
+  </div>}<div className="page-intro express-intro"><h1 lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>{description && <p>{description}</p>}</div></>;
+}
+function CourseNote({ course }: { course: Course }) {
+  return <details className="express-coverage"><summary>App-curated collection · HSK alignment unverified</summary><p>{course.coverage}</p></details>;
+}
+
+export function ExpressPage({ path }: { path: string[] }) {
+  const overview = useResource<ExpressOverview>("/api/corpus/express");
+  useScrollMemory(Boolean(overview.value && path.length <= 1));
+  const preferences = useLiveQuery(() => db.preferences.toArray());
+  const classes = ["express-page", preferences?.find((item) => item.id === "meanings")?.value === false ? "hide-meanings" : "",
+    preferences?.find((item) => item.id === "pinyin")?.value === false ? "hide-pinyin" : "",
+    preferences?.find((item) => item.id === "fontSize")?.value === "large" ? "font-large" : ""].join(" ");
+  return <div className={classes}>
+    {overview.error ? <><PageHeading title="Express Learn" /><Failure message={overview.error} retry={overview.retry} /></>
+      : !overview.value ? <ExpressLoading /> : <ExpressSurface path={path} overview={overview.value.data} />}
+  </div>;
+}
+function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
+  if (!path.length) return <>
+    <PageHeading title="Express Learn" description="A few words. A useful pattern. Something to say." />
+    <Card className="express-menu express-hub-menu">
+      <MenuRow href="/express/words" title="Word list" icon={<List aria-hidden="true" />} description="Find a word, chapter by chapter." detail={`${overview.coverage.words} words · ${overview.books.reduce((sum, book) => sum + book.chapters.length, 0)} chapters`} />
+      <MenuRow href="/express/grammar" title="Grammar" icon={<Languages aria-hidden="true" />} description="Understand how words fit together." detail={`${overview.coverage.grammar - overview.coverage.unclassified} points · Word, phrase & sentence`} />
+      <MenuRow href="/express/topics" title="Specialized HSK topics" icon={<MessagesSquare aria-hidden="true" />} description="Useful Chinese for everyday situations." detail="App-curated collections · Start with HSK 1" />
+    </Card>
+    <Button asChild variant="link"><Link href="/vocabulary"><Search size={18} aria-hidden="true" />Search source</Link></Button>
+    <div className="express-source-note"><BookOpen size={20} aria-hidden="true" /><p>From your textbook corpus.<br /><span className="small muted">Read with a connection. Practice at your own pace.</span></p></div>
+  </>;
+  if (path[0] === "words" && path.length === 1) return <>
+    <PageHeading title="Word list" description="Every source word, in chapter order." back={{ href: "/express", label: "Express Learn" }} />
+    {overview.books.map((book) => <section key={book.id} className="express-book"><h2>{book.title}</h2><Card className="express-menu">
+      {book.chapters.map((chapter) => <MenuRow key={chapter.lessonId} href={`/express/words/${book.id}/${chapter.lessonNumber}`}
+        title={`Chapter ${chapter.lessonNumber}`} description={<><span className="zh" lang="zh-Hans">{text(chapter.title.zh)}</span>{text(chapter.title.pinyin) && <span className="pinyin">{text(chapter.title.pinyin)}</span>}<span className="meaning">{text(chapter.title.en)}</span></>}
+        detail={`${chapter.wordCount} words`} />)}
+    </Card></section>)}
+  </>;
+  if (path[0] === "grammar" && path.length === 1) return <>
+    <PageHeading title="Grammar" description="Find the pattern behind the sentence." back={{ href: "/express", label: "Express Learn" }} />
+    <Card className="express-menu">{overview.categories.map((category) => <MenuRow key={category.id} href={`/express/grammar/${category.id}?book=${overview.books[0]?.id ?? ""}`} title={category.title}
+      description={{ word: "How an individual word is used.", phrase: "How words combine into a phrase.", sentence: "Word order, questions, and sentence patterns." }[category.id]} detail={`${category.count} points`} />)}</Card>
+    <p className="small muted express-footnote">These categories are app classifications. The original explanations stay with their source.</p>
+    {overview.coverage.unclassified > 0 && <p className="small muted">{overview.coverage.unclassified} further points await classification and remain in the source reader.</p>}
+  </>;
+  if (path[0] === "topics" && path.length === 1) return <>
+    <PageHeading title="Specialized HSK topics" description="Choose a collection, then a situation you want to explore." back={{ href: "/express", label: "Express Learn" }} />
+    <Card className="express-menu">{overview.courses.map((course) => course.status === "published"
+      ? <MenuRow key={course.id} href={`/express/topics/${course.id}`} title={`HSK ${course.level}`} description="Everyday Chinese, curated from your textbook." detail={`${course.topicCount} collections · ${course.entryCount} source entries`} />
+      : <div className="express-menu-row express-upcoming" key={course.id}><span className="express-menu-copy"><span className="express-menu-title">HSK {course.level}</span><span className="express-menu-description">Material has not been curated yet.</span></span><Badge variant="secondary">Upcoming</Badge></div>)}</Card>
+    <p className="small muted express-footnote">HSK labels organize app study collections. Official syllabus alignment has not been verified.</p>
+  </>;
+  if (path[0] === "topics" && path.length === 2) return <CourseTopics courseId={path[1]} />;
+  return <PronunciationProvider><MaterialSurface path={path} overview={overview} /></PronunciationProvider>;
+}
+
+type TopicsResponse = { course: Course; topics: { id: string; title: string; description: string; count: number; sentenceCount: number; wordCount: number }[] };
+function CourseTopics({ courseId }: { courseId: string }) {
+  const resource = useResource<TopicsResponse>(`/api/corpus/express/topics/${encodeURIComponent(courseId)}`);
+  const value = resource.value?.data;
+  useScrollMemory(Boolean(value));
+  return <><PageHeading title={value ? `HSK ${value.course.level}` : "HSK topics"} description="Choose what you want to say." back={{ href: "/express/topics", label: "All HSK collections" }} />
+    {resource.error ? <Failure message={resource.error} retry={resource.retry} /> : !value ? <ExpressLoading /> : <>
+      <CourseNote course={value.course} />
+      {value.course.status === "upcoming" ? <Empty className="study-empty"><h2>Upcoming</h2><p>This level has no published material yet.</p></Empty> :
+        <Card className="express-menu">{value.topics.map((topic) => <MenuRow key={topic.id} featured={topic.id === "essentials"}
+          href={`/express/topics/${courseId}/${topic.id}`} title={topic.title} description={topic.description}
+          detail={[topic.sentenceCount ? `${topic.sentenceCount} sentences` : "", topic.wordCount ? `${topic.wordCount} words` : ""].filter(Boolean).join(" · ")} />)}</Card>}
+    </>}
+  </>;
+}
+
+function MaterialSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
+  const router = useRouter();
+  const search = useSearchParams();
+  const branch = path[0];
+  const bookId = branch === "words" ? path[1] : search.get("book") ?? overview.books[0]?.id ?? "";
+  const book = overview.books.find((book) => book.id === bookId);
+  const chapterNumber = branch === "words" ? Number(path[2]) : Number(search.get("lesson")) || undefined;
+  const chapter = book?.chapters.find((item) => item.lessonNumber === chapterNumber);
+  const category = path[1] as GrammarCategory;
+  const grammarDetail = branch === "grammar" && path.length === 3;
+  const [query, setQuery] = useState(search.get("q") ?? "");
+  const [pages, setPages] = useState<{ scope: string; entries: LearningEntry[]; available: number; next: string | null; revision: string } | null>(null);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const params = new URLSearchParams({ limit: "50" });
+  if (branch !== "topics") params.set("book", bookId);
+  if (chapterNumber) params.set("lesson", String(chapterNumber));
+  if (branch === "grammar") params.set("category", category);
+  if (search.get("q")) params.set("q", search.get("q")!);
+  const scope = `${path.join("/")}?${params}`;
+  if (cursor) params.set("after", cursor);
+  const endpoint = branch === "words" ? "words" : branch === "topics" ? `topics/${encodeURIComponent(path[1])}/${encodeURIComponent(path[2])}`
+    : grammarDetail ? `grammar/${category}/${encodeURIComponent(path[2])}` : "grammar";
+  const resource = useResource<BrowsePage | LearningEntry>(`/api/corpus/express/${endpoint}?${params}`);
+  const topicResource = useResource<TopicsResponse>(branch === "topics" ? `/api/corpus/express/topics/${encodeURIComponent(path[1])}` : null);
+  const topic = topicResource.value?.data.topics.find((item) => item.id === path[2]);
+  const detail = grammarDetail && resource.value ? resource.value.data as LearningEntry : null;
+  const [lastResource, setLastResource] = useState<typeof resource.value>();
+  if (resource.value && resource.value !== lastResource && !grammarDetail) {
+    setLastResource(resource.value);
+    const data = resource.value.data as BrowsePage;
+    setPages((previous) => ({ scope, entries: cursor && previous?.scope === scope
+      ? [...previous.entries, ...data.entries.filter((entry) => !previous.entries.some((old) => old.locator.bookId === entry.locator.bookId && old.locator.itemId === entry.locator.itemId))] : data.entries,
+      next: data.next_cursor, available: data.available, revision: resource.value!.corpus_revision }));
+  }
+  const current = pages?.scope === scope ? pages : null;
+  useScrollMemory(Boolean(current || detail));
+  function updateFilter(key: string, value: string) {
+    const next = new URLSearchParams(search.toString());
+    if (value && value !== "all") next.set(key, value); else next.delete(key);
+    setCursor(null);
+    router.replace(`/express/${path.join("/")}${next.size ? `?${next}` : ""}`, { scroll: false });
+  }
+  const back = branch === "words" ? { href: "/express/words", label: "All chapters" } : branch === "topics" ? { href: `/express/topics/${path[1]}`, label: topicResource.value ? `HSK ${topicResource.value.data.course.level} topics` : "All topics" }
+    : grammarDetail ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? "Grammar" } : { href: "/express/grammar", label: "All grammar" };
+  const title = branch === "words" ? `Chapter ${path[2]}` : branch === "topics" ? topic?.title ?? "Topic material" : grammarDetail ? text(detail?.record.topic_zh) ?? "Grammar" : categoryLabels[category] ?? "Grammar";
+  return <>
+    <PageHeading title={title} description={branch === "words" && chapter ? <><span lang="zh-Hans">{text(chapter.title.zh)}</span><span className="pinyin">{text(chapter.title.pinyin)}</span><span className="meaning">{text(chapter.title.en)}</span></> : detail ? <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}>{text(detail.record.topic_en)}</span> : topic?.description} back={back} />
+    {branch === "topics" && topicResource.value && <CourseNote course={topicResource.value.data.course} />}
+    {!grammarDetail && <div className="express-controls">
+      {branch !== "topics" && book && <LabeledField label="Chapter" htmlFor="express-chapter"><Select value={String(chapterNumber ?? "all")} onValueChange={(value) => {
+        if (branch === "words") router.push(`/express/words/${bookId}/${value}`); else updateFilter("lesson", value);
+      }}><SelectTrigger id="express-chapter"><SelectValue /></SelectTrigger><SelectContent>
+        {branch === "grammar" && <SelectItem value="all">All chapters</SelectItem>}
+        {book.chapters.map((chapter) => <SelectItem key={chapter.lessonId} value={String(chapter.lessonNumber)}>Chapter {chapter.lessonNumber} · {text(chapter.title.zh)}</SelectItem>)}
+      </SelectContent></Select></LabeledField>}
+      {branch === "grammar" && overview.books.length > 1 && <LabeledField label="Book" htmlFor="express-book"><Select value={bookId} onValueChange={(value) => updateFilter("book", value)}><SelectTrigger id="express-book"><SelectValue /></SelectTrigger><SelectContent>{overview.books.map((book) => <SelectItem key={book.id} value={book.id}>{book.title}</SelectItem>)}</SelectContent></Select></LabeledField>}
+      <form onSubmit={(event) => { event.preventDefault(); updateFilter("q", query); }}><LabeledField label={branch === "words" ? "Find in this chapter" : "Find in this collection"} htmlFor="express-query"><div className="express-search"><Input id="express-query" maxLength={100} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Hanzi, pinyin, or English" /><Button variant="secondary" type="submit" aria-label="Search this collection"><Search size={18} aria-hidden="true" /></Button></div></LabeledField></form>
+    </div>}
+    {!grammarDetail && branch !== "grammar" && <PronunciationNotice />}
+    {(branch === "topics" || branch === "grammar") && <p className="small muted express-aid-note meaning">English learning aids are app-added, not textbook translations. Source English takes precedence.</p>}
+    {resource.error && <Failure message={resource.error} retry={resource.retry}>{resource.status === 409 && <Button variant="link" onClick={() => { setCursor(null); setPages(null); resource.retry(); }}>Refresh collection</Button>}</Failure>}
+    {grammarDetail ? detail ? <GrammarDetail entry={detail} /> : !resource.error && <ExpressLoading />
+      : current ? <>
+        <p className="small muted express-result-count" role="status">{current.entries.length} of {current.available} {branch === "words" ? "words" : branch === "grammar" ? "points" : "entries"}{search.get("q") ? ` matching “${search.get("q")}”` : ""}</p>
+        {!current.entries.length ? <Empty className="study-empty"><h2>No matching entries</h2><p>Try another spelling or clear your search.</p>{search.get("q") && <Button variant="secondary" onClick={() => { setQuery(""); updateFilter("q", ""); }}>Clear search</Button>}</Empty>
+          : branch === "words" ? <WordGroups entries={current.entries} revision={current.revision} />
+          : branch === "grammar" ? <Card className="express-menu">{current.entries.map((entry) => <MenuRow key={entry.locator.itemId}
+            href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
+            title={text(entry.record.topic_zh) ?? "Grammar point"} description={<span className={/[\u0300\u0301\u0304\u030c]/u.test(String(entry.record.topic_en).normalize("NFD")) ? "pinyin" : "meaning"}>{text(entry.record.topic_en)}</span>} detail={`Chapter ${entry.locator.lessonNumber}`} />)}</Card>
+          : <TopicEntries entries={current.entries} revision={current.revision} />}
+        {current.next && <Button variant="secondary" className="express-more" disabled={!resource.value} onClick={() => setCursor(current.next)}> {resource.value ? "Load more" : "Loading…"}<ArrowRight size={18} aria-hidden="true" /></Button>}
+      </> : !resource.error && <ExpressLoading />}
+  </>;
+}
+
+function WordGroups({ entries, revision }: { entries: LearningEntry[]; revision: string }) {
+  const groups = entries.reduce<{ id: string; title: string; entries: LearningEntry[] }[]>((groups, entry) => {
+    let group = groups[groups.length - 1];
+    if (!group || group.id !== entry.locator.sectionId) { group = { id: entry.locator.sectionId, title: entry.group, entries: [] }; groups.push(group); }
+    group.entries.push(entry); return groups;
+  }, []);
+  return <>{groups.map((group) => <section className="express-word-group" key={group.id}><h2>{group.title}</h2><Card className="express-word-list">
+    <VocabularyList pronunciation entries={group.entries.map((entry) => ({ ...entry.record, source: entry.source, verification: entry.verification }))} revision={revision}
+      sourceLinks={Object.fromEntries(group.entries.filter((entry) => entry.sourceHref).map((entry) => [entry.locator.itemId, entry.sourceHref!]))} />
+  </Card></section>)}</>;
+}
+function TopicEntries({ entries, revision }: { entries: LearningEntry[]; revision: string }) {
+  // Keep reviewed interleaving/order, including vocabulary in mixed collections.
+  return <div className="express-topic-entries">{entries.map((entry) => entry.locator.kind === "word"
+    ? <Card className="express-word-list" key={entry.locator.itemId}><VocabularyList pronunciation entries={[{ ...entry.record, source: entry.source, verification: entry.verification }]} revision={revision} sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}} /></Card>
+    : <Card className="express-sentence" key={entry.locator.itemId}>
+      {entry.context && entry.context.length > 0 && <div className="express-context"><span className="small muted">Previous source turn</span>{entry.context.map((context) => <div key={context.locator.itemId}><p lang="zh-Hans">{text(context.record.hanzi)}</p><p className="pinyin">{text(context.record.pinyin) ?? "Pinyin not supplied"}</p><p className="meaning">{context.english.text ?? "Meaning not supplied"}</p></div>)}</div>}
+      <div className="express-utterance"><div><p className="zh" lang="zh-Hans">{text(entry.record.hanzi)}</p><p className="pinyin">{text(entry.record.pinyin) ?? "Pinyin not supplied"}</p></div><SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} /></div>
+      <p className="meaning">{entry.english.text ?? "Meaning not supplied"}</p>
+      <div className="express-entry-footer"><span className="small muted">Chapter {entry.locator.lessonNumber}{text(entry.record.speaker) ? ` · ${text(entry.record.speaker)}` : ""}{entry.english.provenance === "learning_aid" ? " · English learning aid" : ""}</span>{entry.sourceHref && <Button asChild variant="link"><Link href={entry.sourceHref}>Original source<ChevronRight size={16} aria-hidden="true" /></Link></Button>}</div>
+      <SourceDetails source={entry.source} verification={entry.verification} id={entry.locator.itemId} />
+    </Card>)}</div>;
+}
+function GrammarDetail({ entry }: { entry: LearningEntry }) {
+  const examples = entry.record.examples;
+  const exampleRows = Array.isArray(examples) && examples.every((example) => text(object(example).hanzi))
+    ? examples.map(object) : null;
+  const speakable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…]/u.test(value);
+  return <Card className="express-grammar-detail">
+    <SourceContent value={Object.fromEntries(Object.entries(entry.record).filter(([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key)))} translations={entry.aids} />
+    {!entry.english.text && <p className="meaning muted">English explanation not supplied.</p>}
+    {examples !== undefined && examples !== null && <section className="express-grammar-examples">
+      <h2>Source examples</h2>
+      {exampleRows?.some((example) => speakable(String(example.hanzi))) && <PronunciationNotice />}
+      {exampleRows ? exampleRows.map((example, index) => <div className="express-grammar-example" key={text(example.id) ?? index}>
+        <div className="express-utterance"><p className="zh" lang="zh-Hans">{text(example.hanzi)}</p>
+          {speakable(String(example.hanzi)) && <SoundButton id={`grammar-example:${entry.locator.itemId}:${index}`} hanzi={String(example.hanzi)} />}
+        </div>
+        <p className="pinyin">{text(example.pinyin) ?? "Pinyin not supplied"}</p>
+        <p className="meaning">{text(example.translation) ?? text(example.english) ?? entry.aids[String(example.hanzi)] ?? "Meaning not supplied"}</p>
+        <SourceContent value={Object.fromEntries(Object.entries(example).filter(([key]) => !["id", "hanzi", "pinyin", "translation", "english"].includes(key)))} translations={entry.aids} />
+      </div>) : <SourceContent value={examples} field="examples" translations={entry.aids} />}
+    </section>}
+    <div className="express-entry-footer"><span className="small muted">Chapter {entry.locator.lessonNumber} · App-classified grammar</span>{entry.sourceHref && <Button asChild variant="link"><Link href={entry.sourceHref}>Original source<ChevronRight size={16} aria-hidden="true" /></Link></Button>}</div>
+    <SourceDetails source={entry.source} verification={entry.verification} id={entry.locator.itemId} />
+  </Card>;
+}
+
+function isPrintedPinyin(value: string | undefined) {
+  return value !== undefined && /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD"));
+}

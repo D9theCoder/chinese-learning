@@ -23,11 +23,9 @@ them into the lesson reader, vocabulary, writing, review, and phone navigation
 flows. [DESIGN.md](DESIGN.md#required-component-foundation) defines the component
 mapping, icon mapping, visual constraints, and remediation sequence.
 
-This policy is an owner-approved requirement for future UI work. Broader shadcn
-adoption and replacing the current custom icon paths are pending implementation.
-The migration must address the current critique's layout, clarity, navigation,
-and state-consistency findings in the same pass, with source fidelity and local
-records preserved.
+This policy is an owner-approved requirement for future UI work. The shared
+component and Lucide migration is implemented; new features extend that
+foundation while preserving source fidelity and local records.
 
 ## Users
 
@@ -46,6 +44,11 @@ The default Learning view curates independently usable material from the book.
 Incomplete and unavailable tasks are excluded from core study; additional
 pronunciation, handwriting, enrichment, and source reference remain optional.
 Original source preserves the complete canonical lesson and its order.
+
+Express Learn provides an alternative entry into the same corpus for brief
+vocabulary, grammar, and everyday-topic study. It takes the former Downloads
+navigation position without restoring downloads. Its product brief and phased
+frontend/backend plan are in [Express Learn implementation plan](docs/express-learn-plan.md).
 
 ## Positioning
 
@@ -103,6 +106,87 @@ indexes contain 501 vocabulary entries, 54 grammar points, and 334 sentences.
 The original PDF, HTML overview, licensed audio, and referenced diagrams are
 not mounted. Existing source verification labels are metadata, not independent
 proof of transcription accuracy.
+
+The mounted book is **Developing Chinese (2nd Edition) Elementary Comprehensive
+Course 1**, rather than *HSK Standard Course 1*. Neither manifest nor book
+metadata declares an HSK level or syllabus version. The owner's requested HSK 1
+organization is an app-curated study grouping, not a verified official alignment
+of all 501 vocabulary records or all 54 grammar points.
+
+Of 334 indexed sentence records, 304 lack source English translation and 54 lack
+printed pinyin. Of 54 grammar points, 42 lack source English explanation. The
+existing lesson-specific English learning aids provide exact-text matches for
+the 304 untranslated sentence records and the 42 untranslated explanations in
+this snapshot; they remain app-authored aids, not validated textbook translations.
+These counts describe available records, not 334 independently usable sentences.
+
+## Express Learn
+
+Requested on 2026-10-14; implementation authorized on 2026-10-15. Routes, private
+read-only APIs, reviewed curation metadata, and local device-pronunciation controls
+are implemented. Validation and remaining device limits are recorded in
+[Express acceptance](docs/express-acceptance.md).
+
+- **Word list:** browse all mounted vocabulary by chapter, currently 1 through
+  15, with Hanzi, original printed pinyin, supplied English meaning, and an
+  explicit pronunciation control. Chapter discovery comes from the manifest and
+  book lesson references; new mounted chapters require no frontend array change.
+  Preserve main, supplementary, and proper-name groups and their source order.
+- **Grammar:** browse Word grammar, Phrase grammar, and Sentence grammar.
+  Categories are reviewed app metadata attached to canonical grammar IDs;
+  explanations, examples, and tables resolve from source records. A category
+  must not imply the textbook explicitly used that classification.
+- **Specialized HSK topics:** level-grouped, curated textbook selections. HSK 1
+  initially offers the requested Personal information, Social, Objects, Numbers,
+  Time, Places, and Food topics, plus corpus-supported extensions described in
+  the plan. A curated **40 essential sentences** collection targets 40 distinct,
+  useful source sentences. Publish that exact title only after selection,
+  provenance, context, and distinctness checks pass. Never manufacture sentences
+  or pad a collection to meet the target.
+- **Curated topics only:** confirmed by the owner on 2026-10-14. Everyone sees
+  the same reviewed collections. Adaptive recommendations, personalized sentence
+  generation, favorite-topic management, and a new learner profile are outside
+  the first release.
+- HSK labels identify app study collections. Each collection records its book
+  coverage and alignment status. Official HSK alignment remains unverified until
+  a named syllabus and item mapping are reviewed; current HSK 1 must not absorb
+  every textbook item automatically. Word list and Grammar retain full textbook
+  coverage independently of the selected HSK collection.
+- HSK 2, HSK 3, and later levels are configuration-driven future collections.
+  Show configured unavailable levels as Upcoming with no invented counts or
+  sample lessons. Make them available only after their corpus and curation pass
+  the same validation. Never relabel current records to populate a future level.
+- All Chinese learning material resolves to canonical corpus records. Curated
+  titles, category assignments, ordering, and eligibility decisions live in
+  separate app metadata containing source references, not copied learning text.
+  Reuse existing English aids with visible attribution and source-English
+  precedence; add no external lessons, dictionary definitions, or generated
+  learning content as part of Express Learn.
+- Pronunciation is a separate synthetic aid generated from source Hanzi, labeled
+  **Device pronunciation**. Start with the browser Web Speech API behind a small
+  client adapter; it requires no JS library or backend speech service. Prefer
+  a local Mandarin voice and report unavailable voices clearly. Printed pinyin
+  remains authoritative; synthesis is not verified textbook audio and may differ
+  on polyphonic characters. Remote speech providers and recordings remain future
+  decisions. No microphone or speech-recognition feature is required.
+- Reading and search continue to require a connection to the private corpus.
+  A device voice does not make corpus study available offline. Express browsing
+  does not mark lessons complete or enroll review cards automatically; existing
+  vocabulary-review enrollment and character-writing actions remain explicit.
+
+### Reference and delivery boundary
+
+HanziPro is the owner's interaction reference. Its public listing describes
+vocabulary, grammar, topic lessons, and pronunciation; inspected screenshots
+show grouped navigation and Chinese entries with adjacent sound controls.
+Use a close functional adaptation within this app's established design system.
+The exact three-branch menu comes from the owner's brief; public screenshots
+do not independently establish every internal HanziPro screen.
+[HanziPro App Store listing](https://apps.apple.com/us/app/hanzipro-learn-chinese/id6670532165).
+
+The original planning request authorized the written brief. The 2026-10-15
+implementation request also authorized feature code and the proposed five-slot
+navigation. Corpus corrections, deployment, and commits remain separate work.
 
 ## Product Principles
 

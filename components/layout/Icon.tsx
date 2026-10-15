@@ -10,6 +10,7 @@ import {
   Search,
   Settings,
   X,
+  Zap,
   type LucideProps,
 } from "lucide-react";
 export type IconName =
@@ -23,7 +24,8 @@ export type IconName =
   | "search"
   | "check"
   | "previous"
-  | "next";
+  | "next"
+  | "express";
 const icons = {
   home: House,
   book: BookOpen,
@@ -36,6 +38,7 @@ const icons = {
   check: Check,
   previous: ChevronLeft,
   next: ChevronRight,
+  express: Zap,
 } satisfies Record<IconName, unknown>;
 /** One size and stroke policy; color is inherited from the control. */
 export function Icon({

@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "corpus:check": "node scripts/check-corpus.mjs",
+    "express:build": "python3 scripts/build_express_catalog.py --output generated/express-catalog.json",
     "corpus:types": "node scripts/generate-corpus-types.mjs",
     "hanzi:prepare": "node scripts/prepare-hanzi-data.mjs"
   },

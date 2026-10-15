@@ -1,0 +1,1080 @@
+[
+  {
+    "id": "essentials",
+    "courseId": "hsk-1-curated",
+    "title": "40 Essential Sentences",
+    "description": "A reviewed set of complete source utterances for common beginner tasks.",
+    "order": 1,
+    "status": "published",
+    "targetCount": 40,
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l01-t004",
+        "rationale": "Polite greeting usable in a first meeting."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l02-t003",
+        "rationale": "Ask someone directly about their country."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l02-t005",
+        "rationale": "Give a self-contained nationality response."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t001",
+        "rationale": "Ask a new acquaintance for their name."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t003",
+        "rationale": "Give a full name and introduce a first meeting."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t005",
+        "rationale": "Ask for a surname politely in a teacher context."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t006",
+        "contextIds": [
+          "dc2-ec1-l03-t005"
+        ],
+        "rationale": "Short surname response; shown with its prompt."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t001",
+        "rationale": "Describe a student and their study subject."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t003",
+        "rationale": "Describe shared class and language activity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t011",
+        "rationale": "Ask about studying a language."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t012",
+        "rationale": "Give a direct negative response about study."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t002",
+        "rationale": "Ask about family size."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t003",
+        "contextIds": [
+          "dc2-ec1-l05-t002"
+        ],
+        "rationale": "Give a family-size response with the prompt."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t007",
+        "rationale": "Describe parents and their occupations."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t010",
+        "rationale": "Ask about classmates by nationality."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t011",
+        "contextIds": [
+          "dc2-ec1-l05-t010"
+        ],
+        "rationale": "Give a class-count response with the prompt."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t003",
+        "rationale": "Open a service interaction by asking what is wanted."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t004",
+        "rationale": "Make a simple food purchase request."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t012",
+        "rationale": "Ask a complete produce price question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t013",
+        "contextIds": [
+          "dc2-ec1-l06-t012"
+        ],
+        "rationale": "Give a price per unit with the question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t016",
+        "rationale": "State a quantity purchase and ask for the total."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t007",
+        "rationale": "Ask politely for the location of a restroom."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t010",
+        "contextIds": [
+          "dc2-ec1-l07-t007"
+        ],
+        "rationale": "Give a location response with the restroom question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t012",
+        "contextIds": [
+          "dc2-ec1-l07-t011"
+        ],
+        "rationale": "Give a directional answer with the place question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-t008",
+        "rationale": "Offer a birthday wish and a present."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-t011",
+        "rationale": "Invite people to a birthday gathering."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t004",
+        "rationale": "State a time and destination for a study plan."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t007",
+        "rationale": "Ask about a library opening time."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t008",
+        "contextIds": [
+          "dc2-ec1-l09-t007"
+        ],
+        "rationale": "Give opening hours with the service question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t015",
+        "rationale": "Invite someone to a film."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t017",
+        "contextIds": [
+          "dc2-ec1-l09-t015",
+          "dc2-ec1-l09-t016"
+        ],
+        "rationale": "Give a start time and propose a meeting time."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-t004",
+        "rationale": "Invite someone to a Sunday outdoor activity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-t007",
+        "contextIds": [
+          "dc2-ec1-l10-t004",
+          "dc2-ec1-l10-t006"
+        ],
+        "rationale": "Join a plan after hearing the destination context."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-t013",
+        "contextIds": [
+          "dc2-ec1-l10-t012"
+        ],
+        "rationale": "Suggest a rest stop and a drink."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l11-t010",
+        "rationale": "Describe a common free-time activity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l11-t014",
+        "rationale": "Describe a weekend routine and shopping."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-t003",
+        "rationale": "Describe an exercise preference and a health view."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-t013",
+        "rationale": "Order a drink by cup."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-t009",
+        "contextIds": [
+          "dc2-ec1-l13-t008"
+        ],
+        "rationale": "Describe access and extend a home invitation."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-t008",
+        "rationale": "Ask whether a travel and language situation will cause difficulty."
+      }
+    ]
+  },
+  {
+    "id": "personal-information",
+    "courseId": "hsk-1-curated",
+    "title": "Personal information",
+    "description": "Introduce yourself and ask for basic personal details.",
+    "order": 2,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l02-v004",
+        "rationale": "Vocabulary for asking which one."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l02-v005",
+        "rationale": "Vocabulary for countries and nationality."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-v006",
+        "rationale": "Vocabulary for a personal name."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-v007",
+        "rationale": "Vocabulary for surnames."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-v014",
+        "rationale": "Polite surname vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l02-t003",
+        "rationale": "Ask a person about nationality."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t001",
+        "rationale": "Ask a new acquaintance for their name."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-t003",
+        "rationale": "Model a complete self-introduction."
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "courseId": "hsk-1-curated",
+    "title": "Social",
+    "description": "Practice greetings, courtesy, thanks, and everyday contact.",
+    "order": 3,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l01-v005",
+        "rationale": "Polite second-person address."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-v001",
+        "rationale": "Polite way to open a question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v020",
+        "rationale": "Vocabulary for thanking someone."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v021",
+        "rationale": "Conventional response to thanks."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v027",
+        "rationale": "Apology and attention-getting vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v028",
+        "rationale": "Reassuring response after an apology."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v031",
+        "rationale": "Common farewell vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l01-t004",
+        "rationale": "Polite greeting."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t010",
+        "rationale": "Thank a service worker."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t011",
+        "rationale": "Respond to thanks."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t013",
+        "rationale": "Thank someone for directions."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t014",
+        "rationale": "Respond to thanks after helping."
+      }
+    ]
+  },
+  {
+    "id": "family-people",
+    "courseId": "hsk-1-curated",
+    "title": "Family and people",
+    "description": "Talk about family members, classmates, and people around you.",
+    "order": 4,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v001",
+        "rationale": "Vocabulary for home and family."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v004",
+        "rationale": "Vocabulary for a father."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v005",
+        "rationale": "Vocabulary for a mother."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v006",
+        "rationale": "Vocabulary for an older brother."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v014",
+        "rationale": "Family occupation vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v019",
+        "rationale": "Vocabulary for a classmate."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t002",
+        "rationale": "Ask about family size."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t003",
+        "contextIds": [
+          "dc2-ec1-l05-t002"
+        ],
+        "rationale": "Answer a family-size question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t005",
+        "rationale": "Name close family members."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t007",
+        "rationale": "Describe parents and their occupations."
+      }
+    ]
+  },
+  {
+    "id": "objects",
+    "courseId": "hsk-1-curated",
+    "title": "Objects",
+    "description": "Recognize common study, shopping, and personal objects.",
+    "order": 5,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v003",
+        "rationale": "A reference tool used for language study."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v006",
+        "rationale": "A common electronic device."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v017",
+        "rationale": "A basic food item."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v027",
+        "rationale": "A reading object."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v029",
+        "rationale": "A writing instrument."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v025",
+        "rationale": "A gift or present."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t004",
+        "rationale": "Request a food item."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-t010",
+        "contextIds": [
+          "dc2-ec1-l08-t008",
+          "dc2-ec1-l08-t009"
+        ],
+        "rationale": "Identify two gift objects."
+      }
+    ]
+  },
+  {
+    "id": "numbers-prices",
+    "courseId": "hsk-1-curated",
+    "title": "Numbers and prices",
+    "description": "Use quantities, measure words, and prices in everyday exchanges.",
+    "order": 6,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v003",
+        "rationale": "Classifier used for family-member counts."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v011",
+        "rationale": "Word for asking a small quantity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v018",
+        "rationale": "Word for asking a larger or open quantity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-v022",
+        "rationale": "Alternate form for two before a classifier."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v009",
+        "rationale": "Common spoken currency unit."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v010",
+        "rationale": "General money vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v024",
+        "rationale": "Weight unit used in the source shopping exchange."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v027",
+        "rationale": "Fractional currency unit."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l05-t002",
+        "rationale": "Ask for a count of people."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t012",
+        "rationale": "Ask a complete price question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t013",
+        "contextIds": [
+          "dc2-ec1-l06-t012"
+        ],
+        "rationale": "Answer with a per-unit price."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t016",
+        "rationale": "State quantities and request a total."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t017",
+        "contextIds": [
+          "dc2-ec1-l06-t016"
+        ],
+        "rationale": "State the completed total."
+      }
+    ]
+  },
+  {
+    "id": "time-dates",
+    "courseId": "hsk-1-curated",
+    "title": "Time and dates",
+    "description": "Ask and answer about dates, clock time, and schedules.",
+    "order": 7,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v001",
+        "rationale": "Vocabulary for today."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v002",
+        "rationale": "Month vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v003",
+        "rationale": "Calendar day vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-v013",
+        "rationale": "Birthday vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v002",
+        "rationale": "Clock-hour unit."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v003",
+        "rationale": "Half-hour expression."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v010",
+        "rationale": "Quarter-hour expression."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v024",
+        "rationale": "Vocabulary for tomorrow."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-t004",
+        "rationale": "State a calendar date."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t002",
+        "rationale": "Ask for the current time."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t007",
+        "rationale": "Ask a daily opening time."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t008",
+        "contextIds": [
+          "dc2-ec1-l09-t007"
+        ],
+        "rationale": "Give the opening time."
+      }
+    ]
+  },
+  {
+    "id": "places-directions",
+    "courseId": "hsk-1-curated",
+    "title": "Places and directions",
+    "description": "Ask where a place is and understand simple directions.",
+    "order": 8,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v001",
+        "rationale": "A place used for classes."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v006",
+        "rationale": "A place for borrowing or reading books."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v008",
+        "rationale": "A direction term."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v015",
+        "rationale": "A place for shopping."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v018",
+        "rationale": "A financial service location."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v026",
+        "rationale": "A public facility."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v030",
+        "rationale": "A term for an interior location."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-v032",
+        "rationale": "A direction term for ahead."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t003",
+        "rationale": "State a destination."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t007",
+        "rationale": "Ask for a public facility."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t010",
+        "contextIds": [
+          "dc2-ec1-l07-t007"
+        ],
+        "rationale": "Give a location with its question."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t011",
+        "rationale": "Ask for the location of a shop."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l07-t012",
+        "contextIds": [
+          "dc2-ec1-l07-t011"
+        ],
+        "rationale": "Answer the shop-location question."
+      }
+    ]
+  },
+  {
+    "id": "food-drinks",
+    "courseId": "hsk-1-curated",
+    "title": "Food and drinks",
+    "description": "Choose, buy, and talk about common food and drinks.",
+    "order": 9,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v017",
+        "rationale": "Bread vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v023",
+        "rationale": "Fruit vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-v025",
+        "rationale": "Fruit vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v008",
+        "rationale": "Breakfast vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-v028",
+        "rationale": "Drinking action."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v027",
+        "rationale": "Coffee vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v029",
+        "rationale": "Black tea vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v030",
+        "rationale": "Green tea vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t003",
+        "rationale": "Open a food-ordering exchange."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t004",
+        "contextIds": [
+          "dc2-ec1-l06-t003"
+        ],
+        "rationale": "Request a bread item."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l06-t012",
+        "rationale": "Ask the price of fruit."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-t013",
+        "rationale": "Order a cup of tea."
+      }
+    ]
+  },
+  {
+    "id": "study-languages",
+    "courseId": "hsk-1-curated",
+    "title": "Study and languages",
+    "description": "Discuss study, classes, language learning, and classroom needs.",
+    "order": 10,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v001",
+        "rationale": "Vocabulary for an international student."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v003",
+        "rationale": "Study action vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v007",
+        "rationale": "Class attendance vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v015",
+        "rationale": "French language vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v014",
+        "rationale": "English language vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-v008",
+        "rationale": "Speaking action vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l03-v013",
+        "rationale": "Teacher vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t001",
+        "rationale": "Describe a student and study subject."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t003",
+        "rationale": "Describe class activity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t011",
+        "rationale": "Ask about studying a language."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l04-t012",
+        "rationale": "Answer a study question."
+      }
+    ]
+  },
+  {
+    "id": "daily-plans-invitations",
+    "courseId": "hsk-1-curated",
+    "title": "Daily plans and invitations",
+    "description": "Share plans, availability, meeting times, and invitations.",
+    "order": 11,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v026",
+        "rationale": "Vocabulary for a plan or arrangement."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v028",
+        "rationale": "Friend vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v029",
+        "rationale": "Meeting vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-v030",
+        "rationale": "Movie vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-v017",
+        "rationale": "Availability vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-v014",
+        "rationale": "Outdoor activity vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-v019",
+        "rationale": "Departure vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t004",
+        "rationale": "State a planned library visit."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t015",
+        "rationale": "Invite someone to a film."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l09-t017",
+        "contextIds": [
+          "dc2-ec1-l09-t015",
+          "dc2-ec1-l09-t016"
+        ],
+        "rationale": "Set a time for a shared plan."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-t004",
+        "rationale": "Invite someone to a Sunday activity."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l10-t007",
+        "contextIds": [
+          "dc2-ec1-l10-t004",
+          "dc2-ec1-l10-t006"
+        ],
+        "rationale": "Accept a plan in context."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l08-t011",
+        "rationale": "Invite people to a birthday gathering."
+      }
+    ]
+  },
+  {
+    "id": "interests-abilities",
+    "courseId": "hsk-1-curated",
+    "title": "Interests and abilities",
+    "description": "Talk about preferred activities and things someone can do.",
+    "order": 12,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v003",
+        "rationale": "Interest vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v008",
+        "rationale": "Expression for being interested."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v016",
+        "rationale": "Running vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v020",
+        "rationale": "Soccer vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-v022",
+        "rationale": "Basketball vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-v008",
+        "rationale": "Vocabulary for ability or permission."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-v012",
+        "rationale": "Ability vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-v020",
+        "rationale": "Learned driving ability vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-t003",
+        "rationale": "Describe an exercise preference."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l12-t007",
+        "rationale": "Describe two sports preferences."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-t013",
+        "rationale": "Ask about driving ability."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l15-t014",
+        "contextIds": [
+          "dc2-ec1-l15-t013"
+        ],
+        "rationale": "Answer the driving-ability question."
+      }
+    ]
+  },
+  {
+    "id": "home-clothing",
+    "courseId": "hsk-1-curated",
+    "title": "Home and clothing",
+    "description": "Explore housing, getting around from home, and clothing for the weather.",
+    "order": 13,
+    "status": "published",
+    "entries": [
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-v003",
+        "rationale": "Vocabulary for a home or apartment."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-v010",
+        "rationale": "Housing-cost vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-v016",
+        "rationale": "Vocabulary for moving home."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-v020",
+        "rationale": "Distance vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l14-v008",
+        "rationale": "General clothing vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l14-v015",
+        "rationale": "Winter clothing vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l14-v028",
+        "rationale": "Weather vocabulary."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-t003",
+        "rationale": "State that a move is complete."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l13-t009",
+        "contextIds": [
+          "dc2-ec1-l13-t008"
+        ],
+        "rationale": "Describe access and extend an invitation."
+      },
+      {
+        "bookId": "dc2-ec1",
+        "itemId": "dc2-ec1-l14-t004",
+        "contextIds": [
+          "dc2-ec1-l14-t003"
+        ],
+        "rationale": "Discuss clothing and recovery in context."
+      }
+    ]
+  }
+]

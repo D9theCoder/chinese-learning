@@ -65,7 +65,7 @@ export function SourceContent({
       <>
         <span
           lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
-          className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" ? "meaning" : ""}`}
+          className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
         >
           {value}
         </span>

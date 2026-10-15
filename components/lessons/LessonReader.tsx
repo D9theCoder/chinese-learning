@@ -29,13 +29,15 @@ function LessonReaderContent({
   lesson,
   revision,
   translations,
+  initialMode = "learning",
 }: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
+  initialMode?: "learning" | "source";
 }) {
   const [message, setMessage] = useState("");
-  const [mode, setMode] = useState<"learning" | "source">("learning");
+  const [mode, setMode] = useState<"learning" | "source">(initialMode);
   const [optionalOpen, setOptionalOpen] = useState(false);
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
@@ -578,6 +580,7 @@ export function LessonReader(props: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
+  initialMode?: "learning" | "source";
 }) {
   return <LessonReaderContent key={props.lesson.id} {...props} />;
 }

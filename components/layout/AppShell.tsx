@@ -21,7 +21,7 @@ const destinations: Destination[] = [
     icon: "book",
     also: ["/appendices"],
   },
-  { label: "Vocabulary", mobileLabel: "Search", href: "/vocabulary", icon: "search" },
+  { label: "Express Learn", mobileLabel: "Express", href: "/express", icon: "express" },
   { label: "Writing", mobileLabel: "Write", href: "/writing", icon: "pen" },
   { label: "Review", href: "/review", icon: "review" },
 ];
@@ -71,6 +71,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </a>
           ))}
           <Separator className="separator" />
+          <a href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
+            <Icon name="search" />Vocabulary
+          </a>
           <a href={settings.href} aria-current={current(settings)}>
             <Icon name={settings.icon} />
             {settings.label}

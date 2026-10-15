@@ -16,25 +16,24 @@ export async function computeCorpusRevision(rootPath: string) {
   }
   const manifestBytes = await bytes("manifest.json");
   const manifest = object(JSON.parse(manifestBytes.toString()));
-  const bookReference = records(manifest.books).find(
-    (book) => book.id === "dc2-ec1",
-  );
-  const bookPath = text(bookReference?.path);
-  if (!bookPath) throw new Error("The source book is not mounted");
-  const bookBytes = await bytes(bookPath);
-  const book = object(JSON.parse(bookBytes.toString()));
+  const bookFiles: string[] = [];
+  for (const reference of records(manifest.books)) {
+    const bookPath = text(reference.path);
+    if (!bookPath) throw new Error("The source book is not mounted");
+    const book = object(JSON.parse((await bytes(bookPath)).toString()));
+    bookFiles.push(bookPath, ...records(book.lessons)
+      .concat(records(book.appendices))
+      .map((item) => `${dirname(bookPath)}/${item.file}`));
+  }
   const files = [
     "manifest.json",
-    bookPath,
+    ...bookFiles,
     ...Object.values(object(manifest.schemas)).filter(
       (value): value is string => typeof value === "string",
     ),
     ...Object.values(object(manifest.generated_indexes)).filter(
       (value): value is string => typeof value === "string",
     ),
-    ...records(book.lessons)
-      .concat(records(book.appendices))
-      .map((reference) => `${dirname(bookPath)}/${reference.file}`),
   ].sort();
   const documents = await Promise.all(
     files.map(async (path) => ({ path, data: await bytes(path) })),

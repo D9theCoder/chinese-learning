@@ -219,7 +219,7 @@ Focus blue identifies keyboard focus. Warning gold and destructive red appear wi
 
 The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 120px), leaving room for fixed bottom navigation. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains.
 
-At (760px), navigation becomes a left rail of (205px); main content uses (40px 36px 60px). The home layout becomes two columns with a (36px) gap, minimum tracks of (340px) and (240px), and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
+At (760px), navigation becomes a left rail of (205px); main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
 
 Panels use (24px) internal padding and (26px) bottom spacing. Source sections use (28px 24px), becoming (32px) at tablet widths and (24px 18px) on narrow phones. At (1040px), chapter-reader sections use (24px 28px), a (16px) section gap, and tighter bilingual heading and footer spacing. Current-lesson panels use (28px), becoming (36px) on desktop and (25px 22px) on narrow phones. Numeric spacing keys in frontmatter name observed repeated CSS values; the code does not expose a spacing-variable scale.
 
@@ -246,6 +246,37 @@ vocabulary rows and details, and remain visible when English meanings are hidden
 
 Saved positions outside core study reveal the corresponding optional material or
 Original source on resume. Source omissions are not treated as deleted records.
+
+### Express Learn layout extension
+
+The new surface inherits the Bilingual exhibition labels system. Keep the teal
+shell, white surfaces, mint selection, existing type roles, flat depth, and
+spacing vocabulary. HanziPro supplies the interaction reference: grouped study
+choices, readable Chinese entries, and adjacent pronunciation controls. Preserve
+the brief's close functional resemblance through those patterns while using the
+project's owned components. Existing frontmatter remains normative; no Express
+colors, fonts, shadows, or radius tokens are introduced by this extension.
+
+The hub presents three stacked, touch-sized navigation rows: **Word list**,
+**Grammar**, and **Specialized HSK topics**. Each has a short explanation and a
+forward affordance. Nested pages use a visible back link and context heading,
+then one selector or category list before the learning material. The screen
+sequence and route proposal live in [Express Learn implementation plan](docs/express-learn-plan.md),
+with implementation evidence in [Express acceptance](docs/express-acceptance.md).
+
+Phone content stays in one reading column above the existing safe-area-aware
+bottom bar. At the existing desktop rail breakpoint, retain a single content
+column until there is enough room for an optional chapter/category list beside
+the material. Do not force the split at tablet widths. Long Hanzi, explanations,
+and translations wrap; source tables scroll within their own labeled region.
+Selectors discover mounted chapters and configured HSK collections rather than
+assuming a 15-chapter or fixed-level layout.
+
+Keep an entire word's printed pinyin next to its Hanzi. Do not divide pinyin into
+per-character tiles without a source-provided alignment. Each learning row keeps
+Hanzi, pinyin, meaning, and sound in one readable group. Source details belong in
+a disclosure or detail sheet, with a visible lesson reference. Synthetic sound
+and app-authored English retain distinct, plainly visible attribution.
 
 
 ## Elevation & Depth
@@ -318,8 +349,8 @@ layout and interaction work.
 
 ### Required iconography
 
-Use `lucide-react` for every interface icon. Replace the current custom SVG path
-definitions; use Lucide components directly or one thin shared mapping. This is
+Use `lucide-react` for every interface icon. The current implementation uses a
+thin shared mapping; extend it or use Lucide components directly. This is
 an explicit owner requirement following the Review and Settings glyph critique.
 
 | Current icon key | Lucide component |
@@ -362,11 +393,56 @@ Inputs, selects, and textareas use white backgrounds, a (1px) green border, fiel
 
 ### Navigation
 
-Desktop links pair (22px) line icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar has five destinations, each at least (56px) wide and (48px) high; active icons get a mint backing and labels become bold. Mobile label text is (0.7rem), an observed compact exception to the body scale. Vocabulary and Settings are extra desktop links; Settings also appears in the header. Those two extra rail links currently lack the active-destination treatment used by the five main destinations.
+Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar currently contains Home, Read, Express, Write, and Review. Its five flexible items have minimum width (0px), allowing each to shrink within narrow screens, and minimum height (48px). Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+
+Express uses five primary destinations: Home, Read, Express, Write,
+and Review. Its desktop label is **Express Learn** and its mobile label is
+**Express**. Source search remains reachable through a visible **Search source**
+link in Express and a secondary desktop **Vocabulary** link. This placement was
+confirmed by the owner on 2026-10-15. Nested `/express/*` routes
+retain Express selection; `/vocabulary` retains its own desktop selection.
+Choose Lucide `Zap` for Express and `Volume2` / `Square` for pronunciation and
+stop, at the existing shared stroke and control sizes.
 
 ### Vocabulary and Writing
 
 Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. The sheet keeps the large Chinese title and quiet pinyin together, offers individual character links, and exposes source details. Writing retains the source word and printed pinyin when resolved, then presents one character selector and the primary writing action. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
+
+### Express Learn compositions
+
+- **Word list:** use a visible Chapter label with the shared `Select`, retaining
+  canonical chapter titles and numeric order. Rows show Hanzi, printed pinyin,
+  meaning, and a separate 44px sound button. Keep the row's detail trigger and
+  sound button as siblings; never nest a button in the current VocabularyList
+  row button. Preserve supplementary and proper-name group labels.
+- **Grammar:** three labeled navigation rows lead to Word grammar, Phrase
+  grammar, and Sentence grammar. Detail pages group a source heading, Chinese
+  explanation, supplied English or attributed learning aid, source tables, and
+  examples. Optional secondary tags may cross-reference another grammar group
+  without duplicating the canonical record or suggesting missing examples exist.
+- **HSK topics:** numerically ordered level rows lead to topic rows and source
+  learning entries. HSK 1 has reviewed selections; configured later levels say
+  Upcoming and have no actionable empty course. Show actual collection counts.
+  The title **40 essential sentences** requires 40 validated distinct selections;
+  partial collections use their actual count and explicit draft status.
+- **Pronunciation:** compose `Button` with a labeled Lucide sound icon. A screen
+  note says **Device pronunciation**, with an explanation of synthesized audio.
+  Allow one active item, show a stop control while speaking, and announce failure
+  without moving focus. Use visible **Pronunciation unavailable** text when a
+  compatible voice is absent. Never autoplay on page, row, or category entry.
+- **Feedback:** shared `Skeleton`, `Empty`, and error `Alert` distinguish loading,
+  no matching results, uncovered material, and source-access failure. Missing
+  pinyin says **Pinyin not supplied**; missing English says **Meaning not
+  supplied**. Place connection and retry guidance near the affected list.
+- **Accessibility:** retain 44px controls, language attributes, visible labels,
+  keyboard focus and sheet focus restoration. Meanings and text-size preferences
+  apply to the new learning entries. Do not require audio, color recognition,
+  hover, or per-character pinyin alignment to understand a record.
+
+These product-specific compositions extend the existing shared primitives.
+The token frontmatter and component-preview sidecar remain unchanged.
+[Express acceptance](docs/express-acceptance.md) records implementation evidence
+and device-pronunciation limits.
 
 ## Do's and Don'ts
 
