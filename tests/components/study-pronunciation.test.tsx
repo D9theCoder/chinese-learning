@@ -59,6 +59,19 @@ describe("pronunciation in Lessons and Writing", () => {
     expect(await db.lessonProgress.count()).toBe(0);
     expect(await db.reviewCards.count()).toBe(0);
   });
+  it("keeps mixed source text visible but omits duplicated pinyin from playback", () => {
+    const engine = speech();
+    const explanation = "人民币有三个单位：元 (yuán)、角 (jiǎo)、分 (fēn)。";
+    render(<DevicePronunciationProvider scope="mixed-source">
+      <SourceContent pronunciation value={{ explanation_zh: explanation }} />
+    </DevicePronunciationProvider>);
+    expect(screen.getByText(explanation)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: `Device pronunciation: ${explanation}` }));
+    expect(engine.speak).toHaveBeenLastCalledWith(expect.objectContaining({
+      text: "人民币有三个单位：元、角、分。", voice: local, lang: "zh-CN",
+    }));
+    expect(screen.getByText(explanation)).toBeTruthy();
+  });
 
   it("stops when a screen's scope changes or it unmounts, without autoplay", () => {
     const engine = speech();

@@ -22,6 +22,22 @@ describe("local device pronunciation", () => {
     adapter.dispose();
   });
   it.each([
+    ["你好！ Nǐ hǎo!", "你好！"],
+    ["老师 lǎoshī", "老师"],
+    ["爸爸 (bàba, dad)、妈妈（māma, mom）。", "爸爸、妈妈。"],
+    ["人民币有三个单位：元 (yuán)、角 (jiǎo)、分 (fēn)。", "人民币有三个单位：元、角、分。"],
+    ["如 dì'èr (第二)、Xī'ān (西安)、pí'ǎo (皮袄)。", "如 (第二)、(西安)、(皮袄)。"],
+    ["“不” (bu\u0300) 本调是第四声。", "“不” 本调是第四声。"],
+    ["11-99 由十与一位数组合；100为一百 (yìbǎi)。", "11-99 由十与一位数组合；100为一百。"],
+    ["你好！今天是10月15日。", "你好！今天是10月15日。"],
+  ])("speaks Chinese without Latin annotations: %s", (source, expected) => {
+    const { engine, adapter } = fixture();
+    adapter.speak("mixed", source);
+    const request = vi.mocked(engine.speak).mock.calls[0][0];
+    expect(request.text.replace(/\s+/gu, "")).toBe(expected.replace(/\s+/gu, ""));
+    adapter.dispose();
+  });
+  it.each([
     ["zh_CN", "zh-CN"],
     ["zh_SG", "zh-SG"],
     ["zh_TW", "zh-TW"],

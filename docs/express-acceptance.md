@@ -135,6 +135,30 @@ recheck/playback with `zh_CN_#Hans` normalized to `zh-Hans-CN`.
 The smoke used synthetic voice objects; it does not establish audible output
 or physical Android Chrome/Brave acceptance.
 
+## Mixed Hanzi/pinyin speech correction
+
+The shared device-speech adapter removes Latin-letter pinyin and English
+annotations before constructing an utterance. For example,
+`爸爸 (bàba, dad)、妈妈 (māma, mom)。` is spoken as `爸爸、妈妈。`, rather
+than repeating the words with a device-dependent English accent. Parenthesized
+Hanzi remains available when pinyin comes first. Hanzi, sentence punctuation,
+and unannotated numbers remain in the speech input; displayed source text and
+canonical records are unchanged.
+
+This is Chinese-text playback, not a pinyin pronunciation engine. Standalone
+Latin-letter examples within explanations are omitted, not converted to guessed
+Hanzi. The recorded phonetic-example controls are unchanged.
+
+Verification: seven mixed-text regressions failed before the correction.
+Afterward, all 35 focused speech, study-pronunciation, Express-component, and
+recorded-example tests passed; strict TypeScript and focused ESLint passed.
+A Node runtime smoke fed all 13 mixed Hanzi/Latin strings from Lesson 6 through
+the actual speech adapter with a synthetic Android-locale voice. Every request
+retained its source Hanzi sequence, contained no Latin letters or combining
+marks, and used normalized `zh-CN`. The currency explanation produced
+`人民币有三个单位：元、角、分，口语中分别读做：块、毛、分。`.
+This verifies utterance construction, not audible physical-device output.
+
 ## Limits and future work
 
 Physical iOS Safari and Android Chrome pronunciation have not been tested.

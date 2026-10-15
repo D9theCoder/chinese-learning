@@ -18,6 +18,18 @@ export function mandarinVoice(voices: SpeechSynthesisVoice[]) {
   }
   return selected;
 }
+/** Device Mandarin voices do not reliably interpret Latin pinyin as Chinese.
+ * Keep source annotations on screen, but synthesize only their Chinese text.
+ */
+function spokenChinese(value: string) {
+  return value
+    .replace(/\([^()\p{Script=Han}]*\p{Script=Latin}[^()\p{Script=Han}]*\)|（[^（）\p{Script=Han}]*\p{Script=Latin}[^（）\p{Script=Han}]*）/gu, " ")
+    .replace(/[\p{Script=Latin}\p{M}]+(?:['’][\p{Script=Latin}\p{M}]+)*[,.!?]*/gu, " ")
+    .replace(/(["“‘])\s*["”’]/gu, " ")
+    .replace(/\s+/gu, " ")
+    .replace(/\s+([，。！？；：、）)])/gu, "$1")
+    .trim();
+}
 
 export function createDeviceSpeech(engine: SpeechSynthesis | undefined, utterance: (value: string) => SpeechSynthesisUtterance,
   notify: (state: SpeechState) => void) {
@@ -44,7 +56,7 @@ export function createDeviceSpeech(engine: SpeechSynthesis | undefined, utteranc
     if (!engine || !voice) { discover(); return; }
     const token = generation;
     try {
-      const request = utterance(value);
+      const request = utterance(spokenChinese(value));
       request.voice = voice;
       request.lang = speechLanguage(voice.lang);
       request.rate = 0.7;
