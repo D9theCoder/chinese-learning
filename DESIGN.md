@@ -412,6 +412,47 @@ Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath,
 
 Reading-list rows carry writing status as a compact cue inside the meaning cell: an icon with hidden text when neutral, icon plus text when finished, so lists stay dense and finished work stays distinguishable without color alone. The full badge remains in the sheet, the picker, and practice summaries, and the explanatory key is a labeled disclosure (inside Find and filter on Express word lists). Character-practice links carry a validated same-origin return destination, and writing shows a contextual Back action built from it; the source search keeps its submitted term, scopes, and selected entry in the URL so Back, reload, and the practice return restore the study context.
 
+Vocabulary search results use the same stacked row composition as Express,
+independently of pronunciation availability: Hanzi, nearby printed pinyin, then
+meaning, writing cue, and source-occurrence count with explicit gaps. A flat
+white list surface uses the existing 20px inset (12px on small phones), inset
+dividers, and centered detail/flag actions. Both All and Vocabulary scopes use
+this composition; lesson desktop columns retain their own layout.
+
+### Device pronunciation across study screens
+
+Lessons and Writing reuse the Express device-speech adapter, local Mandarin
+voice requirement, current speech rate, and visible Device pronunciation notice.
+Lesson catalog titles, reader titles, vocabulary (including its detail sheet),
+dialogue lines, and complete Chinese source text offer separate 44px play/stop
+buttons. Lesson vocabulary retains its desktop columns and stacks Hanzi, pinyin,
+and meaning below 760px to leave room for the sound and flag controls. The catalog's
+sound button is a sibling of the navigation link. Nested examples and tables
+retain their source structure; pinyin, English, nulls, and incomplete grammar
+templates have no synthesized source-text button.
+
+Writing places pronunciation beside the selected character and resolved source
+word. Selecting another character cancels speech; changing lesson/view or
+leaving a study screen also cancels it. Playback is explicit and never marks
+study complete, enrolls a review card, or starts a handwriting attempt. Existing
+tokens, flat surfaces, language labels, and keyboard focus styles apply.
+
+### Recorded phonetic examples
+
+The initials/finals lists in Lessons 1–3 keep their exact source pinyin and IPA,
+with an adjacent 44px recording control and a visible **Example:** syllable.
+These are complete recorded syllables, including carrier initials where needed,
+and are labeled as app-added examples rather than isolated phonemes or textbook
+audio. The 56 source entries map to 55 unmodified, locally served MP3s from the
+Unlicense pinyin-sound collection; source commit and hashes live in the audio
+manifest, with licensing under `public/phonetics/`.
+
+Auto-fitting columns keep text and controls together at phone and desktop
+widths. Playback loads only on request, works without a local synthesis voice,
+has play/stop and recoverable failure states, and shares cancellation with
+device speech. Changing views or leaving the screen stops both. Recordings
+retain their original speed and are excluded from service-worker precaching.
+
 ### Saved study status and flags
 
 Success green (`success-background` / `success-text`) identifies studied reading
@@ -465,11 +506,17 @@ grammar/sentence reading and lesson sections retain explicit studied controls.
   meaning, and a separate 44px sound button. Keep the row's detail trigger and
   sound button as siblings; never nest a button in the current VocabularyList
   row button. Preserve supplementary and proper-name group labels.
+  Assign Hanzi, pinyin (including its missing-content label), and supporting
+  metadata to three explicit grid rows. Center the detail arrow across all
+  three rows beside the sound and flag controls; stack metadata with a 4px gap
+  so wrapped meanings and writing cues retain their spacing in words and topics.
 - **Grammar:** three labeled navigation rows lead to Word grammar, Phrase
   grammar, and Sentence grammar. Detail pages group a source heading, Chinese
   explanation, supplied English or attributed learning aid, source tables, and
   examples. Optional secondary tags may cross-reference another grammar group
   without duplicating the canonical record or suggesting missing examples exist.
+  Collection study actions share the navigation text's horizontal inset: 24px,
+  reducing to 18px at the existing 420px phone breakpoint.
 - **HSK topics:** numerically ordered level rows lead to topic rows and source
   learning entries. HSK 1 has reviewed selections; configured later levels say
   Upcoming and have no actionable empty course. Show actual collection counts.

@@ -33,6 +33,8 @@ type VocabularyProps = {
   entries: SourceObject[];
   revision: string;
   pronunciation?: boolean;
+  /** Stacked search/Express rows or the lesson reader's desktop columns. */
+  layout?: "columns" | "stacked";
   sourceLinks?: Record<string, string>;
   /** Same-origin return destination for practice links opened from this list. */
   returnTo?: string;
@@ -57,6 +59,7 @@ function VocabularyRows({
   entries,
   revision,
   pronunciation = false,
+  layout = pronunciation ? "stacked" : "columns",
   sourceLinks = {},
   returnTo,
   selectedId,
@@ -133,7 +136,11 @@ function VocabularyRows({
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
           return (
-            <div key={text(entry.id) ?? index} className={`vocabulary-entry${pronunciation ? " express-word-row" : ""}`}>
+            <div key={text(entry.id) ?? index} className={[
+              "vocabulary-entry",
+              layout === "stacked" ? "vocabulary-stacked" : "",
+              pronunciation ? layout === "stacked" ? "express-word-row" : "pronunciation-columns" : "",
+            ].filter(Boolean).join(" ")}>
             <button
               type="button"
               className="vocab-row"
@@ -201,6 +208,7 @@ function VocabularyRows({
           <SheetTitle className="sheet-title" lang="zh-Hans">
             {text(selected?.hanzi) ?? "Vocabulary"}
           </SheetTitle>
+          {pronunciation && text(selected?.hanzi) && <SoundButton id={`vocabulary-sheet:${selected?.id}`} hanzi={String(selected?.hanzi)} />}
           <SheetDescription className="pinyin">
             {text(selected?.pinyin) ?? "Printed pinyin not supplied"}
           </SheetDescription>

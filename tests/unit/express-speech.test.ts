@@ -18,7 +18,7 @@ describe("local device pronunciation", () => {
     const { engine, adapter } = fixture();
     expect(engine.speak).not.toHaveBeenCalled();
     adapter.speak("word", "你好");
-    expect(engine.speak).toHaveBeenCalledWith(expect.objectContaining({ text: "你好", voice: local, rate: 1 }));
+    expect(engine.speak).toHaveBeenCalledWith(expect.objectContaining({ text: "你好", voice: local, rate: 0.7 }));
     adapter.dispose();
   });
   it("bounds delayed discovery, handles unsupported speech and can recheck voices", () => {

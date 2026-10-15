@@ -99,6 +99,17 @@ independent exports are the backup mechanism.
 - Learner bookmarks flag individual source sections, vocabulary, grammar, and
   sentences, or individual writing characters, for return visits. Flags are
   independent of study completion and live in local IndexedDB backups.
+- Lessons and Writing share Express Learn's explicit device pronunciation:
+  lesson titles, vocabulary, dialogue and complete Chinese source text can be
+  spoken; writing offers the selected character and resolved source word.
+  Playback uses the same local Mandarin voice and speech rate, with no autoplay
+  or study-progress changes. Selecting another character or lesson view stops it.
+- Initials and finals in Lessons 1–3 also offer app-added recorded syllable
+  examples. Printed pinyin and IPA remain unchanged. Each control shows its
+  complete example syllable; it does not claim isolated-phoneme or textbook
+  audio. The 55 Unlicense MP3s cover 56 source entries and load on demand from
+  local static assets, independently of installed synthesis voices. Recordings
+  and synthesized speech share play/stop cancellation and never autoplay.
 - Lesson core sections retain explicit **Mark studied** controls. Express
   grammar and sentences have their own explicit studied controls under canonical
   item IDs. Reading or flagging an item never finishes handwriting practice.

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { LessonMinimap } from "./LessonMinimap";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 
 import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -421,6 +422,7 @@ function LessonReaderContent({
     );
   };
   return (
+    <DevicePronunciationProvider scope={`${lesson.id}:${mode}`}>
     <div className="reader-layout">
       <article
         className={[
@@ -440,9 +442,10 @@ function LessonReaderContent({
             <a href="/lessons">Back to lessons</a>
           </Button>
           <div className="reader-title-group">
-            <h1 className="lesson-title" lang="zh-Hans">
-              {lesson.title.zh}
-            </h1>
+            <div className="pronunciation-heading">
+              <h1 className="lesson-title" lang="zh-Hans">{lesson.title.zh}</h1>
+              {lesson.title.zh && <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} />}
+            </div>
             {lesson.title.pinyin ? (
               <p className="pinyin">{lesson.title.pinyin}</p>
             ) : null}
@@ -488,6 +491,7 @@ function LessonReaderContent({
             Original source
           </Button>
         </div>
+        <PronunciationNotice />
         {mode === "learning" && meanings && hasAddedTranslations ? (
           <p className="learning-translation-note">
             App-added English translations are learning aids, not textbook
@@ -645,6 +649,7 @@ function LessonReaderContent({
         }}
       />
     </div>
+    </DevicePronunciationProvider>
   );
 }
 

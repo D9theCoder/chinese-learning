@@ -1,0 +1,392 @@
+{
+  "repository": "https://github.com/davinfifield/mp3-chinese-pinyin-sound",
+  "commit": "aa25ecce7b7fb02757b2c2b8e3c01aa975812edc",
+  "license": "Unlicense",
+  "files": [
+    {
+      "clip": "a1",
+      "upstream_path": "mp3/a1.mp3",
+      "git_blob": "d35198e8e2beb81ae1127b446661430c1c0cb9ac",
+      "bytes": 10555,
+      "sha256": "7bc9879928be94c3aba5d6c8189f360a176c88e1b6bd67718c934f3089a3e67d"
+    },
+    {
+      "clip": "ai1",
+      "upstream_path": "mp3/ai1.mp3",
+      "git_blob": "698f5efb5edabefba9467dc19eb5f60fa35e4e98",
+      "bytes": 12644,
+      "sha256": "9627951112cbfa134034da6ff8e62ccc5c0c2dfd03dfd20813b209dfc891bfc2"
+    },
+    {
+      "clip": "an1",
+      "upstream_path": "mp3/an1.mp3",
+      "git_blob": "824cb6032c3d883a4a4f35f80f8e46259aa19204",
+      "bytes": 11808,
+      "sha256": "e6d6ec6b9da32166a998ac55d39386911496690fe9c7fd81cac44f4227433d6a"
+    },
+    {
+      "clip": "ang1",
+      "upstream_path": "mp3/ang1.mp3",
+      "git_blob": "51e1b8477d7a894d614646e00f7c97e40740a4d3",
+      "bytes": 13062,
+      "sha256": "53aa1ea722393491b4483f7aa7178a3c9c8d185744a151d37d0396ddfd6746b5"
+    },
+    {
+      "clip": "ao1",
+      "upstream_path": "mp3/ao1.mp3",
+      "git_blob": "1882de67554de649f3020d4901c52bc93414496c",
+      "bytes": 13898,
+      "sha256": "ed6eab19a42707ac1108ba41f704f7d740b9279a7f22c8d88e063774c36242dd"
+    },
+    {
+      "clip": "bo1",
+      "upstream_path": "mp3/bo1.mp3",
+      "git_blob": "a6899d90bb37a7d341b9033ae4b7fc9990084de1",
+      "bytes": 11390,
+      "sha256": "5ce3a4f33406a60f5a6d7f583c820d6272c569dffa38a884cf6f17d581df1c0f"
+    },
+    {
+      "clip": "chi1",
+      "upstream_path": "mp3/chi1.mp3",
+      "git_blob": "7be9d57b1c88a8f182904c379c5a506d8576bad2",
+      "bytes": 13062,
+      "sha256": "e618ff5eeabfb7ff2cd8efbfd773dec1a937660dd6549aa169e27e468025970c"
+    },
+    {
+      "clip": "ci1",
+      "upstream_path": "mp3/ci1.mp3",
+      "git_blob": "04224ddf29586d38381223ac38d2c5f5383cec84",
+      "bytes": 17244,
+      "sha256": "d4a94793d3744a023eec02ffcc9eb1074be30e68a59d7725139f4c5cdfa53e3a"
+    },
+    {
+      "clip": "da1",
+      "upstream_path": "mp3/da1.mp3",
+      "git_blob": "efe40e6a6fb28002a9bfe7ed218ce325cbcf2573",
+      "bytes": 13900,
+      "sha256": "a40504828bd906d577369cba5b4a9e170d8a9fcf067c68765963f8d69993eb35"
+    },
+    {
+      "clip": "deng1",
+      "upstream_path": "mp3/deng1.mp3",
+      "git_blob": "29354817a5d73e5dab845739dc13ee25eb70ab3f",
+      "bytes": 14736,
+      "sha256": "b602ec988d5fc500c2e7a5fe34a7920a25f507b19a44070c037accfa2e2bcf88"
+    },
+    {
+      "clip": "e1",
+      "upstream_path": "mp3/e1.mp3",
+      "git_blob": "b67c4d1870db9fd2e236854b965969c4d1f2282c",
+      "bytes": 13064,
+      "sha256": "7dab1424168650c7087438d19dec1b6ae4d4c756629cd632ab516269254da8ed"
+    },
+    {
+      "clip": "ei1",
+      "upstream_path": "mp3/ei1.mp3",
+      "git_blob": "9b7cb41f37bbd1708c0b57ca5cf36c58360e820a",
+      "bytes": 18080,
+      "sha256": "483a6adf6ee3185be64100c52d3d213d84eecea5028898f5921475d9d1f51ec4"
+    },
+    {
+      "clip": "en1",
+      "upstream_path": "mp3/en1.mp3",
+      "git_blob": "fea22a64f2cd998bf720f1be43a36102056f5b9a",
+      "bytes": 16408,
+      "sha256": "a417dabb16ed792d27cc1d5e294300921ab8a9d8e0ac631f73d80b8caa2bf762"
+    },
+    {
+      "clip": "er2",
+      "upstream_path": "mp3/er2.mp3",
+      "git_blob": "bce0e5faf256d0351ec4c55142c8825a391e3ac8",
+      "bytes": 19334,
+      "sha256": "1c0cee0c2d2b997defb73c727c1773ab6d1052a8c0c78a4aca4e13beb2f85b25"
+    },
+    {
+      "clip": "fa1",
+      "upstream_path": "mp3/fa1.mp3",
+      "git_blob": "b087a8705f878a85403a085c2df38844cb39777a",
+      "bytes": 14736,
+      "sha256": "ac897661fe2f1d0924ef5a08e768b03afb91b7a56a6215aaf68c60d2063c4e13"
+    },
+    {
+      "clip": "ga1",
+      "upstream_path": "mp3/ga1.mp3",
+      "git_blob": "31537d10b7b41e90b54327260065ff6a24251a60",
+      "bytes": 16408,
+      "sha256": "dd8cece5b46e9942d54b68c67549d039b95865b139e2288f7931b1d64c0a8f8a"
+    },
+    {
+      "clip": "gong1",
+      "upstream_path": "mp3/gong1.mp3",
+      "git_blob": "ace75a306aa788f1777c657f2c35fb7e7d7a8c57",
+      "bytes": 18080,
+      "sha256": "8579f76ed646bb3d67701e63909364e3c2821218fae8060d5d2b48a8897a4fb5"
+    },
+    {
+      "clip": "ha1",
+      "upstream_path": "mp3/ha1.mp3",
+      "git_blob": "e51d49dbf93416d7341e7bd6eec168072092e157",
+      "bytes": 23931,
+      "sha256": "d57fd4a808a31177ff9cebd618147c3037c575d2fc001f53768dfcfbbd35ac09"
+    },
+    {
+      "clip": "ji1",
+      "upstream_path": "mp3/ji1.mp3",
+      "git_blob": "739bc3783357b6eafef4d540ad9ceeb577969c36",
+      "bytes": 14736,
+      "sha256": "3ec77cdc36832842a74772dc13bb198f4a225880981be100897a5a13a83d04b8"
+    },
+    {
+      "clip": "ka1",
+      "upstream_path": "mp3/ka1.mp3",
+      "git_blob": "d5bb63c024cf06eb42b60c1eafae48fb5fa348a1",
+      "bytes": 18498,
+      "sha256": "a86b3ec09c6ff3e89fdd41a0896c8e106cf4c390ad469e61fca910c61b2eff1f"
+    },
+    {
+      "clip": "la1",
+      "upstream_path": "mp3/la1.mp3",
+      "git_blob": "7a2ec880e330fbbc7bccc6e9bfcf4db94a9d6275",
+      "bytes": 20588,
+      "sha256": "1b1e50f17f2930182d079200ba386b1b35762e26695c29a767d0923421299dd6"
+    },
+    {
+      "clip": "mo1",
+      "upstream_path": "mp3/mo1.mp3",
+      "git_blob": "d701c78c02ddce723c9c726cdd6399243d1f6a73",
+      "bytes": 18080,
+      "sha256": "e10f34078e952509b0e0117e41ee92d1f6adc89f782a1e5e56c8ff3e31279cf0"
+    },
+    {
+      "clip": "na1",
+      "upstream_path": "mp3/na1.mp3",
+      "git_blob": "a36117cfc4493c705d510645f530eb50ec84a7ce",
+      "bytes": 15990,
+      "sha256": "a0cc0d4cacd5900ad3dd5388f47d745da8906939890ec8bcdb615faca78501be"
+    },
+    {
+      "clip": "ou1",
+      "upstream_path": "mp3/ou1.mp3",
+      "git_blob": "edb193ea1c66f99286529fb9fe23ef501a5b0e93",
+      "bytes": 16408,
+      "sha256": "dc8221df0f342905bf4345eacbb71ed69fa0816532335f451ce278ed7e7c186c"
+    },
+    {
+      "clip": "po1",
+      "upstream_path": "mp3/po1.mp3",
+      "git_blob": "d457a0adf57be0ec34e6552d8c03067d7fa51dbf",
+      "bytes": 13900,
+      "sha256": "3984808352975c1dca1f5ba4d3e857918cf6e249f9656cea9a574c71e77ced26"
+    },
+    {
+      "clip": "qi1",
+      "upstream_path": "mp3/qi1.mp3",
+      "git_blob": "17e8d9dfcc623b468fcf6e8cac2f47601bab48d1",
+      "bytes": 18080,
+      "sha256": "437f4bdaf14677c6350dedea4dc228a3ee56cac7f60a7ee0e0dd97e05d626956"
+    },
+    {
+      "clip": "ri4",
+      "upstream_path": "mp3/ri4.mp3",
+      "git_blob": "f6aa0b79ee7d5b9b67a94a5e53e9f2b8197267c2",
+      "bytes": 21005,
+      "sha256": "e5509a31be6d095504a4c1328c316f65bdb831a5a0bc7d158ef6349c0d8f949a"
+    },
+    {
+      "clip": "shi1",
+      "upstream_path": "mp3/shi1.mp3",
+      "git_blob": "8f31cf2db06bf381598987af218b89eb59c5e5c4",
+      "bytes": 18916,
+      "sha256": "582b475f723bc04c040c976d6a21da6fcb0b4c8b1986cce780ddb9ad33f702a5"
+    },
+    {
+      "clip": "si1",
+      "upstream_path": "mp3/si1.mp3",
+      "git_blob": "90ee5d626674f71384fbf0eaf6a41c6e457f3c03",
+      "bytes": 18080,
+      "sha256": "2905e0edc65d4e69fa5307afdecc228295ebea5d58c0784937397bc805e57f6d"
+    },
+    {
+      "clip": "ta1",
+      "upstream_path": "mp3/ta1.mp3",
+      "git_blob": "68492a80f535a29b00f2b138d1373ef742f6b29e",
+      "bytes": 15572,
+      "sha256": "f121df3aa4b3c21234ba43af05939a6ec091c21c4fe3d65491a79e2e94d6995e"
+    },
+    {
+      "clip": "wa1",
+      "upstream_path": "mp3/wa1.mp3",
+      "git_blob": "9abc21fd15c07b1424cee5302f8a761470cb08fa",
+      "bytes": 18498,
+      "sha256": "1a9c9d5a4e0081930c00dd6664695a69ffcd1e85527d403e3a2cb65a2a34c58a"
+    },
+    {
+      "clip": "wai1",
+      "upstream_path": "mp3/wai1.mp3",
+      "git_blob": "bfef7ee018e9b6b5c7907836f5fc72d9716671ab",
+      "bytes": 17244,
+      "sha256": "ff35a8813e08389b91990ceb2d99022319c443464939e2db3b894bd8a15acf74"
+    },
+    {
+      "clip": "wan1",
+      "upstream_path": "mp3/wan1.mp3",
+      "git_blob": "dcf1424c602adef12f5c6ee5c4a389e25cb896e6",
+      "bytes": 17662,
+      "sha256": "8d8ba983f15fa01e943fc57fe4013e23fdcff25036c957718491e67ecfbcdf66"
+    },
+    {
+      "clip": "wang1",
+      "upstream_path": "mp3/wang1.mp3",
+      "git_blob": "73c1bc13409df7fbe93ae1caa1fde1d53b856ac8",
+      "bytes": 16408,
+      "sha256": "8746f7323a989d10e5e32206da5b5fcc5299e7d8c891dc4ddf71cf445024af08"
+    },
+    {
+      "clip": "wei1",
+      "upstream_path": "mp3/wei1.mp3",
+      "git_blob": "b6485967bdf069868d3360eee64c5dac7ba74d4b",
+      "bytes": 21005,
+      "sha256": "6ceeab93270208998f4a5f250d38df48d85718fda9152a05f5e1fe65fc087b18"
+    },
+    {
+      "clip": "wen1",
+      "upstream_path": "mp3/wen1.mp3",
+      "git_blob": "1259555d6f0834d6df1435b5c0893f327957d3db",
+      "bytes": 17662,
+      "sha256": "4b6d73a2d33996c59ce5a0b861f2eb0cea3e0ad0c0501510846d8e51758b7648"
+    },
+    {
+      "clip": "weng1",
+      "upstream_path": "mp3/weng1.mp3",
+      "git_blob": "c5df2cd12192ae5a454ef34caada6c3b2eb17c8b",
+      "bytes": 22677,
+      "sha256": "48cfdc393152e301ac040b1aedec1c9d59dc40077d65b2e8ff1e08cc6288103e"
+    },
+    {
+      "clip": "wo1",
+      "upstream_path": "mp3/wo1.mp3",
+      "git_blob": "be427c4ea2c9d92b11cce390ca8024cd4b5be413",
+      "bytes": 19752,
+      "sha256": "0b49ecc9fe3fed10dc178f0265ab450319a642cc79cf9ab85c406fb13d39cf7f"
+    },
+    {
+      "clip": "wu1",
+      "upstream_path": "mp3/wu1.mp3",
+      "git_blob": "c1bcd72a1c5b91d5ecccb171c587e1793646ed3b",
+      "bytes": 15154,
+      "sha256": "c0cb02c03259bc560c11b12e477545b217cc21df374b6f39e7cd20c57cb60b5c"
+    },
+    {
+      "clip": "xi1",
+      "upstream_path": "mp3/xi1.mp3",
+      "git_blob": "06ad5031932b754165d65ef2a3d0252a23d52a89",
+      "bytes": 16408,
+      "sha256": "228055566195b9ec893e5efdf3a1d75d8d16b200b9145084ef21544ab57d09cf"
+    },
+    {
+      "clip": "ya1",
+      "upstream_path": "mp3/ya1.mp3",
+      "git_blob": "e787468a24252dd837eb75a07270b01c23096f43",
+      "bytes": 16408,
+      "sha256": "a0e497a387142a8064af03dda842470717a4c63192b8ffaea9c88bc128e7b92f"
+    },
+    {
+      "clip": "yan1",
+      "upstream_path": "mp3/yan1.mp3",
+      "git_blob": "0ee5125c88d3f6ded9d09e082d8793dfc0412516",
+      "bytes": 16408,
+      "sha256": "210af9edaf134bdede1be69ce93100e4cf4ae347620d93f1dfea76c2aff8c8b5"
+    },
+    {
+      "clip": "yang1",
+      "upstream_path": "mp3/yang1.mp3",
+      "git_blob": "59853ec6a9cbbb690830dc3d43f1e250ba236637",
+      "bytes": 16408,
+      "sha256": "2395b621ced7eb80bab592f2ff09f637a74a9b78f50a32234790418ec4a76158"
+    },
+    {
+      "clip": "yao1",
+      "upstream_path": "mp3/yao1.mp3",
+      "git_blob": "88d186188a5bf77f147b2a986cd20a00082055c6",
+      "bytes": 15572,
+      "sha256": "a4e679cc89346faace7bf7865b49f7632752488bc688c12466546d21e0abccda"
+    },
+    {
+      "clip": "ye1",
+      "upstream_path": "mp3/ye1.mp3",
+      "git_blob": "bcc4fc6016ef39ab0b9977f9e588642d874aa396",
+      "bytes": 17662,
+      "sha256": "7e6679ce87a5a25fc775e41c09e9846ffb19384e38e34dae29d044aff62b2e0f"
+    },
+    {
+      "clip": "yi1",
+      "upstream_path": "mp3/yi1.mp3",
+      "git_blob": "aef319e3d06fca64960ce3153be5824d292e6d73",
+      "bytes": 15154,
+      "sha256": "c904f8d0ceb78a4ab8ae4602f177b933e816866e04cc289f866185b1a9b9be23"
+    },
+    {
+      "clip": "ying1",
+      "upstream_path": "mp3/ying1.mp3",
+      "git_blob": "488b75fddccf931cbea15a07b26f04a3b0fefafd",
+      "bytes": 15572,
+      "sha256": "4e36d97894b093348d6953bf994e9ce511c5e24e899c5c482337b2daab916d39"
+    },
+    {
+      "clip": "yong1",
+      "upstream_path": "mp3/yong1.mp3",
+      "git_blob": "da69bce47a45487d7fe1050d242bd05f548b766b",
+      "bytes": 17662,
+      "sha256": "9518583412fcded7d49a03134661f4c2cc55a4a4445968e52dd578785e904611"
+    },
+    {
+      "clip": "you1",
+      "upstream_path": "mp3/you1.mp3",
+      "git_blob": "e81e86e9756c6522be2edc0e2dd5e4c753ff42f6",
+      "bytes": 16408,
+      "sha256": "210d5383e4de58fc57d4dd660f9738c8f263c3fdf690f84faba2c071084e4ee8"
+    },
+    {
+      "clip": "yu1",
+      "upstream_path": "mp3/yu1.mp3",
+      "git_blob": "0001041311b34f4c10158074bb9519108c1156b7",
+      "bytes": 12228,
+      "sha256": "8fb492aed07c585b1138f13743b722a5c2fec691ca98b79ab457f92591dbfe9f"
+    },
+    {
+      "clip": "yuan1",
+      "upstream_path": "mp3/yuan1.mp3",
+      "git_blob": "049d2d4bdab427e91ecf49101118473a7e578d1b",
+      "bytes": 22677,
+      "sha256": "728c0c1f8ff096da380315f5125f315ee5a0bbb21fff8c206706165437f566b1"
+    },
+    {
+      "clip": "yue1",
+      "upstream_path": "mp3/yue1.mp3",
+      "git_blob": "a928cc1b32df67f0a9b7f9c5f4ba220465c357ce",
+      "bytes": 16408,
+      "sha256": "9286ed8b2b99f8149ccf2f7f7dbc66f2f96b0830753080268c983e334aec6c4a"
+    },
+    {
+      "clip": "yun1",
+      "upstream_path": "mp3/yun1.mp3",
+      "git_blob": "862ce1b1e0bd4e0d7b4a219c7d41b072f651c80e",
+      "bytes": 15990,
+      "sha256": "987761aaa433555ec05f4b06d344411329d72e8035d7ae8b533a640ea7d50f1c"
+    },
+    {
+      "clip": "zhi1",
+      "upstream_path": "mp3/zhi1.mp3",
+      "git_blob": "da270cd4b8fd078211f881dde26f7ce96604b385",
+      "bytes": 20588,
+      "sha256": "2d7070337b5965198b5709de989c1ac961983d711526954175a3cdc719cb49f9"
+    },
+    {
+      "clip": "zi1",
+      "upstream_path": "mp3/zi1.mp3",
+      "git_blob": "2fac77c7fb7f029c97b90682ae05c127ce4c845e",
+      "bytes": 13482,
+      "sha256": "90a3759aade62adcf8490825e0f10b37cf4010c70f77d8601f13ea0324938d8a"
+    }
+  ]
+}

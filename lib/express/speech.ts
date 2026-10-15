@@ -33,7 +33,7 @@ export function createDeviceSpeech(engine: SpeechSynthesis | undefined, utteranc
       const request = utterance(value);
       request.voice = voice;
       request.lang = voice.lang;
-      request.rate = 1;
+      request.rate = 0.7;
       request.onend = () => { if (generation === token) update({ active: null, status: "ready" }); };
       request.onerror = () => { if (generation === token) update({ active: null, status: "error", message: "Device pronunciation failed. Try again or recheck your local Mandarin voice." }); };
       update({ active: id, status: "speaking", message: "" });

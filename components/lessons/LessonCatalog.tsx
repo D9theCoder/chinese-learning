@@ -8,6 +8,7 @@ import { Icon } from "@/components/layout/Icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 export function LessonCatalog({
   lessons,
 }: {
@@ -26,7 +27,9 @@ export function LessonCatalog({
   const marksLoadingState = lessonProgress === undefined || marksLoading;
   const marksUnavailable = marksLoadingState || Boolean(marksError);
   return (
+    <DevicePronunciationProvider scope="lesson-catalog">
     <div aria-busy={marksLoadingState}>
+      <PronunciationNotice />
       {marksError ? (
         <Alert variant="error">
           {marksError}{" "}
@@ -56,10 +59,10 @@ export function LessonCatalog({
         ).length;
 
         return (
+          <div className="lesson-catalog-entry" key={lesson.id}>
           <a
             className="lesson-row"
             href={`/lessons/${lesson.lesson_number}`}
-            key={lesson.id}
           >
             <span className="lesson-number">{lesson.lesson_number}</span>
             <div className="lesson-row-body">
@@ -99,8 +102,11 @@ export function LessonCatalog({
             </div>
             <Icon name="arrow" />
           </a>
+          {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
+          </div>
         );
       })}
     </div>
+    </DevicePronunciationProvider>
   );
 }

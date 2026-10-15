@@ -1,6 +1,13 @@
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
+import { PhoneticPronunciation, SourcePronunciation } from "@/components/express/Pronunciation";
+import { phoneticSample } from "@/lib/phonetics/samples";
+
+function canPronounce(value: string, field?: string) {
+  return /\p{Script=Han}/u.test(value) && !/[.…_]/u.test(value) &&
+    !(field?.includes("pinyin") || field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en"));
+}
 
 const omitted = new Set([
   "id",
@@ -51,6 +58,7 @@ export function SourceContent({
   translations,
   suppressTranslation = false,
   presentation = "learning",
+  pronunciation = false,
 }: {
   value: unknown;
   field?: string;
@@ -58,19 +66,23 @@ export function SourceContent({
   translations?: LearningTranslations;
   suppressTranslation?: boolean;
   presentation?: "learning" | "source";
+  pronunciation?: boolean;
 }): ReactNode {
   if (value === null || value === undefined)
     return <span className="small muted">Not supplied</span>;
   if (typeof value === "string") {
+    const sample = pronunciation ? phoneticSample(field, value) : undefined;
+    if (sample) return <PhoneticPronunciation printed={value} sample={sample} />;
     const translation = suppressTranslation ? undefined : translations?.[value];
+    const content = <span
+      lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
+      className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
+    >{value}</span>;
     return (
       <>
-        <span
-          lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
-          className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
-        >
-          {value}
-        </span>
+        {pronunciation && canPronounce(value, field)
+          ? <SourcePronunciation hanzi={value}>{content}</SourcePronunciation>
+          : content}
         {translation ? (
           <span className="meaning learning-translation" lang="en">
             {translation}
@@ -99,7 +111,8 @@ export function SourceContent({
           {value.map((item, index) => (
             <li key={index}>
               <SourceContent
-                  presentation={presentation}
+                presentation={presentation}
+                pronunciation={pronunciation}
                 value={item}
                 field={field}
                 compact
@@ -157,7 +170,8 @@ export function SourceContent({
                   {keys.map((key) => (
                     <td key={key}>
                       <SourceContent
-                  presentation={presentation}
+                        presentation={presentation}
+                        pronunciation={pronunciation}
                         value={object(row)[key]}
                         field={key}
                         compact={compact}
@@ -177,7 +191,8 @@ export function SourceContent({
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
             <SourceContent
-                  presentation={presentation}
+              presentation={presentation}
+              pronunciation={pronunciation}
               value={item}
               field={field}
               compact={compact}
@@ -209,7 +224,12 @@ export function SourceContent({
     return (
       <div className="source-fields">
         <div className="source-field" data-source-field={pairKey}>
-          <h3 lang="zh-Hans">{pairTitle}</h3>
+          {pronunciation && canPronounce(pairTitle) ? (
+            <div className="pronunciation-heading">
+              <h3 lang="zh-Hans">{pairTitle}</h3>
+              <SourcePronunciation hanzi={pairTitle} />
+            </div>
+          ) : <h3 lang="zh-Hans">{pairTitle}</h3>}
           {pairEnglish ? <p className={/[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"}>{pairEnglish}</p> : null}
         </div>
         {rest.map(([key, entry]) => (
@@ -227,6 +247,7 @@ export function SourceContent({
                 <h3>{label(key)}</h3>
                 <SourceContent
                   presentation={presentation}
+                  pronunciation={pronunciation}
                   value={entry}
                   field={key}
                   compact={compact}
@@ -239,6 +260,7 @@ export function SourceContent({
                 <span className="source-label">{label(key)}</span>
                 <SourceContent
                   presentation={presentation}
+                  pronunciation={pronunciation}
                   value={entry}
                   field={key}
                   compact={compact}
@@ -268,7 +290,8 @@ export function SourceContent({
             <>
               <h3>{label(key)}</h3>
               <SourceContent
-                  presentation={presentation}
+                presentation={presentation}
+                pronunciation={pronunciation}
                 value={entry}
                 field={key}
                 compact={compact}
@@ -280,7 +303,8 @@ export function SourceContent({
             <>
               <span className="source-label">{label(key)}</span>
               <SourceContent
-                  presentation={presentation}
+                presentation={presentation}
+                pronunciation={pronunciation}
                 value={entry}
                 field={key}
                 compact={compact}

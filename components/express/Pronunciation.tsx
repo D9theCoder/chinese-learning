@@ -1,24 +1,74 @@
 "use client";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Volume2, Square } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { createDeviceSpeech, type SpeechState } from "@/lib/express/speech";
+import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/recorded-audio";
+import type { PhoneticSample } from "@/lib/phonetics/samples";
 
-const SpeechContext = createContext<{ state: SpeechState; speak: (id: string, value: string) => void; recheck: () => void } | null>(null);
+const SpeechContext = createContext<{
+  state: SpeechState;
+  recording: RecordingState;
+  speak: (id: string, value: string) => void;
+  playRecording: (id: string, src: string) => void;
+  recheck: () => void;
+} | null>(null);
 export function PronunciationProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
   const query = useSearchParams().toString();
+  return <DevicePronunciationProvider scope={`${path}?${query}`}>{children}</DevicePronunciationProvider>;
+}
+
+/** A feature-scoped provider also usable on pages without search-param hooks. */
+export function DevicePronunciationProvider({ children, scope }: { children: ReactNode; scope: string }) {
   const [state, setState] = useState<SpeechState>({ status: "loading_voices", available: false, active: null, message: "Checking device pronunciation…" });
   const adapter = useRef<ReturnType<typeof createDeviceSpeech> | null>(null);
+  const [recording, setRecording] = useState<RecordingState>({ active: null, error: "" });
+  const recordings = useRef<ReturnType<typeof createRecordedAudio> | null>(null);
   useEffect(() => {
+    recordings.current = createRecordedAudio((src) => new Audio(src), setRecording);
     adapter.current = createDeviceSpeech("speechSynthesis" in window ? window.speechSynthesis : undefined,
       (value) => new SpeechSynthesisUtterance(value), setState);
-    const stop = () => adapter.current?.stop();
+    const stop = () => { adapter.current?.stop(); recordings.current?.stop(); };
     window.addEventListener("pagehide", stop);
-    return () => { adapter.current?.dispose(); adapter.current = null; window.removeEventListener("pagehide", stop); };
-  }, [path, query]);
-  return <SpeechContext.Provider value={{ state, speak: (id, value) => adapter.current?.speak(id, value), recheck: () => adapter.current?.discover() }}>{children}</SpeechContext.Provider>;
+    return () => { adapter.current?.dispose(); adapter.current = null; recordings.current?.dispose(); recordings.current = null; window.removeEventListener("pagehide", stop); };
+  }, [scope]);
+  return <SpeechContext.Provider value={{ state, recording,
+    speak: (id, value) => { recordings.current?.stop(); adapter.current?.speak(id, value); },
+    playRecording: (id, src) => { adapter.current?.stop(); recordings.current?.play(id, src); },
+    recheck: () => adapter.current?.discover() }}>{children}</SpeechContext.Provider>;
+}
+
+export function PhoneticPronunciation({ printed, sample }: { printed: string; sample: PhoneticSample }) {
+  const id = useId();
+  const speech = useContext(SpeechContext);
+  const active = speech?.recording.active === id;
+  const label = `${sample.pinyin} for ${sample.kind === "initials" ? "initial" : "final"} ${sample.token}`;
+  return <span className="phonetic-sample">
+    <span className="phonetic-sample-copy"><span className="source-prose">{printed}</span><span className="small muted">Example: {sample.pinyin}</span></span>
+    <Button variant={active ? "default" : "ghost"} size="icon" className="express-sound"
+      disabled={!speech} aria-pressed={active} aria-label={`${active ? "Stop" : "Play"} recorded example: ${label}`}
+      onClick={() => speech?.playRecording(id, sample.src)}>
+      {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+    </Button>
+  </span>;
+}
+
+export function PhoneticPronunciationNotice() {
+  const speech = useContext(SpeechContext);
+  return <div className="phonetic-audio-note small muted">
+    <p>Recorded syllable examples are app-added learning aids, not textbook audio or recordings of isolated initials and finals. Each control names the complete syllable it plays.</p>
+    <details><summary>About these recordings</summary><p>Audio from <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound" target="_blank" rel="noreferrer">mp3-chinese-pinyin-sound</a> (Unlicense). Recordings play at their original speed and do not require an installed device voice.</p></details>
+    {speech?.recording.error && <p role="alert">{speech.recording.error}</p>}
+  </div>;
+}
+
+/** Stable identity for source text without a canonical item ID of its own. */
+export function SourcePronunciation({ hanzi, children }: { hanzi: string; children?: ReactNode }) {
+  const id = useId();
+  if (children === undefined) return <SoundButton id={`source:${id}`} hanzi={hanzi} />;
+  return <span className="pronunciation-text"><span>{children}</span><SoundButton id={`source:${id}`} hanzi={hanzi} /></span>;
 }
 const shortStatus: Record<SpeechState["status"], string> = {
   unsupported: "Unavailable",

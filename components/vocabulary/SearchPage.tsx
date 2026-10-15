@@ -271,13 +271,16 @@ export function SearchPage() {
                           <span className="small muted">{entries.length}</span>
                         </h2>
                         {group === "vocabulary" ? (
-                          <VocabularyList
-                            entries={entries}
-                            revision={revision}
-                            returnTo={currentRoute}
-                            selectedId={selectedId}
-                            onSelectedChange={selectEntry}
-                          />
+                          <Card className="search-vocabulary-list">
+                            <VocabularyList
+                              layout="stacked"
+                              entries={entries}
+                              revision={revision}
+                              returnTo={currentRoute}
+                              selectedId={selectedId}
+                              onSelectedChange={selectEntry}
+                            />
+                          </Card>
                         ) : (
                           entries.map(sourceResult)
                         )}
@@ -285,13 +288,16 @@ export function SearchPage() {
                     );
                   })
                 : kind === "vocabulary" ? (
-                    <VocabularyList
-                      entries={results}
-                      revision={revision}
-                      returnTo={currentRoute}
-                      selectedId={selectedId}
-                      onSelectedChange={selectEntry}
-                    />
+                    <Card className="search-vocabulary-list">
+                      <VocabularyList
+                        layout="stacked"
+                        entries={results}
+                        revision={revision}
+                        returnTo={currentRoute}
+                        selectedId={selectedId}
+                        onSelectedChange={selectEntry}
+                      />
+                    </Card>
                   ) : (
                     results.map(sourceResult)
                   )}
