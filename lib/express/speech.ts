@@ -1,8 +1,22 @@
 /** Local voices only: no recordings, remote fallback, microphone, or autoplay. */
 export type SpeechState = { status: "unsupported" | "loading_voices" | "ready" | "speaking" | "unavailable" | "error"; available: boolean; active: string | null; message: string };
+function speechLanguage(lang: string) {
+  // Android exposes Java Locale names (zh_CN, zh_CN_#Hans), not only BCP 47 tags.
+  const [locale, script] = lang.split("_#");
+  const parts = locale.split(/[-_]/).filter(Boolean);
+  if (script) parts.splice(1, 0, script);
+  return parts.join("-");
+}
 export function mandarinVoice(voices: SpeechSynthesisVoice[]) {
-  return voices.filter((voice) => voice.localService && /^(?:cmn(?:-[a-z0-9]+)*|zh-(?:CN|SG|TW|Hans(?:-(?:CN|SG))?|Hant-TW))$/i.test(voice.lang))
-    .sort((a, b) => Number(/^zh-CN$/i.test(b.lang)) - Number(/^zh-CN$/i.test(a.lang)))[0];
+  let selected: SpeechSynthesisVoice | undefined;
+  for (const voice of voices) {
+    if (!voice.localService) continue;
+    const lang = speechLanguage(voice.lang);
+    if (!/^(?:cmn(?:-[a-z0-9]+)*|zh-(?:CN|SG|TW|Hans(?:-(?:CN|SG))?|Hant-TW))$/i.test(lang)) continue;
+    if (/^zh-CN$/i.test(lang)) return voice;
+    selected ??= voice;
+  }
+  return selected;
 }
 
 export function createDeviceSpeech(engine: SpeechSynthesis | undefined, utterance: (value: string) => SpeechSynthesisUtterance,
@@ -32,7 +46,7 @@ export function createDeviceSpeech(engine: SpeechSynthesis | undefined, utteranc
     try {
       const request = utterance(value);
       request.voice = voice;
-      request.lang = voice.lang;
+      request.lang = speechLanguage(voice.lang);
       request.rate = 0.7;
       request.onend = () => { if (generation === token) update({ active: null, status: "ready" }); };
       request.onerror = () => { if (generation === token) update({ active: null, status: "error", message: "Device pronunciation failed. Try again or recheck your local Mandarin voice." }); };

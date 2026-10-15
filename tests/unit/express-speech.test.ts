@@ -21,13 +21,48 @@ describe("local device pronunciation", () => {
     expect(engine.speak).toHaveBeenCalledWith(expect.objectContaining({ text: "你好", voice: local, rate: 0.7 }));
     adapter.dispose();
   });
+  it.each([
+    ["zh_CN", "zh-CN"],
+    ["zh_SG", "zh-SG"],
+    ["zh_TW", "zh-TW"],
+    ["zh_CN_#Hans", "zh-Hans-CN"],
+    ["zh_TW_#Hant", "zh-Hant-TW"],
+    ["zh__#Hans", "zh-Hans"],
+    ["cmn_CN", "cmn-CN"],
+  ])("enables Android voice %s and speaks with locale %s", (lang, expectedLang) => {
+    const voice = { ...local, lang };
+    const { engine, adapter, states } = fixture([voice]);
+    expect(states.at(-1)?.available).toBe(true);
+    expect(engine.speak).not.toHaveBeenCalled();
+    adapter.speak("word", "你好");
+    expect(engine.speak).toHaveBeenCalledWith(expect.objectContaining({ text: "你好", voice, lang: expectedLang }));
+    adapter.dispose();
+  });
+  it("prefers mainland Mandarin regardless of locale separator", () => {
+    const taiwan = { ...local, lang: "zh_TW" };
+    const mainland = { ...local, lang: "zh_CN" };
+    expect(mandarinVoice([taiwan, mainland])).toBe(mainland);
+  });
+  it.each([
+    { ...local, lang: "zh_CN", localService: false },
+    { ...local, lang: "zh_HK" },
+    { ...local, lang: "yue_CN" },
+    { ...local, lang: "zh_HK_#Hant" },
+    { ...local, lang: "en_US" },
+  ])("keeps incompatible Android voice $lang (local: $localService) unavailable", (voice) => {
+    const { engine, adapter, states } = fixture([voice]);
+    expect(states.at(-1)?.status).toBe("unavailable");
+    adapter.speak("word", "你好");
+    expect(engine.speak).not.toHaveBeenCalled();
+    adapter.dispose();
+  });
   it("bounds delayed discovery, handles unsupported speech and can recheck voices", () => {
     vi.useFakeTimers();
     const { engine, adapter, states, events } = fixture([]);
     expect(states.at(-1)?.status).toBe("loading_voices");
     vi.advanceTimersByTime(1200);
     expect(states.at(-1)?.status).toBe("unavailable");
-    vi.mocked(engine.getVoices).mockReturnValue([local]);
+    vi.mocked(engine.getVoices).mockReturnValue([{ ...local, lang: "zh_CN" }]);
     events.dispatchEvent(new Event("voiceschanged"));
     expect(states.at(-1)?.available).toBe(true);
     adapter.dispose();

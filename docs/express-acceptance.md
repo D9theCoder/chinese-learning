@@ -112,6 +112,29 @@ Screenshots are local, ignored artifacts under `.impeccable/review/express/`.
 The initial capture test reached its 30-second limit after its 30 main captures;
 the bounded final test completed with a larger timeout and CSS-pixel screenshots.
 
+## Android device-speech locale correction
+
+Chromium's [Android speech bridge](https://github.com/chromium/chromium/blob/main/content/public/android/java/src/org/chromium/content/browser/TtsPlatformImpl.java)
+enumerates voice languages using Java `Locale.toString()`. The previous
+Mandarin matcher accepted hyphenated BCP 47 tags only, so a compatible local
+`zh_CN` voice was incorrectly reported as unavailable.
+
+The shared adapter now normalizes underscore-separated locales and Java script
+forms such as `zh_CN_#Hans` before matching and setting the utterance language.
+It retains the original voice object, mainland-Mandarin preference, local-only
+requirement, Cantonese exclusion, explicit playback, and existing discovery bound.
+This applies to Express, Lessons, and Writing without changing their controls.
+
+Verification: eight new locale/selection regressions failed before the fix;
+all 26 focused speech, study-pronunciation, Express-component, and recorded-example
+tests passed afterward. Strict TypeScript and focused ESLint passed.
+A running development-app Chromium smoke at a phone viewport exercised empty
+voices becoming available through a delayed `voiceschanged`, no autoplay,
+explicit Hanzi playback with `zh-CN`, Stop, remote/Cantonese rejection, and manual
+recheck/playback with `zh_CN_#Hans` normalized to `zh-Hans-CN`.
+The smoke used synthetic voice objects; it does not establish audible output
+or physical Android Chrome/Brave acceptance.
+
 ## Limits and future work
 
 Physical iOS Safari and Android Chrome pronunciation have not been tested.
