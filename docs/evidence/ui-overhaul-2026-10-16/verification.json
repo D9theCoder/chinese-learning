@@ -1,0 +1,52 @@
+{
+  "lint": "passed",
+  "typecheck": "passed",
+  "unit": {
+    "files": 26,
+    "tests": 180,
+    "result": "passed"
+  },
+  "build": "passed",
+  "corpusValidation": {
+    "errors": 0,
+    "warnings": 0,
+    "indexesMatch": true
+  },
+  "retrieval": {
+    "tests": 6,
+    "result": "passed"
+  },
+  "productionE2E": {
+    "tests": 30,
+    "result": "passed"
+  },
+  "finalRuntime": {
+    "catalog": {
+      "pinyin": "Nǐ hǎo",
+      "ink": "rgb(98, 81, 125)"
+    },
+    "saved": {
+      "text": "Rating saved. The next review is scheduled on this device.",
+      "icons": 1
+    },
+    "caughtUp": true,
+    "errors": []
+  },
+  "responsive": {
+    "widths": [
+      320,
+      390,
+      820,
+      1440
+    ],
+    "routesPerWidth": 8,
+    "overflow": 0,
+    "pageErrors": 0
+  },
+  "limits": [
+    "Light theme only",
+    "Physical Android hardware and device voices not verified",
+    "Dense picker still has main-thread setup cost under4x CPU",
+    "Existing scoped-search selection warning logic unchanged"
+  ]
+}

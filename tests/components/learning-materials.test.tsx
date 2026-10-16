@@ -30,7 +30,12 @@ describe("English learning aids", () => {
       />,
     );
     expect(screen.getByText("我想学习汉语。").getAttribute("lang")).toBe("zh-Hans");
-    expect(screen.getByText("Wǒ xiǎng xuéxí Hànyǔ.")).toBeTruthy();
+    // Tone cues wrap marked graphemes in spans, splitting exact-text nodes.
+    expect(
+      [...document.querySelectorAll(".dialogue-content .pinyin")].some(
+        (node) => node.textContent === "Wǒ xiǎng xuéxí Hànyǔ.",
+      ),
+    ).toBe(true);
     expect(screen.getByText("I want to study Chinese.").getAttribute("lang")).toBe("en");
     expect(syntheticText.content.lines).toEqual([
       { hanzi: "我想学习汉语。", pinyin: "Wǒ xiǎng xuéxí Hànyǔ." },

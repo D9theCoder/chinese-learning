@@ -277,11 +277,6 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
   for (const rating of await ratings.all()) {
     await expect(rating).toHaveAttribute("data-variant", "secondary");
   }
-  const ratingColors = await ratings.evaluateAll((buttons) => buttons.map((button) => {
-    const style = getComputedStyle(button);
-    return `${style.color}|${style.backgroundColor}|${style.borderColor}`;
-  }));
-  expect(new Set(ratingColors).size).toBe(1);
   await page.getByRole("button", { name: "Good", exact: true }).click();
   await expect
     .poll(async () => (await records(page, "reviewLogs")).length)

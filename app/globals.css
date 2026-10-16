@@ -2,16 +2,25 @@
 @import "tw-animate-css";
 
 :root {
-  --background: #edf5f3;
-  --foreground: #243c3d;
+  --background: #f5f5f2;
+  --foreground: #293b3d;
   --surface: #ffffff;
   --primary: #123f44;
   --primary-hover: #1d555b;
   --primary-foreground: #ffffff;
-  --muted: #e0eeea;
-  --muted-foreground: #516865;
-  --border: #c7d9d3;
+  --muted: #e9edeb;
+  --muted-foreground: #556467;
+  --border: #c6cecb;
   --accent: #b9e6d5;
+  --pinyin-ink: #62517d;
+  --tone-1: #9a3546;
+  --tone-2: #315e91;
+  --tone-3: #726018;
+  --tone-4: #754b8b;
+  --info-background: #e3ecf8;
+  --info-text: #274a7c;
+  --control-border: #7d8b87;
+  --scrollbar-thumb: #a6aeab;
   --destructive: #a72d33;
   --danger-background: #fff0ef;
   --error-text: #862c31;
@@ -20,21 +29,32 @@
   --success-background: #e1f2e6;
   --success-text: #235639;
   --selected-border: #629d87;
-  --vocabulary-hover: #f1f7f5;
-  --vocabulary-border: #dde7e2;
-  --dialogue-border: #e2ebe6;
-  --table-head: #eef5f2;
-  --skeleton: #d9e7e1;
+  --vocabulary-hover: #eff1f0;
+  --vocabulary-border: #d9dcda;
+  --dialogue-border: #dfe1df;
+  --table-head: #ebeceb;
+  --skeleton: #d8d9d7;
   --brand-border: #84aba9;
   --header-muted: #d2e5df;
-  --writing-border: #9ebdb2;
-  --writing-guide: #d4e5dd;
+  --writing-border: #7d8b87;
+  --writing-guide: #dcdedc;
   --writing-ink: #17656a;
-  --writing-outline: #d4e4dc;
+  --writing-outline: #d2d4d2;
   --writing-highlight: #397e66;
   --sheet-overlay: #092e3670;
   --radius: 14px;
   --focus: #326fe4;
+
+  /* Shared control/feedback pace, with a dedicated calmer sheet transition.
+     Content is visible by default and never waits for animation end. */
+  --motion-fast: 110ms;
+  --motion-feedback: 130ms;
+  --motion-overlay: 160ms;
+  --motion-reveal: 180ms;
+  --motion-sheet-enter: 240ms;
+  --motion-sheet-exit: 180ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 @theme inline {
   --color-background: var(--background);
@@ -55,12 +75,19 @@
   --color-accent-foreground: var(--primary);
   --color-input: var(--border);
   --color-ring: var(--focus);
+  /* Tailwind v4's bare `transition` utility reads these; the Sheet's
+     transition/ease-in-out classes land at our feedback pace instead of
+     the 150ms default. */
+  --default-transition-duration: var(--motion-feedback);
+  --default-transition-timing-function: var(--motion-ease-out);
 }
 * {
   box-sizing: border-box;
 }
 html {
   scroll-padding-top: 88px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 body {
   margin: 0;
@@ -148,9 +175,22 @@ p {
   font-weight: 450;
 }
 .pinyin {
-  color: var(--muted-foreground);
+  color: var(--pinyin-ink);
   font-size: 0.95rem;
   line-height: 1.7;
+}
+/* PinyinText emits data-tone wherever it renders, wrapper or not. */
+[data-tone="1"] {
+  color: var(--tone-1);
+}
+[data-tone="2"] {
+  color: var(--tone-2);
+}
+[data-tone="3"] {
+  color: var(--tone-3);
+}
+[data-tone="4"] {
+  color: var(--tone-4);
 }
 .hide-pinyin .pinyin {
   display: none;
@@ -201,7 +241,7 @@ p {
   padding: 22px var(--express-menu-inset);
   text-decoration: none;
   border-bottom: 1px solid var(--vocabulary-border);
-  transition: background-color 150ms ease;
+  transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
 .express-menu-row:last-child {
   border-bottom: 0;
@@ -555,6 +595,21 @@ a.express-menu-row:focus-visible {
   width: 100%;
   overflow-wrap: anywhere;
 }
+/* Newly mounted route content appears with an almost-imperceptible fade.
+   Content is visible without the animation (graceful degradation). Scoped
+   to the direct main child so reading sections never reveal individually;
+   where React reuses the element across routes, nothing re-animates. */
+.main-content > :first-child {
+  animation: page-appear 140ms var(--motion-ease-out);
+}
+@keyframes page-appear {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .desktop-nav {
   display: none;
 }
@@ -694,8 +749,9 @@ a.express-menu-row:focus-visible {
   line-height: 1.4;
   text-decoration: none;
   transition:
-    background-color 150ms ease,
-    color 150ms ease;
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    color var(--motion-feedback) var(--motion-ease-out);
 }
 [data-slot="button"][data-variant="default"] {
   background: var(--primary);
@@ -709,6 +765,9 @@ a.express-menu-row:focus-visible {
   border-color: var(--border);
   background: var(--surface);
   color: var(--primary);
+}
+[data-slot="button"][data-variant="outline"] {
+  border-color: var(--control-border);
 }
 [data-slot="button"][data-variant="secondary"]:hover,
 [data-slot="button"][data-variant="outline"]:hover,
@@ -808,9 +867,6 @@ a.express-menu-row:focus-visible {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.practice-meta > p {
-  margin: 0;
-}
 .lesson-number {
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
@@ -874,6 +930,35 @@ a.express-menu-row:focus-visible {
   flex: none;
   margin-top: 1px;
 }
+.study-alert-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 2px;
+}
+.study-alert-iconed {
+  display: flex;
+}
+.study-alert-iconed [data-slot="badge"] {
+  flex: none;
+}
+.study-alert-iconed .study-alert-content {
+  min-width: 0;
+}
+/* All caught up: a quiet check in success ink beside the heading, not a
+   celebration. Responsive: drops beside/above the words as space allows. */
+.caught-up-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.caught-up-check {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--success-text);
+}
 .alert-body {
   min-width: 0;
 }
@@ -884,11 +969,12 @@ a.express-menu-row:focus-visible {
   margin-bottom: 10px;
 }
 .alert-info {
-  background: var(--muted);
+  background: var(--info-background);
+  color: var(--info-text);
 }
 .alert-success {
-  background: var(--muted);
-  color: var(--primary);
+  background: var(--success-background);
+  color: var(--success-text);
 }
 .alert-warning {
   background: var(--warning-background);
@@ -934,7 +1020,7 @@ a.express-menu-row:focus-visible {
 [data-slot="native-select"] {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   border-radius: 7px;
   padding: 10px 12px;
@@ -1046,7 +1132,7 @@ a.express-menu-row:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: 4px;
   padding: 0;
   background: var(--surface);
@@ -1126,7 +1212,9 @@ a.express-menu-row:focus-visible {
   color: var(--primary);
 }
 .search-scope-field {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 .search-group + .search-group {
   margin-top: 28px;
@@ -1234,15 +1322,25 @@ a.express-menu-row:focus-visible {
   border-bottom: 1px solid var(--border);
   z-index: 10;
 }
+.reader-tools.toolbar {
+  gap: 8px 18px;
+  margin: 8px 0;
+}
+.reader-tools .reader-view-controls {
+  margin: 0;
+}
+.reader > .express-audio-note {
+  margin: 8px 0 16px;
+}
 .lesson-section {
   padding: 28px 24px;
   background: var(--surface);
   margin-bottom: 24px;
   border-radius: var(--radius);
-  scroll-margin-top: 88px;
+  /* The root's scroll padding supplies the gap; add the actual sticky height. */
+  scroll-margin-top: var(--reader-toolbar-height, 0px);
 }
-.lesson-section > h2,
-.lesson-section .reading-card > h2 {
+.lesson-section > h2 {
   margin-bottom: 20px;
 }
 .reader-section-heading h2 {
@@ -1270,6 +1368,12 @@ a.express-menu-row:focus-visible {
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+.section-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 .source-details {
   font-size: 0.8rem;
@@ -1426,6 +1530,47 @@ a.express-menu-row:focus-visible {
   inset: 0;
   background: var(--sheet-overlay);
   z-index: 50;
+  /* Calm continuity: opacity only, quiet exit held until Radix unmounts. */
+  animation: overlay-in var(--motion-overlay) var(--motion-ease-out);
+}
+[data-slot="sheet-overlay"][data-state="closed"],
+[data-slot="dialog-overlay"][data-state="closed"] {
+  animation-name: overlay-out;
+  animation-duration: var(--motion-fast);
+  animation-timing-function: var(--motion-ease-in);
+}
+[data-slot="sheet-overlay"] {
+  animation-duration: var(--motion-sheet-enter);
+  animation-fill-mode: both;
+}
+[data-slot="sheet-overlay"][data-state="closed"] {
+  animation-duration: var(--motion-sheet-exit);
+}
+
+/* Radix popper content (select listboxes, popovers): fade only. No zoom or
+   slide, so --radix-*-transform-origin positioning stays intact. */
+[data-slot="select-content"],
+[data-slot="popover-content"] {
+  animation: radix-in var(--motion-overlay) var(--motion-ease-out);
+}
+[data-slot="select-content"][data-state="closed"],
+[data-slot="popover-content"][data-state="closed"] {
+  animation-name: radix-out;
+  animation-duration: var(--motion-fast);
+  animation-timing-function: var(--motion-ease-in);
+}
+@keyframes radix-in {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes radix-out {
+  to {
+    opacity: 0;
+  }
 }
 .vocabulary-sheet {
   position: fixed;
@@ -1438,10 +1583,54 @@ a.express-menu-row:focus-visible {
   border-radius: 18px 18px 0 0;
   max-height: 85dvh;
   overflow: auto;
-  animation: sheet-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sheet-in var(--motion-sheet-enter) var(--motion-ease-out) both;
   display: block;
   border: 0;
   box-shadow: none;
+}
+.vocabulary-sheet[data-state="closed"] {
+  animation-name: sheet-out;
+  animation-duration: var(--motion-sheet-exit);
+  animation-timing-function: var(--motion-ease-in);
+  pointer-events: none;
+}
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding-right: 44px;
+  margin-bottom: 16px;
+}
+.sheet-head .sheet-title {
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.sheet-head .sheet-pinyin {
+  margin: 0;
+}
+.sheet-head .express-sound {
+  align-self: center;
+}
+.vocab-meta {
+  margin: 0;
+}
+.sheet-practice {
+  margin-top: 24px;
+}
+.sheet-practice h3 {
+  margin: 0 0 8px;
+}
+.sheet-practice-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.sheet-practice-row .writing-character-links,
+.sheet-practice-row .chips {
+  margin: 0;
 }
 .sheet-title {
   font-size: 2rem;
@@ -1558,6 +1747,34 @@ a.express-menu-row:focus-visible {
   margin: 0 0 4px;
   text-align: center;
   font-weight: 550;
+  /* Centered icon + words with stable dimensions; color only, so the drawing
+     canvas above never shifts and nothing here transforms. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: color var(--motion-feedback) var(--motion-ease-out);
+}
+.practice-feedback > svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+/* Truthful outcome colors: green for clean/correct work, gold for mistakes
+   including a complete-with-mistakes save, info for the review save. */
+.practice-feedback[data-feedback="correct"],
+.practice-feedback[data-feedback="complete-clean"] {
+  color: var(--success-text);
+}
+.practice-feedback[data-feedback="retry"],
+.practice-feedback[data-feedback="complete-retry"] {
+  color: var(--warning-text);
+}
+.practice-feedback[data-feedback="saved"] {
+  color: var(--info-text);
+}
+.practice-feedback[data-feedback="neutral"] {
+  color: var(--muted-foreground);
 }
 .practice-nav {
   display: grid;
@@ -1569,8 +1786,12 @@ a.express-menu-row:focus-visible {
 .practice-nav .field {
   margin: 0;
 }
-.practice-meta {
-  margin: 0 0 10px;
+.writing-source {
+  margin: 0;
+}
+.writing-summary .pronunciation-heading {
+  flex-wrap: wrap;
+  row-gap: 2px;
 }
 .character-picker-trigger {
   width: 100%;
@@ -1594,6 +1815,10 @@ a.express-menu-row:focus-visible {
   color: var(--foreground);
   box-shadow: none;
 }
+/* A full-corpus picker must not fade out while its dense grid is laid out. */
+.character-picker[data-slot="popover-content"][data-state] {
+  animation: none;
+}
 .character-picker-heading {
   display: flex;
   align-items: center;
@@ -1615,7 +1840,7 @@ a.express-menu-row:focus-visible {
 [data-slot="input-group"] {
   min-height: 44px;
   height: auto;
-  border-color: var(--border);
+  border-color: var(--control-border);
   border-radius: 7px;
   background: var(--surface);
   box-shadow: none;
@@ -1661,18 +1886,34 @@ a.express-menu-row:focus-visible {
   margin: 10px 0 8px;
 }
 .character-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  --character-picker-row-height: max(52px, calc(2.4rem + 18px));
+  --character-picker-row-gap: 8px;
   max-height: 260px;
-  min-height: 60px;
+  min-height: calc(var(--character-picker-row-height) + 12px);
   flex-shrink: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px;
   margin: -6px;
   scrollbar-width: thin;
-  scrollbar-color: var(--selected-border) var(--surface);
+  scrollbar-color: var(--scrollbar-thumb) var(--surface);
+}
+.character-picker-window {
+  position: relative;
+}
+.character-picker-row-sizer {
+  position: absolute;
+  height: var(--character-picker-row-height);
+  visibility: hidden;
+  pointer-events: none;
+}
+.character-picker-row {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--character-picker-row-height);
+  gap: var(--character-picker-row-gap);
 }
 .character-picker-grid .character-picker-option {
   position: relative;
@@ -1727,6 +1968,23 @@ a.express-menu-row:focus-visible {
 .study-state.study-flagged {
   background: var(--danger-background);
   color: var(--error-text);
+}
+/* Lesson section "Mark studied": saved state borrows the shared success-ink
+   treatment; the shared .study-state/data-state semantics stay authoritative.
+   Focus ring and 44px control remain unchanged. */
+[data-study-action="studied"][aria-pressed="true"] {
+  background: var(--success-background);
+  color: var(--success-text);
+  border-color: var(--selected-border);
+}
+[data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--success-text);
+}
+[data-study-action="studied"][aria-pressed="true"]:disabled {
+  opacity: 1;
+  color: var(--success-text);
+  background: var(--success-background);
+  border-color: var(--selected-border);
 }
 .writing-status {
   display: inline-flex;
@@ -1857,7 +2115,7 @@ a.express-menu-row:focus-visible {
   max-height: min(244px, 35dvh);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--selected-border) var(--background);
+  scrollbar-color: var(--scrollbar-thumb) var(--background);
 }
 .lesson-map-link {
   position: relative;
@@ -1975,6 +2233,25 @@ a.express-menu-row:focus-visible {
   white-space: pre-wrap;
   min-height: 70px;
 }
+
+/* Focal moment: quiet label-turn on the newly mounted answer region.
+   Small rotateX around the top edge with opacity; Hanzi front stays static.
+   The answer is fully visible after <=180ms; rating buttons appear with it,
+   no stagger, and nothing waits for animation end. */
+.review-answer {
+  transform-origin: top center;
+  animation: review-unfold var(--motion-reveal) var(--motion-ease-out);
+}
+@keyframes review-unfold {
+  from {
+    opacity: 0.001;
+    transform: perspective(600px) rotateX(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg);
+  }
+}
 .rating-guide {
   display: grid;
   gap: 4px;
@@ -1991,6 +2268,42 @@ a.express-menu-row:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+/* Recall ratings keep equal shape and emphasis; each carries only a modest
+   text and border cue for the recalled rating. Good is not a primary CTA and
+   no rating is graded as correct. */
+.rating-buttons [data-slot="button"][data-rating] {
+  font-weight: 600;
+}
+.rating-buttons [data-rating="again"] {
+  color: var(--error-text);
+}
+.rating-buttons [data-rating="hard"] {
+  color: var(--warning-text);
+}
+.rating-buttons [data-rating="good"] {
+  color: var(--primary);
+}
+.rating-buttons [data-rating="easy"] {
+  color: var(--success-text);
+}
+.rating-buttons [data-rating="again"]:hover:not(:disabled) {
+  border-color: var(--destructive);
+}
+.rating-buttons [data-rating="hard"]:hover:not(:disabled) {
+  border-color: var(--warning-text);
+}
+.rating-buttons [data-rating="good"]:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+.rating-buttons [data-rating="easy"]:hover:not(:disabled) {
+  border-color: var(--selected-border);
+}
+.rating-buttons [data-slot="button"][data-rating]:disabled {
+  opacity: 1;
+  color: var(--muted-foreground);
+  border-color: var(--border);
+  background: var(--surface);
 }
 [data-slot="skeleton"] {
   height: 22px;
@@ -2023,13 +2336,101 @@ a.express-menu-row:focus-visible {
 .font-large .zh {
   font-size: 1.8rem;
 }
-@keyframes sheet-enter {
+@keyframes sheet-in {
   from {
     transform: translateY(22px);
+    opacity: 0.001;
   }
   to {
     transform: translateY(0);
+    opacity: 1;
   }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in-desktop {
+  from {
+    transform: translateX(-50%) translateY(22px);
+    opacity: 0.001;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes sheet-out-desktop {
+  to {
+    transform: translateX(-50%) translateY(16px);
+    opacity: 0;
+  }
+}
+
+/* ---- Shared interaction feedback ---------------------------------------
+   Short color/border/pressed feedback on controls, nav, chips and selected
+   tabs. Color/opacity only: no transforms, no layout shifts, no will-change,
+   no hover lifts. Existing hover/active colors are unchanged; transitions
+   simply let them arrive together. */
+.bottom-nav a,
+.desktop-nav a,
+[data-slot="button"],
+[data-slot="tabs-trigger"],
+.express-menu-row,
+.character-chip,
+.vocab-row,
+.reader-view-controls button,
+[data-slot="select-trigger"],
+[data-slot="native-select"],
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="checkbox"],
+.lesson-map-link,
+.character-picker-option,
+summary {
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    color var(--motion-feedback) var(--motion-ease-out),
+    opacity var(--motion-feedback) var(--motion-ease-out);
+}
+
+/* Tabs: trigger feedback comes from the shared transition list above; the
+   mounted panel gets the same brief opacity feedback as native disclosures.
+   Radix force-mounts inactive panels with hidden content, so inactive
+   panels never animate. */
+[data-slot="tabs-content"][data-state="active"] {
+  animation: disclosure-in var(--motion-fast) var(--motion-ease-out);
+}
+@keyframes disclosure-in {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Native disclosures (<details>): brief opacity feedback on the opened
+   content, no height tween for long source material. Content is visible by
+   default; only content children after the summary fade in. */
+details[open] > *:not(summary) {
+  animation: disclosure-in var(--motion-fast) var(--motion-ease-out);
 }
 @media (min-width: 760px) {
   .app-header {
@@ -2060,6 +2461,10 @@ a.express-menu-row:focus-visible {
     font-size: 0.9rem;
     border-radius: 8px;
     color: var(--muted-foreground);
+    overflow-wrap: anywhere;
+  }
+  .desktop-nav svg {
+    flex: none;
   }
   .desktop-nav a:hover {
     background: var(--muted);
@@ -2090,7 +2495,12 @@ a.express-menu-row:focus-visible {
     width: min(500px, calc(100vw - 48px));
     transform: translateX(-50%);
     border-radius: 16px;
-    animation: none;
+    animation: sheet-in-desktop var(--motion-sheet-enter) var(--motion-ease-out) both;
+  }
+  .vocabulary-sheet[data-state="closed"] {
+    animation-name: sheet-out-desktop;
+    animation-duration: var(--motion-sheet-exit);
+    animation-timing-function: var(--motion-ease-in);
   }
   .lesson-section {
     padding: 32px;
@@ -2138,13 +2548,9 @@ a.express-menu-row:focus-visible {
   .reader .reader-tools {
     margin: 12px 0 16px;
   }
-  .reader-tools .toolbar {
-    margin: 0;
-  }
   .reader .lesson-section {
     padding: 24px 28px;
     margin-bottom: 16px;
-    scroll-margin-top: 80px;
   }
   .reader-section-heading {
     margin-bottom: 16px;
@@ -2257,7 +2663,7 @@ a.express-menu-row:focus-visible {
   .current-lesson {
     padding: 25px 22px;
   }
-  .reader-tools .toolbar {
+  .reader-tools.toolbar {
     gap: 7px;
   }
   .reader-tools label {
@@ -2271,6 +2677,20 @@ a.express-menu-row:focus-visible {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+    /* Also neutralize tw-animate-css enter/exit parameter hooks so its
+       Radix animations are fully inert, not just instant. */
+    --tw-enter-opacity: 1 !important;
+    --tw-enter-scale: 1 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-enter-blur: 0 !important;
+    --tw-exit-opacity: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-exit-rotate: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-exit-blur: 0 !important;
   }
 }
 

@@ -9,6 +9,7 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import type { ReactNode } from "react";
 import { CharacterPracticeLinks, WritingLegend } from "@/components/progress/StudyProgress";
 import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 
 type Props = {
   section: Section;
@@ -87,7 +88,7 @@ export function TextSection({ section, translations, learning }: Props) {
                 {hanzi && <SoundButton id={`lesson-line:${text(line.id) ?? `${section.id}:${index}`}`} hanzi={hanzi} />}
               </div>
               {text(line.pinyin) ? (
-                <div className="pinyin">{text(line.pinyin)}</div>
+                <div className="pinyin"><PinyinText>{text(line.pinyin)}</PinyinText></div>
               ) : null}
               {suppliedTranslation ? (
                 <div className="meaning">{suppliedTranslation}</div>

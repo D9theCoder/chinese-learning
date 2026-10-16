@@ -20,6 +20,7 @@ import { useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ssr: false,
   loading: () => (
@@ -192,17 +193,25 @@ export function WritingPage() {
         <h1>Practice a character</h1>
         <p>Watch its strokes. Then write it yourself.</p>
       </div>
-      {selected?.sourceWord ? (
-        <div className="pronunciation-heading practice-meta">
-        <p className="small muted">
-          Source word: <span lang="zh-Hans">{selected.sourceWord}</span>
-          {selected.printedPinyin ? (
-            <span className="pinyin"> · {selected.printedPinyin}</span>
+      {selected && <div className="writing-summary" aria-live="polite">
+        <div className="pronunciation-heading">
+          <span className="zh" lang="zh-Hans">{selected.character}</span>
+          <SoundButton id={`writing-character:${selected.character}`} hanzi={selected.character} />
+          {selected.sourceWord ? (
+            <>
+            <p className="small muted writing-source">
+              Source word: <span lang="zh-Hans">{selected.sourceWord}</span>
+              {selected.printedPinyin ? (
+                <span className="pinyin"> · <PinyinText>{selected.printedPinyin}</PinyinText></span>
+              ) : null}
+            </p>
+            <SoundButton id={`writing-word:${selected.sourceItemId ?? selected.sourceWord}`} hanzi={selected.sourceWord} />
+            </>
           ) : null}
-        </p>
-        <SoundButton id={`writing-word:${selected.sourceItemId ?? selected.sourceWord}`} hanzi={selected.sourceWord} />
         </div>
-      ) : null}
+        <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
+        <StudyActions id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
+      </div>}
       {choices.length ? (
         <div className="practice-nav">
           <Button
@@ -228,14 +237,6 @@ export function WritingPage() {
       ) : null}
       <PronunciationNotice />
       {writing.error || study.error ? <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert> : null}
-      {selected && <div className="writing-summary" aria-live="polite">
-        <div className="pronunciation-heading">
-          <span className="zh" lang="zh-Hans">{selected.character}</span>
-          <SoundButton id={`writing-character:${selected.character}`} hanzi={selected.character} />
-        </div>
-        <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
-        <StudyActions id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
-      </div>}
       {message ? (
         <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
           {message}

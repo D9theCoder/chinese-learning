@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   object,
   text,
@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { SoundButton } from "@/components/express/Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingCue, WritingLegend } from "@/components/progress/StudyProgress";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
@@ -69,11 +70,50 @@ function VocabularyRows({
   const [openId, setOpenId] = useState<string | null>(null);
   const controlled = onSelectedChange !== undefined;
   const activeId = controlled ? (selectedId ?? null) : openId;
-  const selected = activeId ? (entries.find((entry) => String(entry.id) === activeId) ?? null) : null;
+  const activeEntry = activeId ? (entries.find((entry) => String(entry.id) === activeId) ?? null) : null;
+  // URL/selection state closes immediately; rendered content lives until Radix
+  // finishes its presence phase, including when motion is disabled.
+  const [selected, retainEntry] = useState(activeEntry);
+  if (activeEntry && activeEntry !== selected) retainEntry(activeEntry);
   function setSelected(entry: SourceObject | null) {
     const id = entry?.id === undefined ? null : String(entry.id);
     if (controlled) onSelectedChange(id);
     else setOpenId(id);
+  }
+  // Radix's dialog attaches its document Escape listener in a mount effect
+  // after the open commit. An Escape pressed between the row click and that
+  // commit is lost and the sheet wedges open. This guard covers only that
+  // window: it closes on the first Escape until the committed `open` state
+  // takes over (checked on every render).
+  const pendingOpen = useRef(false);
+  const guardRef = useRef<((event: KeyboardEvent) => void) | null>(null);
+  useEffect(() => {
+    if (activeEntry) return;
+    pendingOpen.current = false;
+    if (guardRef.current) {
+      document.removeEventListener("keydown", guardRef.current, true);
+      guardRef.current = null;
+    }
+  }, [activeEntry]);
+  useEffect(() => () => {
+    if (guardRef.current) document.removeEventListener("keydown", guardRef.current, true);
+  }, []);
+  function guardPendingEscape(event: KeyboardEvent) {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    if (!pendingOpen.current) return;
+    pendingOpen.current = false;
+    event.preventDefault();
+    document.removeEventListener("keydown", guardPendingEscape, true);
+    guardRef.current = null;
+    setSelected(null);
+  }
+  function openSheet(entry: SourceObject) {
+    pendingOpen.current = true;
+    if (guardRef.current) document.removeEventListener("keydown", guardRef.current, true);
+    document.addEventListener("keydown", guardPendingEscape, true);
+    guardRef.current = guardPendingEscape;
+    setSelected(entry);
+    notify("");
   }
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -149,8 +189,7 @@ function VocabularyRows({
               }}
               onClick={(event) => {
                 trigger.current = event.currentTarget;
-                setSelected(entry);
-                notify("");
+                openSheet(entry);
               }}
               aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
             >
@@ -158,7 +197,7 @@ function VocabularyRows({
                 {text(entry.hanzi) ?? "Word not supplied"}
               </span>
               {text(entry.pinyin) ? (
-                <span className="pinyin">{text(entry.pinyin)}</span>
+                <span className="pinyin"><PinyinText>{text(entry.pinyin)}</PinyinText></span>
               ) : (
                 <span className="small muted">Pinyin not supplied</span>
               )}
@@ -186,9 +225,15 @@ function VocabularyRows({
         })}
       </div>
       <Sheet
-        open={selected !== null}
+        open={activeEntry !== null}
         onOpenChange={(open) => {
           if (!open) setSelected(null);
+        }}
+        onEscapeKeyDown={() => {
+          // The sheet's Escape bridge covers the mount window that Radix's own
+          // DismissableLayer listener misses, so Escape during the entrance
+          // animation still closes the sheet.
+          setSelected(null);
         }}
       >
         <SheetContent
@@ -197,6 +242,8 @@ function VocabularyRows({
           showCloseButton={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
+            if (activeEntry) return;
+            retainEntry(null);
             trigger.current?.focus();
           }}
         >
@@ -205,30 +252,35 @@ function VocabularyRows({
               <Icon name="close" />
             </Button>
           </SheetClose>
-          <SheetTitle className="sheet-title" lang="zh-Hans">
-            {text(selected?.hanzi) ?? "Vocabulary"}
-          </SheetTitle>
-          {pronunciation && text(selected?.hanzi) && <SoundButton id={`vocabulary-sheet:${selected?.id}`} hanzi={String(selected?.hanzi)} />}
-          <SheetDescription className="pinyin">
-            {text(selected?.pinyin) ?? "Printed pinyin not supplied"}
-          </SheetDescription>
+          <div className="sheet-head">
+            <SheetTitle className="sheet-title" lang="zh-Hans">
+              {text(selected?.hanzi) ?? "Vocabulary"}
+            </SheetTitle>
+            <SheetDescription className="pinyin sheet-pinyin">
+              {text(selected?.pinyin) ? <PinyinText>{text(selected?.pinyin)}</PinyinText> : "Printed pinyin not supplied"}
+            </SheetDescription>
+            {pronunciation && text(selected?.hanzi) && <SoundButton id={`vocabulary-sheet:${selected?.id}`} hanzi={String(selected?.hanzi)} />}
+          </div>
           <p className="meaning">
             {text(object(selected?.definitions).en) ??
               "Meaning not supplied in the source."}
           </p>
-          {selectedMeasureWords.length ? (
-            <p className="meaning">
-              Measure words: <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
-            </p>
-          ) : null}
-          {strings(selected?.part_of_speech).length ? (
-            <p className="small muted">
+          {selectedMeasureWords.length || strings(selected?.part_of_speech).length ? (
+            <p className="small muted vocab-meta">
+              {selectedMeasureWords.length ? (
+                <>Measure words: <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span></>
+              ) : null}
+              {selectedMeasureWords.length && strings(selected?.part_of_speech).length ? " · " : null}
               {strings(selected?.part_of_speech).join(", ")}
             </p>
           ) : null}
-          <h3>Practice one character</h3>
-          <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
-          <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} returnTo={returnTo} />
+          <div className="sheet-practice">
+            <h3>Practice one character</h3>
+            <div className="sheet-practice-row">
+              <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
+              <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} returnTo={returnTo} />
+            </div>
+          </div>
           {text(selected?.id) ? (
             <Button variant="secondary" onClick={enroll}>
               Add to vocabulary review

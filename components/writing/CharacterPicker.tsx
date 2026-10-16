@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { Bookmark, Check, ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
@@ -12,6 +12,140 @@ import { filterCharacterChoices, type CharacterChoice } from "@/lib/writing/char
 import type { WritingProgress } from "@/lib/progress/writing";
 import type { StudyMarks } from "@/lib/progress/study-marks";
 import { writingLabels, WritingLegend } from "@/components/progress/StudyProgress";
+
+type CharacterGridHandle = { focusOption: (index: number) => void };
+
+/** Window whole four-character rows; keyboard indices still cover every match. */
+function CharacterGrid({ choices, selected, progress, marks, id, onChoose, ref }: {
+  choices: CharacterChoice[];
+  selected: string | null;
+  progress: WritingProgress;
+  marks: StudyMarks;
+  id: string;
+  onChoose: (choice: CharacterChoice) => void;
+  ref: Ref<CharacterGridHandle>;
+}) {
+  const grid = useRef<HTMLDivElement>(null);
+  const rowSizer = useRef<HTMLDivElement>(null);
+  const options = useRef(new Map<number, HTMLButtonElement>());
+  const pendingFocus = useRef<number | null>(null);
+  const positioned = useRef(false);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [scrollTop, setScrollTop] = useState(0);
+  const [geometry, setGeometry] = useState(() => ({ rowHeight: 52, gap: 8, height: 260, measured: false }));
+  const stride = geometry.rowHeight + geometry.gap;
+  const rowCount = Math.ceil(choices.length / 4);
+  const firstRow = Math.max(0, Math.min(rowCount - 1, Math.floor(scrollTop / stride) - 2));
+  const lastRow = Math.min(rowCount, Math.ceil((scrollTop + geometry.height) / stride) + 2);
+  const focusedIndex = choices.findIndex((choice) => choice.character === focused);
+  const selectedIndex = choices.findIndex((choice) => choice.character === selected);
+  const tabIndex = focusedIndex >= 0 ? focusedIndex
+    : selectedIndex >= firstRow * 4 && selectedIndex < lastRow * 4 ? selectedIndex
+    : Math.min(choices.length - 1, Math.ceil(scrollTop / stride) * 4);
+  const rows = Array.from({ length: lastRow - firstRow }, (_, index) => firstRow + index);
+  // Keep the focused row mounted during pointer scrolling. Stable row keys also
+  // preserve focus when that row moves into or out of the visible window.
+  if (focusedIndex >= 0) {
+    const row = Math.floor(focusedIndex / 4);
+    if (row < firstRow) rows.unshift(row);
+    else if (row >= lastRow) rows.push(row);
+  }
+
+  useLayoutEffect(() => {
+    const node = grid.current;
+    const sizer = rowSizer.current;
+    if (!node || !sizer) return;
+    const measure = () => {
+      const rowHeight = sizer.getBoundingClientRect().height;
+      const height = node.clientHeight;
+      const gap = parseFloat(getComputedStyle(node).getPropertyValue("--character-picker-row-gap"));
+      setGeometry((previous) => previous.measured && previous.rowHeight === rowHeight && previous.height === height && previous.gap === gap
+        ? previous : { rowHeight, gap, height, measured: true });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    observer.observe(sizer);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    if (!geometry.measured || positioned.current || !grid.current) return;
+    positioned.current = true;
+    grid.current.scrollTop = Math.max(0, Math.floor(selectedIndex / 4) * stride);
+    setScrollTop(grid.current.scrollTop);
+  }, [geometry.measured, selectedIndex, stride]);
+  useLayoutEffect(() => {
+    if (pendingFocus.current === null) return;
+    const node = options.current.get(pendingFocus.current);
+    if (node) {
+      pendingFocus.current = null;
+      node.focus({ preventScroll: true });
+    }
+  });
+
+  function focusOption(index: number) {
+    const node = grid.current;
+    const target = Math.min(choices.length - 1, Math.max(0, index));
+    if (!node || !choices[target]) return;
+    const top = Math.floor(target / 4) * stride;
+    const bottom = top + geometry.rowHeight;
+    if (top < node.scrollTop) node.scrollTop = top;
+    else if (bottom > node.scrollTop + node.clientHeight - 12) {
+      node.scrollTop = bottom - node.clientHeight + 12;
+    }
+    pendingFocus.current = target;
+    setScrollTop(node.scrollTop);
+    const option = options.current.get(target);
+    if (option) {
+      pendingFocus.current = null;
+      option.focus({ preventScroll: true });
+    }
+  }
+  useImperativeHandle(ref, () => ({ focusOption }));
+
+  function navigate(event: KeyboardEvent<HTMLDivElement>) {
+    const next = {
+      ArrowRight: focusedIndex + 1,
+      ArrowLeft: focusedIndex - 1,
+      ArrowDown: focusedIndex + 4,
+      ArrowUp: focusedIndex - 4,
+      Home: 0,
+      End: choices.length - 1,
+    }[event.key];
+    if (next !== undefined) { event.preventDefault(); focusOption(next); }
+  }
+
+  return (
+    <div ref={grid} id={`${id}-results`} className="character-picker-grid" role="listbox" aria-label="Source characters"
+      onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} onKeyDown={navigate}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null); }}>
+      <div className="character-picker-window" style={{ height: Math.max(0, rowCount * stride - geometry.gap) }}>
+        <div ref={rowSizer} className="character-picker-row-sizer" aria-hidden="true" />
+        {rows.map((row) => (
+          <div key={row} className="character-picker-row" style={{ transform: `translateY(${row * stride}px)` }}>
+            {choices.slice(row * 4, row * 4 + 4).map((choice, offset) => {
+              const index = row * 4 + offset;
+              return <Button key={choice.character}
+                ref={(node) => { if (node) options.current.set(index, node); else options.current.delete(index); }}
+                role="option" aria-selected={selected === choice.character} aria-label={choice.character}
+                aria-posinset={index + 1} aria-setsize={choices.length} aria-describedby={`${id}-${choice.character}-status`}
+                tabIndex={index === tabIndex ? 0 : -1} variant="outline"
+                className={`character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
+                data-state={progress[choice.character] ?? "neutral"} onFocus={() => setFocused(choice.character)}
+                onClick={() => onChoose(choice)}
+                title={[choice.sourceWord, choice.printedPinyin, choice.sources.find((source) => source.id === choice.sourceItemId)?.english].filter(Boolean).join(" · ")}>
+                <span lang="zh-Hans">{choice.character}</span>
+                <span id={`${id}-${choice.character}-status`} className="sr-only">{writingLabels[progress[choice.character] ?? "neutral"]}{marks[`character:${choice.character}`]?.flagged ? " · Flagged" : ""}</span>
+                {selected === choice.character ? <Check size={12} aria-hidden="true" /> : null}
+                {marks[`character:${choice.character}`]?.flagged && <Bookmark className="character-flag-icon" size={12} fill="currentColor" aria-hidden="true" />}
+              </Button>;
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function CharacterPicker({ choices, selected, onChoose, progress = {}, marks = {}, marksLoading = false, marksError = false }: {
   choices: CharacterChoice[];
@@ -26,42 +160,16 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
   const [query, setQuery] = useState("");
   const [lesson, setLesson] = useState<number | null>(null);
   const [flaggedOnly, setFlaggedOnly] = useState(false);
-  const [focused, setFocused] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
-  const options = useRef(new Map<string, HTMLButtonElement>());
+  const options = useRef<CharacterGridHandle>(null);
   const id = useId();
   const filtered = useMemo(() => filterCharacterChoices(choices, query, lesson).filter((choice) => !flaggedOnly || marks[`character:${choice.character}`]?.flagged), [choices, query, lesson, flaggedOnly, marks]);
-  const tabCharacter = filtered.find((choice) => choice.character === focused)?.character ??
-    filtered.find((choice) => choice.character === selected?.character)?.character ?? filtered[0]?.character;
-
-  function focusOption(index: number) {
-    const choice = filtered[index];
-    if (choice) {
-      options.current.get(choice.character)?.focus();
-      options.current.get(choice.character)?.scrollIntoView({ block: "nearest" });
-    }
-  }
-  function navigate(event: KeyboardEvent<HTMLDivElement>) {
-    const index = filtered.findIndex((choice) => choice.character === focused);
-    const next = {
-      ArrowRight: index + 1,
-      ArrowLeft: index - 1,
-      ArrowDown: index + 4,
-      ArrowUp: index - 4,
-      Home: 0,
-      End: filtered.length - 1,
-    }[event.key];
-    if (next !== undefined) {
-      event.preventDefault();
-      focusOption(Math.min(filtered.length - 1, Math.max(0, next)));
-    }
-  }
 
   return (
     <Field label="Choose a source character" htmlFor="writing-character">
       <Popover open={open} onOpenChange={(value) => {
         setOpen(value);
-        if (!value) { setQuery(""); setFocused(null); }
+        if (!value) setQuery("");
       }}>
         <PopoverTrigger asChild data-slot="button">
           <Button id="writing-character" variant="secondary" className="character-picker-trigger study-state" data-state={progress[selected?.character ?? ""] ?? "neutral"}>
@@ -80,7 +188,7 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
           <div className="character-picker-heading">
             <h2>Find a character</h2>
             <Button variant="ghost" size="icon" aria-label="Close character picker" onClick={() => {
-              setOpen(false); setQuery(""); setFocused(null);
+              setOpen(false); setQuery("");
             }}><X size={18} aria-hidden="true" /></Button>
           </div>
           <Field label="Search characters" htmlFor={`${id}-search`}>
@@ -94,11 +202,11 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
                 spellCheck={false}
                 maxLength={100}
                 value={query}
-                onChange={(event) => { setQuery(event.target.value); setFocused(null); }}
+                onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => {
                   if (!event.nativeEvent.isComposing && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
                     event.preventDefault();
-                    focusOption(event.key === "ArrowDown" ? 0 : filtered.length - 1);
+                    options.current?.focusOption(event.key === "ArrowDown" ? 0 : filtered.length - 1);
                   }
                 }}
                 aria-controls={`${id}-results`}
@@ -107,15 +215,14 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
             </InputGroup>
           </Field>
           <div className="character-picker-filter">
-            <CheckboxField checked={flaggedOnly} disabled={marksLoading || marksError} onCheckedChange={(checked) => { setFlaggedOnly(checked === true); setFocused(null); }}>Flagged only</CheckboxField>
+            <CheckboxField checked={flaggedOnly} disabled={marksLoading || marksError} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>
             <CheckboxField checked={lesson !== null} onCheckedChange={(checked) => {
               setLesson(checked === true ? 1 : null);
-              setFocused(null);
             }}>Filter by lesson</CheckboxField>
             {lesson !== null ? (
               <Field label="Lesson" htmlFor={`${id}-lesson`}>
                 <Select value={String(lesson)} onValueChange={(value) => {
-                  setLesson(Number(value)); setFocused(null);
+                  setLesson(Number(value));
                 }}>
                   <SelectTrigger id={`${id}-lesson`}><SelectValue /></SelectTrigger>
                   <SelectContent position="popper" align="start">
@@ -130,33 +237,9 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
           <p className="character-picker-count small muted" role="status">
             {flaggedOnly && (marksLoading || marksError) ? "Reading saved flags…" : <>{filtered.length} {filtered.length === 1 ? "character" : "characters"}{lesson !== null ? ` · Lesson ${lesson}` : " · All lessons"}</>}
           </p>
-          <div id={`${id}-results`} className="character-picker-grid" role="listbox" aria-label="Source characters" onKeyDown={navigate}>
-            {filtered.map((choice) => (
-              <Button
-                key={choice.character}
-                ref={(node) => {
-                  if (node) options.current.set(choice.character, node);
-                  else options.current.delete(choice.character);
-                }}
-                role="option"
-                aria-selected={selected?.character === choice.character}
-                aria-label={choice.character}
-                aria-describedby={`${id}-${choice.character}-status`}
-                tabIndex={choice.character === tabCharacter ? 0 : -1}
-                variant="outline"
-                className={`character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
-                data-state={progress[choice.character] ?? "neutral"}
-                onFocus={() => setFocused(choice.character)}
-                onClick={() => { onChoose(choice); setOpen(false); setQuery(""); setFocused(null); }}
-                title={[choice.sourceWord, choice.printedPinyin, choice.sources.find((source) => source.id === choice.sourceItemId)?.english].filter(Boolean).join(" · ")}
-              >
-                <span lang="zh-Hans">{choice.character}</span>
-                <span id={`${id}-${choice.character}-status`} className="sr-only">{writingLabels[progress[choice.character] ?? "neutral"]}{marks[`character:${choice.character}`]?.flagged ? " · Flagged" : ""}</span>
-                {selected?.character === choice.character ? <Check size={12} aria-hidden="true" /> : null}
-                {marks[`character:${choice.character}`]?.flagged && <Bookmark className="character-flag-icon" size={12} fill="currentColor" aria-hidden="true" />}
-              </Button>
-            ))}
-          </div>
+          <CharacterGrid key={`${lesson}:${flaggedOnly}:${query}`} ref={options} id={id} choices={filtered}
+            selected={selected?.character ?? null} progress={progress} marks={marks}
+            onChoose={(choice) => { onChoose(choice); setOpen(false); setQuery(""); }} />
           {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <p className="character-picker-empty">{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p> : null}
           {/* <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p> */}
           <WritingLegend />

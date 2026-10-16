@@ -19,25 +19,59 @@ describe("learner-facing source presentation", () => {
     expect(screen.getByText("Note zh")).toBeTruthy();
   });
 
+  /** Pinyin tone cues wrap marked graphemes in spans, splitting exact-text nodes. */
+  const pinyinText = (container: HTMLElement, value: string) =>
+    [...container.querySelectorAll(".pinyin")].some(
+      (node) => node.textContent === value,
+    );
+
   it("keeps printed pinyin in a paired topic independent of English visibility", () => {
-    render(<SourceContent value={{ topic_zh: "您好", topic_en: "Nín hǎo!" }} />);
-    expect(screen.getByText("Nín hǎo!").className).toBe("pinyin");
+    const { container } = render(<SourceContent value={{ topic_zh: "您好", topic_en: "Nín hǎo!" }} />);
+    expect(container.querySelector(".pinyin")?.className).toBe("pinyin");
+    expect(pinyinText(container, "Nín hǎo!")).toBe(true);
   });
 
   it("keeps structural fields intact when no paired title is present", () => {
-    render(<SourceContent value={{ hanzi: "学习", pinyin: "xuéxí" }} />);
+    const { container } = render(<SourceContent value={{ hanzi: "学习", pinyin: "xuéxí" }} />);
     expect(screen.getByText("Printed pinyin")).toBeTruthy();
-    expect(screen.getByText("xuéxí")).toBeTruthy();
+    expect(pinyinText(container, "xuéxí")).toBe(true);
   });
 
   it("retains original structure, nulls, nested examples and unknown fields", () => {
-    render(<SourceContent presentation="source" value={{ title_zh: "你好吗", title_en: null, pinyin: "Nǐ hǎo ma", examples: [{ hanzi: "你", pinyin: "nǐ" }, { hanzi: "好", pinyin: null }], appendix_note: { unfamiliar: "partial" } }} />);
+    const { container } = render(<SourceContent presentation="source" value={{ title_zh: "你好吗", title_en: null, pinyin: "Nǐ hǎo ma", examples: [{ hanzi: "你", pinyin: "nǐ" }, { hanzi: "好", pinyin: null }], appendix_note: { unfamiliar: "partial" } }} />);
     expect(screen.getByText("Title zh")).toBeTruthy();
     expect(screen.getByText("Title en")).toBeTruthy();
     expect(screen.getAllByText("Not supplied")).toHaveLength(2);
     expect(screen.getByRole("table")).toBeTruthy();
-    expect(screen.getByText("Nǐ hǎo ma").className).toContain("pinyin");
+    expect(container.querySelector(".pinyin")?.className).toContain("pinyin");
+    expect(pinyinText(container, "Nǐ hǎo ma")).toBe(true);
     expect(screen.getByText("partial")).toBeTruthy();
+  });
+
+  it("uses readable sentence categories only in learning presentation", () => {
+    const sentence = {
+      sentence_type: "comprehension_question",
+      hanzi: "面包多少钱一个？",
+      pinyin: "Miànbāo duōshao qián yí ge?",
+      source_note: "keep_this_literal",
+    };
+    const { container, rerender } = render(<SourceContent value={sentence} />);
+    expect(screen.getByText("Comprehension question")).toBeTruthy();
+    expect(screen.queryByText("comprehension_question")).toBeNull();
+    expect(screen.getByText(sentence.hanzi)).toBeTruthy();
+    expect(pinyinText(container, sentence.pinyin)).toBe(true);
+    expect(screen.getByText("keep_this_literal")).toBeTruthy();
+
+    rerender(<SourceContent presentation="source" value={sentence} />);
+    expect(screen.getByText("comprehension_question")).toBeTruthy();
+    expect(screen.queryByText("Comprehension question")).toBeNull();
+    expect(pinyinText(container, sentence.pinyin)).toBe(true);
+  });
+
+  it("keeps a future sentence category readable without rewriting other values", () => {
+    render(<SourceContent value={{ sentence_type: "role_play_prompt", source_note: "keep_this_literal" }} />);
+    expect(screen.getByText("Role play prompt")).toBeTruthy();
+    expect(screen.getByText("keep_this_literal")).toBeTruthy();
   });
 
   it("carries the lesson section and view through vocabulary practice", () => {
