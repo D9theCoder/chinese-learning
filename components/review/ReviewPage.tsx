@@ -7,9 +7,11 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CircleCheck } from "lucide-react";
 import { Rating } from "ts-fsrs";
 import { rateCard } from "@/lib/review/fsrs";
 import { summarizeReviewCards } from "@/lib/review/summary";
+import { PinyinText } from "@/components/ui/pinyin-text";
 
 const ratings = [
   { rating: Rating.Again, label: "Again", recall: "I could not recall it." },
@@ -94,7 +96,10 @@ export function ReviewPage() {
           <Skeleton className="large" />
         </div>
       ) : current ? (
-        <Card className="panel">
+        <Card
+          className="panel review-card"
+          data-state={revealed ? "revealed" : "front"}
+        >
           <span className="small muted">
             {summary?.due.length} cards due · {summary?.enrolled} enrolled ·{" "}
             {current.kind === "writing" ? "Writing" : "Recognition"}
@@ -103,11 +108,11 @@ export function ReviewPage() {
             {current.front}
           </div>
           {revealed ? (
-            <>
+            <div className="review-answer">
               <div className="review-back">
                 {back.length > 1 ? (
                   <>
-                    <div className="pinyin">{back[0]}</div>
+                    <div className="pinyin"><PinyinText>{back[0]}</PinyinText></div>
                     <div>{back.slice(1).join("\n")}</div>
                   </>
                 ) : (
@@ -146,13 +151,14 @@ export function ReviewPage() {
                     key={item.rating}
                     variant="secondary"
                     disabled={busy}
+                    data-rating={item.label.toLowerCase()}
                     onClick={() => void rate(item.rating)}
                   >
                     {item.label}
                   </Button>
                 ))}
               </div>
-            </>
+            </div>
           ) : (
             <Button className="button-block" onClick={() => setRevealed(true)}>
               {current.kind === "writing"
@@ -178,7 +184,10 @@ export function ReviewPage() {
         </Empty>
       ) : (
         <Empty className="study-empty">
-          <h2>All caught up</h2>
+          <h2 className="caught-up-heading">
+            <CircleCheck aria-hidden="true" className="caught-up-check" />
+            All caught up
+          </h2>
           <p>
             {nextDue !== null
               ? `Your next review opens ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(nextDue))}.`

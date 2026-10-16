@@ -7,6 +7,24 @@ import { PracticeSession } from "@/lib/writing/practice-model";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { Check, CircleCheck, RotateCcw } from "lucide-react";
+
+type FeedbackKind =
+  | "neutral"
+  | "correct"
+  | "retry"
+  | "complete-clean"
+  | "complete-retry"
+  | "saved"
+  | "error";
+
+const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof Check>> = {
+  correct: Check,
+  retry: RotateCcw,
+  "complete-clean": CircleCheck,
+  "complete-retry": CircleCheck,
+  saved: CircleCheck,
+};
 
 export default function StrokePractice({
   character,
@@ -25,9 +43,11 @@ export default function StrokePractice({
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
   const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
+  const [feedbackKind, setFeedbackKind] = useState<FeedbackKind>("neutral");
   const [failed, setFailed] = useState(false);
-  function setFeedback(value: string, error = false) {
+  function setFeedback(value: string, error = false, kind: FeedbackKind = "neutral") {
     setFailed(error);
+    setFeedbackKind(kind);
     setFeedbackText(value);
   }
   const [ready, setReady] = useState(false);
@@ -105,6 +125,7 @@ export default function StrokePractice({
               ? error.message
               : "Stroke data could not be loaded.",
             true,
+            "error",
           );
         }
       });
@@ -132,9 +153,11 @@ export default function StrokePractice({
         added
           ? "Added to your separate writing review."
           : "This character is already enrolled in writing review.",
+        false,
+        "saved",
       );
     } catch {
-      setFeedback("Writing review could not be saved. Check browser storage.", true);
+      setFeedback("Writing review could not be saved. Check browser storage.", true, "error");
     }
   }
   function practice() {
@@ -175,6 +198,8 @@ export default function StrokePractice({
           attempt.correct(stroke.strokeNum, mistakesBeforeResume + stroke.totalMistakes);
           setFeedback(
             `${attempt.completedStrokes} of ${data.total} strokes complete.`,
+            false,
+            "correct",
           );
         },
         onMistake: (stroke) => {
@@ -186,6 +211,8 @@ export default function StrokePractice({
             attempt.mistake(mistakes);
             setFeedback(
               `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
+              false,
+              "retry",
             );
           }
         },
@@ -205,6 +232,8 @@ export default function StrokePractice({
                 if (generation.current === activeGeneration)
                   setFeedback(
                     `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
+                    false,
+                    record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
                   );
               })
               .catch(() => {
@@ -212,6 +241,7 @@ export default function StrokePractice({
                   setFeedback(
                     "Character complete, but this device could not save the attempt. Check browser storage.",
                     true,
+                    "error",
                   );
               });
         },
@@ -223,6 +253,10 @@ export default function StrokePractice({
     };
     startQuiz();
   }
+  const Icon = FEEDBACK_ICONS[feedbackKind];
+  const icon = Icon ? (
+    <Icon aria-hidden="true" focusable="false" className="practice-feedback-icon" />
+  ) : null;
   return (
     <>
       <Button className="button-block" disabled={!ready} onClick={practice}>
@@ -238,9 +272,25 @@ export default function StrokePractice({
         <div className="writer-target" ref={target} />
       </div>
       {failed ? (
-        <Alert id="writing-feedback" variant="error" className="practice-feedback">{feedback}</Alert>
+        <Alert
+          id="writing-feedback"
+          variant="error"
+          className="practice-feedback"
+          data-feedback={feedbackKind}
+          role="alert"
+        >
+          {feedback}
+        </Alert>
       ) : (
-        <p id="writing-feedback" role="status" className="practice-feedback">{feedback}</p>
+        <p
+          id="writing-feedback"
+          role="status"
+          className="practice-feedback"
+          data-feedback={feedbackKind}
+        >
+          {icon}
+          {feedback}
+        </p>
       )}
       <div className="practice-controls">
         <Button

@@ -1,0 +1,211 @@
+{
+  "conditions": "Production Chromium; no concurrent acceptance workers; mobile4xCPU is emulation, not physical-device proof.",
+  "beforePicker": {
+    "containment": false,
+    "firstPaintMs": 138.5000000007451,
+    "p95Ms": 849.8999999999999,
+    "maxMs": 849.8999999999999,
+    "longTasks": [
+      839
+    ],
+    "frames": [
+      {
+        "t": 1283.7,
+        "opacity": 0.001,
+        "transform": "none"
+      },
+      {
+        "t": 2133.6,
+        "opacity": 0.001,
+        "transform": "none"
+      }
+    ],
+    "options": 442
+  },
+  "after": [
+    {
+      "cpuRate": 1,
+      "errors": [],
+      "sheet": {
+        "firstPaintMs": 50.29999999888241,
+        "frames": 22,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 16.80000000000001,
+        "over33ms": 0,
+        "longTasks": [],
+        "first": {
+          "t": 458.5,
+          "opacity": 0.001,
+          "animation": "sheet-in-desktop",
+          "transform": "matrix(1, 0, 0, 1, -250, 22)",
+          "x": 470,
+          "y": 363.125
+        },
+        "last": {
+          "t": 808.5,
+          "opacity": 1,
+          "animation": "sheet-in-desktop",
+          "transform": "matrix(1, 0, 0, 1, -250, 0)",
+          "x": 470,
+          "y": 341.125
+        },
+        "xDrift": 0
+      },
+      "review": {
+        "firstPaintMs": 38,
+        "frames": 22,
+        "p95Ms": 16.700000000000045,
+        "maxMs": 16.799999999999983,
+        "over33ms": 0,
+        "longTasks": [],
+        "first": {
+          "t": 97.5,
+          "opacity": 0.001,
+          "animation": "review-unfold",
+          "transform": "matrix3d(1, 0, 0, 0, 0, 0.990268, -0.139173, 0.000231955, 0, 0.139173, 0.990268, -0.00165045, 0, 0, 0, 1)",
+          "x": 325,
+          "y": 430.078125
+        },
+        "last": {
+          "t": 447.5,
+          "opacity": 1,
+          "animation": "review-unfold",
+          "transform": "none",
+          "x": 325,
+          "y": 430.078125
+        },
+        "xDrift": 0
+      },
+      "reduced": {
+        "animation": "none",
+        "transition": "0s",
+        "transform": "none"
+      },
+      "picker": {
+        "firstPaintMs": 26.000000000372523,
+        "frames": 20,
+        "p95Ms": 66.80000000000001,
+        "maxMs": 66.80000000000001,
+        "over33ms": 1,
+        "longTasks": [
+          52
+        ],
+        "first": {
+          "t": 156.6,
+          "opacity": 1,
+          "animation": "none",
+          "transform": "none",
+          "x": 391,
+          "y": 404
+        },
+        "last": {
+          "t": 523.3,
+          "opacity": 1,
+          "animation": "none",
+          "transform": "none",
+          "x": 391,
+          "y": 404
+        },
+        "xDrift": 0
+      },
+      "options": 442,
+      "pickerFocusRestored": true
+    },
+    {
+      "cpuRate": 4,
+      "errors": [],
+      "sheet": {
+        "firstPaintMs": 166.70000000000005,
+        "frames": 20,
+        "p95Ms": 150,
+        "maxMs": 150,
+        "over33ms": 1,
+        "longTasks": [
+          131
+        ],
+        "first": {
+          "t": 964.7,
+          "opacity": 0.001,
+          "animation": "sheet-in",
+          "transform": "matrix(1, 0, 0, 1, 0, 22)",
+          "x": 0,
+          "y": 393.125
+        },
+        "last": {
+          "t": 1414.6,
+          "opacity": 1,
+          "animation": "sheet-in",
+          "transform": "none",
+          "x": 0,
+          "y": 371.125
+        },
+        "xDrift": 0
+      },
+      "review": {
+        "firstPaintMs": 35.10000000074507,
+        "frames": 23,
+        "p95Ms": 16.700000000000045,
+        "maxMs": 16.700000000000045,
+        "over33ms": 0,
+        "longTasks": [],
+        "first": {
+          "t": 279.8,
+          "opacity": 0.001,
+          "animation": "review-unfold",
+          "transform": "matrix3d(1, 0, 0, 0, 0, 0.990268, -0.139173, 0.000231955, 0, 0.139173, 0.990268, -0.00165045, 0, 0, 0, 1)",
+          "x": 42,
+          "y": 344.890625
+        },
+        "last": {
+          "t": 646.5,
+          "opacity": 1,
+          "animation": "review-unfold",
+          "transform": "none",
+          "x": 42,
+          "y": 344.890625
+        },
+        "xDrift": 0
+      },
+      "reduced": {
+        "animation": "none",
+        "transition": "0s",
+        "transform": "none"
+      },
+      "picker": {
+        "firstPaintMs": 31.299999999627516,
+        "frames": 20,
+        "p95Ms": 449.89999999999986,
+        "maxMs": 449.89999999999986,
+        "over33ms": 2,
+        "longTasks": [
+          266,
+          199
+        ],
+        "first": {
+          "t": 620.2,
+          "opacity": 1,
+          "animation": "none",
+          "transform": "none",
+          "x": 12,
+          "y": 345
+        },
+        "last": {
+          "t": 1403.5,
+          "opacity": 1,
+          "animation": "none",
+          "transform": "none",
+          "x": 12,
+          "y": 345
+        },
+        "xDrift": 0
+      },
+      "options": 442,
+      "pickerFocusRestored": true
+    }
+  ],
+  "rapidSheet": {
+    "focusRestored": true,
+    "overlays": 0,
+    "pointer": "auto"
+  }
+}

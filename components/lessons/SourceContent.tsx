@@ -2,6 +2,7 @@ import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/express/Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
 
 function canPronounce(value: string, field?: string) {
@@ -38,6 +39,13 @@ const labels: Record<string, string> = {
   topic_zh: "Topic",
   topic_en: "Topic",
   english: "Meaning",
+};
+const sentenceTypeLabels: Record<string, string> = {
+  classroom_expression: "Classroom expression",
+  comprehension_question: "Comprehension question",
+  grammar_example: "Grammar example",
+  text_dialogue: "Dialogue text",
+  text_passage: "Reading passage",
 };
 function label(key: string) {
   return (
@@ -77,10 +85,15 @@ export function SourceContent({
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
     if (sample) return <PhoneticPronunciation printed={value} sample={sample} />;
     const translation = suppressTranslation ? undefined : translations?.[value];
+    const displayValue = presentation === "learning" && field === "sentence_type"
+      ? sentenceTypeLabels[value] ?? value.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase())
+      : value;
     const content = <span
       lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
       className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
-    >{value}</span>;
+    >
+      {field?.includes("pinyin") ? <PinyinText>{value}</PinyinText> : displayValue}
+    </span>;
     return (
       <>
         {pronunciation && canPronounce(value, field)
@@ -236,7 +249,7 @@ export function SourceContent({
               <SourcePronunciation hanzi={pairTitle} />
             </div>
           ) : <h3 lang="zh-Hans">{pairTitle}</h3>}
-          {pairEnglish ? <p className={/[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"}>{pairEnglish}</p> : null}
+          {pairEnglish ? <p className={/[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"}><PinyinText>{pairEnglish}</PinyinText></p> : null}
         </div>
         {rest.map(([key, entry]) => (
           <div

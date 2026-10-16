@@ -6,12 +6,21 @@ colors:
   primary-hover: "#1d555b"
   primary-foreground: "#ffffff"
   accent: "#b9e6d5"
-  background: "#edf5f3"
-  foreground: "#243c3d"
+  background: "#f5f5f2"
+  foreground: "#293b3d"
   surface: "#ffffff"
-  muted: "#e0eeea"
-  muted-foreground: "#516865"
-  border: "#c7d9d3"
+  muted: "#e9edeb"
+  muted-foreground: "#556467"
+  border: "#c6cecb"
+  pinyin-ink: "#62517d"
+  tone-1: "#9a3546"
+  tone-2: "#315e91"
+  tone-3: "#726018"
+  tone-4: "#754b8b"
+  info-background: "#e3ecf8"
+  info-text: "#274a7c"
+  control-border: "#7d8b87"
+  scrollbar-thumb: "#a6aeab"
   focus: "#326fe4"
   destructive: "#a72d33"
   danger-background: "#fff0ef"
@@ -21,12 +30,12 @@ colors:
   success-background: "#e1f2e6"
   success-text: "#235639"
   character-selected-border: "#629d87"
-  vocabulary-hover: "#f1f7f5"
-  vocabulary-border: "#dde7e2"
-  writing-border: "#9ebdb2"
-  writing-guide: "#d4e5dd"
+  vocabulary-hover: "#eff1f0"
+  vocabulary-border: "#d9dcda"
+  writing-border: "#7d8b87"
+  writing-guide: "#dcdedc"
   writing-ink: "#17656a"
-  writing-outline: "#d4e4dc"
+  writing-outline: "#d2d4d2"
   writing-highlight: "#397e66"
   sheet-overlay: "#092e3670"
 typography:
@@ -163,21 +172,21 @@ components:
 
 **Creative North Star: "Bilingual exhibition labels"**
 
-The interface frames Chinese study like clear exhibition labels: generous Hanzi, nearby original printed pinyin, restrained English controls, and enough open space to read each source record. A deep teal shell establishes identity while cool white study surfaces keep attention on the material.
+The interface frames Chinese study like clear exhibition labels: generous Hanzi, nearby original printed pinyin, restrained English controls, and enough open space to read each source record. A deep teal shell establishes identity while warm neutral study surfaces keep attention on the material.
 
 The system supports brief personal sessions on a phone. Buttons, lists, and navigation use familiar forms; mint identifies selection. Reading, vocabulary exploration, and one-character writing share the same typography and color vocabulary. The selected direction gives the current study task one clear primary action and uses explicit text for availability and partial content.
 
 **Key Characteristics:**
 
 - Generous Chinese with aligned, source-supplied pinyin.
-- Deep teal identity, cool white study surfaces, and mint selection.
+- Deep teal identity, warm neutral study surfaces, and mint selection.
 - English controls with visible source and availability labels.
 - Flat panels, compact lesson rows, and touch-sized actions.
 - Brief state changes that respect reduced motion.
 
 ## Colors
 
-The palette combines quiet green neutrals with a deep teal anchor. The frontmatter preserves the implementation's hex values; synthesized tonal ramps in the sidecar are preview aids, not additional application tokens.
+The palette combines quiet neutral greys with a deep teal anchor. The frontmatter preserves the implementation's hex values; synthesized tonal ramps in the sidecar are preview aids, not additional application tokens. The theme supports light mode only; no dark palette is offered and no dark-mode guarantee is claimed.
 
 ### Primary
 
@@ -188,14 +197,26 @@ The palette combines quiet green neutrals with a deep teal anchor. The frontmatt
 
 ### Neutral
 
-- **Cool Study Ground** (`background`): the page canvas and sticky reader tools.
+- **Study Ground** (`background`): the page canvas and sticky reader tools.
 - **White Reading Surface** (`surface`): panels, source sections, fields, writing canvas, and vocabulary sheet. `primary-foreground` shares this white for text on teal.
-- **Dark Reading Ink** (`foreground`): body text and Chinese content.
-- **Soft Green** (`muted`): notices, status tags, and secondary or ghost hover.
-- **Quiet Green Ink** (`muted-foreground`): pinyin, supporting text, source metadata, and inactive navigation.
-- **Green Divider** (`border`): field outlines, row boundaries, and section actions. Vocabulary rows retain their slightly lighter `vocabulary-border` and `vocabulary-hover` treatment.
+- **Reading Ink** (`foreground`): body text and Chinese content.
+- **Soft Grey** (`muted`): notices, status tags, and secondary or ghost hover.
+- **Quiet Grey Ink** (`muted-foreground`): supporting text, source metadata, and inactive navigation.
+- **Quiet Divider** (`border`): field-adjacent row boundaries, separators, and section actions. Vocabulary rows retain their slightly lighter `vocabulary-border` and `vocabulary-hover` treatment.
 
-Focus blue identifies keyboard focus. Warning gold and destructive red appear with text describing the state. The warning, error, writing-guide, writing-outline, writing-highlight, selected-chip border, and translucent sheet-overlay tokens retain their specialized source roles.
+### Text roles
+
+- **Pinyin Ink** (`pinyin-ink`): printed pinyin throughout the interface, separate from supporting-text ink. The shared `PinyinText` primitive in `components/ui/pinyin-text.tsx` adds tone cues only to already-marked graphemes, including recorded syllable examples.
+- **Tone colors** (`tone-1`..`tone-4`): first through fourth tone marks in printed pinyin. Unmarked text retains its inherited ink. Original tone marks, ü, whitespace, punctuation, and Unicode normalization remain unchanged; colors never infer a Hanzi-to-pinyin alignment. All four colors meet (4.5:1) on white surfaces, the study ground, and mint selection.
+
+### Semantic
+
+- **Informational Blue** (`info-background` / `info-text`): informational notices and study status messages that describe state without marking success. Text on this background meets (7:1).
+- **Success Green** (`success-background` / `success-text`): completed study states and success confirmations.
+- **Warning Gold** (`warning-background` / `warning-text`): partial material, practiced-but-not-mastered states, and availability warnings.
+- **Error Red** (`destructive`, `danger-background`, `error-text`): errors, failures, and flagged items.
+
+**Control boundaries.** `control-border` meets (3:1) against white surfaces and the study ground and is reserved for boundaries that must stay perceivable: text inputs, textareas, selects, checkboxes, outlined buttons, and the character-picker search group. Row boundaries, table cells, and other separators stay on the quieter `border`. Focus blue identifies keyboard focus. The warning, error, writing-guide, writing-outline, writing-highlight, selected-chip border, and translucent sheet-overlay tokens retain their specialized source roles. Scrollbars use a neutral `scrollbar-thumb` so page chrome does not compete with study content.
 
 **The Selection Rule.** Use mint for selection and deep teal for the task's primary action; retain text labels for status and availability.
 
@@ -203,7 +224,7 @@ Focus blue identifies keyboard focus. Warning gold and destructive red appear wi
 
 **Display and Body Font:** the system sans stack in frontmatter, with installed Chinese-capable fallbacks. No web font asset is loaded.
 
-**Character:** English headings are compact and firm; Chinese content is larger and lighter. Pinyin uses the same stack in quiet green ink, preserving tone marks and ü.
+**Character:** English headings are compact and firm; Chinese content is larger and lighter. Pinyin uses the same stack in its own pinyin ink, preserving tone marks and ü.
 
 ### Hierarchy
 
@@ -225,7 +246,7 @@ At (760px), navigation becomes a left rail of (205px) that stays available while
 
 Panels use (24px) internal padding and (26px) bottom spacing. Source sections use (28px 24px), becoming (32px) at tablet widths and (24px 18px) on narrow phones. At (1040px), chapter-reader sections use (24px 28px), a (16px) section gap, and tighter bilingual heading and footer spacing. Current-lesson panels use (28px), becoming (36px) on desktop and (25px 22px) on narrow phones. Numeric spacing keys in frontmatter name observed repeated CSS values; the code does not expose a spacing-variable scale.
 
-Vocabulary uses a three-column grid on phones: Hanzi, printed pinyin, and an arrow; the meaning occupies the first two columns below. At (1040px), chapter vocabulary uses four columns for Hanzi, pinyin, meaning, and action, with a (64px) minimum row height. Dialogue places the speaker in a narrow column beside the Hanzi/pinyin reading group on desktop and stacks it above the group on phones. Reader tools stick to the viewport top; desktop controls remove nested toolbar margins. The desktop chapter header groups the title, supplied pinyin, and English title beside lesson metadata and provenance. Source tables scroll within their own region. Source metadata and long content may wrap rather than forcing the page wider.
+Vocabulary uses a three-column grid on phones: Hanzi, printed pinyin, and an arrow; the meaning occupies the first two columns below. At (1040px), chapter vocabulary uses four columns for Hanzi, pinyin, meaning, and action, with a (64px) minimum row height. Dialogue places the speaker in a narrow column beside the Hanzi/pinyin reading group on desktop and stacks it above the group on phones. The reader combines Learning/Original source and available Pinyin/Meanings preferences in one wrapping sticky toolbar; device pronunciation remains immediately below, outside the sticky region. Section completion and flag actions share a row, with provenance tertiary. Source sections do not contain a redundant Card wrapper. The desktop chapter header keeps the title, supplied pinyin, and English title beside metadata and provenance. Source tables scroll within their own region; metadata and long content wrap rather than widening the page.
 
 Phonetic scalar arrays use semantic lists without discarding source values or nested drill groups. Desktop contrast groups form a three-column grid; tone rows and other primitive lists use compact aligned columns. Exercise number and prompt share a compact introduction, with supplied instructions and track references nearby. Narrow layouts retain a single reading flow. Other source section types keep their existing generic content presentation; canonical section order, source provenance, and study controls remain unchanged.
 
@@ -283,9 +304,17 @@ and app-authored English retain distinct, plainly visible attribution.
 
 ## Elevation & Depth
 
-There are no box shadows. Depth comes from white surfaces on the cool study ground, green borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), overlay (50), sheet (51), and the focus-revealed skip link (100).
+There are no box shadows. Depth comes from white surfaces on the neutral study ground, grey borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), overlay (50), sheet (51), and the focus-revealed skip link (100).
 
-The vocabulary sheet enters from below over (180ms) with `cubic-bezier(0.16, 1, 0.3, 1)` and (22px) travel on mobile. Desktop presentation has no entrance animation. Button color transitions last (150ms) with `ease`; writing stroke fade lasts (200ms). Reduced motion removes CSS animations and transitions, and sets writing stroke fade to zero.
+Shared motion uses fast (110ms), feedback (130ms), overlay (160ms), and reveal (180ms) tokens, with `cubic-bezier(0.16, 1, 0.3, 1)` for arrivals and a shorter ease-in exit. Vocabulary sheets use their own calmer pair: 240ms entrance and 180ms exit, with the backdrop fading on the same schedule so panel and overlay leave together. Newly mounted page content has a (140ms) opacity-only appearance; reading sections do not animate on scroll. Controls, navigation, tabs, and selected characters use color and border transitions rather than hover lifts. Vocabulary sheets enter with (22px) travel on phone and desktop; the desktop animation retains horizontal centering. Overlays, popovers, and disclosure content have brief opacity feedback without height tweening. Review's explicit answer reveal unfolds by (8deg) around its top over (180ms), keeping the Hanzi front stationary. Writing stroke fade remains (200ms); no CSS transform touches the drawing surface. Reduced motion removes CSS animations and transitions and sets writing stroke fade to zero; meaningful labels and status icons remain.
+
+The full-corpus character picker is the deliberate exception: it opens and
+closes without an entrance/exit animation. Its grid renders whole
+four-character rows in a window around the scroll position; every option
+stays reachable through search, keyboard navigation (`aria-setsize` covers
+the complete result), and assistive technology, while only the mounted rows
+pay layout and paint cost. Dense setup must not hide the picker behind a
+nearly transparent animation frame.
 
 **The Flat Surface Rule.** Separate reading surfaces with tone, spacing, and existing borders; retain the implementation's absence of shadows.
 
@@ -377,9 +406,9 @@ separate content and licensing requirements.
 
 ### Buttons
 
-Confident, readable controls use a minimum height of (44px), a (9px) icon gap, weight (600), size (0.9rem), and line height (1.4). Primary buttons use teal with white text. Secondary buttons use white with green borders; ghost buttons have transparent backgrounds. Destructive buttons use pale red with destructive text. Only primary, secondary, and ghost variants have explicit hover color changes; the destructive variant has no separate hover color in the source.
+Confident, readable controls use a minimum height of (44px), a (9px) icon gap, weight (600), size (0.9rem), and line height (1.4). Primary buttons use teal with white text. Secondary buttons use white with grey borders; ghost buttons have transparent backgrounds. Outlined buttons use the `control-border` so their boundary stays perceivable. Destructive buttons use pale red with destructive text. Only primary, secondary, and ghost variants have explicit hover color changes; the destructive variant has no separate hover color in the source.
 
-All interactive elements share a (3px) focus-blue outline offset by (4px). Disabled buttons retain their geometry with opacity (0.55). Current-lesson actions span their panel; writing places its full-width primary action before the canvas and secondary controls after feedback.
+All interactive elements share a (3px) focus-blue outline offset by (4px). Disabled buttons retain their geometry, usually at opacity (0.55); saved section status and disabled recall ratings retain full text contrast. Current-lesson actions span their panel; writing places its full-width primary action before the canvas and secondary controls after feedback.
 
 ### Chips
 
@@ -387,15 +416,19 @@ Character chips are direct one-character targets, with minimum width and height 
 
 ### Cards / Containers
 
-White, flat panels frame one study unit. Their shared surface radius and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a green border. Lesson catalog entries remain divider-separated rows rather than independent cards; their metadata explicitly labels `Extraction:`.
+White, flat panels frame one study unit. Their shared surface radius and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a quiet divider border. Lesson catalog entries remain divider-separated rows rather than independent cards; their metadata explicitly labels `Extraction:`.
 
 ### Inputs / Fields
 
-Inputs, selects, and textareas use white backgrounds, a (1px) green border, field corners, minimum height (44px), and (10px 12px) padding. Carets use teal. Labels stay visible above fields. Checkboxes are (20px) within touch-sized label rows. Feedback appears in nearby text or notices; no separate field-error border treatment is implemented.
+Inputs, selects, and textareas use white backgrounds, a (1px) `control-border` that meets (3:1), field corners, minimum height (44px), and (10px 12px) padding. Carets use teal. Labels stay visible above fields. Checkboxes are (20px) with the same `control-border` within touch-sized label rows. Feedback appears in nearby text or notices; no separate field-error border treatment is implemented.
 
 ### Navigation
 
-Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-green hover. The fixed mobile bar contains Home, Read, Express, Write, and Review. Its flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-grey hover. The fixed mobile bar contains Home, Read, Express, Write, and Review. Its flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+
+At enlarged text sizes, desktop labels may wrap within the fixed rail and their
+icons must not shrink. Vocabulary scope fieldsets shrink to the available
+reading column so their touch-sized tabs wrap instead of widening the document.
 
 Each document title identifies its task. Lesson, Express chapter, grammar-detail,
 and topic titles use the corresponding source or reviewed collection heading;
@@ -416,7 +449,7 @@ stop, at the existing shared stroke and control sizes.
 
 ### Vocabulary and Writing
 
-Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. The sheet keeps the large Chinese title and quiet pinyin together, offers individual character links, and exposes source details. Writing retains the source word and printed pinyin when resolved, then presents one character selector and the primary writing action. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
+Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. Its compact heading groups Hanzi, original pinyin, and independent pronunciation, leaving room for Close. Meaning follows, then combined source metadata, individual-character practice, explicit review enrollment, and provenance. Writing groups selected-character status with the resolved source word and printed pinyin before its previous/picker/next controls and primary practice action. Both character and source-word pronunciation remain independent controls. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
 
 Reading-list rows carry writing status as a compact cue inside the meaning cell: an icon with hidden text when neutral, icon plus text when finished, so lists stay dense and finished work stays distinguishable without color alone. The full badge remains in the sheet, the picker, and practice summaries, and the explanatory key is a labeled disclosure (inside Find and filter on Express word lists). Character-practice links carry a validated same-origin return destination, and writing shows a contextual Back action built from it; the source search keeps its submitted term, scopes, and selected entry in the URL so Back, reload, and the practice return restore the study context.
 
@@ -465,7 +498,7 @@ retain their original speed and are excluded from service-worker precaching.
 
 Success green (`success-background` / `success-text`) identifies studied reading
 sections and finished writing with no mistakes. Warning gold identifies finished
-writing with one or more mistakes. Soft green neutrals identify unfinished work.
+writing with one or more mistakes. Soft grey neutrals identify unfinished work.
 Review presents loading, storage failure, no enrollment, cards due, and caught-up
 as distinct states; caught-up names the next scheduled review, and enrollment
 guidance appears only when nothing is enrolled. The restore flow previews
@@ -475,6 +508,15 @@ preview for fresh confirmation.
 These status colors use explicit words and icons; mint continues to identify
 selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.
+
+Shared success, warning, and error notices pair their existing words with a
+decorative Lucide check or warning icon; routine information stays iconless.
+Handwriting's live feedback distinguishes a correct stroke, retry, clean saved
+completion, and saved completion with mistakes, using green/gold ink and a
+small icon without moving the canvas. Saved completion appears only after the
+existing device write succeeds. Review's caught-up state adds a quiet check;
+Again, Hard, Good, and Easy retain equal secondary-button emphasis and describe
+recall, not a correctness grade. Exercise saves remain explicitly ungraded.
 
 Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
 Flagged label. Lesson map tiles keep their studied background and check mark when flagged,
@@ -562,8 +604,8 @@ well as the stroke-data license.
   apply to the new learning entries. Do not require audio, color recognition,
   hover, or per-character pinyin alignment to understand a record.
 
-These product-specific compositions extend the existing shared primitives.
-The token frontmatter and component-preview sidecar remain unchanged.
+These product-specific compositions consume the shared primitives and current
+token frontmatter. The component-preview sidecar is an illustrative frame.
 [Express acceptance](docs/express-acceptance.md) records implementation evidence
 and device-pronunciation limits.
 

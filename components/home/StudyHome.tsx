@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Icon } from "@/components/layout/Icon";
+import { PinyinText } from "@/components/ui/pinyin-text";
 import { exploreWindow } from "@/lib/learning/explore";
 import { summarizeReviewCards } from "@/lib/review/summary";
 
@@ -48,7 +49,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           <span className="small muted">Lesson {current.lesson_number}</span>
           <h2 lang="zh-Hans">{current.title.zh}</h2>
           {current.title.pinyin ? (
-            <p className="pinyin">{current.title.pinyin}</p>
+            <p className="pinyin"><PinyinText>{current.title.pinyin}</PinyinText></p>
           ) : null}
           <p>{current.title.en}</p>
           <Button asChild className="button-block">

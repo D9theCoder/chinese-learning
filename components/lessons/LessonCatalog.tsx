@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 export function LessonCatalog({
   lessons,
 }: {
@@ -69,6 +70,11 @@ export function LessonCatalog({
               <div className="zh" lang="zh-Hans">
                 {lesson.title.zh}
               </div>
+              {lesson.title.pinyin ? (
+                <div className="pinyin">
+                  <PinyinText>{lesson.title.pinyin}</PinyinText>
+                </div>
+              ) : null}
               <div className="small">
                 {lesson.title.en ?? "English title not supplied"}
               </div>

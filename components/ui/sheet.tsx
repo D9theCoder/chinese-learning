@@ -1,18 +1,80 @@
 "use client"
 
 import * as React from "react"
+import { useEffect, useRef } from "react"
 import { cn } from "cn"
 import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
-function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+function Sheet({
+  onEscapeKeyDown,
+  open,
+  ...props
+}: React.ComponentProps<typeof SheetPrimitive.Root> & {
+  onEscapeKeyDown?: NonNullable<
+    React.ComponentProps<typeof SheetPrimitive.Content>["onEscapeKeyDown"]
+  >;
+}) {
+  const openRef = useRef(Boolean(open));
+  const onEscapeKeyDownRef = useRef(onEscapeKeyDown);
+  useEffect(() => {
+    openRef.current = Boolean(open);
+    onEscapeKeyDownRef.current = onEscapeKeyDown;
+  }, [open, onEscapeKeyDown, openRef, onEscapeKeyDownRef]);
+  return (
+    <SheetPrimitive.Root data-slot="sheet" open={open} {...props}>
+      <SheetEscapeBridge
+        openRef={openRef}
+        onEscapeKeyDownRef={onEscapeKeyDownRef}
+      />
+      {props.children}
+    </SheetPrimitive.Root>
+  );
+}
+
+/**
+ * The dialog's DismissableLayer attaches its document Escape listener in an
+ * effect after the content mounts, and `open` flips in a React commit — so an
+ * Escape pressed in the click→commit→mount window is lost and the dialog
+ * wedges open. This bridge keeps one capture-phase listener registered for the
+ * component's whole lifetime and checks the open state (via `openRef`, which
+ * the controlled `open` prop owner updates synchronously on selection) at
+ * keypress time, closing the same dismiss path Radix would.
+ */
+function SheetEscapeBridge({
+  openRef,
+  onEscapeKeyDownRef,
+}: {
+  openRef: { current: boolean };
+  onEscapeKeyDownRef: { current: NonNullable<
+    React.ComponentProps<typeof SheetPrimitive.Content>["onEscapeKeyDown"]
+  > | undefined };
+}) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (!openRef.current) return;
+      const onEscapeKeyDown = onEscapeKeyDownRef.current;
+      if (!onEscapeKeyDown) return;
+      const synthetic = new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      });
+      onEscapeKeyDown(synthetic);
+      if (!synthetic.defaultPrevented) return;
+      event.preventDefault();
+    };
+    document.addEventListener("keydown", handleKeyDown, true);
+    return () => document.removeEventListener("keydown", handleKeyDown, true);
+  }, [openRef, onEscapeKeyDownRef]);
+  return null;
 }
 
 function SheetTrigger({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
 function SheetClose({

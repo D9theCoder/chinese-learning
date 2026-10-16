@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { createDeviceSpeech, type SpeechState } from "@/lib/express/speech";
 import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/recorded-audio";
 import type { PhoneticSample } from "@/lib/phonetics/samples";
+import { PinyinText } from "@/components/ui/pinyin-text";
 
 const SpeechContext = createContext<{
   state: SpeechState;
@@ -46,7 +47,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
   const active = speech?.recording.active === id;
   const label = `${sample.pinyin} for ${sample.kind === "initials" ? "initial" : "final"} ${sample.token}`;
   return <span className="phonetic-sample">
-    <span className="phonetic-sample-copy"><span className="source-prose">{printed}</span><span className="small muted">Example: {sample.pinyin}</span></span>
+    <span className="phonetic-sample-copy"><span className="source-prose">{printed}</span><span className="small muted">Example: <PinyinText>{sample.pinyin}</PinyinText></span></span>
     <Button variant={active ? "default" : "ghost"} size="icon" className="express-sound"
       disabled={!speech} aria-pressed={active} aria-label={`${active ? "Stop" : "Play"} recorded example: ${label}`}
       onClick={() => speech?.playRecording(id, sample.src)}>

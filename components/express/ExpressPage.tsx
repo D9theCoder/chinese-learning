@@ -20,6 +20,7 @@ import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PronunciationNotice, PronunciationProvider, SoundButton } from "./Pronunciation";
+import { PinyinText } from "@/components/ui/pinyin-text";
 import { useScrollMemory } from "./use-scroll-memory";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
@@ -117,7 +118,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     </div>
     {overview.books.map((book) => <section key={book.id} className="express-book"><h2>{book.title}</h2><Card className="express-menu">
       {book.chapters.map((chapter) => <MenuRow key={chapter.lessonId} href={`/express/words/${book.id}/${chapter.lessonNumber}`}
-        title={`Chapter ${chapter.lessonNumber}`} description={<><span className="zh" lang="zh-Hans">{text(chapter.title.zh)}</span>{text(chapter.title.pinyin) && <span className="pinyin">{text(chapter.title.pinyin)}</span>}<span className="meaning">{text(chapter.title.en)}</span></>}
+        title={`Chapter ${chapter.lessonNumber}`} description={<><span className="zh" lang="zh-Hans">{text(chapter.title.zh)}</span>{text(chapter.title.pinyin) && <span className="pinyin"><PinyinText>{text(chapter.title.pinyin)}</PinyinText></span>}<span className="meaning">{text(chapter.title.en)}</span></>}
         detail={`${chapter.wordCount} words`} />)}
     </Card></section>)}
   </>;
@@ -204,7 +205,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
     : grammarDetail ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? "Grammar" } : { href: "/express/grammar", label: "All grammar" };
   const title = branch === "words" ? `Chapter ${path[2]}` : branch === "topics" ? topic?.title ?? "Topic material" : grammarDetail ? text(detail?.record.topic_zh) ?? "Grammar" : categoryLabels[category] ?? "Grammar";
   return <>
-    <PageHeading title={title} description={branch === "words" && chapter ? <><span lang="zh-Hans">{text(chapter.title.zh)}</span><span className="pinyin">{text(chapter.title.pinyin)}</span><span className="meaning">{text(chapter.title.en)}</span></> : detail ? <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}>{text(detail.record.topic_en)}</span> : topic?.description} back={back} />
+    <PageHeading title={title} description={branch === "words" && chapter ? <><span lang="zh-Hans">{text(chapter.title.zh)}</span><span className="pinyin"><PinyinText>{text(chapter.title.pinyin)}</PinyinText></span><span className="meaning">{text(chapter.title.en)}</span></> : detail ? <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}><PinyinText>{text(detail.record.topic_en)}</PinyinText></span> : topic?.description} back={back} />
     {!grammarDetail && <details className="express-tools">
       <summary>
         Find and filter
@@ -246,7 +247,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
           : branch === "words" ? <WordGroups entries={displayed} revision={current.revision} returnTo={currentRoute} />
           : branch === "grammar" ? <Card className="express-menu">{displayed.map((entry) => <div className="express-grammar-row" key={entry.locator.itemId}><MenuRow
             href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
-            title={text(entry.record.topic_zh) ?? "Grammar point"} description={<span className={/[\u0300\u0301\u0304\u030c]/u.test(String(entry.record.topic_en).normalize("NFD")) ? "pinyin" : "meaning"}>{text(entry.record.topic_en)}</span>} detail={`Chapter ${entry.locator.lessonNumber}`} />
+            title={text(entry.record.topic_zh) ?? "Grammar point"} description={<span className={isPrintedPinyin(text(entry.record.topic_en)) ? "pinyin" : "meaning"}><PinyinText>{text(entry.record.topic_en)}</PinyinText></span>} detail={`Chapter ${entry.locator.lessonNumber}`} />
             <StudyActions id={entry.locator.itemId} label={text(entry.record.topic_zh) ?? "grammar point"} mark={study.marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />
           </div>)}</Card>
           : <TopicEntries entries={displayed} revision={current.revision} returnTo={currentRoute} />}
@@ -277,8 +278,8 @@ function TopicEntries({ entries, revision, returnTo }: { entries: LearningEntry[
   return <div className="express-topic-entries">{entries.map((entry) => entry.locator.kind === "word"
     ? <Card className="express-word-list" key={entry.locator.itemId}><VocabularyList pronunciation progressSnapshot={{ writing, study }} entries={[{ ...entry.record, source: entry.source, verification: entry.verification }]} revision={revision} returnTo={returnTo} sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}} /></Card>
     : <Card className="express-sentence" key={entry.locator.itemId}>
-      {entry.context && entry.context.length > 0 && <div className="express-context"><span className="small muted">Previous source turn</span>{entry.context.map((context) => <div key={context.locator.itemId}><p lang="zh-Hans">{text(context.record.hanzi)}</p><p className="pinyin">{text(context.record.pinyin) ?? "Pinyin not supplied"}</p><p className="meaning">{context.english.text ?? "Meaning not supplied"}</p></div>)}</div>}
-      <div className="express-utterance"><div><p className="zh" lang="zh-Hans">{text(entry.record.hanzi)}</p><p className="pinyin">{text(entry.record.pinyin) ?? "Pinyin not supplied"}</p></div><SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} /></div>
+      {entry.context && entry.context.length > 0 && <div className="express-context"><span className="small muted">Previous source turn</span>{entry.context.map((context) => <div key={context.locator.itemId}><p lang="zh-Hans">{text(context.record.hanzi)}</p><p className="pinyin"><PinyinText>{text(context.record.pinyin) ?? "Pinyin not supplied"}</PinyinText></p><p className="meaning">{context.english.text ?? "Meaning not supplied"}</p></div>)}</div>}
+      <div className="express-utterance"><div><p className="zh" lang="zh-Hans">{text(entry.record.hanzi)}</p><p className="pinyin"><PinyinText>{text(entry.record.pinyin) ?? "Pinyin not supplied"}</PinyinText></p></div><SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} /></div>
       <p className="meaning">{entry.english.text ?? "Meaning not supplied"}</p>
       <StudyActions id={entry.locator.itemId} label={text(entry.record.hanzi) ?? "sentence"} mark={marks[entry.locator.itemId]} unavailable={study.isLoading || Boolean(study.error)} allowStudied />
       <details className="sentence-writing"><summary>Practice writing these characters</summary>
@@ -308,7 +309,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         <div className="express-utterance"><p className="zh" lang="zh-Hans">{text(example.hanzi)}</p>
           {speakable(String(example.hanzi)) && <SoundButton id={`grammar-example:${entry.locator.itemId}:${index}`} hanzi={String(example.hanzi)} />}
         </div>
-        <p className="pinyin">{text(example.pinyin) ?? "Pinyin not supplied"}</p>
+        <p className="pinyin"><PinyinText>{text(example.pinyin) ?? "Pinyin not supplied"}</PinyinText></p>
         <p className="meaning">{text(example.translation) ?? text(example.english) ?? entry.aids[String(example.hanzi)] ?? "Meaning not supplied"}</p>
         <SourceContent context={`${text(entry.record.topic_zh) ?? "Grammar point"} · Example ${index + 1}`} value={Object.fromEntries(Object.entries(example).filter(([key]) => !["id", "hanzi", "pinyin", "translation", "english"].includes(key)))} translations={entry.aids} />
       </div>) : <SourceContent context={text(entry.record.topic_zh) ?? "Grammar point"} value={examples} field="examples" translations={entry.aids} />}
