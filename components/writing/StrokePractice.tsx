@@ -82,6 +82,8 @@ export default function StrokePractice({
         };
         const colors = getComputedStyle(document.documentElement);
         instance = module.default.create(node, character, {
+          strokeAnimationSpeed: 1,
+          delayBetweenStrokes: 450,
           width: size,
           height: size,
           padding: 24,
