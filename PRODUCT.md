@@ -228,6 +228,41 @@ The original planning request authorized the written brief. The 2026-10-15
 implementation request also authorized feature code and the proposed five-slot
 navigation. Corpus corrections, deployment, and commits remain separate work.
 
+## Connected study workflow
+
+Owner-authorized on 2026-10-17. Home resumes recent Lessons, Express material
+or collection practice, Writing, and Review activity with its source reference
+and saved position. The textbook continuation remains alongside other activity.
+The five primary navigation destinations remain unchanged.
+
+Express collections offer optional source-ordered recall sessions of up to 5,
+8, or 10 entries. Supporting text is revealed explicitly; self-rated answers,
+reveal state, and canonical references survive reload. Practice results do not
+mark lessons studied, change handwriting status, or enroll review automatically.
+Changed corpus or curation revisions require an explicit new session.
+
+Review offers bounded sessions of at most ten cards, recognition/writing filters,
+a searchable card browser, pause/resume with existing schedules, confirmed removal,
+and atomic latest-rating undo. Guided writing retains the visible character;
+Recall writing conceals the character and outline until requested and uses only
+sufficient matching source-word meanings and printed whole-word pinyin. Stroke
+feedback and learner recall ratings remain independent.
+
+Home and Express link to one Flagged material library across words, grammar,
+sentences, sections, and writing characters. It resolves all saved flags without
+collection-pagination limits; unavailable references retain their flags.
+
+Settings reports the last export initiated on this browser and how many study
+records were created or updated since it. After ten changed records and seven
+days without an export, Home may offer a reminder that can be dismissed for a
+week. Download initiation is not proof that a backup file was kept. Device export
+history is local to the browser and excluded from transferable learner backups.
+
+IndexedDB version 5 adds the new stores without replacing earlier learner data.
+Backups accept optional new records and review metadata while retaining support
+for older exports. The design and implementation contract is documented in
+[Connected study plan](docs/connected-study-plan.md).
+
 ## Product Principles
 
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks

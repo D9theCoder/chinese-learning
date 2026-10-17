@@ -15,6 +15,7 @@ export type ExerciseAttempt = {
   exerciseId: string;
   answer: string;
   createdAt: string;
+  updatedAt?: string;
   completed: boolean;
   grading: "ungraded";
 };
@@ -41,6 +42,8 @@ export type ReviewCard = {
   card: Card;
   due: number;
   algorithmVersion: string;
+  suspended?: boolean;
+  updatedAt?: string;
 };
 export type ReviewHistory = {
   id: string;
@@ -49,6 +52,8 @@ export type ReviewHistory = {
   reviewedAt: string;
   log: ReviewLog;
   algorithmVersion: string;
+  previousCard?: ReviewCard;
+  nextCard?: ReviewCard;
 };
 export type Preference = { id: string; value: string | boolean | number };
 export type StudyMark = {
@@ -56,6 +61,36 @@ export type StudyMark = {
   studied: boolean;
   flagged: boolean;
   updatedAt: string;
+};
+
+export type StudyDestination = {
+  id: "lesson" | "express" | "writing" | "review";
+  href: string;
+  label: string;
+  itemId?: string;
+  position: number;
+  updatedAt: string;
+};
+export type CollectionPractice = {
+  id: string;
+  entryIds: string[];
+  revision: string;
+  expressRevision: string;
+  answers: ("again" | "recalled")[];
+  revealed: boolean;
+  updatedAt: string;
+};
+export type ReviewSession = {
+  id: "current";
+  cardIds: string[];
+  completedIds: string[];
+  kind: "all" | "recognition" | "writing";
+  updatedAt: string;
+};
+export type DeviceState = {
+  id: "backup";
+  lastExportAt?: string;
+  dismissedUntil?: string;
 };
 
 export class LearningDatabase extends Dexie {
@@ -66,6 +101,10 @@ export class LearningDatabase extends Dexie {
   reviewLogs!: EntityTable<ReviewHistory, "id">;
   preferences!: EntityTable<Preference, "id">;
   studyMarks!: EntityTable<StudyMark, "id">;
+  studyDestinations!: EntityTable<StudyDestination, "id">;
+  collectionPractice!: EntityTable<CollectionPractice, "id">;
+  reviewSessions!: EntityTable<ReviewSession, "id">;
+  deviceState!: EntityTable<DeviceState, "id">;
 
   constructor(name = "chinese-learning-v1") {
     super(name);
@@ -102,6 +141,12 @@ export class LearningDatabase extends Dexie {
     // Study and flag marks are learner-owned and keyed by canonical corpus
     // identifiers (or the explicit character:<Han> convention).
     this.version(4).stores({ studyMarks: "&id" });
+    this.version(5).stores({
+      studyDestinations: "&id,updatedAt",
+      collectionPractice: "&id,updatedAt",
+      reviewSessions: "&id",
+      deviceState: "&id",
+    });
   }
 }
 

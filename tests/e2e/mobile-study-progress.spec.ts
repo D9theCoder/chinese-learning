@@ -70,7 +70,7 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "neutral");
-  await page.getByRole("button", { name: "Flag for later: 你", exact: true }).click();
+  await page.getByRole("button", { name: "Flag 你", exact: true }).click();
   await page.getByRole("button", { name: "Choose a source character" }).click();
   await page.getByRole("checkbox", { name: "Flagged only" }).check();
   await expect(page.getByRole("option")).toHaveCount(1);

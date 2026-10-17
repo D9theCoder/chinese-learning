@@ -11,8 +11,16 @@ import { Icon } from "@/components/layout/Icon";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { exploreWindow } from "@/lib/learning/explore";
 import { summarizeReviewCards } from "@/lib/review/summary";
+import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
+import { BackupStatus } from "@/components/settings/BackupStatus";
+import { Bookmark } from "lucide-react";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
+  const recent = useLiveQuery(async () => {
+    try { return (await db.studyDestinations.orderBy("updatedAt").reverse().toArray()).find((entry) => isStudyPath(entry.href)) ?? null; }
+    catch { return "unavailable" as const; }
+  }, []);
+  const otherActivity = recent && recent !== "unavailable" && recent.id !== "lesson" ? recent : null;
   const progress = useLiveQuery(() =>
     db.lessonProgress.orderBy("updatedAt").last(),
   );
@@ -27,7 +35,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   }, []);
   const review = reviewCards ? summarizeReviewCards(reviewCards, now) : null;
   const current =
-    lessons.find((lesson) => lesson.id === progress?.lessonId) ?? lessons[0];
+    (recent && recent !== "unavailable" && recent.id === "lesson" ? lessons.find((lesson) => recent.href.split("?")[0] === `/lessons/${lesson.lesson_number}`) : undefined) ?? lessons.find((lesson) => lesson.id === progress?.lessonId) ?? lessons[0];
   if (!current)
     return (
       <Empty className="study-empty">
@@ -46,18 +54,23 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       </div>
       <div className="home-columns">
         <Card className="panel current-lesson">
+          {otherActivity ? <div className="recent-study">
+            <h2>{otherActivity.label}</h2>
+            <p className="small muted">Your latest study activity. Return to your saved place.</p>
+            <Button asChild className="button-block"><a href={resumeStudyHref(otherActivity.href)}>Continue learning<Icon name="arrow" /></a></Button>
+          </div> : null}
           <span className="small muted">Lesson {current.lesson_number}</span>
           <h2 lang="zh-Hans">{current.title.zh}</h2>
           {current.title.pinyin ? (
             <p className="pinyin"><PinyinText>{current.title.pinyin}</PinyinText></p>
           ) : null}
           <p>{current.title.en}</p>
-          <Button asChild className="button-block">
+          <Button asChild variant={otherActivity ? "secondary" : "default"} className="button-block">
             <a
-              href={`/lessons/${current.lesson_number}${progress ? "?resume=1" : ""}`}
+              href={recent && recent !== "unavailable" && recent.id === "lesson" ? resumeStudyHref(recent.href) : `/lessons/${current.lesson_number}${progress ? "?resume=1" : ""}`}
             >
               {progress
-                ? "Continue learning"
+                ? otherActivity ? "Continue textbook lesson" : "Continue learning"
                 : `Start Lesson ${current.lesson_number}`}
               <Icon name="arrow" />
             </a>
@@ -79,6 +92,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           </Button>
         </section>
       </div>
+      {recent === "unavailable" ? <p role="status" className="small muted">Your latest study activity could not be read. Check browser storage.</p> : null}
+      <div className="home-utilities"><Button asChild variant="secondary"><a href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</a></Button></div>
+      <BackupStatus reminder />
       <div className="section-heading">
         <h2>Study on this device</h2>
       </div>
@@ -88,9 +104,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           <p className="small muted">
             {review
               ? review.due.length
-                ? `${review.due.length} enrolled cards are due.`
+                ? `${review.due.length} enrolled ${review.due.length === 1 ? "card is" : "cards are"} due.`
                 : review.enrolled
-                  ? `${review.enrolled} enrolled. All caught up for now.`
+                  ? review.paused === review.enrolled ? `${review.enrolled} enrolled. All cards are paused.` : `${review.enrolled} enrolled. All caught up for now.${review.paused ? ` ${review.paused} paused.` : ""}`
                   : "Add vocabulary to review when you want to revisit it."
               : reviewCards === null
                 ? "Saved review cards could not be read. Open review to retry."

@@ -12,6 +12,8 @@ import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { InstallApp } from "@/components/offline/InstallApp";
+import { BackupStatus } from "./BackupStatus";
+import { recordExportInitiated } from "@/lib/storage/backup-status";
 export function SettingsPage() {
   const preferences = useLiveQuery(() => db.preferences.toArray());
   const [message, setMessageText] = useState("");
@@ -41,7 +43,12 @@ export function SettingsPage() {
       anchor.download = `chinese-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage("Backup exported. Keep it outside browser storage.", false);
+      try {
+        await recordExportInitiated(JSON.parse(data).exportedAt);
+        setMessage("Export download requested. Keep the file outside browser storage.", false);
+      } catch {
+        setMessage("Export download requested, but its date could not be saved. Check that you received the file.");
+      }
     } catch {
       setMessage("Export failed. Check browser storage and retry.");
     } finally {
@@ -150,7 +157,8 @@ export function SettingsPage() {
           </Select>
         </Field>
       </Card>
-      <h2>Export and restore</h2>
+      <h2 id="backups">Export and restore</h2>
+      <BackupStatus />
       <p className="muted">
         Browser storage can be evicted. A backup includes your learning records;
         keep it private.

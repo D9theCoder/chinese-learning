@@ -21,6 +21,8 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { useStudyDestination } from "@/lib/navigation/use-study-destination";
+import { writingHref } from "@/lib/navigation/return-context";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ssr: false,
   loading: () => (
@@ -50,6 +52,7 @@ export function WritingPage() {
     "Loading characters from your source vocabulary…",
   );
   const [tone, setTone] = useState<"info" | "warning" | "error">("info");
+  const destinationError = useStudyDestination(selected ? { id: "writing", href: writingHref(selected.character, { sourceId: selected.sourceItemId, returnTo: returnTo ?? undefined }), label: "Character writing practice", itemId: `character:${selected.character}` } : null);
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
@@ -177,21 +180,20 @@ export function WritingPage() {
     window.history.replaceState(
       null,
       "",
-      `/writing?character=${encodeURIComponent(choice.character)}${choice.sourceItemId ? `&source=${choice.sourceItemId}` : ""}`,
+      writingHref(choice.character, { sourceId: choice.sourceItemId, returnTo: returnTo ?? undefined }),
     );
   }
   return (
     <DevicePronunciationProvider scope={`writing:${selected?.character ?? ""}:${selected?.sourceItemId ?? ""}`}>
-    <div className="practice-region">
+    <div className="practice-region writing-page">
       <div className="page-intro">
         {returnTo ? <Button asChild variant="link"><a href={returnTo} onClick={(event) => {
           event.preventDefault();
           const referrer = document.referrer ? new URL(document.referrer) : null;
           if (referrer?.origin === window.location.origin && `${referrer.pathname}${referrer.search}${referrer.hash}` === returnTo && window.history.length > 1) router.back();
           else router.replace(returnTo);
-        }}><Icon name="previous" size={17} />{returnLabel(returnTo)}</a></Button> : null}
-        <h1>Practice a character</h1>
-        <p>Watch its strokes. Then write it yourself.</p>
+        }}><Icon name="back" />{returnLabel(returnTo)}</a></Button> : null}
+        <h1>Writing practice</h1>
       </div>
       {selected && <div className="writing-summary" aria-live="polite">
         <div className="pronunciation-heading">
@@ -200,7 +202,7 @@ export function WritingPage() {
           {selected.sourceWord ? (
             <>
             <p className="small muted writing-source">
-              Source word: <span lang="zh-Hans">{selected.sourceWord}</span>
+              <span lang="zh-Hans">{selected.sourceWord}</span>
               {selected.printedPinyin ? (
                 <span className="pinyin"> · <PinyinText>{selected.printedPinyin}</PinyinText></span>
               ) : null}
@@ -210,7 +212,7 @@ export function WritingPage() {
           ) : null}
         </div>
         <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
-        <StudyActions id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
+        <StudyActions compact id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
       </div>}
       {choices.length ? (
         <div className="practice-nav">
@@ -236,6 +238,7 @@ export function WritingPage() {
         </div>
       ) : null}
       <PronunciationNotice />
+      {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
       {writing.error || study.error ? <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert> : null}
       {message ? (
         <Alert variant={tone} role={tone === "error" ? undefined : "status"}>

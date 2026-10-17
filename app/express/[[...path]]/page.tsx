@@ -12,6 +12,7 @@ export async function generateMetadata({ params, searchParams }: {
 }) {
   const path = (await params).path ?? [];
   if (!path.length) return { title: "Express Learn" };
+  if (path[0] === "flagged") return { title: "Flagged material · Express Learn" };
   let title = path[0] === "words" ? "Word list"
     : path[0] === "topics" ? "Specialized HSK topics"
     : categoryLabels[path[1] as GrammarCategory] ?? "Grammar";
@@ -43,7 +44,8 @@ export async function generateMetadata({ params, searchParams }: {
 }
 export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
   const path = (await params).path ?? [];
-  if (path.length > 3 || (path.length && !["words", "grammar", "topics"].includes(path[0])) ||
+  if (path.length > 3 || (path.length && !["words", "grammar", "topics", "flagged"].includes(path[0])) ||
+    (path[0] === "flagged" && path.length !== 1) ||
     (path[0] === "words" && path.length === 2)) notFound();
   return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;
 }

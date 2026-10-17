@@ -1,0 +1,32 @@
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { StudyAlert } from "@/components/ui/study-alert";
+import { dismissBackupReminder, useBackupStatus } from "@/lib/storage/backup-status";
+
+export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
+  const status = useBackupStatus();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (status === undefined || (reminder && !status?.remind)) return null;
+  if (status === null) return <p className="small muted">Export history could not be read. Check browser storage.</p>;
+  const description = <>
+    <p>{status.lastExportAt ? `Last export on this browser: ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(status.lastExportAt))}.` : "No export has been recorded on this browser."}</p>
+    <p className="small muted">{status.changed} study records created or updated {status.lastExportAt ? "since that export" : "so far"}. An export records a download request; keep the file somewhere safe.</p>
+  </>;
+  if (!reminder) return <div className="backup-status" role="status">{description}</div>;
+  return <StudyAlert variant="info" className="backup-reminder">
+    <strong>Keep a copy of your study records</strong>
+    {description}
+    <div className="study-inline-actions">
+      <Button asChild variant="secondary"><a href="/settings#backups">Export a backup</a></Button>
+      <Button variant="ghost" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try { await dismissBackupReminder(); setError(""); }
+        catch { setError("Could not dismiss the reminder. Check browser storage and retry."); }
+        finally { setBusy(false); }
+      }}>Remind me in a week</Button>
+    </div>
+    {error ? <p role="alert">{error}</p> : null}
+  </StudyAlert>;
+}

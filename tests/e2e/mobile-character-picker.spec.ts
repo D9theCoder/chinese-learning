@@ -81,7 +81,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await expect(trigger).toHaveText("学");
   await expect(trigger).toBeFocused();
   await expect(page).toHaveURL(/character=%E5%AD%A6&source=dc2-ec1-l04-v003$/);
-  await expect(page.getByText("Source word:")).toContainText("学习");
+  await expect(page.getByText("学习", { exact: true })).toBeVisible();
   await trigger.click();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();

@@ -20,7 +20,7 @@ function card(id: string, due: number, kind: "recognition" | "writing" = "recogn
 describe("review state summary", () => {
   it("reports no enrollment without cards", () => {
     const summary = summarizeReviewCards([], 1_000);
-    expect(summary).toEqual({ enrolled: 0, due: [], nextDueAt: null });
+    expect(summary).toEqual({ enrolled: 0, paused: 0, due: [], nextDueAt: null });
   });
 
   it("keeps future-only cards out of the due set and reports the earliest next review", () => {

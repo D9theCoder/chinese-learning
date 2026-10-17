@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 2026-10-15. The learning prototype is implemented. Private Vercel preview
+Updated 2026-10-17. The learning prototype is implemented. Private Vercel preview
 and Production hosting are configured; public distribution and physical mobile
 release acceptance remain outside the completed work.
 
@@ -22,11 +22,46 @@ release acceptance remain outside the completed work.
   aligned vocabulary columns and dialogue speakers, grouped chapter metadata,
   and tighter section/tool spacing. Phone vocabulary and dialogue retain their
   stacked layouts; canonical source content and section order remain intact.
+- Writing uses an icon-only flag beside the character/source summary, without
+  the redundant Source word prefix or introductory instructions. Hanzi, printed
+  pinyin, writing status, both pronunciation controls, and live stroke feedback
+  remain. The picker keeps its accessible label; Animate, toggleable Outline,
+  and Review share a compact action row. The square canvas adapts to viewport
+  height while retaining a usable minimum; short screens, enlarged text, expanded
+  voice setup, and long error messages may scroll rather than clip controls.
+  Chromium smoke checks fit the full normal page without scrolling at 390×844,
+  360×800, 1365×768, and 1089×720; contextual Back also fits at 390×844.
+  Flag/unflag, outline toggle, animation, practice start, review enrollment,
+  character picker, and voice-setup disclosure were exercised.
+- Cross-page consistency pass: Writing and Review inherit the shared heading
+  typography and main-content top spacing; compact practice rules apply only to
+  `.writing-page`. Writing's shorter heading retains its phone fit. All Back
+  navigation uses the shared Lucide ArrowLeft icon and flush-aligned, 44px link
+  rows; character previous/next controls intentionally retain chevrons.
+  Redundant boundaries were removed from completed review sessions, nested
+  Express filters, optional-practice summaries, and dialogue/footer junctions.
+  Word lists share a populated writing-status key rather than empty disclosures.
+  Offline/not-found headings use the normal page inset, singular card counts
+  agree across Home and Review, and the manifest background matches the app.
+  Chromium checks covered primary routes at phone, tablet, and desktop widths;
+  affected study/form surfaces had no horizontal page overflow at 320px and
+  760px with 100% and 200% root text sizing. Completed-review fixture, expanded
+  filters/status keys, vocabulary sheet, contextual Back, and collection return
+  were exercised. TypeScript and ESLint passed. Impeccable's detector found no
+  anti-pattern failures, with advisory notes about existing typography/radii.
+  Physical-device acceptance and native installed-app splash rendering were
+  not exercised.
 - Curated Learning and complete Original source views across all 15 lessons.
   Missing-input/audio-only tasks and the known corrupt lesson-four example are
   withheld from core study; complete remaining items retain their canonical IDs.
   Optional practice/reference and mixed-section optional tasks do not count
   toward core progress. Saved source-only and optional positions still resume.
+- Source search's **Open source section** opens Original source at the exact
+  canonical sentence or grammar item and highlights its text in mint. Item-ID
+  anchors distinguish repeated text; the highlight remains while that item is
+  the URL target. Verified in Chromium at desktop and 390px phone widths with
+  sentence and grammar navigation, including a grammar heading repeated in an
+  earlier dialogue.
 - 618 app-authored English learning aids in static per-lesson maps, separate
   from canonical corpus fields. Reading lines, comprehension questions, and
   missing-English grammar explanations are covered; source English wins.
@@ -36,6 +71,24 @@ release acceptance remain outside the completed work.
 - Read-only corpus repository with schema-generated types and standalone AJV
   validators, strict version/path checks, bounded deterministic search, canonical
   lookups, private no-store envelopes, source revision and payload SHA-256 hashes.
+- Search reuses immutable, repository-scoped indexes and validated lessons,
+  sharing in-flight reads across search kinds. Lowercase and pinyin lookup forms,
+  vocabulary grouping keys, result order, and canonical section/record membership
+  are prepared once; private API responses remain uncached. Failed source loads
+  can recover after repair; publishing corpus updates still requires a restart.
+  A throwaway before/after comparison matched all 960 combinations of search
+  scope, language, term, lesson filter, and limit exactly. In local Node runs
+  (25 warm samples), all-source `a` fell from 18.56 ms to 0.95 ms and empty search
+  from 15.94 ms to 0.56 ms, with no warm index/lesson file reads. Production
+  Chromium fetch medians were 8–11 ms across five sampled terms; a fresh-origin
+  form submission displayed 律师 for `lvshi` in 66 ms. These are local timings,
+  not deployed-network or physical-device acceptance.
+  Snapshot regressions cover independent revisions, repaired failed loads,
+  canonical membership, and mutation/order isolation. All 205 unit/component
+  tests and 42 production Chromium/API browser checks passed, together with the
+  production build, corpus reconciliation, and TypeScript checks. Existing
+  review-copy assertions and writing-page selectors were corrected without
+  changing those learning flows.
 - Individual-character Hanzi Writer animation/quiz with locally bundled geometry,
   abortable event listeners, responsive touch target, normalized callbacks, and
   persisted attempts. Geometry is separate from textbook diagrams.

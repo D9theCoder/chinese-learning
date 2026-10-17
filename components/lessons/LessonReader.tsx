@@ -8,12 +8,14 @@ import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "./SourceDetails";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Badge } from "@/components/ui/badge";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { LessonMinimap } from "./LessonMinimap";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 
 import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -45,6 +47,7 @@ function LessonReaderContent({
   const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
+  const [navigationReady, setNavigationReady] = useState(false);
   const preferences = useLiveQuery(() => db.preferences.toArray());
   const progressRecords = useLiveQuery(() => db.lessonProgress.toArray());
   const progress = progressRecords?.find((record) => record.lessonId === lesson.id);
@@ -64,6 +67,22 @@ function LessonReaderContent({
   );
   const selectedSection = useRef<string | null>(null);
   const scrolledResumeTarget = useRef<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        if (new URLSearchParams(window.location.search).has("resumeStudy")) {
+          const saved = await db.studyDestinations.get("lesson");
+          if (active && saved?.itemId && lesson.sections.some((section) => section.id === saved.itemId)) {
+            setActive(saved.itemId);
+            if (plan.optional.some((item) => item.section.id === saved.itemId)) setOptionalOpen(true);
+          }
+        }
+      } catch { if (active) setMessage("Your saved place could not be read. Check browser storage."); }
+      finally { if (active) setNavigationReady(true); }
+    })();
+    return () => { active = false; };
+  }, [lesson.id, lesson.sections, plan]);
   const reader = useRef<HTMLElement>(null);
   const tools = useRef<HTMLDivElement>(null);
   const pinyin =
@@ -214,6 +233,7 @@ function LessonReaderContent({
   const selectedId = visibleSections.some((section) => section.id === active)
     ? active
     : visibleSections[0]?.id ?? "";
+  const destinationError = useStudyDestination(navigationReady ? { id: "lesson", href: `/lessons/${lesson.lesson_number}?view=${mode}`, label: `Lesson ${lesson.lesson_number}`, itemId: selectedId || undefined } : null);
   useEffect(() => {
     if (
       selectedSection.current &&
@@ -482,8 +502,8 @@ function LessonReaderContent({
             .join(" ")}
         >
           <header className="reader-header">
-            <Button asChild variant="ghost">
-              <a href="/lessons">Back to lessons</a>
+            <Button asChild variant="link">
+              <a href="/lessons"><Icon name="back" />Back to lessons</a>
             </Button>
             <div className="reader-title-group">
               <div className="pronunciation-heading">
@@ -545,6 +565,7 @@ function LessonReaderContent({
             </p>
           ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
+          {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
           {marksError ? (
             <Alert variant="error">
               {marksError}{" "}

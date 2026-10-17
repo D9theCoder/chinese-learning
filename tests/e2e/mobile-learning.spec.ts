@@ -178,7 +178,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.getByRole("option", { name: "学", exact: true }).click();
   await expect(character).toHaveText("学");
   await expect(page).toHaveURL(/character=%E5%AD%A6&source=dc2-ec1-l04-v003$/);
-  await expect(page.getByText("Source word:")).toContainText("学习");
+  await expect(page.getByText("学习", { exact: true })).toBeVisible();
 
   await page.goto("/lessons/4");
   await expect(page.locator(".reader")).toHaveClass(/font-large/);

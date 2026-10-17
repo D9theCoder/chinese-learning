@@ -74,13 +74,39 @@ function vocabularySearchKey(entry: IndexEntry) {
     .join("|");
 }
 
+type SearchValue = { lower: string; pinyin?: string };
+type PreparedEntry = {
+  entry: IndexEntry;
+  values: Record<SearchLanguage, SearchValue[]>;
+  groupKey: string;
+};
+
+function compareEntries(a: IndexEntry, b: IndexEntry) {
+  return a.lesson_number - b.lesson_number || a.id.localeCompare(b.id);
+}
+
+// Repository instances own immutable source snapshots, never learner state.
+function freezeSource<T>(value: T): T {
+  if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) freezeSource(child);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function collectRecordIds(value: unknown, ids: Set<string>) {
+  if (value === null || typeof value !== "object") return;
+  const record = object(value);
+  if (typeof record.id === "string") ids.add(record.id);
+  for (const child of Object.values(value)) collectRecordIds(child, ids);
+}
+
 function groupVocabularyOccurrences(
-  entries: IndexEntry[],
+  entries: PreparedEntry[],
   limit: number,
 ): VocabularySearchEntry[] {
   const grouped = new Map<string, VocabularySearchEntry>();
-  for (const entry of entries) {
-    const key = vocabularySearchKey(entry);
+  for (const { entry, groupKey: key } of entries) {
     const occurrence: SourceOccurrence = {
       id: entry.id,
       lesson_number: entry.lesson_number,
@@ -126,6 +152,60 @@ const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
   },
 };
 
+function prepareEntry(kind: IndexKind, entry: IndexEntry): PreparedEntry {
+  const fields = new Map<string, { value: SearchValue; isPinyin: boolean }[]>();
+  const values: PreparedEntry["values"] = {
+    all: [],
+    hanzi: [],
+    pinyin: [],
+    english: [],
+  };
+  for (const language of ["all", "hanzi", "pinyin", "english"] as const) {
+    for (const field of SEARCH_FIELDS[kind][language]) {
+      let prepared = fields.get(field);
+      if (!prepared) {
+        const sourceValues = field.startsWith("examples.")
+          ? records(entry.examples).map((example) =>
+              text(example[field.slice("examples.".length)]),
+            )
+          : field === "definitions.en"
+            ? [text(object(entry.definitions).en)]
+            : field === "definitions"
+              ? Object.values(object(entry.definitions)).map((value) => text(value))
+              : [text(entry[field])];
+        prepared = [];
+        for (const value of sourceValues) {
+          if (value === undefined) continue;
+          const isPinyin =
+            field === "pinyin" ||
+            field === "examples.pinyin" ||
+            (field === "topic_en" &&
+              /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD")));
+          prepared.push({
+            value: {
+              lower: value.toLocaleLowerCase(),
+              pinyin: isPinyin ? normalizePinyin(value) : undefined,
+            },
+            isPinyin,
+          });
+        }
+        fields.set(field, prepared);
+      }
+      for (const { value, isPinyin } of prepared)
+        if (
+          (language !== "pinyin" || isPinyin) &&
+          (language !== "english" || !isPinyin)
+        )
+          values[language].push(value);
+    }
+  }
+  return {
+    entry,
+    values,
+    groupKey: kind === "vocabulary" ? vocabularySearchKey(entry) : "",
+  };
+}
+
 export async function createRepository(
   rootPath: string,
   sourceRevision?: string,
@@ -153,10 +233,12 @@ export async function createRepository(
     ),
   );
   const validate = createValidator(schemas);
-  const manifest = validate<CorpusManifest>(
-    "manifest",
-    await read("manifest.json"),
-    "manifest.json",
+  const manifest = freezeSource(
+    validate<CorpusManifest>(
+      "manifest",
+      await read("manifest.json"),
+      "manifest.json",
+    ),
   );
   const bookRef = manifest.books.find((book) => book.id === bookId);
   if (manifest.schema_version !== SUPPORTED_SCHEMA_VERSION)
@@ -164,30 +246,43 @@ export async function createRepository(
       "This corpus schema version is unsupported. Review and regenerate application types before upgrading.",
     );
   if (!bookRef) throw new Error("The requested book is not mounted");
-  const book = validate<BookMetadata>(
-    "book",
-    await read(bookRef.path),
-    bookRef.path,
+  const book = freezeSource(
+    validate<BookMetadata>(
+      "book",
+      await read(bookRef.path),
+      bookRef.path,
+    ),
   );
   const base = dirname(bookRef.path);
   if (book.id !== bookRef.id) throw new Error("Book identity does not match its manifest");
   if (book.schema_version !== manifest.schema_version)
     throw new Error("Book schema version does not match its manifest");
+  const lessonCache = new Map<number, Promise<LessonCorpus>>();
+  const recordIds = new WeakMap<LessonCorpus, Map<string, Set<string>>>();
   async function getLesson(number: number): Promise<LessonCorpus | null> {
+    const cached = lessonCache.get(number);
+    if (cached) return cached;
     const reference = book.lessons.find(
       (lesson) => lesson.lesson_number === number,
     );
     if (!reference) return null;
-    const path = `${base}/${reference.file}`;
-    const lesson = validate<LessonCorpus>("lesson", await read(path), path);
-    if (
-      lesson.id !== reference.id ||
-      lesson.lesson_number !== number ||
-      lesson.book_id !== book.id ||
-      lesson.schema_version !== manifest.schema_version
-    )
-      throw new Error("Lesson identity does not match book metadata");
-    return lesson;
+    const pending = (async () => {
+      const path = `${base}/${reference.file}`;
+      const lesson = validate<LessonCorpus>("lesson", await read(path), path);
+      if (
+        lesson.id !== reference.id ||
+        lesson.lesson_number !== number ||
+        lesson.book_id !== book.id ||
+        lesson.schema_version !== manifest.schema_version
+      )
+        throw new Error("Lesson identity does not match book metadata");
+      return freezeSource(lesson);
+    })().catch((error: unknown) => {
+      lessonCache.delete(number);
+      throw error;
+    });
+    lessonCache.set(number, pending);
+    return pending;
   }
   async function getAppendix(id: string): Promise<AppendixRecord | null> {
     const reference = book.appendices.find((appendix) => appendix.id === id);
@@ -274,15 +369,46 @@ export async function createRepository(
     }
     return null;
   }
-  async function index(kind: IndexKind): Promise<IndexEntry[]> {
-    const path = manifest.generated_indexes[kind];
-    const data = object(await read(path));
-    return records(data.entries).filter(
-      (entry): entry is IndexEntry =>
-        typeof entry.id === "string" &&
-        typeof entry.lesson_number === "number" &&
-        typeof entry.section_id === "string",
-    );
+  const indexCache = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
+  const preparedIndexes = new Map<IndexKind, Promise<PreparedEntry[]>>();
+  async function index(kind: IndexKind): Promise<readonly IndexEntry[]> {
+    let pending = indexCache.get(kind);
+    if (!pending) {
+      pending = read(manifest.generated_indexes[kind])
+        .then((data) =>
+          freezeSource(
+            records(object(data).entries).filter(
+              (entry): entry is IndexEntry =>
+                typeof entry.id === "string" &&
+                typeof entry.lesson_number === "number" &&
+                typeof entry.section_id === "string",
+            ),
+          ),
+        )
+        .catch((error: unknown) => {
+          indexCache.delete(kind);
+          throw error;
+        });
+      indexCache.set(kind, pending);
+    }
+    return pending;
+  }
+  async function searchIndex(kind: IndexKind) {
+    let pending = preparedIndexes.get(kind);
+    if (!pending) {
+      pending = index(kind)
+        .then((entries) =>
+          entries
+            .map((entry) => prepareEntry(kind, entry))
+            .sort((a, b) => compareEntries(a.entry, b.entry)),
+        )
+        .catch((error: unknown) => {
+          preparedIndexes.delete(kind);
+          throw error;
+        });
+      preparedIndexes.set(kind, pending);
+    }
+    return pending;
   }
   async function searchKind(
     kind: IndexKind,
@@ -293,74 +419,46 @@ export async function createRepository(
   ) {
     const normalized = query.normalize("NFC").toLocaleLowerCase();
     const normalizedPinyin = normalizePinyin(query);
-    const fields = SEARCH_FIELDS[kind][language];
-    const matches = (await index(kind))
-      .filter(
-        (entry) =>
-          (lessonNumber === undefined ||
-            entry.lesson_number === lessonNumber) &&
-          fields.some((field) => {
-            const values = field.startsWith("examples.")
-              ? records(entry.examples).map((example) =>
-                  text(example[field.slice("examples.".length)]),
-                )
-              : field === "definitions.en"
-                ? [text(object(entry.definitions).en)]
-                : field === "definitions"
-                  ? Object.values(object(entry.definitions)).map((value) =>
-                      text(value),
-                    )
-                  : [text(entry[field])];
-            return values.some((value) => {
-              if (value === undefined) return false;
-              const pinyinField =
-                field === "pinyin" ||
-                field === "examples.pinyin" ||
-                (field === "topic_en" &&
-                  /[\u0300\u0301\u0304\u030c]/u.test(
-                    value.normalize("NFD"),
-                  ));
-              if (
-                (language === "pinyin" && !pinyinField) ||
-                (language === "english" && pinyinField)
-              )
-                return false;
-              return (
-                value.toLocaleLowerCase().includes(normalized) ||
-                (pinyinField &&
-                  normalizePinyin(value).includes(normalizedPinyin))
-              );
-            });
-          }),
-      )
-      .sort(
-        (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
-      );
+    const matches = (await searchIndex(kind)).filter(
+      ({ entry, values }) =>
+        (lessonNumber === undefined || entry.lesson_number === lessonNumber) &&
+        values[language].some(
+          (value) =>
+            value.lower.includes(normalized) ||
+            (value.pinyin !== undefined && value.pinyin.includes(normalizedPinyin)),
+        ),
+    );
     const boundedLimit = Math.min(50, Math.max(1, limit));
     // Vocabulary search groups all matching source occurrences before paging.
     // Other indexes retain their existing per-kind limit behavior.
     const results =
       kind === "vocabulary" ? matches : matches.slice(0, boundedLimit);
     // A search result must resolve to its canonical record and section.
-    const lessonPromises = new Map<number, Promise<LessonCorpus | null>>();
-    for (const entry of results)
-      if (!lessonPromises.has(entry.lesson_number))
-        lessonPromises.set(entry.lesson_number, getLesson(entry.lesson_number));
     const checked = await Promise.all(
-      results.map(async (entry) => {
-        const lesson = await lessonPromises.get(entry.lesson_number);
-        const section = lesson?.sections.find(
-          (section) => section.id === entry.section_id,
-        );
-        return section && findRecord(section.content, entry.id) ? entry : null;
+      results.map(async (prepared) => {
+        const { entry } = prepared;
+        const lesson = await getLesson(entry.lesson_number);
+        if (!lesson) return null;
+        let sections = recordIds.get(lesson);
+        if (!sections) {
+          sections = new Map();
+          for (const section of lesson.sections) {
+            if (sections.has(section.id)) continue;
+            const ids = new Set<string>();
+            collectRecordIds(section.content, ids);
+            sections.set(section.id, ids);
+          }
+          recordIds.set(lesson, sections);
+        }
+        return sections.get(entry.section_id)?.has(entry.id) ? prepared : null;
       }),
     );
     const canonicalMatches = checked.filter(
-      (entry): entry is IndexEntry => entry !== null,
+      (entry): entry is PreparedEntry => entry !== null,
     );
     return kind === "vocabulary"
       ? groupVocabularyOccurrences(canonicalMatches, boundedLimit)
-      : canonicalMatches;
+      : canonicalMatches.map(({ entry }) => entry);
   }
   async function search(
     scope: SearchScope,
@@ -386,9 +484,7 @@ export async function createRepository(
       .flatMap(([kind, entries]) =>
         entries.map((entry) => ({ ...entry, index_type: kind })),
       )
-      .sort(
-        (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
-      )
+      .sort(compareEntries)
       .slice(0, bounded);
   }
   async function lookupVocabulary(hanzi: string, number?: number) {
@@ -412,9 +508,7 @@ export async function createRepository(
       sources: CharacterSource[];
     };
     const byCharacter = new Map<string, CharacterEntry>();
-    const entries = (await index("vocabulary")).sort(
-      (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
-    );
+    const entries = (await index("vocabulary")).toSorted(compareEntries);
     for (const entry of entries) {
       const hanzi = text(entry.hanzi);
       if (!hanzi) continue;

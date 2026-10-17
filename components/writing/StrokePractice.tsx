@@ -30,10 +30,16 @@ export default function StrokePractice({
   character,
   sourceItemId,
   revision,
+  blind = false,
+  answerVisible = true,
+  allowEnrollment = true,
 }: {
   character: string;
   sourceItemId?: string;
   revision?: string;
+  blind?: boolean;
+  answerVisible?: boolean;
+  allowEnrollment?: boolean;
 }) {
   const target = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -51,7 +57,7 @@ export default function StrokePractice({
     setFeedbackText(value);
   }
   const [ready, setReady] = useState(false);
-  const [outline, setOutline] = useState(true);
+  const [outline, setOutline] = useState(!blind);
   const [started, setStarted] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -76,11 +82,13 @@ export default function StrokePractice({
         };
         const colors = getComputedStyle(document.documentElement);
         instance = module.default.create(node, character, {
+          strokeAnimationSpeed: 1,
+          delayBetweenStrokes: 450,
           width: size,
           height: size,
           padding: 24,
-          showOutline: true,
-          showCharacter: true,
+          showOutline: !blind,
+          showCharacter: !blind,
           strokeColor: colors.getPropertyValue("--primary").trim(),
           outlineColor: colors.getPropertyValue("--writing-outline").trim(),
           drawingColor: colors.getPropertyValue("--writing-ink").trim(),
@@ -100,7 +108,7 @@ export default function StrokePractice({
             if (!abort.signal.aborted) {
               setReady(true);
               setFeedback(
-                `${loaded.data.strokes.length} strokes. Watch the order, then practice.`,
+                blind ? "Write from the source-word cue, or reveal the character when needed." : `${loaded.data.strokes.length} strokes.`,
               );
             }
           },
@@ -121,7 +129,7 @@ export default function StrokePractice({
         if (!abort.signal.aborted) {
           setReady(false);
           setFeedback(
-            error instanceof Error
+            !blind && error instanceof Error
               ? error.message
               : "Stroke data could not be loaded.",
             true,
@@ -143,7 +151,7 @@ export default function StrokePractice({
       geometry.current = null;
       node.replaceChildren();
     };
-  }, [character, retry]);
+  }, [character, retry, blind]);
   async function enroll() {
     if (!sourceItemId || !revision) return;
     try {
@@ -266,7 +274,7 @@ export default function StrokePractice({
         ref={frame}
         className="writing-canvas"
         role="group"
-        aria-label={`Writing surface for ${character}`}
+        aria-label={blind && !answerVisible ? "Writing surface for recall" : `Writing surface for ${character}`}
         aria-describedby="writing-feedback"
       >
         <div className="writer-target" ref={target} />
@@ -295,7 +303,7 @@ export default function StrokePractice({
       <div className="practice-controls">
         <Button
           variant="secondary"
-          disabled={!ready}
+          disabled={!ready || (blind && !answerVisible)}
           onClick={() => {
             writer.current?.cancelQuiz();
             const record = session.current?.finish(false);
@@ -310,8 +318,9 @@ export default function StrokePractice({
         </Button>
         <Button
           variant="secondary"
-          disabled={!ready}
+          disabled={!ready || (blind && !answerVisible)}
           aria-pressed={outline}
+          aria-label={`Outline: ${outline ? "shown" : "hidden"}`}
           onClick={() => {
             if (!outline) session.current?.hint();
             if (outline) void writer.current?.hideOutline();
@@ -319,7 +328,7 @@ export default function StrokePractice({
             setOutline(!outline);
           }}
         >
-          Outline: {outline ? "shown" : "hidden"}
+          Outline
         </Button>
         {!ready ? (
           <Button
@@ -333,12 +342,12 @@ export default function StrokePractice({
             Retry loading
           </Button>
         ) : null}
+        {allowEnrollment && sourceItemId && revision ? (
+          <Button variant="secondary" aria-label="Add to writing review" title="Add to writing review" onClick={() => void enroll()}>
+            Review
+          </Button>
+        ) : null}
       </div>
-      {sourceItemId && revision ? (
-        <Button variant="secondary" onClick={() => void enroll()}>
-          Add to writing review
-        </Button>
-      ) : null}
     </>
   );
 }

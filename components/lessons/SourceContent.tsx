@@ -183,7 +183,7 @@ export function SourceContent({
             </thead>
             <tbody>
               {value.map((row, index) => (
-                <tr key={text(object(row).id) ?? index}>
+                <tr key={text(object(row).id) ?? index} id={text(object(row).id) ? `source-${object(row).id}` : undefined}>
                   {keys.map((key) => (
                     <td key={key}>
                       <SourceContent
@@ -241,7 +241,7 @@ export function SourceContent({
     const skip = [pairKey, pairKey!.replace(/_zh$/, "_en")];
     const rest = entries.filter(([key]) => !skip.includes(key));
     return (
-      <div className="source-fields">
+      <div className="source-fields" id={text(object(value).id) ? `source-${object(value).id}` : undefined}>
         <div className="source-field" data-source-field={pairKey}>
           {pronunciation && canPronounce(pairTitle) ? (
             <div className="pronunciation-heading">
@@ -296,7 +296,7 @@ export function SourceContent({
     );
   }
   return (
-    <div className="source-fields">
+    <div className="source-fields" id={text(object(value).id) ? `source-${object(value).id}` : undefined}>
       {entries.map(([key, entry]) => (
         <div
           key={key}
