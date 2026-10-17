@@ -4,6 +4,7 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
@@ -26,8 +27,8 @@ export default async function AppendixPage({
   const appendix = await readAppendix(appendixId);
   return (
     <article className="reader">
-      <Button asChild variant="ghost">
-        <a href="/lessons">Back to lessons</a>
+      <Button asChild variant="link">
+        <a href="/lessons"><Icon name="back" />Back to lessons</a>
       </Button>
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>
       <p>{appendix.title.en}</p>

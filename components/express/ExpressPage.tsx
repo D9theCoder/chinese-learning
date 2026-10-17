@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
+import { ArrowRight, Bookmark, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import { characters, object, text } from "@/lib/corpus/content";
@@ -12,6 +12,7 @@ import { VocabularyList } from "@/components/vocabulary/VocabularyList";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -25,7 +26,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { useScrollMemory } from "./use-scroll-memory";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
-import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
+import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingStatusKey } from "@/components/progress/StudyProgress";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 
@@ -75,7 +76,7 @@ function MenuRow({ href, title, description, detail, icon, featured = false }: {
 }
 function PageHeading({ title, description, back }: { title: string; description?: ReactNode; back?: { href: string; label: string } }) {
   return <>{back && <div className="express-wayfinding">
-    <Button asChild variant="link"><Link href={back.href}><ArrowLeft size={17} aria-hidden="true" />{back.label}</Link></Button>
+    <Button asChild variant="link"><Link href={back.href}><Icon name="back" />{back.label}</Link></Button>
     <Button asChild variant="link"><Link href="/vocabulary"><Search size={17} aria-hidden="true" />Search source</Link></Button>
   </div>}<div className="page-intro express-intro"><h1 lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>{description && <p>{description}</p>}</div></>;
 }
@@ -260,7 +261,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
           router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false });
         }}>Clear filters</Button>}
         <CheckboxField checked={flaggedOnly} disabled={study.isLoading || Boolean(study.error)} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>
-        {branch === "words" && <details className="writing-status-key"><summary>Writing status key</summary></details>}
+        {branch === "words" && <WritingStatusKey />}
       </div>
     </details>{practice}</div>}
     {!grammarDetail && !practiceActive && branch !== "grammar" && <PronunciationNotice />}

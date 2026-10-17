@@ -104,7 +104,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           <p className="small muted">
             {review
               ? review.due.length
-                ? `${review.due.length} enrolled cards are due.`
+                ? `${review.due.length} enrolled ${review.due.length === 1 ? "card is" : "cards are"} due.`
                 : review.enrolled
                   ? review.paused === review.enrolled ? `${review.enrolled} enrolled. All cards are paused.` : `${review.enrolled} enrolled. All caught up for now.${review.paused ? ` ${review.paused} paused.` : ""}`
                   : "Add vocabulary to review when you want to revisit it."

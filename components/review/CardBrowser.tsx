@@ -31,7 +31,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       <LabeledField label="Card status" htmlFor="card-status"><Select value={status} onValueChange={(value) => { setStatus(value); setLimit(20); }}><SelectTrigger id="card-status"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All cards</SelectItem><SelectItem value="active">Active</SelectItem><SelectItem value="paused">Paused</SelectItem></SelectContent></Select></LabeledField>
     </div>
     {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}{message ? <p role="status">{message}</p> : null}
-    <p className="small muted" role="status">{filtered.length} matching cards · {cards.filter((card) => card.suspended).length} paused</p>
+    <p className="small muted" role="status">{filtered.length} matching {filtered.length === 1 ? "card" : "cards"} · {cards.filter((card) => card.suspended).length} paused</p>
     {!filtered.length ? <p>No matching cards. Change the filters or add vocabulary from its detail sheet.</p> : <ul className="card-browser-list">{filtered.slice(0, limit).map((card) => <li key={card.id}>
       <div><strong lang="zh-Hans" className="zh">{card.front}</strong><p className="small muted">{card.kind === "writing" ? "Writing" : "Recognition"} · {card.suspended ? "Paused" : "Active"}</p><p className="card-browser-meaning">{card.back}</p></div>
       <div className="study-inline-actions"><Button variant="secondary" disabled={busy} onClick={() => void change(() => pauseCard(card.id, !card.suspended), card.suspended ? "Card resumed. Its existing schedule is retained." : "Card paused. It will stay out of review until resumed.")}>{card.suspended ? "Resume card" : "Pause card"}</Button>

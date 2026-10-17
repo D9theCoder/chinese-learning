@@ -33,6 +33,24 @@ release acceptance remain outside the completed work.
   360×800, 1365×768, and 1089×720; contextual Back also fits at 390×844.
   Flag/unflag, outline toggle, animation, practice start, review enrollment,
   character picker, and voice-setup disclosure were exercised.
+- Cross-page consistency pass: Writing and Review inherit the shared heading
+  typography and main-content top spacing; compact practice rules apply only to
+  `.writing-page`. Writing's shorter heading retains its phone fit. All Back
+  navigation uses the shared Lucide ArrowLeft icon and flush-aligned, 44px link
+  rows; character previous/next controls intentionally retain chevrons.
+  Redundant boundaries were removed from completed review sessions, nested
+  Express filters, optional-practice summaries, and dialogue/footer junctions.
+  Word lists share a populated writing-status key rather than empty disclosures.
+  Offline/not-found headings use the normal page inset, singular card counts
+  agree across Home and Review, and the manifest background matches the app.
+  Chromium checks covered primary routes at phone, tablet, and desktop widths;
+  affected study/form surfaces had no horizontal page overflow at 320px and
+  760px with 100% and 200% root text sizing. Completed-review fixture, expanded
+  filters/status keys, vocabulary sheet, contextual Back, and collection return
+  were exercised. TypeScript and ESLint passed. Impeccable's detector found no
+  anti-pattern failures, with advisory notes about existing typography/radii.
+  Physical-device acceptance and native installed-app splash rendering were
+  not exercised.
 - Curated Learning and complete Original source views across all 15 lessons.
   Missing-input/audio-only tasks and the known corrupt lesson-four example are
   withheld from core study; complete remaining items retain their canonical IDs.

@@ -7,6 +7,7 @@ import type { LearningEntry } from "@/lib/express/types";
 import { text, object } from "@/lib/corpus/content";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -70,14 +71,14 @@ export default function CollectionPractice({ entries, selection, revision, expre
   if (!session || !resolved) return <Card className="panel collection-practice">
     <h2>Start a fresh practice session</h2>
     <p>{session ? "The source or collection changed, or a saved entry is no longer in this selection. Your previous answers are retained until you start again." : "Choose a small set from this collection to begin."}</p>
-    <div className="study-inline-actions"><Button disabled={busy || !selection.length} onClick={() => start()}>Start a new session</Button><Button variant="secondary" onClick={() => onActiveChange(false)}>Back to collection</Button></div>{feedback}
+    <div className="study-inline-actions"><Button disabled={busy || !selection.length} onClick={() => start()}>Start a new session</Button><Button variant="secondary" onClick={() => onActiveChange(false)}><Icon name="back" />Back to collection</Button></div>{feedback}
   </Card>;
   if (!current) {
     const again = session.answers.filter((answer) => answer === "again").length;
     return <Card className="panel collection-practice"><h2 ref={heading} tabIndex={-1}>Practice session complete</h2>
       <p>{session.entryIds.length} entries practiced. You marked {session.entryIds.length - again} recalled and {again} to try again.</p>
       <p className="small muted">These are your recall ratings, without a correctness score.</p>
-      <div className="study-inline-actions">{again ? <Button disabled={busy} onClick={() => start(true)}>Practice {again} again</Button> : null}<Button variant="secondary" onClick={() => onActiveChange(false)}>Back to collection</Button></div>{feedback}
+      <div className="study-inline-actions">{again ? <Button disabled={busy} onClick={() => start(true)}>Practice {again} again</Button> : null}<Button variant="secondary" onClick={() => onActiveChange(false)}><Icon name="back" />Back to collection</Button></div>{feedback}
     </Card>;
   }
   const hanzi = text(current.record.hanzi) ?? text(current.record.topic_zh);

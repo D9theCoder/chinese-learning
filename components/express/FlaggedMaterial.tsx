@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowLeft, Bookmark } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { db } from "@/lib/storage/db.client";
 import { toggleStudyMark } from "@/lib/progress/study-marks";
 import { flagGroups, type FlaggedEntry } from "@/lib/progress/flagged";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -43,7 +44,7 @@ export default function FlaggedMaterial() {
     finally { setBusy(null); }
   }
   return <>
-    <Button asChild variant="link"><a href="/express"><ArrowLeft size={17} aria-hidden="true" />Express Learn</a></Button>
+    <Button asChild variant="link"><a href="/express"><Icon name="back" />Express Learn</a></Button>
     <div className="page-intro"><h1>Flagged material</h1><p>Everything you saved for later, across your textbook and practice.</p></div>
     {actionError ? <StudyAlert variant="error">{actionError}</StudyAlert> : null}
     {marks === null || current?.error ? <StudyAlert variant="error"><p>{current?.error ?? "Your saved flags could not be read. Check browser storage and retry."}</p><Button variant="secondary" onClick={() => { setResource(null); setRetry((value) => value + 1); }}>Retry</Button></StudyAlert>

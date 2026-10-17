@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Check,
@@ -20,6 +21,7 @@ export type IconName =
   | "review"
   | "settings"
   | "arrow"
+  | "back"
   | "close"
   | "search"
   | "check"
@@ -33,6 +35,7 @@ const icons = {
   review: History,
   settings: Settings,
   arrow: ArrowRight,
+  back: ArrowLeft,
   close: X,
   search: Search,
   check: Check,

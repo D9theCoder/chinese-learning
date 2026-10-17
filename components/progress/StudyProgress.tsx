@@ -21,6 +21,19 @@ export function WritingBadge({ status }: { status: WritingStatus }) {
     <StatusIcon size={15} aria-hidden="true" />{writingLabels[status]}
   </span>;
 }
+/** Shared explanation of the same saved writing states used by every word list. */
+export function WritingStatusKey() {
+  return <details className="writing-status-key">
+    <summary>Writing status key</summary>
+    <ul className="writing-legend source-list">
+      <li><WritingBadge status="neutral" /></li>
+      <li><WritingBadge status="practiced" /></li>
+      <li><WritingBadge status="perfect" /></li>
+    </ul>
+    <p className="small muted">The latest completed attempt sets each character’s status. A word is finished when every distinct character is finished.</p>
+  </details>;
+}
+
 
 /** Reading-list cue: icon-only when neutral, text retained when finished. */
 export function WritingCue({ status }: { status: WritingStatus }) {

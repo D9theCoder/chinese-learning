@@ -8,6 +8,7 @@ import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "./SourceDetails";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Badge } from "@/components/ui/badge";
 import { CheckboxField } from "@/components/ui/checkbox-field";
@@ -501,8 +502,8 @@ function LessonReaderContent({
             .join(" ")}
         >
           <header className="reader-header">
-            <Button asChild variant="ghost">
-              <a href="/lessons">Back to lessons</a>
+            <Button asChild variant="link">
+              <a href="/lessons"><Icon name="back" />Back to lessons</a>
             </Button>
             <div className="reader-title-group">
               <div className="pronunciation-heading">

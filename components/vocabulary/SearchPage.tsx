@@ -170,7 +170,7 @@ export function SearchPage() {
   return (
     <>
       <div className="page-intro">
-        <Button asChild variant="link"><a href="/express">Back to Express Learn</a></Button>
+        <Button asChild variant="link"><a href="/express"><Icon name="back" />Back to Express Learn</a></Button>
         <h1>Explore the source</h1>
         <p>Find vocabulary, grammar, and sentences in your lessons.</p>
       </div>

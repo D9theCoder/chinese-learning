@@ -185,15 +185,15 @@ export function WritingPage() {
   }
   return (
     <DevicePronunciationProvider scope={`writing:${selected?.character ?? ""}:${selected?.sourceItemId ?? ""}`}>
-    <div className="practice-region">
+    <div className="practice-region writing-page">
       <div className="page-intro">
         {returnTo ? <Button asChild variant="link"><a href={returnTo} onClick={(event) => {
           event.preventDefault();
           const referrer = document.referrer ? new URL(document.referrer) : null;
           if (referrer?.origin === window.location.origin && `${referrer.pathname}${referrer.search}${referrer.hash}` === returnTo && window.history.length > 1) router.back();
           else router.replace(returnTo);
-        }}><Icon name="previous" size={17} />{returnLabel(returnTo)}</a></Button> : null}
-        <h1>Practice a character</h1>
+        }}><Icon name="back" />{returnLabel(returnTo)}</a></Button> : null}
+        <h1>Writing practice</h1>
       </div>
       {selected && <div className="writing-summary" aria-live="polite">
         <div className="pronunciation-heading">
