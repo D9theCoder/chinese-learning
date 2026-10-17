@@ -109,6 +109,16 @@ body {
   background: var(--accent);
   color: var(--primary);
 }
+[id^="source-"] {
+  scroll-margin-top: calc(var(--reader-toolbar-height, 0px) + 24px);
+}
+[id^="source-"]:target .source-prose,
+.dialogue-line:target .zh {
+  background: var(--accent);
+  color: var(--primary);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 a {
   color: inherit;
   text-underline-offset: 4px;

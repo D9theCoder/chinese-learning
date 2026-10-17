@@ -160,7 +160,7 @@ export function SearchPage() {
           )}
         />
         <Button asChild variant="secondary">
-          <a href={`/lessons/${entry.lesson_number}#${entry.section_id}`}>
+          <a href={`/lessons/${entry.lesson_number}?view=source#source-${entry.id}`}>
             Open source section
           </a>
         </Button>

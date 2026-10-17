@@ -27,6 +27,12 @@ release acceptance remain outside the completed work.
   withheld from core study; complete remaining items retain their canonical IDs.
   Optional practice/reference and mixed-section optional tasks do not count
   toward core progress. Saved source-only and optional positions still resume.
+- Source search's **Open source section** opens Original source at the exact
+  canonical sentence or grammar item and highlights its text in mint. Item-ID
+  anchors distinguish repeated text; the highlight remains while that item is
+  the URL target. Verified in Chromium at desktop and 390px phone widths with
+  sentence and grammar navigation, including a grammar heading repeated in an
+  earlier dialogue.
 - 618 app-authored English learning aids in static per-lesson maps, separate
   from canonical corpus fields. Reading lines, comprehension questions, and
   missing-English grammar explanations are covered; source English wins.

@@ -76,6 +76,7 @@ export function TextSection({ section, translations, learning }: Props) {
           <div
             className={`dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
             key={text(line.id) ?? index}
+            id={text(line.id) ? `source-${line.id}` : undefined}
           >
             {hasSpeaker ? (
               <div className="speaker" lang="zh-Hans">
