@@ -22,6 +22,17 @@ release acceptance remain outside the completed work.
   aligned vocabulary columns and dialogue speakers, grouped chapter metadata,
   and tighter section/tool spacing. Phone vocabulary and dialogue retain their
   stacked layouts; canonical source content and section order remain intact.
+- Writing uses an icon-only flag beside the character/source summary, without
+  the redundant Source word prefix or introductory instructions. Hanzi, printed
+  pinyin, writing status, both pronunciation controls, and live stroke feedback
+  remain. The picker keeps its accessible label; Animate, toggleable Outline,
+  and Review share a compact action row. The square canvas adapts to viewport
+  height while retaining a usable minimum; short screens, enlarged text, expanded
+  voice setup, and long error messages may scroll rather than clip controls.
+  Chromium smoke checks fit the full normal page without scrolling at 390×844,
+  360×800, 1365×768, and 1089×720; contextual Back also fits at 390×844.
+  Flag/unflag, outline toggle, animation, practice start, review enrollment,
+  character picker, and voice-setup disclosure were exercised.
 - Curated Learning and complete Original source views across all 15 lessons.
   Missing-input/audio-only tasks and the known corrupt lesson-four example are
   withheld from core study; complete remaining items retain their canonical IDs.

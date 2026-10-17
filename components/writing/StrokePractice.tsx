@@ -108,7 +108,7 @@ export default function StrokePractice({
             if (!abort.signal.aborted) {
               setReady(true);
               setFeedback(
-                blind ? "Write from the source-word cue, or reveal the character when needed." : `${loaded.data.strokes.length} strokes. Watch the order, then practice.`,
+                blind ? "Write from the source-word cue, or reveal the character when needed." : `${loaded.data.strokes.length} strokes.`,
               );
             }
           },
@@ -320,6 +320,7 @@ export default function StrokePractice({
           variant="secondary"
           disabled={!ready || (blind && !answerVisible)}
           aria-pressed={outline}
+          aria-label={`Outline: ${outline ? "shown" : "hidden"}`}
           onClick={() => {
             if (!outline) session.current?.hint();
             if (outline) void writer.current?.hideOutline();
@@ -327,7 +328,7 @@ export default function StrokePractice({
             setOutline(!outline);
           }}
         >
-          Outline: {outline ? "shown" : "hidden"}
+          Outline
         </Button>
         {!ready ? (
           <Button
@@ -341,12 +342,12 @@ export default function StrokePractice({
             Retry loading
           </Button>
         ) : null}
+        {allowEnrollment && sourceItemId && revision ? (
+          <Button variant="secondary" aria-label="Add to writing review" title="Add to writing review" onClick={() => void enroll()}>
+            Review
+          </Button>
+        ) : null}
       </div>
-      {allowEnrollment && sourceItemId && revision ? (
-        <Button variant="secondary" onClick={() => void enroll()}>
-          Add to writing review
-        </Button>
-      ) : null}
     </>
   );
 }

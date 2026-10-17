@@ -194,7 +194,6 @@ export function WritingPage() {
           else router.replace(returnTo);
         }}><Icon name="previous" size={17} />{returnLabel(returnTo)}</a></Button> : null}
         <h1>Practice a character</h1>
-        <p>Watch its strokes. Then write it yourself.</p>
       </div>
       {selected && <div className="writing-summary" aria-live="polite">
         <div className="pronunciation-heading">
@@ -203,7 +202,7 @@ export function WritingPage() {
           {selected.sourceWord ? (
             <>
             <p className="small muted writing-source">
-              Source word: <span lang="zh-Hans">{selected.sourceWord}</span>
+              <span lang="zh-Hans">{selected.sourceWord}</span>
               {selected.printedPinyin ? (
                 <span className="pinyin"> · <PinyinText>{selected.printedPinyin}</PinyinText></span>
               ) : null}
@@ -213,7 +212,7 @@ export function WritingPage() {
           ) : null}
         </div>
         <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
-        <StudyActions id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
+        <StudyActions compact id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
       </div>}
       {choices.length ? (
         <div className="practice-nav">
