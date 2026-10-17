@@ -9,9 +9,9 @@ const root = resolve(process.env.CHINESE_CORPUS_ROOT || process.cwd());
 // Restart after a canonical corpus update to publish its new revision.
 const sourceRevision = computeCorpusRevision(root);
 
-// Reuse schema compilation and source metadata for this process's revision.
-// Lesson files still pass path, schema, and identity checks on each read.
-// No learner data or request state is retained in this source-only repository.
+// Reuse validated lessons, parsed indexes, and prepared search data for this
+// process's revision. Lessons pass path/schema/identity checks before caching.
+// No learner data, query results, or request state is retained.
 let sourceRepository: ReturnType<typeof createRepository> | undefined;
 export const getRepository = cache(() =>
   (sourceRepository ??= sourceRevision.then((revision) =>

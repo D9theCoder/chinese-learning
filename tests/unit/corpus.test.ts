@@ -5,13 +5,14 @@ import { tmpdir } from "node:os";
 import {
   createRepository,
   type VocabularySearchEntry,
+  type IndexEntry,
 } from "@/lib/corpus/repository";
 import {
   validateLesson,
   validateAppendix,
 } from "@/lib/corpus/validation.generated";
 import { InvalidCorpusError } from "@/lib/corpus/schema-validation";
-import { characters } from "@/lib/corpus/content";
+import { characters, findRecord, object } from "@/lib/corpus/content";
 import { parseSearchParams } from "@/lib/corpus/search-params";
 
 let repository: Awaited<ReturnType<typeof createRepository>>;
@@ -25,6 +26,17 @@ beforeAll(async () => {
 afterAll(async () => {
   await rm(fixture, { recursive: true, force: true });
 });
+
+async function withSnapshotFixture(run: (root: string) => Promise<void>) {
+  const root = await mkdtemp(join(tmpdir(), "chinese-search-snapshot-"));
+  try {
+    for (const path of ["manifest.json", "schemas", "books", "generated"])
+      await cp(path, join(root, path), { recursive: true });
+    await run(root);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
 
 describe("canonical corpus integration", () => {
   it("discovers 15 populated lessons and the explicitly partial appendix", async () => {
@@ -251,7 +263,7 @@ describe("canonical corpus integration", () => {
   });
   it("lists every vocabulary practice character with its first source", async () => {
     const list = await repository.listCharacters();
-    const entries = (await repository.index("vocabulary")).sort(
+    const entries = (await repository.index("vocabulary")).toSorted(
       (a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id),
     );
     const expected: string[] = [];
@@ -330,6 +342,117 @@ describe("canonical corpus integration", () => {
     } finally {
       await rm(outside);
     }
+  });
+});
+
+describe("immutable search snapshots", () => {
+  it("keeps a loaded revision coherent while a new repository sees updated sources", async () => {
+    await withSnapshotFixture(async (root) => {
+      const first = await createRepository(root, "a".repeat(64));
+      const original = await first.search("vocabulary", "xuexi", 4);
+      const lessonPath = join(root, "books/dc2-ec1/lessons/l04.json");
+      const lesson = JSON.parse(await readFile(lessonPath, "utf8"));
+      findRecord(lesson, "dc2-ec1-l04-v003")!.pinyin = "snapshotword";
+      await writeFile(lessonPath, JSON.stringify(lesson));
+      const indexPath = join(root, "generated/vocabulary-index.json");
+      const index = JSON.parse(await readFile(indexPath, "utf8"));
+      index.entries.find((entry: IndexEntry) => entry.id === "dc2-ec1-l04-v003").pinyin = "snapshotword";
+      await writeFile(indexPath, JSON.stringify(index));
+
+      expect(await first.search("vocabulary", "xuexi", 4)).toEqual(original);
+      expect(await first.search("vocabulary", "snapshotword", 4)).toEqual([]);
+      expect((await first.getItem("dc2-ec1-l04-v003"))?.pinyin).toBe("xuéxí");
+
+      const second = await createRepository(root, "b".repeat(64));
+      const updated = await second.search("vocabulary", "snapshotword", 4);
+      expect(updated.map((entry) => entry.id)).toEqual(["dc2-ec1-l04-v003"]);
+      expect((await second.getItem("dc2-ec1-l04-v003"))?.pinyin).toBe("snapshotword");
+      expect((await first.envelope(original, {})).corpus_revision).toBe("a".repeat(64));
+      expect((await second.envelope(updated, {})).corpus_revision).toBe("b".repeat(64));
+    });
+  });
+
+  it("allows a repaired index to serve searches after concurrent load failures", async () => {
+    await withSnapshotFixture(async (root) => {
+      const path = join(root, "generated/vocabulary-index.json");
+      const source = await readFile(path, "utf8");
+      await writeFile(path, "{");
+      const snapshot = await createRepository(root);
+      const failed = await Promise.allSettled(
+        Array.from({ length: 3 }, () => snapshot.search("vocabulary", "xuexi", 4)),
+      );
+      expect(failed.map((result) => result.status)).toEqual(["rejected", "rejected", "rejected"]);
+      for (const result of failed)
+        if (result.status === "rejected") expect(result.reason).toBeInstanceOf(SyntaxError);
+      await writeFile(path, source);
+      expect((await snapshot.search("vocabulary", "xuexi", 4)).map((entry) => entry.id))
+        .toEqual(["dc2-ec1-l04-v003"]);
+    });
+  });
+
+  it("revalidates repaired lessons rather than retaining a failed load", async () => {
+    await withSnapshotFixture(async (root) => {
+      const path = join(root, "books/dc2-ec1/lessons/l04.json");
+      const source = await readFile(path, "utf8");
+      const lesson = JSON.parse(source);
+      lesson.extraction.status = "guessed";
+      await writeFile(path, JSON.stringify(lesson));
+      const snapshot = await createRepository(root);
+      await expect(snapshot.search("vocabulary", "xuexi", 4)).rejects.toBeInstanceOf(InvalidCorpusError);
+      await writeFile(path, source);
+      expect((await snapshot.search("vocabulary", "xuexi", 4)).map((entry) => entry.id))
+        .toEqual(["dc2-ec1-l04-v003"]);
+    });
+  });
+
+  it("requires each hit to exist in its claimed canonical lesson and section", async () => {
+    await withSnapshotFixture(async (root) => {
+      const path = join(root, "generated/vocabulary-index.json");
+      const index = JSON.parse(await readFile(path, "utf8"));
+      const valid = index.entries.find((entry: IndexEntry) => entry.id === "dc2-ec1-l04-v003");
+      index.entries = [
+        { ...valid, hanzi: "membershipfixture" },
+        { ...valid, hanzi: "membershipfixture", id: "dc2-ec1-l04-v999" },
+        { ...valid, hanzi: "membershipfixture", section_id: "dc2-ec1-l04-s99" },
+        { ...valid, hanzi: "membershipfixture", section_id: "dc2-ec1-l04-s01" },
+        { ...valid, hanzi: "membershipfixture", lesson_number: 99 },
+      ];
+      await writeFile(path, JSON.stringify(index));
+      const snapshot = await createRepository(root);
+      const results = await snapshot.search("vocabulary", "membershipfixture") as VocabularySearchEntry[];
+      expect(results).toHaveLength(1);
+      expect(results[0].source_occurrences).toEqual([{
+        id: valid.id,
+        lesson_number: valid.lesson_number,
+        section_id: valid.section_id,
+        lesson_title: valid.lesson_title,
+      }]);
+    });
+  });
+
+  it("does not let character listing or consumer mutation corrupt later searches", async () => {
+    const snapshot = await createRepository(process.cwd());
+    const entries = await snapshot.index("vocabulary");
+    const order = entries.map((entry) => entry.id);
+    const original = await snapshot.search("vocabulary", "xuexi", 4) as VocabularySearchEntry[];
+    await snapshot.listCharacters();
+    expect((await snapshot.index("vocabulary")).map((entry) => entry.id)).toEqual(order);
+    expect(Reflect.set(entries, "0", entries[1])).toBe(false);
+    const target = entries.find((entry) => entry.id === "dc2-ec1-l04-v003")!;
+    expect(Reflect.set(target, "pinyin", "broken")).toBe(false);
+    expect(Reflect.set(object(target.definitions), "en", "broken")).toBe(false);
+    const item = (await snapshot.getItem(target.id))!;
+    expect(Reflect.set(item, "id", "broken")).toBe(false);
+    original[0].source_occurrences = [];
+    const next = await snapshot.search("vocabulary", "xuexi", 4) as VocabularySearchEntry[];
+    expect(next[0].source_occurrences).toEqual([{
+      id: target.id,
+      lesson_number: 4,
+      section_id: target.section_id,
+      lesson_title: target.lesson_title,
+    }]);
+    expect(next[0].pinyin).toBe("xuéxí");
+    expect((await snapshot.getItem(target.id))?.id).toBe(target.id);
   });
 });
 

@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 2026-10-15. The learning prototype is implemented. Private Vercel preview
+Updated 2026-10-17. The learning prototype is implemented. Private Vercel preview
 and Production hosting are configured; public distribution and physical mobile
 release acceptance remain outside the completed work.
 
@@ -71,6 +71,24 @@ release acceptance remain outside the completed work.
 - Read-only corpus repository with schema-generated types and standalone AJV
   validators, strict version/path checks, bounded deterministic search, canonical
   lookups, private no-store envelopes, source revision and payload SHA-256 hashes.
+- Search reuses immutable, repository-scoped indexes and validated lessons,
+  sharing in-flight reads across search kinds. Lowercase and pinyin lookup forms,
+  vocabulary grouping keys, result order, and canonical section/record membership
+  are prepared once; private API responses remain uncached. Failed source loads
+  can recover after repair; publishing corpus updates still requires a restart.
+  A throwaway before/after comparison matched all 960 combinations of search
+  scope, language, term, lesson filter, and limit exactly. In local Node runs
+  (25 warm samples), all-source `a` fell from 18.56 ms to 0.95 ms and empty search
+  from 15.94 ms to 0.56 ms, with no warm index/lesson file reads. Production
+  Chromium fetch medians were 8–11 ms across five sampled terms; a fresh-origin
+  form submission displayed 律师 for `lvshi` in 66 ms. These are local timings,
+  not deployed-network or physical-device acceptance.
+  Snapshot regressions cover independent revisions, repaired failed loads,
+  canonical membership, and mutation/order isolation. All 205 unit/component
+  tests and 42 production Chromium/API browser checks passed, together with the
+  production build, corpus reconciliation, and TypeScript checks. Existing
+  review-copy assertions and writing-page selectors were corrected without
+  changing those learning flows.
 - Individual-character Hanzi Writer animation/quiz with locally bundled geometry,
   abortable event listeners, responsive touch target, normalized callbacks, and
   persisted attempts. Geometry is separate from textbook diagrams.

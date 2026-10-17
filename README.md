@@ -113,8 +113,17 @@ or All. Pinyin searches ignore tone marks and accept `v` for `ü`, so `xuexi` an
 `lvshi` match printed `xuéxí` and `lǜshī`.
 
 Envelopes carry schema version, coverage, a source-wide SHA-256 revision, and a
-separate payload hash. Private APIs are not service-worker cached. Source revisions
-are immutable for a server process: restart after an intentional canonical change.
+separate payload hash. Private APIs remain `private, no-store` and are not
+service-worker cached. Each server repository lazily caches its parsed indexes
+and path/schema/identity-checked lessons, including in-flight loads. Search fields,
+printed-pinyin lookup forms, vocabulary grouping keys, ordering, and canonical
+section/record membership are prepared once and reused. Cached source objects are
+immutable; learner data and query results are not retained in these caches.
+Failed loads can be retried after the source is repaired.
+
+Source revisions are immutable for a server process: regenerate derived indexes
+and restart after an intentional corpus change. Use a production build to measure
+search latency; the first development request may also compile its Next.js route.
 
 See [corpus reconciliation](docs/corpus-reconciliation.md) for source counts,
 missing exercise IDs, and defects preserved for separate review. Structural
