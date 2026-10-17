@@ -25,7 +25,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { useScrollMemory } from "./use-scroll-memory";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
-import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingLegend } from "@/components/progress/StudyProgress";
+import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 
@@ -260,7 +260,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
           router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false });
         }}>Clear filters</Button>}
         <CheckboxField checked={flaggedOnly} disabled={study.isLoading || Boolean(study.error)} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>
-        {branch === "words" && <details className="writing-status-key"><summary>Writing status key</summary><WritingLegend /></details>}
+        {branch === "words" && <details className="writing-status-key"><summary>Writing status key</summary></details>}
       </div>
     </details>{practice}</div>}
     {!grammarDetail && !practiceActive && branch !== "grammar" && <PronunciationNotice />}

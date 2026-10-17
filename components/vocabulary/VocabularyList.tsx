@@ -22,7 +22,7 @@ import {
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingCue, WritingLegend } from "@/components/progress/StudyProgress";
+import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingCue } from "@/components/progress/StudyProgress";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 
@@ -171,7 +171,7 @@ function VocabularyRows({
   return (
     <>
       {(writing.error || study.error) && <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert>}
-      {!pronunciation && entries.length > 0 && <details className="writing-status-key"><summary>Writing status key</summary><WritingLegend /></details>}
+      {!pronunciation && entries.length > 0 && <details className="writing-status-key"><summary>Writing status key</summary></details>}
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);

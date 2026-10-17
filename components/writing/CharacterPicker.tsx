@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { filterCharacterChoices, type CharacterChoice } from "@/lib/writing/character-options";
 import type { WritingProgress } from "@/lib/progress/writing";
 import type { StudyMarks } from "@/lib/progress/study-marks";
-import { writingLabels, WritingLegend } from "@/components/progress/StudyProgress";
+import { writingLabels } from "@/components/progress/StudyProgress";
 
 type CharacterGridHandle = { focusOption: (index: number) => void };
 
@@ -242,7 +242,6 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
             onChoose={(choice) => { onChoose(choice); setOpen(false); setQuery(""); }} />
           {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <p className="character-picker-empty">{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p> : null}
           {/* <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p> */}
-          <WritingLegend />
         </PopoverContent>
       </Popover>
     </Field>

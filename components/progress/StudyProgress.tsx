@@ -36,10 +36,6 @@ export function WritingCue({ status }: { status: WritingStatus }) {
   </span>;
 }
 
-export function WritingLegend() {
-  return <p className="writing-legend small muted">Writing: green = no mistakes; yellow = completed with mistakes; neutral = unfinished. Flags are saved separately.</p>;
-}
-
 export function StudyActions({ id, label, mark, allowStudied = false, compact = false, unavailable = false }: {
   id: string;
   label: string;

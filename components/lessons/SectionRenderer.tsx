@@ -7,7 +7,7 @@ import { VocabularyList } from "@/components/vocabulary/VocabularyList";
 import { ExerciseResponse } from "@/components/exercises/ExerciseResponse";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import type { ReactNode } from "react";
-import { CharacterPracticeLinks, WritingLegend } from "@/components/progress/StudyProgress";
+import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 
@@ -176,7 +176,6 @@ export function CharacterWritingSection({
         translations={learning ? translations : undefined}
       />
       <h3>Practice characters</h3>
-      <WritingLegend />
       <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} returnTo={returnTo} />
     </>
   );
