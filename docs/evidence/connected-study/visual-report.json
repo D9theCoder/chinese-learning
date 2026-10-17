@@ -1,0 +1,122 @@
+[
+  {
+    "viewport": "desktop",
+    "route": "/express/words/dc2-ec1/4",
+    "state": "practice",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Chapter 4 words: 你学习法语吗 · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/express/words/dc2-ec1/4",
+    "state": "practice-revealed",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Chapter 4 words: 你学习法语吗 · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/",
+    "state": "home",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Your study space"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/review",
+    "state": "recall",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Vocabulary review | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/review",
+    "state": "card-manager",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Vocabulary review | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/express/flagged",
+    "state": "flags",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Flagged material · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/settings",
+    "state": "settings",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Settings & your data | Chinese learning"
+  },
+  {
+    "viewport": "desktop",
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "route": "/express/words/dc2-ec1/4",
+    "state": "practice",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Chapter 4 words: 你学习法语吗 · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/express/words/dc2-ec1/4",
+    "state": "practice-revealed",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Chapter 4 words: 你学习法语吗 · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/",
+    "state": "home",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Your study space"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/review",
+    "state": "recall",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Vocabulary review | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/review",
+    "state": "card-manager",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Vocabulary review | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/express/flagged",
+    "state": "flags",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Flagged material · Express Learn | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/settings",
+    "state": "settings",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Settings & your data | Chinese learning"
+  },
+  {
+    "viewport": "mobile",
+    "errors": []
+  }
+]

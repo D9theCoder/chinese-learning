@@ -21,6 +21,8 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { useStudyDestination } from "@/lib/navigation/use-study-destination";
+import { writingHref } from "@/lib/navigation/return-context";
 const StrokePractice = dynamic(() => import("./StrokePractice"), {
   ssr: false,
   loading: () => (
@@ -50,6 +52,7 @@ export function WritingPage() {
     "Loading characters from your source vocabulary…",
   );
   const [tone, setTone] = useState<"info" | "warning" | "error">("info");
+  const destinationError = useStudyDestination(selected ? { id: "writing", href: writingHref(selected.character, { sourceId: selected.sourceItemId, returnTo: returnTo ?? undefined }), label: "Character writing practice", itemId: `character:${selected.character}` } : null);
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
@@ -177,7 +180,7 @@ export function WritingPage() {
     window.history.replaceState(
       null,
       "",
-      `/writing?character=${encodeURIComponent(choice.character)}${choice.sourceItemId ? `&source=${choice.sourceItemId}` : ""}`,
+      writingHref(choice.character, { sourceId: choice.sourceItemId, returnTo: returnTo ?? undefined }),
     );
   }
   return (
@@ -236,6 +239,7 @@ export function WritingPage() {
         </div>
       ) : null}
       <PronunciationNotice />
+      {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
       {writing.error || study.error ? <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert> : null}
       {message ? (
         <Alert variant={tone} role={tone === "error" ? undefined : "status"}>

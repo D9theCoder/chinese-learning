@@ -44,7 +44,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   async function persist(completed: boolean) {
     if (!draft.current) return;
     try {
-      await db.exerciseAttempts.put({ ...draft.current, completed });
+      await db.exerciseAttempts.put({ ...draft.current, completed, updatedAt: new Date().toISOString() });
       setFailed(false);
       setMessage(
         completed
@@ -71,6 +71,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         ? new Date().toISOString()
         : (draft.current?.createdAt ?? new Date().toISOString()),
       completed: false,
+      updatedAt: new Date().toISOString(),
       grading: "ungraded",
     };
     if (timer.current) clearTimeout(timer.current);

@@ -176,7 +176,7 @@ function VocabularyRows({
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
           return (
-            <div key={text(entry.id) ?? index} className={[
+            <div key={text(entry.id) ?? index} data-study-item={text(entry.id)} className={[
               "vocabulary-entry",
               layout === "stacked" ? "vocabulary-stacked" : "",
               pronunciation ? layout === "stacked" ? "express-word-row" : "pronunciation-columns" : "",

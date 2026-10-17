@@ -2704,3 +2704,55 @@ details[open] > *:not(summary) {
   .express-word-group h2 { margin-top: 12px; }
 }
 .backup-preview { overflow-x: auto; }
+
+/* Connected study flows extend the existing flat, bilingual surfaces. */
+.recent-study { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.home-utilities { margin-block: 24px; }
+.study-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.study-filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-block: 18px; }
+.study-filter-row > *, .collection-practice-start > *, .flagged-row > *, .session-heading > * { min-width: 0; }
+.express-material-tools { position: relative; }
+.express-material-tools .express-tools > summary { padding-right: 108px; }
+/* Align with the summary's 44px row after its border and block padding. */
+.collection-practice-start { position: absolute; top: 5px; right: 0; height: 44px; display: flex; align-items: center; }
+.collection-practice-options { width: min(340px, calc(100vw - 36px)); padding: 18px; }
+.collection-practice-options .field { margin-block: 16px; }
+.collection-practice-start p { margin-bottom: 0; }
+.collection-practice { margin-block: 20px; }
+.collection-practice .review-front { margin-block: 24px; overflow-wrap: anywhere; }
+.collection-practice .meaning, .collection-practice .pinyin { display: block !important; }
+.practice-answer { padding-top: 16px; border-top: 1px solid var(--border); }
+.practice-answer .study-inline-actions { margin-block: 20px 12px; }
+.practice-pinyin { color: var(--pinyin-ink); }
+.session-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.session-heading h2 { margin: 0; }
+.session-progress { margin-block: 20px 10px; }
+.session-finish { padding-block: 24px; border-bottom: 1px solid var(--border); }
+.review-rating-note { margin-top: 20px; }
+.writing-recall > [data-slot="button"] { margin-bottom: 12px; }
+.review-manager { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 16px; }
+.review-manager > summary, .collection-practice-start summary { min-height: 44px; cursor: pointer; padding-block: 10px; font-weight: 600; }
+.card-browser-list { list-style: none; padding: 0; }
+.card-browser-list > li { padding-block: 20px; border-bottom: 1px solid var(--border); }
+.card-browser-meaning { white-space: pre-line; overflow-wrap: anywhere; }
+.remove-card-confirmation { flex-basis: 100%; }
+.remove-card-confirmation [data-slot="button"] + [data-slot="button"] { margin-left: 10px; }
+.writing-recall { margin-block: 18px; }
+.recall-cue { font-size: 1.125rem; }
+.flagged-group { margin-block: 28px; }
+.flagged-list { padding-inline: 24px; }
+.flagged-row { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding-block: 20px; }
+.flagged-row + .flagged-row { border-top: 1px solid var(--border); }
+.flagged-row p { margin-block: 0 6px; overflow-wrap: anywhere; }
+.flagged-row > div { flex: 1; }
+.flagged-row > [data-slot="button"] { flex-shrink: 0; }
+.backup-status { margin-block: 16px; }
+.backup-reminder { margin-block: 24px; }
+#backups { scroll-margin-top: 24px; }
+@media (max-width: 759px) {
+  .collection-practice-options [data-slot="select-trigger"] { width: 100%; }
+  .flagged-row { flex-direction: column; gap: 10px; }
+  .flagged-list { padding-inline: 18px; }
+  .session-heading { align-items: start; }
+  .session-heading > [data-slot="button"] { margin-left: auto; }
+}

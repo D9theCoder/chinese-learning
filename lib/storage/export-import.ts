@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { LearningDatabase, db } from "./db.client";
+import { isStudyPath } from "@/lib/navigation/study-destination";
 import { isStudyMarkId } from "@/lib/progress/ids";
 
 const canonicalId = z.string().regex(/^dc2-ec1-[a-z0-9-]+$/);
@@ -38,6 +39,22 @@ const log = z
     learning_steps: numeric,
   })
   .strict();
+const reviewCardSchema = z
+    .object({
+      id: z.string(),
+      sourceItemId: canonicalId,
+      kind: z.enum(["recognition", "writing"]),
+      front: z.string().max(1000),
+      back: z.string().max(10000),
+      corpusRevision: z.string(),
+      card,
+      due: numeric,
+      algorithmVersion: z.string(),
+      suspended: z.boolean().optional(),
+      updatedAt: timestamp.optional(),
+    })
+    .strict();
+
 const schemas = {
   lessonProgress: z
     .object({
@@ -54,6 +71,7 @@ const schemas = {
       exerciseId: canonicalId,
       answer: z.string().max(10000),
       createdAt: timestamp,
+      updatedAt: timestamp.optional(),
       completed: z.boolean(),
       grading: z.literal("ungraded"),
     })
@@ -73,25 +91,15 @@ const schemas = {
       strokeDataRevision: z.string().optional(),
     })
     .strict(),
-  reviewCards: z
-    .object({
-      id: z.string(),
-      sourceItemId: canonicalId,
-      kind: z.enum(["recognition", "writing"]),
-      front: z.string().max(1000),
-      back: z.string().max(10000),
-      corpusRevision: z.string(),
-      card,
-      due: numeric,
-      algorithmVersion: z.string(),
-    })
-    .strict(),
+  reviewCards: reviewCardSchema,
   reviewLogs: z
     .object({
       id: z.uuid(),
       cardId: z.string(),
       rating: z.number().int().min(1).max(4),
       reviewedAt: timestamp,
+      previousCard: reviewCardSchema.optional(),
+      nextCard: reviewCardSchema.optional(),
       log,
       algorithmVersion: z.string(),
     })
@@ -110,6 +118,30 @@ const schemas = {
       updatedAt: timestamp,
     })
     .strict(),
+  studyDestinations: z.object({
+    id: z.enum(["lesson", "express", "writing", "review"]),
+    href: z.string().refine(isStudyPath),
+    label: z.string().min(1).max(200),
+    itemId: studyMarkId.optional(),
+    position: numeric.max(100_000_000),
+    updatedAt: timestamp,
+  }).strict(),
+  collectionPractice: z.object({
+    id: z.string().refine((value) => value.startsWith("/express/") && isStudyPath(value)),
+    entryIds: z.array(canonicalId).min(1).max(10),
+    revision: z.string(),
+    expressRevision: z.string(),
+    answers: z.array(z.enum(["again", "recalled"])).max(10),
+    revealed: z.boolean(),
+    updatedAt: timestamp,
+  }).strict().refine((value) => value.answers.length <= value.entryIds.length && new Set(value.entryIds).size === value.entryIds.length),
+  reviewSessions: z.object({
+    id: z.literal("current"),
+    cardIds: z.array(z.string()).max(10),
+    completedIds: z.array(z.string()).max(10),
+    kind: z.enum(["all", "recognition", "writing"]),
+    updatedAt: timestamp,
+  }).strict().refine((value) => new Set(value.cardIds).size === value.cardIds.length && new Set(value.completedIds).size === value.completedIds.length && value.completedIds.every((id) => value.cardIds.includes(id))),
 };
 /** Stores restored from a backup. Older backups may carry extra keys. */
 const tables = Object.keys(schemas);
@@ -125,6 +157,9 @@ export const backupSchema = z
         reviewCards: z.array(schemas.reviewCards),
         reviewLogs: z.array(schemas.reviewLogs),
         preferences: z.array(schemas.preferences),
+        studyDestinations: z.array(schemas.studyDestinations).optional(),
+        collectionPractice: z.array(schemas.collectionPractice).optional(),
+        reviewSessions: z.array(schemas.reviewSessions).optional(),
         // Older schemaVersion 1 backups predate shared study marks.
         studyMarks: z.array(schemas.studyMarks).optional(),
         // Removed with the download system; accepted and ignored so backups

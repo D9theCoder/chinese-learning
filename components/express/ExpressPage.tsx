@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import { characters, object, text } from "@/lib/corpus/content";
@@ -26,6 +27,10 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
 import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingLegend } from "@/components/progress/StudyProgress";
 import { CheckboxField } from "@/components/ui/checkbox-field";
+import { useStudyDestination } from "@/lib/navigation/use-study-destination";
+
+const CollectionPractice = dynamic(() => import("./CollectionPractice"));
+const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 
 function useResource<T>(url: string | null) {
   const [resource, setResource] = useState<{ url: string; value?: ExpressEnvelope<T>; error?: string; status?: number } | null>(null);
@@ -76,6 +81,10 @@ function PageHeading({ title, description, back }: { title: string; description?
 }
 
 export function ExpressPage({ path }: { path: string[] }) {
+  if (path[0] === "flagged" && path.length === 1) return <FlaggedMaterial />;
+  return <ExpressCatalogPage path={path} />;
+}
+function ExpressCatalogPage({ path }: { path: string[] }) {
   const overview = useResource<ExpressOverview>("/api/corpus/express");
   useScrollMemory(Boolean(overview.value && path.length <= 1));
   const preferences = useLiveQuery(() => db.preferences.toArray());
@@ -107,6 +116,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
       <MenuRow href={hskHref} title="Specialized HSK topics" icon={<MessagesSquare aria-hidden="true" />} description={hskDescription} detail={publishedCourses.length === 1 ? `App-curated collections · HSK ${publishedCourses[0].level}` : "App-curated collections"} />
     </Card>
     <Button asChild variant="link"><Link href="/vocabulary"><Search size={18} aria-hidden="true" />Search source</Link></Button>
+    <Button asChild variant="link"><Link href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</Link></Button>
   </>;
   }
   if (path[0] === "words" && path.length === 1) return <>
@@ -157,7 +167,11 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   const pathname = usePathname();
   const router = useRouter();
   const search = useSearchParams();
-  const currentRoute = search.toString() ? `${pathname}?${search}` : pathname;
+  const routeParams = new URLSearchParams(search);
+  routeParams.delete("resumeStudy");
+  routeParams.delete("practice");
+  const currentRoute = routeParams.size ? `${pathname}?${routeParams}` : pathname;
+  const practiceActive = search.get("practice") === "1";
   const branch = path[0];
   const bookId = branch === "words" ? path[1] : search.get("book") ?? overview.books[0]?.id ?? "";
   const book = overview.books.find((book) => book.id === bookId);
@@ -166,8 +180,17 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   const category = path[1] as GrammarCategory;
   const grammarDetail = branch === "grammar" && path.length === 3;
   const [query, setQuery] = useState(search.get("q") ?? "");
-  const [pages, setPages] = useState<{ scope: string; entries: LearningEntry[]; available: number; next: string | null; revision: string } | null>(null);
+  const [pages, setPages] = useState<{ scope: string; entries: LearningEntry[]; available: number; next: string | null; revision: string; expressRevision: string } | null>(null);
   const [cursor, setCursor] = useState<string | null>(null);
+  const [resume, setResume] = useState<{ route: string; itemId?: string } | null>(null);
+  useEffect(() => {
+    let active = true;
+    if (!search.has("resumeStudy") || practiceActive) return;
+    void db.studyDestinations.get("express").then((saved) => {
+      if (active) setResume({ route: currentRoute, itemId: saved?.href === currentRoute ? saved.itemId : undefined });
+    }).catch(() => { if (active) setResume({ route: currentRoute }); });
+    return () => { active = false; };
+  }, [currentRoute, practiceActive, search]);
   const params = new URLSearchParams({ limit: "50" });
   if (branch !== "topics") params.set("book", bookId);
   if (chapterNumber) params.set("lesson", String(chapterNumber));
@@ -187,9 +210,12 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
     const data = resource.value.data as BrowsePage;
     setPages((previous) => ({ scope, entries: cursor && previous?.scope === scope
       ? [...previous.entries, ...data.entries.filter((entry) => !previous.entries.some((old) => old.locator.bookId === entry.locator.bookId && old.locator.itemId === entry.locator.itemId))] : data.entries,
-      next: data.next_cursor, available: data.available, revision: resource.value!.corpus_revision }));
+      next: data.next_cursor, available: data.available, revision: resource.value!.corpus_revision, expressRevision: resource.value!.express_revision }));
   }
   const current = pages?.scope === scope ? pages : null;
+  const resumeItem = resume?.route === currentRoute ? resume.itemId : undefined;
+  const restoringPages = Boolean(search.has("resumeStudy") && !practiceActive && (!resume || (resumeItem && current && !current.entries.some((entry) => entry.locator.itemId === resumeItem) && current.next)));
+  if (restoringPages && resumeItem && current?.next && resource.value && cursor !== current.next) setCursor(current.next);
   const flaggedOnly = search.get("flagged") === "1";
   function setFlaggedOnly(value: boolean) { updateFilter("flagged", value ? "1" : ""); }
   const study = useStudyMarks(current?.entries.map((entry) => entry.locator.itemId) ?? []);
@@ -197,6 +223,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   useScrollMemory(Boolean(current || detail));
   function updateFilter(key: string, value: string) {
     const next = new URLSearchParams(search.toString());
+    next.delete("practice"); next.delete("resumeStudy");
     if (value && value !== "all") next.set(key, value); else next.delete(key);
     setCursor(null);
     router.replace(`/express/${path.join("/")}${next.size ? `?${next}` : ""}`, { scroll: false });
@@ -204,9 +231,11 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   const back = branch === "words" ? { href: "/express/words", label: "All chapters" } : branch === "topics" ? { href: `/express/topics/${path[1]}`, label: topicResource.value ? `HSK ${topicResource.value.data.course.level} topics` : "All topics" }
     : grammarDetail ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? "Grammar" } : { href: "/express/grammar", label: "All grammar" };
   const title = branch === "words" ? `Chapter ${path[2]}` : branch === "topics" ? topic?.title ?? "Topic material" : grammarDetail ? text(detail?.record.topic_zh) ?? "Grammar" : categoryLabels[category] ?? "Grammar";
+  const destinationError = useStudyDestination((current || detail) && !practiceActive && !restoringPages ? { id: "express", href: currentRoute, label: title, itemId: detail?.locator.itemId } : null);
+  const practice = current ? <CollectionPractice entries={current.entries} selection={displayed} revision={current.revision} expressRevision={current.expressRevision} route={currentRoute} title={title} active={practiceActive} onActiveChange={(active) => router.replace(`${currentRoute}${active ? `${currentRoute.includes("?") ? "&" : "?"}practice=1` : ""}`, { scroll: false })} /> : null;
   return <>
     <PageHeading title={title} description={branch === "words" && chapter ? <><span lang="zh-Hans">{text(chapter.title.zh)}</span><span className="pinyin"><PinyinText>{text(chapter.title.pinyin)}</PinyinText></span><span className="meaning">{text(chapter.title.en)}</span></> : detail ? <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}><PinyinText>{text(detail.record.topic_en)}</PinyinText></span> : topic?.description} back={back} />
-    {!grammarDetail && <details className="express-tools">
+    {!grammarDetail && !practiceActive && <div className="express-material-tools"><details className="express-tools">
       <summary>
         Find and filter
         <span className="express-tools-state small muted">{[
@@ -233,12 +262,16 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
         <CheckboxField checked={flaggedOnly} disabled={study.isLoading || Boolean(study.error)} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>
         {branch === "words" && <details className="writing-status-key"><summary>Writing status key</summary><WritingLegend /></details>}
       </div>
-    </details>}
-    {!grammarDetail && branch !== "grammar" && <PronunciationNotice />}
+    </details>{practice}</div>}
+    {!grammarDetail && !practiceActive && branch !== "grammar" && <PronunciationNotice />}
     {study.error && <Failure message={study.error} retry={study.retry} />}
+    {destinationError ? <StudyAlert variant="error">{destinationError}</StudyAlert> : null}
+    {restoringPages ? <p role="status" className="small muted">Loading entries up to your saved place…</p> : null}
     {resource.error && <Failure message={resource.error} retry={resource.retry}>{resource.status === 409 && <Button variant="link" onClick={() => { setCursor(null); setPages(null); resource.retry(); }}>Refresh collection</Button>}</Failure>}
     {grammarDetail ? detail ? <GrammarDetail entry={detail} /> : !resource.error && <ExpressLoading />
       : current ? <>
+        {practiceActive ? practice : null}
+        {!practiceActive ? <>
         <p className="small muted express-result-count" role="status">{flaggedOnly ? study.isLoading ? "Reading saved flags…" : study.error ? "Flag status unavailable" : `${displayed.length} flagged · ${current.entries.length} loaded of ${current.available}` : `${current.entries.length} of ${current.available}`} {branch === "words" ? "words" : branch === "grammar" ? "points" : "entries"}{search.get("q") ? ` matching “${search.get("q")}”` : ""}</p>
         {!current.entries.length ? <Empty className="study-empty"><h2>No matching entries</h2><p>Try another spelling or clear your search.</p>{search.get("q") && <Button variant="secondary" onClick={() => { setQuery(""); updateFilter("q", ""); }}>Clear search</Button>}</Empty>
           : flaggedOnly && study.isLoading ? <Skeleton aria-label="Reading saved flags" />
@@ -252,6 +285,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
           </div>)}</Card>
           : <TopicEntries entries={displayed} revision={current.revision} returnTo={currentRoute} />}
         {current.next && <Button variant="secondary" className="express-more" disabled={!resource.value} onClick={() => setCursor(current.next)}> {resource.value ? "Load more" : "Loading…"}<ArrowRight size={18} aria-hidden="true" /></Button>}
+        </> : null}
       </> : !resource.error && <ExpressLoading />}
   </>;
 }
@@ -277,7 +311,7 @@ function TopicEntries({ entries, revision, returnTo }: { entries: LearningEntry[
   // Keep reviewed interleaving/order, including vocabulary in mixed collections.
   return <div className="express-topic-entries">{entries.map((entry) => entry.locator.kind === "word"
     ? <Card className="express-word-list" key={entry.locator.itemId}><VocabularyList pronunciation progressSnapshot={{ writing, study }} entries={[{ ...entry.record, source: entry.source, verification: entry.verification }]} revision={revision} returnTo={returnTo} sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}} /></Card>
-    : <Card className="express-sentence" key={entry.locator.itemId}>
+    : <Card className="express-sentence" data-study-item={entry.locator.itemId} key={entry.locator.itemId}>
       {entry.context && entry.context.length > 0 && <div className="express-context"><span className="small muted">Previous source turn</span>{entry.context.map((context) => <div key={context.locator.itemId}><p lang="zh-Hans">{text(context.record.hanzi)}</p><p className="pinyin"><PinyinText>{text(context.record.pinyin) ?? "Pinyin not supplied"}</PinyinText></p><p className="meaning">{context.english.text ?? "Meaning not supplied"}</p></div>)}</div>}
       <div className="express-utterance"><div><p className="zh" lang="zh-Hans">{text(entry.record.hanzi)}</p><p className="pinyin"><PinyinText>{text(entry.record.pinyin) ?? "Pinyin not supplied"}</PinyinText></p></div><SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} /></div>
       <p className="meaning">{entry.english.text ?? "Meaning not supplied"}</p>

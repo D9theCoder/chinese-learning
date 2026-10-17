@@ -1,0 +1,105 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db, type CollectionPractice as SavedPractice } from "@/lib/storage/db.client";
+import { practiceEntries, resolvePractice } from "@/lib/express/practice";
+import type { LearningEntry } from "@/lib/express/types";
+import { text, object } from "@/lib/corpus/content";
+import { useStudyDestination } from "@/lib/navigation/use-study-destination";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { StudyAlert } from "@/components/ui/study-alert";
+import { PinyinText } from "@/components/ui/pinyin-text";
+import { LabeledField } from "@/components/ui/labeled-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SourceContent } from "@/components/lessons/SourceContent";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+export default function CollectionPractice({ entries, selection, revision, expressRevision, route, title, active, onActiveChange }: {
+  entries: LearningEntry[]; selection: LearningEntry[]; revision: string; expressRevision: string;
+  route: string; title: string; active: boolean; onActiveChange: (value: boolean) => void;
+}) {
+  const saved = useLiveQuery(async () => {
+    try { return await db.collectionPractice.get(route) ?? null; }
+    catch { return "unavailable" as const; }
+  }, [route]);
+  const [size, setSize] = useState("8");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const session = saved && saved !== "unavailable" ? saved : null;
+  const resolved = session ? resolvePractice(session, entries, revision, expressRevision) : null;
+  const index = session?.answers.length ?? 0;
+  const current = resolved?.[index];
+  const heading = useRef<HTMLHeadingElement>(null);
+  const practiceHref = `${route}${route.includes("?") ? "&" : "?"}practice=1`;
+  const destinationError = useStudyDestination(active && session ? { id: "express", href: practiceHref, label: `${title} practice`, itemId: current?.locator.itemId ?? session.entryIds.at(-1) } : null);
+  useEffect(() => { if (active) heading.current?.focus({ preventScroll: true }); }, [active, index]);
+
+  async function write(next: SavedPractice, starting = false) {
+    setBusy(true); setError(""); setMessage("");
+    try {
+      await db.transaction("rw", db.collectionPractice, async () => {
+        const latest = await db.collectionPractice.get(route);
+        if ((latest?.updatedAt ?? null) !== (session?.updatedAt ?? null)) throw new Error("Practice changed in another tab. Reload this collection before continuing.");
+        await db.collectionPractice.put({ ...next, updatedAt: new Date().toISOString() });
+      });
+      if (starting) onActiveChange(true);
+    } catch (reason) {
+      setError(reason instanceof Error && reason.message.startsWith("Practice changed") ? reason.message : "Practice could not be saved. Check browser storage and retry.");
+    } finally { setBusy(false); }
+  }
+  function start(repeat = false) {
+    const entryIds = repeat && session ? session.entryIds.filter((_, i) => session.answers[i] === "again") : practiceEntries(selection, Number(size)).map((entry) => entry.locator.itemId);
+    if (!entryIds.length) return;
+    void write({ id: route, entryIds, revision, expressRevision, answers: [], revealed: false, updatedAt: "" }, true);
+  }
+  const feedback = <>{error || destinationError ? <StudyAlert variant="error">{error || destinationError}</StudyAlert> : null}{message ? <p role="status">{message}</p> : null}</>;
+  if (saved === "unavailable") return <StudyAlert variant="error">Saved practice could not be read. Check browser storage, then reload this collection.</StudyAlert>;
+  if (saved === undefined) return <div className="collection-practice-start"><Button variant="secondary" disabled aria-label="Checking saved practice">Practice</Button></div>;
+  if (!active) return <div className="collection-practice-start">
+    <Popover><PopoverTrigger asChild><Button data-slot="button" variant="secondary" aria-label="Practice this collection">Practice</Button></PopoverTrigger><PopoverContent align="end" className="collection-practice-options">
+    <strong>Practice this collection</strong><p className="small muted">Recall a small set, then reveal the supporting text. Lesson completion and review enrollment stay separate.</p>
+    {session && resolved && index < session.entryIds.length ? <Button onClick={() => onActiveChange(true)}>Resume practice · {index} of {session.entryIds.length} done</Button> : <>
+      <LabeledField label="Session size" htmlFor="practice-size"><Select value={size} onValueChange={setSize}><SelectTrigger id="practice-size"><SelectValue /></SelectTrigger><SelectContent>{[5, 8, 10].map((value) => <SelectItem key={value} value={String(value)}>Up to {value} entries</SelectItem>)}</SelectContent></Select></LabeledField>
+      <Button disabled={busy || !selection.length} onClick={() => start()}>Start practice</Button>
+    </>}
+    {feedback}
+    </PopoverContent></Popover>
+  </div>;
+  if (!session || !resolved) return <Card className="panel collection-practice">
+    <h2>Start a fresh practice session</h2>
+    <p>{session ? "The source or collection changed, or a saved entry is no longer in this selection. Your previous answers are retained until you start again." : "Choose a small set from this collection to begin."}</p>
+    <div className="study-inline-actions"><Button disabled={busy || !selection.length} onClick={() => start()}>Start a new session</Button><Button variant="secondary" onClick={() => onActiveChange(false)}>Back to collection</Button></div>{feedback}
+  </Card>;
+  if (!current) {
+    const again = session.answers.filter((answer) => answer === "again").length;
+    return <Card className="panel collection-practice"><h2 ref={heading} tabIndex={-1}>Practice session complete</h2>
+      <p>{session.entryIds.length} entries practiced. You marked {session.entryIds.length - again} recalled and {again} to try again.</p>
+      <p className="small muted">These are your recall ratings, without a correctness score.</p>
+      <div className="study-inline-actions">{again ? <Button disabled={busy} onClick={() => start(true)}>Practice {again} again</Button> : null}<Button variant="secondary" onClick={() => onActiveChange(false)}>Back to collection</Button></div>{feedback}
+    </Card>;
+  }
+  const hanzi = text(current.record.hanzi) ?? text(current.record.topic_zh);
+  return <Card className="panel collection-practice">
+    <div className="session-heading"><h2 ref={heading} tabIndex={-1}>Entry {index + 1} of {session.entryIds.length}</h2><Button variant="ghost" onClick={() => onActiveChange(false)}>Save and leave practice</Button></div>
+    {current.context?.length ? <p className="small muted">From a source dialogue. Reveal the answer to see the preceding turn.</p> : null}
+    <p className="review-front" lang="zh-Hans">{hanzi}</p>
+    <p>Recall {current.locator.kind === "grammar" ? "how this pattern is used" : "the pronunciation and meaning"} before revealing.</p>
+    {session.revealed ? <div className="practice-answer">
+      {current.context?.map((context) => <div key={context.locator.itemId}><span className="small muted">Previous source turn</span><p lang="zh-Hans">{text(context.record.hanzi)}</p><p>{context.english.text ?? "Meaning not supplied"}</p></div>)}
+      {current.locator.kind === "grammar" ? <SourceContent value={current.record} translations={current.aids} context="Grammar answer" /> : <><p className="practice-pinyin"><PinyinText>{text(current.record.pinyin) ?? "Pinyin not supplied"}</PinyinText></p><p>{current.english.text ?? "Meaning not supplied"}</p></>}
+      <div className="study-inline-actions"><Button variant="secondary" disabled={busy} onClick={() => void write({ ...session, answers: [...session.answers, "again"], revealed: false })}>Try again later</Button><Button disabled={busy} onClick={() => void write({ ...session, answers: [...session.answers, "recalled"], revealed: false })}>I recalled it</Button></div>
+      {current.locator.kind === "word" ? <Button variant="ghost" disabled={busy} onClick={async () => {
+        setBusy(true); setError("");
+        try {
+          const { enrollVocabulary } = await import("@/lib/review/fsrs");
+          const added = await enrollVocabulary({ id: current.locator.itemId, hanzi: text(current.record.hanzi)!, pinyin: text(current.record.pinyin), meaning: text(object(current.record.definitions).en) }, revision);
+          setMessage(added ? "Added to vocabulary review." : "Already in vocabulary review.");
+        } catch { setError("Review enrollment could not be saved. Check browser storage and retry."); }
+        finally { setBusy(false); }
+      }}>Add to vocabulary review</Button> : null}
+    </div> : <Button disabled={busy} onClick={() => void write({ ...session, revealed: true })}>Reveal supporting text</Button>}
+    {feedback}
+  </Card>;
+}
