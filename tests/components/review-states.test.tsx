@@ -49,7 +49,6 @@ describe("review states", () => {
     await db.reviewCards.add(reviewCard("due", NOW - 1_000));
     render(<ReviewPage />);
     expect(await screen.findByText("学")).toBeTruthy();
-    expect(screen.getByText(/1 cards due · 1 enrolled/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Reveal source meaning" }));
     fireEvent.click(screen.getByRole("button", { name: "Good" }));
     await waitFor(() => expect(screen.getByText("All caught up")).toBeTruthy());

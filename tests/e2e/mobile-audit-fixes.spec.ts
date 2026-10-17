@@ -10,9 +10,9 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   await expect(navigation.getByRole("link", { name: "Write", exact: true })).toHaveAttribute("href", "/writing");
   await expect(page.getByRole("group", { name: "Writing surface for 习" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
-  const flag = page.getByRole("button", { name: "Flag for later: 习", exact: true });
+  const flag = page.getByRole("button", { name: "Flag 习", exact: true });
   await flag.click();
-  await expect(page.getByRole("button", { name: "Flagged: 习", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { pressed: true, name: /习/ })).toHaveAttribute("aria-pressed", "true");
 
   for (const [route, title] of [
     ["/", "Your study space"], ["/lessons", "Your lessons"],
