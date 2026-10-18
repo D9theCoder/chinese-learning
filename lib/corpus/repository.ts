@@ -58,6 +58,12 @@ function stableJson(value: unknown): string {
     .join(",")}}`;
 }
 
+/** Matches the query only when it is not part of a longer letter or digit run. */
+function wholeWordPattern(query: string) {
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u");
+}
+
 function vocabularySearchKey(entry: IndexEntry) {
   return [
     "hanzi",
@@ -416,16 +422,23 @@ export async function createRepository(
     lessonNumber: number | undefined,
     limit: number,
     language: SearchLanguage,
+    wholeWord: boolean,
   ) {
     const normalized = query.normalize("NFC").toLocaleLowerCase();
     const normalizedPinyin = normalizePinyin(query);
+    const whole = wholeWord && normalized.length > 0;
+    const wholeLower = whole ? wholeWordPattern(normalized) : null;
+    const wholePinyin = whole ? wholeWordPattern(normalizedPinyin) : null;
     const matches = (await searchIndex(kind)).filter(
       ({ entry, values }) =>
         (lessonNumber === undefined || entry.lesson_number === lessonNumber) &&
         values[language].some(
           (value) =>
-            value.lower.includes(normalized) ||
-            (value.pinyin !== undefined && value.pinyin.includes(normalizedPinyin)),
+            (value.lower.includes(normalized) &&
+              (!wholeLower || wholeLower.test(value.lower))) ||
+            (value.pinyin !== undefined &&
+              value.pinyin.includes(normalizedPinyin) &&
+              (!wholePinyin || wholePinyin.test(value.pinyin))),
         ),
     );
     const boundedLimit = Math.min(50, Math.max(1, limit));
@@ -466,16 +479,31 @@ export async function createRepository(
     lessonNumber?: number,
     limit = 30,
     language: SearchLanguage = "all",
+    wholeWord = false,
   ) {
     const bounded = Math.min(50, Math.max(1, limit));
     if (scope !== "all")
-      return searchKind(scope, query, lessonNumber, bounded, language);
+      return searchKind(
+        scope,
+        query,
+        lessonNumber,
+        bounded,
+        language,
+        wholeWord,
+      );
     const groups = await Promise.all(
       SEARCH_KINDS.map(
         async (kind) =>
           [
             kind,
-            await searchKind(kind, query, lessonNumber, bounded, language),
+            await searchKind(
+              kind,
+              query,
+              lessonNumber,
+              bounded,
+              language,
+              wholeWord,
+            ),
           ] as const,
       ),
     );

@@ -1228,6 +1228,17 @@ a.express-menu-row:focus-visible {
   min-width: 0;
   max-width: 100%;
 }
+/* Desktop filters sit directly in the panel; on phones they live in a dialog. */
+.search-filters-desktop {
+  display: contents;
+}
+.search-filters-trigger {
+  display: none;
+}
+/* Panels only group nested filter scopes; flatten them into their parent. */
+.search-scope-dispatch {
+  display: contents;
+}
 .search-group + .search-group {
   margin-top: 28px;
 }
@@ -1261,8 +1272,120 @@ a.express-menu-row:focus-visible {
   }
 }
 @media (max-width: 759px) {
+  .search-filters-desktop {
+    display: none;
+  }
+  .search-filters-trigger {
+    display: inline-flex;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+  .search-scope {
+    gap: 4px;
+  }
+  /* Put each filter label on the same line as its tabs, wrapping only when needed. */
+  .search-scope-field {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    margin: 0;
+  }
+  .search-scope-field [data-slot="field-legend"] {
+    display: contents;
+    font-size: var(--type-micro);
+  }
+  .search-tabs-list [data-slot="tabs-trigger"] {
+    padding: 0 4px;
+    font-size: var(--type-micro);
+  }
   .reader-header { gap: 2px 12px; }
   .reader-view-controls { margin: 8px 0 6px; }
+}
+/* Phone filters use touch-sized choices; mint makes the current selection explicit. */
+[data-slot="dialog-content"].search-filters-dialog {
+  width: min(500px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  padding: 24px 20px 20px;
+  gap: 24px;
+}
+.search-filters-dialog [data-slot="dialog-header"] {
+  gap: 8px;
+  padding-right: 32px;
+  text-align: left;
+}
+.search-filters-dialog [data-slot="dialog-title"],
+.search-filters-dialog [data-slot="dialog-description"] {
+  margin: 0;
+}
+.search-filters-dialog [data-slot="dialog-description"] {
+  font-size: var(--type-label);
+  line-height: 1.5;
+}
+.search-filters-dialog .search-scope {
+  gap: 20px;
+}
+.search-filters-dialog .search-scope-field {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  padding: 0;
+  gap: 8px;
+  margin: 0;
+}
+.search-filters-dialog .search-scope-field [data-slot="field-legend"] {
+  display: block;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.search-filters-dialog .search-tabs-list {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.search-filters-dialog .search-scope-language > .search-scope-dispatch > .search-scope-field > .search-tabs-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+  font-size: var(--type-label);
+}
+.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"]:hover {
+  background: var(--muted);
+  color: var(--primary);
+}
+.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: var(--character-selected-border);
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+.search-filters-dialog [data-slot="dialog-footer"] {
+  margin-top: 0;
+}
+@media (min-width: 420px) {
+  .search-filters-dialog .search-tabs-list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+  }
 }
 .reader {
   max-width: 900px;
@@ -1788,9 +1911,6 @@ a.express-menu-row:focus-visible {
 }
 [data-slot="dialog-content"] {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   z-index: 51;
   width: min(500px, calc(100vw - 48px));
   max-height: 85dvh;

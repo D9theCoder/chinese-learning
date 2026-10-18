@@ -23,12 +23,14 @@ export async function GET(request: Request) {
       params.lessonNumber,
       params.limit,
       params.language,
+      params.wholeWord,
     );
     return NextResponse.json(
       await repository.envelope(results, {
         kind: params.kind,
         returned: results.length,
         language: params.language,
+        match: params.wholeWord ? "whole" : "contains",
         limit: params.limit,
       }),
       { headers: privateHeaders },

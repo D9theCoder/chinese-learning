@@ -162,6 +162,40 @@ describe("canonical corpus integration", () => {
     for (const entry of [...grammar, ...sentences])
       expect(await repository.getItem(entry.id)).not.toBeNull();
   });
+  it("limits matches to whole words only when requested", async () => {
+    const contains = await repository.search(
+      "vocabulary",
+      "你",
+      undefined,
+      30,
+      "hanzi",
+    );
+    const whole = await repository.search(
+      "vocabulary",
+      "你",
+      undefined,
+      30,
+      "hanzi",
+      true,
+    );
+    expect(contains.some((entry) => entry.hanzi === "你们")).toBe(true);
+    expect(whole.length).toBeGreaterThan(0);
+    expect(whole.every((entry) => entry.hanzi === "你")).toBe(true);
+    const english = await repository.search(
+      "vocabulary",
+      "study",
+      undefined,
+      30,
+      "english",
+      true,
+    );
+    expect(english.some((entry) => entry.hanzi === "学习")).toBe(true);
+    expect(english.some((entry) => entry.hanzi === "留学生")).toBe(false);
+    // An empty term still returns records; whole-word filtering needs a query.
+    expect(
+      await repository.search("vocabulary", "", undefined, 2, "all", true),
+    ).toHaveLength(2);
+  });
   it("groups equivalent vocabulary hits only in search and before applying its limit", async () => {
     const results = await repository.search(
       "vocabulary",
@@ -466,6 +500,7 @@ describe("bounded input and Unicode", () => {
     "limit=0",
     "kind=unknown",
     "language=unknown",
+    "match=unknown",
     "lesson=../../4",
   ])("rejects malformed search %s", (query) => {
     expect(() => parseSearchParams(new URLSearchParams(query))).toThrow();
@@ -476,6 +511,15 @@ describe("bounded input and Unicode", () => {
       expect(
         parseSearchParams(new URLSearchParams(`language=${language}`)).language,
       ).toBe(language);
+  });
+  it("defaults the match filter to contains and accepts whole word", () => {
+    expect(parseSearchParams(new URLSearchParams()).wholeWord).toBe(false);
+    expect(
+      parseSearchParams(new URLSearchParams("match=contains")).wholeWord,
+    ).toBe(false);
+    expect(
+      parseSearchParams(new URLSearchParams("match=whole")).wholeWord,
+    ).toBe(true);
   });
   it("defaults the search scope to vocabulary and accepts the merged scope", () => {
     expect(parseSearchParams(new URLSearchParams()).kind).toBe("vocabulary");

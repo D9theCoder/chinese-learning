@@ -22,6 +22,14 @@ release acceptance remain outside the completed work.
   aligned vocabulary columns and dialogue speakers, grouped chapter metadata,
   and tighter section/tool spacing. Phone vocabulary and dialogue retain their
   stacked layouts; canonical source content and section order remain intact.
+- Mobile source-search filters use separate outlined choices with mint selection,
+  14px option labels, and 44px touch targets. Language choices share one row;
+  source choices retain two columns on narrow phones. Dialog-specific spacing
+  removes inherited heading/description margins without changing desktop filters.
+  Chromium checks covered 320×568, 357×606, 430×700, and 1280×900; narrow dialogs
+  fit without internal scrolling or clipped option text. Filter URL updates,
+  selection retention after Done/reopen, Escape, and trigger focus restoration
+  were exercised. The scoped Impeccable detector returned no findings.
 - Writing uses an icon-only flag beside the character/source summary, without
   the redundant Source word prefix or introductory instructions. Hanzi, printed
   pinyin, writing status, both pronunciation controls, and live stroke feedback

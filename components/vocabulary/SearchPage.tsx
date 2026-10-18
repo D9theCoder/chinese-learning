@@ -10,6 +10,15 @@ import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { VocabularyList } from "./VocabularyList";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { FieldLegend, FieldSet } from "@/components/ui/field";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Input } from "@/components/ui/input";
@@ -38,6 +47,93 @@ const LANGUAGES: ReadonlyArray<{ value: SearchLanguage; label: string }> = [
   { value: "english", label: "English" },
   { value: "all", label: "All" },
 ];
+const MATCHES: ReadonlyArray<{ value: "contains" | "whole"; label: string }> = [
+  { value: "contains", label: "Contains" },
+  { value: "whole", label: "Whole word" },
+];
+
+type FilterKey = "kind" | "language" | "match";
+
+/** The three filter groups; unchanged between the inline and dialog layouts. */
+function SearchFilters({
+  kind,
+  language,
+  match,
+  onChoose,
+}: {
+  kind: SearchScope;
+  language: SearchLanguage;
+  match: "contains" | "whole";
+  onChoose: (key: FilterKey, value: string) => void;
+}) {
+  return (
+    <Tabs
+      value={kind}
+      onValueChange={(value) => onChoose("kind", value)}
+      className="search-scope"
+    >
+      <TabsContent value={kind} className="search-scope-dispatch">
+        <FieldSet className="field search-scope-field">
+          <FieldLegend variant="label" className="mb-0">
+            Search in
+          </FieldLegend>
+          <TabsList
+            aria-label="Search in"
+            className="search-tabs-list grid w-full grid-cols-4"
+          >
+            {SCOPES.map((scope) => (
+              <TabsTrigger key={scope.value} value={scope.value}>
+                {scope.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </FieldSet>
+        <Tabs
+          value={language}
+          onValueChange={(value) => onChoose("language", value)}
+          className="search-scope search-scope-language"
+        >
+          <TabsContent value={language} className="search-scope-dispatch">
+            <FieldSet className="field search-scope-field">
+              <FieldLegend variant="label" className="mb-0">
+                Search language
+              </FieldLegend>
+              <TabsList
+                aria-label="Search language"
+                className="search-tabs-list grid w-full grid-cols-4"
+              >
+                {LANGUAGES.map((item) => (
+                  <TabsTrigger key={item.value} value={item.value}>
+                    {item.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </FieldSet>
+            <Tabs
+              value={match}
+              onValueChange={(value) => onChoose("match", value)}
+              className="search-scope search-scope-match"
+            >
+              <FieldSet className="field search-scope-field">
+                <FieldLegend variant="label" className="mb-0">
+                  Match
+                </FieldLegend>
+                <TabsList aria-label="Match" className="search-tabs-list">
+                  {MATCHES.map((item) => (
+                    <TabsTrigger key={item.value} value={item.value}>
+                      {item.label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </FieldSet>
+              <TabsContent value={match} className="search-scope-dispatch" />
+            </Tabs>
+          </TabsContent>
+        </Tabs>
+      </TabsContent>
+    </Tabs>
+  );
+}
 
 export function SearchPage() {
   const pathname = usePathname();
@@ -48,16 +144,18 @@ export function SearchPage() {
   const term = params.get("q") ?? "";
   const kind = SCOPES.find((scope) => scope.value === params.get("kind"))?.value ?? "all";
   const language = LANGUAGES.find((option) => option.value === params.get("language"))?.value ?? "all";
+  const match = params.get("match") === "whole" ? "whole" : "contains";
   const selectedId = params.get("item");
   const currentRoute = params.toString() ? `${pathname}?${params}` : pathname;
   const [draft, setDraft] = useState(term);
   const [draftSource, setDraftSource] = useState(term);
   const [attempt, setAttempt] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const refreshRequest = useRef(false);
   // Each response is stored under the request that produced it. Loading and
   // visible results are derived from whether that key is the current request,
   // so a stale or aborted response never appears for a different search.
-  const requestKey = submitted ? `${kind}|${language}|${term}|${attempt}` : "";
+  const requestKey = submitted ? `${kind}|${language}|${match}|${term}|${attempt}` : "";
   const [settled, setSettled] = useState<{
     key: string;
     results: SourceObject[];
@@ -78,7 +176,7 @@ export function SearchPage() {
   useEffect(() => {
     if (!submitted) return;
     const controller = new AbortController();
-    const query = new URLSearchParams({ kind, language, q: term, limit: "30" });
+    const query = new URLSearchParams({ kind, language, match, q: term, limit: "30" });
     async function load() {
       try {
         const refresh = refreshRequest.current;
@@ -110,14 +208,14 @@ export function SearchPage() {
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, kind, language, term]);
+  }, [submitted, requestKey, kind, language, match, term]);
   // Restores list position once the matching results are ready. The key
   // includes the search, so a new search starts at its own results.
   useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
   function navigate(next: URLSearchParams) {
     window.history.replaceState(null, "", `${pathname}?${next}`);
   }
-  function chooseScope(key: "kind" | "language", value: string) {
+  function chooseScope(key: FilterKey, value: string) {
     const next = new URLSearchParams(params);
     next.set(key, value);
     next.delete("item");
@@ -178,138 +276,135 @@ export function SearchPage() {
         <h1>Explore the source</h1>
         <p>Find vocabulary, grammar, and sentences in your lessons.</p>
       </div>
-      <Tabs
-        value={kind}
-        onValueChange={(value) => chooseScope("kind", value)}
-        className="search-scope"
-      >
-        <TabsContent value={kind} className="search-scope-panel">
-          <FieldSet className="field search-scope-field">
-            <FieldLegend variant="label" className="mb-0">
-              Search in
-            </FieldLegend>
-            <TabsList
-              aria-label="Search in"
-              className="search-tabs-list grid w-full grid-cols-4"
-            >
-              {SCOPES.map((scope) => (
-                <TabsTrigger key={scope.value} value={scope.value}>
-                  {scope.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </FieldSet>
-          <Tabs
-            value={language}
-            onValueChange={(value) => chooseScope("language", value)}
-            className="search-scope search-scope-language"
-          >
-            <FieldSet className="field search-scope-field">
-              <FieldLegend variant="label" className="mb-0">
-                Search language
-              </FieldLegend>
-              <TabsList
-                aria-label="Search language"
-                className="search-tabs-list grid w-full grid-cols-4"
-              >
-                {LANGUAGES.map((item) => (
-                  <TabsTrigger key={item.value} value={item.value}>
-                    {item.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </FieldSet>
-            <TabsContent value={language} className="search-results">
-              <form onSubmit={submit}>
-                <Field label="Search term" htmlFor="search-query">
-                  <div className="search-form">
-                    <Input
-                      id="search-query"
-                      value={draft}
-                      onChange={(event) => setDraft(event.target.value)}
-                      maxLength={100}
-                      placeholder="Enter a term"
-                    />
-                    <Button disabled={busy} type="submit">
-                      <Icon name="search" size={18} />
-                      {busy ? "Searching..." : "Search"}
+      <div className="search-scope-panel">
+        <div className="search-filters-desktop">
+          <SearchFilters
+            kind={kind}
+            language={language}
+            match={match}
+            onChoose={chooseScope}
+          />
+        </div>
+        <div className="search-results">
+          <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
+            <form onSubmit={submit}>
+              <Field label="Search term" htmlFor="search-query">
+                <div className="search-form">
+                  <Input
+                    id="search-query"
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    maxLength={100}
+                    placeholder="Enter a term"
+                  />
+                  <Button disabled={busy} type="submit">
+                    <Icon name="search" size={18} />
+                    {busy ? "Searching..." : "Search"}
+                  </Button>
+                  <DialogTrigger asChild data-slot="button">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      aria-label="Filters"
+                      className="search-filters-trigger"
+                    >
+                      <Icon name="filters" size={18} />
                     </Button>
-                  </div>
-                </Field>
-              </form>
-              {message ? (
-                <Alert variant={tone}>
-                  {message}
-                  {tone === "error" ? (
-                    <Button variant="secondary" onClick={() => { refreshRequest.current = true; setAttempt((count) => count + 1); }}>
-                      Try again
-                    </Button>
-                  ) : null}
-                </Alert>
-              ) : null}
-              {selectionUnavailable ? (
-                <Alert variant="warning">
-                  That vocabulary entry is not in these results. Search again or choose another entry.
-                </Alert>
-              ) : null}
-              {busy ? (
-                <div role="status" aria-label="Searching the source">
-                  <Skeleton />
-                  <Skeleton />
+                  </DialogTrigger>
                 </div>
-              ) : tone !== "error" && message && results.length === 0 ? (
-                <Empty className="study-empty">
-                  <h2>No matching results</h2>
-                  <p>Try another term.</p>
-                </Empty>
+              </Field>
+            </form>
+            <DialogContent className="search-filters-dialog">
+              <DialogHeader>
+                <DialogTitle>Search filters</DialogTitle>
+                <DialogDescription>
+                  Choose a section, language, and how closely to match.
+                </DialogDescription>
+              </DialogHeader>
+              <SearchFilters
+                kind={kind}
+                language={language}
+                match={match}
+                onChoose={chooseScope}
+              />
+              <DialogFooter>
+                <Button type="button" onClick={() => setFiltersOpen(false)}>
+                  Done
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          {message ? (
+            <Alert variant={tone}>
+              {message}
+              {tone === "error" ? (
+                <Button variant="secondary" onClick={() => { refreshRequest.current = true; setAttempt((count) => count + 1); }}>
+                  Try again
+                </Button>
               ) : null}
-              {kind === "all"
-                ? RESULT_GROUPS.map(({ kind: group, label }) => {
-                    const entries = results.filter(
-                      (entry) => text(entry.index_type) === group,
-                    );
-                    if (!entries.length) return null;
-                    return (
-                      <section className="search-group" key={group}>
-                        <h2 className="search-group-title">
-                          {label}
-                          <span className="small muted">{entries.length}</span>
-                        </h2>
-                        {group === "vocabulary" ? (
-                          <Card className="search-vocabulary-list">
-                            <VocabularyList
-                              layout="stacked"
-                              entries={entries}
-                              revision={revision}
-                              returnTo={currentRoute}
-                              selectedId={selectedId}
-                              onSelectedChange={selectEntry}
-                            />
-                          </Card>
-                        ) : (
-                          entries.map(sourceResult)
-                        )}
-                      </section>
-                    );
-                  })
-                : kind === "vocabulary" ? (
-                    <Card className="search-vocabulary-list">
-                      <VocabularyList
-                        layout="stacked"
-                        entries={results}
-                        revision={revision}
-                        returnTo={currentRoute}
-                        selectedId={selectedId}
-                        onSelectedChange={selectEntry}
-                      />
-                    </Card>
-                  ) : (
-                    results.map(sourceResult)
-                  )}
-            </TabsContent>
-          </Tabs>
-        </TabsContent>
-      </Tabs>
+            </Alert>
+          ) : null}
+          {selectionUnavailable ? (
+            <Alert variant="warning">
+              That vocabulary entry is not in these results. Search again or choose another entry.
+            </Alert>
+          ) : null}
+          {busy ? (
+            <div role="status" aria-label="Searching the source">
+              <Skeleton />
+              <Skeleton />
+            </div>
+          ) : tone !== "error" && message && results.length === 0 ? (
+            <Empty className="study-empty">
+              <h2>No matching results</h2>
+              <p>Try another term.</p>
+            </Empty>
+          ) : null}
+          {kind === "all"
+            ? RESULT_GROUPS.map(({ kind: group, label }) => {
+                const entries = results.filter(
+                  (entry) => text(entry.index_type) === group,
+                );
+                if (!entries.length) return null;
+                return (
+                  <section className="search-group" key={group}>
+                    <h2 className="search-group-title">
+                      {label}
+                      <span className="small muted">{entries.length}</span>
+                    </h2>
+                    {group === "vocabulary" ? (
+                      <Card className="search-vocabulary-list">
+                        <VocabularyList
+                          layout="stacked"
+                          entries={entries}
+                          revision={revision}
+                          returnTo={currentRoute}
+                          selectedId={selectedId}
+                          onSelectedChange={selectEntry}
+                        />
+                      </Card>
+                    ) : (
+                      entries.map(sourceResult)
+                    )}
+                  </section>
+                );
+              })
+            : kind === "vocabulary" ? (
+                <Card className="search-vocabulary-list">
+                  <VocabularyList
+                    layout="stacked"
+                    entries={results}
+                    revision={revision}
+                    returnTo={currentRoute}
+                    selectedId={selectedId}
+                    onSelectedChange={selectEntry}
+                  />
+                </Card>
+              ) : (
+                results.map(sourceResult)
+              )}
+        </div>
+      </div>
     </>
   );
 }

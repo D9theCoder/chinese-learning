@@ -10,6 +10,7 @@ import {
   PencilLine,
   Search,
   Settings,
+  SlidersHorizontal,
   X,
   Zap,
   type LucideProps,
@@ -25,6 +26,7 @@ export type IconName =
   | "close"
   | "search"
   | "check"
+  | "filters"
   | "previous"
   | "next"
   | "express";
@@ -38,6 +40,7 @@ const icons = {
   back: ArrowLeft,
   close: X,
   search: Search,
+  filters: SlidersHorizontal,
   check: Check,
   previous: ChevronLeft,
   next: ChevronRight,
