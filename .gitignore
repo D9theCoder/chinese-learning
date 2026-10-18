@@ -72,3 +72,4 @@ Desktop.ini
 *:Zone.Identifier
 
 .agents/
+next-env.d.ts
