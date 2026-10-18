@@ -77,7 +77,7 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "neutral");
   await page.getByRole("button", { name: "Flag 你", exact: true }).click();
   await page.getByRole("button", { name: "Choose a source character" }).click();
-  await page.getByRole("checkbox", { name: "Flagged only" }).check();
+  await page.getByRole("button", { name: "Flagged only", exact: true }).click();
   await expect(page.getByRole("option")).toHaveCount(1);
   await page.getByRole("option", { name: "你", exact: true }).click();
   const lesson = await context.newPage();

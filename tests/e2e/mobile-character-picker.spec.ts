@@ -46,9 +46,12 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   }
   await trigger.click();
   const search = page.getByRole("searchbox", { name: "Search characters" });
-  await expect(search).toBeFocused();
-  const filter = page.getByRole("checkbox", { name: "Filter by lesson" });
-  await expect(filter).not.toBeChecked();
+  // Touch devices must not open the virtual keyboard just by opening the picker.
+  await expect(page.getByRole("heading", { name: "Find a character" })).toBeFocused();
+  await expect(search).not.toBeFocused();
+  const filter = page.getByRole("button", { name: "Filter by lesson", exact: true });
+  await expect(filter).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Flagged only", exact: true })).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("combobox", { name: "Lesson", exact: true })).toHaveCount(0);
   await inspectGrid(page);
   await page.screenshot({ path: ".impeccable/review/character-picker/phone.png" });
@@ -67,7 +70,9 @@ test("four-column picker searches source words and filters all 15 lessons on pho
     await page.getByRole("option", { name: `Lesson ${number}`, exact: true }).click();
     await expect(lesson).toBeFocused();
     const expected = inventory.filter((entry: { sources: { lesson_number: number }[] }) => entry.sources.some((source) => source.lesson_number === number));
-    await expect(page.locator(".character-picker-count")).toHaveText(`${expected.length} ${expected.length === 1 ? "character" : "characters"} · Lesson ${number}`);
+    // The redundant "N characters · Lesson N" status is hidden while lesson-filtered.
+    await expect(page.locator(".character-picker-count")).toHaveCount(0);
+    await expect(page.getByRole("option").first()).toHaveAttribute("aria-setsize", String(expected.length));
     // Reach both ends of the complete filtered result, not just mounted rows.
     await search.press("ArrowDown");
     await expect(page.getByRole("option").first()).toBeFocused();
@@ -87,10 +92,11 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await expect(trigger).toBeFocused();
   expect(errors).toEqual([]);
 
-  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", hasTouch: false, isMobile: false });
   await desktop.goto(`${baseURL}/writing`);
   const desktopTrigger = desktop.getByRole("button", { name: "Choose a source character", exact: true });
   await desktopTrigger.click();
+  await expect(desktop.getByRole("searchbox", { name: "Search characters" })).toBeFocused();
   await inspectGrid(desktop);
   await desktop.screenshot({ path: ".impeccable/review/character-picker/desktop.png" });
   await desktop.getByRole("searchbox").press("ArrowDown");
@@ -107,7 +113,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
 
   await page.setViewportSize({ width: 320, height: 740 });
   await trigger.click();
-  await page.getByRole("checkbox", { name: "Filter by lesson" }).click();
+  await page.getByRole("button", { name: "Filter by lesson", exact: true }).click();
   await inspectGrid(page);
   await page.screenshot({ path: ".impeccable/review/character-picker/narrow-phone.png" });
 });

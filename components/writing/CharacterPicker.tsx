@@ -1,12 +1,11 @@
 "use client";
 
 import { useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
-import { Bookmark, Check, ChevronDown, Search, X } from "lucide-react";
+import { Bookmark, BookOpen, Check, ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
-import { CheckboxField } from "@/components/ui/checkbox-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { filterCharacterChoices, type CharacterChoice } from "@/lib/writing/character-options";
 import type { WritingProgress } from "@/lib/progress/writing";
@@ -161,6 +160,7 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
   const [lesson, setLesson] = useState<number | null>(null);
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const search = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const options = useRef<CharacterGridHandle>(null);
   const id = useId();
   const filtered = useMemo(() => filterCharacterChoices(choices, query, lesson).filter((choice) => !flaggedOnly || marks[`character:${choice.character}`]?.flagged), [choices, query, lesson, flaggedOnly, marks]);
@@ -183,21 +183,29 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
           sideOffset={8}
           collisionPadding={12}
           aria-label="Choose a source character"
-          onOpenAutoFocus={(event) => { event.preventDefault(); search.current?.focus(); }}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            // Focusing the search field on open summons the virtual keyboard on
+            // touch devices. Focus the heading there so the dialog is still
+            // announced; the keyboard appears only when search is tapped.
+            if (window.matchMedia("(pointer: coarse)").matches) heading.current?.focus();
+            else search.current?.focus();
+          }}
         >
           <div className="character-picker-heading">
-            <h2>Find a character</h2>
+            <h2 ref={heading} tabIndex={-1}>Find a character</h2>
             <Button variant="ghost" size="icon" aria-label="Close character picker" onClick={() => {
               setOpen(false); setQuery("");
             }}><X size={18} aria-hidden="true" /></Button>
           </div>
-          <Field label="Search characters" htmlFor={`${id}-search`}>
+          <div className="character-picker-search">
             <InputGroup>
               <InputGroupInput
                 id={`${id}-search`}
+                aria-label="Search characters"
                 ref={search}
                 type="search"
-                placeholder="Hanzi, pinyin, or English"
+                placeholder="Hanzi, pinyin, English"
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={100}
@@ -213,30 +221,34 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
               />
               <InputGroupAddon><Search size={18} aria-hidden="true" /></InputGroupAddon>
             </InputGroup>
-          </Field>
-          <div className="character-picker-filter">
-            <CheckboxField checked={flaggedOnly} disabled={marksLoading || marksError} onCheckedChange={(checked) => setFlaggedOnly(checked === true)}>Flagged only</CheckboxField>
-            <CheckboxField checked={lesson !== null} onCheckedChange={(checked) => {
-              setLesson(checked === true ? 1 : null);
-            }}>Filter by lesson</CheckboxField>
-            {lesson !== null ? (
-              <Field label="Lesson" htmlFor={`${id}-lesson`}>
-                <Select value={String(lesson)} onValueChange={(value) => {
-                  setLesson(Number(value));
-                }}>
-                  <SelectTrigger id={`${id}-lesson`}><SelectValue /></SelectTrigger>
-                  <SelectContent position="popper" align="start">
-                    {[...new Set(choices.flatMap((choice) => choice.sources.map((source) => source.lesson_number)))].sort((a, b) => a - b).map((number) => (
-                      <SelectItem key={number} value={String(number)}>Lesson {number}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-            ) : null}
+            <Button variant={flaggedOnly ? "default" : "secondary"} size="icon" className="size-11"
+              aria-pressed={flaggedOnly} aria-label="Flagged only" title="Flagged only"
+              disabled={marksLoading || marksError} onClick={() => setFlaggedOnly((value) => !value)}>
+              <Bookmark size={18} fill={flaggedOnly ? "currentColor" : "none"} aria-hidden="true" />
+            </Button>
+            <Button variant={lesson !== null ? "default" : "secondary"} size="icon" className="size-11"
+              aria-pressed={lesson !== null} aria-label="Filter by lesson" title="Filter by lesson"
+              onClick={() => setLesson((value) => (value === null ? 1 : null))}>
+              <BookOpen size={18} aria-hidden="true" />
+            </Button>
           </div>
-          <p className="character-picker-count small muted" role="status">
-            {flaggedOnly && (marksLoading || marksError) ? "Reading saved flags…" : <>{filtered.length} {filtered.length === 1 ? "character" : "characters"}{lesson !== null ? ` · Lesson ${lesson}` : " · All lessons"}</>}
-          </p>
+        {lesson !== null ? (
+          <Select value={String(lesson)} onValueChange={(value) => {
+            setLesson(Number(value));
+          }}>
+            <SelectTrigger id={`${id}-lesson`} className="character-picker-lesson" aria-label="Lesson"><SelectValue /></SelectTrigger>
+            <SelectContent position="popper" align="start">
+              {[...new Set(choices.flatMap((choice) => choice.sources.map((source) => source.lesson_number)))].sort((a, b) => a - b).map((number) => (
+                <SelectItem key={number} value={String(number)}>Lesson {number}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
+          {lesson === null ? (
+            <p className="character-picker-count small muted" role="status">
+              {flaggedOnly && (marksLoading || marksError) ? "Reading saved flags…" : <>{filtered.length} {filtered.length === 1 ? "character" : "characters"} · All lessons</>}
+            </p>
+          ) : null}
           <CharacterGrid key={`${lesson}:${flaggedOnly}:${query}`} ref={options} id={id} choices={filtered}
             selected={selected?.character ?? null} progress={progress} marks={marks}
             onChoose={(choice) => { onChoose(choice); setOpen(false); setQuery(""); }} />
