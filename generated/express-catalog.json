@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpus_revision": "9a25e68a95171b93d750f0472d465cfea6954ac879d7205532a8819e4f5a74fb",
+  "corpus_revision": "bc3578fd08f6ea115e2ef7e0a6a29b3239f12bdb7bf3457e4dcabdeaf845cbe5",
   "app_inputs": {
     "lib/express/curation/courses.json": "c86dcfaba2c3fc5ecded81c278194bdc6317790a0e277602887c1db5f48fdc44",
     "lib/express/curation/grammar.json": "0239de30fdb19c3fe74cf32ac3166d27e691e92bc2c6279a504686cdf9e08c03",
@@ -9684,5 +9684,5 @@
     "grammar": 54,
     "unclassified": 0
   },
-  "express_revision": "549cb650dcfc22ea12693691b4730cbba722ebd99399ec9392e174fad54d71eb"
+  "express_revision": "de120c0009ebf50ca69ef3bab4b9f7aef36c8f1e72eb5530957ea9fc47871ee1"
 }

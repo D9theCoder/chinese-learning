@@ -1255,16 +1255,19 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l15-ex01",
             "number": 1,
             "prompt_zh": "听读辨调",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l15-ex02",
             "number": 2,
             "prompt_zh": "熟读下面的词语，并写出拼音",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l15-ex03",
             "number": 3,
             "prompt_zh": "根据课文内容填空",
             "exercise_type": "fill_in_the_blank",
@@ -1272,6 +1275,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l15-ex04",
             "number": 4,
             "prompt_zh": "选择合适的助动词填空",
             "exercise_type": "fill_in_the_blank",
@@ -1279,6 +1283,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l15-ex05",
             "number": 5,
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
@@ -1286,11 +1291,13 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l15-ex06",
             "number": 6,
             "prompt_zh": "看图说话，并写下来",
             "exercise_type": "speaking"
           },
           {
+            "id": "dc2-ec1-l15-ex07",
             "number": 7,
             "prompt_zh": "说一说，写一写",
             "exercise_type": "writing"

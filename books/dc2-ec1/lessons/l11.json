@@ -1465,16 +1465,19 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l11-ex01",
             "number": 1,
             "prompt_zh": "听读辨调",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l11-ex02",
             "number": 2,
             "prompt_zh": "熟读下面的词语，并写出拼音",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l11-ex03",
             "number": 3,
             "prompt_zh": "模仿例子，用合适的词语填空",
             "exercise_type": "fill_in_the_blank",
@@ -1482,6 +1485,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l11-ex04",
             "number": 4,
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
@@ -1489,6 +1493,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l11-ex05",
             "number": 5,
             "prompt_zh": "用所给词语和 “从……到……” 造句",
             "exercise_type": "sentence_completion",
@@ -1496,6 +1501,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l11-ex06",
             "number": 6,
             "prompt_zh": "“……的时候” 完成句子",
             "exercise_type": "sentence_completion",
@@ -1503,11 +1509,13 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l11-ex07",
             "number": 7,
             "prompt_zh": "问答练习",
             "exercise_type": "speaking"
           },
           {
+            "id": "dc2-ec1-l11-ex08",
             "number": 8,
             "prompt_zh": "朗读短文并仿写",
             "exercise_type": "writing"

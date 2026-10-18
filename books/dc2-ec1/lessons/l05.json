@@ -1471,6 +1471,7 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l05-ex01",
             "number": 1,
             "prompt_zh": "读出下列数字",
             "prompt_en": "Read the following numbers aloud.",
@@ -1493,6 +1494,7 @@
             ]
           },
           {
+            "id": "dc2-ec1-l05-ex02",
             "number": 2,
             "prompt_zh": "选词填空 (个 / 口)",
             "prompt_en": "Choose the proper words to fill in the blanks.",
@@ -1501,6 +1503,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l05-ex03",
             "number": 3,
             "prompt_zh": "用 “几” 和 “多少” 提问",
             "prompt_en": "Make questions with \"几\" or \"多少\".",
@@ -1509,6 +1512,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l05-ex04",
             "number": 4,
             "prompt_zh": "完成对话",
             "prompt_en": "Complete the following dialogues.",
@@ -1517,6 +1521,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l05-ex05",
             "number": 5,
             "prompt_zh": "填写汉字，组词",
             "prompt_en": "Fill in each blank with a character to make a word.",

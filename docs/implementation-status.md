@@ -94,7 +94,8 @@ release acceptance remain outside the completed work.
   persisted attempts. Geometry is separate from textbook diagrams.
 - Personal ungraded exercise drafts/responses under canonical IDs. The response
   widget is general text input; dedicated controls for every exercise subtype are
-  not implemented. The 77 source exercises without IDs remain read-only.
+  not implemented. Every exercise section in all 15 lessons now carries canonical
+  IDs and supports saved responses; phonetics-only items remain read-only.
 - Dexie learning stores with non-destructive migrations, explicit FSRS enrollment,
   separate recognition/writing cards, immutable review logs, validated transactional
   backup export/restore, and browser-local preferences. Schema version 3 dropped the

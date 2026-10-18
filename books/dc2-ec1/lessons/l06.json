@@ -1583,6 +1583,7 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l06-ex01",
             "number": 1,
             "prompt_zh": "读出下面的数字",
             "exercise_type": "drills",
@@ -1599,6 +1600,7 @@
             ]
           },
           {
+            "id": "dc2-ec1-l06-ex02",
             "number": 2,
             "prompt_zh": "读出下面的钱数",
             "exercise_type": "drills",
@@ -1615,11 +1617,13 @@
             ]
           },
           {
+            "id": "dc2-ec1-l06-ex03",
             "number": 3,
             "prompt_zh": "根据实际情况进行问答练习",
             "exercise_type": "speaking"
           },
           {
+            "id": "dc2-ec1-l06-ex04",
             "number": 4,
             "prompt_zh": "完成对话",
             "exercise_type": "dialogue_completion",
@@ -1627,6 +1631,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l06-ex05",
             "number": 5,
             "prompt_zh": "把下面的词语整理成句子",
             "exercise_type": "sentence_rearrangement",
@@ -1634,6 +1639,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l06-ex06",
             "number": 6,
             "prompt_zh": "到市场和商店去调查一下下面这些东西的价格，下次告诉大家",
             "exercise_type": "other"

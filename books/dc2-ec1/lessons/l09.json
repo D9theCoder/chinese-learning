@@ -1478,16 +1478,19 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l09-ex01",
             "number": 1,
             "prompt_zh": "读出下面的时间",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l09-ex02",
             "number": 2,
             "prompt_zh": "按照正确顺序说出下面的时间",
             "exercise_type": "drills"
           },
           {
+            "id": "dc2-ec1-l09-ex03",
             "number": 3,
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
@@ -1495,6 +1498,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l09-ex04",
             "number": 4,
             "prompt_zh": "完成对话",
             "exercise_type": "dialogue_completion",
@@ -1502,6 +1506,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l09-ex05",
             "number": 5,
             "prompt_zh": "用 “先……，然后……” 完成下面的句子",
             "exercise_type": "sentence_completion",
@@ -1509,6 +1514,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l09-ex06",
             "number": 6,
             "prompt_zh": "把下面的词语整理成句子",
             "exercise_type": "sentence_rearrangement",
@@ -1516,6 +1522,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l09-ex07",
             "number": 7,
             "prompt_zh": "你周末有什么安排？请填在下面的表中",
             "exercise_type": "table_completion",

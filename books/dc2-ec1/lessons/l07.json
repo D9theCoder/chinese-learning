@@ -1661,6 +1661,7 @@
       "content": {
         "exercises": [
           {
+            "id": "dc2-ec1-l07-ex01",
             "number": 1,
             "prompt_zh": "熟读下面的词语，并写出拼音",
             "exercise_type": "drills",
@@ -1676,11 +1677,13 @@
             ]
           },
           {
+            "id": "dc2-ec1-l07-ex02",
             "number": 2,
             "prompt_zh": "看图说一说",
             "exercise_type": "speaking"
           },
           {
+            "id": "dc2-ec1-l07-ex03",
             "number": 3,
             "prompt_zh": "看图完成句子 (根据地图)",
             "exercise_type": "fill_in_the_blank",
@@ -1688,6 +1691,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l07-ex04",
             "number": 4,
             "prompt_zh": "用所给的词语完成对话",
             "exercise_type": "dialogue_completion",
@@ -1695,6 +1699,7 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l07-ex05",
             "number": 5,
             "prompt_zh": "用 “一起” 或者 “跟……一起” 完成句子",
             "exercise_type": "sentence_completion",
@@ -1702,11 +1707,13 @@
             "answer_status": "not_provided"
           },
           {
+            "id": "dc2-ec1-l07-ex06",
             "number": 6,
             "prompt_zh": "画出你家或者你的宿舍的方位图，然后请用 “……在……” “……有……” 说说你家或者宿舍周围的环境",
             "exercise_type": "other"
           },
           {
+            "id": "dc2-ec1-l07-ex07",
             "number": 7,
             "prompt_zh": "在括号里填上合适的汉字",
             "exercise_type": "fill_in_the_blank",

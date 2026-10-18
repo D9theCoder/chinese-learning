@@ -246,7 +246,7 @@ describe("learning course curation", () => {
     expect(section?.section.id).toBe("dc2-ec1-l04-s13");
   });
 
-  it("retains missing-ID personal work while withholding incomplete exercises", () => {
+  it("retains personal work while withholding incomplete exercises", () => {
     const lessonTwelve = buildLearningPlan(lessons[11]);
     const personalWriting = lessonTwelve.optional.find(
       ({ section }) => section.id === "dc2-ec1-l12-s10",
@@ -257,7 +257,7 @@ describe("learning course curation", () => {
     const lessonEleven = buildLearningPlan(lessons[10]);
 
     expect(hobby?.number).toBe(7);
-    expect(hobby?.id).toBeUndefined();
+    expect(hobby?.id).toBe("dc2-ec1-l12-ex07");
     expect(hobby?.prompt_zh).toBe("你的爱好是什么？请把你的爱好写下来");
     expect(
       lessonEleven.core.some(({ section }) => section.id === "dc2-ec1-l11-s10"),
