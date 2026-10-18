@@ -284,8 +284,8 @@ The hub presents three stacked, touch-sized navigation rows: **Word list**,
 **Grammar**, and **Specialized HSK topics**. Each has a short explanation and a
 forward affordance. Nested pages use a visible back link and context heading,
 then one selector or category list before the learning material. The screen
-sequence and route proposal live in [Express Learn implementation plan](docs/express-learn-plan.md),
-with implementation evidence in [Express acceptance](docs/express-acceptance.md).
+sequence and route proposal live in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md),
+with implementation evidence in [Express acceptance](docs/kanban/completed/express-acceptance.md).
 
 Phone content stays in one reading column above the existing safe-area-aware
 bottom bar. At the existing desktop rail breakpoint, retain a single content
@@ -609,7 +609,7 @@ well as the stroke-data license.
 
 These product-specific compositions consume the shared primitives and current
 token frontmatter. The component-preview sidecar is an illustrative frame.
-[Express acceptance](docs/express-acceptance.md) records implementation evidence
+[Express acceptance](docs/kanban/completed/express-acceptance.md) records implementation evidence
 and device-pronunciation limits.
 
 ## Do's and Don'ts

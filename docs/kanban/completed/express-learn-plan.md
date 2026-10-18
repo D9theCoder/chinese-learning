@@ -3,7 +3,7 @@
 Planning record: 2026-10-14. Implementation requested and delivered on 2026-10-15.
 The original planning scope below is retained for context; current implementation
 and acceptance evidence are recorded in [Express acceptance](express-acceptance.md).
-Owners of durable context: [PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md).
+Owners of durable context: [PRODUCT.md](../../../PRODUCT.md) and [DESIGN.md](../../../DESIGN.md).
 
 ## 1. Job, outcome, and confirmed scope
 

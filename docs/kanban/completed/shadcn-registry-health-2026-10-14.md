@@ -19,7 +19,7 @@ item metadata without source bodies, so the official CLI's read-only `view`
 command supplied the full sources for comparison before installation with `add`.
 This follows the [official MCP workflow](https://ui.shadcn.com/docs/mcp).
 
-Evidence is saved under [shadcn-registry-health-2026-10-14](shadcn-registry-health-2026-10-14/):
+Evidence is saved under [shadcn-registry-health-2026-10-14](../../shadcn-registry-health-2026-10-14/):
 
 - `mcp-registries.json`, `mcp-items.json`, and `mcp-audit-checklist.json` contain the tool results.
 - `before-comparison.json` records the pre-installation local implementations and missing exports.
@@ -27,7 +27,7 @@ Evidence is saved under [shadcn-registry-health-2026-10-14](shadcn-registry-heal
 - `browser-acceptance.json` records rendered contrast, error states, navigation geometry, canvas bounds, and console errors.
 - `mcp-select.json` and `select-comparison.json` record the subsequent official Select installation and its identical upstream/installed hashes.
 
-[registry-sources.json](../components/ui/registry-sources.json) records every
+[registry-sources.json](../../../components/ui/registry-sources.json) records every
 registry item, source path, upstream SHA-256, installed SHA-256, and CLI alias
 rewrite. Run the offline integrity check with:
 

@@ -196,7 +196,7 @@ source content and must not be treated as a completed extraction.
 }
 ```
 
-Important rules from [book.schema.json](../schemas/book.schema.json):
+Important rules from [book.schema.json](../../../schemas/book.schema.json):
 
 - Every top-level field shown is required. `title.pinyin` and
   `source_pdf.has_embedded_text_layer` are optional; supply them only when known.
@@ -212,7 +212,7 @@ Important rules from [book.schema.json](../schemas/book.schema.json):
   ranges consistent. Not every consistency condition is checked automatically.
 - `appendices: []` is valid. For an actual appendix, provide its ID, relative file,
   string title, PDF/printed ranges, and `completeness: "complete"` or `"partial"`.
-  The appendix file follows [appendix.schema.json](../schemas/appendix.schema.json),
+  The appendix file follows [appendix.schema.json](../../../schemas/appendix.schema.json),
   including its own source, verification, and content objects.
 
 ## 6. Create lesson files and stable IDs
@@ -257,7 +257,7 @@ empty arrays are not evidence of imported learning content.
 }
 ```
 
-Rules from [lesson.schema.json](../schemas/lesson.schema.json):
+Rules from [lesson.schema.json](../../../schemas/lesson.schema.json):
 
 | Field | Contract |
 | --- | --- |
@@ -307,8 +307,8 @@ ID such as `hsk2-course-pdf` identifies the source document, not an item.
 The lesson schema accepts `content` as an unconstrained object. It does **not**
 validate the nested word, grammar, or sentence fields. Passing the schema alone
 does not mean search or Express can read an arbitrary structure. Follow the
-shapes consumed by [build_indexes.py](../scripts/build_indexes.py),
-[build_express_catalog.py](../scripts/build_express_catalog.py), and the reader.
+shapes consumed by [build_indexes.py](../../../scripts/build_indexes.py),
+[build_express_catalog.py](../../../scripts/build_express_catalog.py), and the reader.
 
 ### Vocabulary: `type: "vocabulary"`
 
@@ -456,7 +456,7 @@ Allowed section types are `phonetics`, `vocabulary`, `text`, `grammar`,
   server round trip. Writing and `other` tasks never use a correctness score;
   they remain self-rated. The authoring workflow and AI-agent PDF extraction
   guide are in
-  [the answer-key handoff](exercise-answer-key-handoff.md).
+  [the answer-key handoff](../ongoing/exercise-answer-key-handoff.md).
 - Writing sections use structures such as `practice_characters` (objects with
   `character` and optional source information), `strokes`, and
   `stroke_order_rules`. Copy actual printed material, not generated diagrams.
@@ -535,7 +535,7 @@ For full application support, complete the relevant rows above and verify them.
 
 ## 9. Configure HSK courses, grammar categories, and topics
 
-Curation follows [lib/express/curation/schema.json](../lib/express/curation/schema.json).
+Curation follows [lib/express/curation/schema.json](../../../lib/express/curation/schema.json).
 All three data files contain **top-level arrays**. Append or edit objects within
 those arrays; do not replace existing collections. Store canonical IDs and
 editorial metadata here, without copying Chinese, pinyin, or translations.
@@ -798,7 +798,7 @@ any of those acceptance results.
 - [ ] Relevant automated checks and learner-record round trips verified.
 - [ ] Actual validation results and remaining browser/device limitations recorded.
 
-Related references: [Repository guidelines](../AGENTS.md),
-[Product constraints](../PRODUCT.md), [Corpus reconciliation](corpus-reconciliation.md),
+Related references: [Repository guidelines](../../../AGENTS.md),
+[Product constraints](../../../PRODUCT.md), [Corpus reconciliation](corpus-reconciliation.md),
 [Express curation](express-curation.md), and
-[Express implementation plan](express-learn-plan.md).
+[Express implementation plan](../completed/express-learn-plan.md).

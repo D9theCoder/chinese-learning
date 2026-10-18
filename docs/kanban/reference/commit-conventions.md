@@ -130,7 +130,7 @@ when requested or established by repository policy.
 
 ## Optional editor template
 
-The tracked [.gitmessage](../.gitmessage) contains commented writing prompts.
+The tracked [.gitmessage](../../../.gitmessage) contains commented writing prompts.
 To enable it for this checkout, run:
 
 ```bash

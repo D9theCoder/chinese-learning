@@ -62,7 +62,7 @@ not automated conformance scores.
 
 ## Specification cross-check
 
-Reviewed [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md), their source
+Reviewed [PRODUCT.md](../../../PRODUCT.md), [DESIGN.md](../../../DESIGN.md), their source
 implementations under `app/`, `components/`, `lib/`, the Express catalog builder,
 and relevant tests. Read-only code reviews covered corpus/API behavior, all
 learning surfaces, persistence, writing/review, and performance patterns. Browser
@@ -137,7 +137,7 @@ The status-query changes remove a verified source of repeated work; device-scale
 history growth and storage eviction were not benchmarked.
 
 Raw final observations are saved in
-[production measurements](evidence/study-progress-platform-audit-2026-10-15.json).
+[production measurements](../../evidence/study-progress-platform-audit-2026-10-15.json).
 Local screenshots are in `.impeccable/review/study-progress/` and the existing
 suite's `.impeccable/review/express/`. An earlier diagnostic run intentionally
 blocked service workers and displayed the corresponding installation notice;

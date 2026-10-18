@@ -27,8 +27,8 @@ the learning flows without changing canonical content or shared UI primitives.
 
 ## Results
 
-Raw observations: [before](performance-optimization-2026-10-14/before.json) and
-[after](performance-optimization-2026-10-14/after.json).
+Raw observations: [before](../../performance-optimization-2026-10-14/before.json) and
+[after](../../performance-optimization-2026-10-14/after.json).
 
 | Measurement | Before | After | Change |
 |---|---:|---:|---:|

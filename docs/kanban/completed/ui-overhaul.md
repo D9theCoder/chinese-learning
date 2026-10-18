@@ -165,7 +165,7 @@ remains outside this presentation-only change.
 ### Evidence
 
 Local production captures and measurements are in
-[`docs/evidence/ui-overhaul-2026-10-16/`](evidence/ui-overhaul-2026-10-16/):
+[`docs/../../evidence/ui-overhaul-2026-10-16/`](../../evidence/ui-overhaul-2026-10-16/):
 `responsive.json`, `source-integrity.json`, `motion.json`, `compositor.json`,
 desktop/tablet/phone screenshots, a 200%-text tablet capture, and the
 compositor contact sheet. These are application captures, not generated artwork.

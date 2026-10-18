@@ -8,9 +8,9 @@ Related documents:
 
 - [Exercise scoring and speaking handoff](exercise-feature-handoff.md) — original
   investigation and 0–100 design.
-- [Importing HSK content](importing-hsk-content.md) — canonical corpus rules and
+- [Importing HSK content](../reference/importing-hsk-content.md) — canonical corpus rules and
   the scoring field contract.
-- [Implementation status](implementation-status.md) — what shipped and what was
+- [Implementation status](../reference/implementation-status.md) — what shipped and what was
   verified.
 
 ## 1. TL;DR
@@ -41,7 +41,7 @@ path, per-type controls, storage, backup, and validation already exist.
 
 Source of truth: `lib/exercises/types.ts`, `lib/exercises/scoring.ts`,
 `scripts/validate_corpus.py`, and the scoring contract in
-[importing-hsk-content.md](importing-hsk-content.md#other-section-types-assets-and-english-aids).
+[importing-hsk-content.md](../reference/importing-hsk-content.md#other-section-types-assets-and-english-aids).
 
 Exercise level:
 
@@ -179,7 +179,7 @@ For one lesson per exercise type:
 
 Record per-exercise evidence (PDF page/crop, provenance, reviewer, unresolved
 items) under `docs/evidence/answer-keys/`. Update
-[implementation-status.md](implementation-status.md) with what was authored and
+[implementation-status.md](../reference/implementation-status.md) with what was authored and
 what remains unkeyed.
 
 ## 6. AI-agent extraction guide

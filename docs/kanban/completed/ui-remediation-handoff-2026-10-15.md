@@ -11,7 +11,7 @@ reduced scope or a decision to defer smaller issues.
 ## Start here
 
 Read `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, and the
-[source critique](../.impeccable/critique/2026-10-15T01-29-52Z__components-layout-appshell-tsx.md).
+[source critique](../../../.impeccable/critique/2026-10-15T01-29-52Z__components-layout-appshell-tsx.md).
 Inspect the current working tree before implementation. The critique is a
 review of the application at the baseline commit, not proof that later code has
 the same behavior.
@@ -439,7 +439,7 @@ Before claiming completion:
   validation limits, and any unexecuted checks.
 
 This request authorizes the plan, not feature implementation, staging, commits,
-or deployment. For eventual authorized commits, read `docs/commit-conventions.md`,
+or deployment. For eventual authorized commits, read `docs/kanban/reference/commit-conventions.md`,
 stage intended paths, and keep each dependent change with its relevant tests.
 Suggested coherent boundaries are context restoration; navigation/access;
 material presentation; review states; and backup preview. Update documentation

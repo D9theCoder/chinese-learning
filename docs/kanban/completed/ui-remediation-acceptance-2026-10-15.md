@@ -5,7 +5,7 @@ working tree before the owner authorized local commits. This record supersedes t
 [the eleven-finding handoff](ui-remediation-handoff-2026-10-15.md). Historical
 screenshots in the parent evidence directory describe that earlier pass; current
 first-content measurements and screenshots are in
-[evidence/verification](evidence/ui-remediation-2026-10-15/verification/).
+[evidence/verification](../../evidence/ui-remediation-2026-10-15/verification/).
 
 ## Hydration defect — resolved
 

@@ -6,7 +6,7 @@ Next content step: [answer-key authoring handoff](exercise-answer-key-handoff.md
 including the AI-agent PDF extraction guide.
 
 Sections 1–5 preserve the pre-implementation investigation. Current scoring
-behavior is recorded in [implementation status](implementation-status.md).
+behavior is recorded in [implementation status](../reference/implementation-status.md).
 
 ## TL;DR
 
@@ -142,7 +142,7 @@ still shows them.
   permission handling exists anywhere in `app/`, `components/`, or `lib/`.
 - `PRODUCT.md:215` states: "No microphone or speech-recognition feature is
   required."
-- Textbook audio is not mounted. `docs/corpus-reconciliation.md` records that
+- Textbook audio is not mounted. `docs/kanban/reference/corpus-reconciliation.md` records that
   the original PDF, HTML overview, licensed audio, and diagrams are absent.
   Device TTS is explicitly labeled as an aid, not source audio.
 
@@ -403,7 +403,7 @@ until audio exists. Options:
 
 ### Phase 1 — schema, validation, storage
 
-- Update `docs/importing-hsk-content.md` with the new fields.
+- Update `docs/kanban/reference/importing-hsk-content.md` with the new fields.
 - Extend `scripts/validate_corpus.py` checks; run `npm run corpus:check`.
 - Add app types in `lib/exercises/types.ts`; `content` is already generic, so no
   generated-type change is expected.
@@ -444,7 +444,7 @@ until audio exists. Options:
   Android device for microphone and language packs.
 - Offline: client-side scoring works from cached lesson data; recognition only
   when the local language pack is installed.
-- Update `docs/implementation-status.md`, acceptance evidence, and design notes.
+- Update `docs/kanban/reference/implementation-status.md`, acceptance evidence, and design notes.
 
 ## 5. Required tests
 
@@ -537,8 +537,8 @@ Repository:
 - `lib/storage/db.client.ts` and `lib/storage/export-import.ts` (attempt and
   backup contracts).
 - `lib/corpus/content.ts` (`normalizePinyin` strips tone marks).
-- `PRODUCT.md`, `DESIGN.md`, `docs/implementation-status.md`,
-  `docs/corpus-reconciliation.md`, `docs/importing-hsk-content.md`.
+- `PRODUCT.md`, `DESIGN.md`, `docs/kanban/reference/implementation-status.md`,
+  `docs/kanban/reference/corpus-reconciliation.md`, `docs/kanban/reference/importing-hsk-content.md`.
 - `app/api/corpus/exercises/[exerciseId]/route.ts`,
   `lib/corpus/repository.ts`.
 

@@ -1,7 +1,7 @@
 # Critique remediation review, 2026-10-14
 
 Compared the working tree, including its untracked UI components, with
-[the critique](../.impeccable/critique/2026-10-14T05-26-28Z__components-layout-appshell-tsx.md).
+[the critique](../../../.impeccable/critique/2026-10-14T05-26-28Z__components-layout-appshell-tsx.md).
 Existing staged documentation and historical critique evidence were retained.
 
 The subsequent [official registry audit and remediation](shadcn-registry-health-2026-10-14.md)
@@ -41,7 +41,7 @@ now use the official shadcn Select with bounded menus and touch-sized options.
 ## Validation
 
 Final verification results are recorded with browser evidence in
-[final-acceptance.json](../.impeccable/review/final-acceptance.json).
+[final-acceptance.json](../../../.impeccable/review/final-acceptance.json).
 
 - ESLint passed.
 - Standalone TypeScript checking passed, and production builds passed their TypeScript check.

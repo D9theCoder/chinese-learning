@@ -32,7 +32,7 @@ Use `*.test.ts` under `tests/unit/`, `*.test.tsx` under `tests/components/` with
 
 ## Commit & Pull Request Guidelines
 
-Read [docs/commit-conventions.md](docs/commit-conventions.md) before drafting messages or creating commits. Use `<type>(<scope>): <imperative summary>` (scope optional), keep subjects within 72 characters, and describe the concrete behavior in the actual diff. Include a short body only when it explains why, a meaningful constraint, or a migration. Report validation accurately; avoid vague summaries, unsupported claims, and conversational history. `.gitmessage` provides an optional local editor template.
+Read [docs/kanban/reference/commit-conventions.md](docs/kanban/reference/commit-conventions.md) before drafting messages or creating commits. Use `<type>(<scope>): <imperative summary>` (scope optional), keep subjects within 72 characters, and describe the concrete behavior in the actual diff. Include a short body only when it explains why, a meaningful constraint, or a migration. Report validation accurately; avoid vague summaries, unsupported claims, and conversational history. `.gitmessage` provides an optional local editor template.
 
 Drafting messages does not authorize staging or committing. Commit only when authorized in the current conversation, and stage only intended files. Keep each commit coherent and usable; include its relevant tests. PRs should describe behavior, scope, validation results, and limitations; link relevant issues and include screenshots for UI changes.
 

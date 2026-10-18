@@ -198,7 +198,7 @@ release acceptance remain outside the completed work.
   checks; phone/desktop captures retained the established controls and tokens.
 - Native OS installation, physical Android Chrome/Brave, iOS home-screen
   installation, and protected deployment installability remain unverified.
-  See [installation instructions](../README.md#install-as-an-app).
+  See [installation instructions](../../../README.md#install-as-an-app).
 
 ### Download system removal (2026-10-14)
 
@@ -297,13 +297,13 @@ Node.js 22.23.2, 2026-10-14:
 - Service-worker version rollover across two deployed builds is unverified.
 - Corpus answer-key authoring, image assets, source listening audio, and cloud
   sync are not implemented. The authoring contract and AI extraction guide are
-  in [the answer-key handoff](exercise-answer-key-handoff.md). Source
+  in [the answer-key handoff](../ongoing/exercise-answer-key-handoff.md). Source
   corrections and missing audio/diagrams require their own source workflow. Automatic speaking comparison depends on a
   browser's on-device Mandarin language pack; real-device microphone,
   permission, and language-pack acceptance remain unrun.
 - Browser exports are the backup mechanism; no guarantee against storage eviction.
 
-See [mobile acceptance](mobile-acceptance.md) for the separate device checklist.
+See [mobile acceptance](../completed/mobile-acceptance.md) for the separate device checklist.
 
 ## Dependency audit
 
@@ -321,6 +321,6 @@ hosting on 2026-10-15. The Vercel project requires Vercel Authentication for all
 deployments. Explicitly enabled previews accept their Vercel deployment
 hostnames. Production has a separate opt-in and custom hostname allowlist for
 `chinese.kevinpurnomo.my.id`; other remote corpus access remains blocked. Public textbook
-distribution is outside the authorization. See [private Vercel hosting](vercel-deployment.md).
+distribution is outside the authorization. See [private Vercel hosting](../completed/vercel-deployment.md).
 Source-wide revisions are retained for a process lifetime; restart on intentional
 corpus changes. No source anomalies were silently corrected.

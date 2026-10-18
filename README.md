@@ -1,21 +1,21 @@
 # Chinese learning application
 
 Private Next.js learning app built from
-[nextjs_chinese_learning_app_handoff.md](nextjs_chinese_learning_app_handoff.md).
+[nextjs_chinese_learning_app_handoff.md](./docs/kanban/reference/nextjs_chinese_learning_app_handoff.md).
 The study interface uses deep teal navigation, generous Chinese text, original
-printed pinyin, and English controls. See [implementation status](docs/implementation-status.md)
+printed pinyin, and English controls. See [implementation status](docs/kanban/reference/implementation-status.md)
 for completed work and remaining release checks.
 
 [PRODUCT.md](PRODUCT.md) records the confirmed product context.
 [DESIGN.md](DESIGN.md) and `.impeccable/design.json` record the built visual system;
-the [review record](docs/design-review.md) preserves its finish verdict.
+the [review record](docs/kanban/completed/design-review.md) preserves its finish verdict.
 
 For contributions, read [AGENTS.md](AGENTS.md) and the
-[commit-message convention](docs/commit-conventions.md). An optional editor
+[commit-message convention](docs/kanban/reference/commit-conventions.md). An optional editor
 template is available in [.gitmessage](.gitmessage).
 
 To add another textbook or organize HSK 2, HSK 3, and later collections, see
-[Importing HSK content](docs/importing-hsk-content.md) for JSON formats,
+[Importing HSK content](docs/kanban/reference/importing-hsk-content.md) for JSON formats,
 generation commands, and the current multi-book integration requirements.
 
 ## Run locally
@@ -132,7 +132,7 @@ Source revisions are immutable for a server process: regenerate derived indexes
 and restart after an intentional corpus change. Use a production build to measure
 search latency; the first development request may also compile its Next.js route.
 
-See [corpus reconciliation](docs/corpus-reconciliation.md) for source counts,
+See [corpus reconciliation](docs/kanban/reference/corpus-reconciliation.md) for source counts,
 missing exercise IDs, and defects preserved for separate review. Structural
 validation does not establish transcription accuracy. No textbook audio, invented
 translations, answer keys, or absent lessons are supplied.
@@ -173,7 +173,7 @@ ungraded response persistence, explicit review, touch quizzes, saved progress, a
 backup export/restore. Chromium emulation is not physical-device
 acceptance. The full `npm run test:e2e` also includes WebKit; install its browser and
 required host libraries first. WebKit cannot launch on the current host because those
-libraries are absent. See [mobile acceptance](docs/mobile-acceptance.md).
+libraries are absent. See [mobile acceptance](docs/kanban/completed/mobile-acceptance.md).
 
 ## Private use
 
@@ -191,9 +191,9 @@ themselves.
 `vercel.json` installs the Python corpus validator at build time. Server traces
 include the private corpus and Express catalog inputs for page and API functions;
 these files remain outside `public/`. Deployment uploads exclude environment files
-and local tool configuration. See [private Vercel hosting](docs/vercel-deployment.md).
+and local tool configuration. See [private Vercel hosting](docs/kanban/completed/vercel-deployment.md).
 The runtime dependency audit is clean; five development-tool findings remain documented
-in [implementation status](docs/implementation-status.md#dependency-audit).
+in [implementation status](docs/kanban/reference/implementation-status.md#dependency-audit).
 
 ---
 

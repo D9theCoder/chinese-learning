@@ -1,7 +1,7 @@
 # Express Learn implementation and acceptance
 
 Implemented on 2026-10-15 from [the implementation plan](express-learn-plan.md),
-[PRODUCT.md](../PRODUCT.md), and [DESIGN.md](../DESIGN.md). The owner confirmed the
+[PRODUCT.md](../../../PRODUCT.md), and [DESIGN.md](../../../DESIGN.md). The owner confirmed the
 proposed Home, Read, Express, Write, Review phone navigation. The primary session
 implemented UI and backend code; a GPT-6 Luna curriculum pass produced reviewed
 source-reference metadata. No deployment or commits were requested or performed.
@@ -46,7 +46,7 @@ rail; phone source search has a visible return to Express.
 
 App curation lives under `lib/express/curation/` and contains references and
 editorial metadata, without copied Chinese learning content. See
-[curation evidence](express-curation.md). The private server resolves each
+[curation evidence](../reference/express-curation.md). The private server resolves each
 locator through the validated canonical repository. Source English wins; exact
 lesson-specific app English remains separate, attributed, and unable to replace
 canonical nulls.

@@ -50,7 +50,7 @@ Original source preserves the complete canonical lesson and its order.
 Express Learn provides an alternative entry into the same corpus for brief
 vocabulary, grammar, and everyday-topic study. It takes the former Downloads
 navigation position without restoring downloads. Its product brief and phased
-frontend/backend plan are in [Express Learn implementation plan](docs/express-learn-plan.md).
+frontend/backend plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -152,7 +152,7 @@ and independent exports remain their backup mechanism.
 The corpus is at this repository root: `manifest.json`, `books/`, `schemas/`,
 `generated/`, `reports/`, and Python retrieval/validation scripts. The actual
 indexes contain 501 vocabulary entries, 54 grammar points, and 334 sentences.
-`docs/corpus-reconciliation.md` records scope differences and source anomalies.
+`docs/kanban/reference/corpus-reconciliation.md` records scope differences and source anomalies.
 The original PDF, HTML overview, licensed audio, and referenced diagrams are
 not mounted. Existing source verification labels are metadata, not independent
 proof of transcription accuracy.
@@ -175,7 +175,7 @@ These counts describe available records, not 334 independently usable sentences.
 Requested on 2026-10-14; implementation authorized on 2026-10-15. Routes, private
 read-only APIs, reviewed curation metadata, and local device-pronunciation controls
 are implemented. Validation and remaining device limits are recorded in
-[Express acceptance](docs/express-acceptance.md).
+[Express acceptance](docs/kanban/completed/express-acceptance.md).
 
 - **Word list:** browse all mounted vocabulary by chapter, currently 1 through
   15, with Hanzi, original printed pinyin, supplied English meaning, and an
@@ -277,7 +277,7 @@ history is local to the browser and excluded from transferable learner backups.
 IndexedDB version 5 adds the new stores without replacing earlier learner data.
 Backups accept optional new records and review metadata while retaining support
 for older exports. The design and implementation contract is documented in
-[Connected study plan](docs/connected-study-plan.md).
+[Connected study plan](docs/kanban/completed/connected-study-plan.md).
 
 ## Product Principles
 
