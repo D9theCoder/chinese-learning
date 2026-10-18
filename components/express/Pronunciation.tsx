@@ -77,8 +77,10 @@ const shortStatus: Record<SpeechState["status"], string> = {
 };
 export function PronunciationNotice() {
   const speech = useContext(SpeechContext);
+  const status = speech?.state.status ?? "loading_voices";
+  if (status !== "unsupported" && status !== "unavailable" && status !== "error") return null;
   const unavailable = !speech?.state.available;
-  const failed = speech?.state.status === "error";
+  const failed = status === "error";
   return <div className="express-audio-note">
     <Volume2 size={18} aria-hidden="true" />
     <div>

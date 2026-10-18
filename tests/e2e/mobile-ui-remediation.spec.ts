@@ -103,7 +103,9 @@ test("whole first material fits above navigation with either speech fixture", as
       ]) {
         await page.goto(path);
         await expect(page.locator(selector).first()).toBeVisible();
-        await expect(page.locator(".express-audio-note")).toContainText(available ? "Available" : "Unavailable");
+        const audioNote = page.locator(".express-audio-note");
+        if (available) await expect(audioNote).toHaveCount(0);
+        else await expect(audioNote).toContainText("Unavailable");
         const item = await page.locator(selector).first().boundingBox();
         const nav = await page.locator(".bottom-nav").boundingBox();
         measurements.push({ name, path, width, height: 844, font: "regular", speech: available ? "available fixture" : "unavailable fixture", scroll: await page.evaluate(() => scrollY), item, nav });

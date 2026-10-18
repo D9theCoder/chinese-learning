@@ -95,6 +95,16 @@ describe("pronunciation in Lessons and Writing", () => {
     expect(heading.contains(screen.getByRole("button", { name: "Device pronunciation: 您好" }))).toBe(false);
   });
 
+  it("shows the pronunciation notice only when device speech is unavailable", () => {
+    speech();
+    const view = render(<DevicePronunciationProvider scope="ready"><PronunciationNotice /></DevicePronunciationProvider>);
+    expect(screen.queryByText("Device pronunciation")).toBeNull();
+    view.unmount();
+    speech([{ ...local, localService: false }]);
+    render(<DevicePronunciationProvider scope="unavailable-notice"><PronunciationNotice /></DevicePronunciationProvider>);
+    expect(screen.getByText("Device pronunciation")).toBeTruthy();
+    expect(screen.getByText(/· Unavailable/)).toBeTruthy();
+  });
   it("explains missing local Mandarin voices and keeps playback disabled", () => {
     speech([{ ...local, localService: false }]);
     render(<DevicePronunciationProvider scope="unavailable"><PronunciationNotice /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
