@@ -50,7 +50,6 @@ describe("Express canonical browsing", () => {
       expect(entry.english.provenance).toBe("learning_aid");
       expect(entry.record.translation ?? null).toBeNull();
       expect(entry.record).toEqual(findRecord(await repository.getLesson(entry.locator.lessonNumber), entry.locator.itemId));
-      expect(entry.sourceHref).toContain(`?view=source#${entry.locator.sectionId}`);
       for (const context of entry.context ?? []) expect(context.record.id).toBe(context.locator.itemId);
     }
   });

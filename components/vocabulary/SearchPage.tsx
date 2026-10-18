@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import type {
   IndexKind,
   SearchLanguage,
@@ -39,7 +39,6 @@ const LANGUAGES: ReadonlyArray<{ value: SearchLanguage; label: string }> = [
 ];
 
 export function SearchPage() {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   // The submitted term, scope, language, and selected entry live in the URL, so
@@ -114,7 +113,7 @@ export function SearchPage() {
   // includes the search, so a new search starts at its own results.
   useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
   function navigate(next: URLSearchParams) {
-    router.replace(`${pathname}?${next}`, { scroll: false });
+    window.history.replaceState(null, "", `${pathname}?${next}`);
   }
   function chooseScope(key: "kind" | "language", value: string) {
     const next = new URLSearchParams(params);
@@ -136,8 +135,8 @@ export function SearchPage() {
     const next = new URLSearchParams(params);
     next.set("q", draft);
     next.delete("item");
-    router.push(`${pathname}?${next}`, { scroll: false });
-    setAttempt((count) => count + 1);
+    if (submitted && draft === term) setAttempt((count) => count + 1);
+    window.history.pushState(null, "", `${pathname}?${next}`);
   }
   const selectionUnavailable =
     Boolean(selectedId) &&
@@ -146,7 +145,7 @@ export function SearchPage() {
     (kind === "all" || kind === "vocabulary") &&
     !results.some(
       (entry) =>
-        String(entry.id) === selectedId && text(entry.index_type) === "vocabulary",
+        String(entry.id) === selectedId && (kind === "vocabulary" || text(entry.index_type) === "vocabulary"),
     );
   const sourceResult = (entry: SourceObject) => (
     <section className="lesson-section" key={String(entry.id)}>

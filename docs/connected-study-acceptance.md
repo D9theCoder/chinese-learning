@@ -4,6 +4,53 @@ Date: 2026-10-17. Branch: `feat/connected-study-workflow`. This covers all six
 requests in the owner-supplied task, plus the subsequent Practice toolbar
 alignment report. See [implementation contract](connected-study-plan.md).
 
+## Source navigation and search correction, 2026-10-18
+
+The deployed `41ade3f` source link retained its fragment but stayed at scroll
+position zero without a highlight. Reapplying the fragment after content arrival
+restored both. Reader navigation now resolves fragments after mount, opens
+ancestor disclosures, and applies an explicit item highlight for streamed and
+client-side navigation. Hash/history changes clear the previous highlight.
+Changing the incoming lesson view remounts the reader rather than retaining a
+stale initial view. Optional practice uses native disclosure state instead of
+hydrating a controlled `open=false` over a browser-revealed disclosure.
+
+Search, Express, and saved-item links now identify individual canonical records;
+vocabulary rows expose matching anchors. Section bookmarks retain section targets.
+A production-browser audit checked all 889 indexed records across all 15 lessons:
+zero missing and zero duplicate exact-item targets.
+
+Search query/selection changes use Next-integrated native history updates.
+Submitting a different term no longer requests the previous term, while explicit
+same-term resubmission and error retry remain available. A browser smoke observed
+one search API request for the new term and no RSC navigation request. The audit
+also corrected the false missing-selection warning for vocabulary-only results,
+which do not include the all-scope `index_type` field.
+
+`vercel.json` selects Singapore (`sin1`) for the next deployment, avoiding the
+observed Singapore-to-US-East execution path. This is a single-region
+[supported Vercel configuration](https://vercel.com/docs/functions/configuring-functions/region#project-configuration).
+Corpus responses remain private and uncached by shared CDNs; process-local source
+caches still require initialization on new instances. No deployment or measured
+post-deployment latency improvement is claimed by these local changes.
+
+Verification for this correction:
+
+- Production build and corpus reconciliation passed.
+- ESLint passed; Vitest passed all 203 tests in 30 files.
+- Production Playwright suite passed all 44 tests, including exact item
+  scrolling/highlighting, optional-section hydration, search request counts,
+  Back/Forward, and clicking both grouped vocabulary source occurrences.
+- Manual production-browser smoke confirmed a Chapter 7 vocabulary target at
+  112px below the viewport top with the mint highlight. Vocabulary-only URL
+  selection opened the correct sheet without a false missing-entry warning.
+- Configured `vercel.json` properties validated against Vercel's published
+  schema using its declared Draft 4 validator. Generic schema self-validation
+  fails on upstream mixed-draft experimental-trigger definitions, which this
+  configuration does not use.
+
+
+
 ## Requirement evidence
 
 | Requirement | Implementation | Verification |

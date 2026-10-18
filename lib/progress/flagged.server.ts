@@ -33,7 +33,7 @@ export async function resolveFlags(repository: Awaited<ReturnType<typeof createR
           title: text(record.hanzi) ?? text(record.topic_zh) ?? text(object(record.title).zh) ?? text(object(record.title).en) ?? id,
           pinyin: text(record.pinyin),
           meaning: text(object(record.definitions).en) ?? text(record.translation) ?? text(record.english) ?? text(record.topic_en) ?? text(object(record.title).en),
-          href: `/lessons/${lesson.lesson_number}?view=source#${section.id}`,
+          href: `/lessons/${lesson.lesson_number}?view=source#${id === section.id ? section.id : `source-${id}`}`,
           lessonNumber: lesson.lesson_number,
         };
       }

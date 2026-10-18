@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Bookmark } from "lucide-react";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
@@ -44,6 +45,8 @@ function LessonReaderContent({
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"learning" | "source">(initialMode);
   const [optionalOpen, setOptionalOpen] = useState(false);
+  const optionalDetails = useRef<HTMLDetailsElement>(null);
+  const routeQuery = useSearchParams().toString();
   const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
@@ -85,6 +88,47 @@ function LessonReaderContent({
   }, [lesson.id, lesson.sections, plan]);
   const reader = useRef<HTMLElement>(null);
   const tools = useRef<HTMLDivElement>(null);
+  // Let the browser own disclosure attributes: fragment navigation can reveal
+  // a closed details element before React hydrates it.
+  useLayoutEffect(() => {
+    const details = optionalDetails.current;
+    if (!details) return;
+    if (optionalOpen) details.open = true;
+    else if (details.open) setOptionalOpen(true);
+  }, [optionalOpen, mode]);
+  useEffect(() => {
+    let frame = 0;
+    let highlighted: HTMLElement | null = null;
+    function resolveFragment() {
+      cancelAnimationFrame(frame);
+      highlighted?.removeAttribute("data-source-target");
+      highlighted = null;
+      let id: string;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); }
+      catch { return; }
+      const target = document.getElementById(id);
+      if (!target || !reader.current?.contains(target)) return;
+      // Includes optional exercises and source-reference disclosures.
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        if (parent === reader.current) break;
+      }
+      if (id.startsWith("source-")) {
+        highlighted = target;
+        target.setAttribute("data-source-target", "");
+      }
+      frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+    }
+    resolveFragment();
+    window.addEventListener("hashchange", resolveFragment);
+    window.addEventListener("popstate", resolveFragment);
+    return () => {
+      cancelAnimationFrame(frame);
+      highlighted?.removeAttribute("data-source-target");
+      window.removeEventListener("hashchange", resolveFragment);
+      window.removeEventListener("popstate", resolveFragment);
+    };
+  }, [lesson.id, mode, routeQuery]);
   const pinyin =
     preferences?.find((preference) => preference.id === "pinyin")?.value !==
     false;
@@ -640,7 +684,7 @@ function LessonReaderContent({
               {plan.optional.length ? (
                 <details
                   className="optional-practice"
-                  open={optionalOpen}
+                  ref={optionalDetails}
                   onToggle={(event) => {
                     setOptionalOpen(event.currentTarget.open);
                   }}
@@ -691,5 +735,5 @@ export function LessonReader(props: {
   translations: LearningTranslations;
   initialMode?: "learning" | "source";
 }) {
-  return <LessonReaderContent key={props.lesson.id} {...props} />;
+  return <LessonReaderContent key={`${props.lesson.id}:${props.initialMode ?? "learning"}`} {...props} />;
 }

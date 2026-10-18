@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "regions": ["sin1"],
   "buildCommand": "python3 -m pip install --target /tmp/chinese-learning-python jsonschema==4.23.0 && PYTHONPATH=/tmp/chinese-learning-python npm run build"
 }

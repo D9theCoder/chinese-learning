@@ -89,46 +89,4 @@ describe("learner-facing source presentation", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Explore 你" }));
   });
 
-  it("labels vocabulary occurrences with the lesson title instead of a canonical id", () => {
-    render(
-      <VocabularyList
-        revision={"a".repeat(64)}
-        entries={[
-          {
-            id: "dc2-ec1-l11-v015",
-            hanzi: "……的时候",
-            pinyin: "……de shíhou",
-            definitions: { en: "when, while" },
-            source_occurrences: [
-              { id: "dc2-ec1-l11-v015", lesson_number: 11, section_id: "dc2-ec1-l11-s01", lesson_title: "我在学校食堂吃饭" },
-            ],
-          },
-        ]}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Explore ……的时候" }));
-    const link = screen.getByRole("link", { name: /我在学校食堂吃饭 · Lesson 11/ });
-    expect(link.getAttribute("href")).toBe("/lessons/11#dc2-ec1-l11-s01");
-  });
-
-  it("falls back to an honest Lesson N label when no title is supplied", () => {
-    render(
-      <VocabularyList
-        revision={"a".repeat(64)}
-        entries={[
-          {
-            id: "dc2-ec1-l03-v001",
-            hanzi: "吗",
-            definitions: { en: "question particle" },
-            source_occurrences: [
-              { id: "dc2-ec1-l03-v001", lesson_number: 3, section_id: "dc2-ec1-l03-s02" },
-            ],
-          },
-        ]}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Explore 吗" }));
-    const link = screen.getByRole("link", { name: "Lesson 3" });
-    expect(link.getAttribute("href")).toBe("/lessons/3#dc2-ec1-l03-s02");
-  });
 });

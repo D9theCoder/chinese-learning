@@ -176,7 +176,7 @@ function VocabularyRows({
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
           return (
-            <div key={text(entry.id) ?? index} data-study-item={text(entry.id)} className={[
+            <div key={text(entry.id) ?? index} id={text(entry.id) ? `source-${entry.id}` : undefined} data-study-item={text(entry.id)} className={[
               "vocabulary-entry",
               layout === "stacked" ? "vocabulary-stacked" : "",
               pronunciation ? layout === "stacked" ? "express-word-row" : "pronunciation-columns" : "",
@@ -307,7 +307,7 @@ function VocabularyRows({
             {records(selected?.source_occurrences).map((occurrence) => {
               const title = text(occurrence.lesson_title);
               return <Button asChild variant="link" key={String(occurrence.id)}>
-                <a href={`/lessons/${occurrence.lesson_number}#${occurrence.section_id}`}>
+                <a href={`/lessons/${occurrence.lesson_number}?view=source#source-${occurrence.id}`}>
                   {title ? <><span lang="zh-Hans">{title}</span> · Lesson {String(occurrence.lesson_number)}</> : `Lesson ${String(occurrence.lesson_number)}`}
                 </a>
               </Button>;

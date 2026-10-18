@@ -113,7 +113,10 @@ body {
   scroll-margin-top: calc(var(--reader-toolbar-height, 0px) + 24px);
 }
 [id^="source-"]:target .source-prose,
-.dialogue-line:target .zh {
+.dialogue-line:target .zh,
+.vocabulary-entry:target .zh,
+[data-source-target] .source-prose,
+[data-source-target] .zh {
   background: var(--accent);
   color: var(--primary);
   box-decoration-break: clone;

@@ -33,8 +33,13 @@ test("search groups repeated words and keeps their original lesson links", async
   await page.getByRole("button", { name: "Explore 你们", exact: true }).click();
   const occurrences = page.locator(".vocabulary-occurrences a");
   await expect(occurrences).toHaveCount(2);
-  await expect(occurrences.nth(0)).toHaveAttribute("href", /\/lessons\/1#/);
-  await expect(occurrences.nth(1)).toHaveAttribute("href", /\/lessons\/5#/);
+  for (const [index, lesson] of [1, 5].entries()) {
+    await occurrences.nth(index).click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe(`/lessons/${lesson}`);
+    await expect(page.locator("[data-source-target] .zh").first()).toHaveText("你们");
+    await expect(page.locator("[data-source-target]")).toBeInViewport();
+    if (index === 0) await page.goBack();
+  }
 });
 
 test("section study and flags survive reload and support quick return", async ({ page }) => {
