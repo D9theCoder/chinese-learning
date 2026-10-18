@@ -25,6 +25,12 @@ async function drawCharacter(
   context: BrowserContext,
   character: string,
 ) {
+  // Voice discovery can insert a notice above the canvas after 1.2 seconds.
+  await expect.poll(async () =>
+    await page.getByRole("button", {
+      name: `Device pronunciation: ${character}`, exact: true,
+    }).isEnabled() || await page.locator(".express-audio-note").isVisible(),
+  ).toBe(true);
   const data = await (
     await page.request.get(`/hanzi-data/${encodeURIComponent(character)}.json`)
   ).json();
@@ -209,7 +215,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   expect(errors).toEqual([]);
 });
 
-test("source order, vocabulary focus, ungraded responses, and persisted review", async ({
+test("source order, vocabulary focus, scored and ungraded responses, and persisted review", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -252,24 +258,173 @@ test("source order, vocabulary focus, ungraded responses, and persisted review",
   ).toBeVisible();
   await page.getByRole("button", { name: "Close vocabulary" }).click();
   await expect(vocabulary).toBeFocused();
-  await page.locator("#response-dc2-ec1-l04-ex02").fill("1. 呢\n2. 吗");
-  const exercise = page
-    .locator("#response-dc2-ec1-l04-ex02")
-    .locator("xpath=../..");
-  await exercise
+  const section = page.locator("#dc2-ec1-l04-s13");
+  const scored = page
+    .locator(".source-group")
+    .filter({ has: page.locator("#dc2-ec1-l04-ex02-item-1") });
+  await expect(
+    scored.getByRole("button", { name: "Check answers", exact: true }),
+  ).toBeVisible();
+  await expect(scored.locator(".exercise-feedback")).toHaveCount(0);
+  await expect(scored.locator(".exercise-score-value")).toHaveCount(0);
+
+  await page.locator("#dc2-ec1-l04-ex02-item-1").selectOption("呢 ne");
+  await page.locator("#dc2-ec1-l04-ex02-item-2").selectOption("吗 ma");
+  await page.locator("#dc2-ec1-l04-ex02-item-3").selectOption("谁 shéi");
+  await page.locator("#dc2-ec1-l04-ex02-item-4").selectOption("哪 nǎ");
+  await page.locator("#dc2-ec1-l04-ex02-item-5").selectOption("哪 nǎ");
+  await scored
+    .getByRole("button", { name: "Check answers", exact: true })
+    .click();
+  await expect(scored.locator(".exercise-score-value")).toBeVisible();
+  const partialText = await scored
+    .locator(".exercise-score-value")
+    .textContent();
+  const partialScore = Number.parseInt(partialText?.match(/\d+/)?.[0] ?? "", 10);
+  expect(partialScore).toBeLessThan(100);
+  await expect(scored.locator(".exercise-feedback.wrong")).not.toHaveCount(0);
+  await expect(scored.locator(".exercise-feedback.correct")).not.toHaveCount(
+    0,
+  );
+
+  await page.locator("#dc2-ec1-l04-ex02-item-5").selectOption("什么 shénme");
+  await page.locator("#dc2-ec1-l04-ex02-item-6").selectOption("吗 ma");
+  await page.locator("#dc2-ec1-l04-ex02-item-7").selectOption("谁 shéi");
+  await page.locator("#dc2-ec1-l04-ex02-item-8").selectOption("什么 shénme");
+  await scored
+    .getByRole("button", { name: "Check answers", exact: true })
+    .click();
+  await expect
+    .poll(async () => {
+      const text = await scored
+        .locator(".exercise-score-value")
+        .textContent();
+      return Number.parseInt(text?.match(/\d+/)?.[0] ?? "", 10);
+    })
+    .toBe(100);
+  await expect(scored.locator(".exercise-feedback.wrong")).toHaveCount(0);
+  await scored.getByRole("button", { name: "Save attempt", exact: true }).click();
+  await expect
+    .poll(
+      async () =>
+        (
+          await records(page, "exerciseAttempts")
+        ).filter(
+          (attempt) =>
+            attempt.exerciseId === "dc2-ec1-l04-ex02" &&
+            attempt.completed === true,
+        ).length,
+    )
+    .toBe(1);
+  const saved = (
+    await records(page, "exerciseAttempts")
+  ).find(
+    (attempt) =>
+      attempt.exerciseId === "dc2-ec1-l04-ex02" &&
+      attempt.completed === true,
+  )!;
+  expect(saved.grading).toBe("scored");
+  expect(saved.score).toBe(100);
+  const savedResponses = saved.responses as {
+    itemId: string;
+    value: string;
+  }[];
+  expect(savedResponses).toHaveLength(8);
+  expect(
+    savedResponses.find((entry) => entry.itemId === "dc2-ec1-l04-ex02-i05")
+      ?.value,
+  ).toBe("什么 shénme");
+  const itemResults = saved.itemResults as { correct: boolean }[];
+  expect(itemResults).toHaveLength(8);
+  expect(itemResults.every((result) => result.correct)).toBe(true);
+
+  // The score is practice feedback; it does not mark the section studied.
+  await expect(
+    section.getByRole("button", { name: "Mark studied", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
+  const progress = (await records(page, "lessonProgress")).find(
+    (record) => record.lessonId === "dc2-ec1-l04",
+  );
+  const completedSections =
+    (progress?.completedSectionIds as string[] | undefined) ?? [];
+  expect(completedSections).not.toContain("dc2-ec1-l04-s13");
+
+  await page.reload();
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-1")).toHaveValue("呢 ne");
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-5")).toHaveValue(
+    "什么 shénme",
+  );
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-8")).toHaveValue(
+    "什么 shénme",
+  );
+  await expect(scored.locator(".exercise-score-value")).toContainText(
+    /\b100\s*\/\s*100\b/,
+  );
+  await expect(scored.locator(".exercise-feedback.correct")).toHaveCount(8);
+  await expect(
+    scored.getByRole("button", { name: "Save attempt", exact: true }),
+  ).toHaveCount(0);
+  const reloaded = (
+    await records(page, "exerciseAttempts")
+  ).find(
+    (attempt) =>
+      attempt.exerciseId === "dc2-ec1-l04-ex02" &&
+      attempt.completed === true,
+  )!;
+  expect(reloaded.score).toBe(100);
+  expect(
+    (reloaded.responses as { itemId: string; value: string }[]).find(
+      (entry) => entry.itemId === "dc2-ec1-l04-ex02-i01",
+    )?.value,
+  ).toBe("呢 ne");
+
+  // A completed score stays immutable; edits start a separate draft.
+  await page.locator("#dc2-ec1-l04-ex02-item-1").selectOption("吗 ma");
+  const immutable = (
+    await records(page, "exerciseAttempts")
+  ).find(
+    (attempt) =>
+      attempt.exerciseId === "dc2-ec1-l04-ex02" &&
+      attempt.completed === true,
+  )!;
+  expect(immutable.score).toBe(100);
+  expect(
+    (immutable.responses as { itemId: string; value: string }[]).find(
+      (entry) => entry.itemId === "dc2-ec1-l04-ex02-i01",
+    )?.value,
+  ).toBe("呢 ne");
+
+  // Exercises without supplied keys keep the ungraded personal-response path.
+  const legacy = page
+    .locator(".source-group")
+    .filter({ has: page.locator("#response-dc2-ec1-l04-ex03") });
+  await expect(
+    legacy.getByRole("button", { name: "Check answers", exact: true }),
+  ).toHaveCount(0);
+  await page.locator("#response-dc2-ec1-l04-ex03").fill("1. 我不学习汉语。");
+  await legacy
     .getByRole("button", { name: "Save response", exact: true })
     .click();
-  await expect(
-    exercise.getByText("Response saved. This exercise is ungraded."),
-  ).toBeVisible();
+  await expect
+    .poll(async () =>
+      (await records(page, "exerciseAttempts")).some(
+        (attempt) =>
+          attempt.exerciseId === "dc2-ec1-l04-ex03" &&
+          attempt.completed === true,
+      ),
+    )
+    .toBe(true);
   await page.reload();
-  await expect(page.locator("#response-dc2-ec1-l04-ex02")).toHaveValue(
-    "1. 呢\n2. 吗",
+  await expect(page.locator("#response-dc2-ec1-l04-ex03")).toHaveValue(
+    "1. 我不学习汉语。",
   );
-  const attempts = await records(page, "exerciseAttempts");
-  expect(attempts.every((attempt) => attempt.grading === "ungraded")).toBe(
-    true,
-  );
+  const legacySaved = (await records(page, "exerciseAttempts")).find(
+    (attempt) =>
+      attempt.exerciseId === "dc2-ec1-l04-ex03" &&
+      attempt.completed === true,
+  )!;
+  expect(legacySaved.grading).toBe("ungraded");
+  expect(legacySaved.score).toBeUndefined();
   await page.goto("/review");
   await page.getByRole("button", { name: "Reveal source meaning" }).click();
   const ratings = page.locator(".rating-buttons button");
@@ -522,7 +677,8 @@ test("desktop and phone capture in one inspection batch", async ({
 test("curated learning keeps usable material, labeled English, and complete source access", async ({ page }) => {
   await page.goto("/lessons/15");
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#dc2-ec1-l15-s10")).toBeHidden();
+  const exerciseSection = page.locator("#dc2-ec1-l15-s10");
+  await expect(exerciseSection).toBeVisible();
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content .learning-translation");
   await expect(readingEnglish).toContainText("Zhu Yun");
   const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
@@ -530,16 +686,35 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(readingEnglish).toBeHidden();
 
   await page.getByRole("button", { name: "Original source", exact: true }).click();
-  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("选择合适的助动词填空");
+  await expect(exerciseSection).toContainText("选择合适的助动词填空");
+  await expect(exerciseSection).toContainText("听读辨调");
+  await expect(exerciseSection.getByRole("heading", { name: /^Exercise [1-7]$/ })).toHaveCount(7);
+  await expect(exerciseSection.getByRole("heading", { name: "Exercise 1", exact: true })).toBeVisible();
   await expect(page.locator(".learning-translation")).toHaveCount(0);
   const canonical = await (await page.request.get("/api/corpus/lessons/15")).json();
   expect(canonical.data.sections[1].content.lines[0].translation).toBeUndefined();
   await page.getByRole("button", { name: "Learning", exact: true }).click();
   await meanings.click();
+  await expect(exerciseSection.getByRole("heading", { name: "Exercise 1", exact: true })).toHaveCount(0);
+  await expect(exerciseSection).not.toContainText("听读辨调");
+  await expect(page.locator("#dc2-ec1-l15-ex03-i01-blank-1")).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l15-ex04-item-1")).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l15-ex05-item-1")).toBeVisible();
+
+  const optionalExercises = exerciseSection.locator(".optional-practice");
+  await expect(optionalExercises).toHaveCount(1);
+  await expect(page.locator("#dc2-ec1-l15-ex07-self-rated")).toBeHidden();
+  await optionalExercises.locator("summary").click();
+  await expect(page.locator("#dc2-ec1-l15-ex07-self-rated")).toBeVisible();
+  await expect(exerciseSection.getByText("说一说，写一写")).toBeVisible();
+  await expect(
+    exerciseSection.locator(".source-group")
+      .filter({ has: page.locator("#dc2-ec1-l15-ex07-self-rated") })
+      .getByRole("button", { name: "Save self-rated practice", exact: true }),
+  ).toBeVisible();
+
+  await expect(page.locator("#dc2-ec1-l15-s11")).toBeHidden();
   await page.locator(".reader > .optional-practice > summary").click();
-  await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
-  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("说一说，写一写");
-  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("Save self-rated practice");
   await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await expect(page.locator(".reader > .optional-practice").getByRole("button", { name: "Mark studied", exact: true })).toHaveCount(0);
 
@@ -568,16 +743,17 @@ test("resume reveals saved reference and optional positions without losing core 
     .toBe("dc2-ec1-l15-s10");
   await page.goto("/lessons/15?resume=1");
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
+  await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l15-s10").getByRole("button", { name: "Mark studied", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".reader > .optional-practice")).not.toHaveAttribute("open", "");
   await mapTrigger.click();
   await expect(map.locator('[aria-current="location"]')).toHaveAttribute("href", "#dc2-ec1-l15-s10");
   await page.keyboard.press("Escape");
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");
-  await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
 
-  await page.getByRole("button", { name: "Learning", exact: true }).click();
-  await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
+  await page.locator(".reader > .optional-practice > summary").click();
+  await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await mapTrigger.click();
   await map.getByRole("link", { name: /^11\. Part Two Writing Chinese Characters/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
@@ -585,6 +761,7 @@ test("resume reveals saved reference and optional positions without losing core 
   await page.goto("/lessons/15?resume=1");
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
+  await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await mapTrigger.click();
   await expect(map.locator('[aria-current="location"]')).toHaveAttribute("href", "#dc2-ec1-l15-s11");
   await page.keyboard.press("Escape");

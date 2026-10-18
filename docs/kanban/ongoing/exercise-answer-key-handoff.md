@@ -1,8 +1,8 @@
 # Exercise answer-key authoring handoff
 
-Research date: 2026-10-18. Status: scoring pipeline implemented; corpus keys
-remain owner-gated. This document hands off the remaining content work and
-defines how an AI agent may extract keys from the owner's private PDF.
+Research and import date: 2026-10-18. Status: 22 source-backed exercises imported;
+the remaining records retain their ungraded, self-rated, or unavailable behavior.
+This document also defines extraction rules for future supplied material.
 
 Related documents:
 
@@ -15,27 +15,33 @@ Related documents:
 
 ## 1. TL;DR
 
-The application can score exercises today. It cannot score the current corpus
-because no exercise supplies an answer key:
+The supplied private `answer_key.pdf` unlocks **22 of 94 exercise-section
+records** across chapters 1–15. Chapter 16 is excluded. The existing client-side
+pipeline now consumes 140 stable item records and 166 scoring units: 100 exact
+items, 58 blanks, and eight table cells. Fourteen exercises use `exact_items`,
+seven use `multi_blank`, and one uses `table`.
 
-- 94 exercises in `type: "exercise"` sections; 31 more in phonetics sections.
-- 0 supplied keys. 47 carry `answer_status: "not_provided"`; 47 have no answer
-  fields.
-- 74 are prompt-only: no items, options, rows, or questions to attach keys to.
-- 16 contain item records (111 items) but every `answer` is `null`.
-- Listening exercises have no source audio; image-dependent tasks have no
-  images.
+The 72 unkeyed exercise-section records and all 31 phonetics records are
+unchanged. Missing source audio/images, incomplete or unreadable pinyin, absent
+ordering tokens and original statements, open-ended examples, and source
+conflicts remain explicit blockers. In particular, `l09-ex04` stays wholly
+unkeyed because its second reference answer is struck through without a
+replacement.
 
-Remaining work is content authoring:
+Numbered frames with visibly marked answer spans were transcribed from the
+answer key itself. Unprinted word banks and other missing exercise structure
+were not invented. Lesson 5's unnumbered Hanzi cloze uses stable positional IDs;
+its UI sequence is editorial, not claimed printed numbering.
 
-1. Decide who owns and reviews keys and their provenance.
-2. Transcribe missing exercise prompts/items for prompt-only records.
-3. Add stable item IDs.
-4. Attach accepted answers in the shapes defined below.
-5. Validate, spot-check, and record evidence.
+Every exercise and phonetics record has a disposition in the
+[lesson evidence ledgers](../../evidence/answer-keys/README.md). They record the
+PDF hash, key-page locations, references retained for unkeyed exercises, and
+remaining blockers. Review is AI visual transcription, not owner/human sign-off;
+the key lacks a title page independently establishing its exact edition.
 
-No application code change is required per exercise. The client-side scoring
-path, per-type controls, storage, backup, and validation already exist.
+Further imports require the missing source material and review described below.
+The source-key batch does not authorize derived answers, missing audio/images,
+or correctness grading of open personal responses.
 
 ## 2. What the code expects
 

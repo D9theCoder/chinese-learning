@@ -1329,7 +1329,69 @@
             "prompt_zh": "根据课文内容填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "multi_blank"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l14-ex03-i01",
+                "number": 1,
+                "prompt_zh": "今年（ ）北京特别冷，我们班有（ ）感冒了。",
+                "blanks": [
+                  [
+                    "冬天"
+                  ],
+                  [
+                    "很多人"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l14-ex03-i02",
+                "number": 2,
+                "prompt_zh": "“我”去商场，买了一件（ ）和一件（ ）。",
+                "blanks": [
+                  [
+                    "毛衣"
+                  ],
+                  [
+                    "羽绒服"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l14-ex03-i03",
+                "number": 3,
+                "prompt_zh": "阿明的感冒（ ）。",
+                "blanks": [
+                  [
+                    "已经好了"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l14-ex03-i04",
+                "number": 4,
+                "prompt_zh": "林娜的朋友（ ）。",
+                "blanks": [
+                  [
+                    "生病了"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l14-ex03-i05",
+                "number": 5,
+                "prompt_zh": "阿明（ ）每天跑步。",
+                "blanks": [
+                  [
+                    "不是"
+                  ]
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l14-ex04",

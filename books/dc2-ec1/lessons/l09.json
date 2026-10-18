@@ -1495,7 +1495,59 @@
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "exact_items" },
+            "items": [
+              {
+                "id": "dc2-ec1-l09-ex03-i01",
+                "number": 1,
+                "prompt_zh": "他（ ）都学习汉语。",
+                "answers": ["每天"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i02",
+                "number": 2,
+                "prompt_zh": "他（ ）看电影。",
+                "answers": ["常常", "每天", "上网"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i03",
+                "number": 3,
+                "prompt_zh": "你有（ ）吗？",
+                "answers": ["事"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i04",
+                "number": 4,
+                "prompt_zh": "我们八点（ ）上课。",
+                "answers": ["开始"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i05",
+                "number": 5,
+                "prompt_zh": "你（ ）早饭吗？",
+                "answers": ["吃"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i06",
+                "number": 6,
+                "prompt_zh": "（ ）几点？",
+                "answers": ["现在"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i07",
+                "number": 7,
+                "prompt_zh": "我有时候（ ）。",
+                "answers": ["上网"]
+              },
+              {
+                "id": "dc2-ec1-l09-ex03-i08",
+                "number": 8,
+                "prompt_zh": "我先去银行，（ ）去饭馆。",
+                "answers": ["然后"]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l09-ex04",

@@ -447,8 +447,10 @@ Allowed section types are `phonetics`, `vocabulary`, `text`, `grammar`,
   alternatives per blank, and `answer_orders` for accepted token orders. Add
   stable item IDs (`...-iNN`); never rename existing IDs. Ordering items also
   carry displayed `tokens`. Table rows keep source cells and add `answers`
-  keyed by the row column. Explanations are optional `explanation_en` and stay
-  hidden until the learner checks answers.
+  keyed by the row column. Fully prefilled example rows carry no answers; every
+  actual blank cell must have non-empty accepted answers. Keys on prefilled or
+  nonexistent cells are rejected. Explanations are optional `explanation_en`
+  and stay hidden until the learner checks answers.
 - `scripts/validate_corpus.py` rejects scorable exercises without answers,
   duplicate item IDs, keys without provenance, `answer_status: provided`
   without answers, and inconsistent scoring shapes. Client-side scoring is
@@ -457,6 +459,12 @@ Allowed section types are `phonetics`, `vocabulary`, `text`, `grammar`,
   they remain self-rated. The authoring workflow and AI-agent PDF extraction
   guide are in
   [the answer-key handoff](../ongoing/exercise-answer-key-handoff.md).
+- The 2026-10-18 private key import supplies 22 exercises across chapters 1–15;
+  chapter 16 is excluded. Complete key-page frames with explicitly marked
+  answer spans can supply typed blanks, but cannot establish absent word banks,
+  ordering tokens, images, or audio. Exact selected-answer strings must match
+  the existing option labels, including printed pinyin. Preserve the bare key
+  and label mapping in [per-lesson evidence](../../evidence/answer-keys/README.md).
 - Writing sections use structures such as `practice_characters` (objects with
   `character` and optional source information), `strokes`, and
   `stroke_order_rules`. Copy actual printed material, not generated diagrams.

@@ -1423,9 +1423,21 @@
             "prompt_zh": "完成对话",
             "prompt_en": "Complete the following dialogues.",
             "exercise_type": "dialogue_completion",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "multi_blank"
+            },
             "items": [
               {
+                "id": "dc2-ec1-l03-ex02-i01",
                 "number": 1,
+                "prompt_zh": "A: 你好！ / B: ______ ！请问，______ ？(贵姓) / A: 我姓王。",
+                "prompt_pinyin": "A: Nǐ hǎo! / B: ______ ! Qǐngwèn, ______ ? (guìxìng) / A: Wǒ xìng Wáng.",
+                "blanks": [
+                  ["您好"],
+                  ["您贵姓"]
+                ],
                 "lines": [
                   {
                     "speaker": "A",
@@ -1445,7 +1457,15 @@
                 ]
               },
               {
+                "id": "dc2-ec1-l03-ex02-i02",
                 "number": 2,
+                "prompt_zh": "A: 你 ______ ？(什么) / B: 我叫阿明。______ ？(呢) / A: 我叫马丁。认识你很高兴。 / B: 认识你 ______ 。(也)",
+                "prompt_pinyin": "A: Nǐ ______ ? (shénme) / B: Wǒ jiào Āmíng. ______ ? (ne) / A: Wǒ jiào Mǎdīng. Rènshi nǐ hěn gāoxìng. / B: Rènshi nǐ ______ . (yě)",
+                "blanks": [
+                  ["叫什么名字"],
+                  ["你呢"],
+                  ["我也很高兴"]
+                ],
                 "lines": [
                   {
                     "speaker": "A",
@@ -1470,8 +1490,7 @@
                 ]
               }
             ],
-            "answer": null,
-            "answer_status": "not_provided"
+            "answer": null
           },
           {
             "id": "dc2-ec1-l03-ex03",

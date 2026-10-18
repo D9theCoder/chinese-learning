@@ -1568,7 +1568,71 @@
             "prompt_zh": "选择合适的量词填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "multi_blank" },
+            "items": [
+              {
+                "id": "dc2-ec1-l08-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你买几（ ）中文书？",
+                "blanks": [["本"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i02",
+                "number": 2,
+                "prompt_zh": "我要三（ ）苹果。",
+                "blanks": [["个", "斤"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i03",
+                "number": 3,
+                "prompt_zh": "我有两（ ）哥哥。",
+                "blanks": [["个"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i04",
+                "number": 4,
+                "prompt_zh": "东边有一（ ）商店。",
+                "blanks": [["个"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i05",
+                "number": 5,
+                "prompt_zh": "我想买一（ ）电脑。",
+                "blanks": [["台"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i06",
+                "number": 6,
+                "prompt_zh": "一共五十（ ）七（ ）钱。",
+                "blanks": [["块"], ["毛"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i07",
+                "number": 7,
+                "prompt_zh": "我有十（ ）笔。",
+                "blanks": [["支"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i08",
+                "number": 8,
+                "prompt_zh": "你家有几（ ）人？",
+                "blanks": [["口"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i09",
+                "number": 9,
+                "prompt_zh": "这（ ）手机多少钱？",
+                "blanks": [["部", "个"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex02-i10",
+                "number": 10,
+                "prompt_zh": "这（ ）苹果五块一（ ）。",
+                "blanks": [["种"], ["斤"]]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l08-ex03",
@@ -1588,7 +1652,47 @@
             "prompt_zh": "完成对话",
             "exercise_type": "dialogue_completion",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "multi_blank" },
+            "items": [
+              {
+                "id": "dc2-ec1-l08-ex05-i01",
+                "number": 1,
+                "prompt_zh": "A: （ ）？\nB: 今天4月28号。",
+                "blanks": [["今天几号"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex05-i02",
+                "number": 2,
+                "prompt_zh": "A: 昨天星期几？\nB: （ ）。",
+                "blanks": [["星期三", "昨天星期三"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex05-i03",
+                "number": 3,
+                "prompt_zh": "A: （ ），（ ）？\nB: 不，我不是法国人，我是英国人。",
+                "blanks": [["你是法国人"], ["对吗"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex05-i04",
+                "number": 4,
+                "prompt_zh": "A: 这是你的电子词典吗？\nB: （ ）。",
+                "blanks": [["对，这是我的电子词典"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex05-i05",
+                "number": 5,
+                "prompt_zh": "A: 你跟我一起去超市，怎么样？\nB: （ ）。",
+                "blanks": [["好啊", "好"]]
+              },
+              {
+                "id": "dc2-ec1-l08-ex05-i06",
+                "number": 6,
+                "prompt_zh": "A: （ ）？\nB: 这是我的汉语书。",
+                "blanks": [["这是谁的汉语书"]]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l08-ex06",

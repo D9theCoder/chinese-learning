@@ -1420,9 +1420,21 @@
             "prompt_zh": "完成对话",
             "prompt_en": "Complete the following dialogues.",
             "exercise_type": "dialogue_completion",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "multi_blank"
+            },
             "items": [
               {
+                "id": "dc2-ec1-l02-ex03-i01",
                 "number": 1,
+                "prompt_zh": "A: 你是 ______ ？(哪) / B: 我是日本人。 / A: ______ ？(呢) / B: 他是韩国人。",
+                "prompt_pinyin": "A: Nǐ shì ______ ? (nǎ) / B: Wǒ shì Rìběn rén. / A: ______ ? (ne) / B: Tā shì Hánguó rén.",
+                "blanks": [
+                  ["哪国人"],
+                  ["他呢"]
+                ],
                 "lines": [
                   {
                     "speaker": "A",
@@ -1447,7 +1459,13 @@
                 ]
               },
               {
+                "id": "dc2-ec1-l02-ex03-i02",
                 "number": 2,
+                "prompt_zh": "A: 我是美国人，______ ？(呢) / B: 我是法国人。",
+                "prompt_pinyin": "A: Wǒ shì Měiguó rén, ______ ? (ne) / B: Wǒ shì Fǎguó rén.",
+                "blanks": [
+                  ["你呢"]
+                ],
                 "lines": [
                   {
                     "speaker": "A",
@@ -1462,7 +1480,13 @@
                 ]
               },
               {
+                "id": "dc2-ec1-l02-ex03-i03",
                 "number": 3,
+                "prompt_zh": "A: ______ ！ / B: 早上好！",
+                "prompt_pinyin": "A: ______ ! / B: Zǎoshang hǎo!",
+                "blanks": [
+                  ["早上好"]
+                ],
                 "lines": [
                   {
                     "speaker": "A",
@@ -1477,8 +1501,7 @@
                 ]
               }
             ],
-            "answer": null,
-            "answer_status": "not_provided"
+            "answer": null
           },
           {
             "id": "dc2-ec1-l02-ex04",

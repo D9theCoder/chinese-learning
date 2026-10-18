@@ -1526,8 +1526,49 @@
             "prompt_zh": "填写汉字，组词",
             "prompt_en": "Fill in each blank with a character to make a word.",
             "exercise_type": "drills",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
             "answer": null,
-            "answer_status": "not_provided"
+            "items": [
+              {
+                "id": "dc2-ec1-l05-ex05-i01",
+                "prompt_zh": "（ ）师",
+                "answers": [
+                  "老"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l05-ex05-i02",
+                "prompt_zh": "（ ）作",
+                "answers": [
+                  "工"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l05-ex05-i03",
+                "prompt_zh": "学（ ）",
+                "answers": [
+                  "生"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l05-ex05-i04",
+                "prompt_zh": "（ ）国",
+                "answers": [
+                  "美"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l05-ex05-i05",
+                "prompt_zh": "汉（ ）",
+                "answers": [
+                  "语"
+                ]
+              }
+            ]
           }
         ]
       }

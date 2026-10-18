@@ -1320,7 +1320,41 @@
             "prompt_zh": "用 “V+一下” 完成句子",
             "exercise_type": "sentence_completion",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "exact_items" },
+            "items": [
+              {
+                "id": "dc2-ec1-l10-ex05-i01",
+                "number": 1,
+                "prompt_zh": "我（ ）一下你的书，行吗？",
+                "answers": ["用", "看"]
+              },
+              {
+                "id": "dc2-ec1-l10-ex05-i02",
+                "number": 2,
+                "prompt_zh": "我（ ）一下卫生间。",
+                "answers": ["去", "用"]
+              },
+              {
+                "id": "dc2-ec1-l10-ex05-i03",
+                "number": 3,
+                "prompt_zh": "我很累，我想（ ）一下。",
+                "answers": ["休息"]
+              },
+              {
+                "id": "dc2-ec1-l10-ex05-i04",
+                "number": 4,
+                "prompt_zh": "我想（ ）一下你的词典。",
+                "answers": ["用", "看"]
+              },
+              {
+                "id": "dc2-ec1-l10-ex05-i05",
+                "number": 5,
+                "prompt_zh": "下课以后，我想（ ）一下银行。",
+                "answers": ["去"]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l10-ex06",

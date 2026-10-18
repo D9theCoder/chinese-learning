@@ -8,7 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { ExerciseRunner } from "@/components/exercises/ExerciseRunner";
-import { db } from "@/lib/storage/db.client";
+import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
 import type { SourceObject } from "@/lib/corpus/content";
 
 const REVISION = "a".repeat(64);
@@ -70,27 +70,55 @@ const speaking: SourceObject = {
   ],
 };
 
+const submittedAttempt: ExerciseAttempt = {
+  id: "saved-scored",
+  exerciseId: "dc2-ec1-l04-ex02",
+  answer: "呢\n吗",
+  createdAt: "2026-01-01T00:00:00.000Z",
+  completed: true,
+  grading: "scored",
+  score: 50,
+  maxPoints: 2,
+  earnedPoints: 1,
+  responses: [
+    { itemId: "dc2-ec1-l04-ex02-i01", value: "呢" },
+    { itemId: "dc2-ec1-l04-ex02-i02", value: "吗" },
+  ],
+  itemResults: [
+    { itemId: "dc2-ec1-l04-ex02-i01", correct: true, earned: 1, max: 1 },
+    { itemId: "dc2-ec1-l04-ex02-i02", correct: false, earned: 0, max: 1 },
+  ],
+  evaluatorVersion: "v1",
+  corpusRevision: REVISION,
+};
+
+function seedSubmittedAttempt(overrides: Partial<ExerciseAttempt> = {}) {
+  return db.exerciseAttempts.put({ ...submittedAttempt, ...overrides });
+}
+
 beforeEach(async () => {
   await db.exerciseAttempts.clear();
 });
 afterEach(cleanup);
 
 describe("scored exercise runner", () => {
-  it("collects one input per item and saves a scored attempt", async () => {
-    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
+  it("keeps source item numbers while collecting and saving scored responses", async () => {
+    const exercise = structuredClone(scorable);
+    (exercise.items as SourceObject[])[0].number = 7;
+    render(<ExerciseRunner exercise={exercise} revision={REVISION} />);
     const inputs = (await screen.findAllByRole("textbox")) as HTMLInputElement[];
     expect(inputs).toHaveLength(2);
     expect(document.querySelector("textarea")).toBeNull();
+    expect(inputs[0].labels?.[0]?.textContent).toMatch(/^7\./);
 
     fireEvent.change(inputs[0], { target: { value: "呢" } });
     fireEvent.change(inputs[1], { target: { value: "吗" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
 
     expect(await screen.findByText("Score 100 / 100")).toBeTruthy();
-    expect(screen.getByText("2 of 2 points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied.")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Save attempt" }));
-    expect(await screen.findByText("Attempt saved: 2 of 2 points.")).toBeTruthy();
+    await waitFor(async () => expect(await db.exerciseAttempts.count()).toBe(1));
 
     const attempts = await db.exerciseAttempts.toArray();
     expect(attempts).toHaveLength(1);
@@ -113,7 +141,61 @@ describe("scored exercise runner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
 
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(screen.getByText("Not yet. Accepted: 吗 / 呢.")).toBeTruthy();
+    const feedback = document.querySelector(".exercise-feedback.wrong");
+    expect(feedback?.textContent).toContain("吗");
+    expect(feedback?.textContent).toContain("呢");
+  });
+
+  it("restores a submitted score, responses, and per-item results", async () => {
+    await seedSubmittedAttempt();
+    const view = render(
+      <ExerciseRunner exercise={scorable} revision={REVISION} />,
+    );
+    const inputs = (await screen.findAllByRole(
+      "textbox",
+    )) as HTMLInputElement[];
+    expect(inputs.map((input) => input.value)).toEqual(["呢", "吗"]);
+    expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
+    expect(document.querySelectorAll(".exercise-feedback.wrong")).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Save attempt" })).toBeNull();
+
+    view.unmount();
+    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
+    expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
+    expect(document.querySelectorAll(".exercise-feedback.wrong")).toHaveLength(1);
+
+    const attempts = await db.exerciseAttempts.toArray();
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]).toMatchObject({ score: 50, earnedPoints: 1 });
+  });
+
+  it("starts a fresh draft when a submitted attempt changes", async () => {
+    await seedSubmittedAttempt();
+    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
+    const inputs = (await screen.findAllByRole(
+      "textbox",
+    )) as HTMLInputElement[];
+    fireEvent.change(inputs[0], { target: { value: "吗" } });
+
+    expect(screen.queryByText("Score 50 / 100")).toBeNull();
+    await waitFor(async () =>
+      expect(await db.exerciseAttempts.count()).toBe(2),
+    );
+    const attempts = await db.exerciseAttempts.toArray();
+    expect(attempts.find((attempt) => attempt.id === "saved-scored")).toMatchObject(
+      { completed: true, grading: "scored", score: 50 },
+    );
+    expect(
+      attempts.find((attempt) => attempt.id !== "saved-scored"),
+    ).toMatchObject({ completed: false, grading: "ungraded" });
+  });
+
+  it("keeps an earlier revision's score without its per-item results", async () => {
+    await seedSubmittedAttempt({ corpusRevision: "b".repeat(64) });
+    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
+
+    expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
+    expect(document.querySelectorAll(".exercise-feedback")).toHaveLength(0);
   });
 
   it("starts a fresh draft on practice again", async () => {
@@ -137,9 +219,7 @@ describe("scored exercise runner", () => {
 
   it("keeps ungraded exercises on the free-text fallback", async () => {
     render(<ExerciseRunner exercise={ungraded} revision={REVISION} />);
-    expect(
-      await screen.findByText(/No source answer key is provided/),
-    ).toBeTruthy();
+    await screen.findByRole("textbox", { name: /Your response/ });
     expect(document.querySelector("textarea")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
   });

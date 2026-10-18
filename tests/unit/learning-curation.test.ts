@@ -248,28 +248,45 @@ describe("learning course curation", () => {
 
   it("retains personal work while withholding incomplete exercises", () => {
     const lessonTwelve = buildLearningPlan(lessons[11]);
-    const personalWriting = lessonTwelve.optional.find(
+    const writingCore = lessonTwelve.core.find(
       ({ section }) => section.id === "dc2-ec1-l12-s10",
     );
-    const hobby = (
-      personalWriting?.section.content.exercises as SourceObject[]
-    ).find((exercise) => exercise.number === 7);
+    const writingExercises = (writingCore?.section.content.exercises ??
+      []) as SourceObject[];
+    const hobby = (writingCore?.optionalExercises ?? []).find(
+      (exercise) => exercise.number === 7,
+    );
     const lessonEleven = buildLearningPlan(lessons[10]);
 
+    expect(writingCore?.section.id).toBe("dc2-ec1-l12-s10");
+    expect(writingExercises.map((exercise) => exercise.id)).toEqual([
+      "dc2-ec1-l12-ex03",
+      "dc2-ec1-l12-ex04",
+    ]);
     expect(hobby?.number).toBe(7);
     expect(hobby?.id).toBe("dc2-ec1-l12-ex07");
     expect(hobby?.prompt_zh).toBe("你的爱好是什么？请把你的爱好写下来");
     expect(
-      lessonEleven.core.some(({ section }) => section.id === "dc2-ec1-l11-s10"),
+      writingExercises.some((exercise) => exercise.id === "dc2-ec1-l12-ex07"),
     ).toBe(false);
-    const retainedEleven = lessonEleven.optional.find(
+    expect(
+      lessonTwelve.optional.some(
+        ({ section }) => section.id === "dc2-ec1-l12-s10",
+      ),
+    ).toBe(false);
+
+    const retainedEleven = lessonEleven.core.find(
       ({ section }) => section.id === "dc2-ec1-l11-s10",
     );
     expect(retainedEleven?.section.id).toBe("dc2-ec1-l11-s10");
     expect(
-      (retainedEleven?.section.content.exercises as SourceObject[]).map(
-        (exercise) => exercise.id,
-      ),
+      (
+        (retainedEleven?.section.content.exercises ??
+          []) as SourceObject[]
+      ).map((exercise) => exercise.id),
+    ).toEqual(["dc2-ec1-l11-ex04"]);
+    expect(
+      (retainedEleven?.optionalExercises ?? []).map((exercise) => exercise.id),
     ).toEqual(["dc2-ec1-l11-ex07", "dc2-ec1-l11-ex08"]);
     expect(lessonEleven.unavailable).toContainEqual(
       expect.objectContaining({ sectionId: "dc2-ec1-l11-s10" }),

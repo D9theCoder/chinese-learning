@@ -189,6 +189,88 @@ class TestExerciseScoringValidation(unittest.TestCase):
             any("prefilled cell" in error for error in report["errors"])
         )
 
+    def test_table_prefilled_example_row_and_keyed_blanks_are_allowed(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex01",
+                "exercise_type": "table_completion",
+                "scoring": {"mode": "table"},
+                "answer_provenance": "source",
+                "answer_status": "provided",
+                "rows": [
+                    {
+                        "country": "中国 Zhōngguó",
+                        "person": "中国人 Zhōngguó rén",
+                        "language": "汉语 Hànyǔ",
+                    },
+                    {
+                        "country": None,
+                        "person": "韩国人 Hánguó rén",
+                        "language": None,
+                        "answers": {
+                            "country": ["韩国"],
+                            "language": ["韩语"],
+                        },
+                    },
+                ],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex01",
+            report,
+        )
+        self.assertEqual(report["errors"], [])
+
+    def test_table_blank_cell_without_answer_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex01",
+                "exercise_type": "table_completion",
+                "scoring": {"mode": "table"},
+                "answer_provenance": "source",
+                "answer_status": "provided",
+                "rows": [
+                    {
+                        "country": None,
+                        "person": "韩国人 Hánguó rén",
+                        "language": None,
+                        "answers": {"country": ["韩国"]},
+                    },
+                ],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex01",
+            report,
+        )
+        self.assertTrue(
+            any(
+                "is blank but has no accepted answers" in error
+                for error in report["errors"]
+            )
+        )
+
+    def test_table_row_answers_must_be_an_object(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex01",
+                "exercise_type": "table_completion",
+                "scoring": {"mode": "table"},
+                "answer_provenance": "source",
+                "answer_status": "provided",
+                "rows": [
+                    {
+                        "country": None,
+                        "answers": ["韩国"],
+                    },
+                ],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex01",
+            report,
+        )
+        self.assertTrue(
+            any("answers must be an object" in error for error in report["errors"])
+        )
+
     def test_writing_cannot_use_a_correctness_score(self):
         report = self.report()
         validate_exercise_scoring(

@@ -1419,7 +1419,93 @@
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l12-ex03-i01",
+                "number": 1,
+                "prompt_zh": "我想去爬山，（ ）我没有时间。",
+                "answers": [
+                  "可是"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i02",
+                "number": 2,
+                "prompt_zh": "喝茶（ ）身体好。",
+                "answers": [
+                  "对"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i03",
+                "number": 3,
+                "prompt_zh": "你想吃中国菜（ ）日本菜？",
+                "answers": [
+                  "还是"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i04",
+                "number": 4,
+                "prompt_zh": "我很喜欢喝咖啡，（ ）我不常喝。",
+                "answers": [
+                  "可是"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i05",
+                "number": 5,
+                "prompt_zh": "我的（ ）是打乒乓球。",
+                "answers": [
+                  "爱好"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i06",
+                "number": 6,
+                "prompt_zh": "你喜欢（ ）茶？",
+                "answers": [
+                  "什么"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i07",
+                "number": 7,
+                "prompt_zh": "我们两个人的手机（ ）。",
+                "answers": [
+                  "一样"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i08",
+                "number": 8,
+                "prompt_zh": "我（ ）中国电影感兴趣。",
+                "answers": [
+                  "对"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i09",
+                "number": 9,
+                "prompt_zh": "我（ ）喜欢音乐。",
+                "answers": [
+                  "最"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex03-i10",
+                "number": 10,
+                "prompt_zh": "现在我很忙，以后（ ）学习太极拳吧。",
+                "answers": [
+                  "再"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l12-ex04",
@@ -1427,7 +1513,95 @@
             "prompt_zh": "选择合适的量词填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l12-ex04-i01",
+                "number": 1,
+                "prompt_zh": "前边有一（ ）银行。",
+                "answers": [
+                  "家",
+                  "个"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i02",
+                "number": 2,
+                "prompt_zh": "我家有两（ ）电脑。",
+                "answers": [
+                  "台"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i03",
+                "number": 3,
+                "prompt_zh": "这（ ）书是英文书",
+                "answers": [
+                  "本"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i04",
+                "number": 4,
+                "prompt_zh": "这学期我一共有三（ ）课。",
+                "answers": [
+                  "门"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i05",
+                "number": 5,
+                "prompt_zh": "我想喝（ ）水。",
+                "answers": [
+                  "一点儿"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i06",
+                "number": 6,
+                "prompt_zh": "我想要一（ ）茶。",
+                "answers": [
+                  "杯"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i07",
+                "number": 7,
+                "prompt_zh": "大家都很累，休息（ ）吧",
+                "answers": [
+                  "一下"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i08",
+                "number": 8,
+                "prompt_zh": "这（ ）手机5000块钱。",
+                "answers": [
+                  "部",
+                  "个"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i09",
+                "number": 9,
+                "prompt_zh": "这（ ）公园在城市西边。",
+                "answers": [
+                  "个"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l12-ex04-i10",
+                "number": 10,
+                "prompt_zh": "我家有五（ ）人。",
+                "answers": [
+                  "口"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l12-ex05",

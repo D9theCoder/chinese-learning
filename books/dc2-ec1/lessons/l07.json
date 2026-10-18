@@ -1696,7 +1696,35 @@
             "prompt_zh": "用所给的词语完成对话",
             "exercise_type": "dialogue_completion",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "exact_items" },
+            "items": [
+              {
+                "id": "dc2-ec1-l07-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A: 请问，卫生间在哪儿？\nB: （ ）。",
+                "answers": ["在前边", "就在前边"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A: （ ）在哪儿吗\nB: 我不知道。",
+                "answers": ["你知道银行"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A: 请问，哪儿有超市？\nB: 那儿有一个超市，前边（ ）。",
+                "answers": ["还有一个超市"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex04-i04",
+                "number": 4,
+                "prompt_zh": "A: 留学生楼在什么地方？\nB: 我知道，我跟你一起去吧。\nA: （ ）！",
+                "answers": ["太好了"]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l07-ex05",
@@ -1704,7 +1732,41 @@
             "prompt_zh": "用 “一起” 或者 “跟……一起” 完成句子",
             "exercise_type": "sentence_completion",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "exact_items" },
+            "items": [
+              {
+                "id": "dc2-ec1-l07-ex05-i01",
+                "number": 1,
+                "prompt_zh": "我们（ ）去图书馆。",
+                "answers": ["一起"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex05-i02",
+                "number": 2,
+                "prompt_zh": "他们（ ）去银行。",
+                "answers": ["一起"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex05-i03",
+                "number": 3,
+                "prompt_zh": "我（ ）去法国。",
+                "answers": ["跟妈妈一起"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex05-i04",
+                "number": 4,
+                "prompt_zh": "我（ ）买面包。",
+                "answers": ["跟他一起去"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex05-i05",
+                "number": 5,
+                "prompt_zh": "他（ ）学习汉语。",
+                "answers": ["跟马丁一起"]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l07-ex06",
@@ -1718,7 +1780,41 @@
             "prompt_zh": "在括号里填上合适的汉字",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": { "mode": "exact_items" },
+            "items": [
+              {
+                "id": "dc2-ec1-l07-ex07-i01",
+                "number": 1,
+                "prompt_zh": "我有一（ ）电脑。",
+                "answers": ["台"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex07-i02",
+                "number": 2,
+                "prompt_zh": "我去图（ ）馆。",
+                "answers": ["书"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex07-i03",
+                "number": 3,
+                "prompt_zh": "银行在什么地（ ）？",
+                "answers": ["方"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex07-i04",
+                "number": 4,
+                "prompt_zh": "超（ ）在前边。",
+                "answers": ["市"]
+              },
+              {
+                "id": "dc2-ec1-l07-ex07-i05",
+                "number": 5,
+                "prompt_zh": "体育馆西边有一个教（ ）楼。",
+                "answers": ["学"]
+              }
+            ]
           }
         ]
       }

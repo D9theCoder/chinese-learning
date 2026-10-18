@@ -14,6 +14,7 @@ import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
+  EVALUATOR_VERSION,
   scoreExercise,
   tableResponseKey,
   type ExerciseItemResult,
@@ -29,6 +30,7 @@ import {
 function ItemPrompt({ item }: { item: ExerciseItem }) {
   return (
     <span className="exercise-item-prompt">
+      {item.promptZh && item.number !== undefined ? `${item.number}. ` : null}
       {item.promptZh ?? `Item ${item.number ?? ""}`}
       {item.promptPinyin ? (
         <>
@@ -271,6 +273,39 @@ export function ScoredExercise({
   );
 }
 
+/**
+ * Reads a submitted score back from storage. Per-item results only travel with
+ * the answers that produced them: when the source or evaluator changed, the
+ * historical score stays visible but obsolete correctness does not attach to
+ * the current inputs.
+ */
+function readSavedScore(
+  attempt: ExerciseAttemptSession["latest"],
+  revision: string,
+): { score: ExerciseScore; stale: boolean } | null {
+  if (!attempt || !attempt.completed || attempt.grading !== "scored")
+    return null;
+  const { score, earnedPoints, maxPoints } = attempt;
+  if (
+    typeof score !== "number" ||
+    typeof earnedPoints !== "number" ||
+    typeof maxPoints !== "number"
+  )
+    return null;
+  const stale =
+    attempt.corpusRevision !== revision ||
+    attempt.evaluatorVersion !== EVALUATOR_VERSION;
+  return {
+    score: {
+      score,
+      earnedPoints,
+      maxPoints,
+      results: stale ? [] : (attempt.itemResults ?? []),
+    },
+    stale,
+  };
+}
+
 function ScoredForm({
   definition,
   revision,
@@ -293,12 +328,22 @@ function ScoredForm({
   );
   const [responses, setResponses] =
     useState<ExerciseResponseMap>(initialResponses);
-  const [score, setScore] = useState<ExerciseScore | null>(null);
+  const savedScore = useMemo(
+    () => readSavedScore(session.latest, revision),
+    [session.latest, revision],
+  );
+  const [score, setScore] = useState<ExerciseScore | null>(
+    () => savedScore?.score ?? null,
+  );
+  const [staleScore, setStaleScore] = useState(
+    () => savedScore?.stale ?? false,
+  );
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const timer = useRef<number | undefined>(undefined);
   const mode = definition.scoring?.mode;
+  const submitted = identity.current.submitted;
 
   async function persistDraft() {
     if (identity.current.submitted) return;
@@ -321,6 +366,7 @@ function ScoredForm({
     responsesRef.current = next;
     setResponses(next);
     setScore(null);
+    setStaleScore(false);
     setMessage("");
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => void persistDraft(), 300);
@@ -358,6 +404,7 @@ function ScoredForm({
     window.clearTimeout(timer.current);
     setResponses({});
     setScore(null);
+    setStaleScore(false);
     setMessage("New practice attempt. Your previous attempt is unchanged.");
     setSaveFailed(false);
   }
@@ -493,12 +540,13 @@ function ScoredForm({
             }
             setSaveFailed(false);
             setScore(result);
+            setStaleScore(false);
             setMessage("");
           }}
         >
           Check answers
         </Button>
-        {score ? (
+        {score && !submitted ? (
           <Button type="button" variant="secondary" onClick={() => void submit()}>
             Save attempt
           </Button>
@@ -527,6 +575,12 @@ function ScoredForm({
             practice feedback, not a textbook grade, and it does not mark the
             section studied.
           </p>
+          {staleScore ? (
+            <p className="small">
+              Saved from an earlier version of this exercise. Check the current
+              text to review per-item feedback.
+            </p>
+          ) : null}
         </Alert>
       ) : null}
 

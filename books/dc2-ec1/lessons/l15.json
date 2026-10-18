@@ -1272,7 +1272,128 @@
             "prompt_zh": "根据课文内容填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "multi_blank"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l15-ex03-i01",
+                "number": 1,
+                "prompt_zh": "朱云想（ ）挣钱。",
+                "blanks": [
+                  [
+                    "打工"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i02",
+                "number": 2,
+                "prompt_zh": "汉思要（ ）一个汉语老师。",
+                "blanks": [
+                  [
+                    "找"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i03",
+                "number": 3,
+                "prompt_zh": "汉思会英语和（ ），不会（ ）。",
+                "blanks": [
+                  [
+                    "法语"
+                  ],
+                  [
+                    "汉语"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i04",
+                "number": 4,
+                "prompt_zh": "美国大学生（ ）打工。",
+                "blanks": [
+                  [
+                    "可以"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i05",
+                "number": 5,
+                "prompt_zh": "美国大学生可以在（ ）、（ ）或者（ ）帮忙，也可以去（ ）工作。",
+                "blanks": [
+                  [
+                    "餐厅"
+                  ],
+                  [
+                    "图书馆"
+                  ],
+                  [
+                    "办公室"
+                  ],
+                  [
+                    "公司"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i06",
+                "number": 6,
+                "prompt_zh": "放假的时候，马丁（ ）打工，他（ ）去旅游。",
+                "blanks": [
+                  [
+                    "不想"
+                  ],
+                  [
+                    "想"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i07",
+                "number": 7,
+                "prompt_zh": "马丁（ ）开车。",
+                "blanks": [
+                  [
+                    "会"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i08",
+                "number": 8,
+                "prompt_zh": "很多泰国人都（ ）说一点儿英语。",
+                "blanks": [
+                  [
+                    "能"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i09",
+                "number": 9,
+                "prompt_zh": "阿明假期（ ）打工。",
+                "blanks": [
+                  [
+                    "要"
+                  ]
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex03-i10",
+                "number": 10,
+                "prompt_zh": "阿明（ ）帮马丁租一辆汽车。",
+                "blanks": [
+                  [
+                    "可以"
+                  ]
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l15-ex04",
@@ -1280,7 +1401,79 @@
             "prompt_zh": "选择合适的助动词填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l15-ex04-i01",
+                "number": 1,
+                "prompt_zh": "明天我很忙，不（ ）去看电影。",
+                "answers": [
+                  "能"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i02",
+                "number": 2,
+                "prompt_zh": "我不（ ）游泳。",
+                "answers": [
+                  "会"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i03",
+                "number": 3,
+                "prompt_zh": "放假的时候，我（ ）回家看我父母。",
+                "answers": [
+                  "想",
+                  "要"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i04",
+                "number": 4,
+                "prompt_zh": "我不会日语，不（ ）看日文书",
+                "answers": [
+                  "能"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i05",
+                "number": 5,
+                "prompt_zh": "上课的时候，不（ ）吃东西",
+                "answers": [
+                  "可以",
+                  "能"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i06",
+                "number": 6,
+                "prompt_zh": "我们宿舍不（ ）做饭。",
+                "answers": [
+                  "能"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i07",
+                "number": 7,
+                "prompt_zh": "（ ）问你一个问题吗？",
+                "answers": [
+                  "可以"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex04-i08",
+                "number": 8,
+                "prompt_zh": "你们不（ ）在这儿踢足球。",
+                "answers": [
+                  "能"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l15-ex05",
@@ -1288,7 +1481,93 @@
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l15-ex05-i01",
+                "number": 1,
+                "prompt_zh": "你们什么时候（ ）？",
+                "answers": [
+                  "放假"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i02",
+                "number": 2,
+                "prompt_zh": "我有时间，可以（ ）你一起去玩儿。",
+                "answers": [
+                  "陪"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i03",
+                "number": 3,
+                "prompt_zh": "下课以后我就（ ）家。",
+                "answers": [
+                  "回"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i04",
+                "number": 4,
+                "prompt_zh": "我想买一（ ）汽车。",
+                "answers": [
+                  "辆"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i05",
+                "number": 5,
+                "prompt_zh": "他（ ）我这件事了。",
+                "answers": [
+                  "告诉"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i06",
+                "number": 6,
+                "prompt_zh": "你穿这件衣服很（ ）。",
+                "answers": [
+                  "合适"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i07",
+                "number": 7,
+                "prompt_zh": "我走路（ ）骑自行车去学校。",
+                "answers": [
+                  "或者"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i08",
+                "number": 8,
+                "prompt_zh": "请你（ ）我买一本书，好吗？",
+                "answers": [
+                  "帮"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i09",
+                "number": 9,
+                "prompt_zh": "今天的天气（ ）好。",
+                "answers": [
+                  "比较"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l15-ex05-i10",
+                "number": 10,
+                "prompt_zh": "我和我们中国朋友（ ）学习。",
+                "answers": [
+                  "互相"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l15-ex06",

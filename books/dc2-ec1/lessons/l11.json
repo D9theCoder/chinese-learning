@@ -1490,7 +1490,81 @@
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l11-ex04-i01",
+                "number": 1,
+                "prompt_zh": "我朋友（ ）都很忙。",
+                "answers": [
+                  "每天"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i02",
+                "number": 2,
+                "prompt_zh": "李老师（ ）家吗？",
+                "answers": [
+                  "在"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i03",
+                "number": 3,
+                "prompt_zh": "他的手机号码是（ ）？",
+                "answers": [
+                  "多少"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i04",
+                "number": 4,
+                "prompt_zh": "我（ ）时间去买东西",
+                "answers": [
+                  "没"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i05",
+                "number": 5,
+                "prompt_zh": "我（ ）晚上学习汉语。",
+                "answers": [
+                  "一般",
+                  "有时候",
+                  "平时"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i06",
+                "number": 6,
+                "prompt_zh": "你（ ）几点睡觉？",
+                "answers": [
+                  "一般",
+                  "平时",
+                  "每天"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i07",
+                "number": 7,
+                "prompt_zh": "我喜欢（ ）朋友聊天儿",
+                "answers": [
+                  "跟"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l11-ex04-i08",
+                "number": 8,
+                "prompt_zh": "我们常常（ ）学习汉语。",
+                "answers": [
+                  "一块儿"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l11-ex05",

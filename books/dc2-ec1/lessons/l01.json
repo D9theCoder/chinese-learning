@@ -1026,34 +1026,59 @@
             "prompt_zh": "怎样跟他们打招呼",
             "prompt_en": "How do you greet them?",
             "exercise_type": "dialogue_completion",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
             "items": [
               {
+                "id": "dc2-ec1-l01-ex01-i01",
                 "number": 1,
+                "prompt_zh": "你好！ Nǐ hǎo! B: ________ !",
                 "prompt_a": "你好！ Nǐ hǎo!",
                 "blank_b": "B: ________ !",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "你好"
+                ]
               },
               {
+                "id": "dc2-ec1-l01-ex01-i02",
                 "number": 2,
+                "prompt_zh": "老师好！ Lǎoshī hǎo! B: ________ !",
                 "prompt_a": "老师好！ Lǎoshī hǎo!",
                 "blank_b": "B: ________ !",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "你们好"
+                ]
               },
               {
+                "id": "dc2-ec1-l01-ex01-i03",
                 "number": 3,
+                "prompt_zh": "您好！ Nín hǎo! B: ________ !",
                 "prompt_a": "您好！ Nín hǎo!",
                 "blank_b": "B: ________ !",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "您好"
+                ]
               },
               {
+                "id": "dc2-ec1-l01-ex01-i04",
                 "number": 4,
+                "prompt_zh": "A: ________ ! B: 你好！ Nǐ hǎo!",
                 "prompt_a": "A: ________ !",
                 "prompt_b": "B: 你好！ Nǐ hǎo!",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "您好"
+                ]
               }
             ]
           }

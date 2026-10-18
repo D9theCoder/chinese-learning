@@ -168,17 +168,22 @@ def validate_exercise_scoring(exercise, label, report):
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            answers = row.get("answers")
-            if not isinstance(answers, dict) or not answers:
-                report["errors"].append(
-                    f"{label}: table row {row.get('number')} has no answers"
-                )
-                continue
             cells = {
                 key: value
                 for key, value in row.items()
                 if key not in {"answers", "id", "number", "index", "row", "label"}
             }
+            blank_columns = [
+                key for key, value in cells.items() if blank_cell(value)
+            ]
+            answers = row.get("answers")
+            if answers is None:
+                answers = {}
+            elif not isinstance(answers, dict):
+                report["errors"].append(
+                    f"{label}: table row {row.get('number')} answers must be an object"
+                )
+                continue
             for column, value in answers.items():
                 if not non_empty_strings(value):
                     report["errors"].append(
@@ -194,6 +199,12 @@ def validate_exercise_scoring(exercise, label, report):
                     report["errors"].append(
                         f"{label}: table row {row.get('number')} answer column"
                         f" {column} targets a prefilled cell"
+                    )
+            for column in blank_columns:
+                if column not in answers:
+                    report["errors"].append(
+                        f"{label}: table row {row.get('number')} column {column}"
+                        " is blank but has no accepted answers"
                     )
 
 

@@ -1619,6 +1619,11 @@
             "prompt_zh": "填表",
             "prompt_en": "Fill in the form.",
             "exercise_type": "table_completion",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "table"
+            },
             "table_columns": [
               "国家 Country",
               "人 Person",
@@ -1633,26 +1638,57 @@
               {
                 "country": null,
                 "person": "韩国人 Hánguó rén",
-                "language": null
+                "language": null,
+                "answers": {
+                  "country": [
+                    "韩国"
+                  ],
+                  "language": [
+                    "韩语"
+                  ]
+                }
               },
               {
                 "country": null,
                 "person": null,
-                "language": "法语 Fǎyǔ"
+                "language": "法语 Fǎyǔ",
+                "answers": {
+                  "country": [
+                    "法国"
+                  ],
+                  "person": [
+                    "法国人"
+                  ]
+                }
               },
               {
                 "country": null,
                 "person": "泰国人 Tàiguó rén",
-                "language": null
+                "language": null,
+                "answers": {
+                  "country": [
+                    "泰国"
+                  ],
+                  "language": [
+                    "泰语"
+                  ]
+                }
               },
               {
                 "country": "美国 Měiguó",
                 "person": null,
-                "language": null
+                "language": null,
+                "answers": {
+                  "person": [
+                    "美国人"
+                  ],
+                  "language": [
+                    "英语"
+                  ]
+                }
               }
             ],
-            "answer": null,
-            "answer_status": "not_provided"
+            "answer": null
           },
           {
             "id": "dc2-ec1-l04-ex02",
@@ -1660,6 +1696,11 @@
             "prompt_zh": "选择适当的词语填空",
             "prompt_en": "Choose the proper words to fill in the blanks.",
             "exercise_type": "fill_in_the_blank",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
             "options": [
               "吗 ma",
               "呢 ne",
@@ -1669,60 +1710,92 @@
             ],
             "items": [
               {
+                "id": "dc2-ec1-l04-ex02-i01",
                 "number": 1,
                 "prompt_zh": "我学习汉语，你（ ）？",
                 "prompt_pinyin": "Wǒ xuéxí Hànyǔ, nǐ ( )?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "呢 ne"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i02",
                 "number": 2,
                 "prompt_zh": "你学习法语（ ）？",
                 "prompt_pinyin": "Nǐ xuéxí Fǎyǔ ( )?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "吗 ma"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i03",
                 "number": 3,
                 "prompt_zh": "他是（ ）？",
                 "prompt_pinyin": "Tā shì ( )?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "谁 shéi"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i04",
                 "number": 4,
                 "prompt_zh": "你是（ ）国人？",
                 "prompt_pinyin": "Nǐ shì ( ) guó rén?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "哪 nǎ"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i05",
                 "number": 5,
                 "prompt_zh": "她叫（ ）名字？",
                 "prompt_pinyin": "Tā jiào ( ) míngzi?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "什么 shénme"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i06",
                 "number": 6,
                 "prompt_zh": "你是日本人（ ）？",
                 "prompt_pinyin": "Nǐ shì Rìběn rén ( )?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "吗 ma"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i07",
                 "number": 7,
                 "prompt_zh": "（ ）是韩国人？",
                 "prompt_pinyin": "( ) shì Hánguó rén?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "谁 shéi"
+                ]
               },
               {
+                "id": "dc2-ec1-l04-ex02-i08",
                 "number": 8,
                 "prompt_zh": "你学习（ ）？",
                 "prompt_pinyin": "Nǐ xuéxí ( )?",
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided",
+                "answers": [
+                  "什么 shénme"
+                ]
               }
             ]
           },
@@ -1884,9 +1957,21 @@
             "prompt_zh": "完成对话",
             "prompt_en": "Complete the following dialogues.",
             "exercise_type": "dialogue_completion",
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "multi_blank"
+            },
             "items": [
               {
+                "id": "dc2-ec1-l04-ex06-i01",
                 "number": 1,
+                "prompt_zh": "A: 你 ______ ？(吗) / B: 我学习英语。 / A: 你学习法语吗？ / B: 我也 ______ 。",
+                "prompt_pinyin": "A: Nǐ ______ ? (ma) / B: Wǒ xuéxí Yīngyǔ. / A: Nǐ xuéxí Fǎyǔ ma? / B: Wǒ yě ______ .",
+                "blanks": [
+                  ["学习英语吗"],
+                  ["学习法语"]
+                ],
                 "turns": [
                   {
                     "speaker": "A",
@@ -1910,10 +1995,17 @@
                   }
                 ],
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided"
               },
               {
+                "id": "dc2-ec1-l04-ex06-i02",
                 "number": 2,
+                "prompt_zh": "A: 你学习什么？ / B: 我 ______ 。 / A: ______ ？(呢) / B: 他学习日语。",
+                "prompt_pinyin": "A: Nǐ xuéxí shénme? / B: Wǒ ______ . / A: ______ ? (ne) / B: Tā xuéxí Rìyǔ.",
+                "blanks": [
+                  ["学习英语"],
+                  ["他呢"]
+                ],
                 "turns": [
                   {
                     "speaker": "A",
@@ -1937,10 +2029,17 @@
                   }
                 ],
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided"
               },
               {
+                "id": "dc2-ec1-l04-ex06-i03",
                 "number": 3,
+                "prompt_zh": "A: 你是美国人吗？ / B: 我 ______ 。(不) / A: 你是 ______ ？ / B: 我是法国人。",
+                "prompt_pinyin": "A: Nǐ shì Měiguó rén ma? / B: Wǒ ______ . (bù) / A: Nǐ shì ______ ? / B: Wǒ shì Fǎguó rén.",
+                "blanks": [
+                  ["不是美国人"],
+                  ["哪国人"]
+                ],
                 "turns": [
                   {
                     "speaker": "A",
@@ -1964,10 +2063,17 @@
                   }
                 ],
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided"
               },
               {
+                "id": "dc2-ec1-l04-ex06-i04",
                 "number": 4,
+                "prompt_zh": "A: 他 ______ ？(谁) / B: 他是我同学。 / 我们 ______ 。(一起)",
+                "prompt_pinyin": "A: Tā ______ ? (shéi) / B: Tā shì wǒ tóngxué. / Wǒmen ______ . (yìqǐ)",
+                "blanks": [
+                  ["是谁"],
+                  ["一起学习汉语"]
+                ],
                 "turns": [
                   {
                     "speaker": "A",
@@ -1986,7 +2092,7 @@
                   }
                 ],
                 "answer": null,
-                "answer_status": "not_provided"
+                "answer_status": "provided"
               }
             ]
           },

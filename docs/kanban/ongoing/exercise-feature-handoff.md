@@ -1,17 +1,20 @@
 # Exercise scoring and speaking handoff
 
-Research date: 2026-10-18. Status: scoring, speaking, storage, and validation
-pipeline implemented; corpus answer keys and source audio remain owner-gated.
-Next content step: [answer-key authoring handoff](exercise-answer-key-handoff.md),
-including the AI-agent PDF extraction guide.
+Research and import date: 2026-10-18. Status: scoring, speaking, storage, and
+validation implemented; the supplied key now enables 22 of 94 exercise-section
+records across chapters 1–15. The 72 remaining exercises and 31 phonetics records
+retain their prior behavior; chapter 16 is excluded.
 
-Sections 1–5 preserve the pre-implementation investigation. Current scoring
-behavior is recorded in [implementation status](../reference/implementation-status.md).
+Current coverage and unresolved content are recorded in the
+[answer-key handoff](exercise-answer-key-handoff.md) and
+[lesson evidence](../../evidence/answer-keys/README.md).
+Sections 1–5 below preserve the pre-implementation investigation and proposed
+design, not a description of the current UI or corpus.
 
-## TL;DR
+## Historical investigation summary — before implementation
 
-The app stores free-text responses and now has a deterministic scoring
-pipeline, but no corpus exercise supplies a key, so nothing is scored today:
+The original investigation found free-text responses without a scoring pipeline
+or supplied corpus keys:
 
 - All 94 lesson exercises in `type: "exercise"` sections have **zero supplied
   answers**. 47 carry `answer_status: "not_provided"`; the other 47 have no

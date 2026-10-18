@@ -98,21 +98,33 @@ release acceptance remain outside the completed work.
   multiple blanks, matching pairs, token ordering, and table cells; scored
   attempts store score, per-item results, and evaluator and corpus revisions.
   Dexie v6 and the strict backup schema accept legacy ungraded attempts and
-  round-trip scored and self-rated ones. No corpus answer keys were invented:
-  the 94 exercise-section records still lack keys, so they keep the ungraded or
-  self-rated path until the owner supplies keys with provenance. Local recording
-  and on-device recognition never upload audio, and cloud recognition is refused.
-  Every exercise section in all 15 lessons now carries canonical IDs and
-  supports saved responses; phonetics-only items remain read-only.
-- Exercise scoring acceptance on 2026-10-18: 248 unit/component tests, corpus
+  round-trip scored and self-rated ones. The owner-supplied private key now
+  enables 22 of 94 exercise-section records, with 140 stable item records and
+  166 scoring units. The 72 unkeyed exercises and 31 phonetics records remain
+  unchanged. Keys and annotated frames are source-backed; no absent word banks,
+  ordering tokens, pinyin, audio, images, or derived answers were invented.
+  [Per-lesson evidence](../../evidence/answer-keys/README.md) records source
+  locations, AI transcription review, edition limits, and remaining blockers.
+  Local recording and on-device recognition never upload audio, and cloud
+  recognition is refused. All exercise sections have canonical IDs and support
+  saved responses; phonetics-only items remain read-only.
+- Source-key acceptance uses the actual corpus rather than scored fixtures only.
+  Saved scores and per-item results restore without silent rescoring; an older
+  source/evaluator revision keeps its historical score without current-item
+  correctness. Editing starts a separate draft. Numbered item labels and the
+  prefilled table example are retained. Production score/save/reload and an
+  exact Settings backup/restore round trip, final automated gates, and device
+  limitations are recorded in [answer-key acceptance](../../evidence/answer-keys/README.md#verification).
+- Initial scoring-pipeline acceptance on 2026-10-18, before the key import:
+  248 unit/component tests, corpus
   validation, TypeScript, ESLint, and the production build pass. Playwright ran
   46 browser checks: 43 passed; the three synthetic-touch handwriting checks
   flaked, with the touchcancel failure reproduced on unmodified HEAD and the
   other two passing in isolation. Manual Chromium checks covered the self-rated
   speaking form, its persisted attempt, the legacy ungraded save, and source
-  exercise order. Scored UI is proven by component fixtures because the corpus
-  still supplies no answer keys. On-device recognition is probed only after an
-  explicit learner action: probing a missing Chromium speech service terminates
+  exercise order. At that point scored UI was proven only by component fixtures;
+  corpus keys had not yet been supplied. On-device recognition is probed only
+  after an explicit learner action: probing a missing Chromium speech service terminates
   that renderer.
 - Dexie learning stores with non-destructive migrations, explicit FSRS enrollment,
   separate recognition/writing cards, immutable review logs, validated transactional

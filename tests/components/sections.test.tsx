@@ -22,7 +22,6 @@ describe("source section coverage", () => {
       </>,
     );
     expect(container.textContent).toContain("Nǐ hǎo!");
-    expect(container.textContent).toContain("No source answer key is provided");
     expect(JSON.stringify(lesson)).toBe(before);
   });
   it("preserves Lesson 4 nested phonetic contrasts and tone-marked words", async () => {

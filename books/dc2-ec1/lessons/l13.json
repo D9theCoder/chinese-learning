@@ -1334,7 +1334,93 @@
             "prompt_zh": "选择适当的词语填空",
             "exercise_type": "fill_in_the_blank",
             "answer": null,
-            "answer_status": "not_provided"
+            "answer_status": "provided",
+            "answer_provenance": "source",
+            "scoring": {
+              "mode": "exact_items"
+            },
+            "items": [
+              {
+                "id": "dc2-ec1-l13-ex03-i01",
+                "number": 1,
+                "prompt_zh": "我家旁边有一个超市，买东西很（ ）。",
+                "answers": [
+                  "方便"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i02",
+                "number": 2,
+                "prompt_zh": "我的房子很好，也不贵，我很（ ）。",
+                "answers": [
+                  "满意"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i03",
+                "number": 3,
+                "prompt_zh": "他昨天没来，今天（ ）没来。",
+                "answers": [
+                  "又"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i04",
+                "number": 4,
+                "prompt_zh": "你的身体（ ）？",
+                "answers": [
+                  "怎么样"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i05",
+                "number": 5,
+                "prompt_zh": "十二点的时候，我们（ ）下课了。",
+                "answers": [
+                  "已经"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i06",
+                "number": 6,
+                "prompt_zh": "我家（ ）这儿很远。",
+                "answers": [
+                  "离"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i07",
+                "number": 7,
+                "prompt_zh": "我（ ）都收拾房间。",
+                "answers": [
+                  "每天"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i08",
+                "number": 8,
+                "prompt_zh": "你的英语（ ）？",
+                "answers": [
+                  "怎么样"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i09",
+                "number": 9,
+                "prompt_zh": "我想租一（ ）房子，",
+                "answers": [
+                  "套"
+                ]
+              },
+              {
+                "id": "dc2-ec1-l13-ex03-i10",
+                "number": 10,
+                "prompt_zh": "去年他去德国了，今年他（ ）去了。",
+                "answers": [
+                  "又"
+                ]
+              }
+            ]
           },
           {
             "id": "dc2-ec1-l13-ex04",
