@@ -22,6 +22,8 @@ const CORRUPT_EXAMPLE_NOTE =
   "The corrupted example in exercise 5 is omitted; the remaining source exercise is retained.";
 const EXERCISE_INPUT_KEYS = [
   "items",
+  "answers",
+  "scoring",
   "lines",
   "turns",
   "pairs",
@@ -190,13 +192,32 @@ function exerciseHasInput(record: SourceObject): boolean {
   return hasAnyValue(record, EXERCISE_INPUT_KEYS);
 }
 
+function exerciseHasKeys(record: SourceObject): boolean {
+  const items = Array.isArray(record.items) ? record.items : [];
+  return items.some(
+    (item) =>
+      isObject(item) &&
+      ["answers", "blanks", "answer_orders"].some((key) =>
+        hasValue(item[key]),
+      ),
+  );
+}
+
 function classifyExercise(
   record: SourceObject,
 ): "core" | "optional" | "unavailable" {
+  const scoring = isObject(record.scoring) ? record.scoring : {};
+  if (scoring.mode === "self_rated" || scoring.mode === "none") return "optional";
+  if (record.exercise_type === "speaking" && !exerciseHasKeys(record))
+    return "optional";
   if (isImageDependent(record) || needsMissingAudio(record)) return "unavailable";
+  if (
+    record.exercise_type === "writing" ||
+    record.exercise_type === "other"
+  )
+    return "optional";
   if (isExternalLookup(record) || isPersonalSoloPrompt(record)) return "optional";
   if (!exerciseHasInput(record)) return "unavailable";
-  if (record.exercise_type === "writing") return "optional";
   return "core";
 }
 

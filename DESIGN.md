@@ -516,7 +516,10 @@ completion, and saved completion with mistakes, using green/gold ink and a
 small icon without moving the canvas. Saved completion appears only after the
 existing device write succeeds. Review's caught-up state adds a quiet check;
 Again, Hard, Good, and Easy retain equal secondary-button emphasis and describe
-recall, not a correctness grade. Exercise saves remain explicitly ungraded.
+recall, not a correctness grade. Exercise saves stay ungraded when no key
+exists, become scored when supplied keys produce deterministic 0–100 practice
+feedback, and are self-rated for personal speaking and writing; none of these
+scores are review ratings.
 
 Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
 Flagged label. Lesson map tiles keep their studied background and check mark when flagged,

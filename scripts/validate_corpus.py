@@ -18,6 +18,185 @@ import json
 import unicodedata
 import jsonschema
 
+SCORING_MODES = {
+    "exact_items",
+    "multi_blank",
+    "matching",
+    "ordering",
+    "table",
+    "transcript_match",
+    "self_rated",
+    "none",
+}
+SCORABLE_MODES = SCORING_MODES - {"self_rated", "none"}
+ANSWER_PROVENANCE = {"source", "owner_authored", "derived"}
+
+
+def non_empty_strings(value):
+    return isinstance(value, list) and any(
+        isinstance(entry, str) and entry.strip() for entry in value
+    )
+
+
+def blank_cell(value):
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def has_supplied_answers(value):
+    if non_empty_strings(value):
+        return True
+    if isinstance(value, dict):
+        return any(has_supplied_answers(entry) for entry in value.values())
+    if isinstance(value, list):
+        return any(has_supplied_answers(entry) for entry in value)
+    return False
+
+
+def validate_exercise_scoring(exercise, label, report):
+    """Checks the additive scoring contract without changing source shape."""
+    scoring = exercise.get("scoring")
+    items = exercise.get("items") if isinstance(exercise.get("items"), list) else []
+    rows = exercise.get("rows") if isinstance(exercise.get("rows"), list) else []
+    item_ids = [
+        item.get("id")
+        for item in items
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    ]
+    seen = set()
+    for item_id in item_ids:
+        if item_id in seen:
+            report["errors"].append(f"{label}: duplicate item ID {item_id}")
+        seen.add(item_id)
+
+    supplied = (
+        has_supplied_answers(exercise.get("answers"))
+        or any(
+            isinstance(item, dict)
+            and (
+                has_supplied_answers(item.get("answers"))
+                or has_supplied_answers(item.get("blanks"))
+                or has_supplied_answers(item.get("answer_orders"))
+            )
+            for item in items
+        )
+        or any(
+            isinstance(row, dict) and has_supplied_answers(row.get("answers"))
+            for row in rows
+        )
+    )
+
+    status = exercise.get("answer_status")
+    if status == "provided" and not supplied:
+        report["errors"].append(
+            f"{label}: answer_status is provided but no answers are supplied"
+        )
+    if status == "not_provided" and supplied:
+        report["errors"].append(
+            f"{label}: has answers but answer_status is not_provided"
+        )
+    if scoring is None:
+        if supplied:
+            report["errors"].append(
+                f"{label}: answers are supplied without a scoring contract"
+            )
+        return
+    if not isinstance(scoring, dict):
+        report["errors"].append(f"{label}: scoring must be an object")
+        return
+    mode = scoring.get("mode")
+    if mode not in SCORING_MODES:
+        report["errors"].append(f"{label}: unknown scoring mode {mode!r}")
+        return
+    if "pinyin" in scoring and scoring.get("pinyin") not in {"strict", "toneless"}:
+        report["errors"].append(f"{label}: scoring.pinyin must be strict or toneless")
+    if exercise.get("answer_provenance") not in ANSWER_PROVENANCE:
+        report["errors"].append(
+            f"{label}: scoring requires answer_provenance "
+            "(source, owner_authored, or derived)"
+        )
+    if mode in SCORABLE_MODES and not supplied:
+        report["errors"].append(f"{label}: scorable exercise has no answers")
+        return
+    if mode in SCORABLE_MODES - {"table"} and not items:
+        report["errors"].append(
+            f"{label}: scorable exercise needs item records carrying answers"
+        )
+        return
+    if mode in SCORABLE_MODES and exercise.get("exercise_type") in {
+        "writing",
+        "other",
+    }:
+        report["errors"].append(
+            f"{label}: writing and other tasks cannot use a correctness score"
+        )
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        item_label = f"{label}: item {item.get('id')}"
+        answers = item.get("answers")
+        if answers is not None and not (isinstance(answers, list) and all(
+            isinstance(entry, str) and entry.strip() for entry in answers
+        )):
+            report["errors"].append(f"{item_label}: answers must be a string list")
+        for field in ("blanks", "answer_orders"):
+            value = item.get(field)
+            if value and (
+                not isinstance(value, list)
+                or not all(non_empty_strings(entry) for entry in value)
+            ):
+                report["errors"].append(
+                    f"{item_label}: {field} must be a list of accepted string lists"
+                )
+        if mode in {"exact_items", "matching", "transcript_match"} and not non_empty_strings(answers):
+            report["errors"].append(f"{item_label}: no accepted answers")
+        if mode == "multi_blank" and not (
+            isinstance(item.get("blanks"), list) and item["blanks"]
+        ):
+            report["errors"].append(f"{item_label}: multi_blank item has no blanks")
+        if mode == "ordering" and (
+            not non_empty_strings(item.get("tokens"))
+            or not item.get("answer_orders")
+        ):
+            report["errors"].append(
+                f"{item_label}: ordering item needs tokens and answer_orders"
+            )
+
+    if mode == "table":
+        if not rows:
+            report["errors"].append(f"{label}: table scoring needs rows")
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            answers = row.get("answers")
+            if not isinstance(answers, dict) or not answers:
+                report["errors"].append(
+                    f"{label}: table row {row.get('number')} has no answers"
+                )
+                continue
+            cells = {
+                key: value
+                for key, value in row.items()
+                if key not in {"answers", "id", "number", "index", "row", "label"}
+            }
+            for column, value in answers.items():
+                if not non_empty_strings(value):
+                    report["errors"].append(
+                        f"{label}: table row {row.get('number')} column {column}"
+                        " needs accepted answers"
+                    )
+                elif column not in cells:
+                    report["errors"].append(
+                        f"{label}: table row {row.get('number')} answer column"
+                        f" {column} is not a row cell"
+                    )
+                elif not blank_cell(cells[column]):
+                    report["errors"].append(
+                        f"{label}: table row {row.get('number')} answer column"
+                        f" {column} targets a prefilled cell"
+                    )
+
+
 def validate_corpus(corpus_root):
     report = {
         "status": "pass",
@@ -181,6 +360,19 @@ def validate_corpus(corpus_root):
                         register_id(ex["id"], "exercise", l_file)
                     if ex.get("answer_status") == "not_provided" and ex.get("answer") is not None:
                         report["errors"].append(f"{l_file}: Exercise {ex.get('id')} has answer but status is not_provided")
+                    validate_exercise_scoring(
+                        ex,
+                        f"{l_file}: Exercise {ex.get('id')}",
+                        report,
+                    )
+
+            elif sec_type == "phonetics":
+                for ex in content.get("exercises", []):
+                    validate_exercise_scoring(
+                        ex,
+                        f"{l_file}: Exercise {ex.get('id')}",
+                        report,
+                    )
 
             elif sec_type == "other":
                 for exp in content.get("expressions", []):

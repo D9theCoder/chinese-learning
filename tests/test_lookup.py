@@ -28,6 +28,9 @@ search_grammar = corpus_lookup.search_grammar
 search_sentences = corpus_lookup.search_sentences
 get_exercise = corpus_lookup.get_exercise
 
+sys.path.insert(0, SCRIPT_DIR)
+from validate_corpus import validate_exercise_scoring  # noqa: E402
+
 class TestCorpusRetrieval(unittest.TestCase):
 
     def test_get_lesson(self):
@@ -78,6 +81,132 @@ class TestCorpusRetrieval(unittest.TestCase):
         results = search_sentences("法国留学生")
         self.assertGreater(len(results), 0)
         self.assertTrue(any("林娜是法国留学生" in r["hanzi"] for r in results))
+
+class TestExerciseScoringValidation(unittest.TestCase):
+
+    def report(self):
+        return {"errors": []}
+
+    def test_scorable_exercise_without_answers_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex02",
+                "exercise_type": "fill_in_the_blank",
+                "scoring": {"mode": "exact_items"},
+                "answer_provenance": "owner_authored",
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex02",
+            report,
+        )
+        self.assertTrue(any("no answers" in error for error in report["errors"]))
+
+    def test_duplicate_item_ids_are_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex02",
+                "exercise_type": "fill_in_the_blank",
+                "scoring": {"mode": "exact_items"},
+                "answer_provenance": "owner_authored",
+                "answer_status": "provided",
+                "items": [
+                    {"id": "same-id", "answers": ["呢"]},
+                    {"id": "same-id", "answers": ["吗"]},
+                ],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex02",
+            report,
+        )
+        self.assertTrue(any("duplicate item ID" in error for error in report["errors"]))
+
+    def test_missing_provenance_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex02",
+                "exercise_type": "fill_in_the_blank",
+                "scoring": {"mode": "exact_items"},
+                "items": [{"id": "dc2-ec1-l04-ex02-i01", "answers": ["呢"]}],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex02",
+            report,
+        )
+        self.assertTrue(
+            any("answer_provenance" in error for error in report["errors"])
+        )
+
+    def test_provided_status_without_answers_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex02",
+                "exercise_type": "fill_in_the_blank",
+                "answer_status": "provided",
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex02",
+            report,
+        )
+        self.assertTrue(
+            any("answer_status is provided" in error for error in report["errors"])
+        )
+
+    def test_scorable_exercise_without_items_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex02",
+                "exercise_type": "fill_in_the_blank",
+                "scoring": {"mode": "exact_items"},
+                "answer_provenance": "owner_authored",
+                "answer_status": "provided",
+                "answers": ["呢"],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex02",
+            report,
+        )
+        self.assertTrue(
+            any("needs item records" in error for error in report["errors"])
+        )
+
+    def test_table_answer_on_prefilled_cell_is_rejected(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l04-ex01",
+                "exercise_type": "table_completion",
+                "scoring": {"mode": "table"},
+                "answer_provenance": "owner_authored",
+                "answer_status": "provided",
+                "rows": [
+                    {"country": "中国", "answers": {"country": ["中国"]}},
+                ],
+            },
+            "l04.json: Exercise dc2-ec1-l04-ex01",
+            report,
+        )
+        self.assertTrue(
+            any("prefilled cell" in error for error in report["errors"])
+        )
+
+    def test_writing_cannot_use_a_correctness_score(self):
+        report = self.report()
+        validate_exercise_scoring(
+            {
+                "id": "dc2-ec1-l05-ex01",
+                "exercise_type": "writing",
+                "scoring": {"mode": "exact_items"},
+                "answer_provenance": "owner_authored",
+                "answer_status": "provided",
+                "items": [{"id": "dc2-ec1-l05-ex01-i01", "answers": ["好"]}],
+            },
+            "l05.json: Exercise dc2-ec1-l05-ex01",
+            report,
+        )
+        self.assertTrue(
+            any("cannot use a correctness score" in error for error in report["errors"])
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

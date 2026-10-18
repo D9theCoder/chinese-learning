@@ -522,7 +522,7 @@ test("desktop and phone capture in one inspection batch", async ({
 test("curated learning keeps usable material, labeled English, and complete source access", async ({ page }) => {
   await page.goto("/lessons/15");
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#dc2-ec1-l15-s10")).toHaveCount(0);
+  await expect(page.locator("#dc2-ec1-l15-s10")).toBeHidden();
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content .learning-translation");
   await expect(readingEnglish).toContainText("Zhu Yun");
   const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
@@ -537,6 +537,9 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await page.getByRole("button", { name: "Learning", exact: true }).click();
   await meanings.click();
   await page.locator(".reader > .optional-practice > summary").click();
+  await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("说一说，写一写");
+  await expect(page.locator("#dc2-ec1-l15-s10")).toContainText("Save self-rated practice");
   await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await expect(page.locator(".reader > .optional-practice").getByRole("button", { name: "Mark studied", exact: true })).toHaveCount(0);
 
@@ -564,16 +567,17 @@ test("resume reveals saved reference and optional positions without losing core 
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe("dc2-ec1-l15-s10");
   await page.goto("/lessons/15?resume=1");
-  await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
   await mapTrigger.click();
   await expect(map.locator('[aria-current="location"]')).toHaveAttribute("href", "#dc2-ec1-l15-s10");
   await page.keyboard.press("Escape");
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");
-  await expect(page.locator(".learning-translation")).toHaveCount(0);
+  await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
 
   await page.getByRole("button", { name: "Learning", exact: true }).click();
-  await page.locator(".reader > .optional-practice > summary").click();
+  await expect(page.locator(".reader > .optional-practice")).toHaveAttribute("open", "");
   await mapTrigger.click();
   await map.getByRole("link", { name: /^11\. Part Two Writing Chinese Characters/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)

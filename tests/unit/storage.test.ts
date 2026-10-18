@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
-import { LearningDatabase } from "@/lib/storage/db.client";
+import { LearningDatabase, type ExerciseAttempt } from "@/lib/storage/db.client";
 import { exportData, importData, parseBackup, previewBackup } from "@/lib/storage/export-import";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 
@@ -292,5 +292,87 @@ describe("local learning storage", () => {
     const progress = await migrated.lessonProgress.get("dc2-ec1-l04");
     expect(progress?.lessonNumber).toBe(4);
     expect(progress?.completedSectionIds).toEqual(["dc2-ec1-l04-s01"]);
+  });
+
+  it("round-trips scored and self-rated attempts through backup", async () => {
+    const original = database();
+    const restored = database();
+    const now = new Date().toISOString();
+    const scored: ExerciseAttempt = {
+      id: crypto.randomUUID(),
+      exerciseId: "dc2-ec1-l04-ex02",
+      answer: "呢\n吗",
+      createdAt: now,
+      updatedAt: now,
+      completed: true,
+      grading: "scored",
+      score: 50,
+      maxPoints: 2,
+      earnedPoints: 1,
+      responses: [
+        { itemId: "dc2-ec1-l04-ex02-i01", value: "呢" },
+        { itemId: "dc2-ec1-l04-ex02-i02", value: "吧" },
+      ],
+      itemResults: [
+        { itemId: "dc2-ec1-l04-ex02-i01", correct: true, earned: 1, max: 1 },
+        { itemId: "dc2-ec1-l04-ex02-i02", correct: false, earned: 0, max: 1 },
+      ],
+      evaluatorVersion: "v1",
+      corpusRevision: "a".repeat(64),
+    };
+    const selfRated: ExerciseAttempt = {
+      id: crypto.randomUUID(),
+      exerciseId: "dc2-ec1-l05-ex01",
+      answer: "我学习汉语。",
+      createdAt: now,
+      completed: true,
+      grading: "self_rated",
+      selfRating: "almost",
+    };
+    await original.exerciseAttempts.bulkAdd([scored, selfRated]);
+    expect(await importData(await exportData(original), restored)).toBe(2);
+    expect(await restored.exerciseAttempts.get(scored.id)).toEqual(scored);
+    expect(await restored.exerciseAttempts.get(selfRated.id)).toEqual(selfRated);
+  });
+
+  it("rejects scored attempts whose grading does not match their fields", async () => {
+    const original = database();
+    const restored = database();
+    const backup = JSON.parse(await exportData(original));
+    backup.records.exerciseAttempts.push({
+      id: crypto.randomUUID(),
+      exerciseId: "dc2-ec1-l04-ex02",
+      answer: "",
+      createdAt: new Date().toISOString(),
+      completed: true,
+      grading: "scored",
+      score: 150,
+      maxPoints: 2,
+      earnedPoints: 3,
+      evaluatorVersion: "v1",
+    });
+    await expect(importData(JSON.stringify(backup), restored)).rejects.toThrow();
+    expect(await restored.exerciseAttempts.count()).toBe(0);
+  });
+
+  it("upgrades a version 5 database without losing exercise attempts", async () => {
+    const name = `test-v5-${crypto.randomUUID()}`;
+    const old = new Dexie(name);
+    old.version(5).stores({
+      exerciseAttempts: "&id,exerciseId,createdAt",
+    });
+    const attempt: ExerciseAttempt = {
+      id: crypto.randomUUID(),
+      exerciseId: "dc2-ec1-l09-ex03",
+      answer: "Draft text",
+      createdAt: new Date().toISOString(),
+      completed: false,
+      grading: "ungraded",
+    };
+    await old.table("exerciseAttempts").put(attempt);
+    old.close();
+    const migrated = new LearningDatabase(name);
+    databases.push(migrated);
+    expect(await migrated.exerciseAttempts.get(attempt.id)).toEqual(attempt);
   });
 });

@@ -10,6 +10,19 @@ export type LessonProgress = {
   completedSectionIds: string[];
   updatedAt: string;
 };
+export type ExerciseResponseEntry = {
+  itemId: string;
+  value: string | string[];
+};
+export type ExerciseItemResult = {
+  itemId: string;
+  correct: boolean;
+  earned: number;
+  max: number;
+  transcript?: string;
+};
+export type ExerciseGrading = "ungraded" | "scored" | "self_rated";
+export type SelfRating = "not_yet" | "almost" | "confident";
 export type ExerciseAttempt = {
   id: string;
   exerciseId: string;
@@ -17,7 +30,16 @@ export type ExerciseAttempt = {
   createdAt: string;
   updatedAt?: string;
   completed: boolean;
-  grading: "ungraded";
+  grading: ExerciseGrading;
+  /** Submitted attempts only; drafts stay ungraded. */
+  score?: number;
+  maxPoints?: number;
+  earnedPoints?: number;
+  responses?: ExerciseResponseEntry[];
+  itemResults?: ExerciseItemResult[];
+  evaluatorVersion?: string;
+  corpusRevision?: string;
+  selfRating?: SelfRating;
 };
 export type WritingAttempt = {
   id: string;
@@ -146,6 +168,11 @@ export class LearningDatabase extends Dexie {
       collectionPractice: "&id,updatedAt",
       reviewSessions: "&id",
       deviceState: "&id",
+    });
+    // Version 6 records the scored and self-rated attempt contract. No row or
+    // index rewrite is needed: existing ungraded attempts keep their shape.
+    this.version(6).stores({
+      exerciseAttempts: "&id,exerciseId,createdAt",
     });
   }
 }

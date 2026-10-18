@@ -435,8 +435,28 @@ Allowed section types are `phonetics`, `vocabulary`, `text`, `grammar`,
   `exercise_type`, `prompt_zh`, `prompt_en`, `items`, tables, `answer`, and
   `answer_status`. Preserve the source shape. With no supplied answer key, use
   the existing `answer: null`, `answer_status: "not_provided"` convention;
-  personal responses remain ungraded. Records without IDs cannot receive saved
-  responses under invented IDs.
+  personal responses remain ungraded or self-rated. Records without IDs cannot
+  receive saved responses under invented IDs.
+- Scorable exercises add `scoring` and `answer_provenance`. `scoring.mode` is
+  one of `exact_items`, `multi_blank`, `matching`, `ordering`, `table`,
+  `transcript_match`, `self_rated`, or `none`; optional `scoring.pinyin` is
+  `strict` or `toneless`. `answer_provenance` is `source`, `owner_authored`, or
+  `derived`; never claim `source` without evidence. `answer_status: "provided"`
+  requires non-empty accepted answers.
+- Item keys use `answers` for one accepted set, `blanks` for accepted
+  alternatives per blank, and `answer_orders` for accepted token orders. Add
+  stable item IDs (`...-iNN`); never rename existing IDs. Ordering items also
+  carry displayed `tokens`. Table rows keep source cells and add `answers`
+  keyed by the row column. Explanations are optional `explanation_en` and stay
+  hidden until the learner checks answers.
+- `scripts/validate_corpus.py` rejects scorable exercises without answers,
+  duplicate item IDs, keys without provenance, `answer_status: provided`
+  without answers, and inconsistent scoring shapes. Client-side scoring is
+  intentional: the corpus is private, and offline practice must not depend on a
+  server round trip. Writing and `other` tasks never use a correctness score;
+  they remain self-rated. The authoring workflow and AI-agent PDF extraction
+  guide are in
+  [the answer-key handoff](exercise-answer-key-handoff.md).
 - Writing sections use structures such as `practice_characters` (objects with
   `character` and optional source information), `strokes`, and
   `stroke_order_rules`. Copy actual printed material, not generated diagrams.

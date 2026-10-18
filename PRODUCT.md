@@ -83,7 +83,10 @@ and independent exports remain their backup mechanism.
   retained core and optional sections preserve their source-order subsequences.
 - Source content is read-only. Transcription corrections are a separate workflow.
 - Do not invent textbook pronunciations, source translations, audio, answer keys,
-  illustrations, HSK levels, or claims of verified transcription.
+  illustrations, HSK levels, or claims of verified transcription. Owner-authored
+  or derived practice keys are separate app-added data: they carry explicit
+  provenance, are never labeled as textbook keys, and are never shown before
+  submission.
 - Owner-approved app-added English learning aids remain separate from canonical
   records. Their provenance is documented rather than repeated in study-screen
   disclaimers. Supplied source English takes precedence; ambiguous wording must
@@ -93,7 +96,10 @@ and independent exports remain their backup mechanism.
   work and unavailable source material do not; existing records and saved
   positions remain accessible without destructive migrations.
 - Save exercise responses only under existing canonical IDs. Missing answer keys
-  mean personal ungraded practice. Some source exercises lack IDs.
+  mean personal ungraded or self-rated practice. Supplied keys produce
+  deterministic client-side 0–100 practice feedback; scores never mark a section
+  studied, enroll review cards, or change handwriting progress. Some source
+  exercises lack IDs.
 - Writing geometry is independently licensed third-party data. Its animations
   are not representations of the textbook's printed diagrams. Geometry loads
   from the served assets; it is not cached for offline use.
@@ -211,8 +217,12 @@ are implemented. Validation and remaining device limits are recorded in
   client adapter; it requires no JS library or backend speech service. Prefer
   a local Mandarin voice and report unavailable voices clearly. Printed pinyin
   remains authoritative; synthesis is not verified textbook audio and may differ
-  on polyphonic characters. Remote speech providers and recordings remain future
-  decisions. No microphone or speech-recognition feature is required.
+  on polyphonic characters. Speaking practice may record audio locally for
+  playback and self-rating; recordings never leave the device and are not saved
+  with attempts. Automatic transcript comparison is used only where the browser
+  offers on-device Mandarin recognition, is labeled a content match, and never
+  claims pronunciation or tone accuracy. No cloud recognizer fallback is used;
+  remote speech providers remain a future decision.
 - Previously loaded Search and Express responses can be reused from device cache.
   Uncached source material and lesson pages still require the private server.
   Express browsing does not mark lessons complete or enroll review cards automatically; existing

@@ -4,7 +4,8 @@ import type { Section } from "@/lib/corpus/lesson.generated";
 import { records, text, object } from "@/lib/corpus/content";
 import { SourceContent } from "./SourceContent";
 import { VocabularyList } from "@/components/vocabulary/VocabularyList";
-import { ExerciseResponse } from "@/components/exercises/ExerciseResponse";
+import { ExerciseRunner } from "@/components/exercises/ExerciseRunner";
+import { displayExercise, readExercise } from "@/lib/exercises/types";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import type { ReactNode } from "react";
 import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
@@ -128,32 +129,35 @@ export function GrammarSection({ section, translations, learning }: Props) {
     />
   );
 }
-export function ExerciseSection({ section, translations, learning }: Props) {
+export function ExerciseSection({ section, translations, learning, revision }: Props) {
   return (
     <>
-      {records(section.content.exercises).map((exercise, index) => (
-        <div className="source-group" key={text(exercise.id) ?? index}>
-          <h3>
-            {exercise.number !== undefined
-              ? `Exercise ${exercise.number}`
-              : "Source exercise"}
-          </h3>
-          <SourceContent
-            context={section.title?.en ?? section.title?.zh ?? section.id}
-            pronunciation
-            presentation={learning ? "learning" : "source"}
-            value={exercise}
-            translations={learning ? translations : undefined}
-          />
-          {text(exercise.id) ? (
-            <ExerciseResponse exerciseId={String(exercise.id)} />
-          ) : (
-            <Alert variant="info">
-              This exercise has no canonical ID; responses cannot be saved.
-            </Alert>
-          )}
-        </div>
-      ))}
+      {records(section.content.exercises).map((exercise, index) => {
+        const definition = readExercise(exercise);
+        return (
+          <div className="source-group" key={text(exercise.id) ?? index}>
+            <h3>
+              {exercise.number !== undefined
+                ? `Exercise ${exercise.number}`
+                : "Source exercise"}
+            </h3>
+            <SourceContent
+              context={section.title?.en ?? section.title?.zh ?? section.id}
+              pronunciation
+              presentation={learning ? "learning" : "source"}
+              value={displayExercise(exercise, definition)}
+              translations={learning ? translations : undefined}
+            />
+            {text(exercise.id) ? (
+              <ExerciseRunner exercise={exercise} revision={revision} />
+            ) : (
+              <Alert variant="info">
+                This exercise has no canonical ID; responses cannot be saved.
+              </Alert>
+            )}
+          </div>
+        );
+      })}
     </>
   );
 }

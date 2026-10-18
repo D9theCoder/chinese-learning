@@ -55,6 +55,25 @@ const reviewCardSchema = z
     })
     .strict();
 
+const exerciseResponse = z
+  .object({
+    itemId: z.string().min(1).max(200),
+    value: z.union([
+      z.string().max(10000),
+      z.array(z.string().max(10000)).max(100),
+    ]),
+  })
+  .strict();
+const exerciseItemResult = z
+  .object({
+    itemId: z.string().min(1).max(200),
+    correct: z.boolean(),
+    earned: numeric,
+    max: numeric,
+    transcript: z.string().max(10000).optional(),
+  })
+  .strict();
+
 const schemas = {
   lessonProgress: z
     .object({
@@ -73,9 +92,47 @@ const schemas = {
       createdAt: timestamp,
       updatedAt: timestamp.optional(),
       completed: z.boolean(),
-      grading: z.literal("ungraded"),
+      grading: z.enum(["ungraded", "scored", "self_rated"]),
+      score: z.number().int().min(0).max(100).optional(),
+      maxPoints: numeric.optional(),
+      earnedPoints: numeric.optional(),
+      responses: z.array(exerciseResponse).max(500).optional(),
+      itemResults: z.array(exerciseItemResult).max(500).optional(),
+      evaluatorVersion: z.string().min(1).max(50).optional(),
+      corpusRevision: z.string().min(1).max(200).optional(),
+      selfRating: z.enum(["not_yet", "almost", "confident"]).optional(),
     })
-    .strict(),
+    .strict()
+    .refine(
+      (value) => {
+        if (value.grading === "ungraded")
+          return (
+            value.score === undefined &&
+            value.maxPoints === undefined &&
+            value.earnedPoints === undefined &&
+            value.selfRating === undefined
+          );
+        if (value.grading === "self_rated")
+          return (
+            value.selfRating !== undefined &&
+            value.score === undefined &&
+            value.maxPoints === undefined &&
+            value.earnedPoints === undefined
+          );
+        return (
+          value.score !== undefined &&
+          value.maxPoints !== undefined &&
+          value.earnedPoints !== undefined &&
+          value.evaluatorVersion !== undefined &&
+          value.maxPoints > 0 &&
+          value.earnedPoints <= value.maxPoints
+        );
+      },
+      {
+        message:
+          "Exercise attempt grading must match its score, points, and self-rating fields.",
+      },
+    ),
   writingAttempts: z
     .object({
       id: z.uuid(),

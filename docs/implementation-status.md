@@ -92,10 +92,28 @@ release acceptance remain outside the completed work.
 - Individual-character Hanzi Writer animation/quiz with locally bundled geometry,
   abortable event listeners, responsive touch target, normalized callbacks, and
   persisted attempts. Geometry is separate from textbook diagrams.
-- Personal ungraded exercise drafts/responses under canonical IDs. The response
-  widget is general text input; dedicated controls for every exercise subtype are
-  not implemented. Every exercise section in all 15 lessons now carries canonical
-  IDs and supports saved responses; phonetics-only items remain read-only.
+- Exercise responses under canonical IDs with three modes: ungraded free text
+  where no key exists, deterministic client-side scoring for supplied keys, and
+  self-rated or content-match speaking. Per-type controls cover fill-in,
+  multiple blanks, matching pairs, token ordering, and table cells; scored
+  attempts store score, per-item results, and evaluator and corpus revisions.
+  Dexie v6 and the strict backup schema accept legacy ungraded attempts and
+  round-trip scored and self-rated ones. No corpus answer keys were invented:
+  the 94 exercise-section records still lack keys, so they keep the ungraded or
+  self-rated path until the owner supplies keys with provenance. Local recording
+  and on-device recognition never upload audio, and cloud recognition is refused.
+  Every exercise section in all 15 lessons now carries canonical IDs and
+  supports saved responses; phonetics-only items remain read-only.
+- Exercise scoring acceptance on 2026-10-18: 248 unit/component tests, corpus
+  validation, TypeScript, ESLint, and the production build pass. Playwright ran
+  46 browser checks: 43 passed; the three synthetic-touch handwriting checks
+  flaked, with the touchcancel failure reproduced on unmodified HEAD and the
+  other two passing in isolation. Manual Chromium checks covered the self-rated
+  speaking form, its persisted attempt, the legacy ungraded save, and source
+  exercise order. Scored UI is proven by component fixtures because the corpus
+  still supplies no answer keys. On-device recognition is probed only after an
+  explicit learner action: probing a missing Chromium speech service terminates
+  that renderer.
 - Dexie learning stores with non-destructive migrations, explicit FSRS enrollment,
   separate recognition/writing cards, immutable review logs, validated transactional
   backup export/restore, and browser-local preferences. Schema version 3 dropped the
@@ -277,9 +295,12 @@ Node.js 22.23.2, 2026-10-14:
 - Real Android/iOS touch, scrolling, PWA installation, installed cold launch,
   airplane mode, storage eviction/recovery, and OS-specific behavior remain unrun.
 - Service-worker version rollover across two deployed builds is unverified.
-- Dedicated inputs for each exercise subtype and cloud sync are not implemented.
-  Source corrections and missing audio/diagrams
-  require their own source workflow.
+- Corpus answer-key authoring, image assets, source listening audio, and cloud
+  sync are not implemented. The authoring contract and AI extraction guide are
+  in [the answer-key handoff](exercise-answer-key-handoff.md). Source
+  corrections and missing audio/diagrams require their own source workflow. Automatic speaking comparison depends on a
+  browser's on-device Mandarin language pack; real-device microphone,
+  permission, and language-pack acceptance remain unrun.
 - Browser exports are the backup mechanism; no guarantee against storage eviction.
 
 See [mobile acceptance](mobile-acceptance.md) for the separate device checklist.

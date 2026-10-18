@@ -262,11 +262,15 @@ describe("learning course curation", () => {
     expect(
       lessonEleven.core.some(({ section }) => section.id === "dc2-ec1-l11-s10"),
     ).toBe(false);
+    const retainedEleven = lessonEleven.optional.find(
+      ({ section }) => section.id === "dc2-ec1-l11-s10",
+    );
+    expect(retainedEleven?.section.id).toBe("dc2-ec1-l11-s10");
     expect(
-      lessonEleven.optional.some(
-        ({ section }) => section.id === "dc2-ec1-l11-s10",
+      (retainedEleven?.section.content.exercises as SourceObject[]).map(
+        (exercise) => exercise.id,
       ),
-    ).toBe(false);
+    ).toEqual(["dc2-ec1-l11-ex07", "dc2-ec1-l11-ex08"]);
     expect(lessonEleven.unavailable).toContainEqual(
       expect.objectContaining({ sectionId: "dc2-ec1-l11-s10" }),
     );
