@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
 import { recordExportInitiated } from "@/lib/storage/backup-status";
+import { clearSourceCache } from "@/lib/storage/source-cache";
 export function SettingsPage() {
   const preferences = useLiveQuery(() => db.preferences.toArray());
   const [message, setMessageText] = useState("");
@@ -156,6 +157,17 @@ export function SettingsPage() {
             </SelectContent>
           </Select>
         </Field>
+      </Card>
+      <Card className="panel">
+        <h2>Cached study content</h2>
+        <p>Search and Express keep recently loaded content on this device for faster return visits. Cached content may remain readable after sign-out.</p>
+        <p className="small muted">Up to 100 responses or 10 MiB, retained for seven days. Clearing this cache does not remove progress, preferences, or backups.</p>
+        <Button variant="secondary" disabled={busy} onClick={async () => {
+          setBusy(true);
+          try { await clearSourceCache(); setMessage("Cached study content cleared. Your learning records were kept.", false); }
+          catch { setMessage("Cached content could not be cleared. Check browser storage and retry."); }
+          finally { setBusy(false); }
+        }}>Clear cached study content</Button>
       </Card>
       <h2 id="backups">Export and restore</h2>
       <BackupStatus />

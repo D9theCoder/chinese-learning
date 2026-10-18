@@ -4,6 +4,60 @@ Date: 2026-10-17. Branch: `feat/connected-study-workflow`. This covers all six
 requests in the owner-supplied task, plus the subsequent Practice toolbar
 alignment report. See [implementation contract](connected-study-plan.md).
 
+## Persistent source response cache, 2026-10-18
+
+The owner replaced the online-only restriction with a speed-first policy.
+Search and Express cache successful source envelopes in
+`chinese-learning-source-cache-v1`, separate from learner records and backups.
+Cache keys include normalized query parameters. Responses are reused for five
+minutes, then fetched again; a network failure may reuse a response up to seven
+days old. Expired entries are not served. Source/curation revision changes purge
+incompatible cached entries when a new response arrives. Fresh cache hits can
+therefore lag source updates by up to five minutes.
+
+The cache is bounded to 100 entries and 10 MiB of serialized response bodies,
+evicting least-recently-accessed entries. Oversized responses are served without
+being persisted. Concurrent same-resource requests share network work and each
+consumer receives its own response body. Retry and same-term search resubmission
+bypass cached responses. Clearing prevents older in-flight work from repopulating
+storage, and never modifies learner stores. Storage failure falls back to the
+normal network path. Authentication failures and redirects clear the source
+cache and are not masked with cached success; HTTP errors are not cached.
+
+Settings exposes Clear cached study content and explains persistence after
+sign-out. This is opportunistic source-response caching, not bulk downloads or
+guaranteed offline route navigation. Server-rendered lessons and uncached
+material still require a connection. Existing installed clients must accept
+the Update app prompt to replace an older service-worker shell.
+
+Manual production smoke observed a repeated vocabulary search after reload with
+zero search API requests and the expected source word. The cache control was
+visually checked at phone and desktop widths without desktop horizontal
+overflow. The policies in PRODUCT.md, README, current implementation status,
+and the offline notice were updated; canonical corpus and learner schema are
+unchanged.
+
+Final verification: production build/corpus reconciliation, ESLint, strict
+TypeScript, all 211 Vitest tests (31 files), and all 46 production Chromium
+browser tests passed. Browser regressions cover persistent Search and Express
+reuse with blocked source requests, cache clearing without preference loss,
+source jumps, and navigation restoration. Cache boundary tests cover shared
+requests, TTL, revision invalidation, authentication failures, oversized updates,
+LRU eviction, and clearing during in-flight work.
+
+The run also exposed a navigation-save race: ordinary destinations previously
+waited for an unnecessary restore read, allowing a quick departure to cancel
+their first save. Only explicit resume navigation now reads the old position.
+Test seeders wait for learner-schema readiness rather than relying on visible
+SSR controls. Catalog-change fixtures clear their earlier response cache before
+asserting changed configuration.
+
+No new deployment or cloud latency measurement is claimed. The prior
+source-navigation/search fixes were committed separately as `17a00a2`; this
+caching change remains separate.
+
+
+
 ## Source navigation and search correction, 2026-10-18
 
 The deployed `41ade3f` source link retained its fragment but stayed at scroll

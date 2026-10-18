@@ -28,10 +28,12 @@ export function useStudyDestination(destination: Omit<StudyDestination, "positio
     }
     void (async () => {
       try {
-        const previous = await db.studyDestinations.get(id);
-        if (!active) return;
-        if (new URLSearchParams(window.location.search).get("resumeStudy") === "1" && previous?.href === path) {
-          window.scrollTo({ top: previous.position, behavior: "instant" });
+        if (new URLSearchParams(window.location.search).get("resumeStudy") === "1") {
+          const previous = await db.studyDestinations.get(id);
+          if (!active) return;
+          if (previous?.href === path) {
+            window.scrollTo({ top: previous.position, behavior: "instant" });
+          }
         }
         restored = true;
         await save();

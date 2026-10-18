@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type {
   IndexKind,
@@ -20,6 +20,7 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useScrollMemory } from "@/components/express/use-scroll-memory";
+import { cachedSource } from "@/lib/storage/source-cache";
 
 /** Result groups, in the order an all-source search presents them. */
 const RESULT_GROUPS: ReadonlyArray<{ kind: IndexKind; label: string }> = [
@@ -52,6 +53,7 @@ export function SearchPage() {
   const [draft, setDraft] = useState(term);
   const [draftSource, setDraftSource] = useState(term);
   const [attempt, setAttempt] = useState(0);
+  const refreshRequest = useRef(false);
   // Each response is stored under the request that produced it. Loading and
   // visible results are derived from whether that key is the current request,
   // so a stale or aborted response never appears for a different search.
@@ -79,9 +81,9 @@ export function SearchPage() {
     const query = new URLSearchParams({ kind, language, q: term, limit: "30" });
     async function load() {
       try {
-        const response = await fetch(`/api/corpus/search?${query}`, {
-          signal: controller.signal,
-        });
+        const refresh = refreshRequest.current;
+        refreshRequest.current = false;
+        const response = await cachedSource(`/api/corpus/search?${query}`, { refresh });
         if (!response.ok) throw new Error("Search is unavailable");
         const value = object(await response.json());
         if (controller.signal.aborted) return;
@@ -135,7 +137,10 @@ export function SearchPage() {
     const next = new URLSearchParams(params);
     next.set("q", draft);
     next.delete("item");
-    if (submitted && draft === term) setAttempt((count) => count + 1);
+    if (submitted && draft === term) {
+      refreshRequest.current = true;
+      setAttempt((count) => count + 1);
+    }
     window.history.pushState(null, "", `${pathname}?${next}`);
   }
   const selectionUnavailable =
@@ -236,7 +241,7 @@ export function SearchPage() {
                 <Alert variant={tone}>
                   {message}
                   {tone === "error" ? (
-                    <Button variant="secondary" onClick={() => setAttempt((count) => count + 1)}>
+                    <Button variant="secondary" onClick={() => { refreshRequest.current = true; setAttempt((count) => count + 1); }}>
                       Try again
                     </Button>
                   ) : null}

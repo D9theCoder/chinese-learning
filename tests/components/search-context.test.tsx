@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SearchPage } from "@/components/vocabulary/SearchPage";
+import { clearSourceCache } from "@/lib/storage/source-cache";
 
 const nav = vi.hoisted(() => ({
   params: new URLSearchParams(),
@@ -47,8 +48,9 @@ function grammarEntry(marker: string) {
   };
 }
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  await clearSourceCache();
   vi.unstubAllGlobals();
   nav.params = new URLSearchParams();
   nav.replace.mockClear();
@@ -70,10 +72,10 @@ describe("URL-backed source search", () => {
     nav.params = new URLSearchParams("q=ni&kind=grammar");
     const calls = stubSearch();
     const { rerender } = render(<SearchPage />);
-    expect(calls).toHaveLength(1);
+    await waitFor(() => expect(calls).toHaveLength(1));
     nav.params = new URLSearchParams("q=hao&kind=grammar");
     rerender(<SearchPage />);
-    expect(calls).toHaveLength(2);
+    await waitFor(() => expect(calls).toHaveLength(2));
     calls[1].resolve(ok([grammarEntry("fresh-marker")]));
     expect(await screen.findByText("fresh-marker")).toBeTruthy();
     calls[0].resolve(ok([grammarEntry("stale-marker")]));
@@ -85,6 +87,7 @@ describe("URL-backed source search", () => {
     nav.params = new URLSearchParams("q=ni&kind=grammar");
     const calls = stubSearch();
     render(<SearchPage />);
+    await waitFor(() => expect(calls).toHaveLength(1));
     calls[0].resolve(new Response("", { status: 500 }));
     expect(
       await screen.findByText("Search needs a connection. Reconnect and try again."),

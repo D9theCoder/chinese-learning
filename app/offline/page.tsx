@@ -5,7 +5,8 @@ export default function Page() {
     <Empty className="study-empty">
       <h1>You are offline</h1>
       <p>
-        Reading the textbook and searching need a connection. Your progress,
+        This page needs a connection. Previously loaded Search and Express
+        responses may still be available in an open app. Your progress,
         attempts, and review records stay on this device.
       </p>
       <Button asChild>

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -29,6 +29,7 @@ import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing
 import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingStatusKey } from "@/components/progress/StudyProgress";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
+import { cachedSource } from "@/lib/storage/source-cache";
 
 const CollectionPractice = dynamic(() => import("./CollectionPractice"));
 const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
@@ -36,10 +37,13 @@ const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 function useResource<T>(url: string | null) {
   const [resource, setResource] = useState<{ url: string; value?: ExpressEnvelope<T>; error?: string; status?: number } | null>(null);
   const [retry, setRetry] = useState(0);
+  const refreshRequest = useRef(false);
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
-    fetch(url, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
+    const refresh = refreshRequest.current;
+    refreshRequest.current = false;
+    cachedSource(url, { refresh }).then(async (response) => {
       const value = await response.json();
       if (!response.ok) {
         if (!controller.signal.aborted) setResource({ url, error: response.status === 503
@@ -54,7 +58,7 @@ function useResource<T>(url: string | null) {
   return { value: resource?.url === url ? resource.value : undefined,
     error: resource?.url === url ? resource.error : undefined,
     status: resource?.url === url ? resource.status : undefined,
-    retry: () => { setResource(null); setRetry((value) => value + 1); } };
+    retry: () => { refreshRequest.current = true; setResource(null); setRetry((value) => value + 1); } };
 }
 
 export function ExpressLoading() {

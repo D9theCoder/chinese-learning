@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 2026-10-17. The learning prototype is implemented. Private Vercel preview
+Updated 2026-10-18. The learning prototype is implemented. Private Vercel preview
 and Production hosting are configured; public distribution and physical mobile
 release acceptance remain outside the completed work.
 
@@ -74,7 +74,7 @@ release acceptance remain outside the completed work.
 - Search reuses immutable, repository-scoped indexes and validated lessons,
   sharing in-flight reads across search kinds. Lowercase and pinyin lookup forms,
   vocabulary grouping keys, result order, and canonical section/record membership
-  are prepared once; private API responses remain uncached. Failed source loads
+  are prepared once; shared HTTP caches remain disabled. Failed source loads
   can recover after repair; publishing corpus updates still requires a restart.
   A throwaway before/after comparison matched all 960 combinations of search
   scope, language, term, lesson filter, and limit exactly. In local Node runs
@@ -99,9 +99,14 @@ release acceptance remain outside the completed work.
   separate recognition/writing cards, immutable review logs, validated transactional
   backup export/restore, and browser-local preferences. Schema version 3 dropped the
   download and geometry-cache stores; older backups still restore learner records.
-- Production Serwist worker with the app-shell precache and an offline notice. The
-  download system was removed on 2026-10-14: lessons, search, and practice read the
-  private corpus API and need a connection.
+- Production Serwist worker with the app-shell precache and an offline notice.
+  The removed bulk-download system remains absent. Owner-approved on 2026-10-18:
+  Search and Express persist successful responses in a separate, disposable
+  IndexedDB cache (100 responses/10 MiB, five-minute freshness, seven-day maximum
+  fallback). Changed source/curation revisions evict old responses. Requests are
+  deduplicated, explicit retry bypasses cache, and Settings clears source data
+  without modifying learner records. Server-rendered lessons and uncached routes
+  still need a connection; cached content can remain readable after sign-out.
 - Browser installation in Settings: one-use native install prompts, cancellation
   and failure feedback, browser-menu/Safari instructions, and standalone-window
   detection. The manifest has a stable identity and 192/512px regular icons plus

@@ -72,8 +72,12 @@ test("chapter jump and configured HSK shortcuts retain complete level access", a
       value.data.courses.forEach((course: { status: string }, i: number) => { course.status = i < published ? "published" : "upcoming"; });
       await route.fulfill({ response, json: value });
     });
+    await page.goto("/settings");
+    await page.getByRole("button", { name: "Clear cached study content", exact: true }).click();
+    await expect(page.getByText("Cached study content cleared. Your learning records were kept.")).toBeVisible();
     await page.goto("/express");
-    await expect(page.getByRole("link", { name: /^Specialized HSK topics/ })).toHaveAttribute("href", "/express/topics");
+    await page.getByRole("link", { name: /^Specialized HSK topics/ }).click();
+    await expect(page).toHaveURL(/\/express\/topics$/);
     await page.unroute("**/api/corpus/express");
   }
 });

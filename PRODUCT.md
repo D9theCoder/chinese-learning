@@ -60,11 +60,18 @@ canonical corpus remains separate from all learner and application data.
 
 ## Operating Context
 
-Personal, private browser use and an installable PWA. Pages read private server
-files, so reading, search, and practice need a connection; the installed shell
-loads without one and says so. Lesson and character practice are brief, repeated
-tasks. Local learner records stay in IndexedDB; browser storage is evictable, so
-independent exports are the backup mechanism.
+Personal, private browser use and an installable PWA. Owner-approved on
+2026-10-18: speed takes priority over the previous online-only restriction.
+Search and Express may persist previously fetched source responses on the device.
+Fresh responses are reused for five minutes; older responses are revalidated,
+with network-failure fallback for up to seven days. The cache is bounded to 100
+responses and 10 MiB, uses source/curation revisions for invalidation, and can be
+cleared in Settings without deleting learner records. Cached content can remain
+readable after sign-out; server authentication still protects new requests.
+This is opportunistic response caching, not a complete offline corpus download:
+uncached queries, server-rendered lesson pages, and uncached route navigation
+still need a connection. Local learner records stay in separate IndexedDB storage
+and independent exports remain their backup mechanism.
 
 ## Capabilities and Constraints
 
@@ -91,17 +98,16 @@ independent exports are the backup mechanism.
   are not representations of the textbook's printed diagrams. Geometry loads
   from the served assets; it is not cached for offline use.
 - The offline download system was removed by owner decision on 2026-10-14:
-  lessons are read with a connection, `/downloads` and `/study` no longer exist,
-  and the IndexedDB download and geometry-cache stores were dropped in schema
-  version 3. The installable PWA shell and its offline notice remain. Backups
-  written before the removal still restore learner records; their download
-  entries are ignored rather than restored.
+  `/downloads` and `/study` remain removed, and the old download and geometry
+  stores remain dropped. The owner authorized separate, disposable Search and
+  Express response caching on 2026-10-18; it is excluded from learner backups.
+  Older backups still restore learner records while ignoring old download entries.
 - Settings offers browser app installation: a native prompt when the browser
   supplies one, manual Android/desktop/Safari guidance otherwise, and an
   installed state in standalone windows. Production uses a stable app identity,
   standalone manifest, regular and maskable icons, and an Apple touch icon.
-  Installation retains authentication and online-course requirements; it does
-  not restore the removed download system or synchronize learner records.
+  Installation retains server authentication and does not synchronize learner
+  records or bulk-download the corpus. Cached responses follow the policy above.
 - Review cards require explicit enrollment; recognition and writing remain distinct.
 - Learner bookmarks flag individual source sections, vocabulary, grammar, and
   sentences, or individual writing characters, for return visits. Flags are
@@ -207,9 +213,9 @@ are implemented. Validation and remaining device limits are recorded in
   remains authoritative; synthesis is not verified textbook audio and may differ
   on polyphonic characters. Remote speech providers and recordings remain future
   decisions. No microphone or speech-recognition feature is required.
-- Reading and search continue to require a connection to the private corpus.
-  A device voice does not make corpus study available offline. Express browsing
-  does not mark lessons complete or enroll review cards automatically; existing
+- Previously loaded Search and Express responses can be reused from device cache.
+  Uncached source material and lesson pages still require the private server.
+  Express browsing does not mark lessons complete or enroll review cards automatically; existing
   vocabulary-review enrollment and character-writing actions remain explicit.
   Flagged-only filters apply to loaded collection entries; Load more retains
   reviewed pagination and lets the learner inspect the remaining entries.

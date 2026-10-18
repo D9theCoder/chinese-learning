@@ -70,10 +70,11 @@ switch is needed. This does not bypass authentication or change the separate
 corpus-hosting access policy. The browser must still be able to load the manifest,
 icons, and app shell.
 
-Installation does not download lessons or enable offline corpus access. Learning
-records remain in browser storage; export backups independently. Safari home-screen
-apps may use separate storage from browser tabs, so export/restore when moving
-existing records between those contexts.
+Installation does not bulk-download lessons. Search and Express retain bounded
+source-response caches for faster return visits, including previously loaded
+content when a request cannot reach the server. Learning records remain in
+separate browser storage; export backups independently. Safari home-screen apps
+may use separate storage from browser tabs, so export/restore when moving records.
 
 ## Study workflows
 
@@ -84,10 +85,16 @@ existing records between those contexts.
 - Enroll vocabulary or writing cards explicitly; reveal and rate cards in Review.
 - Set reading preferences and export/restore a local backup in Settings.
 
-Pages read the private corpus files on the server, so reading, search, and practice
-need a connection. The installed app shell and the offline notice still load without
-one. Records live in this browser's IndexedDB; browser storage can be evicted, so keep
-exported backups independently. Restore validates a selected backup before a
+Uncached Search/Express material and server-rendered lessons need a connection.
+Search and Express reuse successful responses for five minutes, then revalidate;
+network failures can use retained responses for up to seven days. The separate
+IndexedDB cache holds at most 100 responses or 10 MiB and discards mismatched
+corpus/curation revisions when new responses arrive. Settings clears cached study
+content without deleting progress or backups. Cached content can remain readable
+after sign-out; private hosting and authentication for new requests remain.
+The installed shell and offline notice do not guarantee every route works offline.
+Learner records can be evicted, so keep exported backups independently.
+Restore validates a selected backup before a
 transaction; matching record IDs are replaced only after confirmation. Backups written
 before the download system was removed still restore learner records; their download
 and geometry-cache entries are ignored.
