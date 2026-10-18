@@ -1,6 +1,12 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
+/** Opens a combobox and selects an option by its visible label. */
+async function chooseOption(page: Page, fieldId: string, option: string) {
+  await page.locator(`#${fieldId}`).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+}
+
 async function records(page: Page, store: string) {
   return page.evaluate(async (name) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -268,11 +274,11 @@ test("source order, vocabulary focus, scored and ungraded responses, and persist
   await expect(scored.locator(".exercise-feedback")).toHaveCount(0);
   await expect(scored.locator(".exercise-score-value")).toHaveCount(0);
 
-  await page.locator("#dc2-ec1-l04-ex02-item-1").selectOption("呢 ne");
-  await page.locator("#dc2-ec1-l04-ex02-item-2").selectOption("吗 ma");
-  await page.locator("#dc2-ec1-l04-ex02-item-3").selectOption("谁 shéi");
-  await page.locator("#dc2-ec1-l04-ex02-item-4").selectOption("哪 nǎ");
-  await page.locator("#dc2-ec1-l04-ex02-item-5").selectOption("哪 nǎ");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-1", "呢 ne");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-2", "吗 ma");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-3", "谁 shéi");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-4", "哪 nǎ");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-5", "哪 nǎ");
   await scored
     .getByRole("button", { name: "Check answers", exact: true })
     .click();
@@ -287,10 +293,10 @@ test("source order, vocabulary focus, scored and ungraded responses, and persist
     0,
   );
 
-  await page.locator("#dc2-ec1-l04-ex02-item-5").selectOption("什么 shénme");
-  await page.locator("#dc2-ec1-l04-ex02-item-6").selectOption("吗 ma");
-  await page.locator("#dc2-ec1-l04-ex02-item-7").selectOption("谁 shéi");
-  await page.locator("#dc2-ec1-l04-ex02-item-8").selectOption("什么 shénme");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-5", "什么 shénme");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-6", "吗 ma");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-7", "谁 shéi");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-8", "什么 shénme");
   await scored
     .getByRole("button", { name: "Check answers", exact: true })
     .click();
@@ -350,11 +356,11 @@ test("source order, vocabulary focus, scored and ungraded responses, and persist
   expect(completedSections).not.toContain("dc2-ec1-l04-s13");
 
   await page.reload();
-  await expect(page.locator("#dc2-ec1-l04-ex02-item-1")).toHaveValue("呢 ne");
-  await expect(page.locator("#dc2-ec1-l04-ex02-item-5")).toHaveValue(
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-1")).toContainText("呢 ne");
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-5")).toContainText(
     "什么 shénme",
   );
-  await expect(page.locator("#dc2-ec1-l04-ex02-item-8")).toHaveValue(
+  await expect(page.locator("#dc2-ec1-l04-ex02-item-8")).toContainText(
     "什么 shénme",
   );
   await expect(scored.locator(".exercise-score-value")).toContainText(
@@ -379,7 +385,7 @@ test("source order, vocabulary focus, scored and ungraded responses, and persist
   ).toBe("呢 ne");
 
   // A completed score stays immutable; edits start a separate draft.
-  await page.locator("#dc2-ec1-l04-ex02-item-1").selectOption("吗 ma");
+  await chooseOption(page, "dc2-ec1-l04-ex02-item-1", "吗 ma");
   const immutable = (
     await records(page, "exerciseAttempts")
   ).find(

@@ -55,7 +55,7 @@ export default function CollectionPractice({ entries, selection, revision, expre
     if (!entryIds.length) return;
     void write({ id: route, entryIds, revision, expressRevision, answers: [], revealed: false, updatedAt: "" }, true);
   }
-  const feedback = <>{error || destinationError ? <StudyAlert variant="error">{error || destinationError}</StudyAlert> : null}{message ? <p role="status">{message}</p> : null}</>;
+  const feedback = <>{error || destinationError ? <StudyAlert variant="error">{error || destinationError}</StudyAlert> : null}{message ? <StudyAlert variant="success" role="status">{message}</StudyAlert> : null}</>;
   if (saved === "unavailable") return <StudyAlert variant="error">Saved practice could not be read. Check browser storage, then reload this collection.</StudyAlert>;
   if (saved === undefined) return <div className="collection-practice-start"><Button variant="secondary" disabled aria-label="Checking saved practice">Practice</Button></div>;
   if (!active) return <div className="collection-practice-start">

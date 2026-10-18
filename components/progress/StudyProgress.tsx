@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Bookmark, Check, Circle, CircleCheck, CircleDashed } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
@@ -17,9 +18,9 @@ export const writingLabels: Record<WritingStatus, string> = {
 
 export function WritingBadge({ status }: { status: WritingStatus }) {
   const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
-  return <span className="writing-status study-state" data-state={status}>
-    <StatusIcon size={15} aria-hidden="true" />{writingLabels[status]}
-  </span>;
+  return <Badge variant="secondary" className="writing-status study-state" data-state={status} style={{ borderWidth: 0, whiteSpace: "normal" }}>
+    <StatusIcon size={15} style={{ width: 15, height: 15 }} aria-hidden="true" />{writingLabels[status]}
+  </Badge>;
 }
 /** Shared explanation of the same saved writing states used by every word list. */
 export function WritingStatusKey() {

@@ -338,7 +338,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
   const speakable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…]/u.test(value);
   return <Card className="express-grammar-detail">
     {study.error && <Failure message={study.error} retry={study.retry} />}
-    {marks[entry.locator.itemId]?.studied ? <p className="small muted">Studied</p> : null}
+    {marks[entry.locator.itemId]?.studied ? <Badge variant="secondary" className="study-state" data-state="perfect">Studied</Badge> : null}
     <SourceContent context={text(entry.record.topic_zh) ?? "Grammar point"} value={Object.fromEntries(Object.entries(entry.record).filter(([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key)))} translations={entry.aids} />
     {!entry.english.text && <p className="meaning muted">English explanation not supplied.</p>}
     {examples !== undefined && examples !== null && <section className="express-grammar-examples">

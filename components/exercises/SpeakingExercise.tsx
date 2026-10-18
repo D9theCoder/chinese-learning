@@ -5,9 +5,12 @@ import { Mic, RotateCcw, Square } from "lucide-react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -47,6 +50,8 @@ const RATING_LABELS: Record<SelfRating, string> = {
 function isRating(value: string): value is SelfRating {
   return value === "not_yet" || value === "almost" || value === "confident";
 }
+/** Radix rejects empty item values; a blank rating stays unselected. */
+const UNSELECTED_RATING = "__unselected__";
 
 export function SpeakingExercise({
   definition,
@@ -116,6 +121,7 @@ function SpeakingForm({
     message: "Checking on-device Mandarin speech recognition…",
     transcript: "",
     canInstall: false,
+    canCheck: false,
   });
   const recorderRef = useRef<VoiceRecorder | null>(null);
   const recognitionRef = useRef<SpeechRecognitionAdapter | null>(null);
@@ -288,30 +294,35 @@ function SpeakingForm({
           />
         ) : null}
         {recorder.message ? (
-          <p
-            className={`exercise-feedback ${
-              recorder.status === "error" ? "wrong" : ""
-            }`}
-            role={recorder.status === "error" ? "alert" : "status"}
-          >
-            {recorder.message}
-          </p>
+          recorder.status === "error" ? (
+            <Alert variant="error">{recorder.message}</Alert>
+          ) : (
+            <p className="exercise-feedback" role="status">
+              {recorder.message}
+            </p>
+          )
         ) : null}
       </fieldset>
 
       <fieldset className="exercise-item">
         <legend>On-device transcript</legend>
-        <p
-          className={`exercise-feedback ${
-            recognition.status === "error" ? "wrong" : ""
-          }`}
-          role={recognition.status === "error" ? "alert" : "status"}
-        >
-          {recognition.message}
-        </p>
+        {recognition.status === "error" ? (
+          <Alert variant="error">{recognition.message}</Alert>
+        ) : (
+          <p
+            className="exercise-feedback"
+            role="status"
+            aria-busy={
+              recognition.status === "installing" ||
+              recognition.status === "downloading" ||
+              recognition.status === "checking"
+            }
+          >
+            {recognition.message}
+          </p>
+        )}
         <div className="exercise-actions">
-          {recognition.status === "language_pack_missing" &&
-          recognition.canInstall ? (
+          {recognition.canInstall ? (
             <Button
               type="button"
               variant="secondary"
@@ -320,13 +331,23 @@ function SpeakingForm({
               Install language pack
             </Button>
           ) : null}
-          {recognition.status === "idle" ? (
+          {recognition.canCheck && !recognition.canInstall ? (
             <Button
               type="button"
-              variant="secondary"
+              variant={
+                recognition.status === "error" ||
+                recognition.status === "unsupported"
+                  ? "ghost"
+                  : "secondary"
+              }
               onClick={() => void recognitionRef.current?.check()}
             >
-              Check on-device recognition
+              {recognition.status === "idle"
+                ? "Check on-device recognition"
+                : recognition.status === "error" ||
+                    recognition.status === "unsupported"
+                  ? "Recheck support"
+                  : "Check again"}
             </Button>
           ) : null}
           {recognition.status === "recording" ? (
@@ -346,16 +367,6 @@ function SpeakingForm({
               Start listening
             </Button>
           ) : null}
-          {recognition.status === "error" ||
-          recognition.status === "unsupported" ? (
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => void recognitionRef.current?.check()}
-            >
-              Recheck support
-            </Button>
-          ) : null}
         </div>
         <p className="small muted">
           Recognition is used only when the browser can process Mandarin on this
@@ -365,20 +376,24 @@ function SpeakingForm({
 
       {definition.items.length > 1 ? (
         <Field label="Transcript for" htmlFor={`${transcriptId}-item`}>
-          <NativeSelect
-            id={`${transcriptId}-item`}
+          <Select
             value={activeItemId}
-            onChange={(event) => {
-              activeItemRef.current = event.target.value;
-              setActiveItemId(event.target.value);
+            onValueChange={(next) => {
+              activeItemRef.current = next;
+              setActiveItemId(next);
             }}
           >
-            {definition.items.map((item) => (
-              <NativeSelectOption key={item.id} value={item.id}>
-                {`${item.number ?? ""}. ${item.promptZh ?? item.id}`.trim()}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            <SelectTrigger id={`${transcriptId}-item`}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper" align="start">
+              {definition.items.map((item) => (
+                <SelectItem key={item.id} value={item.id}>
+                  {`${item.number ?? ""}. ${item.promptZh ?? item.id}`.trim()}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Field>
       ) : null}
 
@@ -490,21 +505,35 @@ function SpeakingForm({
             : "Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         }
       >
-        <NativeSelect
-          id={`${transcriptId}-rating`}
-          value={rating}
-          aria-describedby={`${transcriptId}-rating-help`}
-          onChange={(event) =>
-            setRating(isRating(event.target.value) ? event.target.value : "")
+        <Select
+          value={rating || UNSELECTED_RATING}
+          onValueChange={(next) =>
+            setRating(
+              next === UNSELECTED_RATING
+                ? ""
+                : isRating(next)
+                  ? next
+                  : "",
+            )
           }
         >
-          <NativeSelectOption value="">Choose a self-rating</NativeSelectOption>
-          {RATINGS.map((value) => (
-            <NativeSelectOption key={value} value={value}>
-              {RATING_LABELS[value]}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+          <SelectTrigger
+            id={`${transcriptId}-rating`}
+            aria-describedby={`${transcriptId}-rating-help`}
+          >
+            <SelectValue placeholder="Choose a self-rating" />
+          </SelectTrigger>
+          <SelectContent position="popper" align="start">
+            <SelectItem value={UNSELECTED_RATING}>
+              Choose a self-rating
+            </SelectItem>
+            {RATINGS.map((value) => (
+              <SelectItem key={value} value={value}>
+                {RATING_LABELS[value]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </Field>
 
       <div className="exercise-actions">

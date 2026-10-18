@@ -96,10 +96,27 @@ function seedSubmittedAttempt(overrides: Partial<ExerciseAttempt> = {}) {
   return db.exerciseAttempts.put({ ...submittedAttempt, ...overrides });
 }
 
+/** Opens a Radix Select by its labelled trigger and picks a visible option. */
+function chooseOption(label: string, option: string) {
+  fireEvent.click(screen.getByLabelText(label));
+  fireEvent.click(screen.getByRole("option", { name: option }));
+}
+
 beforeEach(async () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   await db.exerciseAttempts.clear();
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("scored exercise runner", () => {
   it("keeps source item numbers while collecting and saving scored responses", async () => {
@@ -231,9 +248,7 @@ describe("self-rated and speaking exercises", () => {
     fireEvent.change(await screen.findByLabelText("Your response"), {
       target: { value: "我叫小凯。" },
     });
-    fireEvent.change(screen.getByLabelText("How did it go?"), {
-      target: { value: "almost" },
-    });
+    chooseOption("How did it go?", "Almost there");
     fireEvent.click(
       screen.getByRole("button", { name: "Save self-rated practice" }),
     );
@@ -283,9 +298,7 @@ describe("self-rated and speaking exercises", () => {
     )) as HTMLTextAreaElement;
     fireEvent.change(notes, { target: { value: "我今天很好" } });
     expect(notes.value).toBe("我今天很好");
-    fireEvent.change(await screen.findByLabelText("Self-rating"), {
-      target: { value: "confident" },
-    });
+    chooseOption("Self-rating", "Confident");
     fireEvent.click(
       screen.getByRole("button", { name: "Save self-rated practice" }),
     );

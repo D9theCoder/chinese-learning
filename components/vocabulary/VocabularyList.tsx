@@ -13,12 +13,12 @@ import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import {
-  Sheet,
   SheetContent,
   SheetClose,
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { StudySheet as Sheet } from "@/components/ui/study-sheet";
 import { SourceDetails } from "@/components/lessons/SourceDetails";
 import { SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -181,8 +181,9 @@ function VocabularyRows({
               layout === "stacked" ? "vocabulary-stacked" : "",
               pronunciation ? layout === "stacked" ? "express-word-row" : "pronunciation-columns" : "",
             ].filter(Boolean).join(" ")}>
-            <button
+            <Button
               type="button"
+              variant="ghost"
               className="vocab-row"
               ref={(node) => {
                 if (node && String(entry.id) === activeId) trigger.current = node;
@@ -217,7 +218,7 @@ function VocabularyRows({
                 <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                 {records(entry.source_occurrences).length > 1 && <span className="small muted">{records(entry.source_occurrences).length} source occurrences</span>}
               </span>
-            </button>
+            </Button>
             {pronunciation && text(entry.hanzi) ? <SoundButton id={String(entry.id)} hanzi={String(entry.hanzi)} /> : null}
             {text(entry.id) && <StudyActions compact id={String(entry.id)} label={text(entry.hanzi) ?? "vocabulary entry"} mark={marks[String(entry.id)]} unavailable={study.isLoading || Boolean(study.error)} />}
             </div>

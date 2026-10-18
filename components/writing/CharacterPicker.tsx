@@ -3,6 +3,7 @@
 import { useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { Bookmark, BookOpen, Check, ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -252,7 +253,7 @@ export function CharacterPicker({ choices, selected, onChoose, progress = {}, ma
           <CharacterGrid key={`${lesson}:${flaggedOnly}:${query}`} ref={options} id={id} choices={filtered}
             selected={selected?.character ?? null} progress={progress} marks={marks}
             onChoose={(choice) => { onChoose(choice); setOpen(false); setQuery(""); }} />
-          {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <p className="character-picker-empty">{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p> : null}
+          {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? <Empty className="study-empty character-picker-empty" role="status"><p>{flaggedOnly ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter." : "No matching characters. Try another term or turn off the lesson filter."}</p></Empty> : null}
           {/* <p className="character-picker-note small muted">Pinyin and English match source words containing each character.</p> */}
         </PopoverContent>
       </Popover>

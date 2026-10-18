@@ -99,6 +99,23 @@ transaction; matching record IDs are replaced only after confirmation. Backups w
 before the download system was removed still restore learner records; their download
 and geometry-cache entries are ignored.
 
+### Speaking practice
+
+Recording requires HTTPS or localhost, browser microphone permission, and
+operating-system microphone access. The app permits microphone access for its own
+origin only; camera and geolocation remain disabled. Permission failures
+distinguish insecure connections and document-policy blocks from browser or OS
+denial. Audio is held locally for playback and is never uploaded or saved with
+exercise attempts.
+
+On-device transcripts additionally require browser support for a Mandarin
+language pack. The browser downloads and installs that pack, not the app server.
+A failed installation offers an explicit retry. During a pending installation,
+**Check again** rechecks availability without starting another download; after
+two minutes the app reports that installation has not finished. Browser downloads
+cannot be cancelled from this page. Unsupported recognition still permits local
+recording and self-rating; there is no cloud recognition fallback.
+
 ## Source and API
 
 | Route | Purpose |
@@ -168,12 +185,28 @@ npx playwright install chromium
 npm run test:e2e -- --project=api --project=mobile-chromium
 ```
 
+Both `lint` and `build` run `npm run ui:check`: upstream shadcn registry-integrity
+checks plus the AST-based feature-component policy. Feature code must use the
+owned `Button`, `Input`, Radix-backed `Select`, `Textarea`, and dialog/tab/checkbox
+primitives instead of raw controls or hand-rolled widget roles. `NativeSelect`
+is removed and its imports are rejected. Native links, disclosures, fieldsets,
+source tables, audio, and product-specific character-picker semantics remain
+intentional.
+
+Typography roles and the shared Chinese-capable font stack live in
+`app/globals.css`; Tailwind sans and portaled controls use the same stack.
+The policy rejects inline font overrides, arbitrary font sizes, and alternative
+font-family utilities in feature code. Computed styles, dynamic class strings,
+and responsive layout still require browser inspection. Study-specific Sheet
+Escape behavior lives in `components/ui/study-sheet.tsx`, leaving the upstream
+Sheet primitive unchanged.
+
 The browser suite uses a production server and covers source order, vocabulary focus,
 ungraded response persistence, explicit review, touch quizzes, saved progress, and
-backup export/restore. Chromium emulation is not physical-device
-acceptance. The full `npm run test:e2e` also includes WebKit; install its browser and
-required host libraries first. WebKit cannot launch on the current host because those
-libraries are absent. See [mobile acceptance](docs/kanban/completed/mobile-acceptance.md).
+backup export/restore. Chromium emulation is not physical-device acceptance.
+Set `PLAYWRIGHT_WEBKIT=1` to include the optional WebKit project; install its
+browser and required host libraries first. See
+[mobile acceptance](docs/kanban/completed/mobile-acceptance.md).
 
 ## Private use
 

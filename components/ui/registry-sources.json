@@ -96,15 +96,6 @@
       "cliAliasRewrite": false
     },
     {
-      "name": "native-select",
-      "path": "components/ui/native-select.tsx",
-      "registryItem": "@shadcn/native-select",
-      "registryPath": "registry/new-york-v4/ui/native-select.tsx",
-      "registrySourceSha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
-      "installedSha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
-      "cliAliasRewrite": false
-    },
-    {
       "name": "separator",
       "path": "components/ui/separator.tsx",
       "registryItem": "@shadcn/separator",
@@ -174,6 +165,7 @@
   "appCompositions": [
     "components/ui/labeled-field.tsx",
     "components/ui/checkbox-field.tsx",
-    "components/ui/study-alert.tsx"
+    "components/ui/study-alert.tsx",
+    "components/ui/study-sheet.tsx"
   ]
 }

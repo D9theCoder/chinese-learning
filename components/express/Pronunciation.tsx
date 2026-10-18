@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useId, useRef, useState, type Rea
 import { Volume2, Square } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { StudyAlert } from "@/components/ui/study-alert";
 import { createDeviceSpeech, type SpeechState } from "@/lib/express/speech";
 import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/recorded-audio";
 import type { PhoneticSample } from "@/lib/phonetics/samples";
@@ -58,7 +59,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
 
 export function PhoneticPronunciationNotice() {
   const speech = useContext(SpeechContext);
-  return speech?.recording.error ? <p className="phonetic-audio-note small muted" role="alert">{speech.recording.error}</p> : null;
+  return speech?.recording.error ? <StudyAlert variant="error" className="phonetic-audio-note">{speech.recording.error}</StudyAlert> : null;
 }
 
 /** Stable identity for source text without a canonical item ID of its own. */
@@ -85,7 +86,7 @@ export function PronunciationNotice() {
     <Volume2 size={18} aria-hidden="true" />
     <div>
       <p><strong>Device pronunciation</strong><span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span></p>
-      {failed && <p className="small muted" role="alert">{speech?.state.message}</p>}
+      {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
       {(unavailable || failed) && <details className="express-audio-setup">
         <summary>Voice setup</summary>
         {!failed && <p className="small muted" role="status">{speech?.state.message}</p>}

@@ -4,9 +4,12 @@ import { useRef, useState } from "react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,6 +29,8 @@ const RATING_LABELS: Record<SelfRating, string> = {
   almost: "Almost there",
   confident: "Confident",
 };
+/** Radix rejects empty item values; a blank rating stays unselected. */
+const UNSELECTED_RATING = "__unselected__";
 
 export function SelfRatedExercise({
   definition,
@@ -152,21 +157,35 @@ function SelfRatedForm({
         helpId={`${fieldId}-rating-help`}
         help="Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
       >
-        <NativeSelect
-          id={`${fieldId}-rating`}
-          value={rating}
-          aria-describedby={`${fieldId}-rating-help`}
-          onChange={(event) =>
-            setRating(isRating(event.target.value) ? event.target.value : "")
+        <Select
+          value={rating || UNSELECTED_RATING}
+          onValueChange={(next) =>
+            setRating(
+              next === UNSELECTED_RATING
+                ? ""
+                : isRating(next)
+                  ? next
+                  : "",
+            )
           }
         >
-          <NativeSelectOption value="">Choose a self-rating</NativeSelectOption>
-          {RATINGS.map((value) => (
-            <NativeSelectOption key={value} value={value}>
-              {RATING_LABELS[value]}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+          <SelectTrigger
+            id={`${fieldId}-rating`}
+            aria-describedby={`${fieldId}-rating-help`}
+          >
+            <SelectValue placeholder="Choose a self-rating" />
+          </SelectTrigger>
+          <SelectContent position="popper" align="start">
+            <SelectItem value={UNSELECTED_RATING}>
+              Choose a self-rating
+            </SelectItem>
+            {RATINGS.map((value) => (
+              <SelectItem key={value} value={value}>
+                {RATING_LABELS[value]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </Field>
 
       <div className="exercise-actions">

@@ -25,7 +25,7 @@ export default function WritingRecall({ card, revealed, onReveal }: { card: Revi
     return () => abort.abort();
   }, [card.sourceItemId, card.front, card.corpusRevision, retry]);
   if (!resource) return <div role="status" aria-label="Loading source-word cue"><Skeleton /><Skeleton /></div>;
-  if (!resource.cue) return <StudyAlert variant="info"><p>{resource.error}</p><Button variant="secondary" onClick={() => { setResource(null); setRetry((value) => value + 1); }}>Retry source cue</Button></StudyAlert>;
+  if (!resource.cue) return <StudyAlert variant="error"><p>{resource.error}</p><Button variant="secondary" onClick={() => { setResource(null); setRetry((value) => value + 1); }}>Retry source cue</Button></StudyAlert>;
   return <div className="writing-recall">
     <p>Write {resource.cue.length === 1 ? "the character" : `character ${resource.cue.position} of ${resource.cue.length}`} in the source word.</p>
     <p className="recall-cue"><strong>Source word meaning:</strong> {resource.cue.meaning}</p>

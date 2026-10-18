@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import { pauseCard, removeCard } from "@/lib/review/fsrs";
 import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -30,9 +31,9 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       <LabeledField label="Card type" htmlFor="card-kind"><Select value={kind} onValueChange={(value) => { setKind(value); setLimit(20); }}><SelectTrigger id="card-kind"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All types</SelectItem><SelectItem value="recognition">Recognition</SelectItem><SelectItem value="writing">Writing</SelectItem></SelectContent></Select></LabeledField>
       <LabeledField label="Card status" htmlFor="card-status"><Select value={status} onValueChange={(value) => { setStatus(value); setLimit(20); }}><SelectTrigger id="card-status"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All cards</SelectItem><SelectItem value="active">Active</SelectItem><SelectItem value="paused">Paused</SelectItem></SelectContent></Select></LabeledField>
     </div>
-    {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}{message ? <p role="status">{message}</p> : null}
+    {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}{message ? <StudyAlert variant="success">{message}</StudyAlert> : null}
     <p className="small muted" role="status">{filtered.length} matching {filtered.length === 1 ? "card" : "cards"} · {cards.filter((card) => card.suspended).length} paused</p>
-    {!filtered.length ? <p>No matching cards. Change the filters or add vocabulary from its detail sheet.</p> : <ul className="card-browser-list">{filtered.slice(0, limit).map((card) => <li key={card.id}>
+    {!filtered.length ? <Empty className="study-empty"><h2>No matching cards</h2><p>Change the filters or add vocabulary from its detail sheet.</p></Empty> : <ul className="card-browser-list">{filtered.slice(0, limit).map((card) => <li key={card.id}>
       <div><strong lang="zh-Hans" className="zh">{card.front}</strong><p className="small muted">{card.kind === "writing" ? "Writing" : "Recognition"} · {card.suspended ? "Paused" : "Active"}</p><p className="card-browser-meaning">{card.back}</p></div>
       <div className="study-inline-actions"><Button variant="secondary" disabled={busy} onClick={() => void change(() => pauseCard(card.id, !card.suspended), card.suspended ? "Card resumed. Its existing schedule is retained." : "Card paused. It will stay out of review until resumed.")}>{card.suspended ? "Resume card" : "Pause card"}</Button>
         {removing === card.id ? <div className="remove-card-confirmation"><p>Remove this card and its schedule? Review history is retained. You can enroll it again later.</p><Button variant="destructive" disabled={busy} onClick={() => void change(() => removeCard(card.id), "Card removed. Review history was retained.")}>Remove card</Button><Button variant="ghost" disabled={busy} onClick={() => setRemoving(null)}>Cancel</Button></div> : <Button variant="ghost" disabled={busy} onClick={() => setRemoving(card.id)}>Remove…</Button>}

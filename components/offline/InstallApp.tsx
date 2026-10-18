@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState, useSyncExternal
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { StudyAlert } from "@/components/ui/study-alert";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<unknown>;
@@ -93,7 +94,7 @@ export function InstallApp() {
     {app.installed || environment === "standalone" ? <p role="status">App installed. You can open it from your home screen or app launcher.</p> : <>
       {app.available && <Button onClick={() => void app.install()} disabled={app.busy}><Download aria-hidden="true" />Install app</Button>}
       {app.busy && <p role="status">Complete the installation in your browser’s prompt.</p>}
-      {app.message && <p role={app.failed ? "alert" : "status"}>{app.message}</p>}
+      {app.message && <StudyAlert variant={app.failed ? "error" : "info"} role={app.failed ? undefined : "status"}>{app.message}</StudyAlert>}
       {environment === "checking" ? <p className="small muted">Checking install options…</p> : environment === "insecure" ? <p className="small muted">Installation requires a secure connection. Open this site over HTTPS, then try again.</p> : <details>
         <summary>Install from your browser menu</summary>
         <ul>

@@ -171,7 +171,7 @@ export function SettingsPage() {
       </Card>
       <h2 id="backups">Export and restore</h2>
       <BackupStatus />
-      <p className="muted">
+      <p className="small muted">
         Browser storage can be evicted. A backup includes your learning records;
         keep it private.
       </p>

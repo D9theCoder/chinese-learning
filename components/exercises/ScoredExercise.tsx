@@ -6,9 +6,12 @@ import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -26,6 +29,9 @@ import {
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
+
+/** Radix rejects empty item values; the blank answer stays empty in storage. */
+const UNSELECTED_OPTION = "__unselected__";
 
 function ItemPrompt({ item }: { item: ExerciseItem }) {
   return (
@@ -98,19 +104,30 @@ function SingleItem({
       }
     >
       {options.length ? (
-        <NativeSelect
-          id={fieldId}
-          value={value}
-          aria-describedby={result ? `${fieldId}-feedback` : undefined}
-          onChange={(event) => onChange(event.target.value)}
+        <Select
+          value={value || UNSELECTED_OPTION}
+          onValueChange={(next) =>
+            onChange(next === UNSELECTED_OPTION ? "" : next)
+          }
         >
-          <NativeSelectOption value="">Choose…</NativeSelectOption>
-          {options.map((option) => (
-            <NativeSelectOption key={option} value={option}>
-              {option}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+          <SelectTrigger
+            id={fieldId}
+            aria-describedby={result ? `${fieldId}-feedback` : undefined}
+          >
+            <SelectValue placeholder="Choose…" />
+          </SelectTrigger>
+          <SelectContent position="popper" align="start">
+            <SelectItem value={UNSELECTED_OPTION}>Choose…</SelectItem>
+            {options.map((option) => (
+              <SelectItem key={option} value={option}>
+                {option}
+              </SelectItem>
+            ))}
+            {value && !options.includes(value) ? (
+              <SelectItem value={value}>{value}</SelectItem>
+            ) : null}
+          </SelectContent>
+        </Select>
       ) : (
         <Input
           id={fieldId}

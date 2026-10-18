@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check, Grid2X2, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export type MinimapSection = {
@@ -106,9 +107,9 @@ export function LessonMinimap({
             ))}
           </ul>
         ) : (
-          <p className="small muted" role="status">
-            No visible sections are flagged. Show all sections to continue.
-          </p>
+          <Empty className="study-empty" role="status">
+            <p>No visible sections are flagged. Show all sections to continue.</p>
+          </Empty>
         )}
         {preview ? (
           <p className="lesson-map-preview">

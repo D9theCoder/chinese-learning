@@ -7,6 +7,7 @@ import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
+import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { exploreWindow } from "@/lib/learning/explore";
@@ -92,7 +93,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           </Button>
         </section>
       </div>
-      {recent === "unavailable" ? <p role="status" className="small muted">Your latest study activity could not be read. Check browser storage.</p> : null}
+      {recent === "unavailable" ? <StudyAlert variant="error">Your latest study activity could not be read. Check browser storage.</StudyAlert> : null}
       <div className="home-utilities"><Button asChild variant="secondary"><a href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</a></Button></div>
       <BackupStatus reminder />
       <div className="section-heading">
@@ -101,17 +102,19 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       <div className="storage-row">
         <div>
           <strong>Vocabulary review</strong>
-          <p className="small muted">
-            {review
-              ? review.due.length
-                ? `${review.due.length} enrolled ${review.due.length === 1 ? "card is" : "cards are"} due.`
-                : review.enrolled
-                  ? review.paused === review.enrolled ? `${review.enrolled} enrolled. All cards are paused.` : `${review.enrolled} enrolled. All caught up for now.${review.paused ? ` ${review.paused} paused.` : ""}`
-                  : "Add vocabulary to review when you want to revisit it."
-              : reviewCards === null
-                ? "Saved review cards could not be read. Open review to retry."
+          {reviewCards === null ? (
+            <StudyAlert variant="error">Saved review cards could not be read. Open review to retry.</StudyAlert>
+          ) : (
+            <p className="small muted">
+              {review
+                ? review.due.length
+                  ? `${review.due.length} enrolled ${review.due.length === 1 ? "card is" : "cards are"} due.`
+                  : review.enrolled
+                    ? review.paused === review.enrolled ? `${review.enrolled} enrolled. All cards are paused.` : `${review.enrolled} enrolled. All caught up for now.${review.paused ? ` ${review.paused} paused.` : ""}`
+                    : "Add vocabulary to review when you want to revisit it."
                 : "Checking your review cards..."}
-          </p>
+            </p>
+          )}
         </div>
         <Button asChild variant="secondary">
           <a href="/review">Review</a>

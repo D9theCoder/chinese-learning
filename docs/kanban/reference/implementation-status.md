@@ -51,6 +51,36 @@ release acceptance remain outside the completed work.
   anti-pattern failures, with advisory notes about existing typography/radii.
   Physical-device acceptance and native installed-app splash rendering were
   not exercised.
+- Speaking access and recovery: same-origin microphone access is allowed by the
+  response policy while camera and geolocation remain disabled. Recording errors
+  distinguish insecure origins, document-policy blocks, browser permission, and
+  OS/device failures without requesting the microphone before an explicit action.
+  Language-pack installation handles false results, rejected promises, synchronous
+  exceptions, duplicate requests, disposal, and stale completions. Pending browser
+  downloads retain a recheck action and show stalled guidance after two minutes;
+  recognition can start again after a transcript without reloading.
+- Shared-foundation enforcement: all four exercise selectors use the existing
+  Radix-backed shadcn Select with visible labels, bounded menus, blank-selection
+  semantics, and preserved saved answers/ratings. NativeSelect and its unused
+  styles are removed. Vocabulary actions, writing badges, failure/success notices,
+  and filtered empty states use the shared primitives. The Sheet Escape bridge
+  is an owned composition; all 17 registry components match their recorded source.
+  Lint and production builds run an AST policy check across 61 feature files,
+  rejecting raw controls, NativeSelect imports, hand-rolled widget roles, inline
+  font overrides, and arbitrary font-size or alternative font-family utilities.
+  Native disclosures, source tables, links, and character-picker semantics remain
+  intentional. Typography roles are centralized in CSS; controls and portaled
+  menus share the Chinese-capable system stack, and incidental tiny helper text
+  uses the existing label size without changing the documented learning hierarchy.
+  Verification: lint, TypeScript, all 277 unit/component tests, production build
+  with corpus reconciliation, and all 46 Chromium/API browser tests passed.
+  A production smoke recorded and played back real MediaRecorder output using a
+  synthetic Chromium microphone. A controlled browser recognition fixture exercised
+  failed-install alerts, pending-download recheck, stale-result protection, and
+  repeated listening. Phone Select menus stayed inside the 390px viewport; their
+  computed font family matched body text and options retained 16px type.
+  Browser-native Mandarin pack installation success, physical microphones, WebKit,
+  and authenticated Vercel deployment behavior were not established by this pass.
 - Curated Learning and complete Original source views across all 15 lessons.
   Missing-input/audio-only tasks and the known corrupt lesson-four example are
   withheld from core study; complete remaining items retain their canonical IDs.
