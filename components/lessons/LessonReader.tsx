@@ -99,7 +99,7 @@ function LessonReaderContent({
   useEffect(() => {
     let frame = 0;
     let highlighted: HTMLElement | null = null;
-    function resolveFragment() {
+    function resolveFragment(behavior: ScrollBehavior) {
       cancelAnimationFrame(frame);
       highlighted?.removeAttribute("data-source-target");
       highlighted = null;
@@ -117,18 +117,26 @@ function LessonReaderContent({
         highlighted = target;
         target.setAttribute("data-source-target", "");
       }
-      frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+      frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior }));
     }
-    resolveFragment();
-    window.addEventListener("hashchange", resolveFragment);
-    window.addEventListener("popstate", resolveFragment);
+    // A direct load lands on its section instantly; later fragment changes use
+    // the reader's smooth scroll behavior so map jumps read as movement.
+    resolveFragment("instant");
+    const fragmentChanged = () => resolveFragment("auto");
+    window.addEventListener("hashchange", fragmentChanged);
+    window.addEventListener("popstate", fragmentChanged);
     return () => {
       cancelAnimationFrame(frame);
       highlighted?.removeAttribute("data-source-target");
-      window.removeEventListener("hashchange", resolveFragment);
-      window.removeEventListener("popstate", resolveFragment);
+      window.removeEventListener("hashchange", fragmentChanged);
+      window.removeEventListener("popstate", fragmentChanged);
     };
   }, [lesson.id, mode, routeQuery]);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("reader-smooth-scroll");
+    return () => root.classList.remove("reader-smooth-scroll");
+  }, []);
   const pinyin =
     preferences?.find((preference) => preference.id === "pinyin")?.value !==
     false;
@@ -337,7 +345,8 @@ function LessonReaderContent({
       !visibleSections.some((section) => section.id === resumeTarget)
     )
       return;
-    document.getElementById(resumeTarget)?.scrollIntoView();
+    // Resume lands immediately; only in-page section jumps animate.
+    document.getElementById(resumeTarget)?.scrollIntoView({ block: "start", behavior: "instant" });
     scrolledResumeTarget.current = resumeTarget;
   }, [resumeTarget, visibleSections]);
   const absentProgress =

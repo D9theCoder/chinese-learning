@@ -114,6 +114,11 @@ html {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
+/* Section-number jumps animate only while a lesson reader is mounted; the
+   reduced-motion block below restores instant scrolling. */
+html.reader-smooth-scroll {
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
   background: var(--background);

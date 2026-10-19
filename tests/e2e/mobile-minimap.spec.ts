@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("mobile map stays behind a circle, clears navigation, and supports keyboard dismissal and section focus", async ({ page }) => {
   const errors: string[] = [];
@@ -72,4 +72,43 @@ test("desktop map is a compact sticky right sidebar without duplicate navigation
   await expect(active).toHaveCount(1);
   const id = (await active.getAttribute("href"))!.slice(1);
   await expect(page.locator(`[id="${id}"]`)).toBeFocused();
+});
+
+test("section jumps animate smoothly and stay instant under reduced motion", async ({ page, browser, baseURL }) => {
+  const scrollBehavior = (target: Page) =>
+    target.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+
+  await page.goto("/lessons/1");
+  const link = page.getByRole("button", { name: "Open section map" });
+  await link.click();
+  const popup = page.getByRole("dialog", { name: "Lesson sections" });
+  const last = popup.locator(".lesson-map-link").last();
+  const id = (await last.getAttribute("href"))!.slice(1);
+  await expect.poll(() => scrollBehavior(page)).toBe("smooth");
+
+  // Sample the jump itself: an instant jump yields a single position.
+  const positions = await last.evaluate((element) => {
+    if (element instanceof HTMLElement) element.click();
+    return new Promise<number[]>((resolve) => {
+      const seen: number[] = [];
+      const start = performance.now();
+      const step = () => {
+        seen.push(Math.round(window.scrollY));
+        if (performance.now() - start < 350) requestAnimationFrame(step);
+        else resolve([...new Set(seen)]);
+      };
+      requestAnimationFrame(step);
+    });
+  });
+  expect(positions.length).toBeGreaterThan(2);
+  await expect(page.locator(`[id="${id}"]`)).toBeFocused();
+
+  const reduced = await browser.newContext({ reducedMotion: "reduce", baseURL });
+  const reducedPage = await reduced.newPage();
+  await reducedPage.goto("/lessons/1");
+  await expect.poll(() => scrollBehavior(reducedPage)).toBe("auto");
+  await reduced.close();
+
+  await page.goto("/lessons");
+  await expect.poll(() => scrollBehavior(page)).toBe("auto");
 });
