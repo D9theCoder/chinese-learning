@@ -746,7 +746,9 @@ a.express-menu-row:focus-visible {
 .current-lesson {
   padding: 28px;
 }
-.current-lesson h2 {
+/* Lesson-title role for the Chinese title only. The recent-activity heading
+   above it keeps the shared section-heading role. */
+.current-lesson > h2 {
   font-size: var(--type-lesson-title);
   font-weight: 450;
   letter-spacing: 0.02em;
