@@ -2288,6 +2288,11 @@ a.express-menu-row:focus-visible {
   white-space: nowrap;
 }
 .writing-cue svg { flex: none; }
+/* The inline reading-list cue keeps the saved state's ink, but not the filled
+   surface that belongs to badges and character chips. */
+.writing-cue.study-state {
+  background: transparent;
+}
 .writing-status-key > summary,
 .express-tools > summary,
 .express-audio-setup > summary {

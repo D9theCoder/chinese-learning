@@ -84,6 +84,8 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await lesson.goto("/lessons/1");
   const lessonWord = lesson.getByRole("button", { name: "Explore 你", exact: true });
   await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-state", "neutral");
+  // The inline cue carries state ink only; a filled box would show behind the icon.
+  await expect(lessonWord.locator(".writing-cue")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.getByRole("button", { name: "Practice writing", exact: true }).click();
   await draw(page, context, "你", true);
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "practiced");
