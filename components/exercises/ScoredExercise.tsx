@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
@@ -359,6 +359,9 @@ function ScoredForm({
   const [saveFailed, setSaveFailed] = useState(false);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const timer = useRef<number | undefined>(undefined);
+
+  // A pending draft write must not outlive the component.
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
 
@@ -391,6 +394,7 @@ function ScoredForm({
 
   async function submit() {
     if (!score) return;
+    window.clearTimeout(timer.current);
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -402,7 +406,6 @@ function ScoredForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`,

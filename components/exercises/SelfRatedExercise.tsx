@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import {
@@ -74,6 +74,10 @@ function SelfRatedForm({
   const timer = useRef<number | undefined>(undefined);
   const itemId = definition.items[0]?.id ?? "response";
 
+  // A pending draft write must not outlive the component, and must not fire
+  // after the attempt has been submitted.
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   function change(value: string) {
     if (identity.current.submitted) startDraft();
     answerRef.current = value;
@@ -96,6 +100,9 @@ function SelfRatedForm({
 
   async function save() {
     if (!rating) return;
+    // Cancel the pending draft first: it would otherwise land after the
+    // completed attempt and overwrite it with an ungraded record.
+    window.clearTimeout(timer.current);
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -106,7 +113,6 @@ function SelfRatedForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated practice. No automatic correctness score was applied.",
@@ -138,6 +144,7 @@ function SelfRatedForm({
           onChange={(event) => change(event.target.value)}
           onBlur={() => {
             window.clearTimeout(timer.current);
+            if (identity.current.submitted) return;
             void db.exerciseAttempts
                 .put(
                   draftAttempt(

@@ -129,6 +129,9 @@ function SpeakingForm({
   const activeItemRef = useRef(initialItemId);
   const timer = useRef<number | undefined>(undefined);
 
+  // A pending draft write must not outlive the component.
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   useEffect(() => {
     const voice = createVoiceRecorder(setRecorder);
     const adapter = createSpeechRecognition((state) => {
@@ -185,6 +188,7 @@ function SpeakingForm({
 
   async function saveScored() {
     if (!score) return;
+    window.clearTimeout(timer.current);
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -196,7 +200,6 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`,
@@ -211,6 +214,7 @@ function SpeakingForm({
 
   async function saveSelfRated() {
     if (!rating) return;
+    window.clearTimeout(timer.current);
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -221,7 +225,6 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated speaking practice. No automatic correctness score was applied.",
