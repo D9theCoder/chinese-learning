@@ -435,4 +435,3 @@ python3 chinese-corpus/tests/test_lookup.py
 - **Source Copyright:** The underlying textual content, pedagogical structure, and character writing diagrams are copyright © Beijing Language and Culture University Press.
 - **Licensing Status:** Marked as `unverified` in `books/dc2-ec1/book.json`.
 - **Usage Policy:** This corpus is structured strictly for non-commercial educational research, internal linguistic analysis, and local agent assistance. Public distribution of the proprietary textbook content without authorization is prohibited.
-probe
