@@ -9,12 +9,15 @@ Verifies that consumers (Hermes Agent, web app) can retrieve:
 5. Grammar topics and sentences by keyword/pinyin
 """
 
+import glob
+import json
 import os
 import sys
 import unittest
 import importlib.util
 
 SCRIPT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../scripts"))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 script_file = os.path.join(SCRIPT_DIR, "corpus_lookup.py")
 spec = importlib.util.spec_from_file_location("corpus_lookup", script_file)
 corpus_lookup = importlib.util.module_from_spec(spec)
@@ -81,6 +84,133 @@ class TestCorpusRetrieval(unittest.TestCase):
         results = search_sentences("法国留学生")
         self.assertGreater(len(results), 0)
         self.assertTrue(any("林娜是法国留学生" in r["hanzi"] for r in results))
+
+class TestPhoneticsExerciseRetrieval(unittest.TestCase):
+    """Exercises printed in phonetics sections must resolve like regular ones.
+
+    Phonetics sections carry their practice items under ``content.exercises``
+    just like ``exercise`` sections do, so a canonical ``*-peNN`` ID must
+    resolve through ``get_exercise`` with the same envelope as a ``*-exNN`` ID.
+    """
+
+    def mounted_lessons(self):
+        lessons = []
+        for lesson_path in sorted(
+            glob.glob(os.path.join(REPO_ROOT, "books", "*", "lessons", "l*.json"))
+        ):
+            with open(lesson_path, "r", encoding="utf-8") as f:
+                lessons.append((lesson_path, json.load(f)))
+        return lessons
+
+    def source_exercises(self, section_types):
+        """Yield (exercise_id, section, lesson_path) from the canonical corpus."""
+        for lesson_path, lesson in self.mounted_lessons():
+            for section in lesson.get("sections", []):
+                if section.get("type") not in section_types:
+                    continue
+                for ex in section.get("content", {}).get("exercises", []):
+                    if ex.get("id"):
+                        yield ex["id"], section, lesson_path
+
+    def test_phonetics_exercise_matches_canonical_record(self):
+        data = get_exercise("dc2-ec1-l04-pe01")
+        self.assertIsNotNone(data, "dc2-ec1-l04-pe01 did not resolve")
+        # The current Python envelope must be preserved exactly.
+        self.assertEqual(sorted(data.keys()), ["exercise", "section_id", "source"])
+
+        with open(
+            os.path.join(REPO_ROOT, "books/dc2-ec1/lessons/l04.json"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            lesson = json.load(f)
+        canonical_section = None
+        canonical_exercise = None
+        for section in lesson["sections"]:
+            for ex in section.get("content", {}).get("exercises", []):
+                if ex.get("id") == "dc2-ec1-l04-pe01":
+                    canonical_section = section
+                    canonical_exercise = ex
+
+        self.assertIsNotNone(canonical_exercise, "canonical pe01 record is missing")
+        self.assertEqual(canonical_section["type"], "phonetics")
+        self.assertEqual(data["exercise"], canonical_exercise)
+        self.assertEqual(data["section_id"], canonical_section["id"])
+        self.assertEqual(data["section_id"], "dc2-ec1-l04-s01")
+        self.assertEqual(data["source"], canonical_section["source"])
+        self.assertEqual(data["exercise"]["number"], 1)
+        self.assertEqual(data["exercise"]["prompt_zh"], "听读下面的音节")
+
+    def test_all_mounted_phonetics_exercises_resolve(self):
+        source = list(self.source_exercises({"phonetics"}))
+        # Guard against a vacuous pass when the corpus is not mounted.
+        self.assertGreater(len(source), 0, "no phonetics exercises found")
+
+        unresolved = [ex_id for ex_id, _, _ in source if get_exercise(ex_id) is None]
+        self.assertEqual(unresolved, [], f"unresolved phonetics exercises: {unresolved}")
+
+        for ex_id, section, lesson_path in source:
+            with self.subTest(exercise_id=ex_id, lesson=os.path.basename(lesson_path)):
+                data = get_exercise(ex_id)
+                self.assertIsNotNone(data)
+                self.assertEqual(sorted(data.keys()), ["exercise", "section_id", "source"])
+                self.assertEqual(data["exercise"]["id"], ex_id)
+                self.assertEqual(data["section_id"], section["id"])
+                self.assertEqual(data["source"], section.get("source"))
+
+    def test_regular_exercises_preserve_shape_and_values(self):
+        source = list(self.source_exercises({"exercise"}))
+        self.assertGreater(len(source), 0, "no regular exercises found")
+
+        for ex_id, section, lesson_path in source:
+            with self.subTest(exercise_id=ex_id, lesson=os.path.basename(lesson_path)):
+                data = get_exercise(ex_id)
+                self.assertIsNotNone(data, f"{ex_id} no longer resolves")
+                self.assertEqual(sorted(data.keys()), ["exercise", "section_id", "source"])
+                self.assertEqual(data["exercise"]["id"], ex_id)
+                self.assertEqual(data["section_id"], section["id"])
+                self.assertEqual(data["source"], section.get("source"))
+
+        # Exact values for the documented regular control.
+        control = get_exercise("dc2-ec1-l04-ex02")
+        self.assertEqual(sorted(control.keys()), ["exercise", "section_id", "source"])
+        self.assertEqual(control["exercise"]["id"], "dc2-ec1-l04-ex02")
+        self.assertEqual(control["exercise"]["exercise_type"], "fill_in_the_blank")
+        self.assertEqual(len(control["exercise"]["items"]), 8)
+        self.assertEqual(
+            control["exercise"]["items"][0]["prompt_zh"], "我学习汉语，你（ ）？"
+        )
+        self.assertEqual(control["section_id"], "dc2-ec1-l04-s13")
+        self.assertEqual(control["source"]["source_id"], "dc2-ec1-pdf")
+
+    def test_phonetics_rules_are_not_returned_as_exercises(self):
+        # Phonetic *notes* (`*-prNN`) are not practice items. They live in a
+        # phonetics section but outside `content.exercises`, so `get_exercise`
+        # must not invent a record for them.
+        for _, lesson in self.mounted_lessons():
+            for section in lesson.get("sections", []):
+                if section.get("type") != "phonetics":
+                    continue
+                rules = section.get("content", {}).get("rules", [])
+                if not rules:
+                    continue
+                with self.subTest(section_id=section["id"]):
+                    # The section itself carries no exercises; rules are not
+                    # addressable through the exercise envelope.
+                    self.assertNotIn("exercises", section.get("content", {}))
+                    for rule in rules:
+                        if rule.get("id"):
+                            self.assertIsNone(get_exercise(rule["id"]))
+
+    def test_lookup_misses_still_return_none(self):
+        for exercise_id in (
+            "dc2-ec1-l04-pe99",  # missing phonetics exercise
+            "dc2-ec1-l04-v003",  # vocabulary ID, not an exercise
+            "dc2-ec1-l16-ex01",  # lesson 16 is not mounted
+            "not-an-id",  # malformed
+        ):
+            with self.subTest(exercise_id=exercise_id):
+                self.assertIsNone(get_exercise(exercise_id))
 
 class TestExerciseScoringValidation(unittest.TestCase):
 
