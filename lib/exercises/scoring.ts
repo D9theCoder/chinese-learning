@@ -38,7 +38,6 @@ export function normalizeAnswer(value: string): string {
     .normalize("NFKC")
     .replace(/\s+/gu, " ")
     .trim()
-    .toLocaleLowerCase()
     .replace(TERMINAL_PUNCTUATION, "")
     .trim();
 }
