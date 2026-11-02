@@ -135,4 +135,39 @@ describe("navigation and compatible backups", () => {
     expect(await readBackupStatus(db, now)).toMatchObject({ changed: 0, remind: false });
     expect(await db.studyMarks.count()).toBe(10);
   });
+  it("counts changes in every learner table by instant, including second-precision timestamps", async () => {
+    const exportedAt = "2026-10-15T00:00:00.500Z";
+    const before = "2026-10-15T00:00:00Z";
+    const after = "2026-10-15T00:00:00.900Z";
+    await recordExportInitiated(exportedAt);
+    await enrollVocabulary(source, revision);
+    const card = (await db.reviewCards.get(cardId))!;
+    await db.reviewCards.bulkPut([{ ...card, updatedAt: after }, { ...card, id: "vocab:old:recognition", updatedAt: before }]);
+    await db.lessonProgress.put({ lessonId: "dc2-ec1-l04", lessonNumber: 4, lastSectionId: "dc2-ec1-l04-s01", completedSectionIds: [], updatedAt: "2026-10-15T00:00:01Z" });
+    await db.exerciseAttempts.bulkPut([
+      // An older attempt without updatedAt counts by createdAt.
+      { id: crypto.randomUUID(), exerciseId: "dc2-ec1-l04-e01", answer: "", createdAt: after, completed: false, grading: "ungraded" },
+      { id: crypto.randomUUID(), exerciseId: "dc2-ec1-l04-e01", answer: "", createdAt: before, updatedAt: after, completed: false, grading: "ungraded" },
+      { id: crypto.randomUUID(), exerciseId: "dc2-ec1-l04-e01", answer: "", createdAt: after, updatedAt: before, completed: false, grading: "ungraded" },
+    ]);
+    await db.writingAttempts.put({ id: crypto.randomUUID(), character: "学", startedAt: before, completedAt: after, totalMistakes: 0, totalStrokes: 8, mode: "guided", hintCount: 0, completed: true });
+    await db.studyMarks.put({ id: "dc2-ec1-l04-v003", studied: true, flagged: false, updatedAt: before });
+    expect((await readBackupStatus(db, Date.parse(after))).changed).toBe(5);
+  });
+  it("keeps learner records when a version 6 database adds change indexes", async () => {
+    const name = `test-backup-v6-${crypto.randomUUID()}`;
+    const old = new Dexie(name);
+    old.version(6).stores({
+      lessonProgress: "&lessonId,lessonNumber,updatedAt", exerciseAttempts: "&id,exerciseId,createdAt", writingAttempts: "&id,character,completedAt",
+      reviewCards: "&id,sourceItemId,due,kind", reviewLogs: "&id,cardId,reviewedAt", preferences: "&id", studyMarks: "&id",
+      studyDestinations: "&id,updatedAt", collectionPractice: "&id,updatedAt", reviewSessions: "&id", deviceState: "&id",
+    });
+    const mark = { id: "dc2-ec1-l04-v003", studied: true, flagged: false, updatedAt: new Date().toISOString() };
+    await old.table("studyMarks").put(mark);
+    old.close();
+    const upgraded = new LearningDatabase(name);
+    databases.push(upgraded);
+    expect(await upgraded.studyMarks.get(mark.id)).toEqual(mark);
+    expect((await readBackupStatus(upgraded)).changed).toBe(1);
+  });
 });

@@ -174,6 +174,13 @@ export class LearningDatabase extends Dexie {
     this.version(6).stores({
       exerciseAttempts: "&id,exerciseId,createdAt",
     });
+    // Version 7 indexes change timestamps so the backup reminder counts recent
+    // records without reading whole tables. Index-only: no rows are rewritten.
+    this.version(7).stores({
+      exerciseAttempts: "&id,exerciseId,createdAt,updatedAt",
+      reviewCards: "&id,sourceItemId,due,kind,updatedAt",
+      studyMarks: "&id,updatedAt",
+    });
   }
 }
 
