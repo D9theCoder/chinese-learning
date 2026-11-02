@@ -202,7 +202,7 @@ const schemas = {
 };
 /** Stores restored from a backup. Older backups may carry extra keys. */
 const tables = Object.keys(schemas);
-export const backupSchema = z
+const backupSchema = z
   .object({
     schemaVersion: z.literal(1),
     exportedAt: timestamp,
@@ -245,7 +245,6 @@ export async function exportData(database: LearningDatabase = db) {
   );
 }
 const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
-const RESTORED_STORES = tables;
 
 export type ParsedBackup = z.infer<typeof backupSchema>;
 
@@ -279,42 +278,6 @@ function keyOf(entry: unknown): string {
   return "";
 }
 
-function effectiveKeyCounts(
-  incoming: readonly unknown[],
-  existingKeys: ReadonlySet<string>,
-): BackupStorePreview {
-  const keys = incoming.map(keyOf);
-  const uniqueKeys = new Set(keys);
-  const replaced = [...uniqueKeys].filter((key) => existingKeys.has(key)).length;
-  return {
-    incoming: incoming.length,
-    unique: uniqueKeys.size,
-    replaced,
-    added: uniqueKeys.size - replaced,
-    duplicates: keys.length - uniqueKeys.size,
-  };
-}
-
-/**
- * Compact description of the effective replacement set, to detect staleness.
- * Includes the replaced key identities, so two different overlaps with the
- * same counts can never produce the same fingerprint.
- */
-function overlapFingerprint(
-  stores: Record<string, BackupStorePreview>,
-  replacedKeys: Record<string, string[]>,
-): string {
-  const parts: string[] = [];
-  for (const name of RESTORED_STORES) {
-    const store = stores[name];
-    if (store) {
-      const keys = [...(replacedKeys[name] ?? [])].sort();
-      parts.push(JSON.stringify([name, keys, store.added]));
-    }
-  }
-  return parts.join("|");
-}
-
 /**
  * Reads the current database for overlap inside the caller's transaction.
  * Performs no writes; `previewBackup` wraps it in a read transaction.
@@ -323,26 +286,37 @@ async function inspectBackup(
   backup: ParsedBackup,
   database: LearningDatabase,
 ): Promise<BackupPreview> {
-  const available = backup.records as Record<string, unknown[] | undefined> | undefined;
+  const available = backup.records as Record<string, unknown[] | undefined>;
   const stores: Record<string, BackupStorePreview> = {};
-  const replacedKeys: Record<string, string[]> = {};
+  // The fingerprint describes the effective replacement set, to detect
+  // staleness. It includes the replaced key identities, so two different
+  // overlaps with the same counts never produce the same fingerprint.
+  const fingerprint: string[] = [];
   let restored = 0;
-  for (const name of RESTORED_STORES) {
-    const incoming = available?.[name] ?? [];
+  for (const name of tables) {
+    const incoming = available[name] ?? [];
     const existingKeys = new Set(
       (await database.table(name).toCollection().primaryKeys()).map(String),
     );
-    stores[name] = effectiveKeyCounts(incoming, existingKeys);
-    const keys = incoming.map(keyOf);
-    replacedKeys[name] = [...new Set(keys.filter((key) => existingKeys.has(key)))];
-    restored += stores[name].unique;
+    const uniqueKeys = new Set(incoming.map(keyOf));
+    const replaced = [...uniqueKeys].filter((key) => existingKeys.has(key));
+    const added = uniqueKeys.size - replaced.length;
+    stores[name] = {
+      incoming: incoming.length,
+      unique: uniqueKeys.size,
+      replaced: replaced.length,
+      added,
+      duplicates: incoming.length - uniqueKeys.size,
+    };
+    fingerprint.push(JSON.stringify([name, replaced.sort(), added]));
+    restored += uniqueKeys.size;
   }
   return {
     schemaVersion: backup.schemaVersion,
     exportedAt: backup.exportedAt,
     stores,
     restored,
-    fingerprint: overlapFingerprint(stores, replacedKeys),
+    fingerprint: fingerprint.join("|"),
   };
 }
 
@@ -351,7 +325,7 @@ export async function previewBackup(
   backup: ParsedBackup,
   database: LearningDatabase = db,
 ): Promise<BackupPreview> {
-  return database.transaction("r", RESTORED_STORES, () => inspectBackup(backup, database));
+  return database.transaction("r", tables, () => inspectBackup(backup, database));
 }
 
 export async function importData(

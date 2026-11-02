@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, RotateCcw, Square } from "lucide-react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { SelfRatingSelect } from "./SelfRatingSelect";
 import {
   Select,
   SelectContent,
@@ -23,6 +24,8 @@ import {
 } from "@/lib/exercises/scoring";
 import {
   draftAttempt,
+  hasResponse,
+  savedResponses,
   scoredAttempt,
   selfRatedAttempt,
 } from "@/lib/exercises/attempts";
@@ -40,18 +43,6 @@ import {
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
-
-const RATINGS: readonly SelfRating[] = ["not_yet", "almost", "confident"];
-const RATING_LABELS: Record<SelfRating, string> = {
-  not_yet: "Not yet — needs more practice",
-  almost: "Almost there",
-  confident: "Confident",
-};
-function isRating(value: string): value is SelfRating {
-  return value === "not_yet" || value === "almost" || value === "confident";
-}
-/** Radix rejects empty item values; a blank rating stays unselected. */
-const UNSELECTED_RATING = "__unselected__";
 
 export function SpeakingExercise({
   definition,
@@ -95,12 +86,7 @@ function SpeakingForm({
   session: ExerciseAttemptSession;
 }) {
   const { identity, startDraft, markSubmitted } = session;
-  const initialResponses = Object.fromEntries(
-    (session.latest?.responses ?? []).map((entry) => [
-      entry.itemId,
-      entry.value,
-    ]),
-  );
+  const initialResponses = savedResponses(session.latest);
   const [responses, setResponses] =
     useState<ExerciseResponseMap>(initialResponses);
   const [rating, setRating] = useState<SelfRating | "">(
@@ -247,11 +233,7 @@ function SpeakingForm({
 
   const activeValue = activeItemId ? responses[activeItemId] : undefined;
   const transcript = typeof activeValue === "string" ? activeValue : "";
-  const hasTranscript = Object.values(responses).some((value) =>
-    Array.isArray(value)
-      ? value.some((entry) => entry.trim())
-      : value.trim(),
-  );
+  const hasTranscript = hasResponse(responses);
   const transcriptId = `${definition.id}-transcript`;
 
   return (
@@ -495,46 +477,17 @@ function SpeakingForm({
         </>
       ) : null}
 
-      <Field
+      <SelfRatingSelect
+        id={`${transcriptId}-rating`}
         label="Self-rating"
-        htmlFor={`${transcriptId}-rating`}
-        helpId={`${transcriptId}-rating-help`}
         help={
           scored
             ? "Use this when on-device recognition is unavailable or when you only want your own judgement."
             : "Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         }
-      >
-        <Select
-          value={rating || UNSELECTED_RATING}
-          onValueChange={(next) =>
-            setRating(
-              next === UNSELECTED_RATING
-                ? ""
-                : isRating(next)
-                  ? next
-                  : "",
-            )
-          }
-        >
-          <SelectTrigger
-            id={`${transcriptId}-rating`}
-            aria-describedby={`${transcriptId}-rating-help`}
-          >
-            <SelectValue placeholder="Choose a self-rating" />
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            <SelectItem value={UNSELECTED_RATING}>
-              Choose a self-rating
-            </SelectItem>
-            {RATINGS.map((value) => (
-              <SelectItem key={value} value={value}>
-                {RATING_LABELS[value]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
+        value={rating}
+        onChange={setRating}
+      />
 
       <div className="exercise-actions">
         <Button

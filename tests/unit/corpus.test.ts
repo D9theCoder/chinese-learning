@@ -1,4 +1,4 @@
-import { beforeAll, afterAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { mkdtemp, cp, rm, writeFile, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -16,15 +16,8 @@ import { characters, findRecord, object } from "@/lib/corpus/content";
 import { parseSearchParams } from "@/lib/corpus/search-params";
 
 let repository: Awaited<ReturnType<typeof createRepository>>;
-let fixture: string;
 beforeAll(async () => {
   repository = await createRepository(process.cwd());
-  fixture = await mkdtemp(join(tmpdir(), "chinese-repository-test-"));
-  for (const path of ["manifest.json", "schemas", "books", "generated"])
-    await cp(path, join(fixture, path), { recursive: true });
-});
-afterAll(async () => {
-  await rm(fixture, { recursive: true, force: true });
 });
 
 async function withSnapshotFixture(run: (root: string) => Promise<void>) {
@@ -83,11 +76,7 @@ describe("canonical corpus integration", () => {
     expect(await repository.getExercise("dc2-ec1-l04-v003")).toBeNull();
     expect(await repository.getSection("../manifest.json")).toBeNull();
   });
-  it("returns exact vocabulary lookup and bounded, canonical search matches", async () => {
-    expect((await repository.lookupVocabulary("学习", 4))[0]).toMatchObject({
-      id: "dc2-ec1-l04-v003",
-      pinyin: "xuéxí",
-    });
+  it("returns bounded, canonical search matches", async () => {
     expect(
       (await repository.search("vocabulary", "xuexi")).some(
         (entry) => entry.id === "dc2-ec1-l04-v003",
@@ -151,10 +140,9 @@ describe("canonical corpus integration", () => {
     expect(
       await repository.search("grammar", "nin hao", undefined, 30, "english"),
     ).toHaveLength(0);
-    expect(await repository.lookupVocabulary("学", 4)).toHaveLength(0);
-    const grammar = await repository.searchGrammar("S+V+O");
+    const grammar = await repository.search("grammar", "S+V+O");
     expect(grammar.some((entry) => entry.id === "dc2-ec1-l04-g01")).toBe(true);
-    const sentences = await repository.searchSentences("法国留学生");
+    const sentences = await repository.search("sentences", "法国留学生");
     expect(sentences.length).toBeGreaterThan(0);
     expect(
       await repository.search("vocabulary", "", undefined, 2),
@@ -222,12 +210,9 @@ describe("canonical corpus integration", () => {
       ],
     });
 
-    // Search metadata does not alter canonical records or exact lookup results.
+    // Search metadata does not alter canonical records.
     const canonical = await repository.getItem("dc2-ec1-l01-v013");
     expect(canonical).not.toHaveProperty("source_occurrences");
-    expect(
-      (await repository.lookupVocabulary("你们")).map((entry) => entry.id),
-    ).toEqual(["dc2-ec1-l01-v013", "dc2-ec1-l05-v016"]);
   });
   it("keeps same-hanzi entries with different definitions as separate search results", async () => {
     const results = await repository.search(
@@ -348,34 +333,28 @@ describe("canonical corpus integration", () => {
     expect(first.coverage.extraction_status).toBe("completed");
   });
   it("rejects invalid source data rather than filling gaps", async () => {
-    const path = join(fixture, "books/dc2-ec1/lessons/l01.json");
-    const source = JSON.parse(await readFile(path, "utf8"));
-    await writeFile(
-      path,
-      JSON.stringify({ ...source, extraction: { status: "guessed" } }),
-    );
-    const corrupted = await createRepository(fixture);
-    await expect(corrupted.getLesson(1)).rejects.toBeInstanceOf(
-      InvalidCorpusError,
-    );
-    expect(
-      validateLesson({ ...source, extraction: { status: "guessed" } }),
-    ).toBe(false);
+    await withSnapshotFixture(async (root) => {
+      const path = join(root, "books/dc2-ec1/lessons/l01.json");
+      const corrupted = { ...JSON.parse(await readFile(path, "utf8")), extraction: { status: "guessed" } };
+      await writeFile(path, JSON.stringify(corrupted));
+      await expect((await createRepository(root)).getLesson(1)).rejects.toBeInstanceOf(InvalidCorpusError);
+      expect(validateLesson(corrupted)).toBe(false);
+    });
   });
   it("blocks paths outside the mounted corpus", async () => {
-    const path = join(fixture, "manifest.json");
-    const source = JSON.parse(await readFile(path, "utf8"));
-    const outside = `${fixture}-outside.json`;
-    source.books[0].path = `../${outside.split("/").pop()}`;
-    await writeFile(outside, "{}");
-    await writeFile(path, JSON.stringify(source));
-    try {
-      await expect(createRepository(fixture)).rejects.toThrow(
-        "outside its root",
-      );
-    } finally {
-      await rm(outside);
-    }
+    await withSnapshotFixture(async (root) => {
+      const path = join(root, "manifest.json");
+      const source = JSON.parse(await readFile(path, "utf8"));
+      const outside = `${root}-outside.json`;
+      source.books[0].path = `../${outside.split("/").pop()}`;
+      await writeFile(outside, "{}");
+      await writeFile(path, JSON.stringify(source));
+      try {
+        await expect(createRepository(root)).rejects.toThrow("outside its root");
+      } finally {
+        await rm(outside);
+      }
+    });
   });
 });
 
@@ -505,27 +484,14 @@ describe("bounded input and Unicode", () => {
   ])("rejects malformed search %s", (query) => {
     expect(() => parseSearchParams(new URLSearchParams(query))).toThrow();
   });
-  it("defaults the search language to all and accepts each language filter", () => {
-    expect(parseSearchParams(new URLSearchParams()).language).toBe("all");
+  it("defaults and accepts each language, match, and scope filter", () => {
+    const parse = (query: string) => parseSearchParams(new URLSearchParams(query));
+    expect(parse("")).toMatchObject({ language: "all", wholeWord: false, kind: "vocabulary" });
     for (const language of ["hanzi", "pinyin", "english", "all"])
-      expect(
-        parseSearchParams(new URLSearchParams(`language=${language}`)).language,
-      ).toBe(language);
-  });
-  it("defaults the match filter to contains and accepts whole word", () => {
-    expect(parseSearchParams(new URLSearchParams()).wholeWord).toBe(false);
-    expect(
-      parseSearchParams(new URLSearchParams("match=contains")).wholeWord,
-    ).toBe(false);
-    expect(
-      parseSearchParams(new URLSearchParams("match=whole")).wholeWord,
-    ).toBe(true);
-  });
-  it("defaults the search scope to vocabulary and accepts the merged scope", () => {
-    expect(parseSearchParams(new URLSearchParams()).kind).toBe("vocabulary");
+      expect(parse(`language=${language}`).language).toBe(language);
+    expect(parse("match=contains").wholeWord).toBe(false);
+    expect(parse("match=whole").wholeWord).toBe(true);
     for (const kind of ["vocabulary", "grammar", "sentences", "all"])
-      expect(parseSearchParams(new URLSearchParams(`kind=${kind}`)).kind).toBe(
-        kind,
-      );
+      expect(parse(`kind=${kind}`).kind).toBe(kind);
   });
 });

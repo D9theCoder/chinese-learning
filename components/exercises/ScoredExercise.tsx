@@ -24,7 +24,12 @@ import {
   type ExerciseResponseMap,
   type ExerciseScore,
 } from "@/lib/exercises/scoring";
-import { draftAttempt, scoredAttempt } from "@/lib/exercises/attempts";
+import {
+  draftAttempt,
+  hasResponse as anyResponse,
+  savedResponses,
+  scoredAttempt,
+} from "@/lib/exercises/attempts";
 import {
   useExerciseAttempt,
   type ExerciseAttemptSession,
@@ -334,13 +339,7 @@ function ScoredForm({
 }) {
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = useMemo(
-    () =>
-      Object.fromEntries(
-        (session.latest?.responses ?? []).map((entry) => [
-          entry.itemId,
-          entry.value,
-        ]),
-      ),
+    () => savedResponses(session.latest),
     [session.latest],
   );
   const [responses, setResponses] =
@@ -426,11 +425,7 @@ function ScoredForm({
     setSaveFailed(false);
   }
 
-  const hasResponse = Object.values(responses).some((value) =>
-    Array.isArray(value)
-      ? value.some((entry) => entry.trim())
-      : value.trim(),
-  );
+  const hasResponse = anyResponse(responses);
   const resultByItem = new Map(
     score?.results.map((result) => [result.itemId, result]) ?? [],
   );

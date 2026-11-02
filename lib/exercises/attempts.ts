@@ -10,6 +10,21 @@ import {
 
 export type AttemptIdentity = { id: string; createdAt: string };
 
+/** The per-item responses a saved attempt carries, keyed by item ID. */
+export function savedResponses(
+  attempt: ExerciseAttempt | null | undefined,
+): ExerciseResponseMap {
+  return Object.fromEntries(
+    (attempt?.responses ?? []).map((entry) => [entry.itemId, entry.value]),
+  );
+}
+
+export function hasResponse(responses: ExerciseResponseMap) {
+  return Object.values(responses).some((value) =>
+    Array.isArray(value) ? value.some((entry) => entry.trim()) : value.trim(),
+  );
+}
+
 /** Shared attempt shape: drafts stay ungraded; submissions carry their proof. */
 function attemptPayload(
   exerciseId: string,
