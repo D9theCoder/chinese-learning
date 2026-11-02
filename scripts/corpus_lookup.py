@@ -128,7 +128,7 @@ def get_exercise(exercise_id: str) -> Optional[Dict[str, Any]]:
     if not lesson:
         return None
     for section in lesson.get("sections", []):
-        if section.get("type") == "exercise":
+        if section.get("type") in ("exercise", "phonetics"):
             for ex in section.get("content", {}).get("exercises", []):
                 if ex.get("id") == exercise_id:
                     return {

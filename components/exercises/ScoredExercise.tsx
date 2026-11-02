@@ -357,6 +357,7 @@ function ScoredForm({
 
   async function submit() {
     if (!score) return;
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -368,7 +369,6 @@ function ScoredForm({
         ),
       );
       markSubmitted();
-      draft.cancel();
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`,

@@ -83,6 +83,9 @@ function SelfRatedForm({
 
   async function save() {
     if (!rating) return;
+    // Cancel the pending draft first: it would otherwise land after the
+    // completed attempt and overwrite it with an ungraded record.
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -93,7 +96,6 @@ function SelfRatedForm({
         ),
       );
       markSubmitted();
-      draft.cancel();
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated practice. No automatic correctness score was applied.",

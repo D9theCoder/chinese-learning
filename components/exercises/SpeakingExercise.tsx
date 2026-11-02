@@ -183,6 +183,7 @@ function SpeakingForm({
 
   async function saveScored() {
     if (!score) return;
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -194,7 +195,6 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      draft.cancel();
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`,
@@ -209,6 +209,7 @@ function SpeakingForm({
 
   async function saveSelfRated() {
     if (!rating) return;
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -219,7 +220,6 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      draft.cancel();
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated speaking practice. No automatic correctness score was applied.",
