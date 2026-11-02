@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -13,7 +14,7 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPicker } from "./CharacterPicker";
 import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { readReturnPath, returnLabel } from "@/lib/navigation/return-context";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWritingProgress } from "@/lib/progress/writing";
@@ -40,7 +41,24 @@ function subscribeToLocation(notify: () => void) {
 function currentReturnPath() {
   return readReturnPath(new URLSearchParams(window.location.search));
 }
+/** The query this page last wrote itself when the learner chose a character. */
+let ownQuery: string | null = null;
+/**
+ * The practice view reads its character and source from the URL once, so a
+ * client navigation to another writing URL starts a fresh view. The page's
+ * own URL updates, made as the learner picks characters, keep the view.
+ */
 export function WritingPage() {
+  const query = useSearchParams().toString();
+  const [view, setView] = useState({ query, generation: 0 });
+  if (view.query !== query)
+    setView({
+      query,
+      generation: query === ownQuery ? view.generation : view.generation + 1,
+    });
+  return <WritingPractice key={view.generation} />;
+}
+function WritingPractice() {
   const router = useRouter();
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
@@ -179,11 +197,9 @@ export function WritingPage() {
   );
   function choose(choice: Selection) {
     setSelected(choice);
-    window.history.replaceState(
-      null,
-      "",
-      writingHref(choice.character, { sourceId: choice.sourceItemId, returnTo: returnTo ?? undefined }),
-    );
+    const href = writingHref(choice.character, { sourceId: choice.sourceItemId, returnTo: returnTo ?? undefined });
+    ownQuery = new URL(href, window.location.origin).searchParams.toString();
+    window.history.replaceState(null, "", href);
   }
   return (
     <DevicePronunciationProvider scope={`writing:${selected?.character ?? ""}:${selected?.sourceItemId ?? ""}`}>
@@ -256,7 +272,7 @@ export function WritingPage() {
         />
       ) : (
         <Button asChild>
-          <a href="/lessons">Choose a lesson</a>
+          <Link href="/lessons">Choose a lesson</Link>
         </Button>
       )}
     </div>

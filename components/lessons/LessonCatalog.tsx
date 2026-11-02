@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
@@ -61,7 +62,7 @@ export function LessonCatalog({
 
         return (
           <div className="lesson-catalog-entry" key={lesson.id}>
-          <a
+          <Link
             className="lesson-row"
             href={`/lessons/${lesson.lesson_number}`}
           >
@@ -107,7 +108,7 @@ export function LessonCatalog({
               ) : null}
             </div>
             <Icon name="arrow" />
-          </a>
+          </Link>
           {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
           </div>
         );

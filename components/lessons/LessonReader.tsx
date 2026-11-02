@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -517,7 +518,7 @@ function LessonReaderContent({
         >
           <header className="reader-header">
             <Button asChild variant="link">
-              <a href="/lessons"><Icon name="back" />Back to lessons</a>
+              <Link href="/lessons"><Icon name="back" />Back to lessons</Link>
             </Button>
             <div className="reader-title-group">
               <div className="pronunciation-heading">

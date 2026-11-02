@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -20,7 +21,7 @@ export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
       <strong>Keep a copy of your study records</strong>
       {description}
       <div className="study-inline-actions">
-        <Button asChild variant="secondary"><a href="/settings#backups">Export a backup</a></Button>
+        <Button asChild variant="secondary"><Link href="/settings#backups">Export a backup</Link></Button>
         <Button variant="ghost" disabled={busy} onClick={async () => {
           setBusy(true);
           try { await dismissBackupReminder(); setError(""); }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getRepository } from "@/lib/corpus/repository.server";
@@ -28,7 +29,7 @@ export default async function AppendixPage({
   return (
     <article className="reader">
       <Button asChild variant="link">
-        <a href="/lessons"><Icon name="back" />Back to lessons</a>
+        <Link href="/lessons"><Icon name="back" />Back to lessons</Link>
       </Button>
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>
       <p>{appendix.title.en}</p>

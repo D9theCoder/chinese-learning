@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +18,7 @@ export default async function LessonsPage() {
         <h2>Language points</h2>
       </div>
       {repository.book.appendices.map((appendix) => (
-        <a
+        <Link
           key={appendix.id}
           className="lesson-row"
           href={`/appendices/${appendix.id}`}
@@ -29,7 +30,7 @@ export default async function LessonsPage() {
               The source includes the beginning of this summary.
             </p>
           </div>
-        </a>
+        </Link>
       ))}
     </>
   );

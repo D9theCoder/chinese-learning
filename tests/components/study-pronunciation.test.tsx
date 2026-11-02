@@ -8,7 +8,10 @@ import { WritingPage } from "@/components/writing/WritingPage";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import { db } from "@/lib/storage/db.client";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ back: vi.fn(), replace: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ back: vi.fn(), replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
 vi.mock("next/dynamic", () => ({ default: () => () => <div>Writing canvas fixture</div> }));
 
 const local = { lang: "zh-CN", localService: true } as SpeechSynthesisVoice;
