@@ -1,36 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExerciseDefinition } from "@/lib/exercises/types";
 import { draftAttempt, selfRatedAttempt } from "@/lib/exercises/attempts";
+import { SelfRatingSelect } from "./SelfRatingSelect";
 import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
-
-const RATINGS: readonly SelfRating[] = ["not_yet", "almost", "confident"];
-function isRating(value: string): value is SelfRating {
-  return value === "not_yet" || value === "almost" || value === "confident";
-}
-const RATING_LABELS: Record<SelfRating, string> = {
-  not_yet: "Not yet — needs more practice",
-  almost: "Almost there",
-  confident: "Confident",
-};
-/** Radix rejects empty item values; a blank rating stays unselected. */
-const UNSELECTED_RATING = "__unselected__";
 
 export function SelfRatedExercise({
   definition,
@@ -71,38 +54,38 @@ function SelfRatedForm({
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const answerRef = useRef(answer);
-  const timer = useRef<number | undefined>(undefined);
   const itemId = definition.items[0]?.id ?? "response";
-
-  // A pending draft write must not outlive the component, and must not fire
-  // after the attempt has been submitted.
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const draft = useDraftSaver(() => {
+    // A submitted attempt is immutable; only an open draft is saved.
+    if (identity.current.submitted) return;
+    const value = answerRef.current;
+    void db.exerciseAttempts
+      .put(
+        draftAttempt(definition.id, identity.current, value ? { [itemId]: value } : {}),
+      )
+      .catch(() => {});
+  });
 
   function change(value: string) {
     if (identity.current.submitted) startDraft();
     answerRef.current = value;
     setAnswer(value);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      if (identity.current.submitted) return;
-      void db.exerciseAttempts
-        .put(
-          draftAttempt(
-            definition.id,
-            identity.current,
-            value ? { [itemId]: value } : {},
-          ),
-        )
-        .catch(() => {});
-    }, 300);
+    draft.schedule();
+  }
+
+  function changeRating(value: SelfRating | "") {
+    // Re-rating after a save records a new attempt instead of rewriting it.
+    if (identity.current.submitted) startDraft();
+    setRating(value);
+    setMessage("");
   }
 
   async function save() {
     if (!rating) return;
     // Cancel the pending draft first: it would otherwise land after the
     // completed attempt and overwrite it with an ungraded record.
-    window.clearTimeout(timer.current);
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -142,58 +125,17 @@ function SelfRatedForm({
           placeholder="Write your response here"
           aria-describedby={`${fieldId}-help`}
           onChange={(event) => change(event.target.value)}
-          onBlur={() => {
-            window.clearTimeout(timer.current);
-            if (identity.current.submitted) return;
-            void db.exerciseAttempts
-                .put(
-                  draftAttempt(
-                    definition.id,
-                    identity.current,
-                    answerRef.current ? { [itemId]: answerRef.current } : {},
-                  ),
-                )
-                .catch(() => {});
-          }}
+          onBlur={draft.flush}
         />
       </Field>
 
-      <Field
+      <SelfRatingSelect
+        id={`${fieldId}-rating`}
         label="How did it go?"
-        htmlFor={`${fieldId}-rating`}
-        helpId={`${fieldId}-rating-help`}
         help="Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
-      >
-        <Select
-          value={rating || UNSELECTED_RATING}
-          onValueChange={(next) =>
-            setRating(
-              next === UNSELECTED_RATING
-                ? ""
-                : isRating(next)
-                  ? next
-                  : "",
-            )
-          }
-        >
-          <SelectTrigger
-            id={`${fieldId}-rating`}
-            aria-describedby={`${fieldId}-rating-help`}
-          >
-            <SelectValue placeholder="Choose a self-rating" />
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            <SelectItem value={UNSELECTED_RATING}>
-              Choose a self-rating
-            </SelectItem>
-            {RATINGS.map((value) => (
-              <SelectItem key={value} value={value}>
-                {RATING_LABELS[value]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
+        value={rating}
+        onChange={changeRating}
+      />
 
       <div className="exercise-actions">
         <Button

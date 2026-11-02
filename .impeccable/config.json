@@ -1,3 +1,18 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "components/quiz/quiz.css"
+        ],
+        "createdAt": "2026-11-02T23:39:17.229Z",
+        "reason": "agent triage: .quiz-blank underline is the fill-in-the-blank answer line; its bottom corners are square (radius 5px 5px 0 0), so the border does not meet a rounded edge"
+      }
+    ]
+  }
 }

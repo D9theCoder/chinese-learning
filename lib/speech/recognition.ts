@@ -83,13 +83,25 @@ export type RecognitionDeps = {
 
 const DEFAULT_INSTALL_TIMEOUT_MS = 120_000;
 
-const CHECKING: RecognitionState = {
-  status: "checking",
-  message: "Checking on-device Mandarin speech recognition…",
-  transcript: "",
-  canInstall: false,
-  canCheck: false,
-};
+/** A state with no transcript; most states offer a recheck but no install. */
+function snapshot(
+  status: RecognitionStatus,
+  message: string,
+  { canInstall = false, canCheck = true } = {},
+): RecognitionState {
+  return { status, message, transcript: "", canInstall, canCheck };
+}
+
+const CHECKING = snapshot(
+  "checking",
+  "Checking on-device Mandarin speech recognition…",
+  { canCheck: false },
+);
+const NO_ENGINE =
+  "On-device speech recognition is not available in this browser. Record yourself and self-rate instead.";
+const CLOUD_ONLY =
+  "This browser only offers cloud speech recognition, which this app does not use. Record yourself and self-rate instead.";
+const START_FAILED = "Speech recognition could not start. Self-rate or try again.";
 
 function resolveConstructor(): RecognitionConstructor | null {
   const scope: unknown = globalThis;
@@ -146,32 +158,14 @@ export function createSpeechRecognition(
     0,
     deps.installTimeoutMs ?? DEFAULT_INSTALL_TIMEOUT_MS,
   );
-  let state: RecognitionState = ctor
-    ? typeof ctor.available === "function"
-      ? {
-          status: "idle",
-          message:
-            "On-device recognition is optional. Check support before using it; checking neither records nor sends audio.",
-          transcript: "",
-          canInstall: false,
-          canCheck: true,
-        }
-      : {
-          status: "unsupported",
-          message:
-            "This browser only offers cloud speech recognition, which this app does not use. Record yourself and self-rate instead.",
-          transcript: "",
-          canInstall: false,
-          canCheck: true,
-        }
-    : {
-        status: "unsupported",
-        message:
-          "On-device speech recognition is not available in this browser. Record yourself and self-rate instead.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      };
+  const unsupported = snapshot("unsupported", ctor ? CLOUD_ONLY : NO_ENGINE);
+  let state: RecognitionState =
+    typeof ctor?.available === "function"
+      ? snapshot(
+          "idle",
+          "On-device recognition is optional. Check support before using it; checking neither records nor sends audio.",
+        )
+      : unsupported;
   let instance: BrowserRecognition | null = null;
   let generation = 0;
   let disposed = false;
@@ -198,26 +192,8 @@ export function createSpeechRecognition(
   async function check() {
     if (disposed) return;
     const token = ++generation;
-    if (!ctor) {
-      update({
-        status: "unsupported",
-        message:
-          "On-device speech recognition is not available in this browser. Record yourself and self-rate instead.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
-      return;
-    }
-    if (typeof ctor.available !== "function") {
-      update({
-        status: "unsupported",
-        message:
-          "This browser only offers cloud speech recognition, which this app does not use. Record yourself and self-rate instead.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+    if (!ctor || typeof ctor.available !== "function") {
+      update(unsupported);
       return;
     }
     // An active engine owns the state; probing mid-listen would strand it.
@@ -230,56 +206,40 @@ export function createSpeechRecognition(
       });
       if (token !== generation || disposed) return;
       if (availability === "available") {
-        update({
-          status: "ready",
-          message: "On-device recognition is ready. Audio stays on this device.",
-          transcript: "",
-          canInstall: false,
-          canCheck: false,
-        });
+        update(snapshot(
+          "ready",
+          "On-device recognition is ready. Audio stays on this device.",
+          { canCheck: false },
+        ));
       } else if (availability === "downloading") {
-        update({
-          status: "downloading",
-          message:
-            "Your browser is downloading the on-device Mandarin language pack. This can take a while; check again when it has finished.",
-          transcript: "",
-          canInstall: false,
-          canCheck: true,
-        });
+        update(snapshot(
+          "downloading",
+          "Your browser is downloading the on-device Mandarin language pack. This can take a while; check again when it has finished.",
+        ));
       } else if (availability === "downloadable") {
         const canInstall =
           typeof ctor.install === "function" && installAttempt === null;
-        update({
-          status: "language_pack_missing",
-          message: canInstall
+        update(snapshot(
+          "language_pack_missing",
+          canInstall
             ? "The on-device Mandarin language pack is not installed yet. Install it once in this browser to use recognition."
             : installAttempt
               ? "The browser is still working on the language pack installation. Check again in a moment."
               : "The on-device Mandarin language pack is not installed, and this browser cannot install it from this page. Update your browser and check again.",
-          transcript: "",
-          canInstall,
-          canCheck: true,
-        });
+          { canInstall },
+        ));
       } else {
-        update({
-          status: "unsupported",
-          message:
-            "This device does not offer on-device Mandarin recognition. Record yourself and self-rate instead.",
-          transcript: "",
-          canInstall: false,
-          canCheck: true,
-        });
+        update(snapshot(
+          "unsupported",
+          "This device does not offer on-device Mandarin recognition. Record yourself and self-rate instead.",
+        ));
       }
     } catch {
       if (token !== generation || disposed) return;
-      update({
-        status: "error",
-        message:
-          "The on-device recognition check failed. Try again later or self-rate instead.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+      update(snapshot(
+        "error",
+        "The on-device recognition check failed. Try again later or self-rate instead.",
+      ));
     }
   }
 
@@ -290,27 +250,19 @@ export function createSpeechRecognition(
     // Return the in-flight operation instead of starting a second download.
     if (installAttempt) return installAttempt;
     const token = ++generation;
-    update({
-      status: "installing",
-      message:
-        "Installing the on-device Mandarin language pack… This can take a while; you can keep practicing.",
-      transcript: "",
-      canInstall: false,
-      canCheck: true,
-    });
+    update(snapshot(
+      "installing",
+      "Installing the on-device Mandarin language pack… This can take a while; you can keep practicing.",
+    ));
     const stallTimer = setTimeout(() => {
       if (token !== generation || disposed || installAttempt === null) return;
       // The browser gives no progress or cancellation. Expose an honest
       // "still working" state and let check() recover when it finishes; the
       // original installation is left running rather than duplicated.
-      update({
-        status: "downloading",
-        message:
-          "The browser has not finished installing the language pack. The installation may still be running and cannot be cancelled from this page; check again when it finishes.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+      update(snapshot(
+        "downloading",
+        "The browser has not finished installing the language pack. The installation may still be running and cannot be cancelled from this page; check again when it finishes.",
+      ));
     }, installTimeoutMs);
     cancelStall = () => clearTimeout(stallTimer);
     let settleAttempt!: () => void;
@@ -321,6 +273,15 @@ export function createSpeechRecognition(
     // must not be overwritten by a later assignment to a settled promise.
     installAttempt = attempt;
     settleInstall = settleAttempt;
+    const finish = () => {
+      cancelStall?.();
+      cancelStall = null;
+      installAttempt = null;
+      settleInstall = null;
+      settleAttempt();
+    };
+    const failed = (message: string) =>
+      snapshot("error", message, { canInstall: true });
     let pending: Promise<boolean>;
     try {
       // Keep the constructor as the receiver; some implementations use `this`.
@@ -328,53 +289,27 @@ export function createSpeechRecognition(
         installPack.call(ctor, { langs: [lang], processLocally: true }),
       );
     } catch (error) {
-      cancelStall?.();
-      cancelStall = null;
-      installAttempt = null;
-      settleInstall = null;
-      update({
-        status: "error",
-        message: installError(error),
-        transcript: "",
-        canInstall: true,
-        canCheck: true,
-      });
-      settleAttempt();
+      // Settling resolves awaiting callers on a later microtask, after this update.
+      finish();
+      update(failed(installError(error)));
       return attempt;
     }
     pending
       .then((result) => {
         if (disposed || token !== generation) return;
         if (result !== true) {
-          update({
-            status: "error",
-            message:
-              "The browser reported that the language pack was not installed. Check available storage and your connection, then try again.",
-            transcript: "",
-            canInstall: true,
-            canCheck: true,
-          });
+          update(failed(
+            "The browser reported that the language pack was not installed. Check available storage and your connection, then try again.",
+          ));
           return;
         }
         return check();
       }, (error: unknown) => {
         if (disposed || token !== generation) return;
-        update({
-          status: "error",
-          message: installError(error),
-          transcript: "",
-          canInstall: true,
-          canCheck: true,
-        });
+        update(failed(installError(error)));
       })
       .catch(() => {})
-      .finally(() => {
-        cancelStall?.();
-        cancelStall = null;
-        installAttempt = null;
-        settleInstall = null;
-        settleAttempt();
-      });
+      .finally(finish);
     return attempt;
   }
 
@@ -391,13 +326,7 @@ export function createSpeechRecognition(
     try {
       capture = new ctor();
     } catch {
-      update({
-        status: "error",
-        message: "Speech recognition could not start. Self-rate or try again.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+      update(snapshot("error", START_FAILED));
       return;
     }
     capture.lang = lang;
@@ -407,13 +336,9 @@ export function createSpeechRecognition(
     capture.processLocally = true;
     capture.onstart = () => {
       if (instance !== capture) return;
-      update({
-        status: "recording",
-        message: "Listening… speak the expected sentence.",
-        transcript: "",
-        canInstall: false,
+      update(snapshot("recording", "Listening… speak the expected sentence.", {
         canCheck: false,
-      });
+      }));
     };
     capture.onresult = (event) => {
       if (instance !== capture) return;
@@ -437,38 +362,22 @@ export function createSpeechRecognition(
       if (instance !== capture) return;
       const message = recognitionError(event.error);
       if (!message) return;
-      update({
-        status: "error",
-        message,
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+      update(snapshot("error", message));
     };
     capture.onend = () => {
       if (instance !== capture) return;
       instance = null;
       if (state.status === "recording")
-        update({
-          status: "ready",
-          message: "No speech was recognized. Try again.",
-          transcript: "",
-          canInstall: false,
+        update(snapshot("ready", "No speech was recognized. Try again.", {
           canCheck: false,
-        });
+        }));
     };
     instance = capture;
     try {
       capture.start();
     } catch {
       release();
-      update({
-        status: "error",
-        message: "Speech recognition could not start. Self-rate or try again.",
-        transcript: "",
-        canInstall: false,
-        canCheck: true,
-      });
+      update(snapshot("error", START_FAILED));
     }
   }
 

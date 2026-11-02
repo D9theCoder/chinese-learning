@@ -2,6 +2,7 @@
 
 import Dexie, { type EntityTable } from "dexie";
 import type { Card, ReviewLog } from "ts-fsrs";
+import type { QuizGameState } from "@/lib/quiz/game";
 
 export type LessonProgress = {
   lessonId: string;
@@ -109,6 +110,27 @@ export type ReviewSession = {
   kind: "all" | "recognition" | "writing";
   updatedAt: string;
 };
+export type QuizResult = {
+  id: string;
+  mode: "flashcards" | "fill" | "choice";
+  chapters: number[];
+  length: number;
+  lives: number;
+  score: number;
+  correct: number;
+  answered: number;
+  bestStreak: number;
+  outcome: "cleared" | "out";
+  /** Canonical vocabulary IDs behind missed questions. */
+  missedWordIds: string[];
+  finishedAt: string;
+};
+/** The one quiz in progress; its state shape lives in lib/quiz/game.ts. */
+export type QuizSession = {
+  id: "current";
+  state: QuizGameState;
+  updatedAt: string;
+};
 export type DeviceState = {
   id: "backup";
   lastExportAt?: string;
@@ -127,6 +149,8 @@ export class LearningDatabase extends Dexie {
   collectionPractice!: EntityTable<CollectionPractice, "id">;
   reviewSessions!: EntityTable<ReviewSession, "id">;
   deviceState!: EntityTable<DeviceState, "id">;
+  quizResults!: EntityTable<QuizResult, "id">;
+  quizSessions!: EntityTable<QuizSession, "id">;
 
   constructor(name = "chinese-learning-v1") {
     super(name);
@@ -173,6 +197,19 @@ export class LearningDatabase extends Dexie {
     // index rewrite is needed: existing ungraded attempts keep their shape.
     this.version(6).stores({
       exerciseAttempts: "&id,exerciseId,createdAt",
+    });
+    // Version 7 indexes change timestamps so the backup reminder counts recent
+    // records without reading whole tables. Index-only: no rows are rewritten.
+    this.version(7).stores({
+      exerciseAttempts: "&id,exerciseId,createdAt,updatedAt",
+      reviewCards: "&id,sourceItemId,due,kind,updatedAt",
+      studyMarks: "&id,updatedAt",
+    });
+    // Version 8 adds quiz history and the resumable quiz run. Existing stores
+    // are untouched.
+    this.version(8).stores({
+      quizResults: "&id,finishedAt",
+      quizSessions: "&id",
     });
   }
 }

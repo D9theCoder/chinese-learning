@@ -38,6 +38,23 @@ colors:
   writing-outline: "#d2d4d2"
   writing-highlight: "#397e66"
   sheet-overlay: "#092e3670"
+  dialogue-border: "#dfe1df"
+  table-head: "#ebeceb"
+  skeleton: "#d8d9d7"
+  brand-border: "#84aba9"
+  header-muted: "#d2e5df"
+  quiz-night-deep: "#0c3034"
+  quiz-on-night: "#eef6f3"
+  quiz-on-night-muted: "#a9c6c1"
+  quiz-cinnabar: "#c8423b"
+  quiz-cinnabar-deep: "#8f2a27"
+  quiz-gold: "#e3b54f"
+  quiz-gold-deep: "#b4872a"
+  quiz-glow: "#ffd27a"
+  quiz-paper: "#fbfaf5"
+  quiz-correct-border: "#3f8a6f"
+  quiz-wrong-bg: "#fbe5e1"
+  quiz-wrong-text: "#7d211d"
 typography:
   headline:
     fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
@@ -85,6 +102,7 @@ rounded:
   surface: "14px"
   sheet-desktop: "16px"
   sheet-mobile: "18px"
+  quiz-stage: "18px"
 spacing:
   "4": "4px"
   "6": "6px"
@@ -164,6 +182,35 @@ components:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.writing}"
     width: "100%"
+  quiz-stage:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.quiz-on-night}"
+    rounded: "{rounded.quiz-stage}"
+    padding: "22px 28px 28px"
+  quiz-card:
+    backgroundColor: "{colors.quiz-paper}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.surface}"
+    padding: "22px 20px 24px"
+  quiz-primary:
+    backgroundColor: "{colors.quiz-gold}"
+    textColor: "{colors.quiz-night-deep}"
+    rounded: "{rounded.control}"
+    height: "52px"
+  quiz-primary-hover:
+    backgroundColor: "{colors.quiz-glow}"
+  quiz-choice:
+    backgroundColor: "{colors.quiz-paper}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.control}"
+    padding: "10px 14px 10px 10px"
+    height: "58px"
+  quiz-choice-correct:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.primary}"
+  quiz-choice-wrong:
+    backgroundColor: "{colors.quiz-wrong-bg}"
+    textColor: "{colors.quiz-wrong-text}"
 ---
 
 # Design System: Chinese learning
@@ -215,6 +262,8 @@ The palette combines quiet neutral greys with a deep teal anchor. The frontmatte
 - **Success Green** (`success-background` / `success-text`): completed study states and success confirmations.
 - **Warning Gold** (`warning-background` / `warning-text`): partial material, practiced-but-not-mastered states, and availability warnings.
 - **Error Red** (`destructive`, `danger-background`, `error-text`): errors, failures, and flagged items.
+
+**Surface details.** `dialogue-border` separates dialogue lines, `table-head` shades source-table headings, `skeleton` fills loading placeholders, and `brand-border` and `header-muted` outline the monogram and quiet the teal header's secondary text.
 
 **Control boundaries.** `control-border` meets (3:1) against white surfaces and the study ground and is reserved for boundaries that must stay perceivable: text inputs, textareas, selects, checkboxes, outlined buttons, and the character-picker search group. Row boundaries, table cells, and other separators stay on the quieter `border`. Focus blue identifies keyboard focus. The warning, error, writing-guide, writing-outline, writing-highlight, selected-chip border, and translucent sheet-overlay tokens retain their specialized source roles. Scrollbars use a neutral `scrollbar-thumb` so page chrome does not compete with study content.
 
@@ -395,6 +444,12 @@ an explicit owner requirement following the Review and Settings glyph critique.
 | `close` | `X` |
 | `search` | `Search` |
 | `check` | `Check` |
+| `back` | `ArrowLeft` |
+| `filters` | `SlidersHorizontal` |
+| `previous` | `ChevronLeft` |
+| `next` | `ChevronRight` |
+| `express` | `Zap` |
+| `quiz` | `Gamepad2` |
 
 Use 22px navigation icons, a shared 2px stroke width, inherited control colors,
 and centered alignment. Express any purposeful size changes through shared
@@ -612,6 +667,45 @@ token frontmatter. The component-preview sidecar is an illustrative frame.
 [Express acceptance](docs/kanban/completed/express-acceptance.md) records implementation evidence
 and device-pronunciation limits.
 
+### Quiz extension
+
+Requested by the owner on 2026-11-03 as an explicitly gamified, opt-in surface.
+`/quiz` keeps the study ground, white surfaces and mint selection for setup:
+game tiles, chapter toggles, segmented length and lantern choices, a teal start
+panel with a gold primary action, and recent runs. `/quiz/play` moves onto a
+deep-teal **night stage** (`primary` with a faint lantern glow from above)
+where paper-white cards (`quiz-paper`) carry the question. The stage adds a
+small game palette, declared only on `.quiz-setup` and `.quiz-stage`: cinnabar
+lanterns (`quiz-cinnabar`), gold score and actions (`quiz-gold`), warm glow
+(`quiz-glow`, also the stage's focus outline), and light text on teal
+(`quiz-on-night`, `quiz-on-night-muted`). Correct answers use mint with
+`quiz-correct-border`; misses use `quiz-wrong-bg` with a cinnabar border.
+These tokens never leave the quiz. On phones the stage bleeds to the content
+edges; from (760px) it becomes a centered (720px) panel with `quiz-stage`
+corners. Choice buttons stack on phones and pair into two columns for Chinese
+answers, and for English answers from (760px).
+
+Quiz motion is the system's one expressive exception. Points, lanterns, the
+seal, and the fuse use their own durations (roughly 360ms–1.1s for responses,
+2–4s for ambient sway and flicker) and a spring easing
+`cubic-bezier(0.34, 1.56, 0.64, 1)` for drops and correct picks. The shield's
+mint glow and the reward pulse's expanding gold ring are the only shadow-like
+effects; they are light, not elevation.
+
+Health is a row of paper lanterns that sway, flicker, snuff out with a smoke
+wisp on a miss, and relight on a five-answer streak. A cinnabar 好 seal stamps
+the card on a correct answer; a firecracker fuse burns down the 10-second speed
+bonus; a combo flame grows from ember to blaze at ×2 and ×3. Finish scenes show
+lanterns rising through fireworks or the last lantern going out. These authored
+SVGs are illustrations, not interface icons: controls (quit, power-ups, rating,
+navigation) keep Lucide icons, and every state is also stated in text and
+announced politely. Reduced motion stops all quiz animation; the flash-card
+back face appears without the 3D turn and the finish scene stays static.
+
+Quiz entry points are a secondary desktop rail link and a Home utility button;
+the five-slot phone navigation is unchanged. The quiz never marks study,
+enrolls review cards, or changes handwriting status.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -632,5 +726,6 @@ and device-pronunciation limits.
 - **Don't** replace the source-backed study task with a gamified metric grid.
 - **Don't** add decorative shadows to the documented flat surface system.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
-- **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths.
+- **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
+- **Don't** use the quiz game palette or spring motion outside `/quiz`.
 - **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.

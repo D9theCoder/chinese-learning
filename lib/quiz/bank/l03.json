@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "lesson_number": 3,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l03-mc-01",
+      "vocab_ids": ["dc2-ec1-l03-v001", "dc2-ec1-l03-v006"],
+      "kind": "context",
+      "prompt": "You want to ask someone politely what their name is. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["请问，你叫什么名字？", "我叫什么名字？", "你叫很名字？", "名字什么你叫？"],
+      "answer": 0,
+      "explanation": "请问 politely opens the question, and 你叫什么名字？ asks the other person's name."
+    },
+    {
+      "id": "quiz-l03-mc-02",
+      "vocab_ids": ["dc2-ec1-l03-v004"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does the word 叫 mean?",
+      "prompt_zh": "我叫林娜。",
+      "choice_lang": "en",
+      "choices": ["know", "be surnamed", "call, name", "ask"],
+      "answer": 2,
+      "explanation": "叫 means to call or to be named, so 我叫林娜 means my name is Linna."
+    },
+    {
+      "id": "quiz-l03-mc-03",
+      "vocab_ids": ["dc2-ec1-l03-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does the word 姓 mean?",
+      "prompt_zh": "我姓李。",
+      "choice_lang": "en",
+      "choices": ["be called", "very", "please", "be surnamed"],
+      "answer": 3,
+      "explanation": "姓 is used for a family name, so 我姓李 means my surname is Li."
+    },
+    {
+      "id": "quiz-l03-mc-04",
+      "vocab_ids": ["dc2-ec1-l03-v004", "dc2-ec1-l03-v006"],
+      "kind": "response",
+      "prompt": "Someone says this to you. What is the most natural reply to 你呢？",
+      "prompt_zh": "我叫林娜。你呢？",
+      "choice_lang": "zh",
+      "choices": ["你叫马丁。", "我叫马丁。", "认识你，我很高兴。", "什么名字？"],
+      "answer": 1,
+      "explanation": "你呢？ asks about you, so the reply gives your own name with 我叫."
+    },
+    {
+      "id": "quiz-l03-mc-05",
+      "vocab_ids": ["dc2-ec1-l03-v008"],
+      "kind": "response",
+      "prompt": "Someone says this to you. What is the most natural reply?",
+      "prompt_zh": "认识你很高兴。",
+      "choice_lang": "zh",
+      "choices": ["老师好！", "我姓李。", "认识你我也很高兴。", "你叫什么名字？"],
+      "answer": 2,
+      "explanation": "When someone says they are glad to meet you, you can say you are glad too with 也."
+    },
+    {
+      "id": "quiz-l03-mc-06",
+      "vocab_ids": ["dc2-ec1-l03-v005", "dc2-ec1-l03-v004"],
+      "kind": "grammar",
+      "prompt": "Which sentence is the correct way to ask 'What is your name?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你叫名字什么？", "你叫什么名字？", "什么你叫名字？", "你什么叫名字？"],
+      "answer": 1,
+      "explanation": "什么 goes before 名字 in this question, so 你叫什么名字？ is correct."
+    },
+    {
+      "id": "quiz-l03-mc-07",
+      "vocab_ids": ["dc2-ec1-l03-v011", "dc2-ec1-l03-v009", "dc2-ec1-l03-v010"],
+      "kind": "grammar",
+      "prompt": "Which word order is correct for 'I am also very happy'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我很也高兴。", "也我很高兴。", "我也很高兴。", "我高兴很也。"],
+      "answer": 2,
+      "explanation": "也 (also) comes before 很 and the adjective, so 我也很高兴。 means I am also very happy."
+    },
+    {
+      "id": "quiz-l03-mc-08",
+      "vocab_ids": ["dc2-ec1-l03-v010", "dc2-ec1-l03-v008"],
+      "kind": "context",
+      "prompt": "You want to say 'Nice to meet you' to a new classmate. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我叫九。", "认识你很高兴。", "我姓六。", "你很六。"],
+      "answer": 1,
+      "explanation": "认识你很高兴。 is the friendly way to say it is nice to meet someone."
+    },
+    {
+      "id": "quiz-l03-mc-09",
+      "vocab_ids": ["dc2-ec1-l03-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "In this polite question to a teacher, what does 贵姓 mean?",
+      "prompt_zh": "老师，您贵姓？",
+      "choice_lang": "en",
+      "choices": ["your honourable surname", "your name", "teacher", "very glad"],
+      "answer": 0,
+      "explanation": "贵姓 is the polite way to ask for someone's surname."
+    },
+    {
+      "id": "quiz-l03-mc-10",
+      "vocab_ids": ["dc2-ec1-l03-v016"],
+      "kind": "context",
+      "prompt": "You want to say the number six in Chinese. Which word do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["七", "也", "六", "九"],
+      "answer": 2,
+      "explanation": "六 is the Chinese word for the number six."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l03-fb-01",
+      "vocab_id": "dc2-ec1-l03-v001",
+      "sentence": "你好！___，你叫什么名字？",
+      "answer": "请问",
+      "distractors": ["认识", "很", "姓"],
+      "translation": "Hello! Excuse me, what is your name?",
+      "source_sentence_id": "dc2-ec1-l03-t001"
+    },
+    {
+      "id": "quiz-l03-fb-02",
+      "vocab_id": "dc2-ec1-l03-v004",
+      "sentence": "我___林娜。你呢？",
+      "answer": "叫",
+      "distractors": ["很", "七", "九"],
+      "translation": "My name is Linna. And you?",
+      "source_sentence_id": "dc2-ec1-l03-t002"
+    },
+    {
+      "id": "quiz-l03-fb-03",
+      "vocab_id": "dc2-ec1-l03-v007",
+      "sentence": "我___李。",
+      "answer": "姓",
+      "distractors": ["很", "七", "九"],
+      "translation": "My surname is Li.",
+      "source_sentence_id": "dc2-ec1-l03-t006"
+    },
+    {
+      "id": "quiz-l03-fb-04",
+      "vocab_id": "dc2-ec1-l03-v009",
+      "sentence": "我___高兴。",
+      "answer": "很",
+      "distractors": ["七", "九", "六"],
+      "translation": "I am very happy.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-05",
+      "vocab_id": "dc2-ec1-l03-v011",
+      "sentence": "认识你我___很高兴。",
+      "answer": "也",
+      "distractors": ["七", "六", "九"],
+      "translation": "Nice to meet you, I am also very happy.",
+      "source_sentence_id": "dc2-ec1-l03-t004"
+    },
+    {
+      "id": "quiz-l03-fb-06",
+      "vocab_id": "dc2-ec1-l03-v010",
+      "sentence": "认识你很___。",
+      "answer": "高兴",
+      "distractors": ["叫", "姓", "名字"],
+      "translation": "Nice to meet you.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-07",
+      "vocab_id": "dc2-ec1-l03-v008",
+      "sentence": "我很高兴___你。",
+      "answer": "认识",
+      "distractors": ["姓", "九", "六"],
+      "translation": "I am glad to meet you.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-08",
+      "vocab_id": "dc2-ec1-l03-v006",
+      "sentence": "你好！你叫什么___？",
+      "answer": "名字",
+      "distractors": ["高兴", "九", "六"],
+      "translation": "Hello! What is your name?",
+      "source_sentence_id": "dc2-ec1-l03-t008"
+    },
+    {
+      "id": "quiz-l03-fb-09",
+      "vocab_id": "dc2-ec1-l03-v005",
+      "sentence": "你叫___名字？",
+      "answer": "什么",
+      "distractors": ["很", "也", "七"],
+      "translation": "What is your name?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-10",
+      "vocab_id": "dc2-ec1-l03-v013",
+      "sentence": "李___，您好！",
+      "answer": "老师",
+      "distractors": ["姓", "名字", "认识"],
+      "translation": "Hello, Teacher Li!",
+      "source_sentence_id": "dc2-ec1-l03-t007"
+    },
+    {
+      "id": "quiz-l03-fb-11",
+      "vocab_id": "dc2-ec1-l03-v014",
+      "sentence": "老师，您___？",
+      "answer": "贵姓",
+      "distractors": ["叫", "名字", "认识"],
+      "translation": "Teacher, what is your honourable surname?",
+      "source_sentence_id": "dc2-ec1-l03-t005"
+    },
+    {
+      "id": "quiz-l03-fb-12",
+      "vocab_id": "dc2-ec1-l03-v003",
+      "sentence": "我___你，你叫什么名字？",
+      "answer": "问",
+      "distractors": ["也", "七", "九"],
+      "translation": "I am asking you: what is your name?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-13",
+      "vocab_id": "dc2-ec1-l03-v002",
+      "sentence": "___问，你叫什么名字？",
+      "answer": "请",
+      "distractors": ["也", "七", "九"],
+      "translation": "Excuse me, what is your name?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-14",
+      "vocab_id": "dc2-ec1-l03-v017",
+      "sentence": "六、___、八、九。",
+      "answer": "七",
+      "distractors": ["一", "三", "十"],
+      "translation": "Six, seven, eight, nine.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-15",
+      "vocab_id": "dc2-ec1-l03-v016",
+      "sentence": "___、七、八、九。",
+      "answer": "六",
+      "distractors": ["一", "三", "十"],
+      "translation": "Six, seven, eight, nine.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-16",
+      "vocab_id": "dc2-ec1-l03-v018",
+      "sentence": "六、七、八、___。",
+      "answer": "九",
+      "distractors": ["一", "三", "五"],
+      "translation": "Six, seven, eight, nine.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l03-fb-17",
+      "vocab_id": "dc2-ec1-l03-v020",
+      "sentence": "我姓___。",
+      "answer": "王",
+      "distractors": ["很", "也", "九"],
+      "translation": "My surname is Wang.",
+      "source_sentence_id": null
+    }
+  ]
+}

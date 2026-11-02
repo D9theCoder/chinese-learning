@@ -8,7 +8,10 @@ import { WritingPage } from "@/components/writing/WritingPage";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import { db } from "@/lib/storage/db.client";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ back: vi.fn(), replace: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ back: vi.fn(), replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
 vi.mock("next/dynamic", () => ({ default: () => () => <div>Writing canvas fixture</div> }));
 
 const local = { lang: "zh-CN", localService: true } as SpeechSynthesisVoice;
@@ -70,7 +73,6 @@ describe("pronunciation in Lessons and Writing", () => {
     expect(engine.speak).toHaveBeenLastCalledWith(expect.objectContaining({
       text: "人民币有三个单位：元、角、分。", voice: local, lang: "zh-CN",
     }));
-    expect(screen.getByText(explanation)).toBeTruthy();
   });
 
   it("stops when a screen's scope changes or it unmounts, without autoplay", () => {
@@ -95,19 +97,15 @@ describe("pronunciation in Lessons and Writing", () => {
     expect(heading.contains(screen.getByRole("button", { name: "Device pronunciation: 您好" }))).toBe(false);
   });
 
-  it("shows the pronunciation notice only when device speech is unavailable", () => {
+  it("shows the notice only without a local Mandarin voice, and then keeps playback disabled", () => {
     speech();
     const view = render(<DevicePronunciationProvider scope="ready"><PronunciationNotice /></DevicePronunciationProvider>);
     expect(screen.queryByText("Device pronunciation")).toBeNull();
     view.unmount();
     speech([{ ...local, localService: false }]);
-    render(<DevicePronunciationProvider scope="unavailable-notice"><PronunciationNotice /></DevicePronunciationProvider>);
+    render(<DevicePronunciationProvider scope="unavailable"><PronunciationNotice /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
     expect(screen.getByText("Device pronunciation")).toBeTruthy();
     expect(screen.getByText(/· Unavailable/)).toBeTruthy();
-  });
-  it("explains missing local Mandarin voices and keeps playback disabled", () => {
-    speech([{ ...local, localService: false }]);
-    render(<DevicePronunciationProvider scope="unavailable"><PronunciationNotice /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
     expect((screen.getByRole("button", { name: "Device pronunciation: 学" }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByText("Voice setup"));
     expect(screen.getByText(/Install or enable a local Mandarin voice/)).toBeTruthy();

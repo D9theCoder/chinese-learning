@@ -22,7 +22,9 @@ test("search submissions avoid server navigation and never refetch the previous 
   const requests: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.pathname === "/api/corpus/search" || url.searchParams.has("_rsc")) requests.push(url.pathname + url.search);
+    // Link prefetches of navigation destinations are not search navigations.
+    const prefetch = request.headers()["next-router-prefetch"] !== undefined;
+    if (url.pathname === "/api/corpus/search" || (url.searchParams.has("_rsc") && !prefetch)) requests.push(url.pathname + url.search);
   });
   for (const term of ["study", "hello"]) {
     await page.locator("#search-query").fill(term);

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "lesson_number": 1,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l01-mc-01",
+      "vocab_ids": ["dc2-ec1-l01-v013", "dc2-ec1-l01-v002"],
+      "kind": "context",
+      "prompt": "You want to say hello to a whole group of students at once. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["您好！", "老师好！", "你们好！", "上课！"],
+      "answer": 2,
+      "explanation": "你们 is the plural of 你, so it greets several people; 您好 is polite but still singular."
+    },
+    {
+      "id": "quiz-l01-mc-02",
+      "vocab_ids": ["dc2-ec1-l01-v005"],
+      "kind": "meaning_in_context",
+      "prompt": "In this greeting, what does the word 您 mean?",
+      "prompt_zh": "您好！",
+      "choice_lang": "en",
+      "choices": ["you (polite singular)", "you (plural)", "teacher", "zero"],
+      "answer": 0,
+      "explanation": "您 is the polite word for you when speaking to one person."
+    },
+    {
+      "id": "quiz-l01-mc-03",
+      "vocab_ids": ["dc2-ec1-l01-v002", "dc2-ec1-l01-v001"],
+      "kind": "response",
+      "prompt": "Someone greets you by saying this. What is the most natural reply?",
+      "prompt_zh": "你好！",
+      "choice_lang": "zh",
+      "choices": ["八！", "零！", "五！", "你好！"],
+      "answer": 3,
+      "explanation": "A greeting such as 你好 is answered by saying 你好 back."
+    },
+    {
+      "id": "quiz-l01-mc-04",
+      "vocab_ids": ["dc2-ec1-l01-v001", "dc2-ec1-l01-v002"],
+      "kind": "grammar",
+      "prompt": "Which word order is correct for the greeting meaning hello?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["好你！", "你好！", "你你好！", "好好你！"],
+      "answer": 1,
+      "explanation": "The greeting is 你好, with 你 (you) before 好 (good)."
+    },
+    {
+      "id": "quiz-l01-mc-05",
+      "vocab_ids": ["dc2-ec1-l01-v012"],
+      "kind": "context",
+      "prompt": "You want to say the number eight in Chinese. Which word do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一", "五", "八", "零"],
+      "answer": 2,
+      "explanation": "八 is the Chinese word for the number eight."
+    },
+    {
+      "id": "quiz-l01-mc-06",
+      "vocab_ids": ["dc2-ec1-l01-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "In this polite greeting to a teacher, what does 老师 mean?",
+      "prompt_zh": "您好，老师！",
+      "choice_lang": "en",
+      "choices": ["teacher", "zero", "eight", "good"],
+      "answer": 0,
+      "explanation": "老师 is the word for teacher, and 您好 is the polite greeting used here."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l01-fb-01",
+      "vocab_id": "dc2-ec1-l01-v002",
+      "sentence": "你___！",
+      "answer": "好",
+      "distractors": ["一", "二", "五"],
+      "translation": "Hello!",
+      "source_sentence_id": "dc2-ec1-l01-t001"
+    },
+    {
+      "id": "quiz-l01-fb-02",
+      "vocab_id": "dc2-ec1-l01-v005",
+      "sentence": "___好！",
+      "answer": "您",
+      "distractors": ["林娜", "马丁", "阿明"],
+      "translation": "Hello (polite form)!",
+      "source_sentence_id": "dc2-ec1-l01-t004"
+    },
+    {
+      "id": "quiz-l01-fb-03",
+      "vocab_id": "dc2-ec1-l01-v013",
+      "sentence": "___好！",
+      "answer": "你们",
+      "distractors": ["您", "老师", "林娜"],
+      "translation": "Hello, everyone!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-04",
+      "vocab_id": "dc2-ec1-l01-v014",
+      "sentence": "您好，___！",
+      "answer": "老师",
+      "distractors": ["林娜", "马丁", "阿明"],
+      "translation": "Hello, teacher!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-05",
+      "vocab_id": "dc2-ec1-l01-v001",
+      "sentence": "___好，林娜！",
+      "answer": "你",
+      "distractors": ["老师", "你们", "马丁"],
+      "translation": "Hello, Linna!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-06",
+      "vocab_id": "dc2-ec1-l01-v008",
+      "sentence": "___、一、二。",
+      "answer": "零",
+      "distractors": ["五", "八", "一"],
+      "translation": "Zero, one, two.",
+      "source_sentence_id": null
+    }
+  ]
+}

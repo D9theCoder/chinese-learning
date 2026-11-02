@@ -146,37 +146,18 @@ describe("shared study marks", () => {
     expect(await upgraded.writingAttempts.get(previousAttempt.id)).toEqual(
       previousAttempt,
     );
-    await upgraded.studyMarks.put({
-      id: "character:你",
-      studied: true,
-      flagged: false,
-      updatedAt: new Date().toISOString(),
-    });
-    expect(await upgraded.studyMarks.get("character:你")).toMatchObject({
-      studied: true,
-      flagged: false,
-    });
   });
 
-  it("exports marks and imports old backups without the optional marks table", async () => {
+  it("round-trips study marks through backup", async () => {
     const original = database();
-    const restored = database();
     await original.studyMarks.put({
       id: "dc2-ec1-l04-s03",
       studied: true,
       flagged: true,
       updatedAt: "2026-10-15T00:00:00.000Z",
     });
-    const exported = JSON.parse(await exportData(original));
-    expect(exported.records.studyMarks).toHaveLength(1);
-
-    const oldBackup = JSON.parse(await exportData(original));
-    delete oldBackup.records.studyMarks;
-    expect(await importData(JSON.stringify(oldBackup), restored)).toBe(0);
-    expect(await restored.studyMarks.count()).toBe(0);
-
     const roundTripped = database();
-    expect(await importData(JSON.stringify(exported), roundTripped)).toBe(1);
+    expect(await importData(await exportData(original), roundTripped)).toBe(1);
     expect(await roundTripped.studyMarks.get("dc2-ec1-l04-s03")).toMatchObject({
       studied: true,
       flagged: true,

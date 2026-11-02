@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useId, useState } from "react";
 import { Bookmark, Check, Circle, CircleCheck, CircleDashed } from "lucide-react";
@@ -93,12 +94,12 @@ export function CharacterPracticeLinks({ word, sourceId, returnTo }: { word: str
   <div className="chips writing-character-links">{chars.map((character) => {
     const status = progress[character] ?? "neutral";
     return <Button asChild variant="outline" className="character-chip study-state" data-state={status} key={character}>
-      <a href={writingHref(character, { sourceId, returnTo })}
+      <Link prefetch={false} href={writingHref(character, { sourceId, returnTo })}
         aria-label={`Practice writing ${character}`} aria-describedby={`${id}-${character}-status`} title={`${character} · ${writingLabels[status]}`}>
         <span lang="zh-Hans">{character}</span>
         <span id={`${id}-${character}-status`} className="sr-only">{writingLabels[status]}</span>
         {status !== "neutral" && <Check size={14} aria-hidden="true" />}
-      </a>
+      </Link>
     </Button>;
   })}</div></>;
 }

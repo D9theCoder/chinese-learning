@@ -1,0 +1,156 @@
+import type { QuizDeck, QuizQuestion } from "./types";
+
+export const powerUps = ["split", "shield", "skip"] as const;
+export type PowerUp = (typeof powerUps)[number];
+export type Reward = PowerUp | "life";
+
+export type QuizAnswer = { questionId: string; correct: boolean };
+export type QuizFeedback = {
+  choice: number | null;
+  correct: boolean;
+  points: number;
+  shieldUsed: boolean;
+  reward: Reward | null;
+};
+export type QuizGameState = {
+  version: 1;
+  /** The quiz URL; a saved run resumes only for the same deck. */
+  key: string;
+  order: string[];
+  reserveUsed: number;
+  index: number;
+  lives: number;
+  maxLives: number;
+  score: number;
+  streak: number;
+  bestStreak: number;
+  rewardsEarned: number;
+  powerUps: Record<PowerUp, number>;
+  shield: boolean;
+  /** Choice indexes removed by Split on the current question. */
+  hidden: number[];
+  flipped: boolean;
+  phase: "question" | "feedback" | "finished";
+  feedback: QuizFeedback | null;
+  answers: QuizAnswer[];
+};
+export type QuizAction =
+  | { type: "answer"; choice: number | null; correct: boolean; elapsedMs: number | null }
+  | { type: "next" }
+  | { type: "flip" }
+  | { type: "split"; hidden: number[] }
+  | { type: "shield" }
+  | { type: "skip" }
+  | { type: "restore"; state: QuizGameState };
+
+export const startingPowerUps: Record<PowerUp, number> = { split: 1, shield: 1, skip: 1 };
+const rewardCycle: PowerUp[] = ["shield", "split", "skip"];
+export const rewardEvery = 5;
+
+export function createGame(key: string, deck: QuizDeck, lives: number): QuizGameState {
+  return {
+    version: 1, key, order: deck.questions.map((question) => question.id), reserveUsed: 0, index: 0,
+    lives, maxLives: lives, score: 0, streak: 0, bestStreak: 0, rewardsEarned: 0,
+    powerUps: { ...startingPowerUps }, shield: false, hidden: [], flipped: false,
+    phase: deck.questions.length ? "question" : "finished", feedback: null, answers: [],
+  };
+}
+
+/** Combo multiplier after this many correct answers in a row. */
+export function multiplier(streak: number) {
+  return streak >= 6 ? 3 : streak >= 3 ? 2 : 1;
+}
+/** Quick answers earn a bonus; slow ones never lose points. */
+export function speedBonus(elapsedMs: number | null) {
+  if (elapsedMs === null) return 0;
+  return elapsedMs <= 5000 ? 50 : elapsedMs <= 10000 ? 25 : 0;
+}
+
+export function quizReducer(state: QuizGameState, action: QuizAction, deck: QuizDeck): QuizGameState {
+  if (action.type === "restore") return action.state;
+  const question = currentQuestion(state, deck);
+  switch (action.type) {
+    case "flip":
+      return state.phase === "question" ? { ...state, flipped: true } : state;
+    case "answer": {
+      if (state.phase !== "question" || !question) return state;
+      const answers = [...state.answers, { questionId: question.id, correct: action.correct }];
+      if (action.correct) {
+        const streak = state.streak + 1;
+        const points = 100 * multiplier(streak) + speedBonus(action.elapsedMs);
+        const earned = streak % rewardEvery === 0;
+        const reward: Reward | null = !earned ? null
+          : state.lives < state.maxLives ? "life" : rewardCycle[state.rewardsEarned % rewardCycle.length];
+        return {
+          ...state, answers, streak, bestStreak: Math.max(state.bestStreak, streak), score: state.score + points,
+          lives: reward === "life" ? state.lives + 1 : state.lives,
+          powerUps: reward && reward !== "life" ? { ...state.powerUps, [reward]: state.powerUps[reward] + 1 } : state.powerUps,
+          rewardsEarned: state.rewardsEarned + (earned ? 1 : 0),
+          phase: "feedback", flipped: true,
+          feedback: { choice: action.choice, correct: true, points, shieldUsed: false, reward },
+        };
+      }
+      const shieldUsed = state.shield;
+      return {
+        ...state, answers, streak: 0, shield: false, lives: shieldUsed ? state.lives : Math.max(0, state.lives - 1),
+        phase: "feedback", flipped: true,
+        feedback: { choice: action.choice, correct: false, points: 0, shieldUsed, reward: null },
+      };
+    }
+    case "next": {
+      if (state.phase !== "feedback") return state;
+      const finished = state.lives === 0 || state.index + 1 >= state.order.length;
+      return finished
+        ? { ...state, phase: "finished" }
+        : { ...state, index: state.index + 1, phase: "question", feedback: null, hidden: [], flipped: false };
+    }
+    case "split":
+      if (state.phase !== "question" || state.powerUps.split < 1 || state.hidden.length || !question || question.kind === "flash") return state;
+      return { ...state, hidden: action.hidden, powerUps: { ...state.powerUps, split: state.powerUps.split - 1 } };
+    case "shield":
+      if (state.phase !== "question" || state.powerUps.shield < 1 || state.shield) return state;
+      return { ...state, shield: true, powerUps: { ...state.powerUps, shield: state.powerUps.shield - 1 } };
+    case "skip": {
+      const replacement = deck.reserve[state.reserveUsed];
+      if (state.phase !== "question" || state.powerUps.skip < 1 || !replacement) return state;
+      const order = [...state.order];
+      order[state.index] = replacement.id;
+      return { ...state, order, reserveUsed: state.reserveUsed + 1, hidden: [], flipped: false,
+        powerUps: { ...state.powerUps, skip: state.powerUps.skip - 1 } };
+    }
+  }
+}
+
+export function currentQuestion(state: QuizGameState, deck: QuizDeck): QuizQuestion | undefined {
+  const id = state.order[state.index];
+  return deck.questions.find((question) => question.id === id) ?? deck.reserve.find((question) => question.id === id);
+}
+
+/** Two wrong options for Split to remove, never the answer. */
+export function splitChoices(question: QuizQuestion, random: () => number = Math.random) {
+  if (question.kind === "flash") return [];
+  const count = question.kind === "fill" ? question.options.length : question.choices.length;
+  const wrong = Array.from({ length: count }, (_, index) => index).filter((index) => index !== question.answer);
+  for (let index = wrong.length - 1; index > 0; index--) {
+    const swap = Math.floor(random() * (index + 1));
+    [wrong[index], wrong[swap]] = [wrong[swap], wrong[index]];
+  }
+  return wrong.slice(0, 2).sort((a, b) => a - b);
+}
+
+/** A saved run is resumable only when it still fits this deck. */
+export function isResumable(saved: QuizGameState | undefined | null, key: string, deck: QuizDeck): saved is QuizGameState {
+  if (!saved || saved.version !== 1 || saved.key !== key || saved.phase === "finished") return false;
+  const ids = new Set([...deck.questions, ...deck.reserve].map((question) => question.id));
+  return saved.order.length === deck.questions.length && saved.order.every((id) => ids.has(id))
+    && saved.index >= 0 && saved.index < saved.order.length && saved.lives > 0;
+}
+
+export function summarize(state: QuizGameState) {
+  const correct = state.answers.filter((answer) => answer.correct).length;
+  return {
+    correct, answered: state.answers.length,
+    accuracy: state.answers.length ? Math.round((correct / state.answers.length) * 100) : 0,
+    outcome: state.lives === 0 ? "out" as const : "cleared" as const,
+  };
+}

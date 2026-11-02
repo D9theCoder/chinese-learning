@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
@@ -58,7 +59,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           {otherActivity ? <div className="recent-study">
             <h2>{otherActivity.label}</h2>
             <p className="small muted">Your latest study activity. Return to your saved place.</p>
-            <Button asChild className="button-block"><a href={resumeStudyHref(otherActivity.href)}>Continue learning<Icon name="arrow" /></a></Button>
+            <Button asChild className="button-block"><Link href={resumeStudyHref(otherActivity.href)}>Continue learning<Icon name="arrow" /></Link></Button>
           </div> : null}
           <span className="small muted">Lesson {current.lesson_number}</span>
           <h2 lang="zh-Hans">{current.title.zh}</h2>
@@ -67,34 +68,34 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           ) : null}
           <p>{current.title.en}</p>
           <Button asChild variant={otherActivity ? "secondary" : "default"} className="button-block">
-            <a
+            <Link
               href={recent && recent !== "unavailable" && recent.id === "lesson" ? resumeStudyHref(recent.href) : `/lessons/${current.lesson_number}${progress ? "?resume=1" : ""}`}
             >
               {progress
                 ? otherActivity ? "Continue textbook lesson" : "Continue learning"
                 : `Start Lesson ${current.lesson_number}`}
               <Icon name="arrow" />
-            </a>
+            </Link>
           </Button>
         </Card>
         <section>
           <div className="section-heading">
             <h2>Explore lessons</h2>
             <Button asChild variant="ghost">
-              <a href="/lessons">View all</a>
+              <Link href="/lessons">View all</Link>
             </Button>
           </div>
           <LessonCatalog lessons={exploreWindow(lessons, lessons.indexOf(current))} />
           <Button asChild variant="ghost">
-            <a href="/vocabulary">
+            <Link href="/vocabulary">
               <Icon name="search" />
               Explore vocabulary
-            </a>
+            </Link>
           </Button>
         </section>
       </div>
       {recent === "unavailable" ? <StudyAlert variant="error">Your latest study activity could not be read. Check browser storage.</StudyAlert> : null}
-      <div className="home-utilities"><Button asChild variant="secondary"><a href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</a></Button></div>
+      <div className="home-utilities"><Button asChild variant="secondary"><Link href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</Link></Button><Button asChild variant="secondary"><Link href="/quiz"><Icon name="quiz" size={18} />Quiz</Link></Button></div>
       <BackupStatus reminder />
       <div className="section-heading">
         <h2>Study on this device</h2>
@@ -117,7 +118,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           )}
         </div>
         <Button asChild variant="secondary">
-          <a href="/review">Review</a>
+          <Link href="/review">Review</Link>
         </Button>
       </div>
     </>

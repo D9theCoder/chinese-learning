@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "lesson_number": 6,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l06-mc-01",
+      "vocab_ids": ["dc2-ec1-l06-v020"],
+      "kind": "context",
+      "prompt": "The clerk hands you your change and you want to thank them. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["不客气！", "你好！", "谢谢！", "我要一个。"],
+      "answer": 2,
+      "explanation": "谢谢 means thank you, while 不客气 is the reply you give after someone thanks you."
+    },
+    {
+      "id": "quiz-l06-mc-02",
+      "vocab_ids": ["dc2-ec1-l06-v021"],
+      "kind": "response",
+      "prompt": "Someone says thank you to you. What is the most natural reply?",
+      "prompt_zh": "谢谢！",
+      "choice_lang": "zh",
+      "choices": ["你要哪种？", "我要两个。", "一共九块。", "不客气！"],
+      "answer": 3,
+      "explanation": "不客气 is the usual reply to thanks, meaning you are welcome."
+    },
+    {
+      "id": "quiz-l06-mc-03",
+      "vocab_ids": ["dc2-ec1-l06-v019"],
+      "kind": "response",
+      "prompt": "The clerk asks which kind you want. What is the most natural reply?",
+      "prompt_zh": "你要哪种？",
+      "choice_lang": "zh",
+      "choices": ["一块八一斤。", "我要这种。", "谢谢！", "不客气！"],
+      "answer": 1,
+      "explanation": "我要这种 says which kind you want, which answers the question directly."
+    },
+    {
+      "id": "quiz-l06-mc-04",
+      "vocab_ids": ["dc2-ec1-l06-v009"],
+      "kind": "response",
+      "prompt": "You ask how much one of these costs. What does the clerk say?",
+      "prompt_zh": "这种多少钱一个？",
+      "choice_lang": "zh",
+      "choices": ["我要两个。", "四块五一个。", "谢谢！", "一共九块。"],
+      "answer": 1,
+      "explanation": "四块五一个 gives the price per piece, which answers how much one costs."
+    },
+    {
+      "id": "quiz-l06-mc-05",
+      "vocab_ids": ["dc2-ec1-l06-v024"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 斤 mean in this sentence?",
+      "prompt_zh": "我买四斤香蕉。",
+      "choice_lang": "en",
+      "choices": ["one hundred", "a kind of fruit", "one yuan", "unit of weight, half a kilogram"],
+      "answer": 3,
+      "explanation": "斤 is a unit of weight equal to half a kilogram, so 四斤香蕉 means four jin of bananas."
+    },
+    {
+      "id": "quiz-l06-mc-06",
+      "vocab_ids": ["dc2-ec1-l06-v013"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 一共 mean in this sentence?",
+      "prompt_zh": "一共九块。",
+      "choice_lang": "en",
+      "choices": ["again", "altogether, in all", "also", "every"],
+      "answer": 1,
+      "explanation": "一共 means altogether, so 一共九块 means nine yuan in total."
+    },
+    {
+      "id": "quiz-l06-mc-07",
+      "vocab_ids": ["dc2-ec1-l06-v026"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 再 mean in this sentence?",
+      "prompt_zh": "我买四斤香蕉，再买三斤苹果。",
+      "choice_lang": "en",
+      "choices": ["very", "together", "once more, again", "not"],
+      "answer": 2,
+      "explanation": "再 means again or one more time, here introducing the second purchase of apples."
+    },
+    {
+      "id": "quiz-l06-mc-08",
+      "vocab_ids": ["dc2-ec1-l06-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 需要 mean in this sentence?",
+      "prompt_zh": "一共需要六千六百八十块钱。",
+      "choice_lang": "en",
+      "choices": ["to buy", "to need", "to ask", "to sell"],
+      "answer": 1,
+      "explanation": "需要 means to need, so the sentence says the total needed is 6,680 yuan."
+    },
+    {
+      "id": "quiz-l06-mc-09",
+      "vocab_ids": ["dc2-ec1-l06-v006"],
+      "kind": "measure_word",
+      "prompt": "Which measure word goes with 电脑 (computer)?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["斤", "块", "台", "毛"],
+      "answer": 2,
+      "explanation": "台 is the measure word for machines and apparatus, such as a computer."
+    },
+    {
+      "id": "quiz-l06-mc-10",
+      "vocab_ids": ["dc2-ec1-l06-v023"],
+      "kind": "measure_word",
+      "prompt": "Which measure word is used when bananas are sold by weight?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["斤", "台", "毛", "块"],
+      "answer": 0,
+      "explanation": "斤 is the unit of weight, so bananas sold by weight are counted in jin."
+    },
+    {
+      "id": "quiz-l06-mc-11",
+      "vocab_ids": ["dc2-ec1-l06-v001", "dc2-ec1-l06-v002"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'I want to buy a computer'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想一台电脑买。", "我想买一台电脑。", "我买想一台电脑。", "我一台电脑想买。"],
+      "answer": 1,
+      "explanation": "想 is followed by the verb 买, so 我想买一台电脑 puts the verb right after 想."
+    },
+    {
+      "id": "quiz-l06-mc-12",
+      "vocab_ids": ["dc2-ec1-l06-v019", "dc2-ec1-l06-v010"],
+      "kind": "grammar",
+      "prompt": "Which question correctly asks how much one piece of this costs?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这种多少钱一个？", "这种钱多少一个？", "多少这种钱一个？", "这种一个多少钱？"],
+      "answer": 0,
+      "explanation": "多少钱 asks how much, and 一个 at the end gives the price per piece."
+    },
+    {
+      "id": "quiz-l06-mc-13",
+      "vocab_ids": ["dc2-ec1-l06-v017"],
+      "kind": "response",
+      "prompt": "The clerk asks what you want. What is the most natural reply?",
+      "prompt_zh": "请问，你要什么？",
+      "choice_lang": "zh",
+      "choices": ["谢谢！", "我要一个面包。", "一共九块。", "不客气！"],
+      "answer": 1,
+      "explanation": "我要一个面包 says what you want to buy, which answers the question."
+    },
+    {
+      "id": "quiz-l06-mc-14",
+      "vocab_ids": ["dc2-ec1-l06-v023"],
+      "kind": "response",
+      "prompt": "You ask how much bananas cost per jin. What does the clerk say?",
+      "prompt_zh": "香蕉多少钱一斤？",
+      "choice_lang": "zh",
+      "choices": ["一块八一斤。", "我要两个。", "不客气！", "一共九块。"],
+      "answer": 0,
+      "explanation": "一块八一斤 gives the price per jin, which answers how much bananas cost."
+    },
+    {
+      "id": "quiz-l06-mc-15",
+      "vocab_ids": ["dc2-ec1-l06-v013", "dc2-ec1-l06-v010"],
+      "kind": "context",
+      "prompt": "You want to ask the clerk for the total price of everything you chose. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一共多少钱？", "你要哪种？", "谢谢！", "一块八一斤。"],
+      "answer": 0,
+      "explanation": "一共多少钱 asks for the total amount of money, which is what you want to know."
+    },
+    {
+      "id": "quiz-l06-mc-16",
+      "vocab_ids": ["dc2-ec1-l06-v025", "dc2-ec1-l06-v024"],
+      "kind": "context",
+      "prompt": "You want to buy three jin of apples. Which sentence says this?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我买三台苹果。", "我买三块苹果。", "我买三部苹果。", "我买三斤苹果。"],
+      "answer": 3,
+      "explanation": "斤 is the weight unit for fruit sold by weight, so 三斤苹果 means three jin of apples."
+    },
+    {
+      "id": "quiz-l06-mc-17",
+      "vocab_ids": ["dc2-ec1-l06-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 这 mean in this sentence?",
+      "prompt_zh": "这种四块五一个。",
+      "choice_lang": "en",
+      "choices": ["which", "this", "that", "how"],
+      "answer": 1,
+      "explanation": "这 means this, so 这种 means this kind."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l06-fb-01",
+      "vocab_id": "dc2-ec1-l06-v002",
+      "sentence": "我想___一台电脑。",
+      "answer": "买",
+      "distractors": ["很", "钱", "吗"],
+      "translation": "I want to buy a computer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-02",
+      "vocab_id": "dc2-ec1-l06-v016",
+      "sentence": "我___一个面包。",
+      "answer": "要",
+      "distractors": ["很", "钱", "一共"],
+      "translation": "I want a loaf of bread.",
+      "source_sentence_id": "dc2-ec1-l06-t004"
+    },
+    {
+      "id": "quiz-l06-fb-03",
+      "vocab_id": "dc2-ec1-l06-v001",
+      "sentence": "马丁___买电子词典和电脑。",
+      "answer": "想",
+      "distractors": ["很", "钱", "吗"],
+      "translation": "Martin wants to buy an electronic dictionary and a computer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-04",
+      "vocab_id": "dc2-ec1-l06-v026",
+      "sentence": "我买四斤香蕉，___买三斤苹果。",
+      "answer": "再",
+      "distractors": ["很", "钱", "谁"],
+      "translation": "I buy four jin of bananas, and then I buy three jin of apples.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-05",
+      "vocab_id": "dc2-ec1-l06-v024",
+      "sentence": "请问，香蕉多少钱一___？",
+      "answer": "斤",
+      "distractors": ["很", "谁", "再"],
+      "translation": "Excuse me, how much are bananas per jin?",
+      "source_sentence_id": "dc2-ec1-l06-t012"
+    },
+    {
+      "id": "quiz-l06-fb-06",
+      "vocab_id": "dc2-ec1-l06-v009",
+      "sentence": "一共九___。",
+      "answer": "块",
+      "distractors": ["很", "谁", "再"],
+      "translation": "Nine yuan in total.",
+      "source_sentence_id": "dc2-ec1-l06-t009"
+    },
+    {
+      "id": "quiz-l06-fb-07",
+      "vocab_id": "dc2-ec1-l06-v013",
+      "sentence": "___九块。",
+      "answer": "一共",
+      "distractors": ["很", "谁", "吗"],
+      "translation": "Nine yuan in total.",
+      "source_sentence_id": "dc2-ec1-l06-t009"
+    },
+    {
+      "id": "quiz-l06-fb-08",
+      "vocab_id": "dc2-ec1-l06-v010",
+      "sentence": "一共多少___？",
+      "answer": "钱",
+      "distractors": ["很", "谁", "再"],
+      "translation": "How much is it altogether?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-09",
+      "vocab_id": "dc2-ec1-l06-v025",
+      "sentence": "我买三斤___。",
+      "answer": "苹果",
+      "distractors": ["电脑", "词典", "手机"],
+      "translation": "I buy three jin of apples.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-10",
+      "vocab_id": "dc2-ec1-l06-v023",
+      "sentence": "请问，___多少钱一斤？",
+      "answer": "香蕉",
+      "distractors": ["电脑", "词典", "手机"],
+      "translation": "Excuse me, how much are bananas per jin?",
+      "source_sentence_id": "dc2-ec1-l06-t012"
+    },
+    {
+      "id": "quiz-l06-fb-11",
+      "vocab_id": "dc2-ec1-l06-v006",
+      "sentence": "我想买一台___。",
+      "answer": "电脑",
+      "distractors": ["面包", "香蕉", "苹果"],
+      "translation": "I want to buy a computer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-12",
+      "vocab_id": "dc2-ec1-l06-v017",
+      "sentence": "我要一个___。",
+      "answer": "面包",
+      "distractors": ["一共", "很", "再"],
+      "translation": "I want a loaf of bread.",
+      "source_sentence_id": "dc2-ec1-l06-t004"
+    },
+    {
+      "id": "quiz-l06-fb-13",
+      "vocab_id": "dc2-ec1-l06-v019",
+      "sentence": "___种多少钱一个？",
+      "answer": "这",
+      "distractors": ["很", "再", "一共"],
+      "translation": "How much is this kind per piece?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-14",
+      "vocab_id": "dc2-ec1-l06-v018",
+      "sentence": "你要哪___？",
+      "answer": "种",
+      "distractors": ["很", "钱", "一共"],
+      "translation": "Which kind do you want?",
+      "source_sentence_id": "dc2-ec1-l06-t005"
+    },
+    {
+      "id": "quiz-l06-fb-15",
+      "vocab_id": "dc2-ec1-l06-v014",
+      "sentence": "一共___六千六百八十块钱。",
+      "answer": "需要",
+      "distractors": ["很", "再", "谁"],
+      "translation": "In total, it needs six thousand six hundred and eighty yuan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-16",
+      "vocab_id": "dc2-ec1-l06-v012",
+      "sentence": "一共需要六___六百八十块钱。",
+      "answer": "千",
+      "distractors": ["很", "再", "谁"],
+      "translation": "Altogether it needs six thousand six hundred and eighty yuan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-17",
+      "vocab_id": "dc2-ec1-l06-v008",
+      "sentence": "一部电子词典七___八十块钱。",
+      "answer": "百",
+      "distractors": ["很", "再", "谁"],
+      "translation": "An electronic dictionary costs seven hundred and eighty yuan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-18",
+      "vocab_id": "dc2-ec1-l06-v005",
+      "sentence": "马丁想买电子___和电脑。",
+      "answer": "词典",
+      "distractors": ["面包", "香蕉", "苹果"],
+      "translation": "Martin wants to buy an electronic dictionary and a computer.",
+      "source_sentence_id": null
+    }
+  ]
+}

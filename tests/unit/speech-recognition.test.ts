@@ -103,7 +103,7 @@ describe("on-device speech recognition", () => {
     expect(states.at(-1)?.canCheck).toBe(true);
   });
 
-  it("never probes the device speech service on creation", async () => {
+  it("never probes the device speech service on creation or starts the microphone on check", async () => {
     let probes = 0;
     class CountingRecognition extends FakeRecognition {
       static async available() {
@@ -120,6 +120,7 @@ describe("on-device speech recognition", () => {
     expect(states.at(-1)?.status).toBe("ready");
     expect(states.at(-1)?.canInstall).toBe(false);
     expect(states.at(-1)?.canCheck).toBe(false);
+    expect(FakeRecognition.last).toBeNull();
   });
 
   it("refuses cloud-only engines instead of silently falling back", async () => {
@@ -130,14 +131,6 @@ describe("on-device speech recognition", () => {
     await adapter.check();
     expect(states.at(-1)?.status).toBe("unsupported");
     expect(states.at(-1)?.message).toContain("cloud");
-  });
-
-  it("becomes ready without starting the microphone", async () => {
-    const { states, notify } = collect();
-    const adapter = createSpeechRecognition(notify, { ctor: FakeRecognition });
-    await adapter.check();
-    expect(states.at(-1)?.status).toBe("ready");
-    expect(FakeRecognition.last).toBeNull();
   });
 
   it("reports a downloading language pack honestly without offering install", async () => {
@@ -295,21 +288,7 @@ describe("on-device speech recognition", () => {
     expect(states.at(-1)?.status).toBe("ready");
   });
 
-  it("does not publish an install completion after dispose", async () => {
-    FakeRecognition.availability = "downloadable";
-    const pending = deferred<boolean>();
-    FakeRecognition.installImpl = () => pending.promise;
-    const { states, notify } = collect();
-    const adapter = createSpeechRecognition(notify, { ctor: FakeRecognition });
-    await adapter.check();
-    const installing = adapter.install();
-    adapter.dispose();
-    pending.resolve(false);
-    await installing;
-    expect(states.at(-1)?.status).toBe("installing");
-  });
-
-  it("clears the stall watchdog on dispose", async () => {
+  it("clears the stall watchdog and drops install completion on dispose", async () => {
     vi.useFakeTimers();
     FakeRecognition.availability = "downloadable";
     const pending = deferred<boolean>();

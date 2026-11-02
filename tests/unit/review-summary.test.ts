@@ -23,23 +23,13 @@ describe("review state summary", () => {
     expect(summary).toEqual({ enrolled: 0, paused: 0, due: [], nextDueAt: null });
   });
 
-  it("keeps future-only cards out of the due set and reports the earliest next review", () => {
+  it("separates due cards from future cards and reports the earliest next review", () => {
     const now = 10_000;
     const summary = summarizeReviewCards(
-      [card("a", now + 7_200_000), card("b", now + 60_000)],
+      [card("later", now + 7_200_000), card("future", now + 60_000), card("due-b", now), card("due-a", now - 5_000)],
       now,
     );
-    expect(summary.enrolled).toBe(2);
-    expect(summary.due).toEqual([]);
-    expect(summary.nextDueAt).toBe(now + 60_000);
-  });
-
-  it("separates due cards from future cards in a mixed set", () => {
-    const now = 10_000;
-    const summary = summarizeReviewCards(
-      [card("future", now + 60_000), card("due-b", now), card("due-a", now - 5_000)],
-      now,
-    );
+    expect(summary.enrolled).toBe(4);
     expect(summary.due.map((entry) => entry.id)).toEqual(["due-a", "due-b"]);
     expect(summary.nextDueAt).toBe(now + 60_000);
   });

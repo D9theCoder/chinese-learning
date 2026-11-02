@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  Gamepad2,
   ChevronLeft,
   ChevronRight,
   History,
@@ -29,7 +30,8 @@ export type IconName =
   | "filters"
   | "previous"
   | "next"
-  | "express";
+  | "express"
+  | "quiz";
 const icons = {
   home: House,
   book: BookOpen,
@@ -45,6 +47,7 @@ const icons = {
   previous: ChevronLeft,
   next: ChevronRight,
   express: Zap,
+  quiz: Gamepad2,
 } satisfies Record<IconName, unknown>;
 /** One size and stroke policy; color is inherited from the control. */
 export function Icon({

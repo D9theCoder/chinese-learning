@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "lesson_number": 15,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l15-mc-01",
+      "vocab_ids": ["dc2-ec1-l15-v019", "dc2-ec1-l15-v021"],
+      "kind": "context",
+      "prompt": "You want to say that you plan to travel during the holiday. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我假期想当老师。", "我假期想挣钱。", "我假期想辅导汉思。", "我假期想去旅游。"],
+      "answer": 3,
+      "explanation": "想去旅游 says you want to travel; the other choices describe teaching or working instead."
+    },
+    {
+      "id": "quiz-l15-mc-02",
+      "vocab_ids": ["dc2-ec1-l15-v001", "dc2-ec1-l15-v021"],
+      "kind": "context",
+      "prompt": "You want to say that you have a temporary job during the holiday. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我假期打网球。", "我假期回家。", "我假期打工。", "我假期去旅游。"],
+      "answer": 2,
+      "explanation": "打工 means to have a temporary job, so 假期打工 says you work during the holiday."
+    },
+    {
+      "id": "quiz-l15-mc-03",
+      "vocab_ids": ["dc2-ec1-l15-v026", "dc2-ec1-l15-v008"],
+      "kind": "context",
+      "prompt": "You want to ask a friend to help you. What do you ask?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你可以帮我吗？", "你可以旅游吗？", "你可以放假吗？", "你可以打网球吗？"],
+      "answer": 0,
+      "explanation": "可以帮我吗 asks whether your friend can help you; the other questions do not fit a request for help."
+    },
+    {
+      "id": "quiz-l15-mc-04",
+      "vocab_ids": ["dc2-ec1-l15-v020", "dc2-ec1-l15-v023"],
+      "kind": "context",
+      "prompt": "You want to ask someone whether they know how to drive. What do you ask?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你会不会旅游？", "你会不会开车？", "你会不会放假？", "你会不会辅导？"],
+      "answer": 1,
+      "explanation": "会不会开车 asks whether the person knows how to drive; the other choices are about different activities."
+    },
+    {
+      "id": "quiz-l15-mc-05",
+      "vocab_ids": ["dc2-ec1-l15-v022", "dc2-ec1-l15-v021"],
+      "kind": "context",
+      "prompt": "You want to say you will go back home during the holiday. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我假期辅导汉思。", "我假期挣钱。", "我假期当老师。", "我假期回家。"],
+      "answer": 3,
+      "explanation": "回家 means to go back home, and 假期 gives the time."
+    },
+    {
+      "id": "quiz-l15-mc-06",
+      "vocab_ids": ["dc2-ec1-l15-v027"],
+      "kind": "measure_word",
+      "prompt": "Which phrase means 'one car'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一本汽车", "一件汽车", "一辆汽车", "一支汽车"],
+      "answer": 2,
+      "explanation": "辆 is the measure word for vehicles, so 一辆汽车 means one car."
+    },
+    {
+      "id": "quiz-l15-mc-07",
+      "vocab_ids": ["dc2-ec1-l15-v020", "dc2-ec1-l15-v023"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'I can drive'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我开车会。", "我开会车。", "我车会开。", "我会开车。"],
+      "answer": 3,
+      "explanation": "会 goes before the verb phrase 开车 to say you know how to drive."
+    },
+    {
+      "id": "quiz-l15-mc-08",
+      "vocab_ids": ["dc2-ec1-l15-v010", "dc2-ec1-l15-v008"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'We can learn from each other'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我们学习互相可以。", "我们可以互相学习。", "我们可以学习互相。", "我们可以学习互相吗？"],
+      "answer": 1,
+      "explanation": "互相 goes before the verb 学习, and 可以 comes before 互相."
+    },
+    {
+      "id": "quiz-l15-mc-09",
+      "vocab_ids": ["dc2-ec1-l15-v015"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly asks 'Do you want to go to the library or the office?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你想去图书馆吗或者办公室？", "你想去图书馆或者办公室吗？", "你想去或者图书馆办公室吗？", "图书馆你想去或者办公室吗？"],
+      "answer": 1,
+      "explanation": "或者 links the two places, and 吗 comes at the end of the question."
+    },
+    {
+      "id": "quiz-l15-mc-10",
+      "vocab_ids": ["dc2-ec1-l15-v009"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'Zhu Yun can tutor Hans in Chinese'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["朱云可以辅导汉思学习汉语。", "朱云辅导可以汉思学习汉语。", "朱云可以汉思辅导学习汉语。", "朱云可以学习辅导汉思汉语。"],
+      "answer": 0,
+      "explanation": "可以 comes before the verb 辅导, and 汉思 is the person being tutored."
+    },
+    {
+      "id": "quiz-l15-mc-11",
+      "vocab_ids": ["dc2-ec1-l15-v029"],
+      "kind": "response",
+      "prompt": "Someone offers to help you rent a car. What is the most natural reply?",
+      "prompt_zh": "我可以帮你租一辆汽车。",
+      "choice_lang": "zh",
+      "choices": ["我去餐厅吃饭。", "非常感谢！", "我是大学生。", "我会打网球。"],
+      "answer": 1,
+      "explanation": "非常感谢 thanks the person for the offer; the other replies do not respond to it."
+    },
+    {
+      "id": "quiz-l15-mc-12",
+      "vocab_ids": ["dc2-ec1-l15-v013"],
+      "kind": "response",
+      "prompt": "Someone asks whether you are a university student. What is the most natural reply?",
+      "prompt_zh": "你是大学生吗？",
+      "choice_lang": "zh",
+      "choices": ["我会开车。", "谢谢你！", "是，我是大学生。", "我去旅游。"],
+      "answer": 2,
+      "explanation": "是 answers yes to a question about being a university student; the other replies do not answer it."
+    },
+    {
+      "id": "quiz-l15-mc-13",
+      "vocab_ids": ["dc2-ec1-l15-v019", "dc2-ec1-l15-v018"],
+      "kind": "response",
+      "prompt": "Someone asks where you will go after the holiday starts. What is the most natural reply?",
+      "prompt_zh": "放假以后你去哪儿？",
+      "choice_lang": "zh",
+      "choices": ["我会说泰语。", "不客气。", "我想去泰国旅游。", "我们一起吃吧。"],
+      "answer": 2,
+      "explanation": "我想去泰国旅游 answers where you will go; the other replies do not answer the question about where."
+    },
+    {
+      "id": "quiz-l15-mc-14",
+      "vocab_ids": ["dc2-ec1-l15-v015"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 或者 mean in this sentence?",
+      "prompt_zh": "你去餐厅或者图书馆？",
+      "choice_lang": "en",
+      "choices": ["because", "but", "and", "or"],
+      "answer": 3,
+      "explanation": "或者 links alternatives in a question, so the sentence asks whether you go to the dining hall or the library."
+    },
+    {
+      "id": "quiz-l15-mc-15",
+      "vocab_ids": ["dc2-ec1-l15-v024"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 车 mean in this sentence?",
+      "prompt_zh": "我开车去学校。",
+      "choice_lang": "en",
+      "choices": ["table", "bicycle", "car", "book"],
+      "answer": 2,
+      "explanation": "Here 车 means car: 开车 is driving a car, and a bicycle is not driven with 开."
+    },
+    {
+      "id": "quiz-l15-mc-16",
+      "vocab_ids": ["dc2-ec1-l15-v016"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 办公室 mean in this sentence?",
+      "prompt_zh": "他在办公室。",
+      "choice_lang": "en",
+      "choices": ["kitchen", "office", "bank", "library"],
+      "answer": 1,
+      "explanation": "办公室 means office, the room where people work."
+    },
+    {
+      "id": "quiz-l15-mc-17",
+      "vocab_ids": ["dc2-ec1-l15-v023"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 开 mean in this sentence?",
+      "prompt_zh": "我会开车。",
+      "choice_lang": "en",
+      "choices": ["drive", "open", "close", "hold"],
+      "answer": 0,
+      "explanation": "In 开车, 开 means drive, the action of operating a car."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l15-fb-01",
+      "vocab_id": "dc2-ec1-l15-v016",
+      "sentence": "他在___工作。",
+      "answer": "办公室",
+      "distractors": ["辆", "陪", "互相"],
+      "translation": "He works in an office.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-02",
+      "vocab_id": "dc2-ec1-l15-v013",
+      "sentence": "我是___生。",
+      "answer": "大学",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "I am a university student.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-03",
+      "vocab_id": "dc2-ec1-l15-v006",
+      "sentence": "我想___老师。",
+      "answer": "当",
+      "distractors": ["辆", "餐厅", "互相"],
+      "translation": "I want to become a teacher.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-04",
+      "vocab_id": "dc2-ec1-l15-v028",
+      "sentence": "开车___方便。",
+      "answer": "比较",
+      "distractors": ["辆", "陪", "互相"],
+      "translation": "Driving is fairly convenient.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-05",
+      "vocab_id": "dc2-ec1-l15-v007",
+      "sentence": "这个工作很___。",
+      "answer": "合适",
+      "distractors": ["辆", "餐厅", "互相"],
+      "translation": "This job is suitable.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-06",
+      "vocab_id": "dc2-ec1-l15-v003",
+      "sentence": "你___我吧。",
+      "answer": "告诉",
+      "distractors": ["辆", "餐厅", "互相"],
+      "translation": "Please tell me.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-07",
+      "vocab_id": "dc2-ec1-l15-v026",
+      "sentence": "我可以___你。",
+      "answer": "帮",
+      "distractors": ["辆", "餐厅", "互相"],
+      "translation": "I can help you.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-08",
+      "vocab_id": "dc2-ec1-l15-v009",
+      "sentence": "朱云可以___汉思学习汉语。",
+      "answer": "辅导",
+      "distractors": ["辆", "餐厅", "挣钱"],
+      "translation": "Zhu Yun can tutor Hans in learning Chinese.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-09",
+      "vocab_id": "dc2-ec1-l15-v010",
+      "sentence": "他们可以___学习。",
+      "answer": "互相",
+      "distractors": ["辆", "餐厅", "陪"],
+      "translation": "They can learn from each other.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-10",
+      "vocab_id": "dc2-ec1-l15-v015",
+      "sentence": "你想去图书馆___办公室吗？",
+      "answer": "或者",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "Do you want to go to the library or the office?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-11",
+      "vocab_id": "dc2-ec1-l15-v021",
+      "sentence": "马丁___想做什么？",
+      "answer": "假期",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "What does Martin want to do during the holiday?",
+      "source_sentence_id": "dc2-ec1-l15-q05"
+    },
+    {
+      "id": "quiz-l15-fb-12",
+      "vocab_id": "dc2-ec1-l15-v014",
+      "sentence": "我们去___吃饭吧。",
+      "answer": "餐厅",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "Let's go to the dining hall to eat.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-13",
+      "vocab_id": "dc2-ec1-l15-v024",
+      "sentence": "我开___去学校。",
+      "answer": "车",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "I drive to school.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-14",
+      "vocab_id": "dc2-ec1-l15-v001",
+      "sentence": "可以，很多大学生都___。",
+      "answer": "打工",
+      "distractors": ["辆", "餐厅", "陪"],
+      "translation": "Yes, many college students have part-time jobs.",
+      "source_sentence_id": "dc2-ec1-l15-t003"
+    },
+    {
+      "id": "quiz-l15-fb-15",
+      "vocab_id": "dc2-ec1-l15-v008",
+      "sentence": "马丁，在美国，大学生___打工吗？",
+      "answer": "可以",
+      "distractors": ["辆", "餐厅", "辅导"],
+      "translation": "Martin, in the US, can college students have part-time jobs?",
+      "source_sentence_id": "dc2-ec1-l15-t002"
+    },
+    {
+      "id": "quiz-l15-fb-16",
+      "vocab_id": "dc2-ec1-l15-v027",
+      "sentence": "我可以帮你租一___汽车。",
+      "answer": "辆",
+      "distractors": ["本", "支", "件"],
+      "translation": "I can help you rent a car.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l15-fb-17",
+      "vocab_id": "dc2-ec1-l15-v004",
+      "sentence": "不用，我知道你假期还___去工作。",
+      "answer": "要",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "No need, I know you still have to work during the holiday.",
+      "source_sentence_id": "dc2-ec1-l15-t012"
+    },
+    {
+      "id": "quiz-l15-fb-18",
+      "vocab_id": "dc2-ec1-l15-v020",
+      "sentence": "你___不会开车？",
+      "answer": "会",
+      "distractors": ["辆", "陪", "帮"],
+      "translation": "Can you drive?",
+      "source_sentence_id": "dc2-ec1-l15-t013"
+    },
+    {
+      "id": "quiz-l15-fb-19",
+      "vocab_id": "dc2-ec1-l15-v029",
+      "sentence": "非常___！",
+      "answer": "感谢",
+      "distractors": ["辆", "陪", "辅导"],
+      "translation": "Thank you very much!",
+      "source_sentence_id": "dc2-ec1-l15-t016"
+    },
+    {
+      "id": "quiz-l15-fb-20",
+      "vocab_id": "dc2-ec1-l15-v012",
+      "sentence": "学生一般___做什么工作？",
+      "answer": "能",
+      "distractors": ["辆", "陪", "回"],
+      "translation": "What kind of work can students generally do?",
+      "source_sentence_id": "dc2-ec1-l15-t004"
+    },
+    {
+      "id": "quiz-l15-fb-21",
+      "vocab_id": "dc2-ec1-l15-v019",
+      "sentence": "我不想打工，我想去___。",
+      "answer": "旅游",
+      "distractors": ["辆", "陪", "当"],
+      "translation": "I don't want to work part-time; I want to travel.",
+      "source_sentence_id": "dc2-ec1-l15-t007"
+    },
+    {
+      "id": "quiz-l15-fb-22",
+      "vocab_id": "dc2-ec1-l15-v023",
+      "sentence": "假期我也回家，我可以___车陪你玩儿。",
+      "answer": "开",
+      "distractors": ["帮", "当", "回"],
+      "translation": "During the holiday I will also go home, and I can drive and keep you company.",
+      "source_sentence_id": "dc2-ec1-l15-t011"
+    }
+  ]
+}

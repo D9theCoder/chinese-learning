@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, RotateCcw, Square } from "lucide-react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { SelfRatingSelect } from "./SelfRatingSelect";
 import {
   Select,
   SelectContent,
@@ -23,6 +24,9 @@ import {
 } from "@/lib/exercises/scoring";
 import {
   draftAttempt,
+  hasResponse,
+  readSavedScore,
+  savedResponses,
   scoredAttempt,
   selfRatedAttempt,
 } from "@/lib/exercises/attempts";
@@ -37,21 +41,10 @@ import {
   type SpeechRecognitionAdapter,
 } from "@/lib/speech/recognition";
 import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
-
-const RATINGS: readonly SelfRating[] = ["not_yet", "almost", "confident"];
-const RATING_LABELS: Record<SelfRating, string> = {
-  not_yet: "Not yet — needs more practice",
-  almost: "Almost there",
-  confident: "Confident",
-};
-function isRating(value: string): value is SelfRating {
-  return value === "not_yet" || value === "almost" || value === "confident";
-}
-/** Radix rejects empty item values; a blank rating stays unselected. */
-const UNSELECTED_RATING = "__unselected__";
 
 export function SpeakingExercise({
   definition,
@@ -95,12 +88,7 @@ function SpeakingForm({
   session: ExerciseAttemptSession;
 }) {
   const { identity, startDraft, markSubmitted } = session;
-  const initialResponses = Object.fromEntries(
-    (session.latest?.responses ?? []).map((entry) => [
-      entry.itemId,
-      entry.value,
-    ]),
-  );
+  const initialResponses = savedResponses(session.latest);
   const [responses, setResponses] =
     useState<ExerciseResponseMap>(initialResponses);
   const [rating, setRating] = useState<SelfRating | "">(
@@ -108,7 +96,9 @@ function SpeakingForm({
   );
   const initialItemId = definition.items[0]?.id ?? "response";
   const [activeItemId, setActiveItemId] = useState(initialItemId);
-  const [score, setScore] = useState<ExerciseScore | null>(null);
+  const [score, setScore] = useState<ExerciseScore | null>(
+    () => readSavedScore(session.latest, revision)?.score ?? null,
+  );
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const [recorder, setRecorder] = useState<VoiceRecorderState>({
@@ -127,10 +117,13 @@ function SpeakingForm({
   const recognitionRef = useRef<SpeechRecognitionAdapter | null>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const activeItemRef = useRef(initialItemId);
-  const timer = useRef<number | undefined>(undefined);
-
-  // A pending draft write must not outlive the component.
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const draft = useDraftSaver(() => {
+    // A submitted attempt is immutable; only an open draft is saved.
+    if (identity.current.submitted) return;
+    void db.exerciseAttempts
+      .put(draftAttempt(definition.id, identity.current, responsesRef.current))
+      .catch(() => {});
+  });
 
   useEffect(() => {
     const voice = createVoiceRecorder(setRecorder);
@@ -144,6 +137,7 @@ function SpeakingForm({
       responsesRef.current = next;
       setResponses(next);
       setScore(null);
+      draft.schedule();
     });
     recorderRef.current = voice;
     recognitionRef.current = adapter;
@@ -165,13 +159,14 @@ function SpeakingForm({
     setResponses(next);
     setScore(null);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      if (identity.current.submitted) return;
-      void db.exerciseAttempts
-        .put(draftAttempt(definition.id, identity.current, next))
-        .catch(() => {});
-    }, 300);
+    draft.schedule();
+  }
+
+  function changeRating(value: SelfRating | "") {
+    // Re-rating after a save records a new attempt instead of rewriting it.
+    if (identity.current.submitted) startDraft();
+    setRating(value);
+    setMessage("");
   }
 
   function compare() {
@@ -188,7 +183,7 @@ function SpeakingForm({
 
   async function saveScored() {
     if (!score) return;
-    window.clearTimeout(timer.current);
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -214,7 +209,7 @@ function SpeakingForm({
 
   async function saveSelfRated() {
     if (!rating) return;
-    window.clearTimeout(timer.current);
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         selfRatedAttempt(
@@ -240,7 +235,7 @@ function SpeakingForm({
   function retake() {
     startDraft();
     responsesRef.current = {};
-    window.clearTimeout(timer.current);
+    draft.cancel();
     setResponses({});
     setScore(null);
     setRating("");
@@ -250,12 +245,11 @@ function SpeakingForm({
 
   const activeValue = activeItemId ? responses[activeItemId] : undefined;
   const transcript = typeof activeValue === "string" ? activeValue : "";
-  const hasTranscript = Object.values(responses).some((value) =>
-    Array.isArray(value)
-      ? value.some((entry) => entry.trim())
-      : value.trim(),
-  );
+  const hasTranscript = hasResponse(responses);
   const transcriptId = `${definition.id}-transcript`;
+  const activeItem =
+    definition.items.find((item) => item.id === activeItemId) ??
+    definition.items[0];
 
   return (
     <div className="exercise-runner">
@@ -400,13 +394,13 @@ function SpeakingForm({
         </Field>
       ) : null}
 
-      {definition.items[0] ? (
+      {activeItem ? (
         <p className="exercise-item-prompt">
-          {definition.items[0].promptZh}
-          {definition.items[0].promptPinyin ? (
+          {activeItem.promptZh}
+          {activeItem.promptPinyin ? (
             <>
               {" "}
-              <PinyinText>{definition.items[0].promptPinyin}</PinyinText>
+              <PinyinText>{activeItem.promptPinyin}</PinyinText>
             </>
           ) : null}
         </p>
@@ -438,7 +432,7 @@ function SpeakingForm({
           >
             Compare content
           </Button>
-          {score ? (
+          {score && !identity.current.submitted ? (
             <Button
               type="button"
               variant="secondary"
@@ -498,46 +492,17 @@ function SpeakingForm({
         </>
       ) : null}
 
-      <Field
+      <SelfRatingSelect
+        id={`${transcriptId}-rating`}
         label="Self-rating"
-        htmlFor={`${transcriptId}-rating`}
-        helpId={`${transcriptId}-rating-help`}
         help={
           scored
             ? "Use this when on-device recognition is unavailable or when you only want your own judgement."
             : "Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         }
-      >
-        <Select
-          value={rating || UNSELECTED_RATING}
-          onValueChange={(next) =>
-            setRating(
-              next === UNSELECTED_RATING
-                ? ""
-                : isRating(next)
-                  ? next
-                  : "",
-            )
-          }
-        >
-          <SelectTrigger
-            id={`${transcriptId}-rating`}
-            aria-describedby={`${transcriptId}-rating-help`}
-          >
-            <SelectValue placeholder="Choose a self-rating" />
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            <SelectItem value={UNSELECTED_RATING}>
-              Choose a self-rating
-            </SelectItem>
-            {RATINGS.map((value) => (
-              <SelectItem key={value} value={value}>
-                {RATING_LABELS[value]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
+        value={rating}
+        onChange={changeRating}
+      />
 
       <div className="exercise-actions">
         <Button

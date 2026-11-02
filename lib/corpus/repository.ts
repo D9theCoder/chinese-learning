@@ -100,6 +100,19 @@ function freezeSource<T>(value: T): T {
   return value;
 }
 
+/** Caches a pending load per key, evicting failures so a repaired source can load. */
+function memoize<K, V>(cache: Map<K, Promise<V>>, key: K, load: () => Promise<V>) {
+  let pending = cache.get(key);
+  if (!pending) {
+    pending = load().catch((error: unknown) => {
+      cache.delete(key);
+      throw error;
+    });
+    cache.set(key, pending);
+  }
+  return pending;
+}
+
 function collectRecordIds(value: unknown, ids: Set<string>) {
   if (value === null || typeof value !== "object") return;
   const record = object(value);
@@ -266,13 +279,11 @@ export async function createRepository(
   const lessonCache = new Map<number, Promise<LessonCorpus>>();
   const recordIds = new WeakMap<LessonCorpus, Map<string, Set<string>>>();
   async function getLesson(number: number): Promise<LessonCorpus | null> {
-    const cached = lessonCache.get(number);
-    if (cached) return cached;
     const reference = book.lessons.find(
       (lesson) => lesson.lesson_number === number,
     );
     if (!reference) return null;
-    const pending = (async () => {
+    return memoize(lessonCache, number, async () => {
       const path = `${base}/${reference.file}`;
       const lesson = validate<LessonCorpus>("lesson", await read(path), path);
       if (
@@ -283,12 +294,7 @@ export async function createRepository(
       )
         throw new Error("Lesson identity does not match book metadata");
       return freezeSource(lesson);
-    })().catch((error: unknown) => {
-      lessonCache.delete(number);
-      throw error;
     });
-    lessonCache.set(number, pending);
-    return pending;
   }
   async function getAppendix(id: string): Promise<AppendixRecord | null> {
     const reference = book.appendices.find((appendix) => appendix.id === id);
@@ -336,29 +342,24 @@ export async function createRepository(
       }),
     );
   }
-  function numberFromId(id: string) {
+  /** The lesson a canonical record ID belongs to, or null for foreign IDs. */
+  async function lessonForId(id: string) {
     const match = /^dc2-ec1-l(\d{2})-[a-z0-9]+$/.exec(id);
-    return match ? Number(match[1]) : null;
+    return match ? getLesson(Number(match[1])) : null;
   }
   async function getSection(id: string): Promise<Section | null> {
-    const number = numberFromId(id);
-    if (number === null) return null;
     return (
-      (await getLesson(number))?.sections.find(
+      (await lessonForId(id))?.sections.find(
         (section) => section.id === id,
       ) ?? null
     );
   }
   async function getItem(id: string) {
-    const number = numberFromId(id);
-    if (number === null) return null;
-    const lesson = await getLesson(number);
+    const lesson = await lessonForId(id);
     return lesson ? findRecord(lesson, id) : null;
   }
   async function getExercise(id: string) {
-    const number = numberFromId(id);
-    if (number === null) return null;
-    const lesson = await getLesson(number);
+    const lesson = await lessonForId(id);
     if (!lesson) return null;
     for (const section of lesson.sections) {
       if (section.type !== "exercise" && section.type !== "phonetics") continue;
@@ -370,51 +371,45 @@ export async function createRepository(
           exercise,
           section_id: section.id,
           lesson_id: lesson.id,
-          lesson_number: number,
+          lesson_number: lesson.lesson_number,
         };
     }
     return null;
   }
   const indexCache = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
   const preparedIndexes = new Map<IndexKind, Promise<PreparedEntry[]>>();
-  async function index(kind: IndexKind): Promise<readonly IndexEntry[]> {
-    let pending = indexCache.get(kind);
-    if (!pending) {
-      pending = read(manifest.generated_indexes[kind])
-        .then((data) =>
-          freezeSource(
-            records(object(data).entries).filter(
-              (entry): entry is IndexEntry =>
-                typeof entry.id === "string" &&
-                typeof entry.lesson_number === "number" &&
-                typeof entry.section_id === "string",
-            ),
-          ),
-        )
-        .catch((error: unknown) => {
-          indexCache.delete(kind);
-          throw error;
-        });
-      indexCache.set(kind, pending);
-    }
-    return pending;
+  function index(kind: IndexKind): Promise<readonly IndexEntry[]> {
+    return memoize(indexCache, kind, async () =>
+      freezeSource(
+        records(object(await read(manifest.generated_indexes[kind])).entries).filter(
+          (entry): entry is IndexEntry =>
+            typeof entry.id === "string" &&
+            typeof entry.lesson_number === "number" &&
+            typeof entry.section_id === "string",
+        ),
+      ),
+    );
   }
-  async function searchIndex(kind: IndexKind) {
-    let pending = preparedIndexes.get(kind);
-    if (!pending) {
-      pending = index(kind)
-        .then((entries) =>
-          entries
-            .map((entry) => prepareEntry(kind, entry))
-            .sort((a, b) => compareEntries(a.entry, b.entry)),
-        )
-        .catch((error: unknown) => {
-          preparedIndexes.delete(kind);
-          throw error;
-        });
-      preparedIndexes.set(kind, pending);
+  function searchIndex(kind: IndexKind) {
+    return memoize(preparedIndexes, kind, async () =>
+      (await index(kind))
+        .map((entry) => prepareEntry(kind, entry))
+        .sort((a, b) => compareEntries(a.entry, b.entry)),
+    );
+  }
+  function sectionRecordIds(lesson: LessonCorpus) {
+    let sections = recordIds.get(lesson);
+    if (!sections) {
+      sections = new Map();
+      for (const section of lesson.sections) {
+        if (sections.has(section.id)) continue;
+        const ids = new Set<string>();
+        collectRecordIds(section.content, ids);
+        sections.set(section.id, ids);
+      }
+      recordIds.set(lesson, sections);
     }
-    return pending;
+    return sections;
   }
   async function searchKind(
     kind: IndexKind,
@@ -441,36 +436,25 @@ export async function createRepository(
               (!wholePinyin || wholePinyin.test(value.pinyin))),
         ),
     );
-    const boundedLimit = Math.min(50, Math.max(1, limit));
     // Vocabulary search groups all matching source occurrences before paging.
     // Other indexes retain their existing per-kind limit behavior.
-    const results =
-      kind === "vocabulary" ? matches : matches.slice(0, boundedLimit);
+    const results = kind === "vocabulary" ? matches : matches.slice(0, limit);
     // A search result must resolve to its canonical record and section.
     const checked = await Promise.all(
       results.map(async (prepared) => {
         const { entry } = prepared;
         const lesson = await getLesson(entry.lesson_number);
-        if (!lesson) return null;
-        let sections = recordIds.get(lesson);
-        if (!sections) {
-          sections = new Map();
-          for (const section of lesson.sections) {
-            if (sections.has(section.id)) continue;
-            const ids = new Set<string>();
-            collectRecordIds(section.content, ids);
-            sections.set(section.id, ids);
-          }
-          recordIds.set(lesson, sections);
-        }
-        return sections.get(entry.section_id)?.has(entry.id) ? prepared : null;
+        return lesson &&
+          sectionRecordIds(lesson).get(entry.section_id)?.has(entry.id)
+          ? prepared
+          : null;
       }),
     );
     const canonicalMatches = checked.filter(
       (entry): entry is PreparedEntry => entry !== null,
     );
     return kind === "vocabulary"
-      ? groupVocabularyOccurrences(canonicalMatches, boundedLimit)
+      ? groupVocabularyOccurrences(canonicalMatches, limit)
       : canonicalMatches.map(({ entry }) => entry);
   }
   async function search(
@@ -482,30 +466,11 @@ export async function createRepository(
     wholeWord = false,
   ) {
     const bounded = Math.min(50, Math.max(1, limit));
-    if (scope !== "all")
-      return searchKind(
-        scope,
-        query,
-        lessonNumber,
-        bounded,
-        language,
-        wholeWord,
-      );
+    const searchIn = (kind: IndexKind) =>
+      searchKind(kind, query, lessonNumber, bounded, language, wholeWord);
+    if (scope !== "all") return searchIn(scope);
     const groups = await Promise.all(
-      SEARCH_KINDS.map(
-        async (kind) =>
-          [
-            kind,
-            await searchKind(
-              kind,
-              query,
-              lessonNumber,
-              bounded,
-              language,
-              wholeWord,
-            ),
-          ] as const,
-      ),
+      SEARCH_KINDS.map(async (kind) => [kind, await searchIn(kind)] as const),
     );
     // Tag each merged entry with its index so the reader can present it.
     return groups
@@ -514,13 +479,6 @@ export async function createRepository(
       )
       .sort(compareEntries)
       .slice(0, bounded);
-  }
-  async function lookupVocabulary(hanzi: string, number?: number) {
-    return (await index("vocabulary")).filter(
-      (entry) =>
-        entry.hanzi === hanzi &&
-        (number === undefined || entry.lesson_number === number),
-    );
   }
   /**
    * Every practice character in the vocabulary index, in lesson order, with
@@ -587,10 +545,7 @@ export async function createRepository(
     listLessons,
     index,
     search,
-    lookupVocabulary,
     listCharacters,
-    searchGrammar: (query: string) => search("grammar", query),
-    searchSentences: (query: string) => search("sentences", query),
     envelope,
   };
 }

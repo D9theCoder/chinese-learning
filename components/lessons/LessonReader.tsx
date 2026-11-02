@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Bookmark } from "lucide-react";
@@ -31,6 +32,8 @@ function containsTranslation(value: unknown, translations: LearningTranslations)
     );
   return false;
 }
+const PINYIN_FIELD = /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u;
+const MEANING_FIELD = /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u;
 function LessonReaderContent({
   lesson,
   revision,
@@ -70,6 +73,26 @@ function LessonReaderContent({
   );
   const selectedSection = useRef<string | null>(null);
   const scrolledResumeTarget = useRef<string | null>(null);
+  /** Records the last visited section, optionally toggling it as studied. */
+  const writeProgress = useCallback(
+    (id: string, toggleStudied = false) =>
+      db.transaction("rw", db.lessonProgress, async () => {
+        const existing = await db.lessonProgress.get(lesson.id);
+        const studied = new Set(existing?.completedSectionIds ?? []);
+        if (toggleStudied) {
+          if (studied.has(id)) studied.delete(id);
+          else studied.add(id);
+        }
+        await db.lessonProgress.put({
+          lessonId: lesson.id,
+          lessonNumber: lesson.lesson_number,
+          lastSectionId: id,
+          completedSectionIds: [...studied],
+          updatedAt: new Date().toISOString(),
+        });
+      }),
+    [lesson.id, lesson.lesson_number],
+  );
   useEffect(() => {
     let active = true;
     void (async () => {
@@ -137,12 +160,14 @@ function LessonReaderContent({
     root.classList.add("reader-smooth-scroll");
     return () => root.classList.remove("reader-smooth-scroll");
   }, []);
-  const pinyin =
-    preferences?.find((preference) => preference.id === "pinyin")?.value !==
-    false;
-  const meanings =
-    preferences?.find((preference) => preference.id === "meanings")?.value !==
-    false;
+  const preference = (id: string) =>
+    preferences?.find((entry) => entry.id === id)?.value;
+  const pinyin = preference("pinyin") !== false;
+  const meanings = preference("meanings") !== false;
+  const savePreference = (id: string, value: boolean) =>
+    void db.preferences
+      .put({ id, value })
+      .catch(() => setMessage("Preference could not be saved."));
   const visibleSections = useMemo(
     () =>
       mode === "source"
@@ -166,19 +191,14 @@ function LessonReaderContent({
       ),
     [learningSections],
   );
-  const hasPinyin = useMemo(
+  const learningJson = useMemo(
     () =>
-      learningSections.some(
-        ({ section, optionalExercises }) =>
-          /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u.test(
-            JSON.stringify(section.content),
-          ) ||
-          /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u.test(
-            JSON.stringify(optionalExercises ?? []),
-          ),
+      learningSections.map(({ section, optionalExercises }) =>
+        JSON.stringify([section.content, optionalExercises ?? []]),
       ),
     [learningSections],
   );
+  const hasPinyin = learningJson.some((json) => PINYIN_FIELD.test(json));
   const hasAddedTranslations = useMemo(
     () =>
       learningSections.some(
@@ -190,20 +210,8 @@ function LessonReaderContent({
       ),
     [learningSections, translations],
   );
-  const hasMeaning = useMemo(
-    () =>
-      hasAddedTranslations ||
-      learningSections.some(
-        ({ section, optionalExercises }) =>
-          /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u.test(
-            JSON.stringify(section.content),
-          ) ||
-          /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u.test(
-            JSON.stringify(optionalExercises ?? []),
-          ),
-      ),
-    [hasAddedTranslations, learningSections],
-  );
+  const hasMeaning =
+    hasAddedTranslations || learningJson.some((json) => MEANING_FIELD.test(json));
   const stickyTools = mode === "learning" && (hasPinyin || hasMeaning);
   useLayoutEffect(() => {
     const article = reader.current;
@@ -220,21 +228,7 @@ function LessonReaderContent({
   async function saveSection(id: string, complete = false) {
     setActive(id);
     try {
-      await db.transaction("rw", db.lessonProgress, async () => {
-        const existing = await db.lessonProgress.get(lesson.id);
-        const studied = new Set(existing?.completedSectionIds ?? []);
-        if (complete) {
-          if (studied.has(id)) studied.delete(id);
-          else studied.add(id);
-        }
-        await db.lessonProgress.put({
-          lessonId: lesson.id,
-          lessonNumber: lesson.lesson_number,
-          lastSectionId: id,
-          completedSectionIds: [...studied],
-          updatedAt: new Date().toISOString(),
-        });
-      });
+      await writeProgress(id, complete);
     } catch {
       setMessage(
         "Progress could not be saved. Check browser storage and retry.",
@@ -311,20 +305,9 @@ function LessonReaderContent({
           if (selectedSection.current) return;
           const id = entry.target.id;
           setActive(id);
-          void db
-            .transaction("rw", db.lessonProgress, async () => {
-              const existing = await db.lessonProgress.get(lesson.id);
-              await db.lessonProgress.put({
-                lessonId: lesson.id,
-                lessonNumber: lesson.lesson_number,
-                lastSectionId: id,
-                completedSectionIds: existing?.completedSectionIds ?? [],
-                updatedAt: new Date().toISOString(),
-              });
-            })
-            .catch(() =>
-              setMessage("Progress could not be saved. Check browser storage."),
-            );
+          void writeProgress(id).catch(() =>
+            setMessage("Progress could not be saved. Check browser storage."),
+          );
         }, 250);
       },
       { rootMargin: "-15% 0px -65% 0px", threshold: 0 },
@@ -337,7 +320,7 @@ function LessonReaderContent({
       observer.disconnect();
       clearTimeout(timer!);
     };
-  }, [lesson.id, lesson.lesson_number, visibleSections]);
+  }, [visibleSections, writeProgress]);
   useEffect(() => {
     if (
       !resumeTarget ||
@@ -349,36 +332,27 @@ function LessonReaderContent({
     document.getElementById(resumeTarget)?.scrollIntoView({ block: "start", behavior: "instant" });
     scrolledResumeTarget.current = resumeTarget;
   }, [resumeTarget, visibleSections]);
-  const absentProgress =
-    (progress?.lessonId === lesson.id
-      ? progress.completedSectionIds.filter(
-          (id) => !lesson.sections.some((section) => section.id === id),
-        )
-      : []
-    ).length;
-  const completedCore = plan.core.filter(
-    (item) =>
-      progress?.lessonId === lesson.id &&
-      progress.completedSectionIds.includes(item.section.id),
+  const completedIds = progress?.completedSectionIds ?? [];
+  const absentProgress = completedIds.filter(
+    (id) => !lesson.sections.some((section) => section.id === id),
   ).length;
+  const sectionIsStudied = (id: string) => completedIds.includes(id);
+  const completedCore = plan.core.filter((item) =>
+    sectionIsStudied(item.section.id),
+  ).length;
+  const translatedTitle = (section: Section) =>
+    mode === "learning" && meanings && !section.title?.en && section.title?.zh
+      ? translations[section.title.zh]
+      : undefined;
   const sectionTitle = (section: Section) => {
-    const translatedTitle =
-      mode === "learning" &&
-      meanings &&
-      !section.title?.en &&
-      section.title?.zh
-        ? translations[section.title.zh]
-        : undefined;
+    const translated = translatedTitle(section);
     if (section.title?.en) return { text: section.title.en, lang: "en" };
-    if (translatedTitle) return { text: translatedTitle, lang: "en" };
+    if (translated) return { text: translated, lang: "en" };
     if (section.title?.zh) {
       return { text: section.title.zh, lang: "zh-Hans" };
     }
     return { text: section.type.replaceAll("_", " "), lang: "en" };
   };
-  const sectionIsStudied = (id: string) =>
-    progress?.lessonId === lesson.id &&
-    progress.completedSectionIds.includes(id);
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
   const progressLoading = progressRecords === undefined || marksLoading;
   const renderSection = (
@@ -387,13 +361,7 @@ function LessonReaderContent({
     core = false,
   ) => {
     const returnTo = `/lessons/${lesson.lesson_number}${mode === "source" ? "?view=source" : ""}#${section.id}`;
-    const translatedTitle =
-      mode === "learning" &&
-      meanings &&
-      !section.title?.en &&
-      section.title?.zh
-        ? translations[section.title.zh]
-        : undefined;
+    const translated = translatedTitle(section);
     const studied = sectionIsStudied(section.id);
     const flagged = sectionIsFlagged(section.id);
     return (
@@ -409,9 +377,9 @@ function LessonReaderContent({
             <h2>
               {section.title?.en ? (
                 section.title.en
-              ) : translatedTitle ? (
+              ) : translated ? (
                 <span className="meaning learning-translation" lang="en">
-                  {translatedTitle}
+                  {translated}
                 </span>
               ) : (
                 section.type.replaceAll("_", " ")
@@ -513,28 +481,25 @@ function LessonReaderContent({
   };
   const viewControls = (
     <div className="reader-view-controls" role="group" aria-label="Lesson view">
-      <Button
-        size="lg"
-        variant={mode === "learning" ? "default" : "secondary"}
-        aria-pressed={mode === "learning"}
-        onClick={() => {
-          setMode("learning");
-          setResumeNotice("");
-        }}
-      >
-        Learning
-      </Button>
-      <Button
-        size="lg"
-        variant={mode === "source" ? "default" : "secondary"}
-        aria-pressed={mode === "source"}
-        onClick={() => {
-          setMode("source");
-          setResumeNotice("");
-        }}
-      >
-        Original source
-      </Button>
+      {(
+        [
+          ["learning", "Learning"],
+          ["source", "Original source"],
+        ] as const
+      ).map(([view, label]) => (
+        <Button
+          key={view}
+          size="lg"
+          variant={mode === view ? "default" : "secondary"}
+          aria-pressed={mode === view}
+          onClick={() => {
+            setMode(view);
+            setResumeNotice("");
+          }}
+        >
+          {label}
+        </Button>
+      ))}
     </div>
   );
   return (
@@ -546,17 +511,14 @@ function LessonReaderContent({
             "reader",
             mode === "learning" && !pinyin ? "hide-pinyin" : "",
             mode === "learning" && !meanings ? "hide-meanings" : "",
-            preferences?.find((preference) => preference.id === "fontSize")
-              ?.value === "large"
-              ? "font-large"
-              : "",
+            preference("fontSize") === "large" ? "font-large" : "",
           ]
             .filter(Boolean)
             .join(" ")}
         >
           <header className="reader-header">
             <Button asChild variant="link">
-              <a href="/lessons"><Icon name="back" />Back to lessons</a>
+              <Link href="/lessons"><Icon name="back" />Back to lessons</Link>
             </Button>
             <div className="reader-title-group">
               <div className="pronunciation-heading">
@@ -589,11 +551,7 @@ function LessonReaderContent({
             {mode === "learning" && hasPinyin ? (
                 <CheckboxField
                   checked={pinyin}
-                  onCheckedChange={(checked) =>
-                    void db.preferences
-                      .put({ id: "pinyin", value: checked === true })
-                      .catch(() => setMessage("Preference could not be saved."))
-                  }
+                  onCheckedChange={(checked) => savePreference("pinyin", checked === true)}
                 >
                   Pinyin
                 </CheckboxField>
@@ -601,11 +559,7 @@ function LessonReaderContent({
               {mode === "learning" && hasMeaning ? (
                 <CheckboxField
                   checked={meanings}
-                  onCheckedChange={(checked) =>
-                    void db.preferences
-                      .put({ id: "meanings", value: checked === true })
-                      .catch(() => setMessage("Preference could not be saved."))
-                  }
+                  onCheckedChange={(checked) => savePreference("meanings", checked === true)}
                 >
                   Meanings
                 </CheckboxField>
@@ -656,8 +610,7 @@ function LessonReaderContent({
               {plan.core.map((item) =>
                 renderSection(item.section, learningSectionById.get(item.section.id), true),
               )}
-              {mode === "learning" &&
-              (plan.unavailable.length > 0 || plan.excludedItems > 0) ? (
+              {plan.unavailable.length > 0 || plan.excludedItems > 0 ? (
                 <details className="learning-availability">
                   <summary>
                     Source material outside Learning ({plan.unavailable.length}{" "}

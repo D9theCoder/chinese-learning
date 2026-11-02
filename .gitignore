@@ -39,6 +39,7 @@ node_modules/
 /.impeccable/live/*
 !/.impeccable/live/config.json
 
+
 # Private audio and browser-exported learner backups
 /assets/audio/
 chinese-learning-backup-*.json

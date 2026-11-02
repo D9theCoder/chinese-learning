@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type {
@@ -230,15 +231,17 @@ export function SearchPage() {
     }
     navigate(next);
   }
+  /** Re-runs the current search, bypassing cached content. */
+  function retry() {
+    refreshRequest.current = true;
+    setAttempt((count) => count + 1);
+  }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next = new URLSearchParams(params);
     next.set("q", draft);
     next.delete("item");
-    if (submitted && draft === term) {
-      refreshRequest.current = true;
-      setAttempt((count) => count + 1);
-    }
+    if (submitted && draft === term) retry();
     window.history.pushState(null, "", `${pathname}?${next}`);
   }
   const selectionUnavailable =
@@ -262,17 +265,29 @@ export function SearchPage() {
           )}
         />
         <Button asChild variant="secondary">
-          <a href={`/lessons/${entry.lesson_number}?view=source#source-${entry.id}`}>
+          <Link prefetch={false} href={`/lessons/${entry.lesson_number}?view=source#source-${entry.id}`}>
             Open source section
-          </a>
+          </Link>
         </Button>
       </Card>
     </section>
   );
+  const vocabularyResults = (entries: SourceObject[]) => (
+    <Card className="search-vocabulary-list">
+      <VocabularyList
+        layout="stacked"
+        entries={entries}
+        revision={revision}
+        returnTo={currentRoute}
+        selectedId={selectedId}
+        onSelectedChange={selectEntry}
+      />
+    </Card>
+  );
   return (
     <>
       <div className="page-intro">
-        <Button asChild variant="link"><a href="/express"><Icon name="back" />Back to Express Learn</a></Button>
+        <Button asChild variant="link"><Link href="/express"><Icon name="back" />Back to Express Learn</Link></Button>
         <h1>Explore the source</h1>
         <p>Find vocabulary, grammar, and sentences in your lessons.</p>
       </div>
@@ -338,7 +353,7 @@ export function SearchPage() {
             <Alert variant={tone}>
               {message}
               {tone === "error" ? (
-                <Button variant="secondary" onClick={() => { refreshRequest.current = true; setAttempt((count) => count + 1); }}>
+                <Button variant="secondary" onClick={retry}>
                   Try again
                 </Button>
               ) : null}
@@ -372,37 +387,15 @@ export function SearchPage() {
                       {label}
                       <span className="small muted">{entries.length}</span>
                     </h2>
-                    {group === "vocabulary" ? (
-                      <Card className="search-vocabulary-list">
-                        <VocabularyList
-                          layout="stacked"
-                          entries={entries}
-                          revision={revision}
-                          returnTo={currentRoute}
-                          selectedId={selectedId}
-                          onSelectedChange={selectEntry}
-                        />
-                      </Card>
-                    ) : (
-                      entries.map(sourceResult)
-                    )}
+                    {group === "vocabulary"
+                      ? vocabularyResults(entries)
+                      : entries.map(sourceResult)}
                   </section>
                 );
               })
-            : kind === "vocabulary" ? (
-                <Card className="search-vocabulary-list">
-                  <VocabularyList
-                    layout="stacked"
-                    entries={results}
-                    revision={revision}
-                    returnTo={currentRoute}
-                    selectedId={selectedId}
-                    onSelectedChange={selectEntry}
-                  />
-                </Card>
-              ) : (
-                results.map(sourceResult)
-              )}
+            : kind === "vocabulary"
+              ? vocabularyResults(results)
+              : results.map(sourceResult)}
         </div>
       </div>
     </>

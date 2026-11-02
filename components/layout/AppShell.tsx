@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
@@ -46,13 +47,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="app-header">
-        <a href="/" className="brand">
+        <Link href="/" className="brand">
           <span className="brand-mark" lang="zh-Hans">
             习
           </span>
           <span>Chinese learning</span>
-        </a>
-        <a
+        </Link>
+        <Link
           href={settings.href}
           className="header-settings"
           aria-label="Settings"
@@ -60,24 +61,27 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <Icon name={settings.icon} />
           <span>Settings</span>
-        </a>
+        </Link>
       </header>
       <div className="app-layout">
         <nav className="desktop-nav" aria-label="Main navigation">
           {destinations.map((item) => (
-            <a key={item.href} href={item.href} aria-current={current(item)}>
+            <Link key={item.href} href={item.href} aria-current={current(item)}>
               <Icon name={item.icon} />
               {item.label}
-            </a>
+            </Link>
           ))}
           <Separator className="separator" />
-          <a href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
+          <Link href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
             <Icon name="search" />Vocabulary
-          </a>
-          <a href={settings.href} aria-current={current(settings)}>
+          </Link>
+          <Link href="/quiz" aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}>
+            <Icon name="quiz" />Quiz
+          </Link>
+          <Link href={settings.href} aria-current={current(settings)}>
             <Icon name={settings.icon} />
             {settings.label}
-          </a>
+          </Link>
           <p>Your learning records stay on this device.</p>
         </nav>
         <main id="main" className="main-content">
@@ -86,10 +90,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <nav className="bottom-nav" aria-label="Mobile navigation">
         {destinations.map((item) => (
-          <a key={item.href} href={item.href} aria-current={current(item)}>
+          <Link key={item.href} href={item.href} aria-current={current(item)}>
             <Icon name={item.icon} />
             <span>{item.mobileLabel ?? item.label}</span>
-          </a>
+          </Link>
         ))}
       </nav>
     </>

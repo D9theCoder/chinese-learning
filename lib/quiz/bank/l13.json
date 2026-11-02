@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "lesson_number": 13,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l13-mc-01",
+      "vocab_ids": ["dc2-ec1-l13-v017"],
+      "kind": "context",
+      "prompt": "You want to say that you have already moved house. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我每天搬家。", "我想搬家。", "我已经搬家了。", "我们一起搬家吧。"],
+      "answer": 2,
+      "explanation": "已经 with the particle 了 says the move has already happened; the other choices describe habit, plans, or a suggestion."
+    },
+    {
+      "id": "quiz-l13-mc-02",
+      "vocab_ids": ["dc2-ec1-l13-v016", "dc2-ec1-l13-v025"],
+      "kind": "context",
+      "prompt": "You moved house yesterday. Which sentence says so?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["明天搬家了。", "昨天搬家了。", "昨天请客了。", "我们一起搬家吧。"],
+      "answer": 1,
+      "explanation": "昨天 marks yesterday and 搬家 means move house, so 昨天搬家了 says the move happened yesterday."
+    },
+    {
+      "id": "quiz-l13-mc-03",
+      "vocab_ids": ["dc2-ec1-l13-v031"],
+      "kind": "context",
+      "prompt": "Someone asks why you missed class. You were ill. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我很满意。", "我生病了。", "我写汉字了。", "我请客了。"],
+      "answer": 1,
+      "explanation": "生病 means to fall ill, and the particle 了 shows that you have become ill."
+    },
+    {
+      "id": "quiz-l13-mc-04",
+      "vocab_ids": ["dc2-ec1-l13-v026"],
+      "kind": "context",
+      "prompt": "You want to treat your friends to a meal. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想吃饭。", "我去你们家吃饭。", "你们请我吃饭。", "我请你们吃饭。"],
+      "answer": 3,
+      "explanation": "请 with a person and a meal means to treat them to dinner, the same sense as 请客."
+    },
+    {
+      "id": "quiz-l13-mc-05",
+      "vocab_ids": ["dc2-ec1-l13-v001"],
+      "kind": "context",
+      "prompt": "You would like to rent a house. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想走路。", "我想请客。", "我想租房子。", "我想玩儿。"],
+      "answer": 2,
+      "explanation": "租 means to rent, and 想 before it says you want to do that."
+    },
+    {
+      "id": "quiz-l13-mc-06",
+      "vocab_ids": ["dc2-ec1-l13-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 旁边 mean in this sentence?",
+      "prompt_zh": "房子在学校旁边。",
+      "choice_lang": "en",
+      "choices": ["beside, next to", "far away", "after class", "in the evening"],
+      "answer": 0,
+      "explanation": "In this sentence 旁边 means beside, so the house is next to the school."
+    },
+    {
+      "id": "quiz-l13-mc-07",
+      "vocab_ids": ["dc2-ec1-l13-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 又 mean in this sentence?",
+      "prompt_zh": "他又去看房子了。",
+      "choice_lang": "en",
+      "choices": ["again", "at all", "already", "usually"],
+      "answer": 0,
+      "explanation": "又 before a verb means again, so he went to look at the house once more."
+    },
+    {
+      "id": "quiz-l13-mc-08",
+      "vocab_ids": ["dc2-ec1-l13-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 每 mean in this sentence?",
+      "prompt_zh": "每个月要四千五百块钱。",
+      "choice_lang": "en",
+      "choices": ["some", "every, each", "only", "last"],
+      "answer": 1,
+      "explanation": "每 means every or each, so 每个月 means every month."
+    },
+    {
+      "id": "quiz-l13-mc-09",
+      "vocab_ids": ["dc2-ec1-l13-v013"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 最后 mean in this sentence?",
+      "prompt_zh": "最后他没租。",
+      "choice_lang": "en",
+      "choices": ["finally, in the end", "at the beginning", "every day", "far away"],
+      "answer": 0,
+      "explanation": "最后 here means finally or in the end, so in the end he did not rent it."
+    },
+    {
+      "id": "quiz-l13-mc-10",
+      "vocab_ids": ["dc2-ec1-l13-v011"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 贵 mean in this sentence?",
+      "prompt_zh": "房租太贵了。",
+      "choice_lang": "en",
+      "choices": ["far", "convenient", "new", "expensive"],
+      "answer": 3,
+      "explanation": "贵 means expensive, so the sentence says the rent is too high."
+    },
+    {
+      "id": "quiz-l13-mc-11",
+      "vocab_ids": ["dc2-ec1-l13-v018", "dc2-ec1-l13-v027"],
+      "kind": "response",
+      "prompt": "Someone asks how this apartment is. What is the most natural reply?",
+      "prompt_zh": "这套房子怎么样？",
+      "choice_lang": "zh",
+      "choices": ["我们一起吃吧。", "我已经搬家了。", "不错。", "不客气。"],
+      "answer": 2,
+      "explanation": "不错 answers how something is, meaning pretty good; the other replies do not address the apartment."
+    },
+    {
+      "id": "quiz-l13-mc-12",
+      "vocab_ids": ["dc2-ec1-l13-v011"],
+      "kind": "response",
+      "prompt": "Someone asks whether the rent is expensive. What is the most natural reply?",
+      "prompt_zh": "房租贵不贵？",
+      "choice_lang": "zh",
+      "choices": ["我没吃早饭。", "不太贵。", "我已经搬家了。", "我们一起吃吧。"],
+      "answer": 1,
+      "explanation": "不太贵 answers the yes-or-no question about whether the rent is expensive; the other replies do not address it."
+    },
+    {
+      "id": "quiz-l13-mc-13",
+      "vocab_ids": ["dc2-ec1-l13-v024", "dc2-ec1-l13-v005"],
+      "kind": "response",
+      "prompt": "Someone asks whether you have eaten breakfast. You have not. What is the most natural reply?",
+      "prompt_zh": "你吃早饭了吗？",
+      "choice_lang": "zh",
+      "choices": ["没有。你呢？", "不客气。", "我已经搬家了。", "好啊！"],
+      "answer": 0,
+      "explanation": "没有 answers that you have not eaten yet, and 你呢 turns the question back to the other person."
+    },
+    {
+      "id": "quiz-l13-mc-14",
+      "vocab_ids": ["dc2-ec1-l13-v018"],
+      "kind": "response",
+      "prompt": "Someone suggests eating together. What is the most natural reply to accept?",
+      "prompt_zh": "我们一起吃吧。",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "这套房子不错。", "我叫马丁。", "好啊！"],
+      "answer": 3,
+      "explanation": "好啊 accepts the suggestion to eat together; the other replies do not respond to it."
+    },
+    {
+      "id": "quiz-l13-mc-15",
+      "vocab_ids": ["dc2-ec1-l13-v020"],
+      "kind": "response",
+      "prompt": "Someone asks whether the house is far from school. What is the most natural reply?",
+      "prompt_zh": "离学校远吗？",
+      "choice_lang": "zh",
+      "choices": ["我们一起吃吧。", "不远，骑自行车、走路都行。", "我没有去看房子。", "不错，我很满意。"],
+      "answer": 1,
+      "explanation": "不远 answers whether it is far, and riding a bike or walking both work for getting there."
+    },
+    {
+      "id": "quiz-l13-mc-16",
+      "vocab_ids": ["dc2-ec1-l13-v025", "dc2-ec1-l13-v005"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I did not go yesterday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我没昨天去。", "我昨天去没。", "我昨天没去。", "我昨天不去了。"],
+      "answer": 2,
+      "explanation": "The negative 没 goes directly before the verb 去, and 昨天 comes before it."
+    },
+    {
+      "id": "quiz-l13-mc-17",
+      "vocab_ids": ["dc2-ec1-l13-v014"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'On Monday Yamada went to look at the house again'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["星期一山田去又看房子了。", "星期一山田去看又房子了。", "星期一山田去看房子又了。", "星期一山田又去看房子了。"],
+      "answer": 3,
+      "explanation": "又 must come before the verb it modifies, here 去."
+    },
+    {
+      "id": "quiz-l13-mc-18",
+      "vocab_ids": ["dc2-ec1-l13-v027"],
+      "kind": "grammar",
+      "prompt": "Which question means 'How do you say this in Chinese?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这个汉语说怎么？", "怎么这个汉语说？", "这个怎么汉语说？", "这个汉语怎么说？"],
+      "answer": 3,
+      "explanation": "怎么说 is the correct order for asking how to say something."
+    },
+    {
+      "id": "quiz-l13-mc-19",
+      "vocab_ids": ["dc2-ec1-l13-v002", "dc2-ec1-l13-v003"],
+      "kind": "measure_word",
+      "prompt": "Which phrase means 'one apartment' (a set of rooms)?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一本房子", "一支房子", "一套房子", "一台房子"],
+      "answer": 2,
+      "explanation": "套 is the measure word for a set such as a suite of rooms, so 一套房子 means one apartment."
+    },
+    {
+      "id": "quiz-l13-mc-20",
+      "vocab_ids": ["dc2-ec1-l13-v024"],
+      "kind": "context",
+      "prompt": "Someone asks if you have moved house yet. You have not. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我已经搬家了。", "我没有搬家。", "我们一起搬家吧。", "我每天搬家。"],
+      "answer": 1,
+      "explanation": "没有 before a verb says that the action has not happened yet."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l13-fb-01",
+      "vocab_id": "dc2-ec1-l13-v035",
+      "sentence": "我们一起___吧。",
+      "answer": "做练习",
+      "distractors": ["大", "远", "满意"],
+      "translation": "Let's do exercises together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-02",
+      "vocab_id": "dc2-ec1-l13-v033",
+      "sentence": "我每天___。",
+      "answer": "写汉字",
+      "distractors": ["离", "远", "大"],
+      "translation": "I write Chinese characters every day.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-03",
+      "vocab_id": "dc2-ec1-l13-v010",
+      "sentence": "每个月的___是四千五百块钱。",
+      "answer": "房租",
+      "distractors": ["离", "远", "满意"],
+      "translation": "The monthly rent is 4,500 yuan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-04",
+      "vocab_id": "dc2-ec1-l13-v008",
+      "sentence": "去学校很___。",
+      "answer": "方便",
+      "distractors": ["生病", "写汉字", "念课文"],
+      "translation": "Going to school is convenient.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-05",
+      "vocab_id": "dc2-ec1-l13-v007",
+      "sentence": "房子在学校___。",
+      "answer": "旁边",
+      "distractors": ["满意", "玩儿", "写汉字"],
+      "translation": "The house is beside the school.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-06",
+      "vocab_id": "dc2-ec1-l13-v030",
+      "sentence": "我们去___吧。",
+      "answer": "玩儿",
+      "distractors": ["不错", "满意", "大"],
+      "translation": "Let's go and have fun.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-07",
+      "vocab_id": "dc2-ec1-l13-v013",
+      "sentence": "___，他没租。",
+      "answer": "最后",
+      "distractors": ["请客", "离", "写汉字"],
+      "translation": "In the end, he did not rent it.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-08",
+      "vocab_id": "dc2-ec1-l13-v001",
+      "sentence": "我想___一套房子。",
+      "answer": "租",
+      "distractors": ["离", "远", "满意"],
+      "translation": "I want to rent an apartment.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-09",
+      "vocab_id": "dc2-ec1-l13-v020",
+      "sentence": "离学校___吗？",
+      "answer": "远",
+      "distractors": ["生病", "请客", "写汉字"],
+      "translation": "Is it far from school?",
+      "source_sentence_id": "dc2-ec1-l13-t008"
+    },
+    {
+      "id": "quiz-l13-fb-10",
+      "vocab_id": "dc2-ec1-l13-v011",
+      "sentence": "房租太___了。",
+      "answer": "贵",
+      "distractors": ["远", "满意", "玩儿"],
+      "translation": "The rent is too expensive.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-11",
+      "vocab_id": "dc2-ec1-l13-v023",
+      "sentence": "骑自行车、走路都___。",
+      "answer": "行",
+      "distractors": ["旁边", "请客", "大"],
+      "translation": "Riding a bike or walking are both fine.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-12",
+      "vocab_id": "dc2-ec1-l13-v021",
+      "sentence": "我们___路去学校。",
+      "answer": "走",
+      "distractors": ["请客", "大", "满意"],
+      "translation": "We walk to school.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-13",
+      "vocab_id": "dc2-ec1-l13-v027",
+      "sentence": "这套房子___样？",
+      "answer": "怎么",
+      "distractors": ["大", "远", "满意"],
+      "translation": "How is this apartment?",
+      "source_sentence_id": "dc2-ec1-l13-t004"
+    },
+    {
+      "id": "quiz-l13-fb-14",
+      "vocab_id": "dc2-ec1-l13-v028",
+      "sentence": "我___来了。",
+      "answer": "父母",
+      "distractors": ["大", "满意", "贵"],
+      "translation": "My parents came.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-15",
+      "vocab_id": "dc2-ec1-l13-v015",
+      "sentence": "我很___。",
+      "answer": "满意",
+      "distractors": ["请客", "写汉字", "念课文"],
+      "translation": "I am very satisfied.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-16",
+      "vocab_id": "dc2-ec1-l13-v017",
+      "sentence": "我___搬家了。",
+      "answer": "已经",
+      "distractors": ["最", "大", "满意"],
+      "translation": "I have already moved house.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-17",
+      "vocab_id": "dc2-ec1-l13-v009",
+      "sentence": "那套房子很___。",
+      "answer": "大",
+      "distractors": ["玩儿", "请客", "写汉字"],
+      "translation": "That apartment is very big.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-18",
+      "vocab_id": "dc2-ec1-l13-v031",
+      "sentence": "我昨天___了。",
+      "answer": "生病",
+      "distractors": ["旁边", "父母", "每天"],
+      "translation": "I fell ill yesterday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-19",
+      "vocab_id": "dc2-ec1-l13-v036",
+      "sentence": "我想去银行___。",
+      "answer": "换钱",
+      "distractors": ["上课", "睡觉", "做练习"],
+      "translation": "I want to go to the bank to change money.",
+      "source_sentence_id": null
+    }
+  ]
+}

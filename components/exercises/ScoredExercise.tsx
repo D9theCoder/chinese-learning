@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
@@ -17,15 +17,21 @@ import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
-  EVALUATOR_VERSION,
   scoreExercise,
   tableResponseKey,
   type ExerciseItemResult,
   type ExerciseResponseMap,
   type ExerciseScore,
 } from "@/lib/exercises/scoring";
-import { draftAttempt, scoredAttempt } from "@/lib/exercises/attempts";
 import {
+  draftAttempt,
+  hasResponse as anyResponse,
+  readSavedScore,
+  savedResponses,
+  scoredAttempt,
+} from "@/lib/exercises/attempts";
+import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
@@ -290,39 +296,6 @@ export function ScoredExercise({
   );
 }
 
-/**
- * Reads a submitted score back from storage. Per-item results only travel with
- * the answers that produced them: when the source or evaluator changed, the
- * historical score stays visible but obsolete correctness does not attach to
- * the current inputs.
- */
-function readSavedScore(
-  attempt: ExerciseAttemptSession["latest"],
-  revision: string,
-): { score: ExerciseScore; stale: boolean } | null {
-  if (!attempt || !attempt.completed || attempt.grading !== "scored")
-    return null;
-  const { score, earnedPoints, maxPoints } = attempt;
-  if (
-    typeof score !== "number" ||
-    typeof earnedPoints !== "number" ||
-    typeof maxPoints !== "number"
-  )
-    return null;
-  const stale =
-    attempt.corpusRevision !== revision ||
-    attempt.evaluatorVersion !== EVALUATOR_VERSION;
-  return {
-    score: {
-      score,
-      earnedPoints,
-      maxPoints,
-      results: stale ? [] : (attempt.itemResults ?? []),
-    },
-    stale,
-  };
-}
-
 function ScoredForm({
   definition,
   revision,
@@ -334,13 +307,7 @@ function ScoredForm({
 }) {
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = useMemo(
-    () =>
-      Object.fromEntries(
-        (session.latest?.responses ?? []).map((entry) => [
-          entry.itemId,
-          entry.value,
-        ]),
-      ),
+    () => savedResponses(session.latest),
     [session.latest],
   );
   const [responses, setResponses] =
@@ -358,10 +325,6 @@ function ScoredForm({
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
-  const timer = useRef<number | undefined>(undefined);
-
-  // A pending draft write must not outlive the component.
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
 
@@ -379,6 +342,7 @@ function ScoredForm({
       );
     }
   }
+  const draft = useDraftSaver(() => void persistDraft());
 
   function update(itemId: string, value: string | string[]) {
     if (identity.current.submitted) startDraft();
@@ -388,13 +352,12 @@ function ScoredForm({
     setScore(null);
     setStaleScore(false);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => void persistDraft(), 300);
+    draft.schedule();
   }
 
   async function submit() {
     if (!score) return;
-    window.clearTimeout(timer.current);
+    draft.cancel();
     try {
       await db.exerciseAttempts.put(
         scoredAttempt(
@@ -421,7 +384,7 @@ function ScoredForm({
   function retake() {
     startDraft();
     responsesRef.current = {};
-    window.clearTimeout(timer.current);
+    draft.cancel();
     setResponses({});
     setScore(null);
     setStaleScore(false);
@@ -429,11 +392,7 @@ function ScoredForm({
     setSaveFailed(false);
   }
 
-  const hasResponse = Object.values(responses).some((value) =>
-    Array.isArray(value)
-      ? value.some((entry) => entry.trim())
-      : value.trim(),
-  );
+  const hasResponse = anyResponse(responses);
   const resultByItem = new Map(
     score?.results.map((result) => [result.itemId, result]) ?? [],
   );

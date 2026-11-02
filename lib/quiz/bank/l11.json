@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "lesson_number": 11,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l11-mc-01",
+      "vocab_ids": ["dc2-ec1-l11-v014"],
+      "kind": "context",
+      "prompt": "Someone asks where you usually eat at school. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我平时在食堂吃饭。", "我在北京工作。", "我们一起收拾房间。", "我喜欢音乐。"],
+      "answer": 0,
+      "explanation": "平时 means usually and 食堂 is the canteen, so this reply says where you usually eat."
+    },
+    {
+      "id": "quiz-l11-mc-02",
+      "vocab_ids": ["dc2-ec1-l11-v023"],
+      "kind": "context",
+      "prompt": "Your friend thanks you for helping. What do you say to mean 'no need to thank me'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["明天见！", "你喜欢吗？", "我很渴。", "不用谢。"],
+      "answer": 3,
+      "explanation": "不用谢 means you do not need to be thanked, the natural reply to someone's thanks."
+    },
+    {
+      "id": "quiz-l11-mc-03",
+      "vocab_ids": ["dc2-ec1-l11-v010"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 上班 mean?",
+      "prompt_zh": "他每天都在公司上班。",
+      "choice_lang": "en",
+      "choices": ["to go to work", "to go to school", "to go shopping", "to go home"],
+      "answer": 0,
+      "explanation": "上班 means to go to work, and 公司 is the company where he works."
+    },
+    {
+      "id": "quiz-l11-mc-04",
+      "vocab_ids": ["dc2-ec1-l11-v017"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 做饭 mean?",
+      "prompt_zh": "我们在家做饭，一起吃。",
+      "choice_lang": "en",
+      "choices": ["to wash clothes", "to sleep", "to prepare a meal", "to go out"],
+      "answer": 2,
+      "explanation": "做饭 means to cook or prepare a meal, which fits being at home and eating together."
+    },
+    {
+      "id": "quiz-l11-mc-05",
+      "vocab_ids": ["dc2-ec1-l11-v031"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 一般 mean?",
+      "prompt_zh": "我一般在家看书。",
+      "choice_lang": "en",
+      "choices": ["never", "usually", "already", "far away"],
+      "answer": 1,
+      "explanation": "一般 means usually or generally, describing a habit."
+    },
+    {
+      "id": "quiz-l11-mc-06",
+      "vocab_ids": ["dc2-ec1-l11-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 聊天儿 mean?",
+      "prompt_zh": "我和同屋一块儿吃饭、聊天儿。",
+      "choice_lang": "en",
+      "choices": ["to chat", "to sing", "to draw", "to run"],
+      "answer": 0,
+      "explanation": "聊天儿 means to chat, which fits eating together and talking with a roommate."
+    },
+    {
+      "id": "quiz-l11-mc-07",
+      "vocab_ids": ["dc2-ec1-l11-v036"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 收拾 mean?",
+      "prompt_zh": "我和同屋一块儿收拾房间。",
+      "choice_lang": "en",
+      "choices": ["to buy", "to cook", "to tidy up", "to draw"],
+      "answer": 2,
+      "explanation": "收拾 means to tidy up or put in order, which fits cleaning a room."
+    },
+    {
+      "id": "quiz-l11-mc-08",
+      "vocab_ids": ["dc2-ec1-l11-v028"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 画儿 mean?",
+      "prompt_zh": "我学习中国画，我喜欢看画儿。",
+      "choice_lang": "en",
+      "choices": ["picture or painting", "music", "dance", "book"],
+      "answer": 0,
+      "explanation": "画儿 means a drawing or painting, which fits the context of studying Chinese painting."
+    },
+    {
+      "id": "quiz-l11-mc-09",
+      "vocab_ids": ["dc2-ec1-l11-v007"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'from eight in the morning to five in the afternoon'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["从下午五点到早上八点。", "到早上八点从下午五点。", "从早上八点到下午五点。", "早上八点从到下午五点。"],
+      "answer": 2,
+      "explanation": "从 introduces the starting time and 到 introduces the end, so the start time comes first."
+    },
+    {
+      "id": "quiz-l11-mc-10",
+      "vocab_ids": ["dc2-ec1-l11-v015"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'When I am tired, I rest'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我的时候累，我休息。", "时候的我累，我休息。", "我累时候的，我休息。", "我累的时候，我休息。"],
+      "answer": 3,
+      "explanation": "The pattern clause plus 的时候 means 'when' that clause happens, as in 累的时候 (when tired)."
+    },
+    {
+      "id": "quiz-l11-mc-11",
+      "vocab_ids": ["dc2-ec1-l11-v005"],
+      "kind": "response",
+      "prompt": "Someone asks where you work. What is a natural reply?",
+      "prompt_zh": "你在哪儿工作？",
+      "choice_lang": "zh",
+      "choices": ["在一家汽车公司。", "在食堂吃饭。", "在宿舍睡觉。", "在图书馆看书。"],
+      "answer": 0,
+      "explanation": "在一家汽车公司 names a workplace, which answers a question about where someone works."
+    },
+    {
+      "id": "quiz-l11-mc-12",
+      "vocab_ids": ["dc2-ec1-l11-v021", "dc2-ec1-l11-v022"],
+      "kind": "response",
+      "prompt": "Someone asks whether you know a friend's mobile phone number. You do. What do you say?",
+      "prompt_zh": "你知道他的手机号码吗？",
+      "choice_lang": "zh",
+      "choices": ["明天见！", "知道。", "不知道。", "不用谢。"],
+      "answer": 1,
+      "explanation": "知道 means to know, so it answers a yes-or-no question about knowing the number."
+    },
+    {
+      "id": "quiz-l11-mc-13",
+      "vocab_ids": ["dc2-ec1-l11-v033"],
+      "kind": "response",
+      "prompt": "Someone asks what you like to do in your free time. What is a natural reply?",
+      "prompt_zh": "你平时喜欢做什么？",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "明天见！", "我七点半去找你。", "我喜欢听音乐。"],
+      "answer": 3,
+      "explanation": "我喜欢听音乐 names something you enjoy doing, which matches the question about likes."
+    },
+    {
+      "id": "quiz-l11-mc-14",
+      "vocab_ids": ["dc2-ec1-l11-v011"],
+      "kind": "response",
+      "prompt": "Someone asks what you all do on weekends. What is a natural reply?",
+      "prompt_zh": "你们周末干什么？",
+      "choice_lang": "zh",
+      "choices": ["明天见！", "不客气。", "我一般在家看书、听音乐。", "我是中国人。"],
+      "answer": 2,
+      "explanation": "我一般在家看书、听音乐 describes weekend activities, which answers a question about 周末."
+    },
+    {
+      "id": "quiz-l11-mc-15",
+      "vocab_ids": ["dc2-ec1-l11-v022"],
+      "kind": "context",
+      "prompt": "You want to ask a friend for his mobile phone number. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你的名字是什么？", "你的手机号码是多少？", "你喝什么？", "你是中国人吗？"],
+      "answer": 1,
+      "explanation": "手机号码 means mobile phone number, and 多少 asks for the number."
+    },
+    {
+      "id": "quiz-l11-mc-16",
+      "vocab_ids": ["dc2-ec1-l11-v001"],
+      "kind": "context",
+      "prompt": "You want to introduce your roommate to a friend. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这是我的汽车。", "这是我的同屋。", "这是我的音乐。", "这是我的菜。"],
+      "answer": 1,
+      "explanation": "同屋 means roommate, so 这是我的同屋 introduces the person who shares your room."
+    },
+    {
+      "id": "quiz-l11-mc-17",
+      "vocab_ids": ["dc2-ec1-l11-v003"],
+      "kind": "measure_word",
+      "prompt": "Which measure word fits before 汽车公司 in the phrase 'one car company'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["本", "口", "块", "家"],
+      "answer": 3,
+      "explanation": "家 is the measure word for companies and families, so 一家汽车公司 means one car company."
+    },
+    {
+      "id": "quiz-l11-mc-18",
+      "vocab_ids": ["dc2-ec1-l11-v031", "dc2-ec1-l11-v033"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'I usually listen to music at home'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我一般在家听音乐。", "我在家一般音乐听。", "一般我音乐在家听。", "我音乐一般在家听。"],
+      "answer": 0,
+      "explanation": "一般 comes after the subject and before the place phrase 在家, and 听音乐 is the verb phrase."
+    },
+    {
+      "id": "quiz-l11-mc-19",
+      "vocab_ids": ["dc2-ec1-l11-v017"],
+      "kind": "context",
+      "prompt": "Your friend calls and asks what you are doing at home. You are cooking. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我在宿舍睡觉。", "我在家做饭。", "我在学校上课。", "我在公园爬山。"],
+      "answer": 1,
+      "explanation": "我在家做饭 says that you are cooking at home, which matches the situation."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l11-fb-01",
+      "vocab_id": "dc2-ec1-l11-v024",
+      "sentence": "不___谢。",
+      "answer": "用",
+      "distractors": ["客气", "几", "二"],
+      "translation": "No need to thank me.",
+      "source_sentence_id": "dc2-ec1-l11-t008"
+    },
+    {
+      "id": "quiz-l11-fb-02",
+      "vocab_id": "dc2-ec1-l11-v010",
+      "sentence": "他每天都在公司___。",
+      "answer": "上班",
+      "distractors": ["上课", "下课", "睡觉"],
+      "translation": "He goes to work at the company every day.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-03",
+      "vocab_id": "dc2-ec1-l11-v009",
+      "sentence": "从早上八点___下午五点。",
+      "answer": "到",
+      "distractors": ["不用", "东西", "音乐"],
+      "translation": "From 8 a.m. to 5 p.m.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-04",
+      "vocab_id": "dc2-ec1-l11-v001",
+      "sentence": "我的___是中国人。",
+      "answer": "同屋",
+      "distractors": ["上班", "北京", "南京"],
+      "translation": "My roommate is Chinese.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-05",
+      "vocab_id": "dc2-ec1-l11-v005",
+      "sentence": "他在一家汽车___工作。",
+      "answer": "公司",
+      "distractors": ["音乐", "东西", "房间"],
+      "translation": "He works at a car company.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-06",
+      "vocab_id": "dc2-ec1-l11-v012",
+      "sentence": "我___在食堂吃饭。",
+      "answer": "平时",
+      "distractors": ["上海", "北京", "南京"],
+      "translation": "I usually eat in the canteen.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-07",
+      "vocab_id": "dc2-ec1-l11-v036",
+      "sentence": "我和我同屋一块儿___房间，一块儿吃饭、聊天儿。",
+      "answer": "收拾",
+      "distractors": ["上班", "做饭", "上海"],
+      "translation": "My roommate and I tidy up the room together, and we eat and chat together.",
+      "source_sentence_id": "dc2-ec1-l11-t015"
+    },
+    {
+      "id": "quiz-l11-fb-08",
+      "vocab_id": "dc2-ec1-l11-v030",
+      "sentence": "你学习___吗？",
+      "answer": "中国画",
+      "distractors": ["菜", "房间", "北京"],
+      "translation": "Do you study Chinese painting?",
+      "source_sentence_id": "dc2-ec1-l11-t012"
+    },
+    {
+      "id": "quiz-l11-fb-09",
+      "vocab_id": "dc2-ec1-l11-v028",
+      "sentence": "我在一个学校学习画___。",
+      "answer": "画儿",
+      "distractors": ["收拾", "上班", "晚饭"],
+      "translation": "I study painting at a school.",
+      "source_sentence_id": "dc2-ec1-l11-t011"
+    },
+    {
+      "id": "quiz-l11-fb-10",
+      "vocab_id": "dc2-ec1-l11-v032",
+      "sentence": "我在家___音乐。",
+      "answer": "听",
+      "distractors": ["收拾", "学校", "菜"],
+      "translation": "I listen to music at home.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-11",
+      "vocab_id": "dc2-ec1-l11-v033",
+      "sentence": "我平时喜欢听___。",
+      "answer": "音乐",
+      "distractors": ["同屋", "宿舍", "房间"],
+      "translation": "I usually like to listen to music.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-12",
+      "vocab_id": "dc2-ec1-l11-v022",
+      "sentence": "你的手机___是多少？",
+      "answer": "号码",
+      "distractors": ["同屋", "音乐", "东西"],
+      "translation": "What is your mobile phone number?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-13",
+      "vocab_id": "dc2-ec1-l11-v011",
+      "sentence": "今天星期五，___你们都干什么？",
+      "answer": "周末",
+      "distractors": ["上海", "北京", "南京"],
+      "translation": "Today is Friday. What are you all doing on the weekend?",
+      "source_sentence_id": "dc2-ec1-l11-t009"
+    },
+    {
+      "id": "quiz-l11-fb-14",
+      "vocab_id": "dc2-ec1-l11-v020",
+      "sentence": "他不在。现在他在朋友家吃___。",
+      "answer": "晚饭",
+      "distractors": ["宿舍", "音乐", "房间"],
+      "translation": "He is not in. Right now he is having supper at a friend's home.",
+      "source_sentence_id": "dc2-ec1-l11-t004"
+    },
+    {
+      "id": "quiz-l11-fb-15",
+      "vocab_id": "dc2-ec1-l11-v017",
+      "sentence": "休息的时候，我们在家___。",
+      "answer": "做饭",
+      "distractors": ["下课", "上海", "北京"],
+      "translation": "When we rest, we cook at home.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-16",
+      "vocab_id": "dc2-ec1-l11-v018",
+      "sentence": "我做韩国___，我们一起吃。",
+      "answer": "菜",
+      "distractors": ["宿舍", "同学", "房间"],
+      "translation": "I cook Korean dishes, and we eat together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-17",
+      "vocab_id": "dc2-ec1-l11-v034",
+      "sentence": "我去超市买___。",
+      "answer": "东西",
+      "distractors": ["房间", "同学", "学校"],
+      "translation": "I go to the supermarket to buy things.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l11-fb-18",
+      "vocab_id": "dc2-ec1-l11-v031",
+      "sentence": "我___在家看书。",
+      "answer": "一般",
+      "distractors": ["太", "做饭", "收拾"],
+      "translation": "I usually read at home.",
+      "source_sentence_id": null
+    }
+  ]
+}

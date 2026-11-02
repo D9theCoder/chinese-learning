@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Bookmark } from "lucide-react";
@@ -44,19 +45,19 @@ export default function FlaggedMaterial() {
     finally { setBusy(null); }
   }
   return <>
-    <Button asChild variant="link"><a href="/express"><Icon name="back" />Express Learn</a></Button>
+    <Button asChild variant="link"><Link href="/express"><Icon name="back" />Express Learn</Link></Button>
     <div className="page-intro"><h1>Flagged material</h1><p>Everything you saved for later, across your textbook and practice.</p></div>
     {actionError ? <StudyAlert variant="error">{actionError}</StudyAlert> : null}
     {marks === null || current?.error ? <StudyAlert variant="error"><p>{current?.error ?? "Your saved flags could not be read. Check browser storage and retry."}</p><Button variant="secondary" onClick={() => { setResource(null); setRetry((value) => value + 1); }}>Retry</Button></StudyAlert>
       : marks === undefined || (key !== "[]" && !current?.entries) ? <div role="status" aria-label="Loading flagged material"><Skeleton /><Skeleton /></div>
-      : !marks.length ? <Empty className="study-empty"><Bookmark size={24} aria-hidden="true" /><h2>No flagged material yet</h2><p>Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.</p><Button asChild><a href="/express">Explore material</a></Button></Empty>
+      : !marks.length ? <Empty className="study-empty"><Bookmark size={24} aria-hidden="true" /><h2>No flagged material yet</h2><p>Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.</p><Button asChild><Link href="/express">Explore material</Link></Button></Empty>
       : <><p className="small muted" role="status">{marks.length} saved flags</p>{flagGroups.map((group) => {
         const entries = current?.entries?.filter((entry) => entry.kind === group.kind) ?? [];
         if (!entries.length) return null;
         return <section className="flagged-group" key={group.kind}><h2>{group.label} <span className="small muted">{entries.length}</span></h2><Card className="flagged-list">{entries.map((entry) => <div className="flagged-row" key={entry.id}>
           <div><p lang={/\p{Script=Han}/u.test(entry.title) ? "zh-Hans" : undefined} className="zh">{entry.title}</p>{entry.pinyin ? <p className="pinyin"><PinyinText>{entry.pinyin}</PinyinText></p> : null}{entry.meaning ? <p>{entry.meaning}</p> : null}
             <p className="small muted">{entry.lessonNumber ? `Lesson ${entry.lessonNumber}` : entry.kind === "unavailable" ? "The source item is unavailable. Your flag is retained." : "Character practice"}</p>
-            {entry.href ? <Button asChild variant="link"><a href={entry.href}>{entry.kind === "characters" ? "Open writing practice" : "Open original context"}</a></Button> : null}
+            {entry.href ? <Button asChild variant="link"><Link prefetch={false} href={entry.href}>{entry.kind === "characters" ? "Open writing practice" : "Open original context"}</Link></Button> : null}
           </div>
           <Button variant="ghost" disabled={busy !== null} onClick={() => void unflag(entry.id)} aria-label={`Remove flag: ${entry.title}`}><Bookmark size={18} fill="currentColor" aria-hidden="true" />{busy === entry.id ? "Removing…" : "Remove flag"}</Button>
         </div>)}</Card></section>;

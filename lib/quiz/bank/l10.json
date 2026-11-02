@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "lesson_number": 10,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l10-mc-01",
+      "vocab_ids": ["dc2-ec1-l10-v017"],
+      "kind": "context",
+      "prompt": "You want to ask a friend whether he is busy this Sunday. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你喝茶吗？", "这个星期天你忙不忙？", "你们多少钱？", "你是中国人吗？"],
+      "answer": 1,
+      "explanation": "忙不忙 asks whether someone is busy, which fits a question about this Sunday."
+    },
+    {
+      "id": "quiz-l10-mc-02",
+      "vocab_ids": ["dc2-ec1-l10-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 出发 mean?",
+      "prompt_zh": "我们早上八点出发。",
+      "choice_lang": "en",
+      "choices": ["to set off", "to arrive", "to go shopping", "to take a rest"],
+      "answer": 0,
+      "explanation": "出发 means to set off or start a journey, so the group leaves at eight in the morning."
+    },
+    {
+      "id": "quiz-l10-mc-03",
+      "vocab_ids": ["dc2-ec1-l10-v021"],
+      "kind": "response",
+      "prompt": "Someone asks whether everyone is tired. What is the most natural reply?",
+      "prompt_zh": "大家累不累？",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "明天见！", "累！", "好啊！"],
+      "answer": 2,
+      "explanation": "累不累 is a yes-or-no question about tiredness, so 累！ is the natural answer."
+    },
+    {
+      "id": "quiz-l10-mc-04",
+      "vocab_ids": ["dc2-ec1-l10-v024"],
+      "kind": "response",
+      "prompt": "Your friend suggests a short rest. How do you agree?",
+      "prompt_zh": "我觉得很累，我们休息一下吧。",
+      "choice_lang": "zh",
+      "choices": ["好啊！", "不客气。", "我是中国人。", "明天见！"],
+      "answer": 0,
+      "explanation": "好啊 is a natural way to agree to a suggestion, and the other replies do not respond to it."
+    },
+    {
+      "id": "quiz-l10-mc-05",
+      "vocab_ids": ["dc2-ec1-l10-v009"],
+      "kind": "grammar",
+      "prompt": "Which sentence has the correct word order?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["非常风景漂亮。", "风景漂亮非常。", "漂亮非常风景。", "风景非常漂亮。"],
+      "answer": 3,
+      "explanation": "非常 goes before the adjective it modifies, as in 非常漂亮 (very beautiful)."
+    },
+    {
+      "id": "quiz-l10-mc-06",
+      "vocab_ids": ["dc2-ec1-l10-v003"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly says that there are many trees and flowers there?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["那里很多有树和花。", "树和花有那里很多。", "那里有很多树和花。", "那里有树很多和花。"],
+      "answer": 2,
+      "explanation": "那里有 introduces what exists there, and 很多 comes before the noun 树."
+    },
+    {
+      "id": "quiz-l10-mc-07",
+      "vocab_ids": ["dc2-ec1-l10-v020"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 找 mean in this sentence?",
+      "prompt_zh": "我七点半去找你。",
+      "choice_lang": "en",
+      "choices": ["to go and see someone", "to pay for something", "to take a bath", "to set off"],
+      "answer": 0,
+      "explanation": "找 here means to go and look for or see someone, so 去找你 means going to see you."
+    },
+    {
+      "id": "quiz-l10-mc-08",
+      "vocab_ids": ["dc2-ec1-l10-v029"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 一点儿 mean in this sentence?",
+      "prompt_zh": "我们去那儿喝一点儿茶。",
+      "choice_lang": "en",
+      "choices": ["very much", "a little", "all together", "outside"],
+      "answer": 1,
+      "explanation": "一点儿 means a little or a bit, so the sentence says they will drink a little tea."
+    },
+    {
+      "id": "quiz-l10-mc-09",
+      "vocab_ids": ["dc2-ec1-l10-v024", "dc2-ec1-l10-v022"],
+      "kind": "context",
+      "prompt": "Your friend has been climbing for hours and looks exhausted. What do you suggest?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我们明天见。", "你们几点吃饭？", "我们去跑步吧。", "我们休息一下吧。"],
+      "answer": 3,
+      "explanation": "Suggesting a rest fits someone who is exhausted; the other choices ignore the tiredness or suggest more exercise."
+    },
+    {
+      "id": "quiz-l10-mc-10",
+      "vocab_ids": ["dc2-ec1-l10-v018"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I hear that Xishan is very beautiful'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我听说西山非常漂亮。", "西山听说我非常漂亮。", "我非常听说西山漂亮。", "听说我西山漂亮非常。"],
+      "answer": 0,
+      "explanation": "听说 introduces something one has heard, and 非常 goes before 漂亮."
+    },
+    {
+      "id": "quiz-l10-mc-11",
+      "vocab_ids": ["dc2-ec1-l10-v032"],
+      "kind": "context",
+      "prompt": "You feel very hungry and want to say so. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我很饿。", "我很渴。", "我很冷。", "我很热。"],
+      "answer": 0,
+      "explanation": "饿 means hungry, so 我很饿 says that you are hungry."
+    },
+    {
+      "id": "quiz-l10-mc-12",
+      "vocab_ids": ["dc2-ec1-l10-v034"],
+      "kind": "context",
+      "prompt": "You think a book costs too much and want to say it is expensive. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这本书很便宜。", "这本书很多。", "这本书很贵。", "这本书很新鲜。"],
+      "answer": 2,
+      "explanation": "贵 means expensive, so 这本书很贵 says the book costs a lot."
+    },
+    {
+      "id": "quiz-l10-mc-13",
+      "vocab_ids": ["dc2-ec1-l10-v028"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 喝 mean in this sentence?",
+      "prompt_zh": "我很渴，我想喝水。",
+      "choice_lang": "en",
+      "choices": ["to eat", "to buy", "to drink", "to wash"],
+      "answer": 2,
+      "explanation": "喝 means to drink, so 想喝水 means wanting to drink water."
+    },
+    {
+      "id": "quiz-l10-mc-14",
+      "vocab_ids": ["dc2-ec1-l10-v025"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly asks someone to take a look?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你一下看。", "你看一下。", "你看下一。", "一下你看。"],
+      "answer": 1,
+      "explanation": "一下 goes after a verb to mean one try, so 看一下 means take a look."
+    },
+    {
+      "id": "quiz-l10-mc-15",
+      "vocab_ids": ["dc2-ec1-l10-v014"],
+      "kind": "response",
+      "prompt": "Someone asks where your group will go climbing. How do you answer?",
+      "prompt_zh": "你们去哪儿爬山？",
+      "choice_lang": "zh",
+      "choices": ["我很渴。", "早上八点。", "去西山。", "我是中国人。"],
+      "answer": 2,
+      "explanation": "去西山 names the place, which answers a question that starts with 哪儿."
+    },
+    {
+      "id": "quiz-l10-mc-16",
+      "vocab_ids": ["dc2-ec1-l10-v010"],
+      "kind": "response",
+      "prompt": "Someone asks what you think of Xishan. What is a natural reply?",
+      "prompt_zh": "你觉得西山怎么样？",
+      "choice_lang": "zh",
+      "choices": ["明天见！", "十点。", "我喝茶。", "非常漂亮。"],
+      "answer": 3,
+      "explanation": "非常漂亮 gives an opinion about how the place looks, which answers 怎么样."
+    },
+    {
+      "id": "quiz-l10-mc-17",
+      "vocab_ids": ["dc2-ec1-l10-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 新鲜 mean in this sentence?",
+      "prompt_zh": "空气非常新鲜。",
+      "choice_lang": "en",
+      "choices": ["cold", "fresh", "famous", "cheap"],
+      "answer": 1,
+      "explanation": "新鲜 means fresh, so the sentence says the air is very fresh."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l10-fb-01",
+      "vocab_id": "dc2-ec1-l10-v024",
+      "sentence": "我也觉得很累，我们___一下吧。",
+      "answer": "休息",
+      "distractors": ["公园", "便宜", "冷"],
+      "translation": "I also feel very tired, so let's take a short rest.",
+      "source_sentence_id": "dc2-ec1-l10-t012"
+    },
+    {
+      "id": "quiz-l10-fb-02",
+      "vocab_id": "dc2-ec1-l10-v025",
+      "sentence": "我们休息___吧。",
+      "answer": "一下",
+      "distractors": ["一共", "书", "出发"],
+      "translation": "Let's take a rest for a moment.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-03",
+      "vocab_id": "dc2-ec1-l10-v029",
+      "sentence": "前边有一个小茶馆，我们去那儿喝___茶，好不好？",
+      "answer": "一点儿",
+      "distractors": ["树", "公园", "漂亮"],
+      "translation": "There is a small teahouse ahead. Let's go there and have a little tea, shall we?",
+      "source_sentence_id": "dc2-ec1-l10-t013"
+    },
+    {
+      "id": "quiz-l10-fb-04",
+      "vocab_id": "dc2-ec1-l10-v019",
+      "sentence": "太好了。我们早上八点___。",
+      "answer": "出发",
+      "distractors": ["公园", "便宜", "水"],
+      "translation": "Great. We set off at eight in the morning.",
+      "source_sentence_id": "dc2-ec1-l10-t008"
+    },
+    {
+      "id": "quiz-l10-fb-05",
+      "vocab_id": "dc2-ec1-l10-v018",
+      "sentence": "___西山非常漂亮，我也想跟你们一起去。",
+      "answer": "听说",
+      "distractors": ["出发", "呼吸", "渴"],
+      "translation": "I've heard that Xishan is very beautiful, and I want to go with you too.",
+      "source_sentence_id": "dc2-ec1-l10-t007"
+    },
+    {
+      "id": "quiz-l10-fb-06",
+      "vocab_id": "dc2-ec1-l10-v014",
+      "sentence": "星期天我们去___，你去不去？",
+      "answer": "爬山",
+      "distractors": ["呼吸", "小", "便宜"],
+      "translation": "This Sunday we are going to climb a mountain. Are you coming or not?",
+      "source_sentence_id": "dc2-ec1-l10-t004"
+    },
+    {
+      "id": "quiz-l10-fb-07",
+      "vocab_id": "dc2-ec1-l10-v020",
+      "sentence": "我七点半去___你。",
+      "answer": "找",
+      "distractors": ["公园", "漂亮", "冷"],
+      "translation": "I'll come to find you at 7:30.",
+      "source_sentence_id": "dc2-ec1-l10-t009"
+    },
+    {
+      "id": "quiz-l10-fb-08",
+      "vocab_id": "dc2-ec1-l10-v017",
+      "sentence": "我不___。",
+      "answer": "忙",
+      "distractors": ["公园", "城市", "树"],
+      "translation": "I am not busy.",
+      "source_sentence_id": "dc2-ec1-l10-t003"
+    },
+    {
+      "id": "quiz-l10-fb-09",
+      "vocab_id": "dc2-ec1-l10-v023",
+      "sentence": "我也___很累，我们休息一下吧。",
+      "answer": "觉得",
+      "distractors": ["出发", "找", "呼吸"],
+      "translation": "I also feel very tired, so let's take a short rest.",
+      "source_sentence_id": "dc2-ec1-l10-t012"
+    },
+    {
+      "id": "quiz-l10-fb-10",
+      "vocab_id": "dc2-ec1-l10-v028",
+      "sentence": "我很渴，我想___水。",
+      "answer": "喝",
+      "distractors": ["树", "公园", "漂亮"],
+      "translation": "I'm very thirsty, and I want to drink some water.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-11",
+      "vocab_id": "dc2-ec1-l10-v005",
+      "sentence": "我们喝一点儿___。",
+      "answer": "水",
+      "distractors": ["树", "公园", "漂亮"],
+      "translation": "Let's drink a little water.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-12",
+      "vocab_id": "dc2-ec1-l10-v001",
+      "sentence": "这个___西边有一个公园。",
+      "answer": "城市",
+      "distractors": ["漂亮", "累", "饿"],
+      "translation": "There is a park to the west of this city.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-13",
+      "vocab_id": "dc2-ec1-l10-v004",
+      "sentence": "每天都有很多人去那里爬___，看风景。",
+      "answer": "山",
+      "distractors": ["水", "花", "城市"],
+      "translation": "Every day many people go there to climb mountains and enjoy the scenery.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-14",
+      "vocab_id": "dc2-ec1-l10-v002",
+      "sentence": "我们去___看风景。",
+      "answer": "公园",
+      "distractors": ["冷", "渴", "饿"],
+      "translation": "Let's go to the park to enjoy the scenery.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-15",
+      "vocab_id": "dc2-ec1-l10-v006",
+      "sentence": "那里有山，有水，有___，有花。",
+      "answer": "树",
+      "distractors": ["新鲜", "漂亮", "累"],
+      "translation": "There are mountains, water, trees and flowers there.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-16",
+      "vocab_id": "dc2-ec1-l10-v007",
+      "sentence": "这个___很漂亮。",
+      "answer": "花",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "This flower is very beautiful.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-17",
+      "vocab_id": "dc2-ec1-l10-v012",
+      "sentence": "空气非常___。",
+      "answer": "新鲜",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "The air is very fresh.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-18",
+      "vocab_id": "dc2-ec1-l10-v003",
+      "sentence": "___有很多人爬山。",
+      "answer": "那里",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "There are many people climbing mountains there.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-19",
+      "vocab_id": "dc2-ec1-l10-v021",
+      "sentence": "___都很累，我们休息一下吧。",
+      "answer": "大家",
+      "distractors": ["公园", "便宜", "饿"],
+      "translation": "Everyone is very tired, so let's take a short rest.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-20",
+      "vocab_id": "dc2-ec1-l10-v031",
+      "sentence": "今天很___，我们喝水吧。",
+      "answer": "热",
+      "distractors": ["公园", "便宜", "山"],
+      "translation": "It's very hot today, so let's drink some water.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-21",
+      "vocab_id": "dc2-ec1-l10-v030",
+      "sentence": "这个茶很___，我不喝。",
+      "answer": "冷",
+      "distractors": ["公园", "山", "树"],
+      "translation": "This tea is cold, so I won't drink it.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-22",
+      "vocab_id": "dc2-ec1-l10-v035",
+      "sentence": "这本书很___，我买两本。",
+      "answer": "便宜",
+      "distractors": ["热", "饿", "渴"],
+      "translation": "This book is cheap, so I'll buy two copies.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-23",
+      "vocab_id": "dc2-ec1-l10-v032",
+      "sentence": "我很___，我们去吃饭吧。",
+      "answer": "饿",
+      "distractors": ["树", "公园", "便宜"],
+      "translation": "I'm very hungry, so let's go and eat.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-24",
+      "vocab_id": "dc2-ec1-l10-v034",
+      "sentence": "这本书很___，我不买。",
+      "answer": "贵",
+      "distractors": ["热", "饿", "渴"],
+      "translation": "This book is expensive, so I won't buy it.",
+      "source_sentence_id": null
+    }
+  ]
+}

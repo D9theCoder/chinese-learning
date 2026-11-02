@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "@/lib/storage/db.client";
 import { PracticeSession } from "@/lib/writing/practice-model";
 import { enrollVocabulary, enrollWriting, rateCard } from "@/lib/review/fsrs";
@@ -7,7 +7,6 @@ import { Rating } from "ts-fsrs";
 beforeEach(async () => {
   for (const table of db.tables) await table.clear();
 });
-afterEach(() => undefined);
 
 describe("writing metrics and opt-in review", () => {
   it("records actual callbacks and ignores events after a session closes", () => {

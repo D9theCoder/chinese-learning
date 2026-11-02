@@ -1,5 +1,11 @@
+import { Suspense } from "react";
 import { WritingPage } from "@/components/writing/WritingPage";
+import { Skeleton } from "@/components/ui/skeleton";
 export const metadata = { title: "Writing practice" };
 export default function Page() {
-  return <WritingPage />;
+  return (
+    <Suspense fallback={<Skeleton className="large" />}>
+      <WritingPage />
+    </Suspense>
+  );
 }

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   object,
@@ -301,16 +302,16 @@ function VocabularyRows({
             </Alert>
           ) : null}
           {selected && sourceLinks[String(selected.id)] ? (
-            <Button asChild variant="link"><a href={sourceLinks[String(selected.id)]}>Open original source</a></Button>
+            <Button asChild variant="link"><Link href={sourceLinks[String(selected.id)]}>Open original source</Link></Button>
           ) : null}
           {records(selected?.source_occurrences).length ? <div className="vocabulary-occurrences">
             <h3>In your lessons</h3>
             {records(selected?.source_occurrences).map((occurrence) => {
               const title = text(occurrence.lesson_title);
               return <Button asChild variant="link" key={String(occurrence.id)}>
-                <a href={`/lessons/${occurrence.lesson_number}?view=source#source-${occurrence.id}`}>
+                <Link prefetch={false} href={`/lessons/${occurrence.lesson_number}?view=source#source-${occurrence.id}`}>
                   {title ? <><span lang="zh-Hans">{title}</span> · Lesson {String(occurrence.lesson_number)}</> : `Lesson ${String(occurrence.lesson_number)}`}
-                </a>
+                </Link>
               </Button>;
             })}
           </div> : null}
