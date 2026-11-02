@@ -60,6 +60,16 @@ export default function StrokePractice({
   const [outline, setOutline] = useState(!blind);
   const [started, setStarted] = useState(false);
   const [retry, setRetry] = useState(0);
+  // A new character or mode builds a new writer; reset its controls until the
+  // geometry loads, matching the writer's initial outline.
+  const writerKey = `${character}:${blind}:${retry}`;
+  const [loadedKey, setLoadedKey] = useState(writerKey);
+  if (loadedKey !== writerKey) {
+    setLoadedKey(writerKey);
+    setReady(false);
+    setStarted(false);
+    setOutline(!blind);
+  }
   useEffect(() => {
     const node = target.current;
     if (!node) return;

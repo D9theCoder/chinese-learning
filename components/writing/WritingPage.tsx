@@ -59,6 +59,10 @@ export function WritingPage() {
     const query = new URLSearchParams(window.location.search);
     const character = query.get("character");
     const source = query.get("source");
+    // Independent of the source item lookup below, so start it right away.
+    const charactersRequest = fetch("/api/corpus/characters", {
+      signal: abort.signal,
+    }).catch(() => null);
     void (async () => {
       const contextual: Selection[] = [];
       if (character && /^\p{Script=Han}$/u.test(character)) {
@@ -117,9 +121,7 @@ export function WritingPage() {
       // character index. The contextual source word leads the list.
       const eligible: Selection[] = [...contextual];
       const seen = new Set(contextual.map((choice) => choice.character));
-      const response = await fetch("/api/corpus/characters", {
-        signal: abort.signal,
-      }).catch(() => null);
+      const response = await charactersRequest;
       if (abort.signal.aborted) return;
       if (!response?.ok) {
         if (active) {
