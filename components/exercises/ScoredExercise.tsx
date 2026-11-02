@@ -17,7 +17,6 @@ import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
-  EVALUATOR_VERSION,
   scoreExercise,
   tableResponseKey,
   type ExerciseItemResult,
@@ -27,10 +26,12 @@ import {
 import {
   draftAttempt,
   hasResponse as anyResponse,
+  readSavedScore,
   savedResponses,
   scoredAttempt,
 } from "@/lib/exercises/attempts";
 import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
@@ -295,39 +296,6 @@ export function ScoredExercise({
   );
 }
 
-/**
- * Reads a submitted score back from storage. Per-item results only travel with
- * the answers that produced them: when the source or evaluator changed, the
- * historical score stays visible but obsolete correctness does not attach to
- * the current inputs.
- */
-function readSavedScore(
-  attempt: ExerciseAttemptSession["latest"],
-  revision: string,
-): { score: ExerciseScore; stale: boolean } | null {
-  if (!attempt || !attempt.completed || attempt.grading !== "scored")
-    return null;
-  const { score, earnedPoints, maxPoints } = attempt;
-  if (
-    typeof score !== "number" ||
-    typeof earnedPoints !== "number" ||
-    typeof maxPoints !== "number"
-  )
-    return null;
-  const stale =
-    attempt.corpusRevision !== revision ||
-    attempt.evaluatorVersion !== EVALUATOR_VERSION;
-  return {
-    score: {
-      score,
-      earnedPoints,
-      maxPoints,
-      results: stale ? [] : (attempt.itemResults ?? []),
-    },
-    stale,
-  };
-}
-
 function ScoredForm({
   definition,
   revision,
@@ -357,7 +325,6 @@ function ScoredForm({
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
-  const timer = useRef<number | undefined>(undefined);
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
 
@@ -375,6 +342,7 @@ function ScoredForm({
       );
     }
   }
+  const draft = useDraftSaver(() => void persistDraft());
 
   function update(itemId: string, value: string | string[]) {
     if (identity.current.submitted) startDraft();
@@ -384,8 +352,7 @@ function ScoredForm({
     setScore(null);
     setStaleScore(false);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => void persistDraft(), 300);
+    draft.schedule();
   }
 
   async function submit() {
@@ -401,7 +368,7 @@ function ScoredForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
+      draft.cancel();
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`,
@@ -417,7 +384,7 @@ function ScoredForm({
   function retake() {
     startDraft();
     responsesRef.current = {};
-    window.clearTimeout(timer.current);
+    draft.cancel();
     setResponses({});
     setScore(null);
     setStaleScore(false);

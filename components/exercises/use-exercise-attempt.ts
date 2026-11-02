@@ -76,3 +76,42 @@ export function useExerciseAttempt(
 
   return { latest, loaded, failed, identity, startDraft, markSubmitted };
 }
+
+/**
+ * Debounces draft saves. A save still pending when the form unmounts is
+ * written immediately rather than left to fire after the form is gone.
+ */
+export function useDraftSaver(save: () => void, delay = 300) {
+  const timer = useRef<number | undefined>(undefined);
+  const saveRef = useRef(save);
+  useEffect(() => {
+    saveRef.current = save;
+  });
+  useEffect(
+    () => () => {
+      if (timer.current === undefined) return;
+      window.clearTimeout(timer.current);
+      saveRef.current();
+    },
+    [],
+  );
+  function cancel() {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+  }
+  return {
+    schedule() {
+      cancel();
+      timer.current = window.setTimeout(() => {
+        timer.current = undefined;
+        saveRef.current();
+      }, delay);
+    },
+    cancel,
+    flush() {
+      if (timer.current === undefined) return;
+      cancel();
+      saveRef.current();
+    },
+  };
+}

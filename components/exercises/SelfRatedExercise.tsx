@@ -10,6 +10,7 @@ import type { ExerciseDefinition } from "@/lib/exercises/types";
 import { draftAttempt, selfRatedAttempt } from "@/lib/exercises/attempts";
 import { SelfRatingSelect } from "./SelfRatingSelect";
 import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
@@ -53,27 +54,31 @@ function SelfRatedForm({
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const answerRef = useRef(answer);
-  const timer = useRef<number | undefined>(undefined);
   const itemId = definition.items[0]?.id ?? "response";
-
-  function saveDraft() {
+  const draft = useDraftSaver(() => {
+    // A submitted attempt is immutable; only an open draft is saved.
+    if (identity.current.submitted) return;
     const value = answerRef.current;
     void db.exerciseAttempts
       .put(
         draftAttempt(definition.id, identity.current, value ? { [itemId]: value } : {}),
       )
       .catch(() => {});
-  }
+  });
 
   function change(value: string) {
     if (identity.current.submitted) startDraft();
     answerRef.current = value;
     setAnswer(value);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      if (!identity.current.submitted) saveDraft();
-    }, 300);
+    draft.schedule();
+  }
+
+  function changeRating(value: SelfRating | "") {
+    // Re-rating after a save records a new attempt instead of rewriting it.
+    if (identity.current.submitted) startDraft();
+    setRating(value);
+    setMessage("");
   }
 
   async function save() {
@@ -88,7 +93,7 @@ function SelfRatedForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
+      draft.cancel();
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated practice. No automatic correctness score was applied.",
@@ -118,10 +123,7 @@ function SelfRatedForm({
           placeholder="Write your response here"
           aria-describedby={`${fieldId}-help`}
           onChange={(event) => change(event.target.value)}
-          onBlur={() => {
-            window.clearTimeout(timer.current);
-            saveDraft();
-          }}
+          onBlur={draft.flush}
         />
       </Field>
 
@@ -130,7 +132,7 @@ function SelfRatedForm({
         label="How did it go?"
         help="Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         value={rating}
-        onChange={setRating}
+        onChange={changeRating}
       />
 
       <div className="exercise-actions">

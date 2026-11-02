@@ -25,6 +25,7 @@ import {
 import {
   draftAttempt,
   hasResponse,
+  readSavedScore,
   savedResponses,
   scoredAttempt,
   selfRatedAttempt,
@@ -40,6 +41,7 @@ import {
   type SpeechRecognitionAdapter,
 } from "@/lib/speech/recognition";
 import {
+  useDraftSaver,
   useExerciseAttempt,
   type ExerciseAttemptSession,
 } from "./use-exercise-attempt";
@@ -94,7 +96,9 @@ function SpeakingForm({
   );
   const initialItemId = definition.items[0]?.id ?? "response";
   const [activeItemId, setActiveItemId] = useState(initialItemId);
-  const [score, setScore] = useState<ExerciseScore | null>(null);
+  const [score, setScore] = useState<ExerciseScore | null>(
+    () => readSavedScore(session.latest, revision)?.score ?? null,
+  );
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const [recorder, setRecorder] = useState<VoiceRecorderState>({
@@ -113,7 +117,13 @@ function SpeakingForm({
   const recognitionRef = useRef<SpeechRecognitionAdapter | null>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const activeItemRef = useRef(initialItemId);
-  const timer = useRef<number | undefined>(undefined);
+  const draft = useDraftSaver(() => {
+    // A submitted attempt is immutable; only an open draft is saved.
+    if (identity.current.submitted) return;
+    void db.exerciseAttempts
+      .put(draftAttempt(definition.id, identity.current, responsesRef.current))
+      .catch(() => {});
+  });
 
   useEffect(() => {
     const voice = createVoiceRecorder(setRecorder);
@@ -127,6 +137,7 @@ function SpeakingForm({
       responsesRef.current = next;
       setResponses(next);
       setScore(null);
+      draft.schedule();
     });
     recorderRef.current = voice;
     recognitionRef.current = adapter;
@@ -148,13 +159,14 @@ function SpeakingForm({
     setResponses(next);
     setScore(null);
     setMessage("");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      if (identity.current.submitted) return;
-      void db.exerciseAttempts
-        .put(draftAttempt(definition.id, identity.current, next))
-        .catch(() => {});
-    }, 300);
+    draft.schedule();
+  }
+
+  function changeRating(value: SelfRating | "") {
+    // Re-rating after a save records a new attempt instead of rewriting it.
+    if (identity.current.submitted) startDraft();
+    setRating(value);
+    setMessage("");
   }
 
   function compare() {
@@ -182,7 +194,7 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
+      draft.cancel();
       setSaveFailed(false);
       setMessage(
         `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`,
@@ -207,7 +219,7 @@ function SpeakingForm({
         ),
       );
       markSubmitted();
-      window.clearTimeout(timer.current);
+      draft.cancel();
       setSaveFailed(false);
       setMessage(
         "Saved as self-rated speaking practice. No automatic correctness score was applied.",
@@ -223,7 +235,7 @@ function SpeakingForm({
   function retake() {
     startDraft();
     responsesRef.current = {};
-    window.clearTimeout(timer.current);
+    draft.cancel();
     setResponses({});
     setScore(null);
     setRating("");
@@ -235,6 +247,9 @@ function SpeakingForm({
   const transcript = typeof activeValue === "string" ? activeValue : "";
   const hasTranscript = hasResponse(responses);
   const transcriptId = `${definition.id}-transcript`;
+  const activeItem =
+    definition.items.find((item) => item.id === activeItemId) ??
+    definition.items[0];
 
   return (
     <div className="exercise-runner">
@@ -379,13 +394,13 @@ function SpeakingForm({
         </Field>
       ) : null}
 
-      {definition.items[0] ? (
+      {activeItem ? (
         <p className="exercise-item-prompt">
-          {definition.items[0].promptZh}
-          {definition.items[0].promptPinyin ? (
+          {activeItem.promptZh}
+          {activeItem.promptPinyin ? (
             <>
               {" "}
-              <PinyinText>{definition.items[0].promptPinyin}</PinyinText>
+              <PinyinText>{activeItem.promptPinyin}</PinyinText>
             </>
           ) : null}
         </p>
@@ -417,7 +432,7 @@ function SpeakingForm({
           >
             Compare content
           </Button>
-          {score ? (
+          {score && !identity.current.submitted ? (
             <Button
               type="button"
               variant="secondary"
@@ -486,7 +501,7 @@ function SpeakingForm({
             : "Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         }
         value={rating}
-        onChange={setRating}
+        onChange={changeRating}
       />
 
       <div className="exercise-actions">

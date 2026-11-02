@@ -235,9 +235,8 @@ describe("scored exercise runner", () => {
 describe("self-rated and speaking exercises", () => {
   it("saves self-rated writing without a correctness score", async () => {
     render(<ExerciseRunner exercise={selfRated} revision={REVISION} />);
-    fireEvent.change(await screen.findByLabelText("Your response"), {
-      target: { value: "我叫小凯。" },
-    });
+    const response = await screen.findByLabelText("Your response");
+    fireEvent.change(response, { target: { value: "我叫小凯。" } });
     chooseOption("How did it go?", "Almost there");
     fireEvent.click(
       screen.getByRole("button", { name: "Save self-rated practice" }),
@@ -246,6 +245,9 @@ describe("self-rated and speaking exercises", () => {
     expect(
       await screen.findByText(/Saved as self-rated practice/),
     ).toBeTruthy();
+    // Leaving the field after saving must not turn the saved attempt back
+    // into an ungraded draft.
+    fireEvent.blur(response);
     const attempts = await db.exerciseAttempts.toArray();
     expect(attempts).toHaveLength(1);
     expect(attempts[0]).toMatchObject({
