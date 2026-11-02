@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+import { answerForms, chapterScope, loadBank, loadCorpus, validateChapter } from "@/scripts/quiz-bank.mjs";
+import { buildDeck, chapterSummary, drillWords, parseQuizConfig, quizHref, type QuizSentence, type QuizSource, type QuizVocabulary } from "@/lib/quiz/deck";
+import { createGame, currentQuestion, isResumable, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
+import { selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
+
+const corpus: { vocabulary: QuizVocabulary[]; sentences: QuizSentence[] } = await loadCorpus();
+const banks = await loadBank();
+const source: QuizSource = { banks: banks.map(({ bank }) => bank as QuizBankChapter), vocabulary: corpus.vocabulary, sentences: corpus.sentences };
+const mounted = [...new Set(corpus.vocabulary.map((entry) => entry.lesson_number))].sort((a, b) => a - b);
+const config = (patch: Partial<QuizConfig> = {}): QuizConfig => ({ mode: "choice", chapters: [3, 5], length: 10, lives: 3, seed: "abcd1234", ...patch });
+const han = /\p{Script=Han}/gu;
+
+describe("app-authored quiz bank", () => {
+  it("has a validated bank for every mounted chapter", () => {
+    expect(banks.map(({ lesson }) => lesson)).toEqual(mounted);
+    for (const { lesson, bank } of banks) expect(validateChapter(bank, corpus, lesson)).toEqual([]);
+  });
+  it("rejects characters a chapter has not taught, pinyin, and answers that do not spell the word", () => {
+    const bank = structuredClone(banks[0].bank);
+    bank.multiple_choice[0].prompt = "Which greeting uses 银行 correctly?";
+    bank.fill_blank[0].translation = "Nǐ hǎo!";
+    bank.fill_blank[1].answer = "你们们";
+    const errors = validateChapter(bank, corpus, 1).join("\n");
+    expect(errors).toMatch(/uses 银, which is not taught by chapter 1/u);
+    expect(errors).toMatch(/tone-marked pinyin/u);
+    expect(errors).toMatch(/does not spell/u);
+  });
+  it("derives answer spellings from source notation without inventing words", () => {
+    expect(answerForms("没(有)")).toEqual(["没", "没有"]);
+    expect(answerForms("星期日/天")).toEqual(["星期日", "星期天"]);
+    expect(answerForms("……的时候")).toEqual(["的时候"]);
+    expect(answerForms("从……到……")).toEqual([]);
+  });
+});
+
+describe("quiz decks", () => {
+  it("rebuilds the same deck from the same URL and a different one from another seed", () => {
+    expect(buildDeck(config(), source)).toEqual(buildDeck(config(), source));
+    expect(buildDeck(config({ seed: "zzzz9999" }), source).questions.map((question) => question.id))
+      .not.toEqual(buildDeck(config(), source).questions.map((question) => question.id));
+  });
+  it("only shows characters taught up to the selected chapters", () => {
+    for (const mode of ["flashcards", "fill", "choice"] as QuizMode[]) {
+      for (const chapter of mounted) {
+        const allowed = chapterScope(corpus, chapter).characters;
+        const deck = buildDeck(config({ mode, chapters: [chapter], length: 30 }), source);
+        for (const question of [...deck.questions, ...deck.reserve])
+          for (const character of JSON.stringify(question).match(han) ?? []) expect(allowed.has(character), `${question.id} ${character}`).toBe(true);
+      }
+    }
+  });
+  it("keeps every answer key inside its options and options distinct", () => {
+    for (const mode of ["fill", "choice"] as QuizMode[]) {
+      const deck = buildDeck(config({ mode, chapters: mounted, length: 30 }), source);
+      for (const question of deck.questions) {
+        if (question.kind === "flash") continue;
+        const options = question.kind === "fill" ? question.options : question.choices;
+        expect(options).toHaveLength(4);
+        expect(new Set(options).size).toBe(4);
+        expect(question.answer).toBeGreaterThanOrEqual(0);
+        expect(question.answer).toBeLessThan(4);
+      }
+    }
+  });
+  it("puts source English and printed pinyin on fill-in sentences that come from the textbook", () => {
+    const sentences = new Map(corpus.sentences.map((entry) => [entry.id, entry]));
+    const item = source.banks.flatMap((bank) => bank.fill_blank).find((entry) => entry.source_sentence_id && sentences.get(entry.source_sentence_id)?.pinyin);
+    expect(item).toBeDefined();
+    const lesson = Number(item!.id.slice(6, 8));
+    const question = buildDeck(config({ mode: "fill", chapters: [lesson], length: 30 }), source).questions.find((entry) => entry.id === item!.id);
+    expect(question).toMatchObject({ kind: "fill", fromSource: true, pinyin: sentences.get(item!.source_sentence_id!)!.pinyin });
+  });
+  it("drills taught words, never proper names, and counts exactly what a deck can hold", () => {
+    expect(drillWords(corpus.vocabulary, mounted).some((entry) => entry.group === "proper_name")).toBe(false);
+    const summaries = mounted.map((lessonNumber) => chapterSummary(source, { lessonNumber, titleZh: "", titleEn: null }));
+    for (const chapters of [[1], [7], [2, 3], mounted]) {
+      const counts = selectionCounts(summaries.filter((summary) => chapters.includes(summary.lessonNumber)));
+      for (const mode of ["flashcards", "fill", "choice"] as QuizMode[]) {
+        const deck = buildDeck(config({ mode, chapters, length: 30 }), source);
+        expect(deck.questions.length + deck.reserve.length, `${mode} ${chapters}`).toBe(Math.min(counts[mode], 33));
+      }
+    }
+  });
+  it("accepts only complete quiz URLs for mounted chapters", () => {
+    expect(parseQuizConfig({ mode: "fill", chapters: "5,3,3", length: "20", lives: "5", seed: "abcd" }, mounted))
+      .toEqual({ mode: "fill", chapters: [3, 5], length: 20, lives: 5, seed: "abcd" });
+    expect(parseQuizConfig({ mode: "fill", chapters: "all", length: "10", lives: "3", seed: "abcd" }, mounted)?.chapters).toEqual(mounted);
+    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "listen" }, { seed: "../x" }, { chapters: "1;2" }])
+      expect(parseQuizConfig({ mode: "fill", chapters: "1", length: "10", lives: "3", seed: "abcd", ...bad }, mounted)).toBeNull();
+    expect(quizHref({ ...config(), chapters: "all" })).toBe("/quiz/play?mode=choice&chapters=all&length=10&lives=3&seed=abcd1234");
+  });
+});
+
+describe("quiz game rules", () => {
+  const deck: QuizDeck = buildDeck(config({ length: 10 }), source);
+  const play = (state: QuizGameState, ...actions: QuizAction[]) => actions.reduce((current, action) => quizReducer(current, action, deck), state);
+  const right: QuizAction = { type: "answer", choice: 0, correct: true, elapsedMs: 20000 };
+  const wrong: QuizAction = { type: "answer", choice: 1, correct: false, elapsedMs: 20000 };
+  const next: QuizAction = { type: "next" };
+
+  it("scores combos and speed, and rewards every fifth answer in a row", () => {
+    let state = play(createGame("/quiz/play", deck, 3), { ...right, elapsedMs: 3000 }, next);
+    expect(state.score).toBe(150);
+    state = play(state, right, next, right, next);
+    expect(state.score).toBe(150 + 100 + 200);
+    state = play(state, wrong, next);
+    expect(state.lives).toBe(2);
+    state = play(state, right, next, right, next, right, next, right, next, right);
+    expect(state.feedback?.reward).toBe("life");
+    expect(state.lives).toBe(3);
+    expect(state.bestStreak).toBe(5);
+  });
+  it("lets a shield absorb one miss and ends the run when the last lantern goes out", () => {
+    let state = play(createGame("/quiz/play", deck, 3), { type: "shield" }, wrong);
+    expect(state).toMatchObject({ lives: 3, shield: false, feedback: { shieldUsed: true } });
+    expect(play(state, { type: "shield" }).shield).toBe(false);
+    state = play(state, next, wrong, next, wrong, next, wrong, next);
+    expect(state.phase).toBe("finished");
+    expect(summarize(state)).toMatchObject({ outcome: "out", correct: 0, answered: 4 });
+  });
+  it("splits away two wrong options and skips to a reserve question once per power-up", () => {
+    const start = createGame("/quiz/play", deck, 3);
+    const question = currentQuestion(start, deck)!;
+    const hidden = splitChoices(question);
+    expect(hidden).toHaveLength(2);
+    expect(hidden).not.toContain(question.kind === "flash" ? -1 : question.answer);
+    const skipped = play(start, { type: "split", hidden }, { type: "skip" });
+    expect(skipped.hidden).toEqual([]);
+    expect(currentQuestion(skipped, deck)?.id).toBe(deck.reserve[0].id);
+    expect(play(skipped, { type: "skip" })).toEqual(skipped);
+  });
+  it("resumes only an unfinished run of the same quiz", () => {
+    const state = play(createGame("/quiz/play?a", deck, 3), right, next);
+    expect(isResumable(state, "/quiz/play?a", deck)).toBe(true);
+    expect(isResumable(state, "/quiz/play?b", deck)).toBe(false);
+    expect(isResumable({ ...state, order: ["missing", ...state.order.slice(1)] }, "/quiz/play?a", deck)).toBe(false);
+    expect(isResumable({ ...state, phase: "finished" }, "/quiz/play?a", deck)).toBe(false);
+  });
+});

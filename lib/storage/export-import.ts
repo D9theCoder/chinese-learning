@@ -199,6 +199,21 @@ const schemas = {
     kind: z.enum(["all", "recognition", "writing"]),
     updatedAt: timestamp,
   }).strict().refine((value) => new Set(value.cardIds).size === value.cardIds.length && new Set(value.completedIds).size === value.completedIds.length && value.completedIds.every((id) => value.cardIds.includes(id))),
+  // Finished quiz runs only; an unfinished run stays on this device.
+  quizResults: z.object({
+    id: z.string().min(1).max(100),
+    mode: z.enum(["flashcards", "fill", "choice"]),
+    chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
+    length: z.number().int().min(1).max(100),
+    lives: z.number().int().min(1).max(10),
+    score: numeric.max(1_000_000),
+    correct: numeric.max(100),
+    answered: numeric.max(100),
+    bestStreak: numeric.max(100),
+    outcome: z.enum(["cleared", "out"]),
+    missedWordIds: z.array(canonicalId).max(100),
+    finishedAt: timestamp,
+  }).strict(),
 };
 /** Stores restored from a backup. Older backups may carry extra keys. */
 const tables = Object.keys(schemas);
@@ -219,6 +234,8 @@ const backupSchema = z
         reviewSessions: z.array(schemas.reviewSessions).optional(),
         // Older schemaVersion 1 backups predate shared study marks.
         studyMarks: z.array(schemas.studyMarks).optional(),
+        // Backups written before the quiz have no history.
+        quizResults: z.array(schemas.quizResults).optional(),
         // Removed with the download system; accepted and ignored so backups
         // written before its removal still restore learner records.
         lessonDownloads: z.array(z.unknown()).optional(),

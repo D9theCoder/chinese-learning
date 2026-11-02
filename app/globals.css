@@ -2986,7 +2986,7 @@ details[open] > *:not(summary) {
 
 /* Connected study flows extend the existing flat, bilingual surfaces. */
 .recent-study { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
-.home-utilities { margin-block: 24px; }
+.home-utilities { margin-block: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .study-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .study-filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-block: 18px; }
 .study-filter-row > *, .collection-practice-start > *, .flagged-row > *, .session-heading > * { min-width: 0; }

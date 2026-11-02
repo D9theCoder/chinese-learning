@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "lesson_number": 14,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l14-mc-01",
+      "vocab_ids": ["dc2-ec1-l14-v022", "dc2-ec1-l14-v005"],
+      "kind": "context",
+      "prompt": "Your friend asks if you have recovered from your cold. You say you are better now. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我感冒了。", "我想看病。", "我感冒好了。", "我很厚。"],
+      "answer": 2,
+      "explanation": "好 here means recovered, and 了 shows the change has happened; the other choices describe being sick or are off-topic."
+    },
+    {
+      "id": "quiz-l14-mc-02",
+      "vocab_ids": ["dc2-ec1-l14-v019", "dc2-ec1-l14-v017"],
+      "kind": "context",
+      "prompt": "You want to say you will go to the hospital as soon as class is over. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我昨天去医院了。", "我今年去医院。", "我一下课去了医院吗？", "我一下课就去医院。"],
+      "answer": 3,
+      "explanation": "The pattern 一...就 means as soon as, so 一下课就去医院 means going to the hospital right after class."
+    },
+    {
+      "id": "quiz-l14-mc-03",
+      "vocab_ids": ["dc2-ec1-l14-v018", "dc2-ec1-l14-v017"],
+      "kind": "context",
+      "prompt": "You feel very sick and want to say you will go to the hospital to see a doctor. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想去商场买东西。", "我想去医院看病。", "我想看书。", "我想跑步。"],
+      "answer": 1,
+      "explanation": "看病 means to see a doctor, and 去医院 says you will go to the hospital for it."
+    },
+    {
+      "id": "quiz-l14-mc-04",
+      "vocab_ids": ["dc2-ec1-l14-v013", "dc2-ec1-l14-v014"],
+      "kind": "measure_word",
+      "prompt": "Which phrase means 'one sweater'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一本毛衣", "一支毛衣", "一台毛衣", "一件毛衣"],
+      "answer": 3,
+      "explanation": "件 is the measure word for clothes and similar items, so 一件毛衣 means one sweater."
+    },
+    {
+      "id": "quiz-l14-mc-05",
+      "vocab_ids": ["dc2-ec1-l14-v009"],
+      "kind": "measure_word",
+      "prompt": "Which phrase means 'went to the mall once'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["去了一件商场", "去了一台商场", "去了一趟商场", "去了一本商场"],
+      "answer": 2,
+      "explanation": "趟 counts a round trip, so 去了一趟商场 means went to the mall once."
+    },
+    {
+      "id": "quiz-l14-mc-06",
+      "vocab_ids": ["dc2-ec1-l14-v031"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 但是 mean in this sentence?",
+      "prompt_zh": "我想去，但是我很忙。",
+      "choice_lang": "en",
+      "choices": ["but, however", "and then", "because", "so"],
+      "answer": 0,
+      "explanation": "但是 introduces a contrast, here 'but': I want to go, but I am busy."
+    },
+    {
+      "id": "quiz-l14-mc-07",
+      "vocab_ids": ["dc2-ec1-l14-v029"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 还 mean in this sentence?",
+      "prompt_zh": "你还去跑步吗？",
+      "choice_lang": "en",
+      "choices": ["very", "still, yet", "all", "after"],
+      "answer": 1,
+      "explanation": "还 here means still, asking whether you are still going running."
+    },
+    {
+      "id": "quiz-l14-mc-08",
+      "vocab_ids": ["dc2-ec1-l14-v023"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 这么 mean in this sentence?",
+      "prompt_zh": "天气这么冷。",
+      "choice_lang": "en",
+      "choices": ["tomorrow", "beside", "so, this much", "on foot"],
+      "answer": 2,
+      "explanation": "这么 means so or this much, so 这么冷 means so cold."
+    },
+    {
+      "id": "quiz-l14-mc-09",
+      "vocab_ids": ["dc2-ec1-l14-v025"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 呀 express in this sentence?",
+      "prompt_zh": "这么快呀！",
+      "choice_lang": "en",
+      "choices": ["a question", "a request", "surprise", "agreement"],
+      "answer": 2,
+      "explanation": "At the end of an exclamation, 呀 expresses surprise."
+    },
+    {
+      "id": "quiz-l14-mc-10",
+      "vocab_ids": ["dc2-ec1-l14-v030"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 跑 mean in this sentence?",
+      "prompt_zh": "我每天跑步。",
+      "choice_lang": "en",
+      "choices": ["run", "walk", "sit", "wait"],
+      "answer": 0,
+      "explanation": "跑 means run, and 跑步 means to go running."
+    },
+    {
+      "id": "quiz-l14-mc-11",
+      "vocab_ids": ["dc2-ec1-l14-v005"],
+      "kind": "response",
+      "prompt": "Someone asks what is wrong with you. What is the most natural reply?",
+      "prompt_zh": "你怎么了？",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "我去商场。", "我感冒了。", "我买了一件毛衣。"],
+      "answer": 2,
+      "explanation": "我感冒了 says what is wrong: you have caught a cold. The other replies do not answer the question."
+    },
+    {
+      "id": "quiz-l14-mc-12",
+      "vocab_ids": ["dc2-ec1-l14-v030"],
+      "kind": "response",
+      "prompt": "Someone asks where you are going. What is the most natural reply?",
+      "prompt_zh": "你去哪儿？",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "我去跑步。", "这么快呀！", "我感冒了。"],
+      "answer": 1,
+      "explanation": "我去跑步 answers where you are going; the other replies do not answer the question about where."
+    },
+    {
+      "id": "quiz-l14-mc-13",
+      "vocab_ids": ["dc2-ec1-l14-v022"],
+      "kind": "response",
+      "prompt": "Someone asks if you have recovered. What is the most natural reply?",
+      "prompt_zh": "你感冒好了吗？",
+      "choice_lang": "zh",
+      "choices": ["我的衣服很厚。", "我去商场。", "我们一起吃吧。", "好了，谢谢。"],
+      "answer": 3,
+      "explanation": "好了 answers that you have recovered, and 谢谢 thanks the person for asking."
+    },
+    {
+      "id": "quiz-l14-mc-14",
+      "vocab_ids": ["dc2-ec1-l14-v013", "dc2-ec1-l14-v015"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I bought a sweater and also bought a down jacket'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我一件买了毛衣，还一件买了羽绒服。", "我买了一件毛衣，还买了一件羽绒服。", "我买毛衣了一件，还买羽绒服了一件。", "我了买毛衣一件，还买了羽绒服一件。"],
+      "answer": 1,
+      "explanation": "The pattern is 买了 plus 一件 plus a noun, and 还买了 adds the second item."
+    },
+    {
+      "id": "quiz-l14-mc-15",
+      "vocab_ids": ["dc2-ec1-l14-v002", "dc2-ec1-l14-v004"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'It is very cold in Beijing this winter'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今年北京很冬天冷。", "北京今年冬天冷很。", "北京今年冬天很冷。", "很北京今年冬天冷。"],
+      "answer": 2,
+      "explanation": "The time phrase comes before the adjective, and 很 goes directly before 冷."
+    },
+    {
+      "id": "quiz-l14-mc-16",
+      "vocab_ids": ["dc2-ec1-l14-v019", "dc2-ec1-l14-v033"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly says 'As soon as I have time, I go running'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我一有空儿就去跑步。", "我就一有空儿去跑步。", "我一有空儿去就跑步。", "我有空儿一就去跑步。"],
+      "answer": 0,
+      "explanation": "The pattern 一...就 wraps the two clauses: 一有空儿 comes first, then 就 before the main verb."
+    },
+    {
+      "id": "quiz-l14-mc-17",
+      "vocab_ids": ["dc2-ec1-l14-v006", "dc2-ec1-l14-v007"],
+      "kind": "context",
+      "prompt": "It is cold outside. You want to suggest that someone put on thick clothes. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你吃厚衣服吧。", "你喝厚衣服吧。", "你跑厚衣服吧。", "你穿厚衣服吧。"],
+      "answer": 3,
+      "explanation": "穿 means to wear, and 吧 makes the sentence a mild suggestion."
+    },
+    {
+      "id": "quiz-l14-mc-18",
+      "vocab_ids": ["dc2-ec1-l14-v020"],
+      "kind": "context",
+      "prompt": "You want to say that you have already taken some medicine. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我吃了药。", "我穿了药。", "我跑了药。", "我的药很厚。"],
+      "answer": 0,
+      "explanation": "吃药 means to take medicine, and 了 shows that you have already done it."
+    },
+    {
+      "id": "quiz-l14-mc-19",
+      "vocab_ids": ["dc2-ec1-l14-v028"],
+      "kind": "context",
+      "prompt": "You want to ask how the weather is. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你是谁？", "天气怎么样？", "你去哪儿？", "这是什么？"],
+      "answer": 1,
+      "explanation": "天气怎么样 asks how the weather is; the other questions are about something else."
+    },
+    {
+      "id": "quiz-l14-mc-20",
+      "vocab_ids": ["dc2-ec1-l14-v011", "dc2-ec1-l14-v010"],
+      "kind": "context",
+      "prompt": "You want to say the clothes are inside the shopping mall. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["衣服在商场前边。", "衣服在商场里。", "衣服在商场东边。", "衣服在商场上边。"],
+      "answer": 1,
+      "explanation": "里 means inside, so 在商场里 says the clothes are inside the mall."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l14-fb-01",
+      "vocab_id": "dc2-ec1-l14-v001",
+      "sentence": "北京___冬天冷不冷？",
+      "answer": "今年",
+      "distractors": ["厚", "跑", "药"],
+      "translation": "Is it cold in Beijing this winter?",
+      "source_sentence_id": "dc2-ec1-l14-q01"
+    },
+    {
+      "id": "quiz-l14-fb-02",
+      "vocab_id": "dc2-ec1-l14-v002",
+      "sentence": "泰国的___冷不冷？",
+      "answer": "冬天",
+      "distractors": ["看病", "空儿", "生病"],
+      "translation": "Is winter cold in Thailand?",
+      "source_sentence_id": "dc2-ec1-l14-q02"
+    },
+    {
+      "id": "quiz-l14-fb-03",
+      "vocab_id": "dc2-ec1-l14-v018",
+      "sentence": "你去医院___了吗？",
+      "answer": "看病",
+      "distractors": ["穿", "毛衣", "空儿"],
+      "translation": "Did you go to the hospital to see a doctor?",
+      "source_sentence_id": "dc2-ec1-l14-t002"
+    },
+    {
+      "id": "quiz-l14-fb-04",
+      "vocab_id": "dc2-ec1-l14-v030",
+      "sentence": "天气这么冷，你还每天___步吗？",
+      "answer": "跑",
+      "distractors": ["穿", "药", "趟"],
+      "translation": "It's this cold, and you still go running every day?",
+      "source_sentence_id": "dc2-ec1-l14-t009"
+    },
+    {
+      "id": "quiz-l14-fb-05",
+      "vocab_id": "dc2-ec1-l14-v017",
+      "sentence": "我想去___看病。",
+      "answer": "医院",
+      "distractors": ["商场", "空儿", "药"],
+      "translation": "I want to go to the hospital to see a doctor.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-06",
+      "vocab_id": "dc2-ec1-l14-v004",
+      "sentence": "北京今年冬天很___。",
+      "answer": "冷",
+      "distractors": ["厚", "生病", "空儿"],
+      "translation": "Beijing is very cold this winter.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-07",
+      "vocab_id": "dc2-ec1-l14-v026",
+      "sentence": "我想吃一个___。",
+      "answer": "水果",
+      "distractors": ["穿", "趟", "跑"],
+      "translation": "I want to eat a piece of fruit.",
+      "source_sentence_id": null
+    }
+  ]
+}

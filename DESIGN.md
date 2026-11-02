@@ -612,6 +612,33 @@ token frontmatter. The component-preview sidecar is an illustrative frame.
 [Express acceptance](docs/kanban/completed/express-acceptance.md) records implementation evidence
 and device-pronunciation limits.
 
+### Quiz extension
+
+Requested by the owner on 2026-11-03 as an explicitly gamified, opt-in surface.
+`/quiz` keeps the study ground, white surfaces and mint selection for setup:
+game tiles, chapter toggles, segmented length and lantern choices, a teal start
+panel with a gold primary action, and recent runs. `/quiz/play` moves onto a
+deep-teal **night stage** (`primary` with a faint lantern glow from above)
+where paper-white cards (`#fbfaf5`) carry the question. The stage adds a small
+game palette scoped to quiz CSS: cinnabar lanterns (`#c8423b`), gold score and
+actions (`#e3b54f`), warm glow (`#ffd27a`), and light text on teal
+(`#eef6f3`, muted `#a9c6c1`). Correct answers use mint with a green border;
+misses use pale red with cinnabar.
+
+Health is a row of paper lanterns that sway, flicker, snuff out with a smoke
+wisp on a miss, and relight on a five-answer streak. A cinnabar 好 seal stamps
+the card on a correct answer; a firecracker fuse burns down the 10-second speed
+bonus; a combo flame grows from ember to blaze at ×2 and ×3. Finish scenes show
+lanterns rising through fireworks or the last lantern going out. These authored
+SVGs are illustrations, not interface icons: controls (quit, power-ups, rating,
+navigation) keep Lucide icons, and every state is also stated in text and
+announced politely. Reduced motion stops all quiz animation; the flash-card
+back face appears without the 3D turn and the finish scene stays static.
+
+Quiz entry points are a secondary desktop rail link and a Home utility button;
+the five-slot phone navigation is unchanged. The quiz never marks study,
+enrolls review cards, or changes handwriting status.
+
 ## Do's and Don'ts
 
 ### Do:

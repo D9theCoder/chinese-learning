@@ -279,6 +279,30 @@ Backups accept optional new records and review metadata while retaining support
 for older exports. The design and implementation contract is documented in
 [Connected study plan](docs/kanban/completed/connected-study-plan.md).
 
+## Quiz
+
+Requested by the owner on 2026-11-03. `/quiz` offers Flash cards, Fill in the
+blanks, and Multiple choice for chosen chapters or all chapters shuffled, with
+lanterns as health, combo scoring, a speed bonus, and 50/50, Shield, and Skip
+power-ups. Further modes are shown as Coming soon without being playable.
+
+- Flash cards and word-recognition multiple choice derive from canonical
+  vocabulary records (Hanzi, printed pinyin, supplied English). Proper names,
+  surnames, and affix patterns are not drilled.
+- Situational multiple choice and fill-in sentences are app-authored practice
+  data in `lib/quiz/bank/lNN.json`, marked `provenance: app-authored` and keyed
+  to canonical vocabulary and sentence IDs. They are not textbook answer keys.
+  `npm run quiz:check` (part of `build`) rejects any Han character not taught by
+  that chapter or earlier, any tone-marked pinyin, and answers that do not
+  spell their vocabulary entry. Sentences matching a source sentence exactly
+  link it, and then show its printed pinyin and supplied English instead of the
+  authored line. App-authored sentences never receive invented pinyin.
+- Finished runs are kept in IndexedDB `quizResults` (version 8) and included in
+  learner backups; older backups without them still restore. The one unfinished
+  run (`quizSessions`) resumes on this device only and is not exported.
+- Quiz results never mark lessons studied, enroll review cards, change
+  handwriting status, or count toward the backup reminder.
+
 ## Product Principles
 
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks

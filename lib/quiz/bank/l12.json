@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "lesson_number": 12,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l12-mc-01",
+      "vocab_ids": ["dc2-ec1-l12-v008", "dc2-ec1-l12-v006"],
+      "kind": "context",
+      "prompt": "You want to tell a friend that you are very interested in calligraphy. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我对书法很感兴趣。", "我对书法很累。", "我对书法很饿。", "我对书法很贵。"],
+      "answer": 0,
+      "explanation": "感兴趣 means to be interested in, and 对书法 gives the topic, so 很感兴趣 fits."
+    },
+    {
+      "id": "quiz-l12-mc-02",
+      "vocab_ids": ["dc2-ec1-l12-v012"],
+      "kind": "grammar",
+      "prompt": "Which sentence asks someone to choose between black tea and coffee?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你要红茶可是咖啡？", "你要红茶对咖啡？", "你要红茶还是咖啡？", "你要红茶是咖啡？"],
+      "answer": 2,
+      "explanation": "还是 links two options in a question, so 你要红茶还是咖啡 asks which one the person wants."
+    },
+    {
+      "id": "quiz-l12-mc-03",
+      "vocab_ids": ["dc2-ec1-l12-v009"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 可是 mean?",
+      "prompt_zh": "我对书法很感兴趣，可是很忙。",
+      "choice_lang": "en",
+      "choices": ["but", "also", "even", "always"],
+      "answer": 0,
+      "explanation": "可是 introduces a contrast, here between being interested in calligraphy and being busy."
+    },
+    {
+      "id": "quiz-l12-mc-04",
+      "vocab_ids": ["dc2-ec1-l12-v013"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 下 mean in 下学期?",
+      "prompt_zh": "这学期我选太极拳，下学期我再选书法。",
+      "choice_lang": "en",
+      "choices": ["last", "next", "down", "under"],
+      "answer": 1,
+      "explanation": "下学期 means the next semester, the one that comes after this semester."
+    },
+    {
+      "id": "quiz-l12-mc-05",
+      "vocab_ids": ["dc2-ec1-l12-v001"],
+      "kind": "context",
+      "prompt": "Your classmate asks which course you are taking this semester. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我喜欢打篮球。", "我一般在家看书。", "我是中国人。", "这学期我选太极拳。"],
+      "answer": 3,
+      "explanation": "这学期 means this semester, and 选太极拳 names the course being chosen."
+    },
+    {
+      "id": "quiz-l12-mc-06",
+      "vocab_ids": ["dc2-ec1-l12-v022"],
+      "kind": "response",
+      "prompt": "Someone asks what sports you like. What is a natural reply?",
+      "prompt_zh": "你喜欢什么运动？",
+      "choice_lang": "zh",
+      "choices": ["我喜欢喝咖啡。", "我喜欢看书。", "我是中国人。", "我喜欢打篮球。"],
+      "answer": 3,
+      "explanation": "我喜欢打篮球 names a sport, while the other replies do not name any sport."
+    },
+    {
+      "id": "quiz-l12-mc-07",
+      "vocab_ids": ["dc2-ec1-l12-v031", "dc2-ec1-l12-v029"],
+      "kind": "measure_word",
+      "prompt": "Which measure word fits in the phrase 'one cup of black tea'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["门", "本", "杯", "位"],
+      "answer": 2,
+      "explanation": "杯 is the measure word for cups of a drink, so 一杯红茶 means one cup of black tea."
+    },
+    {
+      "id": "quiz-l12-mc-08",
+      "vocab_ids": ["dc2-ec1-l12-v004"],
+      "kind": "measure_word",
+      "prompt": "Which measure word is used before a course, as in 'one course'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["本", "门", "杯", "位"],
+      "answer": 1,
+      "explanation": "门 is the measure word for courses or fields of study, so 一门课 means one course."
+    },
+    {
+      "id": "quiz-l12-mc-09",
+      "vocab_ids": ["dc2-ec1-l12-v017"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 身体 mean?",
+      "prompt_zh": "我觉得跑步对身体很好。",
+      "choice_lang": "en",
+      "choices": ["money", "body and health", "weather", "time"],
+      "answer": 1,
+      "explanation": "身体 means body or health, so the sentence says running is good for your health."
+    },
+    {
+      "id": "quiz-l12-mc-10",
+      "vocab_ids": ["dc2-ec1-l12-v027", "dc2-ec1-l12-v012"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly says 'I like coffee and black tea'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我喜欢咖啡和红茶。", "我喜欢咖啡还是红茶。", "我喜欢咖啡对红茶。", "我咖啡喜欢和红茶。"],
+      "answer": 0,
+      "explanation": "和 joins two nouns in a statement, while 还是 is used for choices in a question."
+    },
+    {
+      "id": "quiz-l12-mc-11",
+      "vocab_ids": ["dc2-ec1-l12-v024", "dc2-ec1-l12-v025"],
+      "kind": "context",
+      "prompt": "You want to say that you ride a bicycle. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我打篮球。", "我喝咖啡。", "我唱歌。", "我骑自行车。"],
+      "answer": 3,
+      "explanation": "骑 means to ride, and 自行车 is a bicycle, so 骑自行车 means riding a bike."
+    },
+    {
+      "id": "quiz-l12-mc-12",
+      "vocab_ids": ["dc2-ec1-l12-v011"],
+      "kind": "response",
+      "prompt": "Someone asks whether you choose calligraphy or taijiquan. What do you say?",
+      "prompt_zh": "你选书法还是太极拳？",
+      "choice_lang": "zh",
+      "choices": ["我选太极拳。", "我选咖啡。", "我选绿茶。", "我选篮球。"],
+      "answer": 0,
+      "explanation": "选 means to choose, and 我选太极拳 picks one of the two options offered."
+    },
+    {
+      "id": "quiz-l12-mc-13",
+      "vocab_ids": ["dc2-ec1-l12-v029", "dc2-ec1-l12-v030"],
+      "kind": "response",
+      "prompt": "Someone asks whether you want black tea or green tea. What is a natural reply?",
+      "prompt_zh": "你要红茶还是绿茶？",
+      "choice_lang": "zh",
+      "choices": ["明天见！", "我是中国人。", "不客气。", "我要一杯红茶。"],
+      "answer": 3,
+      "explanation": "我要一杯红茶 picks one of the two teas offered, which is a natural answer."
+    },
+    {
+      "id": "quiz-l12-mc-14",
+      "vocab_ids": ["dc2-ec1-l12-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 太极拳 mean?",
+      "prompt_zh": "我这学期想选太极拳。",
+      "choice_lang": "en",
+      "choices": ["taijiquan, Chinese shadow boxing", "table tennis", "calligraphy", "swimming"],
+      "answer": 0,
+      "explanation": "太极拳 is taijiquan, a Chinese exercise practised as slow, flowing shadow boxing."
+    },
+    {
+      "id": "quiz-l12-mc-15",
+      "vocab_ids": ["dc2-ec1-l12-v035"],
+      "kind": "context",
+      "prompt": "You want to say that you play table tennis. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我骑自行车。", "我唱歌。", "我打乒乓球。", "我跳舞。"],
+      "answer": 2,
+      "explanation": "打乒乓球 means to play table tennis, and 打 is the verb used with ball games."
+    },
+    {
+      "id": "quiz-l12-mc-16",
+      "vocab_ids": ["dc2-ec1-l12-v008", "dc2-ec1-l12-v023"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly says 'I am most interested in calligraphy'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我书法对最感兴趣。", "我对最书法感兴趣。", "我对书法最感兴趣。", "最我书法对感兴趣。"],
+      "answer": 2,
+      "explanation": "最 modifies 感兴趣 and comes right before it, after the 对 phrase."
+    },
+    {
+      "id": "quiz-l12-mc-17",
+      "vocab_ids": ["dc2-ec1-l12-v026"],
+      "kind": "response",
+      "prompt": "Someone asks what you are going to do tomorrow. What is a natural reply?",
+      "prompt_zh": "你明天去做什么？",
+      "choice_lang": "zh",
+      "choices": ["明天见！", "我是中国人。", "我很渴。", "我明天去报名。"],
+      "answer": 3,
+      "explanation": "报名 means to sign up, so 我明天去报名 says you will go and sign up tomorrow."
+    },
+    {
+      "id": "quiz-l12-mc-18",
+      "vocab_ids": ["dc2-ec1-l12-v020", "dc2-ec1-l12-v019"],
+      "kind": "context",
+      "prompt": "You want to say that you enjoy playing football. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我喜欢喝红茶。", "我喜欢跳舞。", "我喜欢看书。", "我喜欢踢足球。"],
+      "answer": 3,
+      "explanation": "踢 means to kick, and 踢足球 means to play football; the other options are different activities."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l12-fb-01",
+      "vocab_id": "dc2-ec1-l12-v010",
+      "sentence": "这两门课上课时间___。",
+      "answer": "一样",
+      "distractors": ["公园", "便宜", "渴"],
+      "translation": "The two courses have the same class times.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-02",
+      "vocab_id": "dc2-ec1-l12-v013",
+      "sentence": "这学期我想选太极拳，___学期我再选书法吧。",
+      "answer": "下",
+      "distractors": ["开", "关", "渴"],
+      "translation": "I want to take taijiquan this semester, and I'll take calligraphy next semester.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-03",
+      "vocab_id": "dc2-ec1-l12-v007",
+      "sentence": "我对书法、___很感兴趣。",
+      "answer": "太极拳",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "I am very interested in calligraphy and taijiquan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-04",
+      "vocab_id": "dc2-ec1-l12-v003",
+      "sentence": "我对书法很有___。",
+      "answer": "兴趣",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "I am very interested in calligraphy.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-05",
+      "vocab_id": "dc2-ec1-l12-v009",
+      "sentence": "我对书法很感兴趣，___很忙。",
+      "answer": "可是",
+      "distractors": ["咖啡", "学期", "一样"],
+      "translation": "I am very interested in calligraphy, but I am very busy.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-06",
+      "vocab_id": "dc2-ec1-l12-v027",
+      "sentence": "我要一杯___。",
+      "answer": "咖啡",
+      "distractors": ["书法", "太极拳", "学期"],
+      "translation": "I'd like a cup of coffee.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-07",
+      "vocab_id": "dc2-ec1-l12-v022",
+      "sentence": "我喜欢足球，也喜欢打___。",
+      "answer": "篮球",
+      "distractors": ["跑步", "跳舞", "红茶"],
+      "translation": "I like football, and I also like playing basketball.",
+      "source_sentence_id": "dc2-ec1-l12-t007"
+    },
+    {
+      "id": "quiz-l12-fb-08",
+      "vocab_id": "dc2-ec1-l12-v024",
+      "sentence": "我最喜欢___自行车。",
+      "answer": "骑",
+      "distractors": ["打", "踢", "喝"],
+      "translation": "I like riding a bicycle the most.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-09",
+      "vocab_id": "dc2-ec1-l12-v025",
+      "sentence": "我喜欢骑___。",
+      "answer": "自行车",
+      "distractors": ["太极拳", "书法", "红茶"],
+      "translation": "I enjoy riding a bicycle.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-10",
+      "vocab_id": "dc2-ec1-l12-v021",
+      "sentence": "我喜欢___篮球。",
+      "answer": "打",
+      "distractors": ["骑", "喝", "学期"],
+      "translation": "I like playing basketball.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-11",
+      "vocab_id": "dc2-ec1-l12-v019",
+      "sentence": "我喜欢___足球。",
+      "answer": "踢",
+      "distractors": ["骑", "喝", "跳舞"],
+      "translation": "I like playing football.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-12",
+      "vocab_id": "dc2-ec1-l12-v026",
+      "sentence": "我还准备学习太极拳，明天我去___。",
+      "answer": "报名",
+      "distractors": ["学期", "身体", "咖啡"],
+      "translation": "I also plan to learn taijiquan, so tomorrow I'm going to sign up.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-13",
+      "vocab_id": "dc2-ec1-l12-v017",
+      "sentence": "我觉得跑步对___很好。",
+      "answer": "身体",
+      "distractors": ["学期", "一样", "咖啡"],
+      "translation": "I think running is very good for your health.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-14",
+      "vocab_id": "dc2-ec1-l12-v015",
+      "sentence": "你喜欢什么___？",
+      "answer": "运动",
+      "distractors": ["学期", "一样", "下"],
+      "translation": "What kind of sport do you like?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-15",
+      "vocab_id": "dc2-ec1-l12-v012",
+      "sentence": "你早上跑步，___晚上跑步？",
+      "answer": "还是",
+      "distractors": ["学期", "一样", "下"],
+      "translation": "Do you run in the morning or in the evening?",
+      "source_sentence_id": "dc2-ec1-l12-t004"
+    },
+    {
+      "id": "quiz-l12-fb-16",
+      "vocab_id": "dc2-ec1-l12-v011",
+      "sentence": "这学期我想___太极拳。",
+      "answer": "选",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "This semester I want to choose taijiquan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-17",
+      "vocab_id": "dc2-ec1-l12-v018",
+      "sentence": "崔浩，你有什么___？",
+      "answer": "爱好",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "Cui Hao, what hobbies do you have?",
+      "source_sentence_id": "dc2-ec1-l12-t006"
+    },
+    {
+      "id": "quiz-l12-fb-18",
+      "vocab_id": "dc2-ec1-l12-v030",
+      "sentence": "你要红茶还是___？",
+      "answer": "绿茶",
+      "distractors": ["一样", "学期", "跑步"],
+      "translation": "Do you want black tea or green tea?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-19",
+      "vocab_id": "dc2-ec1-l12-v031",
+      "sentence": "我要一___红茶。",
+      "answer": "杯",
+      "distractors": ["门", "位", "本"],
+      "translation": "I'd like a cup of black tea.",
+      "source_sentence_id": "dc2-ec1-l12-t013"
+    },
+    {
+      "id": "quiz-l12-fb-20",
+      "vocab_id": "dc2-ec1-l12-v028",
+      "sentence": "我来介绍一下，这___是张鹏先生。",
+      "answer": "位",
+      "distractors": ["门", "杯", "本"],
+      "translation": "Let me introduce you. This is Mr. Zhang Peng.",
+      "source_sentence_id": "dc2-ec1-l12-exp01"
+    },
+    {
+      "id": "quiz-l12-fb-21",
+      "vocab_id": "dc2-ec1-l12-v004",
+      "sentence": "这学期语言学院有六门兴趣___。",
+      "answer": "课",
+      "distractors": ["学期", "身体", "红茶"],
+      "translation": "This semester the Language College offers six interest courses.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l12-fb-22",
+      "vocab_id": "dc2-ec1-l12-v008",
+      "sentence": "我对书法很___。",
+      "answer": "感兴趣",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "I am very interested in calligraphy.",
+      "source_sentence_id": null
+    }
+  ]
+}

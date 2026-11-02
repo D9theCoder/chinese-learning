@@ -75,6 +75,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
             <Icon name="search" />Vocabulary
           </Link>
+          <Link href="/quiz" aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}>
+            <Icon name="quiz" />Quiz
+          </Link>
           <Link href={settings.href} aria-current={current(settings)}>
             <Icon name={settings.icon} />
             {settings.label}

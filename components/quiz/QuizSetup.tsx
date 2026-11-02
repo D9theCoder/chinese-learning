@@ -1,0 +1,210 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { Dices, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StudyAlert } from "@/components/ui/study-alert";
+import { Icon } from "@/components/layout/Icon";
+import { ModeArt } from "./QuizArt";
+import { db } from "@/lib/storage/db.client";
+import { quizHref } from "@/lib/quiz/deck";
+import { chapterLabel, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
+import { quizLengths, quizLives, quizModes, selectionCounts, type QuizChapterSummary, type QuizConfig, type QuizMode } from "@/lib/quiz/types";
+
+type Setup = { mode: QuizMode; scope: "chapters" | "all"; chapters: number[]; length: QuizConfig["length"]; lives: QuizConfig["lives"] };
+const preferenceId = "quiz-setup";
+const comingSoon = [
+  { title: "Listen and pick", description: "Hear a word with device pronunciation, then choose it." },
+];
+
+export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
+  const router = useRouter();
+  const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
+  const [setup, setSetup] = useState<Setup>({ mode: "choice", scope: "chapters", chapters: mounted.slice(0, 1), length: 10, lives: 5 });
+  const [starting, setStarting] = useState(false);
+
+  // Restore the last setup used on this device; ignore anything stale.
+  useEffect(() => {
+    db.preferences.get(preferenceId).then((saved) => {
+      if (typeof saved?.value !== "string") return;
+      const value = JSON.parse(saved.value) as Partial<Setup>;
+      setSetup((current) => ({
+        mode: quizModes.find((mode) => mode === value.mode) ?? current.mode,
+        scope: value.scope === "all" ? "all" : "chapters",
+        chapters: Array.isArray(value.chapters) && value.chapters.every((chapter) => mounted.includes(chapter)) && value.chapters.length
+          ? value.chapters : current.chapters,
+        length: quizLengths.find((length) => length === value.length) ?? current.length,
+        lives: quizLives.find((lives) => lives === value.lives) ?? current.lives,
+      }));
+    }).catch(() => undefined);
+  }, [mounted]);
+
+  const session = useLiveQuery(async () => {
+    try { return await db.quizSessions.get("current") ?? null; }
+    catch { return null; }
+  }, []);
+  const results = useLiveQuery(async () => {
+    try { return await db.quizResults.orderBy("finishedAt").reverse().toArray(); }
+    catch { return null; }
+  }, []);
+  const bests = useMemo(() => {
+    const top: Partial<Record<QuizMode, number>> = {};
+    for (const result of results ?? []) top[result.mode] = Math.max(top[result.mode] ?? 0, result.score);
+    return top;
+  }, [results]);
+
+  const selected = setup.scope === "all" ? mounted : setup.chapters;
+  const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
+  const available = counts[setup.mode];
+  const update = (patch: Partial<Setup>) => setSetup((current) => ({ ...current, ...patch }));
+  function toggleChapter(lesson: number) {
+    update({ chapters: setup.chapters.includes(lesson)
+      ? setup.chapters.filter((chapter) => chapter !== lesson)
+      : [...setup.chapters, lesson].sort((a, b) => a - b) });
+  }
+  function surprise() {
+    const pool = [...mounted];
+    const picked: number[] = [];
+    while (picked.length < Math.min(3, pool.length)) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    update({ scope: "chapters", chapters: picked.sort((a, b) => a - b) });
+  }
+  function start() {
+    if (!selected.length || !available) return;
+    setStarting(true);
+    void db.preferences.put({ id: preferenceId, value: JSON.stringify(setup) }).catch(() => undefined);
+    router.push(quizHref({ mode: setup.mode, chapters: setup.scope === "all" ? "all" : setup.chapters,
+      length: setup.length, lives: setup.lives, seed: newSeed() }));
+  }
+
+  const savedState = session?.state;
+  const savedMode = savedState ? new URLSearchParams(savedState.key.split("?")[1]).get("mode") as QuizMode | null : null;
+  return (
+    <div className="quiz-setup">
+      <div className="page-intro">
+        <h1>Quiz</h1>
+        <p>Test the words and sentences from your chapters. Each miss puts out a lantern; keep one lit to finish.</p>
+      </div>
+
+      {savedState && savedState.phase !== "finished" && savedMode ? (
+        <section className="panel quiz-resume" aria-labelledby="quiz-resume-title">
+          <div>
+            <h2 id="quiz-resume-title">Continue your quiz</h2>
+            <p className="small muted">
+              {modeLabels[savedMode]} · question {savedState.index + 1} of {savedState.order.length} · {savedState.lives} {savedState.lives === 1 ? "lantern" : "lanterns"} lit
+            </p>
+          </div>
+          <div className="study-inline-actions">
+            <Button asChild><Link href={savedState.key}>Continue<Icon name="arrow" /></Link></Button>
+            <Button variant="ghost" onClick={() => void db.quizSessions.delete("current").catch(() => undefined)}>Discard</Button>
+          </div>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="quiz-mode-title">
+        <h2 id="quiz-mode-title">Game</h2>
+        <div className="quiz-modes" role="group" aria-label="Game">
+          {quizModes.map((mode) => (
+            <Button key={mode} variant="secondary" className="quiz-mode" aria-pressed={setup.mode === mode} onClick={() => update({ mode })}>
+              <span className="quiz-mode-window"><ModeArt mode={mode} /></span>
+              <span className="quiz-mode-name">{modeLabels[mode]}</span>
+              <span className="quiz-mode-copy">{modeDescriptions[mode]}</span>
+              <span className="quiz-mode-meta">{bests[mode] ? `Best ${bests[mode]!.toLocaleString("en")}` : "No runs yet"}</span>
+            </Button>
+          ))}
+          {comingSoon.map((item) => (
+            <div key={item.title} className="quiz-mode quiz-mode-soon" aria-disabled="true">
+              <span className="quiz-mode-window"><ModeArt mode="soon" /></span>
+              <span className="quiz-mode-name">{item.title}</span>
+              <span className="quiz-mode-copy">{item.description}</span>
+              <span className="quiz-mode-meta">Coming soon</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="quiz-chapters-title">
+        <div className="section-heading quiz-chapter-heading">
+          <h2 id="quiz-chapters-title">Chapters</h2>
+          <Button variant="ghost" onClick={surprise}><Dices aria-hidden="true" />Surprise me</Button>
+        </div>
+        <div className="quiz-segmented" role="group" aria-label="Chapter scope">
+          <Button variant="secondary" aria-pressed={setup.scope === "chapters"} onClick={() => update({ scope: "chapters" })}>Choose chapters</Button>
+          <Button variant="secondary" aria-pressed={setup.scope === "all"} onClick={() => update({ scope: "all" })}>All, shuffled</Button>
+        </div>
+        {setup.scope === "chapters" ? <>
+          <div className="quiz-chapters" role="group" aria-label="Chapters to include">
+            {chapters.map((chapter) => (
+              <Button key={chapter.lessonNumber} variant="secondary" className="quiz-chapter"
+                aria-pressed={setup.chapters.includes(chapter.lessonNumber)} onClick={() => toggleChapter(chapter.lessonNumber)}
+                aria-label={`Chapter ${chapter.lessonNumber}: ${chapter.titleEn ?? chapter.titleZh}`}>
+                <span className="quiz-chapter-number quiz-number">{chapter.lessonNumber}</span>
+                <span className="quiz-chapter-title" lang="zh-Hans">{chapter.titleZh}</span>
+              </Button>
+            ))}
+          </div>
+          <div className="study-inline-actions quiz-chapter-tools">
+            <Button variant="ghost" onClick={() => update({ chapters: [...mounted] })}>Select all</Button>
+            <Button variant="ghost" onClick={() => update({ chapters: [] })} disabled={!setup.chapters.length}>Clear</Button>
+          </div>
+        </> : <p className="quiz-all-note">Questions are drawn from all {mounted.length} chapters in random order.</p>}
+      </section>
+
+      <div className="quiz-options">
+        <section aria-labelledby="quiz-length-title">
+          <h2 id="quiz-length-title">Questions</h2>
+          <div className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
+            {quizLengths.map((length) => (
+              <Button key={length} variant="secondary" aria-pressed={setup.length === length} onClick={() => update({ length })}>{length}</Button>
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="quiz-lives-title">
+          <h2 id="quiz-lives-title">Lanterns</h2>
+          <div className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
+            {quizLives.map((lives) => (
+              <Button key={lives} variant="secondary" aria-pressed={setup.lives === lives} onClick={() => update({ lives })}>
+                {lives === 5 ? "5, relaxed" : "3, strict"}
+              </Button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div className="quiz-start">
+        <p className="small" role="status">
+          {!selected.length ? "Choose at least one chapter."
+            : !available ? `${chapterLabel(selected, setup.scope === "all")} has no ${modeLabels[setup.mode].toLowerCase()} questions yet.`
+            : available < setup.length ? `${chapterLabel(selected, setup.scope === "all")} has ${available} questions for this game, so the quiz will use all ${available}.`
+            : `${modeLabels[setup.mode]} · ${chapterLabel(selected, setup.scope === "all")} · ${setup.length} questions from ${available} available`}
+        </p>
+        <Button className="button-block quiz-start-button" disabled={!selected.length || !available || starting} onClick={start}>
+          <Play aria-hidden="true" />{starting ? "Starting…" : "Start quiz"}
+        </Button>
+        <p className="small muted">Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern.</p>
+      </div>
+
+      {results === null ? <StudyAlert variant="error">Quiz history could not be read. Check browser storage.</StudyAlert> : null}
+      {results?.length ? (
+        <section aria-labelledby="quiz-history-title" className="quiz-history">
+          <h2 id="quiz-history-title">Recent runs</h2>
+          <ul>
+            {results.slice(0, 5).map((result) => (
+              <li key={result.id}>
+                <div>
+                  <strong>{modeLabels[result.mode]}</strong>
+                  <span className="small muted">{chapterLabel(result.chapters, result.chapters.length === mounted.length && mounted.length > 1)} · {new Date(result.finishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
+                </div>
+                <div className="quiz-history-score">
+                  <span className="quiz-number">{result.score.toLocaleString("en")}</span>
+                  <span className="small" data-outcome={result.outcome}>{result.outcome === "cleared" ? `Cleared, ${result.correct}/${result.answered}` : `Out at ${result.answered}/${result.length}`}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}

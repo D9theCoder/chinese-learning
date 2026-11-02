@@ -205,6 +205,22 @@ describe("local learning storage", () => {
     expect(await restored.preferences.count()).toBe(0);
   });
 
+  it("round-trips quiz history and keeps the unfinished run on this device", async () => {
+    const original = database();
+    const restored = database();
+    const result = { id: "run-1", mode: "fill" as const, chapters: [3, 5], length: 10, lives: 3, score: 1250, correct: 8, answered: 10,
+      bestStreak: 5, outcome: "cleared" as const, missedWordIds: ["dc2-ec1-l05-v001"], finishedAt: new Date().toISOString() };
+    await original.quizResults.add(result);
+    const backup = JSON.parse(await exportData(original));
+    expect(backup.records.quizResults).toEqual([result]);
+    expect(backup.records.quizSessions).toBeUndefined();
+    await importData(JSON.stringify(backup), restored);
+    expect(await restored.quizResults.toArray()).toEqual([result]);
+    delete backup.records.quizResults;
+    await expect(importData(JSON.stringify(backup), database())).resolves.toBeGreaterThanOrEqual(0);
+    backup.records.quizResults = [{ ...result, missedWordIds: ["not-canonical"] }];
+    await expect(importData(JSON.stringify(backup), database())).rejects.toThrow();
+  });
   it("accepts backups predating study marks", async () => {
     const restored = database();
     const backup = JSON.parse(await exportData(database()));

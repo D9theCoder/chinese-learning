@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "lesson_number": 5,
+  "provenance": "app-authored",
+  "multiple_choice": [
+    {
+      "id": "quiz-l05-mc-01",
+      "vocab_ids": [
+        "dc2-ec1-l05-v019"
+      ],
+      "kind": "measure_word",
+      "prompt": "Which measure word fills the gap in this sentence?",
+      "prompt_zh": "我们班有两___法国人。",
+      "choice_lang": "zh",
+      "choices": [
+        "口",
+        "都",
+        "个",
+        "几"
+      ],
+      "answer": 2,
+      "explanation": "个 is the general measure word used before 法国人 here, while 口 is mainly used for family members."
+    },
+    {
+      "id": "quiz-l05-mc-02",
+      "vocab_ids": [
+        "dc2-ec1-l05-v003"
+      ],
+      "kind": "measure_word",
+      "prompt": "Which measure word is used when counting the people in a family?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "都",
+        "几",
+        "有",
+        "口"
+      ],
+      "answer": 3,
+      "explanation": "口 is the measure word for counting family members, as in 我家有三口人."
+    },
+    {
+      "id": "quiz-l05-mc-03",
+      "vocab_ids": [
+        "dc2-ec1-l05-v011",
+        "dc2-ec1-l05-v001"
+      ],
+      "kind": "context",
+      "prompt": "You want to ask how many people are in someone's family. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "你家几有人？",
+        "你家有口几人？",
+        "你家有几口人？",
+        "你家有有几人？"
+      ],
+      "answer": 2,
+      "explanation": "你家有几口人 asks the number of family members, using 几 together with the measure word 口."
+    },
+    {
+      "id": "quiz-l05-mc-04",
+      "vocab_ids": [
+        "dc2-ec1-l05-v018"
+      ],
+      "kind": "response",
+      "prompt": "Someone asks how many students are in your class. What is the most natural reply?",
+      "prompt_zh": "林娜，你们班有多少个学生？",
+      "choice_lang": "zh",
+      "choices": [
+        "我是学生。",
+        "十六个。",
+        "我叫林娜。",
+        "我家有三口人。"
+      ],
+      "answer": 1,
+      "explanation": "The question asks how many, so a number with the measure word 个 answers it: 十六个 means sixteen."
+    },
+    {
+      "id": "quiz-l05-mc-05",
+      "vocab_ids": [
+        "dc2-ec1-l05-v011"
+      ],
+      "kind": "response",
+      "prompt": "Someone asks how many people are in your family. What is the most natural reply?",
+      "prompt_zh": "你家有几口人？",
+      "choice_lang": "zh",
+      "choices": [
+        "我叫林娜。",
+        "我是律师。",
+        "我家有三口人。",
+        "我不懂。"
+      ],
+      "answer": 2,
+      "explanation": "The question asks for a number of family members, and 我家有三口人 gives one: three people."
+    },
+    {
+      "id": "quiz-l05-mc-06",
+      "vocab_ids": [
+        "dc2-ec1-l05-v013"
+      ],
+      "kind": "response",
+      "prompt": "Someone asks what your father and mother do for work. What is the most natural reply?",
+      "prompt_zh": "你爸爸、妈妈做什么工作？",
+      "choice_lang": "zh",
+      "choices": [
+        "我家有三口人。",
+        "我们班有两个法国人。",
+        "我是大学生。",
+        "我爸爸是律师，妈妈是医生。"
+      ],
+      "answer": 3,
+      "explanation": "The reply names each parent's job: 我爸爸是律师，妈妈是医生 means the father is a lawyer and the mother is a doctor."
+    },
+    {
+      "id": "quiz-l05-mc-07",
+      "vocab_ids": [
+        "dc2-ec1-l05-v011"
+      ],
+      "kind": "meaning_in_context",
+      "prompt": "What does 几 mean in this sentence?",
+      "prompt_zh": "林娜家有几口人？",
+      "choice_lang": "en",
+      "choices": [
+        "who",
+        "how many",
+        "where",
+        "how old"
+      ],
+      "answer": 1,
+      "explanation": "几 is a question word that asks for a small number, so 几口人 means how many people."
+    },
+    {
+      "id": "quiz-l05-mc-08",
+      "vocab_ids": [
+        "dc2-ec1-l05-v022"
+      ],
+      "kind": "meaning_in_context",
+      "prompt": "What does 两 mean in this sentence?",
+      "prompt_zh": "我们班有两个法国人。",
+      "choice_lang": "en",
+      "choices": [
+        "three",
+        "one",
+        "ten",
+        "two"
+      ],
+      "answer": 3,
+      "explanation": "两 means two and is used before a measure word such as 个."
+    },
+    {
+      "id": "quiz-l05-mc-09",
+      "vocab_ids": [
+        "dc2-ec1-l05-v007"
+      ],
+      "kind": "meaning_in_context",
+      "prompt": "What does 和 mean in this sentence?",
+      "prompt_zh": "哥哥和我都是大学生。",
+      "choice_lang": "en",
+      "choices": [
+        "but",
+        "and",
+        "or",
+        "because"
+      ],
+      "answer": 1,
+      "explanation": "和 joins two nouns here, so 哥哥和我 means my older brother and I."
+    },
+    {
+      "id": "quiz-l05-mc-10",
+      "vocab_ids": [
+        "dc2-ec1-l05-v012"
+      ],
+      "kind": "meaning_in_context",
+      "prompt": "What does 做 mean in this sentence?",
+      "prompt_zh": "你爸爸做什么工作？",
+      "choice_lang": "en",
+      "choices": [
+        "to eat",
+        "to have",
+        "to do, to engage in",
+        "to be"
+      ],
+      "answer": 2,
+      "explanation": "做 means to do or engage in, so 做什么工作 asks what kind of work someone does."
+    },
+    {
+      "id": "quiz-l05-mc-11",
+      "vocab_ids": [
+        "dc2-ec1-l05-v015",
+        "dc2-ec1-l05-v005"
+      ],
+      "kind": "context",
+      "prompt": "You want to say that your mother is a doctor. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "我妈妈是老师。",
+        "我妈妈是医生。",
+        "我妈妈是律师。",
+        "我妈妈是农民。"
+      ],
+      "answer": 1,
+      "explanation": "医生 means doctor, so 我妈妈是医生 says that your mother is a doctor."
+    },
+    {
+      "id": "quiz-l05-mc-12",
+      "vocab_ids": [
+        "dc2-ec1-l05-v013"
+      ],
+      "kind": "context",
+      "prompt": "You want to ask someone what their father and mother do for work. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "你爸爸、妈妈做什么工作？",
+        "你家有几口人？",
+        "你们班有几个学生？",
+        "你是哪国人？"
+      ],
+      "answer": 0,
+      "explanation": "做什么工作 asks what job someone does, and 你爸爸、妈妈 refers to both parents."
+    },
+    {
+      "id": "quiz-l05-mc-13",
+      "vocab_ids": [
+        "dc2-ec1-l05-v002",
+        "dc2-ec1-l05-v003"
+      ],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'My family has three people'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "我家有人三口。",
+        "我家有三口人。",
+        "我有家三口人。",
+        "三口人有我家。"
+      ],
+      "answer": 1,
+      "explanation": "有 comes after the subject, and the number and measure word 三口 come before 人: 我家有三口人."
+    },
+    {
+      "id": "quiz-l05-mc-14",
+      "vocab_ids": [
+        "dc2-ec1-l05-v009",
+        "dc2-ec1-l05-v016"
+      ],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly asks whether all of you are students?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": [
+        "你们是都学生吗？",
+        "你们学生都是吗？",
+        "你们都是学生吗？",
+        "都你们是学生吗？"
+      ],
+      "answer": 2,
+      "explanation": "都 goes before the verb 是, so 你们都是学生吗 asks whether all of you are students."
+    }
+  ],
+  "fill_blank": [
+    {
+      "id": "quiz-l05-fb-01",
+      "vocab_id": "dc2-ec1-l05-v022",
+      "sentence": "我们班有___个法国人。",
+      "answer": "两",
+      "distractors": [
+        "口",
+        "都",
+        "工人"
+      ],
+      "translation": "Our class has two French people.",
+      "source_sentence_id": "dc2-ec1-l05-t011"
+    },
+    {
+      "id": "quiz-l05-fb-02",
+      "vocab_id": "dc2-ec1-l05-v011",
+      "sentence": "林娜家有___口人？",
+      "answer": "几",
+      "distractors": [
+        "都",
+        "和",
+        "哥哥"
+      ],
+      "translation": "How many people are in Linna's family?",
+      "source_sentence_id": "dc2-ec1-l05-q01"
+    },
+    {
+      "id": "quiz-l05-fb-03",
+      "vocab_id": "dc2-ec1-l05-v018",
+      "sentence": "林娜的班有___学生？",
+      "answer": "多少",
+      "distractors": [
+        "都",
+        "口",
+        "工人"
+      ],
+      "translation": "How many students are in Linna's class?",
+      "source_sentence_id": "dc2-ec1-l05-q07"
+    },
+    {
+      "id": "quiz-l05-fb-04",
+      "vocab_id": "dc2-ec1-l05-v005",
+      "sentence": "我___是老师。",
+      "answer": "妈妈",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My mom is a teacher.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-05",
+      "vocab_id": "dc2-ec1-l05-v004",
+      "sentence": "我___是律师，妈妈是医生。",
+      "answer": "爸爸",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My dad is a lawyer, and my mom is a doctor.",
+      "source_sentence_id": "dc2-ec1-l05-t007"
+    },
+    {
+      "id": "quiz-l05-fb-06",
+      "vocab_id": "dc2-ec1-l05-v006",
+      "sentence": "___和我都是大学生。",
+      "answer": "哥哥",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My older brother and I are both college students.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-07",
+      "vocab_id": "dc2-ec1-l05-v010",
+      "sentence": "哥哥和我都是___。",
+      "answer": "大学生",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My older brother and I are both college students.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-08",
+      "vocab_id": "dc2-ec1-l05-v020",
+      "sentence": "他们都是___。",
+      "answer": "学生",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "They are all students.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-09",
+      "vocab_id": "dc2-ec1-l05-v013",
+      "sentence": "你爸爸、妈妈做什么___？",
+      "answer": "工作",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "What work do your father and mother do?",
+      "source_sentence_id": "dc2-ec1-l05-t006"
+    },
+    {
+      "id": "quiz-l05-fb-10",
+      "vocab_id": "dc2-ec1-l05-v014",
+      "sentence": "我爸爸是___。",
+      "answer": "律师",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My dad is a lawyer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-11",
+      "vocab_id": "dc2-ec1-l05-v015",
+      "sentence": "我妈妈是___。",
+      "answer": "医生",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My mom is a doctor.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-12",
+      "vocab_id": "dc2-ec1-l05-v027",
+      "sentence": "他是___。",
+      "answer": "农民",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "He is a farmer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-13",
+      "vocab_id": "dc2-ec1-l05-v026",
+      "sentence": "他爸爸是___。",
+      "answer": "工人",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "His father is a worker.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-14",
+      "vocab_id": "dc2-ec1-l05-v008",
+      "sentence": "我哥哥是___。",
+      "answer": "职员",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My older brother is an office worker.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-15",
+      "vocab_id": "dc2-ec1-l05-v023",
+      "sentence": "我___是护士。",
+      "answer": "姐姐",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My older sister is a nurse.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-16",
+      "vocab_id": "dc2-ec1-l05-v028",
+      "sentence": "我姐姐是___。",
+      "answer": "护士",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My older sister is a nurse.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-17",
+      "vocab_id": "dc2-ec1-l05-v024",
+      "sentence": "我___是学生。",
+      "answer": "妹妹",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My younger sister is a student.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-18",
+      "vocab_id": "dc2-ec1-l05-v025",
+      "sentence": "我___是大学生。",
+      "answer": "弟弟",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My younger brother is a college student.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-19",
+      "vocab_id": "dc2-ec1-l05-v012",
+      "sentence": "林娜的爸爸___什么工作？",
+      "answer": "做",
+      "distractors": [
+        "家",
+        "口",
+        "班"
+      ],
+      "translation": "What job does Linna's father do?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-20",
+      "vocab_id": "dc2-ec1-l05-v003",
+      "sentence": "我家有三___人。",
+      "answer": "口",
+      "distractors": [
+        "都",
+        "班",
+        "和"
+      ],
+      "translation": "My family has three people.",
+      "source_sentence_id": "dc2-ec1-l05-t003"
+    },
+    {
+      "id": "quiz-l05-fb-21",
+      "vocab_id": "dc2-ec1-l05-v007",
+      "sentence": "哥哥___我都是大学生。",
+      "answer": "和",
+      "distractors": [
+        "家",
+        "班",
+        "口"
+      ],
+      "translation": "My older brother and I are both college students.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-22",
+      "vocab_id": "dc2-ec1-l05-v009",
+      "sentence": "哥哥和我___是大学生。",
+      "answer": "都",
+      "distractors": [
+        "很",
+        "几",
+        "口"
+      ],
+      "translation": "My older brother and I are both college students.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l05-fb-23",
+      "vocab_id": "dc2-ec1-l05-v019",
+      "sentence": "十六___。",
+      "answer": "个",
+      "distractors": [
+        "都",
+        "几",
+        "和"
+      ],
+      "translation": "Sixteen (students).",
+      "source_sentence_id": "dc2-ec1-l05-t009"
+    }
+  ]
+}

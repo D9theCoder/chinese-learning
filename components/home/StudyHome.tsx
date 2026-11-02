@@ -95,7 +95,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         </section>
       </div>
       {recent === "unavailable" ? <StudyAlert variant="error">Your latest study activity could not be read. Check browser storage.</StudyAlert> : null}
-      <div className="home-utilities"><Button asChild variant="secondary"><Link href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</Link></Button></div>
+      <div className="home-utilities"><Button asChild variant="secondary"><Link href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</Link></Button><Button asChild variant="secondary"><Link href="/quiz"><Icon name="quiz" size={18} />Quiz</Link></Button></div>
       <BackupStatus reminder />
       <div className="section-heading">
         <h2>Study on this device</h2>
