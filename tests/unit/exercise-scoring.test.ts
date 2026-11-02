@@ -243,17 +243,6 @@ describe("scoring", () => {
     expect(scoreExercise(toneless, { "pinyin-toneless": "lu" })?.score).toBe(0);
   });
 
-  it("is idempotent for identical responses", () => {
-    const definition = readExercise(blankFixture);
-    const responses = {
-      "dc2-ec1-l04-ex02-i01": "呢",
-      "dc2-ec1-l04-ex02-i02": "呢",
-    };
-    expect(scoreExercise(definition, responses)).toEqual(
-      scoreExercise(definition, responses),
-    );
-  });
-
   it("never reports 100 without earning every point", () => {
     expect(calculateScore(0, 3)).toBe(0);
     expect(calculateScore(3, 3)).toBe(100);

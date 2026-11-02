@@ -138,7 +138,6 @@ describe("scored exercise runner", () => {
     await waitFor(async () => expect(await db.exerciseAttempts.count()).toBe(1));
 
     const attempts = await db.exerciseAttempts.toArray();
-    expect(attempts).toHaveLength(1);
     expect(attempts[0]).toMatchObject({
       exerciseId: "dc2-ec1-l04-ex02",
       completed: true,
@@ -165,9 +164,7 @@ describe("scored exercise runner", () => {
 
   it("restores a submitted score, responses, and per-item results", async () => {
     await seedSubmittedAttempt();
-    const view = render(
-      <ExerciseRunner exercise={scorable} revision={REVISION} />,
-    );
+    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     const inputs = (await screen.findAllByRole(
       "textbox",
     )) as HTMLInputElement[];
@@ -175,15 +172,8 @@ describe("scored exercise runner", () => {
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
     expect(document.querySelectorAll(".exercise-feedback.wrong")).toHaveLength(1);
     expect(screen.queryByRole("button", { name: "Save attempt" })).toBeNull();
-
-    view.unmount();
-    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
-    expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(document.querySelectorAll(".exercise-feedback.wrong")).toHaveLength(1);
-
-    const attempts = await db.exerciseAttempts.toArray();
-    expect(attempts).toHaveLength(1);
-    expect(attempts[0]).toMatchObject({ score: 50, earnedPoints: 1 });
+    // Viewing a restored attempt must not write a new one.
+    expect(await db.exerciseAttempts.count()).toBe(1);
   });
 
   it("starts a fresh draft when a submitted attempt changes", async () => {

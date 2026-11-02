@@ -93,6 +93,9 @@ describe("local learning storage", () => {
     const backup = JSON.parse(await exportData(original));
     backup.records.lessonDownloads = [{ key: "dc2-ec1-l04@rev" }];
     backup.records.assetInventory = [{ key: "学@rev" }];
+    const preview = await previewBackup(parseBackup(JSON.stringify(backup)), restored);
+    expect(Object.keys(preview.stores)).not.toContain("lessonDownloads");
+    expect(preview.restored).toBe(2);
     expect(await importData(JSON.stringify(backup), restored)).toBe(2);
     expect(await restored.preferences.count()).toBe(1);
     expect(
@@ -200,18 +203,6 @@ describe("local learning storage", () => {
     await expect(importData(await exportData(original), restored)).rejects.toThrow("write failed");
     expect(await restored.lessonProgress.count()).toBe(0);
     expect(await restored.preferences.count()).toBe(0);
-  });
-
-  it("ignores legacy download stores in preview counts and restore", async () => {
-    const restored = database();
-    const backup = parseBackup(await exportData(database()));
-    (backup.records as Record<string, unknown[]>).lessonDownloads = [
-      { key: "dc2-ec1-l04@rev" },
-    ];
-    const preview = await previewBackup(backup, restored);
-    expect(Object.keys(preview.stores)).not.toContain("lessonDownloads");
-    expect(preview.restored).toBe(0);
-    expect(await importData(JSON.stringify(backup), restored)).toBe(0);
   });
 
   it("accepts backups predating study marks", async () => {

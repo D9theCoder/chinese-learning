@@ -69,47 +69,18 @@ describe("local voice recorder", () => {
     expect(states).toHaveLength(0);
   });
 
-  it("reports unsupported browsers without requesting the microphone", async () => {
+  it.each([
+    ["an unsupported browser", { Recorder: undefined }, "unsupported", "cannot record"],
+    ["an insecure context", { isSecureContext: () => false }, "error", "secure connection"],
+    ["a document microphone policy", { microphonePolicy: () => false }, "error", "security policy blocks microphone"],
+  ] as const)("names %s without requesting the microphone", async (_case, overrides, status, message) => {
     const getUserMedia = vi.fn(async () => fakeStream().stream);
     const { states, notify } = collect();
-    const adapter = createVoiceRecorder(
-      notify,
-      recorderDeps({
-        getUserMedia,
-        Recorder: undefined,
-        isSecureContext: () => true,
-      }),
-    );
+    const adapter = createVoiceRecorder(notify, recorderDeps({ getUserMedia, ...overrides }));
     await adapter.start();
     expect(getUserMedia).not.toHaveBeenCalled();
-    expect(states.at(-1)?.status).toBe("unsupported");
-    expect(states.at(-1)?.message).toContain("cannot record");
-  });
-
-  it("names an insecure context before asking for access", async () => {
-    const getUserMedia = vi.fn(async () => fakeStream().stream);
-    const { states, notify } = collect();
-    const adapter = createVoiceRecorder(
-      notify,
-      recorderDeps({ getUserMedia, isSecureContext: () => false }),
-    );
-    await adapter.start();
-    expect(getUserMedia).not.toHaveBeenCalled();
-    expect(states.at(-1)?.status).toBe("error");
-    expect(states.at(-1)?.message).toContain("secure connection");
-  });
-
-  it("names an effective document microphone policy without blaming the learner", async () => {
-    const getUserMedia = vi.fn(async () => fakeStream().stream);
-    const { states, notify } = collect();
-    const adapter = createVoiceRecorder(
-      notify,
-      recorderDeps({ getUserMedia, microphonePolicy: () => false }),
-    );
-    await adapter.start();
-    expect(getUserMedia).not.toHaveBeenCalled();
-    expect(states.at(-1)?.status).toBe("error");
-    expect(states.at(-1)?.message).toContain("security policy blocks microphone");
+    expect(states.at(-1)?.status).toBe(status);
+    expect(states.at(-1)?.message).toContain(message);
   });
 
   it.each([

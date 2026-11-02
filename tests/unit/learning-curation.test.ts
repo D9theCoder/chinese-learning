@@ -95,7 +95,6 @@ describe("learning course curation", () => {
         reason: expect.stringMatching(/images|source questions/i),
       }),
     );
-    expect(core?.section.id).toBe("dc2-ec1-l02-s12");
     expect(core?.excludedCount).toBe(1);
     expect(core?.section.order).toBe(12);
   });
@@ -243,7 +242,6 @@ describe("learning course curation", () => {
       section?.optionalExercises?.some((entry) => entry.number === 8),
     ).toBe(true);
     expect(section?.note).toMatch(/corrupted example/i);
-    expect(section?.section.id).toBe("dc2-ec1-l04-s13");
   });
 
   it("retains personal work while withholding incomplete exercises", () => {
@@ -258,7 +256,6 @@ describe("learning course curation", () => {
     );
     const lessonEleven = buildLearningPlan(lessons[10]);
 
-    expect(writingCore?.section.id).toBe("dc2-ec1-l12-s10");
     expect(writingExercises.map((exercise) => exercise.id)).toEqual([
       "dc2-ec1-l12-ex03",
       "dc2-ec1-l12-ex04",
@@ -278,7 +275,6 @@ describe("learning course curation", () => {
     const retainedEleven = lessonEleven.core.find(
       ({ section }) => section.id === "dc2-ec1-l11-s10",
     );
-    expect(retainedEleven?.section.id).toBe("dc2-ec1-l11-s10");
     expect(
       (
         (retainedEleven?.section.content.exercises ??

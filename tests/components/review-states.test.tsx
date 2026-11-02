@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 import { ReviewPage } from "@/components/review/ReviewPage";
 import { db } from "@/lib/storage/db.client";
@@ -65,11 +65,8 @@ describe("review states", () => {
   });
 
   it("does not briefly present loading as no enrollment", () => {
-    vi.stubGlobal("Date", Object.assign(new Date(0).constructor, { now: () => NOW }));
     render(<ReviewPage />);
     expect(screen.getByText("Checking your cards...")).toBeTruthy();
     expect(screen.queryByText("No review cards yet")).toBeNull();
   });
 });
-
-void act;
