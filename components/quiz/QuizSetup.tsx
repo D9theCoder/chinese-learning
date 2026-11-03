@@ -12,7 +12,8 @@ import { SlidingGroup } from "@/components/ui/sliding-group";
 import { ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import { quizHref } from "@/lib/quiz/deck";
-import { mandarinVoice } from "@/lib/express/speech";
+import { preferredVoice } from "@/lib/express/speech";
+import { readVoiceSettings } from "@/lib/express/voice-settings";
 import { chapterLabel, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
 import {
   quizLengths,
@@ -79,7 +80,7 @@ function useMandarinVoice() {
       return;
     }
     const check = () => {
-      if (mandarinVoice(engine.getVoices())) setStatus("ready");
+      if (preferredVoice(engine.getVoices(), readVoiceSettings())) setStatus("ready");
     };
     check();
     const timer = setTimeout(() => setStatus((current) => (current === "ready" ? current : "missing")), 1500);

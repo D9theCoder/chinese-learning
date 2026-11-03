@@ -1,5 +1,20 @@
 "use client";
 import * as React from "react";
+import type { InkStage } from "@/components/ui/ink-stage";
+
+// The WebGL ink lives in its own chunk (three.js): fetched when the browser is
+// idle, so the first hover usually finds it ready and the page never waits on it.
+type StageModule = typeof import("@/components/ui/ink-stage");
+let stageModule: StageModule | null = null;
+let stageRequest: Promise<void> | null = null;
+function loadStage() {
+  stageRequest ??= import("@/components/ui/ink-stage")
+    .then((module) => {
+      stageModule = module;
+    })
+    .catch(() => undefined);
+  return stageRequest;
+}
 
 /** Live nodes of one hub tile that the ink-carve timeline drives each frame. */
 export type InkCarveParts = {
@@ -13,18 +28,27 @@ export type InkCarveParts = {
   scatter: SVGFEDisplacementMapElement | null;
   gooGroup: SVGGElement | null;
   seal: SVGGElement | null;
+  brush: SVGGElement | null;
 };
 
 // One forward timeline (ms). Entering scrubs forward from wherever it is;
 // leaving rewinds faster, so a quick pass of the pointer never stutters.
 const total = 1700;
-// Timeline ms per real ms: the whole ink-to-seal turn runs in about 570ms.
-const speed = 3;
-const rewind = 1.6;
+// The WebGL pour is meant to be watched, about two and a half seconds; the
+// brush starts letting go almost as soon as the ink touches the paper.
+const glFlood = 2000;
+const glMorphStart = 250;
+const glMorph = 1750;
+const glTotal = 2500;
+// Timeline ms per real ms: the whole ink-to-seal turn runs in about a second,
+// unhurried enough to watch the ink settle.
+const speed = 1.4;
+const rewind = 2.2;
 const reducedTotal = 220;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const span = (time: number, from: number, length: number) => clamp((time - from) / length);
 const outCubic = (value: number) => 1 - (1 - value) ** 3;
+const inOutSine = (value: number) => (1 - Math.cos(Math.PI * value)) / 2;
 const inQuad = (value: number) => value * value;
 
 export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
@@ -37,6 +61,10 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     reduced: false,
     hovered: false,
     focused: false,
+    stage: null as InkStage | null,
+    gl: false,
+    // Distance from the pour's origin to the title: the copy turns over when ink reaches it.
+    glTitle: null as number | null,
   });
 
   const render = React.useCallback(() => {
@@ -45,6 +73,18 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     if (!tile) return;
     const time = current.time;
     const style = tile.style;
+    if (current.gl && current.stage) {
+      // WebGL ink: the drop blooms slowly, and the brush script dissolves into
+      // the wet ink while the seal condenses out of it in one continuous field.
+      // Spreading slows as the paper drinks the ink: a quick impact, then a long creep.
+      const flood = 1 - (1 - span(time, 0, glFlood)) ** 2.2;
+      current.stage.render({ flood, morph: inOutSine(span(time, glMorphStart, glMorph)) });
+      tile.toggleAttribute("data-gl", time > 0);
+      tile.toggleAttribute("data-ink", current.glTitle !== null && flood * current.reach * 0.9 > current.glTitle);
+      style.setProperty("--ink-copy", span(time, glTotal - 300, 300).toFixed(3));
+      return;
+    }
+    tile.removeAttribute("data-gl");
     if (current.reduced) {
       // Reduced motion: the tile and scripts cross-fade in place, nothing travels.
       const fade = clamp(time / reducedTotal);
@@ -90,15 +130,16 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
   // Runs frames until the timeline settles at either end.
   const run = React.useCallback(() => {
     const current = state.current;
-    const step = (now: number) => {
+    const step = () => {
+      const now = performance.now();
       const elapsed = Math.min(64, now - current.last);
       current.last = now;
-      const length = current.reduced ? reducedTotal : total;
+      const length = current.reduced ? reducedTotal : current.gl ? glTotal : total;
       current.time = Math.min(
         length,
         Math.max(
           0,
-          current.time + (current.reduced ? 1 : speed) * (current.wanted ? elapsed : -elapsed * rewind),
+          current.time + (current.reduced || current.gl ? 1 : speed) * (current.wanted ? elapsed : -elapsed * rewind),
         ),
       );
       render();
@@ -133,6 +174,7 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       current.wanted = wanted;
       if (wanted && current.time === 0 && tile) {
         cutMask();
+        current.gl = false;
         // A fresh flood starts where the pointer entered, or at the mark for keyboard focus.
         const box = tile.getBoundingClientRect();
         current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,13 +191,47 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
           circle?.setAttribute("cx", x.toFixed(0));
           circle?.setAttribute("cy", y.toFixed(0));
         }
+        const { brush, seal } = parts.current;
+        if (!current.reduced && stageModule && brush && seal) {
+          current.stage ??= stageModule.createInkStage({ tile, brush, seal });
+          if (current.stage) {
+            current.stage.prepare({ x, y }, current.reach);
+            // Aim between the title and the description, so most of the copy
+            // turns over once the ink actually lies under it.
+            const title = tile.querySelector(".hub-title")?.getBoundingClientRect();
+            const words = tile.querySelector(".hub-description")?.getBoundingClientRect() ?? title;
+            current.glTitle =
+              title && words
+                ? Math.hypot(
+                    title.left + Math.min(80, title.width / 2) - box.left - x,
+                    (title.top + words.bottom) / 2 - box.top - y,
+                  )
+                : null;
+            current.gl = true;
+          }
+        }
       }
       if (!current.frame) run();
     },
     [cutMask, parts, run],
   );
 
-  React.useEffect(() => () => cancelAnimationFrame(state.current.frame), []);
+  React.useEffect(() => {
+    const current = state.current;
+    let idle = 0;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => void loadStage(), { timeout: 2500 })
+        : window.setTimeout(() => void loadStage(), 1200);
+    }
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      cancelAnimationFrame(current.frame);
+      current.stage?.dispose();
+      current.stage = null;
+    };
+  }, []);
 
   return {
     onPointerEnter(event: React.PointerEvent) {
@@ -170,7 +246,8 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       play();
     },
     onFocus(event: React.FocusEvent<HTMLElement>) {
-      if (!event.currentTarget.matches(":focus-visible")) return;
+      // The surface itself, or a control inside it, reached from the keyboard.
+      if (!(event.target instanceof Element) || !event.target.matches(":focus-visible")) return;
       state.current.focused = true;
       play();
     },

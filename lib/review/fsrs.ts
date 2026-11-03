@@ -32,6 +32,51 @@ export async function enrollVocabulary(
     return true;
   });
 }
+/** Enrolls several entries in one explicit action; entries already enrolled are left untouched. */
+export async function enrollVocabularyBatch(
+  sources: readonly { id: string; hanzi: string; pinyin?: string; meaning?: string }[],
+  corpusRevision: string,
+) {
+  return db.transaction("rw", db.reviewCards, async () => {
+    const added: string[] = [];
+    const now = new Date();
+    for (const source of sources) {
+      const id = `vocab:${source.id}:recognition`;
+      if (await db.reviewCards.get(id)) continue;
+      const card = createEmptyCard(now);
+      await db.reviewCards.add({
+        id,
+        sourceItemId: source.id,
+        kind: "recognition",
+        front: source.hanzi,
+        back: [source.pinyin, source.meaning].filter(Boolean).join("\n"),
+        corpusRevision,
+        card,
+        due: card.due.getTime(),
+        algorithmVersion: FSRSVersion,
+        updatedAt: now.toISOString(),
+      });
+      added.push(id);
+    }
+    return added;
+  });
+}
+
+/** Takes back a batch enrollment, removing only cards that were never rated. */
+export async function withdrawUnrated(ids: readonly string[]) {
+  return db.transaction("rw", db.reviewCards, async () => {
+    let removed = 0;
+    for (const id of ids) {
+      const record = await db.reviewCards.get(id);
+      if (record && record.card.reps === 0) {
+        await db.reviewCards.delete(id);
+        removed++;
+      }
+    }
+    return removed;
+  });
+}
+
 export async function rateCard(id: string, rating: Grade, session?: ReviewSession, expectedCard?: ReviewCard, expectedSession?: ReviewSession | null) {
   if (![Rating.Again, Rating.Hard, Rating.Good, Rating.Easy].includes(rating))
     throw new Error("Choose a valid review rating");

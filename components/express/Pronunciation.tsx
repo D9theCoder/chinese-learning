@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { createDeviceSpeech, type SpeechState } from "@/lib/express/speech";
+import { readVoiceSettings, subscribeVoiceSettings } from "@/lib/express/voice-settings";
 import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/recorded-audio";
 import type { PhoneticSample } from "@/lib/phonetics/samples";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -44,7 +45,10 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
       "speechSynthesis" in window ? window.speechSynthesis : undefined,
       (value) => new SpeechSynthesisUtterance(value),
       setState,
+      readVoiceSettings,
     );
+    // A voice chosen in Settings (possibly in another tab) can change availability.
+    const unsubscribe = subscribeVoiceSettings(() => adapter.current?.discover());
     const stop = () => {
       adapter.current?.stop();
       recordings.current?.stop();
@@ -56,6 +60,7 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
       recordings.current?.dispose();
       recordings.current = null;
       window.removeEventListener("pagehide", stop);
+      unsubscribe();
     };
   }, [scope]);
   return (
