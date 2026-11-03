@@ -27,26 +27,19 @@ for (const phone of [false, true]) {
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page).toHaveURL(/item=/);
       const searchURL = page.url();
-      await page.getByRole("dialog").getByRole("link", { name: /^Practice writing/ }).first().click();
-      await expect(page.getByRole("link", { name: "Back to source search" })).toBeVisible();
-      const writingURL = page.url();
-      // The original defect fires entering writing, before the Back transition.
+      await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
+      // Practice opens inside the sheet: no navigation, and the writer mounts without hydration errors.
+      await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
       await expect(page.locator(".writer-target svg")).toBeVisible();
       expect(errors).toEqual([]);
-      await page.goBack();
       await expect(page).toHaveURL(searchURL);
-      await expect(page.getByRole("dialog")).toBeVisible();
-      await expect(page.locator(".vocab-row")).toHaveCount(count);
+      await page.getByRole("button", { name: "Back to word" }).click();
       await expect(page.locator("#search-query")).toHaveValue("你");
+      await expect(page.locator(".vocab-row")).toHaveCount(count);
       // Scoped to the language tablist: the nested Match tablist also has an active tab.
       // On phone the item sheet covers the Filters dialog here, so only desktop checks it.
       // A CSS locator is used because the open item sheet hides the page from role queries.
       if (!phone) await expect(page.locator('[role=tablist][aria-label="Search language"] [role=tab][data-state=active]')).toHaveText("Hanzi");
-      await page.goForward();
-      await expect(page).toHaveURL(writingURL);
-      await page.getByRole("link", { name: "Back to source search" }).click();
-      await expect(page).toHaveURL(searchURL);
-      await expect(page.getByRole("dialog")).toBeVisible();
       await page.reload();
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.keyboard.press("Escape");
@@ -157,10 +150,10 @@ test("long search restores scroll and lesson/Express practice retains context", 
   const searchURL = page.url();
   const position = await page.evaluate(() => scrollY);
   expect(position).toBeGreaterThan(500);
-  await page.getByRole("dialog").getByRole("link", { name: /^Practice writing/ }).first().click();
-  await expect(page.getByRole("link", { name: "Back to source search" })).toBeVisible();
-  await page.goBack();
+  await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
+  await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await expect(page).toHaveURL(searchURL);
+  await page.getByRole("button", { name: "Back to word" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - position)).toBeLessThan(5);
   await page.keyboard.press("Escape");
@@ -168,8 +161,10 @@ test("long search restores scroll and lesson/Express practice retains context", 
 
   await page.goto("/express/words/dc2-ec1/4?q=xuexi");
   await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Practice writing 学" }).click();
-  await page.getByRole("link", { name: "Back to Express Learn" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Practice writing 学" }).click();
+  await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL(/\/express\/words\/dc2-ec1\/4\?q=xuexi$/);
   await expect(page.locator(".express-word-row")).toHaveCount(1);
   await page.getByText("Find and filter").click();
@@ -181,11 +176,9 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await page.goto("/lessons/4?view=source");
   const row = page.locator(".vocab-row").first();
   await row.click();
-  const practice = page.getByRole("dialog").getByRole("link", { name: /^Practice writing/ }).first();
-  const destination = new URL((await practice.getAttribute("href"))!, "http://app.test").searchParams.get("return")!;
-  expect(destination).toMatch(/^\/lessons\/4\?view=source#dc2-ec1-l04-s/);
-  await practice.click();
-  await page.getByRole("link", { name: "Back to lesson" }).click();
-  await expect(page).toHaveURL(new RegExp(destination.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
-  await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
+  await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
+  await expect(page).toHaveURL(/\/lessons\/4\?view=source/);
+  await page.getByRole("button", { name: "Back to word" }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first()).toBeVisible();
 });

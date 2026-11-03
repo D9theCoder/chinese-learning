@@ -26,6 +26,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { CharacterPracticeLinks, StudyActions, WritingBadge, WritingCue, WritingStatusKey } from "@/components/progress/StudyProgress";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
+import { StrokePractice } from "@/components/writing/StrokePracticeLazy";
 
 export type VocabularyProgress = {
   writing: ReturnType<typeof useWritingProgress>;
@@ -76,7 +77,11 @@ function VocabularyRows({
   // finishes its presence phase, including when motion is disabled.
   const [selected, retainEntry] = useState(activeEntry);
   if (activeEntry && activeEntry !== selected) retainEntry(activeEntry);
+  // Writing practice opens inside the sheet; it belongs to one word and ends with it.
+  const [practice, setPractice] = useState<{ id: string; character: string } | null>(null);
+  const practiceCharacter = practice && practice.id === String(selected?.id) ? practice.character : null;
   function setSelected(entry: SourceObject | null) {
+    setPractice(null);
     const id = entry?.id === undefined ? null : String(entry.id);
     if (controlled) onSelectedChange(id);
     else setOpenId(id);
@@ -276,11 +281,25 @@ function VocabularyRows({
               {strings(selected?.part_of_speech).join(", ")}
             </p>
           ) : null}
+          {practiceCharacter ? (
+            <div className="sheet-writing">
+              <Button variant="ghost" autoFocus onClick={() => setPractice(null)}>
+                <Icon name="back" />Back to word
+              </Button>
+              <StrokePractice
+                key={practiceCharacter}
+                character={practiceCharacter}
+                sourceItemId={text(selected?.id)}
+                allowEnrollment={false}
+              />
+            </div>
+          ) : (
+            <>
           <div className="sheet-practice">
             <h3>Practice one character</h3>
             <div className="sheet-practice-row">
               <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
-              <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} returnTo={returnTo} />
+              <CharacterPracticeLinks word={text(selected?.hanzi) ?? ""} sourceId={text(selected?.id)} returnTo={returnTo} onPractice={(character) => setPractice({ id: String(selected?.id), character })} />
             </div>
           </div>
           {text(selected?.id) ? (
@@ -315,6 +334,8 @@ function VocabularyRows({
               </Button>;
             })}
           </div> : null}
+            </>
+          )}
           <SourceDetails
             source={object(selected?.source)}
             verification={object(selected?.verification)}

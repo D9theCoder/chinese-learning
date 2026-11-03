@@ -121,7 +121,15 @@
 * {
   box-sizing: border-box;
 }
+/* The gutter is always reserved, so the scroll lock that Radix applies while a
+   select or dialog is open must not add its own scrollbar compensation. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+html .right-scroll-bar-position { right: 0 !important; }
 html {
+  scrollbar-gutter: stable;
   scroll-padding-top: 88px;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -325,12 +333,6 @@ a.express-menu-row:focus-visible {
   font-weight: 650;
   line-height: 1.4;
   color: var(--primary);
-}
-.express-hub-menu .express-menu-row {
-  min-height: 142px;
-}
-.express-hub-menu .express-menu-title {
-  font-size: var(--type-title);
 }
 .express-menu-description {
   display: block;
@@ -564,9 +566,6 @@ a.express-menu-row:focus-visible {
   .express-menu-icon {
     width: 30px;
   }
-  .express-hub-menu .express-menu-title {
-    font-size: var(--type-title-compact);
-  }
   .express-sentence[data-slot="card"],
   .express-grammar-detail[data-slot="card"] {
     padding: 20px 18px;
@@ -637,23 +636,6 @@ a.express-menu-row:focus-visible {
   min-width: 0;
   width: 100%;
   overflow-wrap: anywhere;
-}
-/* Newly mounted route content appears with an almost-imperceptible fade.
-   Content is visible without the animation (graceful degradation). Scoped
-   to the direct main child so reading sections never reveal individually;
-   where React reuses the element across routes, nothing re-animates. */
-.main-content > :first-child {
-  animation: page-appear var(--motion-rise) var(--motion-ease-glide);
-}
-@keyframes page-appear {
-  from {
-    opacity: 0.4;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .desktop-nav {
   display: none;
@@ -801,22 +783,6 @@ a.express-menu-row:focus-visible {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 24px;
-}
-.current-lesson {
-  padding: 28px;
-}
-/* Lesson-title role for the Chinese title only. The recent-activity heading
-   above it keeps the shared section-heading role. */
-.current-lesson > h2 {
-  font-size: var(--type-lesson-title);
-  font-weight: 450;
-  letter-spacing: 0.02em;
-  margin: 10px 0 6px;
-}
-.current-lesson [data-slot="button"] {
-  margin-top: 24px;
-  width: 100%;
-  justify-content: space-between;
 }
 [data-slot="button"] {
   display: inline-flex;
@@ -1880,6 +1846,8 @@ a.express-menu-row:focus-visible {
 .sheet-practice {
   margin-top: 24px;
 }
+.sheet-writing { margin-top: 12px; display: grid; gap: 8px; }
+.sheet-writing > [data-slot="button"]:first-child { justify-self: start; }
 .sheet-practice h3 {
   margin: 0 0 8px;
 }
@@ -2701,24 +2669,6 @@ summary {
     opacity var(--motion-feedback) var(--motion-ease-out);
 }
 
-/* Tabs: trigger feedback comes from the shared transition list above; the
-   mounted panel gets the same brief opacity feedback as native disclosures.
-   Radix force-mounts inactive panels with hidden content, so inactive
-   panels never animate. */
-[data-slot="tabs-content"][data-state="active"] {
-  animation: panel-rise var(--motion-rise) var(--motion-ease-glide);
-}
-@keyframes panel-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes disclosure-in {
   from {
     opacity: 0.001;
@@ -2790,9 +2740,6 @@ details[open] > *:not(summary) {
     margin: 10px 14px;
     width: auto;
   }
-  .current-lesson {
-    padding: 36px;
-  }
   .vocabulary-sheet {
     left: 50%;
     right: auto;
@@ -2819,10 +2766,7 @@ details[open] > *:not(summary) {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 36px;
-    align-items: start;
-  }
-  .home-columns > .panel {
-    margin-top: 30px;
+    align-items: stretch;
   }
   .reader-header {
     display: grid;
@@ -2965,9 +2909,6 @@ details[open] > *:not(summary) {
   .lesson-section {
     padding: 24px 18px;
   }
-  .current-lesson {
-    padding: 25px 22px;
-  }
   .reader-tools.toolbar {
     gap: 7px;
   }
@@ -3011,7 +2952,6 @@ details[open] > *:not(summary) {
 
 /* Connected study flows extend the existing flat, bilingual surfaces. */
 .recent-study { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
-.home-utilities { margin-block: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .study-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .study-filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-block: 18px; }
 .study-filter-row > *, .collection-practice-start > *, .flagged-row > *, .session-heading > * { min-width: 0; }
@@ -3051,7 +2991,6 @@ details[open] > *:not(summary) {
 .flagged-row > div { flex: 1; }
 .flagged-row > [data-slot="button"] { flex-shrink: 0; }
 .backup-status { margin-block: 16px; }
-.backup-reminder { margin-block: 24px; }
 #backups { scroll-margin-top: 24px; }
 @media (max-width: 759px) {
   .collection-practice-options [data-slot="select-trigger"] { width: 100%; }

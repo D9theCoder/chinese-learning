@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   object,
@@ -17,7 +16,6 @@ import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-o
 import { Icon } from "@/components/layout/Icon";
 import { useRouter, useSearchParams } from "next/navigation";
 import { readReturnPath, returnLabel } from "@/lib/navigation/return-context";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
@@ -25,15 +23,7 @@ import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
-const StrokePractice = dynamic(() => import("./StrokePractice"), {
-  ssr: false,
-  loading: () => (
-    <div role="status">
-      <p>Loading writing practice…</p>
-      <Skeleton className="large" />
-    </div>
-  ),
-});
+import { StrokePractice } from "./StrokePracticeLazy";
 type Selection = CharacterChoice;
 function subscribeToLocation(notify: () => void) {
   window.addEventListener("popstate", notify);

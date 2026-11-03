@@ -85,7 +85,8 @@ export function StudyActions({ id, label, mark, allowStudied = false, compact = 
   </div>;
 }
 
-export function CharacterPracticeLinks({ word, sourceId, returnTo }: { word: string; sourceId?: string; returnTo?: string }) {
+/** With `onPractice`, characters open practice in place instead of navigating to the writing page. */
+export function CharacterPracticeLinks({ word, sourceId, returnTo, onPractice }: { word: string; sourceId?: string; returnTo?: string; onPractice?: (character: string) => void }) {
   const id = useId();
   const chars = characters(word);
   const writing = useWritingProgress(chars);
@@ -93,6 +94,13 @@ export function CharacterPracticeLinks({ word, sourceId, returnTo }: { word: str
   return <>{writing.error && <StudyAlert variant="error">{writing.error}<Button variant="secondary" onClick={writing.retry}>Retry writing status</Button></StudyAlert>}
   <div className="chips writing-character-links">{chars.map((character) => {
     const status = progress[character] ?? "neutral";
+    if (onPractice) return <Button variant="outline" className="character-chip study-state" data-state={status} key={character}
+      aria-label={`Practice writing ${character}`} aria-describedby={`${id}-${character}-status`} title={`${character} · ${writingLabels[status]}`}
+      onClick={() => onPractice(character)}>
+      <span lang="zh-Hans">{character}</span>
+      <span id={`${id}-${character}-status`} className="sr-only">{writingLabels[status]}</span>
+      {status !== "neutral" && <Check size={14} aria-hidden="true" />}
+    </Button>;
     return <Button asChild variant="outline" className="character-chip study-state" data-state={status} key={character}>
       <Link prefetch={false} href={writingHref(character, { sourceId, returnTo })}
         aria-label={`Practice writing ${character}`} aria-describedby={`${id}-${character}-status`} title={`${character} · ${writingLabels[status]}`}>

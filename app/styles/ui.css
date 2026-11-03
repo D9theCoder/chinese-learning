@@ -75,8 +75,7 @@
 .night-panel .pinyin,
 .night-panel .pinyin * { color: var(--on-night-muted); }
 .night-panel .recent-study { border-bottom-color: rgb(255 255 255 / 0.18); }
-.current-lesson.night-panel { border: 0; }
-.current-lesson.night-panel [data-slot="button"][data-tone="gold"] { color: var(--night-deep); }
+.night-panel [data-slot="button"][data-tone="gold"] { color: var(--night-deep); }
 
 /* ---- Segmented control: the one look for every exclusive choice ----------
    Owned here, applied by SlidingGroup (segmented) and the shared TabsList, so
@@ -148,8 +147,8 @@
 }
 
 /* ---- List card: the one navigable row-card ------------------------------
-   Used by the lesson catalog and the Express hub rows. */
-:is([data-slot="list-card"], .express-hub-menu .express-menu-row) {
+   Used by the lesson catalog; Express menu rows lean the same way. */
+[data-slot="list-card"] {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -157,13 +156,114 @@
     border-color var(--motion-feedback) var(--motion-ease-out),
     background-color var(--motion-feedback) var(--motion-ease-out);
 }
-:is([data-slot="list-card"]:is(:hover, :focus-within, [data-started]), .express-hub-menu a.express-menu-row:hover) {
+[data-slot="list-card"]:is(:hover, :focus-within, [data-started]) {
   border-color: var(--selected-border);
 }
-:is([data-slot="list-card"], .express-hub-menu .express-menu-row) a > svg:last-child,
-.express-hub-menu a.express-menu-row > svg:last-child {
+[data-slot="list-card"] a > svg:last-child,
+.express-menu-row > svg:last-child {
   transition: transform var(--motion-rise) var(--motion-ease-glide);
 }
 :is([data-slot="list-card"]:hover a, a.express-menu-row:hover, a.express-menu-row:focus-visible) > svg:last-child {
   transform: translateX(4px);
 }
+
+/* ---- Hub tile: a door into a section ---------------------------------------
+   Large bilingual mark, title, one line of use. `data-featured` renders the
+   night variant. Used by the Express hub and Home. */
+.hub-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 168px;
+  padding: 22px 24px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+.hub-tile:not([data-featured]) {
+  min-height: 196px;
+  padding-top: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.hub-tile[data-featured] { justify-content: flex-end; min-height: 320px; padding: 130px 28px 28px; }
+.hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
+.hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.hub-tile[data-featured]:focus-visible { outline-color: var(--glow); outline-offset: -6px; }
+
+.hub-mark {
+  position: absolute;
+  inset: 12px 18px auto auto;
+  z-index: -1;
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+.hub-mark-zh {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.hub-mark-pinyin {
+  margin-top: 6px;
+  font-size: var(--type-label);
+  letter-spacing: 0.08em;
+  color: var(--selected-border);
+}
+.hub-tile[data-featured] .hub-mark { inset: 22px 26px auto auto; }
+.hub-tile[data-featured] .hub-mark-zh { font-size: clamp(3.5rem, 9vw, 6rem); color: var(--gold); }
+.hub-tile[data-featured] .hub-mark-pinyin { color: var(--on-night-muted); }
+.hub-tile:hover .hub-mark { transform: translate(-4px, 4px); }
+
+.hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
+.hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
+.hub-tile[data-featured] .hub-icon { color: var(--glow); }
+.hub-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: var(--type-title);
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--primary);
+}
+.hub-tile[data-featured] .hub-title { font-size: var(--type-headline); color: var(--on-night); }
+.hub-title > .hub-chevron {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+.hub-tile:hover .hub-title > svg,
+.hub-tile:focus-visible .hub-title > .hub-chevron { transform: translateX(5px); }
+.hub-description { max-width: 34ch; color: var(--foreground); }
+.hub-tile[data-featured] .hub-description { color: var(--on-night); }
+.hub-detail {
+  margin-top: 4px;
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.hub-tile[data-featured] .hub-detail { color: var(--on-night-muted); }
+@media (max-width: 759px) {
+  .hub-tile:not([data-featured]) { min-height: 176px; padding: 88px 20px 20px; }
+  .hub-tile[data-featured] { min-height: 230px; padding: 100px 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-mark, .hub-title > .hub-chevron { transition: none; }
+  .hub-tile:hover .hub-mark { transform: none; }
+}
+
+.hub-tile[data-attention]:not([data-featured]) .hub-mark-zh { color: color-mix(in srgb, var(--gold) 60%, var(--surface)); }
+.hub-tile[data-attention]:not([data-featured]) .hub-mark-pinyin { color: var(--gold-deep); }

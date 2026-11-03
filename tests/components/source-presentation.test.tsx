@@ -74,11 +74,13 @@ describe("learner-facing source presentation", () => {
     expect(screen.getByText("keep_this_literal")).toBeTruthy();
   });
 
-  it("carries the lesson section and view through vocabulary practice", () => {
+  it("practices a character inside the vocabulary sheet and returns to the word", () => {
     render(<SectionRenderer learning revision={"a".repeat(64)} returnTo="/lessons/4?view=source#dc2-ec1-l04-s02" section={{ id: "dc2-ec1-l04-s02", type: "vocabulary", order: 2, source: { source_id: "fixture", pdf_page: 1 }, verification: { status: "unreviewed", source_origin: "generated" }, content: { entries: [{ id: "dc2-ec1-l04-v003", hanzi: "学" }] } } as Section} />);
     fireEvent.click(screen.getByRole("button", { name: "Explore 学" }));
-    const link = screen.getByRole("link", { name: "Practice writing 学" });
-    expect(new URL(link.getAttribute("href")!, "http://app.test").searchParams.get("return")).toBe("/lessons/4?view=source#dc2-ec1-l04-s02");
+    expect(screen.queryByRole("link", { name: "Practice writing 学" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Practice writing 学" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back to word" }));
+    expect(screen.getByRole("button", { name: "Practice writing 学" })).toBeTruthy();
   });
 
   it("restores focus to a row when a URL-selected sheet closes", async () => {
