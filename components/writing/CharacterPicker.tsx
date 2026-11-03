@@ -12,7 +12,6 @@ import {
 } from "react";
 import { Bookmark, BookOpen, Check, ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -22,7 +21,8 @@ import type { WritingProgress } from "@/lib/progress/writing";
 import type { StudyMarks } from "@/lib/progress/study-marks";
 import { writingLabels } from "@/components/progress/StudyProgress";
 import { cn } from "@/lib/utils";
-import { studyEmptyClass } from "@/components/ui/class-names";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { studyState } from "@/components/ui/study-state";
 
 const characterPickerClass =
   "flex flex-col z-[50] w-[min(400px,_calc(100vw_-_24px))] max-h-(--radix-popover-content-available-height) overflow-y-auto [overscroll-behavior:contain] pt-3 pb-3.5 px-4 border border-border rounded-(--radius) bg-card text-foreground [box-shadow:none] [&[data-slot='popover-content'][data-state]]:[animation:none]";
@@ -35,9 +35,6 @@ const characterPickerRowClass =
 
 const characterPickerRowSizerClass =
   "absolute h-(--character-picker-row-height) [visibility:hidden] pointer-events-none";
-
-const characterPickerTriggerStudyStateClass =
-  "[--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] bg-(color:--state-background) text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)]";
 
 type CharacterGridHandle = { focusOption: (index: number) => void };
 
@@ -199,7 +196,7 @@ function CharacterGrid({
                   aria-describedby={`${id}-${choice.character}-status`}
                   tabIndex={index === tabIndex ? 0 : -1}
                   variant="outline"
-                  className={`[--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] bg-(color:--state-background) text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
+                  className={`${studyState()} [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
                   data-state={progress[choice.character] ?? "neutral"}
                   onFocus={() => setFocused(choice.character)}
                   onClick={() => onChoose(choice)}
@@ -281,7 +278,7 @@ export function CharacterPicker({
           <Button
             id="writing-character"
             variant="secondary"
-            className={cn(characterPickerTriggerStudyStateClass, "character-picker-trigger study-state")}
+            className={cn(studyState(), "character-picker-trigger study-state")}
             data-state={progress[selected?.character ?? ""] ?? "neutral"}
           >
             <span lang="zh-Hans">{selected?.character ?? "Choose a character"}</span>
@@ -422,13 +419,13 @@ export function CharacterPicker({
             }}
           />
           {!filtered.length && !(flaggedOnly && (marksLoading || marksError)) ? (
-            <Empty className={cn(studyEmptyClass, "my-3.5 mx-0")} role="status">
+            <StudyEmpty className="my-3.5 mx-0" role="status">
               <p>
                 {flaggedOnly
                   ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter."
                   : "No matching characters. Try another term or turn off the lesson filter."}
               </p>
-            </Empty>
+            </StudyEmpty>
           ) : null}
           {/* <p className="mt-3.5 mb-0 mx-0 small muted">Pinyin and English match source words containing each character.</p> */}
         </PopoverContent>

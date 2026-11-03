@@ -7,7 +7,6 @@ import { db, type ReviewCard, type ReviewSession } from "@/lib/storage/db.client
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
-import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -18,8 +17,9 @@ import { summarizeReviewCards } from "@/lib/review/summary";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
-import { sessionHeadingClass, studyFilterRowClass, studyEmptyClass } from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { SessionHeading, StudyFilterRow } from "@/components/review/SessionHeading";
 
 const ratingGuideClass =
   "grid gap-1 mt-0 mb-3.5 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground";
@@ -164,7 +164,7 @@ export function ReviewPage({
           Your enrolled recognition and writing cards. Review up to ten cards at a time, then take a break.
         </p>
       </div>
-      <div className={cn(studyFilterRowClass, "study-filter-row")}>
+      <StudyFilterRow>
         <LabeledField label="Review type" htmlFor="review-kind">
           <Select
             value={filter}
@@ -192,7 +192,7 @@ export function ReviewPage({
             </SelectContent>
           </Select>
         </LabeledField>
-      </div>
+      </StudyFilterRow>
       {message ? (
         <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
           {message}
@@ -262,7 +262,7 @@ export function ReviewPage({
             </div>
           ) : null}
           {!scoped.length ? (
-            <Empty className={studyEmptyClass}>
+            <StudyEmpty>
               <h2>{cards.length ? "No cards of this type" : "No review cards yet"}</h2>
               <p>
                 Enrollment is always your choice. Add a source vocabulary entry to review from its detail
@@ -271,14 +271,14 @@ export function ReviewPage({
               <Button asChild>
                 <Link href="/vocabulary">Explore vocabulary</Link>
               </Button>
-            </Empty>
+            </StudyEmpty>
           ) : summary?.paused === scoped.length ? (
-            <Empty className={studyEmptyClass}>
+            <StudyEmpty>
               <h2>All cards are paused</h2>
               <p>Open Manage cards to resume any card with its existing schedule.</p>
-            </Empty>
+            </StudyEmpty>
           ) : !summary?.due.length ? (
-            <Empty className={studyEmptyClass}>
+            <StudyEmpty>
               <h2 className="flex items-center justify-center flex-wrap gap-2">
                 <CircleCheck
                   aria-hidden="true"
@@ -291,7 +291,7 @@ export function ReviewPage({
                   ? `Your next review opens ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(summary.nextDueAt))}.`
                   : "Your next review opens when a scheduled card is due."}
               </p>
-            </Empty>
+            </StudyEmpty>
           ) : null}
         </>
       )}
@@ -333,7 +333,7 @@ function ReviewCardPanel({
       className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 review-card"
       data-state={revealed ? "revealed" : "front"}
     >
-      <div className={cn(sessionHeadingClass, "session-heading")}>
+      <SessionHeading>
         <span className="small muted">
           {due} {due === 1 ? "card" : "cards"} due · {enrolled} enrolled ·{" "}
           {card.kind === "writing" ? "Writing" : "Recognition"}
@@ -341,7 +341,7 @@ function ReviewCardPanel({
         <Button variant="ghost" disabled={busy} onClick={onPause}>
           Pause this card
         </Button>
-      </div>
+      </SessionHeading>
       {recall ? (
         <WritingRecall card={card} revealed={revealed} onReveal={() => setRevealed(true)} />
       ) : (

@@ -46,15 +46,17 @@
 /* ---- Night panels and gold actions ------------------------------------
    The quiz's deep teal and lantern gold, promoted to a shared hero surface
    so the bold identity carries across study pages. Flat: no shadows. */
-.night-panel {
-  position: relative;
-  isolation: isolate;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
-    var(--night);
-  color: var(--on-night);
-  padding: 24px 26px;
+@layer components {
+  .night-panel {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
+      var(--night);
+    color: var(--on-night);
+    padding: 24px 26px;
+  }
 }
 /* On the dark ground a night panel is close in value; a hairline keeps its edge. */
 :root[data-theme="dark"] .night-panel { border: 1px solid var(--night-edge); }

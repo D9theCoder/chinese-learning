@@ -95,3 +95,25 @@ Lead reviews every agent diff (`git diff -- <files>`) before the next wave; agen
 - No `!` utilities introduced for layering; no marker classes used only as test/CSS hooks.
 - Lint, typecheck, vitest, build, e2e (51) pass; style diff shows only the benign list above in light and dark at 390/1280.
 - This file updated with what changed; changes left uncommitted unless the user authorizes a commit.
+
+## Progress log
+
+Worktree `claude/tailwind-componentization-handoff-b775e9` (based on `feat/tailwind-migration`, uncommitted).
+
+Done (lint, typecheck, vitest 327, build, e2e 51 all pass; computed-style diff **not** re-run):
+
+- `<StudyEmpty>` (`components/ui/StudyEmpty.tsx`) replaces `studyEmptyClass` at all 14 call sites.
+- `<LessonEntry>` / `<LessonRow>` (`components/lessons/LessonRow.tsx`) replace `lesson-row-styles.ts` (deleted).
+- `studyState` cva (`components/ui/study-state.ts`, `surface: filled | bare`) replaces `studyStateClass` and the inline copies in `LessonReader` and `CharacterPicker`.
+
+Second batch (same checks pass: lint, typecheck, vitest 327, build, e2e 51):
+
+- `class-names.ts` dissolved (goal 4): `LearningTranslation`, `SessionHeading`/`StudyFilterRow` (`components/review/SessionHeading.tsx`), `LessonSectionShell`, `WordListCard`, plus local `HubRow` (StudyHub), `HeaderSettingsLink` (AppShell) and `ExpressMenu` (ExpressPage). Marker classes (`meaning`, `learning-translation`, `session-heading`, `lesson-section`, ...) are still emitted by these components.
+
+Third batch (lint, typecheck, vitest 327, build, e2e 51 pass; computed-style diff vs the phase-1 commit `8ea0eb7`, 14 routes x 390/1280 x light/dark: zero real diffs; the only output is a `/writing` auto-margin flip between runs, which is timing noise):
+
+- `StudyProgress` writing cue/status strings now use `studyState` (`surface: "bare" | "filled"`); only the character-chip chain keeps its own string (it adds border/pressed/hover).
+- `.night-panel` base rule moved into `@layer components`; `p-7!`, `lg:p-9!`, `py-5.5!`, `px-6!` dropped from `StudyHome` and `QuizSetup`.
+- Marker classes `lesson-row` and `learning-translation` (used only by e2e) replaced by `data-lesson-row` / `data-learning-translation`; specs updated.
+
+Style-diff harness (Playwright, compares computed layout/paint properties of every element on two servers) lives outside the repo; rebuild it from the "Verification loop" section when needed.

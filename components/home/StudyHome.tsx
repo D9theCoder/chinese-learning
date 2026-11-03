@@ -7,10 +7,8 @@ import type { LessonSummary } from "@/lib/corpus/repository";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { HubTile } from "@/components/ui/hub-tile";
 import { reviewMark, quizMark, savedMark } from "@/components/ui/hub-glyphs.generated";
-import { studyEmptyClass } from "@/components/ui/class-names";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -19,6 +17,7 @@ import { summarizeReviewCards } from "@/lib/review/summary";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { BackupStatus } from "@/components/settings/BackupStatus";
 import { Bookmark, Gamepad2, History } from "lucide-react";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const recent = useLiveQuery(async () => {
@@ -67,10 +66,10 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         : "Checking your review cards...";
   if (!current)
     return (
-      <Empty className={studyEmptyClass}>
+      <StudyEmpty>
         <h1>Your study space</h1>
         <p>Your lessons could not be loaded. Check that the textbook files are connected, then reload.</p>
-      </Empty>
+      </StudyEmpty>
     );
   return (
     <>
@@ -79,7 +78,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <p className="text-muted-foreground">Read at your pace. Practice what you learn.</p>
       </div>
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
-        <NightPanel className="relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7! mb-7 lg:mb-0 lg:p-9!">
+        <NightPanel className="relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 mb-7 lg:mb-0 lg:p-9">
           <span
             className="absolute top-5 right-[26px] -z-1 grid justify-items-end leading-none pointer-events-none"
             aria-hidden="true"

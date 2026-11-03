@@ -11,8 +11,7 @@ import type { ReactNode } from "react";
 import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { meaningLearningTranslationClass } from "@/components/ui/class-names";
-import { cn } from "@/lib/utils";
+import { LearningTranslation } from "@/components/lessons/LearningTranslation";
 
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-[6px] bg-accent font-[650] leading-[1.7]";
@@ -108,12 +107,11 @@ export function TextSection({ section, translations, learning }: Props) {
               {suppliedTranslation ? (
                 <div className="meaning">{suppliedTranslation}</div>
               ) : learningTranslation ? (
-                <div
-                  className={cn(meaningLearningTranslationClass, "meaning learning-translation")}
+                <LearningTranslation as="div"
                   lang="en"
                 >
                   {learningTranslation}
-                </div>
+                </LearningTranslation>
               ) : null}
             </div>
           </div>

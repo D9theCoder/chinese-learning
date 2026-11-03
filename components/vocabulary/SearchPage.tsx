@@ -22,13 +22,14 @@ import { Input } from "@/components/ui/input";
 import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
-import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useScrollMemory } from "@/components/express/use-scroll-memory";
 import { cachedSource } from "@/lib/storage/source-cache";
-import { expressWordListClass, lessonSectionClass, studyEmptyClass } from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { WordListCard } from "@/components/express/WordListCard";
+import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
 
 const fieldSearchScopeFieldClass =
   "mt-0 mb-4.5 mx-0 data-[orientation=vertical]:gap-[7px] flex-[0_1_auto] min-w-0 max-w-full md:m-0 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1 max-md:m-0";
@@ -258,7 +259,7 @@ export function SearchPage() {
         String(entry.id) === selectedId && (kind === "vocabulary" || text(entry.index_type) === "vocabulary"),
     );
   const sourceResult = (entry: SourceObject) => (
-    <section className={cn(lessonSectionClass, "lesson-section")} key={String(entry.id)}>
+    <LessonSectionShell key={String(entry.id)}>
       <Card className="block p-0 gap-0 bg-transparent">
         <SourceContent
           context={`Lesson ${entry.lesson_number} · ${text(entry.topic_zh) ?? text(entry.hanzi) ?? String(entry.id)}`}
@@ -272,10 +273,10 @@ export function SearchPage() {
           </Link>
         </Button>
       </Card>
-    </section>
+    </LessonSectionShell>
   );
   const vocabularyResults = (entries: SourceObject[]) => (
-    <Card className={cn(expressWordListClass, "search-vocabulary-list")}>
+    <WordListCard className="search-vocabulary-list">
       <VocabularyList
         layout="stacked"
         entries={entries}
@@ -284,7 +285,7 @@ export function SearchPage() {
         selectedId={selectedId}
         onSelectedChange={selectEntry}
       />
-    </Card>
+    </WordListCard>
   );
   return (
     <>
@@ -365,10 +366,10 @@ export function SearchPage() {
               <Skeleton />
             </div>
           ) : tone !== "error" && message && results.length === 0 ? (
-            <Empty className={studyEmptyClass}>
+            <StudyEmpty>
               <h2>No matching results</h2>
               <p>Try another term.</p>
-            </Empty>
+            </StudyEmpty>
           ) : null}
           {kind === "all"
             ? RESULT_GROUPS.map(({ kind: group, label }) => {

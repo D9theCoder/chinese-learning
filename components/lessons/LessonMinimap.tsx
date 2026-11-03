@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check, Grid2X2, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { studyEmptyClass } from "@/components/ui/class-names";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
 const lessonMapCheckClass = "absolute w-[11px] h-[11px] [stroke-width:2.5] bottom-[3px] left-[3px]";
 
@@ -132,9 +131,9 @@ export function LessonMinimap({
             ))}
           </ul>
         ) : (
-          <Empty className={studyEmptyClass} role="status">
+          <StudyEmpty role="status">
             <p>No visible sections are flagged. Show all sections to continue.</p>
-          </Empty>
+          </StudyEmpty>
         )}
         {preview ? (
           <p className={cn(lessonMapPreviewClass, "lesson-map-preview")}>

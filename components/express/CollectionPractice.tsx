@@ -15,8 +15,7 @@ import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { sessionHeadingClass } from "@/components/ui/class-names";
-import { cn } from "@/lib/utils";
+import { SessionHeading } from "@/components/review/SessionHeading";
 
 export default function CollectionPractice({
   entries,
@@ -226,14 +225,14 @@ export default function CollectionPractice({
   const hanzi = text(current.record.hanzi) ?? text(current.record.topic_zh);
   return (
     <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
-      <div className={cn(sessionHeadingClass, "session-heading")}>
+      <SessionHeading>
         <h2 ref={heading} tabIndex={-1}>
           Entry {index + 1} of {session.entryIds.length}
         </h2>
         <Button variant="ghost" onClick={() => onActiveChange(false)}>
           Save and leave practice
         </Button>
-      </div>
+      </SessionHeading>
       {current.context?.length ? (
         <p className="small muted">From a source dialogue. Reveal the answer to see the preceding turn.</p>
       ) : null}

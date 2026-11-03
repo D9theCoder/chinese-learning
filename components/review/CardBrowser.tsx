@@ -3,13 +3,12 @@ import { useState } from "react";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import { pauseCard, removeCard } from "@/lib/review/fsrs";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert } from "@/components/ui/study-alert";
-import { studyFilterRowClass, studyEmptyClass } from "@/components/ui/class-names";
-import { cn } from "@/lib/utils";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { StudyFilterRow } from "@/components/review/SessionHeading";
 
 export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
   const [query, setQuery] = useState("");
@@ -42,7 +41,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
   }
   return (
     <div className="card-browser">
-      <div className={cn(studyFilterRowClass, "study-filter-row")}>
+      <StudyFilterRow>
         <LabeledField label="Find an enrolled card" htmlFor="card-query">
           <Input
             id="card-query"
@@ -91,7 +90,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
             </SelectContent>
           </Select>
         </LabeledField>
-      </div>
+      </StudyFilterRow>
       {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}
       {message ? <StudyAlert variant="success">{message}</StudyAlert> : null}
       <p className="small muted" role="status">
@@ -99,10 +98,10 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
         {cards.filter((card) => card.suspended).length} paused
       </p>
       {!filtered.length ? (
-        <Empty className={studyEmptyClass}>
+        <StudyEmpty>
           <h2>No matching cards</h2>
           <p>Change the filters or add vocabulary from its detail sheet.</p>
-        </Empty>
+        </StudyEmpty>
       ) : (
         <ul className="list-none p-0 card-browser-list">
           {filtered.slice(0, limit).map((card) => (

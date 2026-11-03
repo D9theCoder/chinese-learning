@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import type { ComponentProps } from "react";
+import { cn } from "@/lib/utils";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,9 +11,6 @@ import { Icon, type IconName } from "@/components/layout/Icon";
 import { db } from "@/lib/storage/db.client";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
-
-const hubRowClass =
-  "study-hub-row flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] [&>svg]:flex-none [&>svg]:text-primary [&>svg:last-child]:transition-[transform] [&>svg:last-child]:duration-(--motion-rise) [&>svg:last-child]:ease-(--motion-ease-glide) [&:hover>svg:last-child]:[transform:translateX(4px)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto] @max-[18rem]:[&>svg:last-child]:col-start-2 @max-[18rem]:[&>svg:last-child]:row-start-1";
 
 const hubs = {
   learn: {
@@ -86,14 +85,14 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
       <Card className="block p-0 overflow-hidden @container">
         <nav aria-label={`${hub.title} activities`}>
           {hub.entries.map((entry) => (
-            <Link className={hubRowClass} href={entry.href} key={entry.href}>
+            <HubRow href={entry.href} key={entry.href}>
               <Icon name={entry.icon} size={26} />
               <span className="grid flex-1 min-w-0 gap-1.5 [overflow-wrap:anywhere] @max-[18rem]:col-span-full @max-[18rem]:row-start-2">
                 <span className="text-(length:--type-title) font-[650] text-primary">{entry.title}</span>
                 <span>{entry.description}</span>
               </span>
               <Icon name="next" size={20} />
-            </Link>
+            </HubRow>
           ))}
         </nav>
       </Card>
@@ -117,4 +116,8 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
       ) : null}
     </>
   );
+}
+
+function HubRow({ className, ...props }: ComponentProps<typeof Link>) {
+  return <Link className={cn("study-hub-row flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] [&>svg]:flex-none [&>svg]:text-primary [&>svg:last-child]:transition-[transform] [&>svg:last-child]:duration-(--motion-rise) [&>svg:last-child]:ease-(--motion-ease-glide) [&:hover>svg:last-child]:[transform:translateX(4px)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto] @max-[18rem]:[&>svg:last-child]:col-start-2 @max-[18rem]:[&>svg:last-child]:row-start-1", className)} {...props} />;
 }
