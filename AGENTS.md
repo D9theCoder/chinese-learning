@@ -36,6 +36,8 @@ Read [docs/kanban/reference/commit-conventions.md](docs/kanban/reference/commit-
 
 Drafting messages does not authorize staging or committing. Commit only when authorized in the current conversation, and stage only intended files. Keep each commit coherent and usable; include its relevant tests. PRs should describe behavior, scope, validation results, and limitations; link relevant issues and include screenshots for UI changes.
 
+The default branch is `master` and is protected. Create commits on a separate branch, push that branch to `origin`, and merge through a GitHub pull request after the required checks pass. Do not commit directly on `master`, push directly to it, or merge feature branches into it locally. A request to merge into main means merging the pull request into the repository's actual default branch. Never bypass branch protection, force-push the default branch, or use an administrator override. After the remote merge, update local `master` with a fast-forward pull.
+
 ## Source & Configuration Safeguards
 
 Preserve canonical IDs, section order, printed pinyin, nulls, and partial coverage. Handle transcription corrections separately; never invent missing content. Keep corpus files outside `public/` and learner records in IndexedDB. Configure private mounts through `.env.local` using `.env.example`. Public hosting requires publishing-rights confirmation and access control.
