@@ -114,6 +114,8 @@ export type ReviewSession = {
 export type QuizResult = {
   id: string;
   mode: QuizMode;
+  /** Absent on runs finished before difficulty existed (played as medium). */
+  difficulty?: "easy" | "medium" | "hard";
   chapters: number[];
   length: number;
   lives: number;

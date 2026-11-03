@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l07-mc-01",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v018", "dc2-ec1-l07-v017"],
       "kind": "context",
       "prompt": "You want to ask where the bank is. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l07-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v009"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 西边 mean?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l07-mc-03",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v021"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 跟 mean?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l07-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v027", "dc2-ec1-l07-v028"],
       "kind": "response",
       "prompt": "Someone apologizes to you. What is the most natural reply?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l07-mc-05",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v026", "dc2-ec1-l07-v030"],
       "kind": "response",
       "prompt": "Someone asks where the toilet is. Which answer is most natural?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l07-mc-06",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v015"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 超市 (supermarket) in 一___超市?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l07-mc-07",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l07-v022"],
       "kind": "grammar",
       "prompt": "Which sentence is correct for 'Let's go to the library.'?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l07-mc-08",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l07-v018", "dc2-ec1-l07-v020", "dc2-ec1-l07-v015"],
       "kind": "grammar",
       "prompt": "Which sentence means 'The bank is east of the supermarket'?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l07-mc-09",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v040", "dc2-ec1-l07-v017"],
       "kind": "context",
       "prompt": "You want to ask where the post office is. What do you say?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l07-mc-10",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v021", "dc2-ec1-l07-v016"],
       "kind": "context",
       "prompt": "Your friend is going to the library and you want to go too. What do you say?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l07-mc-11",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v019", "dc2-ec1-l07-v008"],
       "kind": "response",
       "prompt": "Someone asks if you know where the library is. Which answer is most natural?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l07-mc-12",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v016", "dc2-ec1-l07-v015"],
       "kind": "response",
       "prompt": "Someone asks where you are going. Which answer is most natural?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l07-mc-13",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v036", "dc2-ec1-l07-v041"],
       "kind": "context",
       "prompt": "You want to say that the book is on the table. What do you say?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l07-mc-14",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v034"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 那儿 mean?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l07-mc-15",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v030"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 里边 mean?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l07-mc-16",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l07-v005"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 这儿 mean?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l07-mc-17",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v016", "dc2-ec1-l07-v017"],
       "kind": "context",
       "prompt": "You want to ask someone where they are going. What do you say?",
@@ -192,6 +209,7 @@
     },
     {
       "id": "quiz-l07-mc-18",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v004"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 在 mean?",
@@ -203,6 +221,7 @@
     },
     {
       "id": "quiz-l07-mc-19",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l07-v013"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 饭馆 (restaurant) in 一___饭馆?",
@@ -211,11 +230,324 @@
       "choices": ["口", "家", "台", "块"],
       "answer": 1,
       "explanation": "家 is the measure word for businesses such as a restaurant, so 一家饭馆 means one restaurant; 块 is a unit of money."
+    },
+    {
+      "id": "quiz-l07-mc-20",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v027", "dc2-ec1-l06-v020"],
+      "kind": "context",
+      "prompt": "You want to thank a friend for helping you. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["谢谢你！", "对不起。", "我不去。", "你去哪儿？"],
+      "answer": 0,
+      "explanation": "谢谢你 is the everyday way to thank someone. The other choices are an apology, a refusal and a question about where you are going."
+    },
+    {
+      "id": "quiz-l07-mc-21",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v006", "dc2-ec1-l07-v004"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 图书馆 mean?",
+      "prompt_zh": "我在图书馆。",
+      "choice_lang": "en",
+      "choices": ["library", "school", "bank", "supermarket"],
+      "answer": 0,
+      "explanation": "图书馆 means library, so 我在图书馆 says that I am in the library."
+    },
+    {
+      "id": "quiz-l07-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v015", "dc2-ec1-l07-v018", "dc2-ec1-l07-v013", "dc2-ec1-l07-v042"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["超市", "银行", "饭馆", "书包"],
+      "answer": 3,
+      "explanation": "超市, 银行 and 饭馆 are all places you can go to, while 书包 is a schoolbag you carry around."
+    },
+    {
+      "id": "quiz-l07-mc-23",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 教学楼 mean?",
+      "prompt_zh": "这是教学楼。",
+      "choice_lang": "en",
+      "choices": ["teaching building", "sports ground", "dormitory", "shop"],
+      "answer": 0,
+      "explanation": "教学楼 is the teaching or classroom building, so 这是教学楼 says this is the teaching building."
+    },
+    {
+      "id": "quiz-l07-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v026"],
+      "kind": "riddle",
+      "prompt": "You go to me when you need to wash your hands or use the toilet. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["卫生间", "饭馆", "银行", "书店"],
+      "answer": 0,
+      "explanation": "卫生间 means toilet or washroom, the room where you wash your hands and go to the toilet."
+    },
+    {
+      "id": "quiz-l07-mc-25",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v021", "dc2-ec1-l07-v023"],
+      "kind": "response",
+      "prompt": "Someone thanks you for your help. What is the natural reply?",
+      "prompt_zh": "谢谢你！",
+      "choice_lang": "zh",
+      "choices": ["不客气。", "太好了！", "我知道。", "对不起。"],
+      "answer": 0,
+      "explanation": "不客气 is the usual reply to 谢谢, meaning you are welcome."
+    },
+    {
+      "id": "quiz-l07-mc-26",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v027", "dc2-ec1-l04-v019"],
+      "kind": "context",
+      "prompt": "You accidentally step on a classmate's foot and want to apologize. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["对不起！", "谢谢你。", "我去超市。", "太好了。"],
+      "answer": 0,
+      "explanation": "对不起 is an apology for something you did by accident, so it fits when you step on someone's foot."
+    },
+    {
+      "id": "quiz-l07-mc-27",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l07-v015", "dc2-ec1-l07-v016"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 超市 mean?",
+      "prompt_zh": "我们去超市。",
+      "choice_lang": "en",
+      "choices": ["supermarket", "hospital", "park", "post office"],
+      "answer": 0,
+      "explanation": "超市 means supermarket, so 我们去超市 says we are going to the supermarket."
+    },
+    {
+      "id": "quiz-l07-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v021", "dc2-ec1-l07-v016", "dc2-ec1-l04-v019"],
+      "kind": "context",
+      "prompt": "You want to say you are going to the supermarket with a classmate. Which sentence says it?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我跟同学去超市。", "我去超市跟同学吗。", "同学超市在我。", "超市跟我同学很。"],
+      "answer": 0,
+      "explanation": "跟 means with, and it comes before the person you go with, so 我跟同学去超市 means you go together with a classmate."
+    },
+    {
+      "id": "quiz-l07-mc-29",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v008", "dc2-ec1-l07-v015", "dc2-ec1-l07-v013"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 北边 mean?",
+      "prompt_zh": "饭馆在超市北边。",
+      "choice_lang": "en",
+      "choices": ["north side", "south side", "east side", "west side"],
+      "answer": 0,
+      "explanation": "北边 means the north side, so the restaurant is north of the supermarket."
+    },
+    {
+      "id": "quiz-l07-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v039", "dc2-ec1-l07-v038", "dc2-ec1-l07-v017"],
+      "kind": "response",
+      "prompt": "Someone asks where the bookstore is. Which answer is most natural?",
+      "prompt_zh": "请问，书店在哪儿？",
+      "choice_lang": "zh",
+      "choices": ["在超市旁边。", "太好了！", "我是学生。", "谢谢你们。"],
+      "answer": 0,
+      "explanation": "在超市旁边 answers the question by naming a nearby landmark, the supermarket, and saying the bookstore is beside it."
+    },
+    {
+      "id": "quiz-l07-mc-31",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v018", "dc2-ec1-l07-v015", "dc2-ec1-l07-v038"],
+      "kind": "translate",
+      "prompt": "How do I say: 'The bank is beside the supermarket'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["银行在超市后边。", "银行在超市东边。", "银行在超市旁边。", "超市银行在旁边。"],
+      "answer": 2,
+      "explanation": "旁边 means beside. 后边 means behind, 东边 means east, and 超市银行在旁边 has the wrong word order."
+    },
+    {
+      "id": "quiz-l07-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v013", "dc2-ec1-l07-v019", "dc2-ec1-l07-v017"],
+      "kind": "context",
+      "prompt": "You want to ask a friend if they know where the restaurant is. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你知道饭馆在哪儿吗？", "饭馆很好吗？", "你是饭馆吗？", "饭馆在我吗？"],
+      "answer": 0,
+      "explanation": "你知道…吗 asks whether someone knows something, and 饭馆在哪儿 asks where the restaurant is."
+    },
+    {
+      "id": "quiz-l07-mc-33",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v028", "dc2-ec1-l07-v006"],
+      "kind": "riddle",
+      "prompt": "I have many pages, and you can borrow me for free at the library. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["书", "桌子", "书包", "书店"],
+      "answer": 0,
+      "explanation": "书 means book, and libraries lend books for free. The other choices are furniture, a bag and a shop."
+    },
+    {
+      "id": "quiz-l07-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v035", "dc2-ec1-l07-v034"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 就 mean?",
+      "prompt_zh": "你看，那儿就是。",
+      "choice_lang": "en",
+      "choices": ["exactly, precisely", "too, also", "very, extremely", "not yet"],
+      "answer": 0,
+      "explanation": "就 here means exactly, stressing that the place is precisely the one you were looking for."
+    },
+    {
+      "id": "quiz-l07-mc-35",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v016", "dc2-ec1-l07-v039", "dc2-ec1-l07-v042"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I am going to the bookstore to buy a schoolbag'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我去书店买书包。", "我去书包买书店。", "我买书包去书店。", "我书店去买书包。"],
+      "answer": 0,
+      "explanation": "The verb 去 comes first, then the place 书店, then the purchase 买书包, which gives the correct order."
+    },
+    {
+      "id": "quiz-l07-mc-36",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v023"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 太 mean?",
+      "prompt_zh": "太好了！",
+      "choice_lang": "en",
+      "choices": ["extremely, too much", "also, as well", "exactly, precisely", "not at all"],
+      "answer": 0,
+      "explanation": "太 means extremely or too much, so 太好了 means it is wonderful or great."
+    },
+    {
+      "id": "quiz-l07-mc-37",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l07-v041"],
+      "kind": "measure_word",
+      "prompt": "Which measure word goes with 桌子 (table) in 一___桌子?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["张", "家", "台", "口"],
+      "answer": 0,
+      "explanation": "张 is the measure word for flat things such as tables, so 一张桌子 means one table. 家 is for shops and 台 for machines."
+    },
+    {
+      "id": "quiz-l07-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v022", "dc2-ec1-l07-v015"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你们去超市吗？", "我们去超市好吗？", "我们吧去超市。", "你也去超市吗？"],
+      "answer": 2,
+      "explanation": "吧 belongs at the end of a suggestion, so the correct form is 我们去超市吧. Putting 吧 after 我们 is wrong."
+    },
+    {
+      "id": "quiz-l07-mc-39",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l03-v011", "dc2-ec1-l07-v016", "dc2-ec1-l07-v040"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'Are you going to the post office too?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你也去邮局吗？", "你去也邮局吗？", "你去邮局也吗？", "也你去邮局吗？"],
+      "answer": 0,
+      "explanation": "也 meaning too goes before the verb, so 你也去邮局吗 asks whether you are also going to the post office."
+    },
+    {
+      "id": "quiz-l07-mc-40",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v039", "dc2-ec1-l07-v015", "dc2-ec1-l07-v020"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Is the bookstore east of the supermarket?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["书店在超市东边吗？", "超市在书店东边吗？", "书店在超市东边吧？", "书店东边超市在吗？"],
+      "answer": 0,
+      "explanation": "书店在超市东边吗 asks about the bookstore being east of the supermarket. Reversing the two places asks a different question."
+    },
+    {
+      "id": "quiz-l07-mc-41",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v006", "dc2-ec1-l07-v008", "dc2-ec1-l07-v001"],
+      "kind": "response",
+      "prompt": "Someone asks where the library is. Which answer is most natural?",
+      "prompt_zh": "请问，图书馆在哪儿？",
+      "choice_lang": "zh",
+      "choices": ["在教学楼北边。", "北边在教学楼。", "在教学楼北边吗？", "教学楼北边很好。"],
+      "answer": 0,
+      "explanation": "在教学楼北边 gives the location, north of the teaching building. A question with 吗 or a reversed word order does not answer where."
+    },
+    {
+      "id": "quiz-l07-mc-42",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v011", "dc2-ec1-l07-v012", "dc2-ec1-l07-v009"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'The sports ground is west of the gym'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["运动场在体育馆西边。", "体育馆在运动场西边。", "运动场在体育馆东边。", "运动场体育馆在西边。"],
+      "answer": 0,
+      "explanation": "运动场在体育馆西边 puts the sports ground on the west side of the gym. Reversing the two places or changing 西 to 东 changes the meaning."
+    },
+    {
+      "id": "quiz-l07-mc-43",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v020", "dc2-ec1-l07-v032", "dc2-ec1-l07-v037", "dc2-ec1-l07-v038"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these describe a position next to or behind something. Which one is a compass direction?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["东边", "前边", "后边", "旁边"],
+      "answer": 0,
+      "explanation": "东边 means east, a compass direction. 前边, 后边 and 旁边 describe being in front of, behind or beside something."
+    },
+    {
+      "id": "quiz-l07-mc-44",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v006", "dc2-ec1-l07-v016", "dc2-ec1-l07-v015"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'Let's go to the supermarket together'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我们一起去超市吧。", "我们去超市一起吧。", "我们超市一起去吧。", "我们一起吧去超市。"],
+      "answer": 0,
+      "explanation": "一起 means together and comes before the verb, and 吧 ends the sentence to make a mild suggestion."
+    },
+    {
+      "id": "quiz-l07-mc-45",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l07-v019", "dc2-ec1-l07-v006", "dc2-ec1-l07-v017"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 知道 mean?",
+      "prompt_zh": "我知道图书馆在哪儿。",
+      "choice_lang": "en",
+      "choices": ["know, be aware of a fact", "know a person, be acquainted", "learn, study", "be sure of, decide"],
+      "answer": 0,
+      "explanation": "知道 means to know a fact, here where the library is. To know a person you would use 认识 instead."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l07-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l07-v006",
       "sentence": "我去___看书。",
       "answer": "图书馆",
@@ -225,6 +557,7 @@
     },
     {
       "id": "quiz-l07-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l07-v017",
       "sentence": "图书馆在___？",
       "answer": "哪儿",
@@ -234,6 +567,7 @@
     },
     {
       "id": "quiz-l07-fb-03",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v020",
       "sentence": "超市在银行___。",
       "answer": "东边",
@@ -243,6 +577,7 @@
     },
     {
       "id": "quiz-l07-fb-04",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v007",
       "sentence": "图书馆在教学楼北___。",
       "answer": "边",
@@ -252,6 +587,7 @@
     },
     {
       "id": "quiz-l07-fb-05",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l07-v033",
       "sentence": "我___书。",
       "answer": "看",
@@ -261,6 +597,7 @@
     },
     {
       "id": "quiz-l07-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l07-v019",
       "sentence": "我不___。",
       "answer": "知道",
@@ -270,6 +607,7 @@
     },
     {
       "id": "quiz-l07-fb-07",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v028",
       "sentence": "对不起，___。",
       "answer": "没关系",
@@ -279,6 +617,7 @@
     },
     {
       "id": "quiz-l07-fb-08",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v022",
       "sentence": "我们一起去图书馆___。",
       "answer": "吧",
@@ -288,6 +627,7 @@
     },
     {
       "id": "quiz-l07-fb-09",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v026",
       "sentence": "请问，哪儿有___？",
       "answer": "卫生间",
@@ -297,6 +637,7 @@
     },
     {
       "id": "quiz-l07-fb-10",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v031",
       "sentence": "商店在什么___？",
       "answer": "地方",
@@ -306,6 +647,7 @@
     },
     {
       "id": "quiz-l07-fb-11",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v030",
       "sentence": "卫生间在商店___。",
       "answer": "里边",
@@ -315,6 +657,7 @@
     },
     {
       "id": "quiz-l07-fb-12",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v013",
       "sentence": "留学生楼西边有一个___，还有一个超市。",
       "answer": "饭馆",
@@ -324,6 +667,7 @@
     },
     {
       "id": "quiz-l07-fb-13",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v010",
       "sentence": "留学生楼在运动场___。",
       "answer": "南边",
@@ -333,6 +677,7 @@
     },
     {
       "id": "quiz-l07-fb-14",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v034",
       "sentence": "你看，___就是。",
       "answer": "那儿",
@@ -342,6 +687,7 @@
     },
     {
       "id": "quiz-l07-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l07-v001",
       "sentence": "这是___，我们在这儿。",
       "answer": "教学楼",
@@ -351,6 +697,7 @@
     },
     {
       "id": "quiz-l07-fb-16",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v038",
       "sentence": "宿舍在教学楼___。",
       "answer": "旁边",
@@ -360,6 +707,7 @@
     },
     {
       "id": "quiz-l07-fb-17",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v023",
       "sentence": "___好了！",
       "answer": "太",
@@ -369,6 +717,7 @@
     },
     {
       "id": "quiz-l07-fb-18",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v027",
       "sentence": "___，我不知道。",
       "answer": "对不起",
@@ -378,6 +727,7 @@
     },
     {
       "id": "quiz-l07-fb-19",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l07-v012",
       "sentence": "运动场和___在教学楼西边。",
       "answer": "体育馆",
@@ -387,6 +737,7 @@
     },
     {
       "id": "quiz-l07-fb-20",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v042",
       "sentence": "___很大。",
       "answer": "书包",
@@ -396,11 +747,152 @@
     },
     {
       "id": "quiz-l07-fb-21",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l07-v039",
       "sentence": "我去___买书。",
       "answer": "书店",
       "distractors": ["很", "二", "呢"],
       "translation": "I'm going to the bookstore to buy books.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-22",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l07-v005",
+      "sentence": "我们在___。",
+      "answer": "这儿",
+      "distractors": ["名字", "二", "吧"],
+      "translation": "We are here.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-23",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l07-v026",
+      "sentence": "我想去___。",
+      "answer": "卫生间",
+      "distractors": ["名字", "二", "呢"],
+      "translation": "I want to go to the toilet.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-24",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l07-v016",
+      "sentence": "我___图书馆。",
+      "answer": "去",
+      "distractors": ["名字", "二", "呢"],
+      "translation": "I am going to the library.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-25",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l07-v013",
+      "sentence": "我们一起去___。",
+      "answer": "饭馆",
+      "distractors": ["名字", "二", "呢"],
+      "translation": "Let's go to the restaurant together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-26",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v038",
+      "sentence": "书店在超市___。",
+      "answer": "旁边",
+      "distractors": ["名字", "书", "很"],
+      "translation": "The bookstore is beside the supermarket.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v031",
+      "sentence": "你去什么___？",
+      "answer": "地方",
+      "distractors": ["名字", "二", "很"],
+      "translation": "Where are you going?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v040",
+      "sentence": "请问，___在哪儿？",
+      "answer": "邮局",
+      "distractors": ["名字", "二", "很"],
+      "translation": "Excuse me, where is the post office?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-29",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v039",
+      "sentence": "我去___买书包。",
+      "answer": "书店",
+      "distractors": ["名字", "二", "吗"],
+      "translation": "I'm going to the bookstore to buy a schoolbag.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-30",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v021",
+      "sentence": "我___你一起去吧。",
+      "answer": "跟",
+      "distractors": ["很", "二", "吗"],
+      "translation": "I'll go along with you.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-31",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l07-v033",
+      "sentence": "我在图书馆___书。",
+      "answer": "看",
+      "distractors": ["去", "叫", "认识"],
+      "translation": "I read books in the library.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-32",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l07-v019",
+      "sentence": "你___哪儿有卫生间吗？",
+      "answer": "知道",
+      "distractors": ["认识", "去", "叫"],
+      "translation": "Do you know where there is a toilet?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-33",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l07-v002",
+      "sentence": "我们在___楼上课。",
+      "answer": "教学",
+      "distractors": ["名字", "二", "呢"],
+      "translation": "We have class in the teaching building.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-34",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l07-v041",
+      "sentence": "书在___上。",
+      "answer": "桌子",
+      "distractors": ["名字", "二", "很"],
+      "translation": "The book is on the table.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l07-fb-35",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l07-v006",
+      "sentence": "同学们在___看书。",
+      "answer": "图书馆",
+      "distractors": ["名字", "二", "呢"],
+      "translation": "The students are reading books in the library.",
       "source_sentence_id": null
     }
   ]

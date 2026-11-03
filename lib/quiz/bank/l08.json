@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l08-mc-01",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v028", "dc2-ec1-l08-v029"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 笔 (pen) in 一___笔?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l08-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v026", "dc2-ec1-l08-v027"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 书 (book) in 一___书?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l08-mc-03",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v013", "dc2-ec1-l08-v023", "dc2-ec1-l08-v024"],
       "kind": "context",
       "prompt": "You want to wish a friend a happy birthday. What do you say?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l08-mc-04",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v006"],
       "kind": "context",
       "prompt": "Someone asks what day it is today. You want to say it is Tuesday. What do you say?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l08-mc-05",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v021"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 号 mean?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l08-mc-06",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v022", "dc2-ec1-l08-v018"],
       "kind": "response",
       "prompt": "Someone invites you to a meal. What is the most natural reply?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l08-mc-07",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v024", "dc2-ec1-l08-v023"],
       "kind": "response",
       "prompt": "Someone wishes you a happy birthday. What do you say?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l08-mc-08",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v013", "dc2-ec1-l08-v012"],
       "kind": "grammar",
       "prompt": "Which sentence means 'Today is my birthday'?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l08-mc-09",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v014"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 下课 mean?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l08-mc-10",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v032"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 没问题 mean?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l08-mc-11",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v030"],
       "kind": "meaning_in_context",
       "prompt": "In 好啊！ what does 啊 express?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l08-mc-12",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v020", "dc2-ec1-l08-v013"],
       "kind": "context",
       "prompt": "Someone asks if today is your birthday, and you say yes. What do you say?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l08-mc-13",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v013", "dc2-ec1-l08-v021"],
       "kind": "response",
       "prompt": "Someone asks when your birthday is. Which answer is most natural?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l08-mc-14",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v014", "dc2-ec1-l08-v015"],
       "kind": "context",
       "prompt": "You want to suggest eating together after class. What do you say?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l08-mc-15",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v016"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 准备 mean?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l08-mc-16",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l08-v025"],
       "kind": "context",
       "prompt": "Someone gives you a gift. What do you say?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l08-mc-17",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v004"],
       "kind": "grammar",
       "prompt": "Which sentence asks 'What day of the week is it today?'",
@@ -192,6 +209,7 @@
     },
     {
       "id": "quiz-l08-mc-18",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v028", "dc2-ec1-l08-v029"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I have a pen'?",
@@ -203,6 +221,7 @@
     },
     {
       "id": "quiz-l08-mc-19",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l08-v033", "dc2-ec1-l08-v031"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 没有 mean?",
@@ -211,11 +230,324 @@
       "choices": ["not yet", "not at all", "not have, be without", "not good"],
       "answer": 2,
       "explanation": "没有 means do not have or be without, so 没有时间 means having no time."
+    },
+    {
+      "id": "quiz-l08-mc-20",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v005", "dc2-ec1-l08-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 星期一 mean?",
+      "prompt_zh": "今天星期一。",
+      "choice_lang": "en",
+      "choices": ["Monday", "Tuesday", "Friday", "Sunday"],
+      "answer": 0,
+      "explanation": "星期一 means Monday: 星期 is the week and 一 is one, so it is the first day of the week."
+    },
+    {
+      "id": "quiz-l08-mc-21",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v006", "dc2-ec1-l08-v008", "dc2-ec1-l08-v010", "dc2-ec1-l08-v027"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["星期二", "星期四", "书", "星期六"],
+      "answer": 2,
+      "explanation": "星期二, 星期四 and 星期六 are all days of the week, while 书 means book."
+    },
+    {
+      "id": "quiz-l08-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v040"],
+      "kind": "riddle",
+      "prompt": "I bring you the news every morning, and you read me with your breakfast. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["报纸", "笔", "饭", "礼物"],
+      "answer": 0,
+      "explanation": "报纸 is a newspaper, the printed news you read. A pen, a meal and a gift are the other choices, and none of them carries the news."
+    },
+    {
+      "id": "quiz-l08-mc-23",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v021", "dc2-ec1-l08-v027"],
+      "kind": "context",
+      "prompt": "Your classmate thanks you for lending them a book. What do you reply?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["不客气。", "今天几号？", "一本书。", "明天星期三。"],
+      "answer": 0,
+      "explanation": "不客气 means you're welcome, the polite reply when someone thanks you. The other choices are questions or facts, not replies to thanks."
+    },
+    {
+      "id": "quiz-l08-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v010", "dc2-ec1-l08-v036", "dc2-ec1-l08-v038"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Today is Saturday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今天星期六。", "明天星期六。", "昨天星期六。", "星期六今天。"],
+      "answer": 0,
+      "explanation": "今天星期六 says today is Saturday. 明天 means tomorrow and 昨天 means yesterday, and 星期六今天 has the words in the wrong order."
+    },
+    {
+      "id": "quiz-l08-mc-25",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v006", "dc2-ec1-l08-v018", "dc2-ec1-l08-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 一起 mean?",
+      "prompt_zh": "我们一起吃饭吧。",
+      "choice_lang": "en",
+      "choices": ["together", "again", "soon", "alone"],
+      "answer": 0,
+      "explanation": "一起 means together, so 我们一起吃饭吧 is a friendly suggestion to eat together."
+    },
+    {
+      "id": "quiz-l08-mc-26",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v021", "dc2-ec1-l08-v001"],
+      "kind": "context",
+      "prompt": "You are not sure of the date, so you ask a classmate. Which question do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今天几号？", "谢谢你的书。", "我的笔在哪儿？", "今天是我的生日。"],
+      "answer": 0,
+      "explanation": "几号 asks for the day of the month, so 今天几号 asks what the date is today. The other choices are not questions about the date."
+    },
+    {
+      "id": "quiz-l08-mc-27",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v029", "dc2-ec1-l06-v017", "dc2-ec1-l06-v030", "dc2-ec1-l08-v019"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are things you can eat or drink. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["饭", "面包", "咖啡", "笔"],
+      "answer": 3,
+      "explanation": "饭, 面包 and 咖啡 are food or drink, while 笔 is a pen for writing."
+    },
+    {
+      "id": "quiz-l08-mc-28",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l08-v025", "dc2-ec1-l08-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 礼物 mean?",
+      "prompt_zh": "这是送你的礼物。",
+      "choice_lang": "en",
+      "choices": ["gift, present", "letter", "birthday", "question"],
+      "answer": 0,
+      "explanation": "礼物 means gift or present, the thing you hand to someone to show care on a special day."
+    },
+    {
+      "id": "quiz-l08-mc-29",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v041", "dc2-ec1-l06-v019", "dc2-ec1-l08-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what is 杂志?",
+      "prompt_zh": "这是我的杂志。",
+      "choice_lang": "en",
+      "choices": ["magazine", "newspaper", "dictionary", "notebook"],
+      "answer": 0,
+      "explanation": "杂志 means magazine. A newspaper is 报纸, a different printed item."
+    },
+    {
+      "id": "quiz-l08-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v031", "dc2-ec1-l08-v032", "dc2-ec1-l08-v036", "dc2-ec1-l05-v002"],
+      "kind": "response",
+      "prompt": "A classmate asks if you have time tomorrow. Which reply means yes, no problem?",
+      "prompt_zh": "明天你有时间吗？",
+      "choice_lang": "zh",
+      "choices": ["我有一支笔。", "今天星期二。", "有时间，没问题。", "谢谢你的礼物。"],
+      "answer": 2,
+      "explanation": "有时间，没问题 says you have time and that it is fine, which answers the question about tomorrow. The other choices do not answer it."
+    },
+    {
+      "id": "quiz-l08-mc-31",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v025"],
+      "kind": "context",
+      "prompt": "You want to give your friend a small present. What do you say as you hand it over?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这是送你的礼物。", "这是你的几号？", "今天星期几？", "我昨天没吃饭。"],
+      "answer": 0,
+      "explanation": "送你的礼物 means a gift for you, the natural words to hand over a present. The other choices do not fit the moment."
+    },
+    {
+      "id": "quiz-l08-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v007", "dc2-ec1-l08-v038", "dc2-ec1-l08-v033"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I did not come to class yesterday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["昨天我没来上课。", "明天我没来上课。", "昨天我来没上课。", "今天我没来上课。"],
+      "answer": 0,
+      "explanation": "昨天我没来上课 uses 昨天 for yesterday and 没 for a past action that did not happen. The distractors change the day or the word order."
+    },
+    {
+      "id": "quiz-l08-mc-33",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v031"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 时间 mean?",
+      "prompt_zh": "下课以后我有时间。",
+      "choice_lang": "en",
+      "choices": ["time, a free moment", "question", "birthday", "book"],
+      "answer": 0,
+      "explanation": "Here 时间 means free time, so 有时间 means you are free to do something."
+    },
+    {
+      "id": "quiz-l08-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v006", "dc2-ec1-l08-v029", "dc2-ec1-l08-v027"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which of these four sentences is wrong in Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今天星期二。", "我有一本书。", "我一支笔有。", "祝你生日快乐。"],
+      "answer": 2,
+      "explanation": "我一支笔有 puts the number-and-measure phrase before 有. The natural order is 我有一支笔, with 有 first and the measure phrase before the noun."
+    },
+    {
+      "id": "quiz-l08-mc-35",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v007", "dc2-ec1-l08-v009", "dc2-ec1-l08-v038", "dc2-ec1-l08-v011"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are days of the week. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["星期三", "星期五", "昨天", "星期日"],
+      "answer": 2,
+      "explanation": "星期三, 星期五 and 星期日 are weekdays. 昨天 means yesterday: it is a day, but not a day of the week."
+    },
+    {
+      "id": "quiz-l08-mc-36",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v026", "dc2-ec1-l08-v028", "dc2-ec1-l08-v029", "dc2-ec1-l06-v011"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are measure words. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["本", "支", "笔", "台"],
+      "answer": 2,
+      "explanation": "本, 支 and 台 are measure words used before nouns. 笔 is a noun meaning pen, so it is not a measure word."
+    },
+    {
+      "id": "quiz-l08-mc-37",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l08-v023", "dc2-ec1-l08-v024"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 祝 mean?",
+      "prompt_zh": "祝你们快乐！",
+      "choice_lang": "en",
+      "choices": ["express good wishes", "send a letter", "ask a question", "say goodbye"],
+      "answer": 0,
+      "explanation": "祝 expresses good wishes, so 祝你们快乐 wishes everyone happiness."
+    },
+    {
+      "id": "quiz-l08-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v014", "dc2-ec1-l08-v015", "dc2-ec1-l08-v016", "dc2-ec1-l08-v018", "dc2-ec1-l08-v019"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I plan to eat after class'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["下课以后我准备吃饭。", "下课以前我准备吃饭。", "下课以后我吃准备饭。", "下课以后我准备去吃书。"],
+      "answer": 0,
+      "explanation": "下课以后 means after class and 准备 plus 吃饭 says the plan. 以前 means before, and the other two word orders do not work."
+    },
+    {
+      "id": "quiz-l08-mc-39",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v033", "dc2-ec1-l08-v038"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 没 show?",
+      "prompt_zh": "你昨天怎么没来上课？",
+      "choice_lang": "en",
+      "choices": ["a past action that did not happen", "no problem", "have not, be without", "not at all"],
+      "answer": 0,
+      "explanation": "没 before a verb marks a past action that did not happen, so 没来 means did not come. 没有 would be the form for not having something."
+    },
+    {
+      "id": "quiz-l08-mc-40",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l05-v022", "dc2-ec1-l01-v010", "dc2-ec1-l08-v026", "dc2-ec1-l08-v027"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence has a standard grammar error?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我有两本书。", "我有二本书。", "我有一支笔。", "今天星期二。"],
+      "answer": 1,
+      "explanation": "Before a measure word, 'two' is written 两 (两本书), not 二. 二本书 is not standard Mandarin."
+    },
+    {
+      "id": "quiz-l08-mc-41",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v025", "dc2-ec1-l08-v026", "dc2-ec1-l08-v027", "dc2-ec1-l08-v028", "dc2-ec1-l08-v029", "dc2-ec1-l08-v035"],
+      "kind": "response",
+      "prompt": "Your friend asks what the gifts were. Which answer uses the right measure words?",
+      "prompt_zh": "你们送我的礼物是什么？",
+      "choice_lang": "zh",
+      "choices": ["一支中文书和一本笔。", "一本中文书和一支笔。", "一本中文书和一台笔。", "一口中文书和一支笔。"],
+      "answer": 1,
+      "explanation": "书 takes 本 and 笔 takes 支, so 一本中文书和一支笔 is the correct pairing. The other answers swap or misuse the measure words."
+    },
+    {
+      "id": "quiz-l08-mc-42",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v036", "dc2-ec1-l08-v037", "dc2-ec1-l08-v038", "dc2-ec1-l08-v039"],
+      "kind": "riddle",
+      "prompt": "I come right after today and right before the day after tomorrow. Which day am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["昨天", "前天", "明天", "后天"],
+      "answer": 2,
+      "explanation": "明天 is tomorrow, the day after today and before 后天. 昨天 is yesterday, 前天 is the day before yesterday, and 后天 is the day after tomorrow."
+    },
+    {
+      "id": "quiz-l08-mc-43",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v014", "dc2-ec1-l08-v015", "dc2-ec1-l08-v018", "dc2-ec1-l01-v002"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Shall we eat together after class, okay?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["下课以后，我们一起吃饭，好吗？", "下课以前，我们一起吃饭，好吗？", "下课以后，我们吃饭一起，好吗？", "下课以后，我们一起吃书，好吗？"],
+      "answer": 0,
+      "explanation": "下课以后 means after class, 一起 means together, and 好吗 asks for agreement. 以前 means before, and the other two sentences are wrong in word order or meaning."
+    },
+    {
+      "id": "quiz-l08-mc-44",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v016", "dc2-ec1-l08-v027", "dc2-ec1-l06-v002", "dc2-ec1-l08-v026"],
+      "kind": "context",
+      "prompt": "Your friend asks what you plan to do tomorrow. You want to say you will buy a book. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["明天我准备买一本书。", "昨天我买了一本书。", "明天我买准备一本书。", "明天我准备买一支书。"],
+      "answer": 0,
+      "explanation": "准备 plus a verb says what you plan to do, 买 means buy, and 本 is the measure word for books. The other choices use the wrong day, word order or measure word."
+    },
+    {
+      "id": "quiz-l08-mc-45",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l08-v001", "dc2-ec1-l08-v033", "dc2-ec1-l08-v018"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence breaks the word-order rule for time words?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我今天不吃饭。", "今天我不吃饭。", "我不今天吃饭。", "我今天没吃饭。"],
+      "answer": 2,
+      "explanation": "A time word like 今天 comes before the negation 不 or 没. In 我不今天吃饭 it comes after 不, which is wrong."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l08-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v014",
       "sentence": "___以后，我们一起吃饭。",
       "answer": "下课",
@@ -225,6 +557,7 @@
     },
     {
       "id": "quiz-l08-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v013",
       "sentence": "今天是我的___。",
       "answer": "生日",
@@ -234,6 +567,7 @@
     },
     {
       "id": "quiz-l08-fb-03",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v018",
       "sentence": "我们一起___饭。",
       "answer": "吃",
@@ -243,6 +577,7 @@
     },
     {
       "id": "quiz-l08-fb-04",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v017",
       "sentence": "我们___你吃饭，怎么样？",
       "answer": "请",
@@ -252,6 +587,7 @@
     },
     {
       "id": "quiz-l08-fb-05",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v016",
       "sentence": "明天我___去图书馆。",
       "answer": "准备",
@@ -261,6 +597,7 @@
     },
     {
       "id": "quiz-l08-fb-06",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v026",
       "sentence": "我有一___中文书。",
       "answer": "本",
@@ -270,6 +607,7 @@
     },
     {
       "id": "quiz-l08-fb-07",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v028",
       "sentence": "我有一___笔。",
       "answer": "支",
@@ -279,6 +617,7 @@
     },
     {
       "id": "quiz-l08-fb-08",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v021",
       "sentence": "今天九月二十八___。",
       "answer": "号",
@@ -288,6 +627,7 @@
     },
     {
       "id": "quiz-l08-fb-09",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v002",
       "sentence": "十___十号是我的生日。",
       "answer": "月",
@@ -297,6 +637,7 @@
     },
     {
       "id": "quiz-l08-fb-10",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v004",
       "sentence": "今天___一。",
       "answer": "星期",
@@ -306,6 +647,7 @@
     },
     {
       "id": "quiz-l08-fb-11",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v007",
       "sentence": "明天___。",
       "answer": "星期三",
@@ -315,6 +657,7 @@
     },
     {
       "id": "quiz-l08-fb-12",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v038",
       "sentence": "___是星期一。",
       "answer": "昨天",
@@ -324,6 +667,7 @@
     },
     {
       "id": "quiz-l08-fb-13",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v039",
       "sentence": "___是星期日。",
       "answer": "前天",
@@ -333,6 +677,7 @@
     },
     {
       "id": "quiz-l08-fb-14",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v025",
       "sentence": "谢谢你们的___！",
       "answer": "礼物",
@@ -342,6 +687,7 @@
     },
     {
       "id": "quiz-l08-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v024",
       "sentence": "祝你生日___！",
       "answer": "快乐",
@@ -351,6 +697,7 @@
     },
     {
       "id": "quiz-l08-fb-16",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v032",
       "sentence": "有时间，___。",
       "answer": "没问题",
@@ -360,6 +707,7 @@
     },
     {
       "id": "quiz-l08-fb-17",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v020",
       "sentence": "___，今天是我的生日。",
       "answer": "对",
@@ -369,6 +717,7 @@
     },
     {
       "id": "quiz-l08-fb-18",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v022",
       "sentence": "我们一起去吃饭，___？",
       "answer": "怎么样",
@@ -378,6 +727,7 @@
     },
     {
       "id": "quiz-l08-fb-19",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l08-v034",
       "sentence": "这是一个___。",
       "answer": "问题",
@@ -387,11 +737,152 @@
     },
     {
       "id": "quiz-l08-fb-20",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l08-v031",
       "sentence": "我有___。",
       "answer": "时间",
       "distractors": ["很", "呢", "好"],
       "translation": "I have time.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-21",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l08-v036",
+      "sentence": "___我去书店。",
+      "answer": "明天",
+      "distractors": ["很", "二", "呢"],
+      "translation": "Tomorrow I'll go to the bookstore.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-22",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l08-v027",
+      "sentence": "我在看___。",
+      "answer": "书",
+      "distractors": ["很", "二", "呢"],
+      "translation": "I am reading a book.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-23",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l08-v037",
+      "sentence": "___是星期五。",
+      "answer": "后天",
+      "distractors": ["很", "二", "呢"],
+      "translation": "The day after tomorrow is Friday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-24",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l08-v040",
+      "sentence": "早上我看___。",
+      "answer": "报纸",
+      "distractors": ["很", "二", "呢"],
+      "translation": "In the morning I read the newspaper.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-25",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l08-v033",
+      "sentence": "明天我___时间。",
+      "answer": "没有",
+      "distractors": ["很", "二", "呢"],
+      "translation": "I have no time tomorrow.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-26",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v019",
+      "sentence": "我们一起吃___吧。",
+      "answer": "饭",
+      "distractors": ["书", "笔", "杂志"],
+      "translation": "Let's eat a meal together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v015",
+      "sentence": "下课___，我们去图书馆。",
+      "answer": "以后",
+      "distractors": ["前边", "上边", "里边"],
+      "translation": "After class, we'll go to the library.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v023",
+      "sentence": "___你生日快乐！",
+      "answer": "祝",
+      "distractors": ["请", "问", "做"],
+      "translation": "Wishing you a happy birthday!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-29",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l08-v012",
+      "sentence": "这是我___书。",
+      "answer": "的",
+      "distractors": ["吗", "呢", "吧"],
+      "translation": "This is my book.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-30",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v041",
+      "sentence": "我昨天在图书馆看___。",
+      "answer": "杂志",
+      "distractors": ["饭", "笔", "请"],
+      "translation": "Yesterday I read a magazine in the library.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-31",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l08-v018",
+      "sentence": "我们明天一起去___饭。",
+      "answer": "吃",
+      "distractors": ["请", "问", "祝"],
+      "translation": "Tomorrow we'll go out together to eat.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-32",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v021",
+      "sentence": "我的生日是十月十___。",
+      "answer": "号",
+      "distractors": ["月", "星期", "生日"],
+      "translation": "My birthday is October 10th.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-33",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l08-v025",
+      "sentence": "谢谢你的___，我很高兴。",
+      "answer": "礼物",
+      "distractors": ["吃", "请", "问"],
+      "translation": "Thank you for the gift, I'm very happy.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l08-fb-34",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l08-v016",
+      "sentence": "明天我们___去书店。",
+      "answer": "准备",
+      "distractors": ["很", "呢", "吃"],
+      "translation": "Tomorrow we plan to go to the bookstore.",
       "source_sentence_id": null
     }
   ]

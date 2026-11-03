@@ -203,6 +203,7 @@ const schemas = {
   quizResults: z.object({
     id: z.string().min(1).max(100),
     mode: z.enum(["flashcards", "fill", "choice", "listen"]),
+    difficulty: z.enum(["easy", "medium", "hard"]).optional(),
     chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
     length: z.number().int().min(1).max(100),
     lives: z.number().int().min(1).max(10),

@@ -9,8 +9,9 @@ test("quiz setup starts a chapter run, saves progress, and records the finished 
   await expect(page.getByRole("button", { name: "Start quiz" })).toBeDisabled();
   await page.getByRole("button", { name: /^Chapter 7:/ }).click();
   await page.getByRole("button", { name: "3, strict" }).click();
+  await page.getByRole("button", { name: "Hard", exact: true }).click();
   await page.getByRole("button", { name: "Start quiz" }).click();
-  await expect(page).toHaveURL(/\/quiz\/play\?mode=fill&chapters=7&length=10&lives=3&seed=[a-z0-9]+/);
+  await expect(page).toHaveURL(/\/quiz\/play\?mode=fill&difficulty=hard&chapters=7&length=10&lives=3&seed=[a-z0-9]+/);
 
   await expect(page.getByRole("img", { name: "3 of 3 lanterns lit" })).toBeVisible();
   await page.getByRole("button", { name: /^Shield:/ }).click();

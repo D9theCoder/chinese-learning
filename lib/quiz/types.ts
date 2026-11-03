@@ -1,9 +1,17 @@
 /** App-authored quiz data. Questions reference canonical vocabulary and
  * sentence IDs; they are practice material, never textbook answer keys. */
+export const bankKinds = [
+  "context", "meaning_in_context", "response", "measure_word", "grammar",
+  "odd_one_out", "spot_the_mistake", "riddle", "translate",
+] as const;
+export type BankKind = (typeof bankKinds)[number];
+/** 1 easy, 2 medium, 3 hard. */
+export type Tier = 1 | 2 | 3;
 export type BankMultipleChoice = {
   id: string;
+  difficulty: Tier;
   vocab_ids: string[];
-  kind: "context" | "meaning_in_context" | "response" | "measure_word" | "grammar";
+  kind: BankKind;
   prompt: string;
   prompt_zh: string | null;
   choice_lang: "zh" | "en";
@@ -13,6 +21,7 @@ export type BankMultipleChoice = {
 };
 export type BankFillBlank = {
   id: string;
+  difficulty: Tier;
   vocab_id: string;
   sentence: string;
   answer: string;
@@ -30,11 +39,14 @@ export type QuizBankChapter = {
 
 export const quizModes = ["flashcards", "fill", "choice", "listen"] as const;
 export type QuizMode = (typeof quizModes)[number];
+export const quizDifficulties = ["easy", "medium", "hard"] as const;
+export type QuizDifficulty = (typeof quizDifficulties)[number];
 export const quizLengths = [10, 20, 30] as const;
 export const quizLives = [5, 3] as const;
 
 export type QuizConfig = {
   mode: QuizMode;
+  difficulty: QuizDifficulty;
   /** Ascending, distinct mounted chapter numbers. */
   chapters: number[];
   length: (typeof quizLengths)[number];
@@ -61,6 +73,9 @@ export type ChoiceQuestion = {
   promptPinyin: string | null;
   /** Hanzi heard through device pronunciation instead of read (Listen and pick). */
   audio: string | null;
+  /** Short label for the question style, such as "Riddle". */
+  tag: string | null;
+  difficulty: Tier;
   choiceLang: "zh" | "en";
   choices: string[];
   answer: number;
@@ -79,6 +94,9 @@ export type FillQuestion = {
   /** Printed pinyin of the complete source sentence, revealed after answering. */
   pinyin: string | null;
   fromSource: boolean;
+  /** Hard runs hide the English line until the answer is in. */
+  hideTranslation: boolean;
+  difficulty: Tier;
   word: QuizWord;
 };
 export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion;

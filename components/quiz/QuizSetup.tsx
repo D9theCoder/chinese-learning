@@ -14,8 +14,9 @@ import { db } from "@/lib/storage/db.client";
 import { quizHref } from "@/lib/quiz/deck";
 import { preferredVoice } from "@/lib/express/speech";
 import { readVoiceSettings } from "@/lib/express/voice-settings";
-import { chapterLabel, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
+import { chapterLabel, difficultyHints, difficultyLabels, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
 import {
+  quizDifficulties,
   quizLengths,
   quizLives,
   quizModes,
@@ -62,6 +63,7 @@ const sectionHeadingQuizChapterHeadingClass =
 
 type Setup = {
   mode: QuizMode;
+  difficulty: QuizConfig["difficulty"];
   scope: "chapters" | "all";
   chapters: number[];
   length: QuizConfig["length"];
@@ -98,6 +100,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
   const [setup, setSetup] = useState<Setup>({
     mode: "choice",
+    difficulty: "medium",
     scope: "chapters",
     chapters: mounted.slice(0, 1),
     length: 10,
@@ -115,6 +118,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         const value = JSON.parse(saved.value) as Partial<Setup>;
         setSetup((current) => ({
           mode: quizModes.find((mode) => mode === value.mode) ?? current.mode,
+          difficulty: quizDifficulties.find((level) => level === value.difficulty) ?? current.difficulty,
           scope: value.scope === "all" ? "all" : "chapters",
           chapters:
             Array.isArray(value.chapters) &&
@@ -145,9 +149,11 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   }, []);
   const bests = useMemo(() => {
     const top: Partial<Record<QuizMode, number>> = {};
-    for (const result of results ?? []) top[result.mode] = Math.max(top[result.mode] ?? 0, result.score);
+    for (const result of results ?? [])
+      if ((result.difficulty ?? "medium") === setup.difficulty)
+        top[result.mode] = Math.max(top[result.mode] ?? 0, result.score);
     return top;
-  }, [results]);
+  }, [results, setup.difficulty]);
 
   const selected = setup.scope === "all" ? mounted : setup.chapters;
   const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
@@ -175,6 +181,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     router.push(
       quizHref({
         mode: setup.mode,
+        difficulty: setup.difficulty,
         chapters: setup.scope === "all" ? "all" : setup.chapters,
         length: setup.length,
         lives: setup.lives,
@@ -254,6 +261,23 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             </Button>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="quiz-difficulty-title">
+        <h2 id="quiz-difficulty-title">Difficulty</h2>
+        <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-difficulty-title">
+          {quizDifficulties.map((level) => (
+            <Button
+              key={level}
+              variant="secondary"
+              aria-pressed={setup.difficulty === level}
+              onClick={() => update({ difficulty: level })}
+            >
+              {difficultyLabels[level]}
+            </Button>
+          ))}
+        </SlidingGroup>
+        <p className="mt-3 small muted">{difficultyHints[setup.difficulty]}</p>
       </section>
 
       <section aria-labelledby="quiz-chapters-title">
@@ -386,7 +410,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </Button>
         <p className="small muted">
           Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5
-          in a row earns another or relights a lantern.
+          in a row earns another or relights a lantern. The last question is a boss round worth double.
         </p>
       </NightPanel>
 
@@ -400,7 +424,9 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             {results.slice(0, 5).map((result) => (
               <li key={result.id}>
                 <div>
-                  <strong>{modeLabels[result.mode]}</strong>
+                  <strong>
+                    {modeLabels[result.mode]} · {difficultyLabels[result.difficulty ?? "medium"]}
+                  </strong>
                   <span className="small muted">
                     {chapterLabel(
                       result.chapters,

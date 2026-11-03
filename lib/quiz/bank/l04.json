@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l04-mc-01",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l04-v001"],
       "kind": "context",
       "prompt": "Someone asks who you are. You are a foreign student who came to China to study. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l04-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l04-v003"],
       "kind": "meaning_in_context",
       "prompt": "What does 学习 mean in this sentence?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l04-mc-03",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l04-v003"],
       "kind": "response",
       "prompt": "Someone asks what you study. What is the most natural reply?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l04-mc-04",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l04-v013"],
       "kind": "grammar",
       "prompt": "Which sentence correctly means 'I don't study French'?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l04-mc-05",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l04-v018"],
       "kind": "meaning_in_context",
       "prompt": "What does 谁 mean in this sentence?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l04-mc-06",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l04-v006"],
       "kind": "meaning_in_context",
       "prompt": "What does 一起 mean in this sentence?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l04-mc-07",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l04-v015"],
       "kind": "grammar",
       "prompt": "Which question correctly asks whether someone studies French?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l04-mc-08",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l04-v012"],
       "kind": "context",
       "prompt": "You want to ask a classmate whether he also studies Chinese. What do you say?",
@@ -90,11 +98,204 @@
       "choices": ["他也学习汉语。", "他吗也学习汉语？", "他学习也汉语吗？", "他也学习汉语吗？"],
       "answer": 3,
       "explanation": "吗 at the end makes this a yes or no question, and 也 comes before the verb 学习."
+    },
+    {
+      "id": "quiz-l04-mc-09",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v015", "dc2-ec1-l04-v007"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["法语", "德语", "日语", "上课"],
+      "answer": 3,
+      "explanation": "法语, 德语 and 日语 are all names of languages, while 上课 means to attend class, so it does not belong."
+    },
+    {
+      "id": "quiz-l04-mc-10",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v001"],
+      "kind": "riddle",
+      "prompt": "I am someone who leaves my own country to study at a school in another country. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["老师", "名字", "留学生", "上课"],
+      "answer": 2,
+      "explanation": "留学生 means a student studying abroad, which is the only choice that describes someone who studies in a foreign country."
+    },
+    {
+      "id": "quiz-l04-mc-11",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v001"],
+      "kind": "response",
+      "prompt": "A classmate asks if you are a student studying abroad. What do you say?",
+      "prompt_zh": "你是留学生吗？",
+      "choice_lang": "zh",
+      "choices": ["我是老师。", "我很好。", "我是留学生。", "我叫朱云。"],
+      "answer": 2,
+      "explanation": "The question asks whether you are a student abroad, so the reply 我是留学生 confirms it directly."
+    },
+    {
+      "id": "quiz-l04-mc-12",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 上课 mean in this sentence?",
+      "prompt_zh": "他们一起上课。",
+      "choice_lang": "en",
+      "choices": ["to learn, to study", "to attend class", "to speak, to talk", "to be called"],
+      "answer": 1,
+      "explanation": "上课 means to attend class or have class, so 他们一起上课 means they attend class together."
+    },
+    {
+      "id": "quiz-l04-mc-13",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v013"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I am not a teacher'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是不老师。", "我不是老师。", "我老师不是。", "我不老师。"],
+      "answer": 1,
+      "explanation": "The negative of 是 is 不是, placed before the noun, so 我不是老师 means I am not a teacher."
+    },
+    {
+      "id": "quiz-l04-mc-14",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v015", "dc2-ec1-l04-v020"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 韩语 mean in this sentence?",
+      "prompt_zh": "她学习韩语。",
+      "choice_lang": "en",
+      "choices": ["Korean (language)", "Japanese (language)", "German (language)", "Italian (language)"],
+      "answer": 0,
+      "explanation": "韩语 is the Korean language, so 她学习韩语 means she studies Korean."
+    },
+    {
+      "id": "quiz-l04-mc-15",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v022"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 德语 mean in this sentence?",
+      "prompt_zh": "我学习德语。",
+      "choice_lang": "en",
+      "choices": ["Thailand", "German (language)", "France", "Chinese (people)"],
+      "answer": 1,
+      "explanation": "德语 is the German language, so 我学习德语 means I study German."
+    },
+    {
+      "id": "quiz-l04-mc-16",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v019"],
+      "kind": "context",
+      "prompt": "Your friend asks who the boy next to you is. He sits in your class and studies with you. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["他是我同学。", "他是我老师。", "他是我名字。", "他是我上课。"],
+      "answer": 0,
+      "explanation": "同学 means classmate, so 他是我同学 tells your friend that he is in your class."
+    },
+    {
+      "id": "quiz-l04-mc-17",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v023"],
+      "kind": "context",
+      "prompt": "A new classmate asks which language you study. You study Italian. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是意大利人。", "我学习意大利。", "我学习意大利语。", "我叫意大利语。"],
+      "answer": 2,
+      "explanation": "意大利语 is the Italian language, and 学习 means to study, so 我学习意大利语 answers the question."
+    },
+    {
+      "id": "quiz-l04-mc-18",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v001"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'Linna is also a French student'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["林娜是也法国留学生。", "林娜也是法国留学生。", "也林娜是法国留学生。", "林娜是法国也留学生。"],
+      "answer": 1,
+      "explanation": "也 goes directly before the verb 是, so 林娜也是法国留学生 means Linna is also a French student."
+    },
+    {
+      "id": "quiz-l04-mc-19",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v004"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我学习英语。", "他们们一起上课。", "你们一起上课吗？", "他们一起说汉语。"],
+      "answer": 1,
+      "explanation": "他们 already contains the plural suffix 们, so adding another 们 in 他们们 is an error. The correct form is 他们一起上课."
+    },
+    {
+      "id": "quiz-l04-mc-20",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v008", "dc2-ec1-l04-v021"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Do you also speak Korean?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你说也韩语吗？", "你也说韩语吗？", "你也吗说韩语？", "你也说吗韩语？"],
+      "answer": 1,
+      "explanation": "也 comes before the verb 说, and 吗 goes at the end of the question, so 你也说韩语吗 is correct."
+    },
+    {
+      "id": "quiz-l04-mc-21",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v013", "dc2-ec1-l04-v012"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these work the same way in a sentence. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["很", "不", "也", "吗"],
+      "answer": 3,
+      "explanation": "很, 不 and 也 are all adverbs placed before a verb or adjective; 吗 is a sentence-final question particle."
+    },
+    {
+      "id": "quiz-l04-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l04-v012"],
+      "kind": "riddle",
+      "prompt": "I am a tiny word that goes at the very end of a sentence to make it a yes or no question. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["吗", "不", "谁", "一起"],
+      "answer": 0,
+      "explanation": "吗 is the question particle placed at the end of a statement to turn it into a yes or no question."
+    },
+    {
+      "id": "quiz-l04-mc-23",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l04-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 说 mean in this sentence?",
+      "prompt_zh": "林娜说汉语。",
+      "choice_lang": "en",
+      "choices": ["to ask", "to speak, to say", "to learn, to study", "to be called"],
+      "answer": 1,
+      "explanation": "说 means to speak or to say, so 林娜说汉语 means Linna speaks Chinese."
+    },
+    {
+      "id": "quiz-l04-mc-24",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l04-v018", "dc2-ec1-l04-v003"],
+      "kind": "response",
+      "prompt": "Someone asks what language he studies. Which reply is natural Chinese?",
+      "prompt_zh": "他学习什么？",
+      "choice_lang": "zh",
+      "choices": ["他是日语。", "他学习日语。", "他学习日语吗？", "他日语学习。"],
+      "answer": 1,
+      "explanation": "The question asks what he studies, so the reply 他学习日语 names the language in the normal word order."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l04-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v002",
       "sentence": "林娜是法国留学生，___学习汉语。",
       "answer": "她",
@@ -104,6 +305,7 @@
     },
     {
       "id": "quiz-l04-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v013",
       "sentence": "我___学习法语。",
       "answer": "不",
@@ -113,6 +315,7 @@
     },
     {
       "id": "quiz-l04-fb-03",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v008",
       "sentence": "他们一起上课，一起___汉语。",
       "answer": "说",
@@ -122,6 +325,7 @@
     },
     {
       "id": "quiz-l04-fb-04",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v004",
       "sentence": "___一起说汉语。",
       "answer": "他们",
@@ -131,6 +335,7 @@
     },
     {
       "id": "quiz-l04-fb-05",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v012",
       "sentence": "你学习法语___？",
       "answer": "吗",
@@ -140,6 +345,7 @@
     },
     {
       "id": "quiz-l04-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v019",
       "sentence": "他是我___。",
       "answer": "同学",
@@ -149,6 +355,7 @@
     },
     {
       "id": "quiz-l04-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v014",
       "sentence": "我学习___。",
       "answer": "英语",
@@ -158,6 +365,7 @@
     },
     {
       "id": "quiz-l04-fb-08",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v001",
       "sentence": "林娜是法国___。",
       "answer": "留学生",
@@ -167,6 +375,7 @@
     },
     {
       "id": "quiz-l04-fb-09",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v018",
       "sentence": "林娜，他是___？",
       "answer": "谁",
@@ -176,6 +385,7 @@
     },
     {
       "id": "quiz-l04-fb-10",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v007",
       "sentence": "他们一起___，一起说汉语。",
       "answer": "上课",
@@ -185,6 +395,7 @@
     },
     {
       "id": "quiz-l04-fb-11",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v003",
       "sentence": "他们一起___汉语。",
       "answer": "学习",
@@ -194,6 +405,7 @@
     },
     {
       "id": "quiz-l04-fb-12",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v022",
       "sentence": "我学习___。",
       "answer": "德语",
@@ -203,6 +415,7 @@
     },
     {
       "id": "quiz-l04-fb-13",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v020",
       "sentence": "他学习___。",
       "answer": "日语",
@@ -212,6 +425,7 @@
     },
     {
       "id": "quiz-l04-fb-14",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v021",
       "sentence": "她学习___。",
       "answer": "韩语",
@@ -221,6 +435,7 @@
     },
     {
       "id": "quiz-l04-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l04-v015",
       "sentence": "林娜学习___。",
       "answer": "法语",
@@ -230,6 +445,7 @@
     },
     {
       "id": "quiz-l04-fb-16",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v024",
       "sentence": "他学习___。",
       "answer": "西班牙语",
@@ -239,12 +455,113 @@
     },
     {
       "id": "quiz-l04-fb-17",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l04-v006",
       "sentence": "他们___说汉语。",
       "answer": "一起",
       "distractors": ["吗", "呢", "名字"],
       "translation": "They speak Chinese together.",
       "source_sentence_id": "dc2-ec1-l04-ge06"
+    },
+    {
+      "id": "quiz-l04-fb-18",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l04-v005",
+      "sentence": "他___一起上课。",
+      "answer": "们",
+      "distractors": ["吗", "谁", "名字"],
+      "translation": "They attend class together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-19",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l04-v023",
+      "sentence": "朱云学习___。",
+      "answer": "意大利语",
+      "distractors": ["名字", "谁", "吗"],
+      "translation": "Zhu Yun studies Italian.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-20",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l04-v019",
+      "sentence": "林娜是朱云的___。",
+      "answer": "同学",
+      "distractors": ["谁", "吗", "上课"],
+      "translation": "Linna is Zhu Yun's classmate.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-21",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l04-v018",
+      "sentence": "___是朱云？",
+      "answer": "谁",
+      "distractors": ["吗", "上课", "学习"],
+      "translation": "Who is Zhu Yun?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-22",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l04-v021",
+      "sentence": "她学习___，不学习法语。",
+      "answer": "韩语",
+      "distractors": ["吗", "谁", "上课"],
+      "translation": "She studies Korean, not French.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-23",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l04-v001",
+      "sentence": "朱云是中国人，不是___。",
+      "answer": "留学生",
+      "distractors": ["吗", "谁", "上课"],
+      "translation": "Zhu Yun is Chinese, not a student studying abroad.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-24",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l04-v012",
+      "sentence": "他是中国人___？",
+      "answer": "吗",
+      "distractors": ["很", "谁", "上课"],
+      "translation": "Is he Chinese?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-25",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l04-v013",
+      "sentence": "他们___学习英语，他们学习汉语。",
+      "answer": "不",
+      "distractors": ["很", "吗", "谁"],
+      "translation": "They do not study English; they study Chinese.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-26",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l04-v008",
+      "sentence": "林娜说汉语，她也___英语。",
+      "answer": "说",
+      "distractors": ["问", "叫", "谁"],
+      "translation": "Linna speaks Chinese, and she also speaks English.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l04-fb-27",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l04-v013",
+      "sentence": "他们___是中国人，他们是留学生。",
+      "answer": "不",
+      "distractors": ["很", "谁", "吗"],
+      "translation": "They are not Chinese; they are students studying abroad.",
+      "source_sentence_id": null
     }
   ]
 }

@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l14-mc-01",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v022", "dc2-ec1-l14-v005"],
       "kind": "context",
       "prompt": "Your friend asks if you have recovered from your cold. You say you are better now. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l14-mc-02",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v019", "dc2-ec1-l14-v017"],
       "kind": "context",
       "prompt": "You want to say you will go to the hospital as soon as class is over. What do you say?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l14-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v018", "dc2-ec1-l14-v017"],
       "kind": "context",
       "prompt": "You feel very sick and want to say you will go to the hospital to see a doctor. What do you say?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l14-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v013", "dc2-ec1-l14-v014"],
       "kind": "measure_word",
       "prompt": "Which phrase means 'one sweater'?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l14-mc-05",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v009"],
       "kind": "measure_word",
       "prompt": "Which phrase means 'went to the mall once'?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l14-mc-06",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v031"],
       "kind": "meaning_in_context",
       "prompt": "What does 但是 mean in this sentence?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l14-mc-07",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v029"],
       "kind": "meaning_in_context",
       "prompt": "What does 还 mean in this sentence?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l14-mc-08",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v023"],
       "kind": "meaning_in_context",
       "prompt": "What does 这么 mean in this sentence?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l14-mc-09",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v025"],
       "kind": "meaning_in_context",
       "prompt": "What does 呀 express in this sentence?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l14-mc-10",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v030"],
       "kind": "meaning_in_context",
       "prompt": "What does 跑 mean in this sentence?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l14-mc-11",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v005"],
       "kind": "response",
       "prompt": "Someone asks what is wrong with you. What is the most natural reply?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l14-mc-12",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v030"],
       "kind": "response",
       "prompt": "Someone asks where you are going. What is the most natural reply?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l14-mc-13",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v022"],
       "kind": "response",
       "prompt": "Someone asks if you have recovered. What is the most natural reply?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l14-mc-14",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l14-v013", "dc2-ec1-l14-v015"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I bought a sweater and also bought a down jacket'?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l14-mc-15",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l14-v002", "dc2-ec1-l14-v004"],
       "kind": "grammar",
       "prompt": "Which sentence means 'It is very cold in Beijing this winter'?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l14-mc-16",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l14-v019", "dc2-ec1-l14-v033"],
       "kind": "grammar",
       "prompt": "Which sentence correctly says 'As soon as I have time, I go running'?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l14-mc-17",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v006", "dc2-ec1-l14-v007"],
       "kind": "context",
       "prompt": "It is cold outside. You want to suggest that someone put on thick clothes. What do you say?",
@@ -192,6 +209,7 @@
     },
     {
       "id": "quiz-l14-mc-18",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v020"],
       "kind": "context",
       "prompt": "You want to say that you have already taken some medicine. What do you say?",
@@ -203,6 +221,7 @@
     },
     {
       "id": "quiz-l14-mc-19",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l14-v028"],
       "kind": "context",
       "prompt": "You want to ask how the weather is. What do you say?",
@@ -214,6 +233,7 @@
     },
     {
       "id": "quiz-l14-mc-20",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l14-v011", "dc2-ec1-l14-v010"],
       "kind": "context",
       "prompt": "You want to say the clothes are inside the shopping mall. What do you say?",
@@ -222,11 +242,300 @@
       "choices": ["衣服在商场前边。", "衣服在商场里。", "衣服在商场东边。", "衣服在商场上边。"],
       "answer": 1,
       "explanation": "里 means inside, so 在商场里 says the clothes are inside the mall."
+    },
+    {
+      "id": "quiz-l14-mc-21",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v026", "dc2-ec1-l14-v014", "dc2-ec1-l06-v025"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["苹果", "草莓", "毛衣", "香蕉"],
+      "answer": 2,
+      "explanation": "Apple, strawberry and banana are all fruit, while a sweater is a kind of clothing, not a fruit."
+    },
+    {
+      "id": "quiz-l14-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v017"],
+      "kind": "riddle",
+      "prompt": "Doctors work here, and people go there when they feel sick. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["商场", "医院", "水果", "毛衣"],
+      "answer": 1,
+      "explanation": "The answer is the hospital, where doctors treat people when they are ill; the other choices are a shopping mall, fruit and a sweater."
+    },
+    {
+      "id": "quiz-l14-mc-23",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 今年 mean in this sentence?",
+      "prompt_zh": "我今年很忙。",
+      "choice_lang": "en",
+      "choices": ["this year", "last year", "every year", "tomorrow"],
+      "answer": 0,
+      "explanation": "The word means this year, so the sentence says the speaker is very busy this year."
+    },
+    {
+      "id": "quiz-l14-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v027"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 生病 mean in this sentence?",
+      "prompt_zh": "我朋友生病了。",
+      "choice_lang": "en",
+      "choices": ["to fall ill", "to go shopping", "to take a photo", "to sleep"],
+      "answer": 0,
+      "explanation": "The word means to fall ill, and the particle 了 shows the friend has already become sick."
+    },
+    {
+      "id": "quiz-l14-mc-25",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v036", "dc2-ec1-l14-v028"],
+      "kind": "context",
+      "prompt": "It is an evening and the air is pleasantly cool, not hot. What do you say about the weather?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["天气很凉快。", "天气很厚。", "天气很快。", "天气很真。"],
+      "answer": 0,
+      "explanation": "The word describes pleasant coolness, so the weather is described as pleasantly cool; the other choices do not describe weather."
+    },
+    {
+      "id": "quiz-l14-mc-26",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v004", "dc2-ec1-l14-v028"],
+      "kind": "translate",
+      "prompt": "How do I say: 'The weather is very cold today'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今天天气很冷。", "天气今天很冷很。", "今天很天气冷。", "冷天气今天很。"],
+      "answer": 0,
+      "explanation": "The time word comes first, the subject comes next, and the adverb before the adjective sits right before it, so the first choice is correct."
+    },
+    {
+      "id": "quiz-l14-mc-27",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l14-v021", "dc2-ec1-l14-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 新 mean in this sentence?",
+      "prompt_zh": "这件衣服很新。",
+      "choice_lang": "en",
+      "choices": ["new", "old", "cheap", "thick"],
+      "answer": 0,
+      "explanation": "The word means new, so the sentence says the clothes are very new."
+    },
+    {
+      "id": "quiz-l14-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v035", "dc2-ec1-l14-v007"],
+      "kind": "context",
+      "prompt": "The weather is mild today and you do not need a heavy coat. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["今天天气很冷，要穿厚衣服。", "今天天气很厚，不用穿暖和。", "今天天气很暖和，不用穿厚衣服。", "今天天气很暖和，要吃药。"],
+      "answer": 2,
+      "explanation": "The sentence says the weather is warm and that no heavy coat is needed; the other choices contradict the mild weather or the need for clothes."
+    },
+    {
+      "id": "quiz-l14-mc-29",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v020", "dc2-ec1-l14-v022"],
+      "kind": "response",
+      "prompt": "Your friend asks whether you have taken your medicine. Which reply says you took it and feel much better?",
+      "prompt_zh": "你吃药了吗？",
+      "choice_lang": "zh",
+      "choices": ["我去商场。", "这么快呀！", "我想看病。", "吃了，好多了。"],
+      "answer": 3,
+      "explanation": "The reply says you took the medicine and feel much better, which answers the question directly; the others do not answer it."
+    },
+    {
+      "id": "quiz-l14-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v032"],
+      "kind": "response",
+      "prompt": "Your friend asks if you are free tomorrow. Which reply says you have time and suggests going together?",
+      "prompt_zh": "你明天有空儿吗？",
+      "choice_lang": "zh",
+      "choices": ["有空儿，一起去吧。", "我感冒了。", "我去跑步。", "这么快呀！"],
+      "answer": 0,
+      "explanation": "Having time is stated directly, and the suggestion to go together answers the friend's question naturally."
+    },
+    {
+      "id": "quiz-l14-mc-31",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v024"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 快 mean in this sentence?",
+      "prompt_zh": "他跑得很快。",
+      "choice_lang": "en",
+      "choices": ["fast, quick", "happy", "tired", "far"],
+      "answer": 0,
+      "explanation": "The word means fast or quick, so the sentence says he runs very fast."
+    },
+    {
+      "id": "quiz-l14-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v003", "dc2-ec1-l14-v002"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'Winter is especially cold in Beijing'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["北京冬天特别冷。", "北京冬天冷特别。", "特别北京冬天冷。", "北京特别冷冬天。"],
+      "answer": 0,
+      "explanation": "The adverb goes before the adjective, so the phrase for especially cold must place it right before 冷; the other orders put it in the wrong place."
+    },
+    {
+      "id": "quiz-l14-mc-33",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v010", "dc2-ec1-l08-v038"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Did you go to the shopping mall yesterday?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你昨天去商场了吗？", "你商场昨天去了吗？", "你去商场昨天吗？", "昨天你商场去了吗？"],
+      "answer": 0,
+      "explanation": "The time word comes before the verb, the object follows the verb, and the ending 了吗 asks whether the trip happened."
+    },
+    {
+      "id": "quiz-l14-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 就 mean in this sentence?",
+      "prompt_zh": "他一下课就去商场。",
+      "choice_lang": "en",
+      "choices": ["right after, as soon as", "only", "also", "very"],
+      "answer": 0,
+      "explanation": "Here 就 means as soon as, showing that he goes right after class ends."
+    },
+    {
+      "id": "quiz-l14-mc-35",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v033"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 空儿 mean in this sentence?",
+      "prompt_zh": "我有空儿就看书。",
+      "choice_lang": "en",
+      "choices": ["unoccupied time", "empty room", "a small hole", "a kind of drink"],
+      "answer": 0,
+      "explanation": "The word means free or unoccupied time, so 有空儿 means having time to spare."
+    },
+    {
+      "id": "quiz-l14-mc-36",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v015"],
+      "kind": "riddle",
+      "prompt": "I am filled with soft down to keep you warm in the coldest winter. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["水果", "羽绒服", "医院", "药"],
+      "answer": 1,
+      "explanation": "A down jacket is filled with soft down to keep you warm; the other choices are fruit, a hospital and medicine."
+    },
+    {
+      "id": "quiz-l14-mc-37",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l14-v004", "dc2-ec1-l14-v035", "dc2-ec1-l14-v017"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these describe how the weather feels. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["冷", "暖和", "凉快", "医院"],
+      "answer": 3,
+      "explanation": "Cold, warm and cool all describe temperature, while a hospital is a place, not a temperature word."
+    },
+    {
+      "id": "quiz-l14-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v017", "dc2-ec1-l14-v029"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I have not gone to the hospital yet'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我还没去医院。", "我没还去医院。", "我去还没医院。", "我还去没医院。"],
+      "answer": 0,
+      "explanation": "The phrase for not yet puts 还 before 没 and both before the verb; the other orders put 还 or 没 in the wrong place."
+    },
+    {
+      "id": "quiz-l14-mc-39",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v014", "dc2-ec1-l14-v018"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我买了一件毛衣。", "他们今天很忙。", "今天很很冷。", "我去医院看病。"],
+      "answer": 2,
+      "explanation": "Repeating the adverb 很 is an error; the other three sentences are natural Chinese."
+    },
+    {
+      "id": "quiz-l14-mc-40",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v007", "dc2-ec1-l14-v014"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'My sweater is very thick'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我的毛衣很厚。", "我的毛衣厚很。", "我很的毛衣厚。", "我的很毛衣厚。"],
+      "answer": 0,
+      "explanation": "An adjective predicate needs the adverb before it, and 的 links the possessor to the noun; the other orders are wrong."
+    },
+    {
+      "id": "quiz-l14-mc-41",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v015", "dc2-ec1-l14-v031"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I bought a new down jacket, but it is not cheap'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我买了一件新羽绒服，但是不便宜。", "我买了一件新羽绒服，但是很便宜。", "我一件新羽绒服买了，但是不便宜。", "我买了一件羽绒服新，但是不便宜。"],
+      "answer": 0,
+      "explanation": "The first choice keeps the order of verb, measure word and noun and says it is not cheap; the second reverses the meaning and the others misplace words."
+    },
+    {
+      "id": "quiz-l14-mc-42",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v009", "dc2-ec1-l14-v010"],
+      "kind": "measure_word",
+      "prompt": "Which sentence means 'I went to the shopping mall twice'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我去了两趟商场。", "我去了两件商场。", "我去了两台商场。", "我去了两本商场。"],
+      "answer": 0,
+      "explanation": "The measure word for trips counts round trips, so it gives the meaning of twice; the other measure words do not count trips."
+    },
+    {
+      "id": "quiz-l14-mc-43",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v023", "dc2-ec1-l14-v028"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'The weather is so nice'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["天气这么好。", "这么天气好。", "天气好这么。", "天气很这么好。"],
+      "answer": 0,
+      "explanation": "这么 goes directly before the adjective, and the subject 天气 comes first; the other orders are wrong."
+    },
+    {
+      "id": "quiz-l14-mc-44",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l14-v014", "dc2-ec1-l14-v015"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which of these sentences has a grammar error?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["他们一起去医院。", "我想买一件羽绒服。", "我买三件了毛衣。", "今天天气很暖和。"],
+      "answer": 2,
+      "explanation": "The particle 了 must follow the verb 买, so the correct form is 我买了三件毛衣; putting 了 after the number is wrong."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l14-fb-01",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l14-v001",
       "sentence": "北京___冬天冷不冷？",
       "answer": "今年",
@@ -236,6 +545,7 @@
     },
     {
       "id": "quiz-l14-fb-02",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l14-v002",
       "sentence": "泰国的___冷不冷？",
       "answer": "冬天",
@@ -245,6 +555,7 @@
     },
     {
       "id": "quiz-l14-fb-03",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l14-v018",
       "sentence": "你去医院___了吗？",
       "answer": "看病",
@@ -254,6 +565,7 @@
     },
     {
       "id": "quiz-l14-fb-04",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l14-v030",
       "sentence": "天气这么冷，你还每天___步吗？",
       "answer": "跑",
@@ -263,6 +575,7 @@
     },
     {
       "id": "quiz-l14-fb-05",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l14-v017",
       "sentence": "我想去___看病。",
       "answer": "医院",
@@ -272,6 +585,7 @@
     },
     {
       "id": "quiz-l14-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l14-v004",
       "sentence": "北京今年冬天很___。",
       "answer": "冷",
@@ -281,11 +595,252 @@
     },
     {
       "id": "quiz-l14-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l14-v026",
       "sentence": "我想吃一个___。",
       "answer": "水果",
       "distractors": ["穿", "趟", "跑"],
       "translation": "I want to eat a piece of fruit.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-08",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v006",
+      "sentence": "天气冷，你要___厚衣服。",
+      "answer": "穿",
+      "distractors": ["药", "医院", "水果"],
+      "translation": "It is cold, so you should wear a thick coat.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-09",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l14-v013",
+      "sentence": "我昨天买了一___毛衣。",
+      "answer": "件",
+      "distractors": ["台", "本", "趟"],
+      "translation": "I bought a sweater yesterday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-10",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v027",
+      "sentence": "他___了，今天没来。",
+      "answer": "生病",
+      "distractors": ["毛衣", "商场", "羽绒服"],
+      "translation": "He fell ill and did not come today.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-11",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v032",
+      "sentence": "明天你___吗？",
+      "answer": "有空儿",
+      "distractors": ["药", "毛衣", "商场"],
+      "translation": "Are you free tomorrow?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-12",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v019",
+      "sentence": "他吃了药，___好了。",
+      "answer": "就",
+      "distractors": ["的", "空儿", "毛衣"],
+      "translation": "After he took the medicine, he got better right away.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-13",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v024",
+      "sentence": "他跑得很___。",
+      "answer": "快",
+      "distractors": ["厚", "冷", "生病"],
+      "translation": "He runs very fast.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-14",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v028",
+      "sentence": "今天的___很冷。",
+      "answer": "天气",
+      "distractors": ["水果", "药", "医院"],
+      "translation": "The weather is very cold today.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-15",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v035",
+      "sentence": "冬天的房间里很___。",
+      "answer": "暖和",
+      "distractors": ["水果", "药", "空儿"],
+      "translation": "The room is very warm in winter.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-16",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v007",
+      "sentence": "这件毛衣很___。",
+      "answer": "厚",
+      "distractors": ["快", "药", "水果"],
+      "translation": "This sweater is very thick.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-17",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v012",
+      "sentence": "今天___冷！",
+      "answer": "真",
+      "distractors": ["水果", "药", "空儿"],
+      "translation": "It is really cold today!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-18",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v003",
+      "sentence": "我___喜欢跑步。",
+      "answer": "特别",
+      "distractors": ["生病", "毛衣", "空儿"],
+      "translation": "I especially like running.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-19",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v025",
+      "sentence": "天气这么冷___！",
+      "answer": "呀",
+      "distractors": ["药", "空儿", "毛衣"],
+      "translation": "It is so cold!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-20",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v034",
+      "sentence": "你真___！",
+      "answer": "行",
+      "distractors": ["药", "毛衣", "空儿"],
+      "translation": "You are really capable!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-21",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l14-v029",
+      "sentence": "他___没来。",
+      "answer": "还",
+      "distractors": ["很", "特别", "的"],
+      "translation": "He has not come yet.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-22",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v031",
+      "sentence": "天气很冷，___我还想去跑步。",
+      "answer": "但是",
+      "distractors": ["冬天", "医院", "水果"],
+      "translation": "It is cold, but I still want to go running.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-23",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v033",
+      "sentence": "我今天没有___，不去跑步。",
+      "answer": "空儿",
+      "distractors": ["毛衣", "水果", "医院"],
+      "translation": "I have no free time today, so I am not going running.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-24",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v010",
+      "sentence": "我们去___买衣服吧。",
+      "answer": "商场",
+      "distractors": ["医院", "毛衣", "药"],
+      "translation": "Let's go to the shopping mall to buy clothes.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-25",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v005",
+      "sentence": "他昨天___了，今天好多了。",
+      "answer": "感冒",
+      "distractors": ["药", "毛衣", "商场"],
+      "translation": "He caught a cold yesterday, and today he is much better.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-26",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v015",
+      "sentence": "很冷的时候，我常穿___。",
+      "answer": "羽绒服",
+      "distractors": ["水果", "医院", "药"],
+      "translation": "When it is very cold, I often wear a down jacket.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-27",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v021",
+      "sentence": "这是一件___衣服。",
+      "answer": "新",
+      "distractors": ["药", "水果", "医院"],
+      "translation": "This is a new piece of clothing.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-28",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l14-v009",
+      "sentence": "我昨天去了一___商场。",
+      "answer": "趟",
+      "distractors": ["件", "台", "本"],
+      "translation": "I went to the shopping mall once yesterday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-29",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l14-v011",
+      "sentence": "商场___的衣服很多。",
+      "answer": "里",
+      "distractors": ["药", "毛衣", "水果"],
+      "translation": "There are many clothes inside the shopping mall.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-30",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l14-v004",
+      "sentence": "今年的冬天很___，我穿了羽绒服。",
+      "answer": "冷",
+      "distractors": ["快", "新", "药"],
+      "translation": "This winter is cold, so I wore a down jacket.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l14-fb-31",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l14-v026",
+      "sentence": "我买了很多___，都很新鲜。",
+      "answer": "水果",
+      "distractors": ["穿", "药", "趟"],
+      "translation": "I bought a lot of fruit, and it is all very fresh.",
       "source_sentence_id": null
     }
   ]

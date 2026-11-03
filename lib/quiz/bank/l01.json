@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l01-mc-01",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l01-v013", "dc2-ec1-l01-v002"],
       "kind": "context",
       "prompt": "You want to say hello to a whole group of students at once. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l01-mc-02",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l01-v005"],
       "kind": "meaning_in_context",
       "prompt": "In this greeting, what does the word 您 mean?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l01-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l01-v002", "dc2-ec1-l01-v001"],
       "kind": "response",
       "prompt": "Someone greets you by saying this. What is the most natural reply?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l01-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l01-v001", "dc2-ec1-l01-v002"],
       "kind": "grammar",
       "prompt": "Which word order is correct for the greeting meaning hello?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l01-mc-05",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l01-v012"],
       "kind": "context",
       "prompt": "You want to say the number eight in Chinese. Which word do you say?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l01-mc-06",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l01-v014"],
       "kind": "meaning_in_context",
       "prompt": "In this polite greeting to a teacher, what does 老师 mean?",
@@ -68,11 +74,156 @@
       "choices": ["teacher", "zero", "eight", "good"],
       "answer": 0,
       "explanation": "老师 is the word for teacher, and 您好 is the polite greeting used here."
+    },
+    {
+      "id": "quiz-l01-mc-07",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l01-v011", "dc2-ec1-l01-v002"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are numbers. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["五", "八", "好", "零"],
+      "answer": 2,
+      "explanation": "五, 八 and 零 are the numbers five, eight and zero. 好 means good, so it does not belong with them."
+    },
+    {
+      "id": "quiz-l01-mc-08",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l01-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "What does this single word mean?",
+      "prompt_zh": "零",
+      "choice_lang": "en",
+      "choices": ["zero", "eight", "one", "five"],
+      "answer": 0,
+      "explanation": "零 is the Chinese word for the number zero, the number that comes before one."
+    },
+    {
+      "id": "quiz-l01-mc-09",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l01-v014"],
+      "kind": "context",
+      "prompt": "The teacher walks in and is about to start the lesson. Which word does the teacher call out?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["下课！", "上课！", "零！", "八！"],
+      "answer": 1,
+      "explanation": "上课 means class begins, and teachers say it when the lesson starts. 下课 is said when class is over."
+    },
+    {
+      "id": "quiz-l01-mc-10",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l01-v001", "dc2-ec1-l01-v002"],
+      "kind": "meaning_in_context",
+      "prompt": "Who is being greeted in this sentence?",
+      "prompt_zh": "林娜，你好！",
+      "choice_lang": "en",
+      "choices": ["Linna", "Martin", "A'ming", "Li Yimin"],
+      "answer": 0,
+      "explanation": "The name before the comma, 林娜 (Linna), is the person being greeted with 你好."
+    },
+    {
+      "id": "quiz-l01-mc-11",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l01-v014"],
+      "kind": "translate",
+      "prompt": "How do you say 'Class begins!' in Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["下课！", "上课！", "你好！", "老师好！"],
+      "answer": 1,
+      "explanation": "上课 is the phrase used to announce the start of a lesson. 下课 means class is over, and the other two are greetings."
+    },
+    {
+      "id": "quiz-l01-mc-12",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l01-v005", "dc2-ec1-l01-v013"],
+      "kind": "context",
+      "prompt": "You want to politely greet one older visitor who has just walked in. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你们好！", "您好！", "下课！", "上课！"],
+      "answer": 1,
+      "explanation": "您好 is the polite greeting for one person. 你们好 is for a group, and the other two are classroom phrases."
+    },
+    {
+      "id": "quiz-l01-mc-13",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l01-v010", "dc2-ec1-l01-v009"],
+      "kind": "riddle",
+      "prompt": "I am the number between one and three. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["二", "八", "零", "五"],
+      "answer": 0,
+      "explanation": "The only number between one and three is two, and 二 is the Chinese word for two."
+    },
+    {
+      "id": "quiz-l01-mc-14",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l01-v001", "dc2-ec1-l01-v014"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are words for 'you'. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你", "您", "你们", "老师"],
+      "answer": 3,
+      "explanation": "你, 您 and 你们 all mean you (you, polite you, and you plural). 老师 means teacher, so it is the odd one out."
+    },
+    {
+      "id": "quiz-l01-mc-15",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l01-v008", "dc2-ec1-l01-v009"],
+      "kind": "riddle",
+      "prompt": "I am the number that comes right before one. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["零", "五", "八", "二"],
+      "answer": 0,
+      "explanation": "Counting down from one, the number just before it is zero, which is written 零."
+    },
+    {
+      "id": "quiz-l01-mc-16",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l01-v005", "dc2-ec1-l01-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "In this greeting, why is 您 used instead of 你?",
+      "prompt_zh": "您好，老师！",
+      "choice_lang": "en",
+      "choices": ["It is a polite word for one respected person", "It is a plural word for many people", "It means teacher", "It means zero"],
+      "answer": 0,
+      "explanation": "您 is the polite singular form of you, used to show respect for one person such as a teacher. 你 is the everyday form."
+    },
+    {
+      "id": "quiz-l01-mc-17",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l01-v013", "dc2-ec1-l01-v002"],
+      "kind": "translate",
+      "prompt": "How do you say 'Hello, everyone!' in Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你们好！", "您们好！", "好你们！", "你好们！"],
+      "answer": 0,
+      "explanation": "你们 is the plural you, so 你们好 greets everyone. 您们 is not a standard word, and 们 attaches to 你, not to 好."
+    },
+    {
+      "id": "quiz-l01-mc-18",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l01-v002", "dc2-ec1-l01-v001"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你好！", "您好！", "你们好！", "好你们！"],
+      "answer": 3,
+      "explanation": "你好, 您好 and 你们好 are standard greetings with the person first. 好你们 reverses the word order and is not correct Chinese."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l01-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l01-v002",
       "sentence": "你___！",
       "answer": "好",
@@ -82,6 +233,7 @@
     },
     {
       "id": "quiz-l01-fb-02",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l01-v005",
       "sentence": "___好！",
       "answer": "您",
@@ -91,6 +243,7 @@
     },
     {
       "id": "quiz-l01-fb-03",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l01-v013",
       "sentence": "___好！",
       "answer": "你们",
@@ -100,6 +253,7 @@
     },
     {
       "id": "quiz-l01-fb-04",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l01-v014",
       "sentence": "您好，___！",
       "answer": "老师",
@@ -109,6 +263,7 @@
     },
     {
       "id": "quiz-l01-fb-05",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l01-v001",
       "sentence": "___好，林娜！",
       "answer": "你",
@@ -118,11 +273,52 @@
     },
     {
       "id": "quiz-l01-fb-06",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l01-v008",
       "sentence": "___、一、二。",
       "answer": "零",
       "distractors": ["五", "八", "一"],
       "translation": "Zero, one, two.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-07",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l01-v002",
+      "sentence": "您___！",
+      "answer": "好",
+      "distractors": ["一", "二", "五"],
+      "translation": "Hello (polite)!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-08",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l01-v001",
+      "sentence": "___们好！",
+      "answer": "你",
+      "distractors": ["林娜", "马丁", "阿明"],
+      "translation": "Hello, everyone!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-09",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l01-v010",
+      "sentence": "零、一、___。",
+      "answer": "二",
+      "distractors": ["五", "八", "您"],
+      "translation": "Zero, one, two.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l01-fb-10",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l01-v005",
+      "sentence": "老师，___好！",
+      "answer": "您",
+      "distractors": ["一", "五", "零"],
+      "translation": "Hello, teacher (polite)!",
       "source_sentence_id": null
     }
   ]

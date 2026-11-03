@@ -18,12 +18,12 @@ function speech() {
 function listen(id: string, hanzi: string): ChoiceQuestion {
   return {
     kind: "choice", id, lessonNumber: 1, prompt: "Which word do you hear?", promptZh: null, promptPinyin: null,
-    audio: hanzi, choiceLang: "zh", choices: [hanzi, "猫", "狗", "鱼"], answer: 0, explanation: null,
+    audio: hanzi, tag: "Listen", difficulty: 2, choiceLang: "zh", choices: [hanzi, "猫", "狗", "鱼"], answer: 0, explanation: null,
     words: [{ id: `word-${id}`, hanzi, pinyin: "x", meaning: "x", lessonNumber: 1 }],
   };
 }
 const deck: QuizDeck = { questions: [listen("a", "你好"), listen("b", "谢谢")], reserve: [] };
-const config: QuizConfig = { mode: "listen", chapters: [1], length: 10, lives: 5, seed: "test" };
+const config: QuizConfig = { mode: "listen", difficulty: "medium", chapters: [1], length: 10, lives: 5, seed: "test" };
 
 let now = 0;
 beforeEach(async () => {

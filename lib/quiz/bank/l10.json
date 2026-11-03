@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l10-mc-01",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v017"],
       "kind": "context",
       "prompt": "You want to ask a friend whether he is busy this Sunday. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l10-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v019"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 出发 mean?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l10-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v021"],
       "kind": "response",
       "prompt": "Someone asks whether everyone is tired. What is the most natural reply?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l10-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v024"],
       "kind": "response",
       "prompt": "Your friend suggests a short rest. How do you agree?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l10-mc-05",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v009"],
       "kind": "grammar",
       "prompt": "Which sentence has the correct word order?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l10-mc-06",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l10-v003"],
       "kind": "grammar",
       "prompt": "Which sentence correctly says that there are many trees and flowers there?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l10-mc-07",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v020"],
       "kind": "meaning_in_context",
       "prompt": "What does 找 mean in this sentence?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l10-mc-08",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v029"],
       "kind": "meaning_in_context",
       "prompt": "What does 一点儿 mean in this sentence?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l10-mc-09",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v024", "dc2-ec1-l10-v022"],
       "kind": "context",
       "prompt": "Your friend has been climbing for hours and looks exhausted. What do you suggest?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l10-mc-10",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l10-v018"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I hear that Xishan is very beautiful'?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l10-mc-11",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v032"],
       "kind": "context",
       "prompt": "You feel very hungry and want to say so. What do you say?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l10-mc-12",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v034"],
       "kind": "context",
       "prompt": "You think a book costs too much and want to say it is expensive. What do you say?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l10-mc-13",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v028"],
       "kind": "meaning_in_context",
       "prompt": "What does 喝 mean in this sentence?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l10-mc-14",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l10-v025"],
       "kind": "grammar",
       "prompt": "Which sentence correctly asks someone to take a look?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l10-mc-15",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v014"],
       "kind": "response",
       "prompt": "Someone asks where your group will go climbing. How do you answer?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l10-mc-16",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l10-v010"],
       "kind": "response",
       "prompt": "Someone asks what you think of Xishan. What is a natural reply?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l10-mc-17",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l10-v012"],
       "kind": "meaning_in_context",
       "prompt": "What does 新鲜 mean in this sentence?",
@@ -189,11 +206,324 @@
       "choices": ["cold", "fresh", "famous", "cheap"],
       "answer": 1,
       "explanation": "新鲜 means fresh, so the sentence says the air is very fresh."
+    },
+    {
+      "id": "quiz-l10-mc-18",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v005"],
+      "kind": "riddle",
+      "prompt": "I flow down from mountains and fill rivers, lakes and seas. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["树", "水", "山", "花"],
+      "answer": 1,
+      "explanation": "水 means water. It flows in rivers and fills lakes and seas, so it is the thing the riddle describes."
+    },
+    {
+      "id": "quiz-l10-mc-19",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v004", "dc2-ec1-l10-v032", "dc2-ec1-l10-v005", "dc2-ec1-l10-v006"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["山", "饿", "水", "树"],
+      "answer": 1,
+      "explanation": "山, 水 and 树 are all parts of nature you see on a hike. 饿 means hungry, which is a feeling, not part of the landscape."
+    },
+    {
+      "id": "quiz-l10-mc-20",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v002"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 公园 mean in this sentence?",
+      "prompt_zh": "我们去公园看花。",
+      "choice_lang": "en",
+      "choices": ["bank", "park", "teahouse", "airport"],
+      "answer": 1,
+      "explanation": "公园 means park, a green public place. So 去公园看花 means going to the park to see flowers."
+    },
+    {
+      "id": "quiz-l10-mc-21",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v033"],
+      "kind": "response",
+      "prompt": "Someone asks if you are thirsty. What is a natural reply?",
+      "prompt_zh": "你渴不渴？",
+      "choice_lang": "zh",
+      "choices": ["我很渴。", "不客气。", "明天见！", "我是中国人。"],
+      "answer": 0,
+      "explanation": "我很渴 answers 渴不渴 directly by saying you are thirsty. The other replies do not respond to the question."
+    },
+    {
+      "id": "quiz-l10-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v007", "dc2-ec1-l10-v010"],
+      "kind": "translate",
+      "prompt": "How do I say: 'The flowers are beautiful'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["花很漂亮。", "花很便宜。", "花很饿。", "花很冷。"],
+      "answer": 0,
+      "explanation": "花很漂亮 uses 很 with 漂亮 to call the flowers beautiful. The others describe price, hunger or temperature."
+    },
+    {
+      "id": "quiz-l10-mc-23",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v027", "dc2-ec1-l10-v026"],
+      "kind": "context",
+      "prompt": "You want to tell your friend that the teahouse is small. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["茶馆很小。", "茶馆很渴。", "茶馆很饿。", "茶馆很累。"],
+      "answer": 0,
+      "explanation": "小 means small, so 茶馆很小 says the teahouse is small. The other adjectives describe people, not a place."
+    },
+    {
+      "id": "quiz-l10-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v020"],
+      "kind": "meaning_in_context",
+      "prompt": "Which meaning fits 找 in this sentence?",
+      "prompt_zh": "我在找我的书。",
+      "choice_lang": "en",
+      "choices": ["to look for", "to read", "to buy", "to wash"],
+      "answer": 0,
+      "explanation": "找 means to look for or try to find, so 我在找我的书 means I am looking for my book."
+    },
+    {
+      "id": "quiz-l10-mc-25",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 花 mean in this sentence?",
+      "prompt_zh": "那里的花很漂亮。",
+      "choice_lang": "en",
+      "choices": ["flower", "tree", "water", "mountain"],
+      "answer": 0,
+      "explanation": "花 means flower or blossom. The sentence says the flowers there are very beautiful."
+    },
+    {
+      "id": "quiz-l10-mc-26",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l10-v028", "dc2-ec1-l10-v005"],
+      "kind": "response",
+      "prompt": "Your friend asks whether you want water or tea. How do you choose water?",
+      "prompt_zh": "你喝水还是喝茶？",
+      "choice_lang": "zh",
+      "choices": ["我喝水。", "明天见！", "我是中国人。", "不客气。"],
+      "answer": 0,
+      "explanation": "我喝水 picks water from the two options in the question. The other replies do not answer it."
+    },
+    {
+      "id": "quiz-l10-mc-27",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v011", "dc2-ec1-l10-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 空气 mean in this sentence?",
+      "prompt_zh": "那里的空气非常新鲜。",
+      "choice_lang": "en",
+      "choices": ["water", "tree", "air", "mountain"],
+      "answer": 2,
+      "explanation": "空气 means air. The sentence says the air there is very fresh."
+    },
+    {
+      "id": "quiz-l10-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v029", "dc2-ec1-l10-v005"],
+      "kind": "measure_word",
+      "prompt": "Which phrase correctly means 'a little water'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一个水", "一点儿水", "一本水", "一张水"],
+      "answer": 1,
+      "explanation": "一点儿 is a quantity phrase that goes before 水 to mean a little water. 个, 本 and 张 are measure words for other kinds of things, not water."
+    },
+    {
+      "id": "quiz-l10-mc-29",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v022", "dc2-ec1-l10-v009"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I am very tired'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我累非常。", "我非常累。", "非常我累。", "我非常很累。"],
+      "answer": 1,
+      "explanation": "非常 goes before the adjective 累, as in 我非常累. Putting 非常 after 累 or before the subject is wrong, and 非常很 doubles the adverb."
+    },
+    {
+      "id": "quiz-l10-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v022", "dc2-ec1-l10-v032", "dc2-ec1-l10-v033", "dc2-ec1-l10-v034"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these describe how a person feels. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["累", "饿", "渴", "贵"],
+      "answer": 3,
+      "explanation": "累, 饿 and 渴 describe how a person feels: tired, hungry and thirsty. 贵 describes a price, so it does not belong."
+    },
+    {
+      "id": "quiz-l10-mc-31",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v013"],
+      "kind": "response",
+      "prompt": "Someone asks how much this tea costs. What is the natural reply?",
+      "prompt_zh": "这个茶多少钱？",
+      "choice_lang": "zh",
+      "choices": ["五块。", "很热。", "明天见！", "我很渴。"],
+      "answer": 0,
+      "explanation": "五块 gives a price in yuan, which answers 多少钱. The other replies do not give any price."
+    },
+    {
+      "id": "quiz-l10-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v006", "dc2-ec1-l10-v002"],
+      "kind": "riddle",
+      "prompt": "I am tall and green, with many leaves, and I give shade in the park. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["树", "花", "水", "城市"],
+      "answer": 0,
+      "explanation": "树 means tree. Trees are tall, have leaves and give shade. The other choices are not tall plants with leaves that give shade."
+    },
+    {
+      "id": "quiz-l10-mc-33",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v022"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I am not tired'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我不累。", "我不饿。", "我不渴。", "我不忙。"],
+      "answer": 0,
+      "explanation": "我不累 means I am not tired. The other choices say you are not hungry, not thirsty or not busy, which are different meanings."
+    },
+    {
+      "id": "quiz-l10-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v001", "dc2-ec1-l10-v013"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 城市 mean in this sentence?",
+      "prompt_zh": "这个城市有很多人。",
+      "choice_lang": "en",
+      "choices": ["park", "city", "mountain", "teahouse"],
+      "answer": 1,
+      "explanation": "城市 means city. The sentence says this city has many people."
+    },
+    {
+      "id": "quiz-l10-mc-35",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v027", "dc2-ec1-l10-v029", "dc2-ec1-l10-v028"],
+      "kind": "context",
+      "prompt": "Your friend is tired. You see a teahouse ahead and want to suggest stopping there for tea. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我们去那儿喝一点儿茶，好不好？", "我们去那儿爬山，好不好？", "我们去那儿买一本书，好不好？", "我们去那儿呼吸，好不好？"],
+      "answer": 0,
+      "explanation": "喝一点儿茶 fits a teahouse and a tired friend who wants a drink and a rest. The other suggestions do not fit a teahouse."
+    },
+    {
+      "id": "quiz-l10-mc-36",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v023", "dc2-ec1-l10-v022"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 觉得 mean in this sentence?",
+      "prompt_zh": "我觉得很累。",
+      "choice_lang": "en",
+      "choices": ["to think or feel", "to set off", "to drink", "to be busy"],
+      "answer": 0,
+      "explanation": "觉得 means to think or feel. So 我觉得很累 says I feel tired."
+    },
+    {
+      "id": "quiz-l10-mc-37",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v020", "dc2-ec1-l10-v025"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I will try to find it for you'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我帮你找一下。", "我帮你一下找。", "我找一下帮你。", "一下我帮你找。"],
+      "answer": 0,
+      "explanation": "一下 comes after the verb 找 to mean one try, and 帮你 comes before the verb. So 我帮你找一下 is the correct order."
+    },
+    {
+      "id": "quiz-l10-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v023", "dc2-ec1-l10-v022"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I think I am tired'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我觉得很累。", "我很觉得累。", "我觉很得累。", "累我觉得很。"],
+      "answer": 0,
+      "explanation": "觉得 is a verb that stays together and takes the thought as its object, so 我觉得很累 is correct. The other orders split the word or misplace it."
+    },
+    {
+      "id": "quiz-l10-mc-39",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v015", "dc2-ec1-l10-v012", "dc2-ec1-l10-v011"],
+      "kind": "context",
+      "prompt": "What is the correct way to say 'breathe fresh air'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["呼吸新鲜空气。", "喝新鲜空气。", "找新鲜空气。", "出发新鲜空气。"],
+      "answer": 0,
+      "explanation": "呼吸 is the verb for breathing, and 呼吸新鲜空气 means breathe fresh air. The other verbs do not mean breathe."
+    },
+    {
+      "id": "quiz-l10-mc-40",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v009", "dc2-ec1-l10-v022"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我非常累。", "我很累。", "我非常很累。", "我们都很累。"],
+      "answer": 2,
+      "explanation": "非常 and 很 both mean very, so using both in 非常很累 is an error. Use one of them, such as 我非常累 or 我很累."
+    },
+    {
+      "id": "quiz-l10-mc-41",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v017"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'I am also busy'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我也很忙。", "我很也忙。", "也我很忙。", "我很忙也。"],
+      "answer": 0,
+      "explanation": "也 goes before the adjective it modifies, so 我也很忙 says I am busy too. The other orders put 也 in the wrong place."
+    },
+    {
+      "id": "quiz-l10-mc-42",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l10-v014"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Let's go climbing on the mountain this Sunday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这个星期天我们去爬山。", "这个星期天我们去爬楼。", "这个星期天我们去公园。", "这个星期天我们去茶馆。"],
+      "answer": 0,
+      "explanation": "爬山 means to climb a mountain. 爬楼 means to climb stairs, and the other two choices name places rather than the activity."
+    },
+    {
+      "id": "quiz-l10-mc-43",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l10-v028", "dc2-ec1-l10-v024"],
+      "kind": "response",
+      "prompt": "Your friend says they are very thirsty. What do you suggest?",
+      "prompt_zh": "我很渴。",
+      "choice_lang": "zh",
+      "choices": ["我们去喝一点儿水吧。", "我们去爬山吧。", "我们明天见吧。", "我们去买一本书吧。"],
+      "answer": 0,
+      "explanation": "喝一点儿水吧 responds to thirst with a practical suggestion. The other choices do not address being thirsty."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l10-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v024",
       "sentence": "我也觉得很累，我们___一下吧。",
       "answer": "休息",
@@ -203,6 +533,7 @@
     },
     {
       "id": "quiz-l10-fb-02",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l10-v025",
       "sentence": "我们休息___吧。",
       "answer": "一下",
@@ -212,6 +543,7 @@
     },
     {
       "id": "quiz-l10-fb-03",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v029",
       "sentence": "前边有一个小茶馆，我们去那儿喝___茶，好不好？",
       "answer": "一点儿",
@@ -221,6 +553,7 @@
     },
     {
       "id": "quiz-l10-fb-04",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v019",
       "sentence": "太好了。我们早上八点___。",
       "answer": "出发",
@@ -230,6 +563,7 @@
     },
     {
       "id": "quiz-l10-fb-05",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l10-v018",
       "sentence": "___西山非常漂亮，我也想跟你们一起去。",
       "answer": "听说",
@@ -239,6 +573,7 @@
     },
     {
       "id": "quiz-l10-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v014",
       "sentence": "星期天我们去___，你去不去？",
       "answer": "爬山",
@@ -248,6 +583,7 @@
     },
     {
       "id": "quiz-l10-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v020",
       "sentence": "我七点半去___你。",
       "answer": "找",
@@ -257,6 +593,7 @@
     },
     {
       "id": "quiz-l10-fb-08",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v017",
       "sentence": "我不___。",
       "answer": "忙",
@@ -266,6 +603,7 @@
     },
     {
       "id": "quiz-l10-fb-09",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l10-v023",
       "sentence": "我也___很累，我们休息一下吧。",
       "answer": "觉得",
@@ -275,6 +613,7 @@
     },
     {
       "id": "quiz-l10-fb-10",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v028",
       "sentence": "我很渴，我想___水。",
       "answer": "喝",
@@ -284,6 +623,7 @@
     },
     {
       "id": "quiz-l10-fb-11",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v005",
       "sentence": "我们喝一点儿___。",
       "answer": "水",
@@ -293,6 +633,7 @@
     },
     {
       "id": "quiz-l10-fb-12",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v001",
       "sentence": "这个___西边有一个公园。",
       "answer": "城市",
@@ -302,6 +643,7 @@
     },
     {
       "id": "quiz-l10-fb-13",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l10-v004",
       "sentence": "每天都有很多人去那里爬___，看风景。",
       "answer": "山",
@@ -311,6 +653,7 @@
     },
     {
       "id": "quiz-l10-fb-14",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v002",
       "sentence": "我们去___看风景。",
       "answer": "公园",
@@ -320,6 +663,7 @@
     },
     {
       "id": "quiz-l10-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v006",
       "sentence": "那里有山，有水，有___，有花。",
       "answer": "树",
@@ -329,6 +673,7 @@
     },
     {
       "id": "quiz-l10-fb-16",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v007",
       "sentence": "这个___很漂亮。",
       "answer": "花",
@@ -338,6 +683,7 @@
     },
     {
       "id": "quiz-l10-fb-17",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v012",
       "sentence": "空气非常___。",
       "answer": "新鲜",
@@ -347,6 +693,7 @@
     },
     {
       "id": "quiz-l10-fb-18",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v003",
       "sentence": "___有很多人爬山。",
       "answer": "那里",
@@ -356,6 +703,7 @@
     },
     {
       "id": "quiz-l10-fb-19",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v021",
       "sentence": "___都很累，我们休息一下吧。",
       "answer": "大家",
@@ -365,6 +713,7 @@
     },
     {
       "id": "quiz-l10-fb-20",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v031",
       "sentence": "今天很___，我们喝水吧。",
       "answer": "热",
@@ -374,6 +723,7 @@
     },
     {
       "id": "quiz-l10-fb-21",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v030",
       "sentence": "这个茶很___，我不喝。",
       "answer": "冷",
@@ -383,6 +733,7 @@
     },
     {
       "id": "quiz-l10-fb-22",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l10-v035",
       "sentence": "这本书很___，我买两本。",
       "answer": "便宜",
@@ -392,6 +743,7 @@
     },
     {
       "id": "quiz-l10-fb-23",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l10-v032",
       "sentence": "我很___，我们去吃饭吧。",
       "answer": "饿",
@@ -401,11 +753,152 @@
     },
     {
       "id": "quiz-l10-fb-24",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l10-v034",
       "sentence": "这本书很___，我不买。",
       "answer": "贵",
       "distractors": ["热", "饿", "渴"],
       "translation": "This book is expensive, so I won't buy it.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-25",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v026",
+      "sentence": "那个茶馆很___。",
+      "answer": "小",
+      "distractors": ["饿", "渴", "累"],
+      "translation": "That teahouse is small.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-26",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v033",
+      "sentence": "我___了，我们去喝水吧。",
+      "answer": "渴",
+      "distractors": ["便宜", "树", "书"],
+      "translation": "I am thirsty, so let's go and drink some water.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l10-v013",
+      "sentence": "这个城市有很___人。",
+      "answer": "多",
+      "distractors": ["饿", "渴", "便宜"],
+      "translation": "This city has a lot of people.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l10-v008",
+      "sentence": "那里的___非常漂亮。",
+      "answer": "风景",
+      "distractors": ["便宜", "饿", "渴"],
+      "translation": "The scenery there is very beautiful.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-29",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l10-v027",
+      "sentence": "我们去___喝一点儿茶吧。",
+      "answer": "茶馆",
+      "distractors": ["空气", "风景", "树"],
+      "translation": "Let's go to a teahouse and have a little tea.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-30",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v002",
+      "sentence": "我们去___看花，你去不去？",
+      "answer": "公园",
+      "distractors": ["饿", "冷", "累"],
+      "translation": "Let's go to the park to see the flowers. Are you going or not?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-31",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v031",
+      "sentence": "今天很___，我们吃西瓜吧。",
+      "answer": "热",
+      "distractors": ["便宜", "公园", "树"],
+      "translation": "It's very hot today, so let's eat some watermelon.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-32",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v022",
+      "sentence": "我们都___了，休息一下吧。",
+      "answer": "累",
+      "distractors": ["公园", "树", "便宜"],
+      "translation": "We are all tired, so let's rest for a while.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-33",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v011",
+      "sentence": "那里的___非常新鲜。",
+      "answer": "空气",
+      "distractors": ["饿", "渴", "累"],
+      "translation": "The air there is very fresh.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-34",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l10-v015",
+      "sentence": "我们在山上___新鲜空气。",
+      "answer": "呼吸",
+      "distractors": ["出发", "听说", "觉得"],
+      "translation": "We breathe fresh air on the mountain.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-35",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l10-v019",
+      "sentence": "你们几点___？",
+      "answer": "出发",
+      "distractors": ["听说", "呼吸", "觉得"],
+      "translation": "What time are you setting off?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-36",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l10-v010",
+      "sentence": "那个城市的风景很___。",
+      "answer": "漂亮",
+      "distractors": ["饿", "渴", "累"],
+      "translation": "The scenery of that city is very beautiful.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-37",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l10-v017",
+      "sentence": "我这个星期天很___，没有时间。",
+      "answer": "忙",
+      "distractors": ["公园", "树", "便宜"],
+      "translation": "I am very busy this Sunday and have no time.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l10-fb-38",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l10-v001",
+      "sentence": "这个___很大，人很多。",
+      "answer": "城市",
+      "distractors": ["饿", "渴", "累"],
+      "translation": "This city is big and has many people.",
       "source_sentence_id": null
     }
   ]

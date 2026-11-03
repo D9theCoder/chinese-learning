@@ -7,6 +7,8 @@ import { join, resolve } from "node:path";
 // material the learner has not met in the mounted textbook.
 
 export const bankDirectory = "lib/quiz/bank";
+export const quizKinds = ["context", "meaning_in_context", "response", "measure_word", "grammar", "odd_one_out", "spot_the_mistake", "riddle", "translate"];
+export const difficulties = [1, 2, 3];
 const han = /\p{Script=Han}/gu;
 const toneMarked = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/iu;
 const blank = "___";
@@ -75,12 +77,13 @@ export function validateChapter(bank, corpus, expectedLesson) {
   };
   if (!Array.isArray(bank.multiple_choice) || bank.multiple_choice.length === 0) fail("bank", "multiple_choice must be a non-empty array");
   if (!Array.isArray(bank.fill_blank) || bank.fill_blank.length === 0) fail("bank", "fill_blank must be a non-empty array");
-  const kinds = new Set(["context", "meaning_in_context", "response", "measure_word", "grammar"]);
+  const kinds = new Set(quizKinds);
   for (const item of bank.multiple_choice ?? []) {
     const id = item.id;
     checkId(id, "mc");
     checkText(id, item);
-    const keys = ["id", "vocab_ids", "kind", "prompt", "prompt_zh", "choice_lang", "choices", "answer", "explanation"];
+    const keys = ["id", "difficulty", "vocab_ids", "kind", "prompt", "prompt_zh", "choice_lang", "choices", "answer", "explanation"];
+    if (!difficulties.includes(item.difficulty)) fail(id, "difficulty must be 1, 2 or 3");
     for (const key of Object.keys(item)) if (!keys.includes(key)) fail(id, `unknown field ${key}`);
     if (!kinds.has(item.kind)) fail(id, `kind must be one of ${[...kinds].join(", ")}`);
     if (!Array.isArray(item.vocab_ids) || item.vocab_ids.length === 0) fail(id, "vocab_ids must be non-empty");
@@ -107,8 +110,9 @@ export function validateChapter(bank, corpus, expectedLesson) {
     const id = item.id;
     checkId(id, "fb");
     checkText(id, item);
-    const keys = ["id", "vocab_id", "sentence", "answer", "distractors", "translation", "source_sentence_id"];
+    const keys = ["id", "difficulty", "vocab_id", "sentence", "answer", "distractors", "translation", "source_sentence_id"];
     for (const key of Object.keys(item)) if (!keys.includes(key)) fail(id, `unknown field ${key}`);
+    if (!difficulties.includes(item.difficulty)) fail(id, "difficulty must be 1, 2 or 3");
     if (!ownWord(item.vocab_id)) fail(id, `vocab_id must be a chapter ${lesson} non-name word`);
     else if (!answerForms(vocabulary.get(item.vocab_id).hanzi).includes(item.answer)) fail(id, `answer ${item.answer} does not spell ${vocabulary.get(item.vocab_id).hanzi}`);
     if (typeof item.sentence !== "string" || item.sentence.split(blank).length !== 2) fail(id, "sentence needs exactly one ___ blank");

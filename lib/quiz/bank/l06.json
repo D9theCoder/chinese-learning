@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l06-mc-01",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v020"],
       "kind": "context",
       "prompt": "The clerk hands you your change and you want to thank them. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l06-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v021"],
       "kind": "response",
       "prompt": "Someone says thank you to you. What is the most natural reply?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l06-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v019"],
       "kind": "response",
       "prompt": "The clerk asks which kind you want. What is the most natural reply?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l06-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v009"],
       "kind": "response",
       "prompt": "You ask how much one of these costs. What does the clerk say?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l06-mc-05",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v024"],
       "kind": "meaning_in_context",
       "prompt": "What does 斤 mean in this sentence?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l06-mc-06",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v013"],
       "kind": "meaning_in_context",
       "prompt": "What does 一共 mean in this sentence?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l06-mc-07",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v026"],
       "kind": "meaning_in_context",
       "prompt": "What does 再 mean in this sentence?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l06-mc-08",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v014"],
       "kind": "meaning_in_context",
       "prompt": "What does 需要 mean in this sentence?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l06-mc-09",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v006"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 电脑 (computer)?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l06-mc-10",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v023"],
       "kind": "measure_word",
       "prompt": "Which measure word is used when bananas are sold by weight?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l06-mc-11",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l06-v001", "dc2-ec1-l06-v002"],
       "kind": "grammar",
       "prompt": "Which sentence correctly means 'I want to buy a computer'?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l06-mc-12",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l06-v019", "dc2-ec1-l06-v010"],
       "kind": "grammar",
       "prompt": "Which question correctly asks how much one piece of this costs?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l06-mc-13",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v017"],
       "kind": "response",
       "prompt": "The clerk asks what you want. What is the most natural reply?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l06-mc-14",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v023"],
       "kind": "response",
       "prompt": "You ask how much bananas cost per jin. What does the clerk say?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l06-mc-15",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l06-v013", "dc2-ec1-l06-v010"],
       "kind": "context",
       "prompt": "You want to ask the clerk for the total price of everything you chose. What do you say?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l06-mc-16",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l06-v025", "dc2-ec1-l06-v024"],
       "kind": "context",
       "prompt": "You want to buy three jin of apples. Which sentence says this?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l06-mc-17",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l06-v019"],
       "kind": "meaning_in_context",
       "prompt": "What does 这 mean in this sentence?",
@@ -189,11 +206,324 @@
       "choices": ["which", "this", "that", "how"],
       "answer": 1,
       "explanation": "这 means this, so 这种 means this kind."
+    },
+    {
+      "id": "quiz-l06-mc-18",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v025", "dc2-ec1-l06-v023", "dc2-ec1-l06-v036", "dc2-ec1-l06-v006"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["苹果", "香蕉", "西瓜", "电脑"],
+      "answer": 3,
+      "explanation": "Apple, banana and watermelon are all fruit, while 电脑 is a computer and does not belong with them."
+    },
+    {
+      "id": "quiz-l06-mc-19",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v034", "dc2-ec1-l06-v030", "dc2-ec1-l06-v031", "dc2-ec1-l06-v017"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are drinks. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["可乐", "咖啡", "牛奶", "面包"],
+      "answer": 3,
+      "explanation": "可乐, 咖啡 and 牛奶 are all drinks, while 面包 is bread, a food you eat rather than drink."
+    },
+    {
+      "id": "quiz-l06-mc-20",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v011", "dc2-ec1-l06-v007", "dc2-ec1-l06-v024", "dc2-ec1-l06-v025"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are measure words. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["台", "部", "斤", "苹果"],
+      "answer": 3,
+      "explanation": "台, 部 and 斤 are measure words that go before nouns, while 苹果 is a noun for the fruit apple."
+    },
+    {
+      "id": "quiz-l06-mc-21",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v006", "dc2-ec1-l06-v029", "dc2-ec1-l06-v003", "dc2-ec1-l06-v017"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are electronic devices. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["电脑", "手机", "电子词典", "面包"],
+      "answer": 3,
+      "explanation": "电脑, 手机 and 电子词典 are all electronic devices, while 面包 is bread, a food."
+    },
+    {
+      "id": "quiz-l06-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v023"],
+      "kind": "riddle",
+      "prompt": "I am long and curved, I am yellow, and you peel me before you eat me. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["香蕉", "西瓜", "草莓", "苹果"],
+      "answer": 0,
+      "explanation": "香蕉 is long, curved and yellow, and you peel it before eating. The other fruits here are round or red."
+    },
+    {
+      "id": "quiz-l06-mc-23",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v005"],
+      "kind": "riddle",
+      "prompt": "I hold thousands of words and tell you what each one means. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["词典", "牛奶", "啤酒", "毛"],
+      "answer": 0,
+      "explanation": "词典 is a dictionary, which explains what words mean. The other choices are two drinks and a unit of money."
+    },
+    {
+      "id": "quiz-l06-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v029"],
+      "kind": "riddle",
+      "prompt": "I help you keep in touch with friends and I fit in your pocket. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["手机", "面包", "西瓜", "咖啡"],
+      "answer": 0,
+      "explanation": "手机 is a cell phone: you use it to keep in touch, and it fits in a pocket. The others are food or drink."
+    },
+    {
+      "id": "quiz-l06-mc-25",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v009"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 块 mean in this sentence?",
+      "prompt_zh": "一块八一斤。",
+      "choice_lang": "en",
+      "choices": ["a bowl", "yuan, a unit of money", "to pay for", "a kind of fruit"],
+      "answer": 1,
+      "explanation": "In this sentence 块 is the spoken unit of money, so the phrase gives a price of 1.8 yuan per jin."
+    },
+    {
+      "id": "quiz-l06-mc-26",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 想 mean in this sentence?",
+      "prompt_zh": "我想买电脑。",
+      "choice_lang": "en",
+      "choices": ["to sell", "to borrow", "to want to, would like to", "to wash"],
+      "answer": 2,
+      "explanation": "想 here expresses wanting, so 我想买电脑 means I want to buy a computer."
+    },
+    {
+      "id": "quiz-l06-mc-27",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v012"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 千 mean in this number?",
+      "prompt_zh": "六千六百八十。",
+      "choice_lang": "en",
+      "choices": ["one hundred", "one thousand", "one million", "ten"],
+      "answer": 1,
+      "explanation": "千 means one thousand, so 六千 in this number is six thousand within a total of 6,680."
+    },
+    {
+      "id": "quiz-l06-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v011"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 也 mean in this sentence?",
+      "prompt_zh": "我也买一台电脑。",
+      "choice_lang": "en",
+      "choices": ["already", "also, too", "not yet", "very"],
+      "answer": 1,
+      "explanation": "也 means also or too, so 我也买一台电脑 says that I am also buying a computer."
+    },
+    {
+      "id": "quiz-l06-mc-29",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v023"],
+      "kind": "response",
+      "prompt": "The clerk asks how much you want to buy. What is the most natural reply?",
+      "prompt_zh": "您买多少？",
+      "choice_lang": "zh",
+      "choices": ["我买四斤香蕉。", "一块八一斤。", "我要这种。", "谢谢！"],
+      "answer": 0,
+      "explanation": "我买四斤香蕉 gives the quantity you want, which answers 您买多少. The other replies answer different questions."
+    },
+    {
+      "id": "quiz-l06-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v024"],
+      "kind": "response",
+      "prompt": "The clerk asks how many jin you want. What is the most natural reply?",
+      "prompt_zh": "你要几斤？",
+      "choice_lang": "zh",
+      "choices": ["一共九块。", "我要三斤。", "不客气！", "你要哪种？"],
+      "answer": 1,
+      "explanation": "我要三斤 names the weight you want, which answers how many jin. The other replies give no number of jin."
+    },
+    {
+      "id": "quiz-l06-mc-31",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v005"],
+      "kind": "context",
+      "prompt": "You want to ask the shop assistant whether they have any dictionaries. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你们有词典吗？", "你们吗有词典？", "你们有词典呢？", "吗你们有词典？"],
+      "answer": 0,
+      "explanation": "你们有词典吗 asks whether they have dictionaries, using 有 and the question particle 吗 at the end."
+    },
+    {
+      "id": "quiz-l06-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v037", "dc2-ec1-l06-v024"],
+      "kind": "context",
+      "prompt": "You are at a fruit stall and want to know the price of oranges per jin. What do you ask?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["橘子多少钱一斤？", "橘子多少钱一台？", "橘子多少钱一部？", "橘子多少台钱？"],
+      "answer": 0,
+      "explanation": "多少钱一斤 asks the price per jin, the weight unit used for fruit sold by weight. The other measure words do not fit fruit."
+    },
+    {
+      "id": "quiz-l06-mc-33",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v001", "dc2-ec1-l06-v011"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'I also want to buy a computer'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我也想买一台电脑。", "我想买一台电脑也。", "也我想买一台电脑。", "我想也一台买电脑。"],
+      "answer": 0,
+      "explanation": "也 goes right before the verb it modifies, as in 我也想买一台电脑. Placing it at the end or before the subject is wrong."
+    },
+    {
+      "id": "quiz-l06-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v016", "dc2-ec1-l06-v023"],
+      "kind": "grammar",
+      "prompt": "Which question correctly means 'Do you want bananas?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你要香蕉吗？", "你吗要香蕉？", "你要吗香蕉？", "吗你要香蕉？"],
+      "answer": 0,
+      "explanation": "A yes-or-no question puts 吗 at the end of the sentence, as in 你要香蕉吗. It cannot sit inside the verb phrase or at the start."
+    },
+    {
+      "id": "quiz-l06-mc-35",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v024", "dc2-ec1-l06-v036"],
+      "kind": "measure_word",
+      "prompt": "Which sentence correctly says 'I want two jin of watermelon'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我要两斤西瓜。", "我要两台西瓜。", "我要两部西瓜。", "我要两毛西瓜。"],
+      "answer": 0,
+      "explanation": "斤 is the weight unit used for watermelon sold by weight, so 两斤西瓜 is correct. The other measure words do not fit fruit."
+    },
+    {
+      "id": "quiz-l06-mc-36",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v027"],
+      "kind": "measure_word",
+      "prompt": "Which unit is worth one tenth of a yuan?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["毛", "块", "斤", "台"],
+      "answer": 0,
+      "explanation": "毛 is a fractional money unit: ten of it make one yuan, so it is one tenth of a yuan."
+    },
+    {
+      "id": "quiz-l06-mc-37",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v011", "dc2-ec1-l06-v025"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想买三斤苹果。", "我想买三台苹果。", "我想买一台电脑。", "我要一个面包。"],
+      "answer": 1,
+      "explanation": "台 is used for machines, so 三台苹果 uses a wrong measure word. Apples are counted by weight with 斤 or by piece with 个."
+    },
+    {
+      "id": "quiz-l06-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v013", "dc2-ec1-l06-v009"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which of these shop phrases is written incorrectly?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一共九块。", "很一共九块。", "我要一个面包。", "谢谢！"],
+      "answer": 1,
+      "explanation": "很 modifies adjectives, not 一共, so 很一共 is an invalid combination. 一共九块 is the correct way to give a total."
+    },
+    {
+      "id": "quiz-l06-mc-39",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l06-v017"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Excuse me, how much is the bread?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["请问，面包多少钱？", "请问，面包多少斤？", "请问，面包多少台？", "请问，面包台多少？"],
+      "answer": 0,
+      "explanation": "请问，面包多少钱 is the natural way to ask the price. 多少斤 asks about weight and 多少台 uses a wrong measure word."
+    },
+    {
+      "id": "quiz-l06-mc-40",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v006", "dc2-ec1-l06-v012", "dc2-ec1-l06-v008"],
+      "kind": "translate",
+      "prompt": "How do I say: 'One computer costs five thousand nine hundred yuan'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一台电脑五千九百块。", "一台电脑九千五百块。", "五千九百台电脑。", "一块电脑五千九百。"],
+      "answer": 0,
+      "explanation": "一台电脑五千九百块 uses the right measure word and number order. 九千五百 is a different number, and the others misuse measure words."
+    },
+    {
+      "id": "quiz-l06-mc-41",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 百 mean in this number?",
+      "prompt_zh": "七百八十块。",
+      "choice_lang": "en",
+      "choices": ["ten", "hundred", "thousand", "one"],
+      "answer": 1,
+      "explanation": "百 means one hundred, so 七百 in this number is seven hundred within a total of 780."
+    },
+    {
+      "id": "quiz-l06-mc-42",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l06-v016"],
+      "kind": "response",
+      "prompt": "The clerk asks how many you want. What is the most natural reply?",
+      "prompt_zh": "你要几个？",
+      "choice_lang": "zh",
+      "choices": ["我要两个。", "一共九块。", "不客气！", "你要哪种？"],
+      "answer": 0,
+      "explanation": "我要两个 states the quantity you want, which answers 你要几个. The other replies do not name a quantity."
+    },
+    {
+      "id": "quiz-l06-mc-43",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l06-v001", "dc2-ec1-l06-v016", "dc2-ec1-l06-v014", "dc2-ec1-l06-v026"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are verbs of wanting or needing. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["想", "要", "需要", "再"],
+      "answer": 3,
+      "explanation": "想, 要 and 需要 all express wanting or needing, while 再 is an adverb meaning again or one more time."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l06-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v002",
       "sentence": "我想___一台电脑。",
       "answer": "买",
@@ -203,6 +533,7 @@
     },
     {
       "id": "quiz-l06-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v016",
       "sentence": "我___一个面包。",
       "answer": "要",
@@ -212,6 +543,7 @@
     },
     {
       "id": "quiz-l06-fb-03",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v001",
       "sentence": "马丁___买电子词典和电脑。",
       "answer": "想",
@@ -221,6 +553,7 @@
     },
     {
       "id": "quiz-l06-fb-04",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v026",
       "sentence": "我买四斤香蕉，___买三斤苹果。",
       "answer": "再",
@@ -230,6 +563,7 @@
     },
     {
       "id": "quiz-l06-fb-05",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v024",
       "sentence": "请问，香蕉多少钱一___？",
       "answer": "斤",
@@ -239,6 +573,7 @@
     },
     {
       "id": "quiz-l06-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v009",
       "sentence": "一共九___。",
       "answer": "块",
@@ -248,6 +583,7 @@
     },
     {
       "id": "quiz-l06-fb-07",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v013",
       "sentence": "___九块。",
       "answer": "一共",
@@ -257,6 +593,7 @@
     },
     {
       "id": "quiz-l06-fb-08",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v010",
       "sentence": "一共多少___？",
       "answer": "钱",
@@ -266,6 +603,7 @@
     },
     {
       "id": "quiz-l06-fb-09",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v025",
       "sentence": "我买三斤___。",
       "answer": "苹果",
@@ -275,6 +613,7 @@
     },
     {
       "id": "quiz-l06-fb-10",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v023",
       "sentence": "请问，___多少钱一斤？",
       "answer": "香蕉",
@@ -284,6 +623,7 @@
     },
     {
       "id": "quiz-l06-fb-11",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v006",
       "sentence": "我想买一台___。",
       "answer": "电脑",
@@ -293,6 +633,7 @@
     },
     {
       "id": "quiz-l06-fb-12",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v017",
       "sentence": "我要一个___。",
       "answer": "面包",
@@ -302,6 +643,7 @@
     },
     {
       "id": "quiz-l06-fb-13",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v019",
       "sentence": "___种多少钱一个？",
       "answer": "这",
@@ -311,6 +653,7 @@
     },
     {
       "id": "quiz-l06-fb-14",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v018",
       "sentence": "你要哪___？",
       "answer": "种",
@@ -320,6 +663,7 @@
     },
     {
       "id": "quiz-l06-fb-15",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v014",
       "sentence": "一共___六千六百八十块钱。",
       "answer": "需要",
@@ -329,6 +673,7 @@
     },
     {
       "id": "quiz-l06-fb-16",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v012",
       "sentence": "一共需要六___六百八十块钱。",
       "answer": "千",
@@ -338,6 +683,7 @@
     },
     {
       "id": "quiz-l06-fb-17",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l06-v008",
       "sentence": "一部电子词典七___八十块钱。",
       "answer": "百",
@@ -347,11 +693,152 @@
     },
     {
       "id": "quiz-l06-fb-18",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l06-v005",
       "sentence": "马丁想买电子___和电脑。",
       "answer": "词典",
       "distractors": ["面包", "香蕉", "苹果"],
       "translation": "Martin wants to buy an electronic dictionary and a computer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-19",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l06-v021",
+      "sentence": "谢谢！___！",
+      "answer": "不客气",
+      "distractors": ["很", "钱", "吗"],
+      "translation": "Thank you! You're welcome!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-20",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l06-v015",
+      "sentence": "你好，___！",
+      "answer": "营业员",
+      "distractors": ["很", "钱", "吗"],
+      "translation": "Hello, shop assistant!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-21",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l06-v029",
+      "sentence": "我买一部___。",
+      "answer": "手机",
+      "distractors": ["面包", "香蕉", "苹果"],
+      "translation": "I am buying a cell phone.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-22",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l06-v035",
+      "sentence": "我买两斤___。",
+      "answer": "草莓",
+      "distractors": ["电脑", "词典", "手机"],
+      "translation": "I am buying two jin of strawberries.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-23",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l06-v036",
+      "sentence": "___多少钱一斤？",
+      "answer": "西瓜",
+      "distractors": ["电脑", "词典", "手机"],
+      "translation": "How much is watermelon per jin?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-24",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l06-v037",
+      "sentence": "这种___多少钱一斤？",
+      "answer": "橘子",
+      "distractors": ["电脑", "台", "部"],
+      "translation": "How much is this kind of orange per jin?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-25",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l06-v011",
+      "sentence": "我想买一___电脑。",
+      "answer": "台",
+      "distractors": ["块", "斤", "毛"],
+      "translation": "I want to buy a computer.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-26",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l06-v020",
+      "sentence": "我要一个面包，___！",
+      "answer": "谢谢",
+      "distractors": ["很", "钱", "吗"],
+      "translation": "I want one bread, thank you!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l06-v028",
+      "sentence": "马丁想买一部___。",
+      "answer": "书",
+      "distractors": ["面包", "香蕉", "苹果"],
+      "translation": "Martin wants to buy a book.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l06-v026",
+      "sentence": "我___要一个面包。",
+      "answer": "再",
+      "distractors": ["很", "钱", "谁"],
+      "translation": "I want one more bread.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-29",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l06-v012",
+      "sentence": "一台电脑五___九百块。",
+      "answer": "千",
+      "distractors": ["百", "块", "斤"],
+      "translation": "A computer costs five thousand nine hundred yuan.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-30",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l06-v027",
+      "sentence": "一共十七块七___。",
+      "answer": "毛",
+      "distractors": ["斤", "台", "部"],
+      "translation": "Altogether it comes to seventeen yuan and seven mao.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-31",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l06-v022",
+      "sentence": "他很___。",
+      "answer": "客气",
+      "distractors": ["书", "词典", "手机"],
+      "translation": "He is very polite.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l06-fb-32",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l06-v014",
+      "sentence": "一共___多少钱？",
+      "answer": "需要",
+      "distractors": ["很", "谁", "吗"],
+      "translation": "How much altogether is needed?",
       "source_sentence_id": null
     }
   ]
