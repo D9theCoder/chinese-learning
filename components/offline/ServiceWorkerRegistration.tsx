@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 
+const UPDATE_CHECK_MS = 10 * 60 * 1000;
+
 export function ServiceWorkerRegistration() {
-  const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (
@@ -14,14 +14,36 @@ export function ServiceWorkerRegistration() {
       return;
     let active = true;
     let registration: ServiceWorkerRegistration | undefined;
-    const check = () => {
-      if (active)
-        setWaiting(
-          registration?.active && navigator.serviceWorker.controller
-            ? registration.waiting
-            : null,
-        );
+    // First install also fires controllerchange (clientsClaim); only an
+    // existing controller being replaced means a new build took over.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadPending = false;
+
+    // Reload silently once the page is hidden so an update never interrupts
+    // an exercise in progress.
+    const reloadWhenHidden = () => {
+      if (document.visibilityState === "hidden") window.location.reload();
     };
+    const onControllerChange = () => {
+      if (!hadController || reloadPending) return;
+      reloadPending = true;
+      if (document.visibilityState === "hidden") window.location.reload();
+      else document.addEventListener("visibilitychange", reloadWhenHidden);
+    };
+    const checkForUpdate = () => {
+      if (navigator.onLine) void registration?.update().catch(() => {});
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") checkForUpdate();
+    };
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      onControllerChange,
+    );
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(checkForUpdate, UPDATE_CHECK_MS);
+
     void navigator.serviceWorker
       .getRegistration("/")
       .then((existing) =>
@@ -31,37 +53,22 @@ export function ServiceWorkerRegistration() {
       )
       .then((result) => {
         registration = result;
-        check();
-        result.addEventListener("updatefound", () =>
-          result.installing?.addEventListener("statechange", check),
-        );
       })
       .catch(() => {
         if (active) setFailed(true);
       });
     return () => {
       active = false;
+      window.clearInterval(timer);
+      navigator.serviceWorker.removeEventListener(
+        "controllerchange",
+        onControllerChange,
+      );
+      document.removeEventListener("visibilitychange", onVisible);
+      document.removeEventListener("visibilitychange", reloadWhenHidden);
     };
   }, []);
-  function update() {
-    if (!waiting) return;
-    navigator.serviceWorker.addEventListener(
-      "controllerchange",
-      () => window.location.reload(),
-      { once: true },
-    );
-    waiting.postMessage({ type: "SKIP_WAITING" });
-  }
-  return waiting ? (
-    <Alert role="status">
-      <p>
-        An app update is ready. Your local learning records will be retained.
-      </p>
-      <Button variant="secondary" onClick={update}>
-        Update app
-      </Button>
-    </Alert>
-  ) : failed ? (
+  return failed ? (
     <Alert variant="error">
       The offline app could not be installed. Reconnect and reload to install
       it.

@@ -25,7 +25,7 @@ const serwist = new Serwist({
       /^resume$/,
     ],
   },
-  skipWaiting: false,
+  skipWaiting: true,
   clientsClaim: true,
   navigationPreload: false,
   runtimeCaching: [
