@@ -11,7 +11,7 @@
     "build": "npm run ui:check && npm run corpus:check && npm run quiz:check && next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "lint": "npm run ui:check && eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "ui:registry:check": "node scripts/check-shadcn-registry.mjs",
     "ui:foundation:check": "node scripts/check-ui-foundation.mjs",
     "ui:ownership:check": "node scripts/check-css-ownership.mjs",
