@@ -6,8 +6,8 @@ const evidence = "docs/evidence/audit-remediation-2026-10-15";
 test("visible labels, study semantics and titles remain accessible", async ({ page }) => {
   await page.goto("/writing?character=习");
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(navigation.getByRole("link", { name: "Read", exact: true })).toHaveAttribute("href", "/lessons");
-  await expect(navigation.getByRole("link", { name: "Write", exact: true })).toHaveAttribute("href", "/writing");
+  await expect(navigation.getByRole("link", { name: "Learn", exact: true })).toHaveAttribute("href", "/learn");
+  await expect(navigation.getByRole("link", { name: "Practice", exact: true })).toHaveAttribute("href", "/practice");
   await expect(page.getByRole("group", { name: "Writing surface for 习" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
   const flag = page.getByRole("button", { name: "Flag 习", exact: true });

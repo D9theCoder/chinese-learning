@@ -479,7 +479,7 @@ Inputs, selects, and textareas use white backgrounds, a (1px) `control-border` t
 
 ### Navigation
 
-Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-grey hover. The fixed mobile bar contains Home, Read, Express, Write, and Review. Its flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) Lucide icons with English labels. Active destinations use teal fills and white text; inactive links use quiet ink and soft-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a mint backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
 
 At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
@@ -493,12 +493,13 @@ distinguishable in landmark navigation.
 Status badges wrap within their available width when text is enlarged; a
 status label must never expand the document beyond the viewport.
 
-Express uses five primary destinations: Home, Read, Express, Write,
-and Review. Its desktop label is **Express Learn** and its mobile label is
-**Express**. Source search remains reachable through a visible **Search source**
-link in Express and a secondary desktop **Vocabulary** link. This placement was
-confirmed by the owner on 2026-10-15. Nested `/express/*` routes
-retain Express selection; `/vocabulary` retains its own desktop selection.
+The owner-approved mobile grouping of 2026-11-03 replaces the earlier five-slot
+arrangement. `/lessons/*`, `/appendices/*`, and `/express/*` select **Learn**;
+`/writing` and `/quiz/*` select **Practice**. `/vocabulary` selects **Search**.
+The desktop **Express Learn** and **Vocabulary** links retain their own selection.
+Source search also remains reachable through the visible **Search source** link
+in Express. Existing study routes, Home continuation, and the Home Quiz shortcut
+remain available.
 Choose Lucide `Zap` for Express and `Volume2` / `Square` for pronunciation and
 stop, at the existing shared stroke and control sizes.
 
@@ -702,8 +703,10 @@ navigation) keep Lucide icons, and every state is also stated in text and
 announced politely. Reduced motion stops all quiz animation; the flash-card
 back face appears without the 3D turn and the finish scene stays static.
 
-Quiz entry points are a secondary desktop rail link and a Home utility button;
-the five-slot phone navigation is unchanged. The quiz never marks study,
+Quiz entry points are the existing secondary desktop rail link, a Home utility
+button, and the mobile Practice hub. The Coming soon illustration retains its
+animated padlock without the dashed lantern outline; its tile uses the standard
+solid border. The quiz never marks study,
 enrolls review cards, or changes handwriting status.
 
 ## Do's and Don'ts

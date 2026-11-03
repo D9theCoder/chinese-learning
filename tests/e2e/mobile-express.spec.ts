@@ -76,7 +76,7 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect(page.locator(".express-menu-row")).toHaveCount(13);
   await page.getByRole("link", { name: /40 Essential Sentences/ }).click();
   await expect(page.locator(".express-sentence")).toHaveCount(40);
-  await expect(page.locator('.bottom-nav a[href="/express"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Search source", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Explore the source" })).toBeVisible();
   expect(errors).toEqual([]);
