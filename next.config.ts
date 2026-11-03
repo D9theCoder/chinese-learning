@@ -39,6 +39,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: {
+    agentUpgrade: "security",
     optimizePackageImports: ["radix-ui"],
   },
   outputFileTracingIncludes: {
