@@ -11,7 +11,6 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     "node_modules/**",
-    "vendor/**",
     ".agents/**",
     ".codex/**",
     "public/sw*",

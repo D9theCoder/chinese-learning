@@ -11,7 +11,7 @@
 
 ## Build, Test, and Development Commands
 
-Requires Node.js 22.12+, Python 3, and Python `jsonschema`.
+Requires Node.js 22.22.2+, Python 3, and Python `jsonschema`.
 
 - `npm ci`: install pinned dependencies.
 - `npm run dev`: serve development on `127.0.0.1:3000`.
