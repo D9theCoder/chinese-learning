@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type ReviewCard, type ReviewSession } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
@@ -10,16 +10,23 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SlidingGroup } from "@/components/ui/sliding-group";
+import { Progress } from "@/components/ui/progress";
 import { CircleCheck } from "lucide-react";
 import { Rating } from "ts-fsrs";
 import { pauseCard, rateCard, undoLastRating } from "@/lib/review/fsrs";
 import { summarizeReviewCards } from "@/lib/review/summary";
+import { dueForecast, intervalPreview, memoryStages, reviewStreak, slippingCards } from "@/lib/review/insights";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { ReviewHero } from "@/components/review/ReviewHero";
+import { MemoryOverview } from "@/components/review/MemoryOverview";
+import { AddWords } from "@/components/review/AddWords";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
 import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { SessionHeading, StudyFilterRow } from "@/components/review/SessionHeading";
+import { SessionHeading } from "@/components/review/SessionHeading";
 
 const ratingGuideClass =
   "grid gap-1 mt-0 mb-3.5 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground";
@@ -34,6 +41,11 @@ const ratings = [
   { rating: Rating.Hard, label: "Hard", recall: "I recalled it, but only with effort." },
   { rating: Rating.Good, label: "Good", recall: "I recalled it correctly." },
   { rating: Rating.Easy, label: "Easy", recall: "I recalled it immediately." },
+] as const;
+const kinds = [
+  { value: "all", label: "All cards" },
+  { value: "recognition", label: "Recognition" },
+  { value: "writing", label: "Writing" },
 ] as const;
 
 export function ReviewPage({
@@ -56,6 +68,14 @@ export function ReviewPage({
       return "unavailable" as const;
     }
   }, [attempt]);
+  const logs = useLiveQuery(async () => {
+    try {
+      return await db.reviewLogs.orderBy("reviewedAt").reverse().limit(400).toArray();
+    } catch {
+      return [];
+    }
+  }, [attempt]);
+  const sessionRef = useRef<HTMLDivElement>(null);
   const latestLog = useLiveQuery(async () => {
     try {
       return (await db.reviewLogs.orderBy("reviewedAt").last()) ?? null;
@@ -111,7 +131,7 @@ export function ReviewPage({
     setBusy(true);
     try {
       await run();
-      setNow(Date.now());
+      setNow(new Date().getTime());
       setFailed(false);
       setMessage(success);
     } catch (error) {
@@ -156,43 +176,76 @@ export function ReviewPage({
         }),
       "A new review session is ready.",
     );
+  const heroState =
+    cards === null || stored === "unavailable"
+      ? "failed"
+      : cards === undefined || stored === undefined
+        ? "loading"
+        : !scoped.length
+          ? "empty"
+          : summary?.due.length
+            ? "due"
+            : "caught-up";
+  function startRound() {
+    if (current) goToCard();
+    else void startSession().then(goToCard);
+  }
+  function goToCard() {
+    const panel = sessionRef.current;
+    panel?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    panel?.querySelector<HTMLElement>("[data-review-primary]")?.focus({ preventScroll: true });
+  }
+  const hasWriting = Boolean(cards?.some((card) => card.kind === "writing"));
   return (
-    <div className="max-w-145">
-      <div className="mb-7.5 page-intro">
-        <h1>Vocabulary review</h1>
-        <p>
-          Your enrolled recognition and writing cards. Review up to ten cards at a time, then take a break.
-        </p>
-      </div>
-      <StudyFilterRow>
-        <LabeledField label="Review type" htmlFor="review-kind">
-          <Select
-            value={filter}
-            disabled={busy}
-            onValueChange={(value) => changeFilter(value as ReviewSession["kind"])}
-          >
-            <SelectTrigger id="review-kind">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Recognition and writing</SelectItem>
-              <SelectItem value="recognition">Recognition only</SelectItem>
-              <SelectItem value="writing">Writing only</SelectItem>
-            </SelectContent>
-          </Select>
-        </LabeledField>
-        <LabeledField label="Writing mode" htmlFor="writing-mode">
-          <Select value={writingMode} disabled={busy} onValueChange={changeWritingMode}>
-            <SelectTrigger id="writing-mode">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="guided">Guided · character visible</SelectItem>
-              <SelectItem value="recall">Recall · character hidden</SelectItem>
-            </SelectContent>
-          </Select>
-        </LabeledField>
-      </StudyFilterRow>
+    <DevicePronunciationProvider scope="review">
+    <div className="max-w-215">
+      <ReviewHero
+        state={heroState}
+        due={summary?.due.length ?? 0}
+        inSession={session.completedIds.length > 0 && Boolean(current)}
+        sessionLeft={session.cardIds.length - session.completedIds.length}
+        nextDueAt={summary?.nextDueAt ?? null}
+        streak={logs ? reviewStreak(logs, now) : 0}
+        forecast={cards ? dueForecast(scoped, now) : []}
+        busy={busy}
+        onStart={startRound}
+      />
+      {cards?.length ? (
+        <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
+          <div className="grid gap-2">
+            <span id="review-kind-label" className="text-(length:--type-label) font-semibold">
+              Review
+            </span>
+            <SlidingGroup segmented role="group" aria-labelledby="review-kind-label">
+              {kinds.map((option) => (
+                <Button
+                  key={option.value}
+                  variant="secondary"
+                  disabled={busy}
+                  aria-pressed={filter === option.value}
+                  onClick={() => changeFilter(option.value)}
+                >
+                  {option.label}
+                </Button>
+              ))}
+            </SlidingGroup>
+          </div>
+          {hasWriting && filter !== "recognition" ? (
+            <LabeledField label="Writing mode" htmlFor="writing-mode">
+              <Select value={writingMode} disabled={busy} onValueChange={changeWritingMode}>
+                <SelectTrigger id="writing-mode" className="min-w-[15rem]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="guided">Guided · character visible</SelectItem>
+                  <SelectItem value="recall">Recall · character hidden</SelectItem>
+                </SelectContent>
+              </Select>
+            </LabeledField>
+          ) : null}
+        </div>
+      ) : null}
+      <PronunciationNotice />
       {message ? (
         <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
           {message}
@@ -223,11 +276,18 @@ export function ReviewPage({
           <Skeleton className="data-[slot=skeleton]:h-50" />
         </div>
       ) : current ? (
-        <>
-          <p className="small muted mt-5 mb-2.5" role="status">
-            {session.completedIds.length} of {session.cardIds.length}{" "}
-            {session.cardIds.length === 1 ? "card" : "cards"} rated this session
-          </p>
+        <div ref={sessionRef} className="scroll-mt-6">
+          <div className="mt-5 mb-3 grid gap-2">
+            <p className="small muted m-0" role="status">
+              {session.completedIds.length} of {session.cardIds.length}{" "}
+              {session.cardIds.length === 1 ? "card" : "cards"} rated this session
+            </p>
+            <Progress
+              value={session.completedIds.length}
+              max={session.cardIds.length}
+              aria-label="Cards rated this session"
+            />
+          </div>
           <ReviewCardPanel
             key={`${current.id}:${writingMode}`}
             card={current}
@@ -243,7 +303,7 @@ export function ReviewPage({
               )
             }
           />
-        </>
+        </div>
       ) : (
         <>
           {sessionDone ? (
@@ -265,10 +325,10 @@ export function ReviewPage({
             <StudyEmpty>
               <h2>{cards.length ? "No cards of this type" : "No review cards yet"}</h2>
               <p>
-                Enrollment is always your choice. Add a source vocabulary entry to review from its detail
-                sheet.
+                Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail
+                sheet in any word list.
               </p>
-              <Button asChild>
+              <Button asChild variant="secondary">
                 <Link href="/vocabulary">Explore vocabulary</Link>
               </Button>
             </StudyEmpty>
@@ -296,6 +356,12 @@ export function ReviewPage({
         </>
       )}
       {cards ? (
+        <>
+          <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
+          <AddWords cards={cards} open={!cards.length} onChange={() => setNow(new Date().getTime())} />
+        </>
+      ) : null}
+      {cards ? (
         <details
           className="mt-7 border-t border-t-border pt-4 review-manager"
           onToggle={(event) => setManage(event.currentTarget.open)}
@@ -305,6 +371,7 @@ export function ReviewPage({
         </details>
       ) : null}
     </div>
+    </DevicePronunciationProvider>
   );
 }
 
@@ -328,6 +395,32 @@ function ReviewCardPanel({
   const [revealed, setRevealed] = useState(false);
   const back = card.back.split("\n");
   const recall = card.kind === "writing" && writingMode === "recall";
+  const [opened] = useState(() => Date.now());
+  let intervals: ReturnType<typeof intervalPreview> | null = null;
+  try {
+    intervals = intervalPreview(card, opened);
+  } catch {
+    intervals = null;
+  }
+  // Space or Enter reveals; 1 to 4 rate. Typing in a field or pressing a
+  // focused control keeps its own meaning.
+  useEffect(() => {
+    const keys = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || busy) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable], [role='combobox'], [role='listbox']")) return;
+      if (!revealed && !recall && (event.key === " " || event.key === "Enter")) {
+        if (target?.closest("button, a")) return;
+        event.preventDefault();
+        setRevealed(true);
+      } else if (revealed && /^[1-4]$/.test(event.key)) {
+        event.preventDefault();
+        void onRate(ratings[Number(event.key) - 1].rating);
+      }
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [busy, onRate, recall, revealed]);
   return (
     <Card
       className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 review-card"
@@ -346,11 +439,11 @@ function ReviewCardPanel({
         <WritingRecall card={card} revealed={revealed} onReveal={() => setRevealed(true)} />
       ) : (
         <>
-          <div
-            className="text-(length:--type-review) text-center my-7 mx-0 font-[450] review-front"
-            lang="zh-Hans"
-          >
-            {card.front}
+          <div className="relative my-7 flex items-center justify-center gap-3">
+            <div className="text-(length:--type-review) text-center font-[450] review-front" lang="zh-Hans">
+              {card.front}
+            </div>
+            <SoundButton id={`review:${card.id}`} hanzi={card.front} />
           </div>
           {revealed ? (
             <div className={reviewAnswerClass}>
@@ -375,7 +468,7 @@ function ReviewCardPanel({
               ) : null}
             </div>
           ) : (
-            <Button className="w-full button-block" onClick={() => setRevealed(true)}>
+            <Button className="w-full button-block" data-review-primary onClick={() => setRevealed(true)}>
               {card.kind === "writing" ? "Show writing review actions" : "Reveal source meaning"}
             </Button>
           )}
@@ -396,15 +489,23 @@ function ReviewCardPanel({
             aria-label="How well did you recall it?"
             aria-describedby="rating-guide"
           >
-            {ratings.map((item) => (
+            {ratings.map((item, index) => (
               <Button
                 key={item.rating}
                 variant="secondary"
                 disabled={busy}
                 data-rating={item.label.toLowerCase()}
+                aria-label={item.label}
+                aria-keyshortcuts={String(index + 1)}
+                className="flex-col! gap-0!"
                 onClick={() => void onRate(item.rating)}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {intervals ? (
+                  <span aria-hidden="true" className="text-(length:--type-micro) font-normal tabular-nums opacity-80">
+                    {intervals[item.rating]}
+                  </span>
+                ) : null}
               </Button>
             ))}
           </div>
@@ -412,6 +513,7 @@ function ReviewCardPanel({
       ) : null}
       <p className="small muted mt-5">
         Writing mistakes do not determine this rating. Recognition review is separate from writing practice.
+        <span className="max-md:hidden"> Keys: Space reveals, 1–4 rate.</span>
       </p>
     </Card>
   );

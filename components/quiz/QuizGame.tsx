@@ -33,6 +33,7 @@ import { quizHref } from "@/lib/quiz/deck";
 import { modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck, QuizQuestion, QuizWord } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
+import { AddMissedToReview } from "@/components/review/AddMissedToReview";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
 const quizBestBadgeClass =
@@ -455,6 +456,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
                   </li>
                 ))}
               </ul>
+              <AddMissedToReview words={missedWords} />
             </>
           ) : (
             <p className="mt-4 mb-0 mx-0 text-success-text font-semibold">No misses this run.</p>
