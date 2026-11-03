@@ -175,15 +175,16 @@
 
    Ink to stone: hovered or keyboard-focused, ink floods the tile from the
    pointer, the running-script mark bleeds away and the same word is carved in
-   its Shuowen small-seal form, cut contour by contour, filled, then struck by
-   a gleam. ink-carve.ts scrubs one interruptible timeline and writes the
-   progress variables below; everything here only maps them to paint. */
+   its Shuowen small-seal form: the two scripts melt into one another under a
+   soft threshold. ink-carve.ts scrubs one interruptible timeline and writes
+   the progress variables below; everything here only maps them to paint. */
 .hub-tile {
   --hub-brush: var(--primary);
   /* The brush ink once the flood overtakes it, so its bleed stays visible. */
   --hub-brush-inked: var(--on-night-muted);
   --hub-flood: var(--night);
   --hub-seal: var(--gold);
+  --hub-seal-ink: var(--night-deep);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -204,16 +205,17 @@
   --hub-brush-inked: var(--gold-deep);
   --hub-flood: var(--surface);
   --hub-seal: var(--cinnabar);
+  --hub-seal-ink: #fff;
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
-  min-height: 196px;
-  padding-top: 100px;
+  min-height: 256px;
+  padding-top: 148px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
 }
-.hub-tile[data-featured] { justify-content: flex-end; min-height: 320px; padding: 130px 28px 28px; }
+.hub-tile[data-featured] { justify-content: flex-end; min-height: 380px; padding: 184px 28px 28px; }
 .hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
 .hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -235,43 +237,46 @@
 
 .hub-mark {
   position: absolute;
-  top: 14px;
-  right: 18px;
+  top: -14px;
+  right: -22px;
   z-index: 1;
   width: auto;
-  height: clamp(3.75rem, 8vw, 4.9rem);
+  height: clamp(8.5rem, 13vw, 9.75rem);
+  /* Set on a slant, like a scroll hung askew; both scripts share the tilt. */
+  transform: rotate(-12deg);
+  transform-origin: 70% 40%;
   overflow: visible;
   pointer-events: none;
 }
-.hub-tile[data-featured] .hub-mark { top: 22px; right: 24px; height: clamp(4.75rem, 11vw, 7.25rem); }
+.hub-tile[data-featured] .hub-mark { top: -18px; right: -28px; height: clamp(9.5rem, 16vw, 11.5rem); }
 .hub-brush {
   fill: var(--hub-brush);
   opacity: var(--brush-opacity, 1);
   transition: fill 260ms var(--motion-ease-out);
 }
 .hub-tile[data-ink] .hub-brush { fill: var(--hub-brush-inked); }
-.hub-seal {
-  transform-box: fill-box;
-  transform-origin: center;
-  /* Seal outlines sit small in their em cells; carve them at the brush's size. */
-  transform: scale(calc(var(--seal-scale, 1) * 1.14));
-}
-.hub-seal-fill { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
-.hub-seal-trace path {
-  fill: none;
-  stroke: var(--hub-seal);
-  stroke-width: 10;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  /* Each contour cuts in its own window: it starts at carve = order × 0.6. */
-  stroke-dashoffset: calc(1 - clamp(0, (var(--carve, 0) - var(--order, 0) * 0.6) / 0.4, 1));
-  opacity: var(--trace-opacity, 0);
-}
-.hub-seal-gleam {
-  opacity: calc(var(--seal-fill, 0) * 0.7);
-  transform: translateX(calc(var(--gleam, 0) * 2700px)) skewX(-18deg);
-}
+.hub-seal { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
 
+/* Where the seal covers the tile's words, an inverted copy of them shows
+   through the seal's own shape (the mask is cut from its outlines when the
+   hover starts), so the text never sinks into the script. */
+.hub-ink-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: inherit;
+  gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+  color: var(--hub-seal-ink);
+  opacity: var(--ink-copy, 0);
+  -webkit-mask: var(--ink-mask, none) center / 100% 100% no-repeat;
+  mask: var(--ink-mask, none) center / 100% 100% no-repeat;
+}
+.hub-tile:not([data-featured]) > .hub-ink-copy { inset: -1px; }
+.hub-ink-copy :is(.hub-title, .hub-description, .hub-detail, .hub-icon) { color: inherit !important; }
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
 .hub-tile[data-featured] .hub-icon { color: var(--glow); }
@@ -315,8 +320,8 @@
 .hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
 .hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
-  .hub-tile:not([data-featured]) { min-height: 176px; padding: 88px 20px 20px; }
-  .hub-tile[data-featured] { min-height: 230px; padding: 100px 20px 20px; }
+  .hub-tile:not([data-featured]) { min-height: 216px; padding: 132px 20px 20px; }
+  .hub-tile[data-featured] { min-height: 296px; padding: 150px 20px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-title > .hub-chevron { transition: none; }
