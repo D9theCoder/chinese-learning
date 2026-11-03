@@ -5,8 +5,9 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
-import { HubTile } from "@/components/ui/hub-tile";
-import { reviewMark, quizMark, savedMark } from "@/components/ui/hub-glyphs.generated";
+import { HubTile, InkLayers, useInkParts } from "@/components/ui/hub-tile";
+import { useInkCarve } from "@/components/ui/ink-carve";
+import { reviewMark, quizMark, savedMark, studyMark } from "@/components/ui/hub-glyphs.generated";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -32,6 +33,8 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     }
   }, []);
   const otherActivity = recent && recent !== "unavailable" && recent.id !== "lesson" ? recent : null;
+  const { parts: heroInk, setSurface: setHeroSurface, bind: heroBind } = useInkParts();
+  const heroHandlers = useInkCarve(heroInk);
   const progress = useLiveQuery(() => db.lessonProgress.orderBy("updatedAt").last());
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -78,20 +81,17 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <p className="text-muted-foreground">Read at your pace. Practice what you learn.</p>
       </div>
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
-        <NightPanel className="relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 mb-7 lg:mb-0 lg:p-9">
+        <NightPanel
+          ref={setHeroSurface}
+          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-44 mb-7 lg:mb-0 lg:p-9 lg:pt-48"
+          {...heroHandlers}
+        >
+          <InkLayers glyph={studyMark} bind={heroBind} />
           <span
-            className="absolute top-5 right-[26px] -z-1 grid justify-items-end leading-none pointer-events-none"
+            className="study-hero-reading text-(length:--type-label) tracking-[0.08em] text-(color:--on-night-muted) pointer-events-none"
             aria-hidden="true"
           >
-            <span
-              className="text-[clamp(3.5rem,10vw,6rem)] font-bold tracking-[0.02em] text-[rgb(255_210_122/0.22)]"
-              lang="zh-Hans"
-            >
-              学习
-            </span>
-            <span className="mt-1.5 text-(length:--type-label) tracking-[0.08em] text-(color:--on-night-muted)">
-              xuéxí
-            </span>
+            xuéxí
           </span>
           {otherActivity ? (
             <div className="recent-study pb-6 mb-6 border-b border-(color:--border) [.night-panel_&]:border-b-[rgb(255_255_255/0.18)]">

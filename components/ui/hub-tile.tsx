@@ -31,21 +31,8 @@ type HubTileProps = {
   className?: string;
 };
 
-/** One door into a section. At rest the mark is written with a brush; hovered
- * or focused, ink floods the tile from the pointer, the brush bleeds away and
- * scatters into the ink, which gathers into the same word in its small-seal form. */
-function HubTile({
-  href,
-  title,
-  description,
-  detail,
-  icon,
-  glyph,
-  featured = false,
-  attention = false,
-  className,
-}: HubTileProps) {
-  const id = React.useId().replace(/:/g, "");
+/** The nodes an ink-carve timeline drives, and a ref callback for the surface. */
+export function useInkParts() {
   const parts = React.useRef<InkCarveParts>({
     tile: null,
     flood: null,
@@ -57,10 +44,28 @@ function HubTile({
     scatter: null,
     gooGroup: null,
     seal: null,
+    brush: null,
   });
+  const setSurface = React.useCallback((node: HTMLElement | null) => {
+    parts.current.tile = node;
+  }, []);
+  // The layers register each node they own through this ref callback.
+  const bind = React.useCallback(
+    <K extends Exclude<keyof InkCarveParts, "tile">>(key: K) =>
+      (node: InkCarveParts[K]) => {
+        parts.current[key] = node;
+      },
+    [],
+  );
+  return { parts, setSurface, bind };
+}
+
+/** The flood and the two-script mark that `useInkCarve` animates. Place it
+ * first inside a positioned, isolated surface that carries the hover handlers. */
+export function InkLayers({ glyph, bind }: { glyph: HubGlyph; bind: ReturnType<typeof useInkParts>["bind"] }) {
+  const id = React.useId().replace(/:/g, "");
   const width = glyph.brush.length * 1000;
-  const handlers = useInkCarve(parts);
-  const brushRef = React.useRef<SVGGElement>(null);
+  const brushRef = React.useRef<SVGGElement | null>(null);
   const sealRef = React.useRef<SVGGElement | null>(null);
 
   // The seal lands exactly over the brush: same centre, same extent, so the
@@ -78,21 +83,7 @@ function HubTile({
     );
   }, [glyph]);
 
-  const setTile = React.useCallback((node: HTMLElement | null) => {
-    parts.current.tile = node;
-  }, []);
-  const words = (
-    <>
-      <span className="hub-title">
-        <span className="hub-icon">{icon}</span>
-        {title}
-        <ChevronRight className="hub-chevron" aria-hidden="true" />
-      </span>
-      <span className="hub-description">{description}</span>
-      {detail ? <span className="hub-detail">{detail}</span> : null}
-    </>
-  );
-  const body = (
+  return (
     <>
       <svg className="hub-flood" aria-hidden="true" focusable="false">
         <defs>
@@ -105,16 +96,12 @@ function HubTile({
           <circle
             className="hub-flood-wash"
             r={0}
-            ref={(node) => {
-              parts.current.wash = node;
-            }}
+            ref={bind("wash")}
           />
           <circle
             className="hub-flood-ink"
             r={0}
-            ref={(node) => {
-              parts.current.flood = node;
-            }}
+            ref={bind("flood")}
           />
         </g>
       </svg>
@@ -133,9 +120,7 @@ function HubTile({
               operator="dilate"
               radius={0}
               result="swell"
-              ref={(node) => {
-                parts.current.dilate = node;
-              }}
+              ref={bind("dilate")}
             />
             <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves={2} seed={3} result="grain" />
             <feDisplacementMap
@@ -145,16 +130,12 @@ function HubTile({
               xChannelSelector="R"
               yChannelSelector="B"
               result="run"
-              ref={(node) => {
-                parts.current.displace = node;
-              }}
+              ref={bind("displace")}
             />
             <feGaussianBlur
               in="run"
               stdDeviation={0}
-              ref={(node) => {
-                parts.current.blur = node;
-              }}
+              ref={bind("blur")}
             />
           </filter>
           <filter
@@ -173,37 +154,38 @@ function HubTile({
               xChannelSelector="R"
               yChannelSelector="G"
               result="scattered"
-              ref={(node) => {
-                parts.current.scatter = node;
-              }}
+              ref={bind("scatter")}
             />
             <feGaussianBlur
               in="scattered"
               stdDeviation={0}
               result="soft"
-              ref={(node) => {
-                parts.current.goo = node;
-              }}
+              ref={bind("goo")}
             />
             <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" />
           </filter>
         </defs>
-        <g className="hub-brush" ref={brushRef} filter={`url(#${id}-bleed)`}>
+        <g
+          className="hub-brush"
+          ref={(node) => {
+            brushRef.current = node;
+            bind("brush")(node);
+          }}
+          filter={`url(#${id}-bleed)`}
+        >
           {glyph.brush.map((d, index) => (
             <path key={index} d={d} />
           ))}
         </g>
         <g
           className="hub-seal"
-          ref={(node) => {
-            parts.current.gooGroup = node;
-          }}
+          ref={bind("gooGroup")}
           data-gather={`url(#${id}-gather)`}
         >
           <g
             ref={(node) => {
               sealRef.current = node;
-              parts.current.seal = node;
+              bind("seal")(node);
             }}
           >
             {glyph.seal.map((d, index) => (
@@ -212,6 +194,40 @@ function HubTile({
           </g>
         </g>
       </svg>
+    </>
+  );
+}
+
+/** One door into a section. At rest the mark is written with a brush; hovered
+ * or focused, ink floods the tile from the pointer, the brush bleeds away and
+ * scatters into the ink, which gathers into the same word in its small-seal form. */
+function HubTile({
+  href,
+  title,
+  description,
+  detail,
+  icon,
+  glyph,
+  featured = false,
+  attention = false,
+  className,
+}: HubTileProps) {
+  const { parts, setSurface: setTile, bind } = useInkParts();
+  const handlers = useInkCarve(parts);
+  const words = (
+    <>
+      <span className="hub-title">
+        <span className="hub-icon">{icon}</span>
+        {title}
+        <ChevronRight className="hub-chevron" aria-hidden="true" />
+      </span>
+      <span className="hub-description">{description}</span>
+      {detail ? <span className="hub-detail">{detail}</span> : null}
+    </>
+  );
+  const body = (
+    <>
+      <InkLayers glyph={glyph} bind={bind} />
       {words}
       <span className="hub-ink-copy" aria-hidden="true">
         {words}
