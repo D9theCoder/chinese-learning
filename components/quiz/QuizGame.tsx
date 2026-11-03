@@ -18,6 +18,7 @@ import { BonusFuse, ComboFlame, FinishScene, Lantern, SealStamp } from "./QuizAr
 import { db } from "@/lib/storage/db.client";
 import {
   createGame,
+  isBossRound,
   currentQuestion,
   isResumable,
   multiplier,
@@ -30,7 +31,7 @@ import {
   type Reward,
 } from "@/lib/quiz/game";
 import { quizHref } from "@/lib/quiz/deck";
-import { modeLabels, newSeed } from "@/lib/quiz/labels";
+import { difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck, QuizQuestion, QuizWord } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
 import { AddMissedToReview } from "@/components/review/AddMissedToReview";
@@ -195,7 +196,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   const [state, dispatch] = useReducer(
     (current: QuizGameState, action: Parameters<typeof quizReducer>[1]) => quizReducer(current, action, deck),
     undefined,
-    () => createGame(href, deck, config.lives),
+    () => createGame(href, deck, config.lives, config.difficulty),
   );
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState("");
@@ -248,11 +249,12 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       );
       void db
         .transaction("rw", db.quizResults, db.quizSessions, async () => {
-          const previous = await db.quizResults.filter((result) => result.mode === config.mode).toArray();
+          const previous = await db.quizResults.filter((result) => result.mode === config.mode && (result.difficulty ?? "medium") === config.difficulty).toArray();
           const previousBest = previous.reduce((top, result) => Math.max(top, result.score), 0);
           await db.quizResults.add({
             id: `${Date.now().toString(36)}-${config.seed}`,
             mode: config.mode,
+            difficulty: config.difficulty,
             chapters: config.chapters,
             length: state.order.length,
             lives: config.lives,
@@ -420,7 +422,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               <span className={quizBestMarkClass} aria-hidden="true">
                 最
               </span>
-              New personal best for {modeLabels[config.mode].toLowerCase()}
+              New personal best for {modeLabels[config.mode].toLowerCase()} on {difficultyLabels[config.difficulty]}
             </p>
           ) : null}
           <dl className={cn(quizResultListClass, "quiz-result-list")}>
@@ -580,7 +582,12 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         data-result={feedback ? (feedback.correct ? "correct" : "wrong") : undefined}
         aria-labelledby="quiz-question"
       >
-        <p className={quizCardMetaClass}>Chapter {question.lessonNumber}</p>
+        <p className={quizCardMetaClass}>
+          Chapter {question.lessonNumber}
+          {question.kind === "choice" && question.tag ? ` · ${question.tag}` : null}
+          {` · ${difficultyLabels[config.difficulty]}`}
+          {isBossRound(state) ? " · Boss round, double points" : null}
+        </p>
         {feedback?.correct ? <SealStamp /> : null}
         <QuestionBody
           question={question}
@@ -821,7 +828,11 @@ function QuestionBody({
           </span>
           {question.after}
         </p>
-        <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
+        {question.hideTranslation && !feedback ? (
+          <p className="my-0 mx-auto text-center text-muted-foreground">English hint hidden on Hard</p>
+        ) : (
+          <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
+        )}
         {feedback && question.pinyin ? (
           <p className="pinyin">
             <PinyinText>{question.pinyin}</PinyinText>

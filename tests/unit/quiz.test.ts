@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { answerForms, chapterScope, loadBank, loadCorpus, validateChapter } from "@/scripts/quiz-bank.mjs";
 import { buildDeck, chapterSummary, drillWords, parseQuizConfig, quizHref, type QuizSentence, type QuizSource, type QuizVocabulary } from "@/lib/quiz/deck";
-import { createGame, currentQuestion, isResumable, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
+import { createGame, currentQuestion, isBossRound, isResumable, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
 import { quizModes, selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
 
 const corpus: { vocabulary: QuizVocabulary[]; sentences: QuizSentence[] } = await loadCorpus();
 const banks = await loadBank();
 const source: QuizSource = { banks: banks.map(({ bank }) => bank as QuizBankChapter), vocabulary: corpus.vocabulary, sentences: corpus.sentences };
 const mounted = [...new Set(corpus.vocabulary.map((entry) => entry.lesson_number))].sort((a, b) => a - b);
-const config = (patch: Partial<QuizConfig> = {}): QuizConfig => ({ mode: "choice", chapters: [3, 5], length: 10, lives: 3, seed: "abcd1234", ...patch });
+const config = (patch: Partial<QuizConfig> = {}): QuizConfig => ({ mode: "choice", difficulty: "medium", chapters: [3, 5], length: 10, lives: 3, seed: "abcd1234", ...patch });
 const han = /\p{Script=Han}/gu;
 
 describe("app-authored quiz bank", () => {
@@ -116,11 +116,51 @@ describe("quiz decks", () => {
   });
   it("accepts only complete quiz URLs for mounted chapters", () => {
     expect(parseQuizConfig({ mode: "fill", chapters: "5,3,3", length: "20", lives: "5", seed: "abcd" }, mounted))
-      .toEqual({ mode: "fill", chapters: [3, 5], length: 20, lives: 5, seed: "abcd" });
+      .toEqual({ mode: "fill", difficulty: "medium", chapters: [3, 5], length: 20, lives: 5, seed: "abcd" });
     expect(parseQuizConfig({ mode: "fill", chapters: "all", length: "10", lives: "3", seed: "abcd" }, mounted)?.chapters).toEqual(mounted);
-    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "speak" }, { seed: "../x" }, { chapters: "1;2" }])
+    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "speak" }, { difficulty: "brutal" }, { seed: "../x" }, { chapters: "1;2" }])
       expect(parseQuizConfig({ mode: "fill", chapters: "1", length: "10", lives: "3", seed: "abcd", ...bad }, mounted)).toBeNull();
-    expect(quizHref({ ...config(), chapters: "all" })).toBe("/quiz/play?mode=choice&chapters=all&length=10&lives=3&seed=abcd1234");
+    expect(quizHref({ ...config(), chapters: "all" })).toBe("/quiz/play?mode=choice&difficulty=medium&chapters=all&length=10&lives=3&seed=abcd1234");
+  });
+});
+
+describe("quiz difficulty", () => {
+  it("plays links made before difficulty existed as medium", () => {
+    expect(parseQuizConfig({ mode: "fill", chapters: "3", length: "10", lives: "3", seed: "abcd" }, mounted)?.difficulty).toBe("medium");
+    expect(parseQuizConfig({ mode: "fill", difficulty: "hard", chapters: "3", length: "10", lives: "3", seed: "abcd" }, mounted)?.difficulty).toBe("hard");
+  });
+  it("builds a different deck per difficulty and leans toward the chosen tier", () => {
+    const tier = (difficulty: "easy" | "hard") => {
+      const deck = buildDeck(config({ mode: "choice", difficulty, chapters: mounted, length: 30 }), source);
+      const authored = deck.questions.filter((question) => question.kind === "choice" && question.id.startsWith("quiz-"));
+      return authored.reduce((total, question) => total + (question.kind === "choice" ? question.difficulty : 0), 0) / Math.max(authored.length, 1);
+    };
+    expect(tier("hard")).toBeGreaterThan(tier("easy"));
+  });
+  it("hides the English hint on hard blanks only", () => {
+    for (const difficulty of ["easy", "medium", "hard"] as const)
+      for (const question of buildDeck(config({ mode: "fill", difficulty, chapters: [5], length: 10 }), source).questions)
+        expect(question.kind === "fill" && question.hideTranslation).toBe(difficulty === "hard");
+  });
+  it("turns textbook sentences into translation puzzles with the printed Hanzi as the answer", () => {
+    const sentences = new Map(corpus.sentences.map((entry) => [entry.hanzi, entry]));
+    const deck = buildDeck(config({ mode: "choice", chapters: mounted, length: 30 }), source);
+    const puzzles = [...deck.questions, ...deck.reserve].filter((question) => question.kind === "choice" && question.id.startsWith("sentence:"));
+    expect(puzzles.length).toBeGreaterThan(0);
+    for (const question of puzzles) {
+      if (question.kind !== "choice") continue;
+      expect(sentences.has(question.choices[question.answer]), question.id).toBe(true);
+      expect(question.prompt).toContain(sentences.get(question.choices[question.answer])!.translation!.trim());
+    }
+  });
+  it("scores by difficulty and doubles the boss round", () => {
+    const deck = buildDeck(config({ length: 10 }), source);
+    const hit: QuizAction = { type: "answer", choice: 0, correct: true, elapsedMs: 20000 };
+    expect(quizReducer(createGame("k", deck, 3, "hard"), hit, deck).score).toBe(130);
+    expect(quizReducer(createGame("k", deck, 3, "easy"), hit, deck).score).toBe(80);
+    const last = { ...createGame("k", deck, 3), index: 9 };
+    expect(isBossRound(last)).toBe(true);
+    expect(quizReducer(last, hit, deck).score).toBe(200);
   });
 });
 

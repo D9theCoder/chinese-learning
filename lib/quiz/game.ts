@@ -1,4 +1,4 @@
-import type { QuizDeck, QuizQuestion } from "./types";
+import type { QuizDeck, QuizDifficulty, QuizQuestion } from "./types";
 
 export const powerUps = ["split", "shield", "skip"] as const;
 export type PowerUp = (typeof powerUps)[number];
@@ -21,6 +21,8 @@ export type QuizGameState = {
   index: number;
   lives: number;
   maxLives: number;
+  /** Points per correct answer before combo and boss multipliers; runs saved before difficulty omit it. */
+  basePoints?: number;
   score: number;
   streak: number;
   bestStreak: number;
@@ -47,10 +49,16 @@ export const startingPowerUps: Record<PowerUp, number> = { split: 1, shield: 1, 
 const rewardCycle: PowerUp[] = ["shield", "split", "skip"];
 export const rewardEvery = 5;
 
-export function createGame(key: string, deck: QuizDeck, lives: number): QuizGameState {
+export const basePointsByDifficulty: Record<QuizDifficulty, number> = { easy: 80, medium: 100, hard: 130 };
+/** The last question of a run of five or more is worth double. */
+export function isBossRound(state: Pick<QuizGameState, "index" | "order">) {
+  return state.order.length >= 5 && state.index === state.order.length - 1;
+}
+
+export function createGame(key: string, deck: QuizDeck, lives: number, difficulty: QuizDifficulty = "medium"): QuizGameState {
   return {
     version: 1, key, order: deck.questions.map((question) => question.id), reserveUsed: 0, index: 0,
-    lives, maxLives: lives, score: 0, streak: 0, bestStreak: 0, rewardsEarned: 0,
+    lives, maxLives: lives, basePoints: basePointsByDifficulty[difficulty], score: 0, streak: 0, bestStreak: 0, rewardsEarned: 0,
     powerUps: { ...startingPowerUps }, shield: false, hidden: [], flipped: false,
     phase: deck.questions.length ? "question" : "finished", feedback: null, answers: [],
   };
@@ -77,7 +85,7 @@ export function quizReducer(state: QuizGameState, action: QuizAction, deck: Quiz
       const answers = [...state.answers, { questionId: question.id, correct: action.correct }];
       if (action.correct) {
         const streak = state.streak + 1;
-        const points = 100 * multiplier(streak) + speedBonus(action.elapsedMs);
+        const points = Math.round((state.basePoints ?? 100) * multiplier(streak) * (isBossRound(state) ? 2 : 1)) + speedBonus(action.elapsedMs);
         const earned = streak % rewardEvery === 0;
         const reward: Reward | null = !earned ? null
           : state.lives < state.maxLives ? "life" : rewardCycle[state.rewardsEarned % rewardCycle.length];
