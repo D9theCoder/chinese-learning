@@ -63,7 +63,7 @@
 .quiz-mode-copy { font-weight: 400; font-size: var(--type-label); color: var(--muted-foreground); line-height: 1.45; padding-inline: 4px; }
 .quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-copy { color: var(--foreground); }
 .quiz-mode-meta { margin-top: 6px; padding-inline: 4px; font-size: var(--type-micro); font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.quiz-mode-soon { opacity: 1; background: transparent; border-style: dashed; }
+.quiz-mode-soon { opacity: 1; background: transparent; }
 .quiz-mode-soon .quiz-mode-window { background: var(--muted); }
 .quiz-mode-soon .quiz-mode-name { color: var(--muted-foreground); }
 .quiz-mode-soon .quiz-mode-meta { color: var(--warning-text); }
@@ -169,7 +169,6 @@
 .quiz-mode-art .art-option circle { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; }
 .quiz-mode-art .art-option line { stroke: var(--quiz-on-night-muted); stroke-width: 3; stroke-linecap: round; }
 .quiz-mode-art .art-check { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
-.quiz-mode-art .art-locked * { fill: none; stroke: var(--control-border); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .quiz-mode-art .art-padlock * { fill: var(--muted); stroke: var(--muted-foreground); stroke-width: 2; }
 .quiz-mode-art .art-padlock path { fill: none; }
 

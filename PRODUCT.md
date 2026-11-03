@@ -279,6 +279,18 @@ Backups accept optional new records and review metadata while retaining support
 for older exports. The design and implementation contract is documented in
 [Connected study plan](docs/kanban/completed/connected-study-plan.md).
 
+## Mobile navigation
+
+Owner-authorized on 2026-11-03. The five phone tabs are Home, Learn, Practice,
+Review, and Search. Learn groups Textbook lessons and Express Learn; Practice
+groups Handwriting and Quiz. Search opens the existing source vocabulary lookup.
+The hubs preserve direct activity entry and offer continuation from the existing
+saved study-position records. The Quiz setup retains its unfinished-run resume.
+Home keeps its current continuation and Quiz shortcut. Grouping entry points
+never combines completion, review enrollment, handwriting status, or quiz results.
+Existing URLs and records remain valid. Desktop navigation retains its original
+links, labels, icons, order, and placement; only phone navigation is regrouped.
+
 ## Quiz
 
 Requested by the owner on 2026-11-03. `/quiz` offers Flash cards, Fill in the

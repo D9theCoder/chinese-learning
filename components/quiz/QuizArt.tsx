@@ -123,12 +123,6 @@ export function ModeArt({ mode }: { mode: QuizMode | "soon" }) {
         <path d="M18 51l4 4 7-8" className="art-check" />
       </> : null}
       {mode === "soon" ? <>
-        <g className="art-locked">
-          <line x1="60" y1="2" x2="60" y2="10" />
-          <ellipse cx="60" cy="32" rx="19" ry="20" />
-          <rect x="52" y="10" width="16" height="4" rx="1" />
-          <rect x="53" y="52" width="14" height="4" rx="1" />
-        </g>
         <g className="art-padlock">
           <path d="M53 33v-5a7 7 0 0 1 14 0v5" />
           <rect x="50" y="33" width="20" height="15" rx="3" />

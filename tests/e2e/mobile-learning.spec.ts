@@ -656,11 +656,11 @@ test("desktop and phone capture in one inspection batch", async ({
   expect(canvasBox!.y + canvasBox!.height).toBeLessThan(navBox!.y);
   await page.screenshot({ path: ".impeccable/review/mobile-writing.png" });
 
-  // Source search is secondary; Express occupies the primary phone destination.
+  // Source search has its own tab; Express belongs to Learn.
   await page.goto("/vocabulary");
   await expect(page.getByRole("link", { name: "Back to Express Learn" })).toBeVisible();
   await page.getByRole("link", { name: "Back to Express Learn" }).click();
-  await expect(page.locator('.bottom-nav a[href="/express"][aria-current="page"]')).toBeVisible();
+  await expect(page.locator('.bottom-nav a[href="/learn"][aria-current="page"]')).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const labelsFit = await page.locator(".bottom-nav a").evaluateAll((links) => {

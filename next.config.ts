@@ -27,6 +27,8 @@ const withSerwist = withSerwistInit({
   reloadOnOnline: false,
   globPublicPatterns: ["**/*", "!hanzi-data/**/*", "!phonetics/**/*", "!sw*", "!swe-worker*"],
   additionalPrecacheEntries: [
+    "/learn",
+    "/practice",
     "/writing",
     "/offline",
     "/express",
