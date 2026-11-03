@@ -37,7 +37,7 @@ export type QuizBankChapter = {
   fill_blank: BankFillBlank[];
 };
 
-export const quizModes = ["flashcards", "fill", "choice", "listen"] as const;
+export const quizModes = ["flashcards", "fill", "choice", "listen", "match", "scramble", "tone"] as const;
 export type QuizMode = (typeof quizModes)[number];
 export const quizDifficulties = ["easy", "medium", "hard"] as const;
 export type QuizDifficulty = (typeof quizDifficulties)[number];
@@ -99,7 +99,38 @@ export type FillQuestion = {
   difficulty: Tier;
   word: QuizWord;
 };
-export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion;
+/** Pair Lanterns: one board of words to link with their meanings. Both columns
+ * hold the same words in different shuffled orders. */
+export type MatchQuestion = {
+  kind: "match";
+  id: string;
+  lessonNumber: number;
+  difficulty: Tier;
+  hanzi: QuizWord[];
+  meanings: QuizWord[];
+  /** Easy boards print the pinyin under each Hanzi; harder ones reveal it on a match. */
+  showPinyin: boolean;
+};
+export type ScrambleTile = { text: string; decoy: boolean };
+/** Sentence Scramble: word tiles, shuffled, to put back in order. */
+export type ScrambleQuestion = {
+  kind: "scramble";
+  id: string;
+  lessonNumber: number;
+  difficulty: Tier;
+  /** Shuffled tiles, decoys included. */
+  tiles: ScrambleTile[];
+  /** Correct sentence without punctuation or spaces, to compare an arrangement against. */
+  answer: string;
+  /** The sentence as written, shown once answered. */
+  sentence: string;
+  translation: string;
+  /** Printed pinyin of a source sentence; app-authored sentences never get any. */
+  pinyin: string | null;
+  fromSource: boolean;
+  words: QuizWord[];
+};
+export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion | MatchQuestion | ScrambleQuestion;
 
 export type QuizDeck = {
   questions: QuizQuestion[];
@@ -115,6 +146,10 @@ export type QuizChapterSummary = {
   drillWords: string[];
   authoredChoice: number;
   fill: number;
+  /** Hanzi of drillable words whose printed pinyin gives a reliable tone pattern. */
+  toneWords: string[];
+  /** Distinct sentences that split into word tiles. */
+  scrambleSentences: string[];
 };
 
 export function selectionCounts(chapters: readonly QuizChapterSummary[]): Record<QuizMode, number> {
@@ -124,5 +159,8 @@ export function selectionCounts(chapters: readonly QuizChapterSummary[]): Record
     choice: words + chapters.reduce((total, chapter) => total + chapter.authoredChoice, 0),
     listen: words,
     fill: chapters.reduce((total, chapter) => total + chapter.fill, 0),
+    match: words,
+    scramble: new Set(chapters.flatMap((chapter) => chapter.scrambleSentences)).size,
+    tone: new Set(chapters.flatMap((chapter) => chapter.toneWords)).size,
   };
 }

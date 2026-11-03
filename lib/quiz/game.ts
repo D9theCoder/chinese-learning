@@ -1,4 +1,4 @@
-import type { QuizDeck, QuizDifficulty, QuizQuestion } from "./types";
+import type { QuizDeck, QuizDifficulty, QuizQuestion, QuizWord } from "./types";
 
 export const powerUps = ["split", "shield", "skip"] as const;
 export type PowerUp = (typeof powerUps)[number];
@@ -35,9 +35,14 @@ export type QuizGameState = {
   phase: "question" | "feedback" | "finished";
   feedback: QuizFeedback | null;
   answers: QuizAnswer[];
+  /** Words linked wrongly on Pair Lanterns boards; runs saved before that game omit it. */
+  missedWordIds?: string[];
 };
 export type QuizAction =
-  | { type: "answer"; choice: number | null; correct: boolean; elapsedMs: number | null }
+  /** `cleared` finishes a board whose misses were already charged one by one:
+   * it still scores, but `correct` records whether the board was flawless. */
+  | { type: "answer"; choice: number | null; correct: boolean; elapsedMs: number | null; cleared?: boolean }
+  | { type: "miss"; wordIds: string[] }
   | { type: "next" }
   | { type: "flip" }
   | { type: "split"; hidden: number[] }
@@ -83,7 +88,7 @@ export function quizReducer(state: QuizGameState, action: QuizAction, deck: Quiz
     case "answer": {
       if (state.phase !== "question" || !question) return state;
       const answers = [...state.answers, { questionId: question.id, correct: action.correct }];
-      if (action.correct) {
+      if (action.correct || action.cleared) {
         const streak = state.streak + 1;
         const points = Math.round((state.basePoints ?? 100) * multiplier(streak) * (isBossRound(state) ? 2 : 1)) + speedBonus(action.elapsedMs);
         const earned = streak % rewardEvery === 0;
@@ -105,6 +110,17 @@ export function quizReducer(state: QuizGameState, action: QuizAction, deck: Quiz
         feedback: { choice: action.choice, correct: false, points: 0, shieldUsed, reward: null },
       };
     }
+    case "miss": {
+      // One wrong link on a Pair Lanterns board costs a lantern, or the shield, right away.
+      if (state.phase !== "question" || question?.kind !== "match") return state;
+      const lives = state.shield ? state.lives : Math.max(0, state.lives - 1);
+      const missedWordIds = [...new Set([...(state.missedWordIds ?? []), ...action.wordIds])];
+      const next = { ...state, streak: 0, shield: false, lives, missedWordIds };
+      return lives > 0 ? next : {
+        ...next, answers: [...state.answers, { questionId: question.id, correct: false }], phase: "feedback", flipped: true,
+        feedback: { choice: null, correct: false, points: 0, shieldUsed: false, reward: null },
+      };
+    }
     case "next": {
       if (state.phase !== "feedback") return state;
       const finished = state.lives === 0 || state.index + 1 >= state.order.length;
@@ -113,7 +129,7 @@ export function quizReducer(state: QuizGameState, action: QuizAction, deck: Quiz
         : { ...state, index: state.index + 1, phase: "question", feedback: null, hidden: [], flipped: false };
     }
     case "split":
-      if (state.phase !== "question" || state.powerUps.split < 1 || state.hidden.length || !question || question.kind === "flash") return state;
+      if (state.phase !== "question" || state.powerUps.split < 1 || state.hidden.length || !question || !canSplit(question)) return state;
       return { ...state, hidden: action.hidden, powerUps: { ...state.powerUps, split: state.powerUps.split - 1 } };
     case "shield":
       if (state.phase !== "question" || state.powerUps.shield < 1 || state.shield) return state;
@@ -134,9 +150,18 @@ export function currentQuestion(state: QuizGameState, deck: QuizDeck): QuizQuest
   return deck.questions.find((question) => question.id === id) ?? deck.reserve.find((question) => question.id === id);
 }
 
-/** Two wrong options for Split to remove, never the answer. */
+/** Whether 50/50 has anything to remove: wrong options, or Scramble's extra tiles. */
+export function canSplit(question: QuizQuestion) {
+  if (question.kind === "flash" || question.kind === "match") return false;
+  return question.kind !== "scramble" || question.tiles.some((tile) => tile.decoy);
+}
+
+/** Two wrong options for Split to remove, never the answer. On Scramble it
+ * removes the extra tiles that are not part of the sentence. */
 export function splitChoices(question: QuizQuestion, random: () => number = Math.random) {
-  if (question.kind === "flash") return [];
+  if (!canSplit(question)) return [];
+  if (question.kind === "scramble") return question.tiles.flatMap((tile, index) => (tile.decoy ? [index] : [])).slice(0, 2);
+  if (question.kind === "flash" || question.kind === "match") return [];
   const count = question.kind === "fill" ? question.options.length : question.choices.length;
   const wrong = Array.from({ length: count }, (_, index) => index).filter((index) => index !== question.answer);
   for (let index = wrong.length - 1; index > 0; index--) {
@@ -144,6 +169,30 @@ export function splitChoices(question: QuizQuestion, random: () => number = Math
     [wrong[index], wrong[swap]] = [wrong[swap], wrong[index]];
   }
   return wrong.slice(0, 2).sort((a, b) => a - b);
+}
+
+/** Whether the speed bonus clock applies; boards and sentence puzzles take as long as they take. */
+export const isTimed = (question: QuizQuestion) => question.kind === "choice" || question.kind === "fill";
+
+export function questionWords(question: QuizQuestion): QuizWord[] {
+  if (question.kind === "choice" || question.kind === "scramble") return question.words;
+  if (question.kind === "match") return question.hanzi;
+  return [question.word];
+}
+/** Words to revisit: everything in a missed question, plus each word linked
+ * wrongly on a board (a board missed word by word is not missed as a whole). */
+export function missedWords(state: Pick<QuizGameState, "answers" | "missedWordIds">, deck: QuizDeck): QuizWord[] {
+  const all = [...deck.questions, ...deck.reserve];
+  const known = new Map(all.flatMap(questionWords).map((word) => [word.id, word]));
+  const words = [
+    ...state.answers.filter((answer) => !answer.correct).flatMap((answer) => {
+      const question = all.find((item) => item.id === answer.questionId);
+      return question && question.kind !== "match" ? questionWords(question) : [];
+    }),
+    ...(state.missedWordIds ?? []).flatMap((id) => known.get(id) ?? []),
+  ];
+  const seen = new Set<string>();
+  return words.filter((word) => !seen.has(word.id) && Boolean(seen.add(word.id)));
 }
 
 /** A saved run is resumable only when it still fits this deck. */
