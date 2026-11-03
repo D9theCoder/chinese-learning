@@ -56,6 +56,8 @@
   color: var(--on-night);
   padding: 24px 26px;
 }
+/* On the dark ground a night panel is close in value; a hairline keeps its edge. */
+:root[data-theme="dark"] .night-panel { border: 1px solid var(--night-edge); }
 .night-panel h1,
 .night-panel h2 { color: var(--on-night); }
 .night-panel :focus-visible { outline-color: var(--glow); }
@@ -168,9 +170,21 @@
 }
 
 /* ---- Hub tile: a door into a section ---------------------------------------
-   Large bilingual mark, title, one line of use. `data-featured` renders the
-   night variant. Used by the Express hub and Home. */
+   Calligraphic mark, title, one line of use. `data-featured` renders the night
+   variant. Used by the Express hub and Home.
+
+   Ink to stone: hovered or keyboard-focused, ink floods the tile from the
+   pointer, the running-script mark bleeds away and the same word is carved in
+   its Shuowen small-seal form, cut contour by contour, filled, then struck by
+   a gleam. ink-carve.ts scrubs one interruptible timeline and writes the
+   progress variables below; everything here only maps them to paint. */
 .hub-tile {
+  --hub-brush: var(--primary);
+  /* The brush ink once the flood overtakes it, so its bleed stays visible. */
+  --hub-brush-inked: var(--on-night-muted);
+  --hub-flood: var(--night);
+  --hub-seal: var(--gold);
+  --hub-chip: var(--glow);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -186,6 +200,14 @@
     border-color var(--motion-feedback) var(--motion-ease-out),
     background-color var(--motion-feedback) var(--motion-ease-out);
 }
+.hub-tile[data-featured] {
+  --hub-brush: var(--gold);
+  --hub-brush-inked: var(--gold-deep);
+  --hub-flood: var(--surface);
+  --hub-seal: var(--cinnabar);
+  --hub-chip: var(--cinnabar);
+}
+.hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
   min-height: 196px;
   padding-top: 100px;
@@ -195,35 +217,63 @@
 }
 .hub-tile[data-featured] { justify-content: flex-end; min-height: 320px; padding: 130px 28px 28px; }
 .hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
+.hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hub-tile[data-featured]:focus-visible { outline-color: var(--glow); outline-offset: -6px; }
+.hub-tile[data-featured][data-ink]:focus-visible { outline-color: var(--primary); }
+.hub-tile > :is(.hub-title, .hub-description, .hub-detail) { position: relative; z-index: 2; }
+
+.hub-flood {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--flood-opacity, 1);
+  pointer-events: none;
+}
+.hub-flood circle { fill: var(--hub-flood); }
+.hub-flood .hub-flood-wash { opacity: 0.28; }
 
 .hub-mark {
   position: absolute;
-  inset: 12px 18px auto auto;
-  z-index: -1;
-  display: grid;
-  justify-items: end;
-  line-height: 1;
+  top: 14px;
+  right: 18px;
+  z-index: 1;
+  width: auto;
+  height: clamp(3.75rem, 8vw, 4.9rem);
+  overflow: visible;
   pointer-events: none;
-  transition: transform var(--motion-rise) var(--motion-ease-glide);
 }
-.hub-mark-zh {
-  font-size: clamp(2.75rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--accent);
+.hub-tile[data-featured] .hub-mark { top: 22px; right: 24px; height: clamp(4.75rem, 11vw, 7.25rem); }
+.hub-brush {
+  fill: var(--hub-brush);
+  opacity: var(--brush-opacity, 1);
+  transition: fill 260ms var(--motion-ease-out);
 }
-.hub-mark-pinyin {
-  margin-top: 6px;
-  font-size: var(--type-label);
-  letter-spacing: 0.08em;
-  color: var(--selected-border);
+.hub-tile[data-ink] .hub-brush { fill: var(--hub-brush-inked); }
+.hub-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Seal outlines sit small in their em cells; carve them at the brush's size. */
+  transform: scale(calc(var(--seal-scale, 1) * 1.14));
 }
-.hub-tile[data-featured] .hub-mark { inset: 22px 26px auto auto; }
-.hub-tile[data-featured] .hub-mark-zh { font-size: clamp(3.5rem, 9vw, 6rem); color: var(--gold); }
-.hub-tile[data-featured] .hub-mark-pinyin { color: var(--on-night-muted); }
-.hub-tile:hover .hub-mark { transform: translate(-4px, 4px); }
+.hub-seal-fill { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
+.hub-seal-trace path {
+  fill: none;
+  stroke: var(--hub-seal);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  /* Each contour cuts in its own window: it starts at carve = order × 0.6. */
+  stroke-dashoffset: calc(1 - clamp(0, (var(--carve, 0) - var(--order, 0) * 0.6) / 0.4, 1));
+  opacity: var(--trace-opacity, 0);
+}
+.hub-seal-gleam {
+  opacity: calc(var(--seal-fill, 0) * 0.7);
+  transform: translateX(calc(var(--gleam, 0) * 2700px)) skewX(-18deg);
+}
+.hub-chips path { fill: var(--hub-chip); }
 
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
@@ -256,14 +306,21 @@
   font-variant-numeric: tabular-nums;
 }
 .hub-tile[data-featured] .hub-detail { color: var(--on-night-muted); }
+.hub-tile :is(.hub-title, .hub-description, .hub-detail, .hub-icon) {
+  transition: color 220ms var(--motion-ease-out);
+}
+/* Inked: the flood has crossed the copy, so the copy swaps to the flood's ink. */
+.hub-tile[data-ink]:not([data-featured]) :is(.hub-title, .hub-description) { color: var(--on-night); }
+.hub-tile[data-ink]:not([data-featured]) .hub-detail { color: var(--on-night-muted); }
+.hub-tile[data-ink]:not([data-featured]) .hub-icon { color: var(--glow); }
+.hub-tile[data-featured][data-ink] .hub-title { color: var(--primary); }
+.hub-tile[data-featured][data-ink] .hub-description { color: var(--foreground); }
+.hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
+.hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
   .hub-tile:not([data-featured]) { min-height: 176px; padding: 88px 20px 20px; }
   .hub-tile[data-featured] { min-height: 230px; padding: 100px 20px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hub-mark, .hub-title > .hub-chevron { transition: none; }
-  .hub-tile:hover .hub-mark { transform: none; }
+  .hub-title > .hub-chevron { transition: none; }
 }
-
-.hub-tile[data-attention]:not([data-featured]) .hub-mark-zh { color: color-mix(in srgb, var(--gold) 60%, var(--surface)); }
-.hub-tile[data-attention]:not([data-featured]) .hub-mark-pinyin { color: var(--gold-deep); }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { answerForms, chapterScope, loadBank, loadCorpus, validateChapter } from "@/scripts/quiz-bank.mjs";
 import { buildDeck, chapterSummary, drillWords, parseQuizConfig, quizHref, type QuizSentence, type QuizSource, type QuizVocabulary } from "@/lib/quiz/deck";
 import { createGame, currentQuestion, isResumable, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
-import { selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
+import { quizModes, selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
 
 const corpus: { vocabulary: QuizVocabulary[]; sentences: QuizSentence[] } = await loadCorpus();
 const banks = await loadBank();
@@ -41,7 +41,7 @@ describe("quiz decks", () => {
       .not.toEqual(buildDeck(config(), source).questions.map((question) => question.id));
   });
   it("only shows characters taught up to the selected chapters", () => {
-    for (const mode of ["flashcards", "fill", "choice"] as QuizMode[]) {
+    for (const mode of quizModes) {
       for (const chapter of mounted) {
         const allowed = chapterScope(corpus, chapter).characters;
         const deck = buildDeck(config({ mode, chapters: [chapter], length: 30 }), source);
@@ -51,7 +51,7 @@ describe("quiz decks", () => {
     }
   });
   it("keeps every answer key inside its options and options distinct", () => {
-    for (const mode of ["fill", "choice"] as QuizMode[]) {
+    for (const mode of ["fill", "choice", "listen"] as QuizMode[]) {
       const deck = buildDeck(config({ mode, chapters: mounted, length: 30 }), source);
       for (const question of deck.questions) {
         if (question.kind === "flash") continue;
@@ -76,9 +76,25 @@ describe("quiz decks", () => {
     const summaries = mounted.map((lessonNumber) => chapterSummary(source, { lessonNumber, titleZh: "", titleEn: null }));
     for (const chapters of [[1], [7], [2, 3], mounted]) {
       const counts = selectionCounts(summaries.filter((summary) => chapters.includes(summary.lessonNumber)));
-      for (const mode of ["flashcards", "fill", "choice"] as QuizMode[]) {
+      for (const mode of quizModes) {
         const deck = buildDeck(config({ mode, chapters, length: 30 }), source);
         expect(deck.questions.length + deck.reserve.length, `${mode} ${chapters}`).toBe(Math.min(counts[mode], 33));
+      }
+    }
+  });
+  it("plays Listen and pick by sound: the heard word is the answer and no option sounds the same", () => {
+    const pinyin = new Map(corpus.vocabulary.map((entry) => [entry.hanzi, entry.pinyin.toLowerCase().replace(/[^\p{L}]/gu, "")]));
+    for (const chapters of [[1], mounted]) {
+      const deck = buildDeck(config({ mode: "listen", chapters, length: 30 }), source);
+      expect(deck.questions.length).toBeGreaterThan(0);
+      for (const question of deck.questions) {
+        if (question.kind !== "choice") throw new Error("listen questions are choices");
+        expect(question.audio).toBe(question.choices[question.answer]);
+        expect(question.audio).toBe(question.words[0].hanzi);
+        expect(question.promptZh).toBeNull();
+        expect(question.promptPinyin).toBeNull();
+        for (const [index, choice] of question.choices.entries())
+          if (index !== question.answer) expect(pinyin.get(choice)).not.toBe(pinyin.get(question.audio!));
       }
     }
   });
@@ -86,7 +102,7 @@ describe("quiz decks", () => {
     expect(parseQuizConfig({ mode: "fill", chapters: "5,3,3", length: "20", lives: "5", seed: "abcd" }, mounted))
       .toEqual({ mode: "fill", chapters: [3, 5], length: 20, lives: 5, seed: "abcd" });
     expect(parseQuizConfig({ mode: "fill", chapters: "all", length: "10", lives: "3", seed: "abcd" }, mounted)?.chapters).toEqual(mounted);
-    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "listen" }, { seed: "../x" }, { chapters: "1;2" }])
+    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "speak" }, { seed: "../x" }, { chapters: "1;2" }])
       expect(parseQuizConfig({ mode: "fill", chapters: "1", length: "10", lives: "3", seed: "abcd", ...bad }, mounted)).toBeNull();
     expect(quizHref({ ...config(), chapters: "all" })).toBe("/quiz/play?mode=choice&chapters=all&length=10&lives=3&seed=abcd1234");
   });

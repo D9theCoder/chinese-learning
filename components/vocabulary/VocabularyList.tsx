@@ -336,11 +336,13 @@ function VocabularyRows({
           </div> : null}
             </>
           )}
-          <SourceDetails
-            source={object(selected?.source)}
-            verification={object(selected?.verification)}
-            id={text(selected?.id)}
-          />
+          {practiceCharacter ? null : (
+            <SourceDetails
+              source={object(selected?.source)}
+              verification={object(selected?.verification)}
+              id={text(selected?.id)}
+            />
+          )}
         </SheetContent>
       </Sheet>
     </>

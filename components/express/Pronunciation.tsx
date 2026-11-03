@@ -13,9 +13,14 @@ const SpeechContext = createContext<{
   state: SpeechState;
   recording: RecordingState;
   speak: (id: string, value: string) => void;
+  stop: () => void;
   playRecording: (id: string, src: string) => void;
   recheck: () => void;
 } | null>(null);
+/** Device speech for controls that are not a plain sound button (Listen and pick). */
+export function usePronunciation() {
+  return useContext(SpeechContext);
+}
 export function PronunciationProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
   const query = useSearchParams().toString();
@@ -38,6 +43,7 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
   }, [scope]);
   return <SpeechContext.Provider value={{ state, recording,
     speak: (id, value) => { recordings.current?.stop(); adapter.current?.speak(id, value); },
+    stop: () => { adapter.current?.stop(); recordings.current?.stop(); },
     playRecording: (id, src) => { adapter.current?.stop(); recordings.current?.play(id, src); },
     recheck: () => adapter.current?.discover() }}>{children}</SpeechContext.Provider>;
 }

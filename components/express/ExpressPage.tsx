@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { HubTile } from "@/components/ui/hub-tile";
+import { vocabularyMark, grammarMark, topicsMark } from "@/components/ui/hub-glyphs.generated";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { LabeledField } from "@/components/ui/labeled-field";
@@ -117,9 +118,9 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return <>
     <PageHeading title="Express Learn" description="A few words. A useful pattern. Something to say." />
     <div className="express-hub-menu">
-      <HubTile featured href="/express/words" title="Word list" icon={<List aria-hidden="true" />} mark="词汇" pinyin="cíhuì" description="Find a word, chapter by chapter." detail={`${overview.coverage.words} words · ${overview.books.reduce((sum, book) => sum + book.chapters.length, 0)} chapters`} />
-      <HubTile href="/express/grammar" title="Grammar" icon={<Languages aria-hidden="true" />} mark="语法" pinyin="yǔfǎ" description="Understand how words fit together." detail={`${overview.coverage.grammar - overview.coverage.unclassified} points · Word, phrase & sentence`} />
-      <HubTile href={hskHref} title="Specialized HSK topics" icon={<MessagesSquare aria-hidden="true" />} mark="话题" pinyin="huàtí" description={hskDescription} detail={publishedCourses.length === 1 ? `App-curated collections · HSK ${publishedCourses[0].level}` : "App-curated collections"} />
+      <HubTile featured href="/express/words" title="Word list" icon={<List aria-hidden="true" />} glyph={vocabularyMark} description="Find a word, chapter by chapter." detail={`${overview.coverage.words} words · ${overview.books.reduce((sum, book) => sum + book.chapters.length, 0)} chapters`} />
+      <HubTile href="/express/grammar" title="Grammar" icon={<Languages aria-hidden="true" />} glyph={grammarMark} description="Understand how words fit together." detail={`${overview.coverage.grammar - overview.coverage.unclassified} points · Word, phrase & sentence`} />
+      <HubTile href={hskHref} title="Specialized HSK topics" icon={<MessagesSquare aria-hidden="true" />} glyph={topicsMark} description={hskDescription} detail={publishedCourses.length === 1 ? `App-curated collections · HSK ${publishedCourses[0].level}` : "App-curated collections"} />
     </div>
     <Button asChild variant="link"><Link href="/vocabulary"><Search size={18} aria-hidden="true" />Search source</Link></Button>
     <Button asChild variant="link"><Link href="/express/flagged"><Bookmark size={18} aria-hidden="true" />Flagged material</Link></Button>

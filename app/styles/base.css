@@ -118,6 +118,59 @@
   --default-transition-duration: var(--motion-feedback);
   --default-transition-timing-function: var(--motion-ease-out);
 }
+/* Dark theme: night study. The deep-teal shell becomes the ground, study
+   surfaces lift one step above it, and teal flips to a light mint ink so it
+   still marks primary actions and headings. Every text pair keeps the light
+   theme's contrast floor (4.5:1, tone colors included on mint selection).
+   The resolved theme is written to <html data-theme> before first paint by
+   the inline script in app/layout.tsx. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d1d20;
+  --foreground: #dbe7e4;
+  --surface: #142a2e;
+  --primary: #8ccfc0;
+  --primary-hover: #a6ddcf;
+  --primary-foreground: #0a2226;
+  --muted: #1c3438;
+  --muted-foreground: #a0b6b2;
+  --border: #2b4448;
+  --accent: #1d483f;
+  --pinyin-ink: #c1b1dc;
+  --tone-1: #f39aa8;
+  --tone-2: #97bdf0;
+  --tone-3: #dcc45f;
+  --tone-4: #d0a7e6;
+  --info-background: #18304a;
+  --info-text: #aecbf3;
+  --control-border: #6a8682;
+  --scrollbar-thumb: #3a5559;
+  --destructive: #f0868a;
+  --danger-background: #3b1e21;
+  --error-text: #f6a9ac;
+  --warning-background: #382f14;
+  --warning-text: #ecd28d;
+  --success-background: #16352a;
+  --success-text: #a3dcb8;
+  --selected-border: #5fae92;
+  --vocabulary-hover: #193236;
+  --vocabulary-border: #26403f;
+  --dialogue-border: #26403f;
+  --table-head: #1c3438;
+  --skeleton: #22393d;
+  --brand-border: #4d7d79;
+  --header-muted: #a9c6c1;
+  --writing-border: #6a8682;
+  --writing-guide: #26403f;
+  --writing-ink: #8ccfc0;
+  --writing-outline: #2f4a4e;
+  --writing-highlight: #6cc3a2;
+  --sheet-overlay: #020c0eb3;
+  --focus: #7aa5ff;
+  --night: #16484d;
+  --night-edge: rgb(255 255 255 / 0.08);
+  --cinnabar: #e2665e;
+}
 * {
   box-sizing: border-box;
 }
@@ -578,8 +631,9 @@ a.express-menu-row:focus-visible {
 .app-header {
   min-height: 76px;
   padding: 16px 24px;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  /* The shell is always night, in both themes. */
+  background: var(--night);
+  color: var(--on-night);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -623,8 +677,14 @@ a.express-menu-row:focus-visible {
   color: var(--header-muted);
 }
 .header-settings[aria-current] {
-  background: var(--primary-hover);
-  color: var(--primary-foreground);
+  background: rgb(255 255 255 / 0.12);
+  color: var(--on-night);
+}
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
 }
 .app-layout {
   max-width: 1320px;
@@ -1846,8 +1906,35 @@ a.express-menu-row:focus-visible {
 .sheet-practice {
   margin-top: 24px;
 }
-.sheet-writing { margin-top: 12px; display: grid; gap: 8px; }
-.sheet-writing > [data-slot="button"]:first-child { justify-self: start; }
+/* In-sheet writing practice: one compact screen with no scrolling. The canvas
+   takes whatever height the controls leave; Practice, Animate and Outline share
+   one row beneath it. */
+.sheet-writing {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.sheet-writing > [data-slot="button"]:first-child { grid-column: 1 / -1; justify-self: start; }
+.sheet-writing > .writing-canvas {
+  grid-column: 1 / -1;
+  order: 1;
+  width: 100%;
+  max-width: min(360px, max(110px, calc(85dvh - 420px)));
+  margin: 0 auto;
+}
+.sheet-writing > .stroke-pips { grid-column: 1 / -1; order: 2; }
+.sheet-writing > .practice-feedback { grid-column: 1 / -1; order: 3; min-height: 1.6em; margin: 0; }
+.sheet-writing > .button-block { grid-column: 1 / -1; order: 4; padding-inline: 8px; }
+.sheet-writing [data-slot="button"] { font-size: var(--type-label); white-space: nowrap; }
+.sheet-writing > .practice-controls { display: contents; }
+.sheet-writing .practice-controls > [data-slot="button"] { grid-column: span 3; order: 5; padding-inline: 8px; }
+.sheet-writing:has(.practice-controls > :nth-child(3)) .practice-controls > [data-slot="button"] { grid-column: span 2; }
+.sheet-writing:has(.practice-controls) .practice-controls > [data-slot="button"].primary-practice { grid-column: 1 / -1; }
+.vocabulary-sheet:has(.sheet-writing) { padding-top: 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.vocabulary-sheet:has(.sheet-writing) .sheet-head { margin-bottom: 4px; }
+.vocabulary-sheet:has(.sheet-writing) .meaning { margin: 0 0 4px; }
+.vocabulary-sheet:has(.sheet-writing) .vocab-meta { display: none; }
 .sheet-practice h3 {
   margin: 0 0 8px;
 }

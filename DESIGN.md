@@ -233,7 +233,7 @@ The system supports brief personal sessions on a phone. Buttons, lists, and navi
 
 ## Colors
 
-The palette combines quiet neutral greys with a deep teal anchor. The frontmatter preserves the implementation's hex values; synthesized tonal ramps in the sidecar are preview aids, not additional application tokens. The theme supports light mode only; no dark palette is offered and no dark-mode guarantee is claimed.
+The palette combines quiet neutral greys with a deep teal anchor. The frontmatter preserves the implementation's hex values; synthesized tonal ramps in the sidecar are preview aids, not additional application tokens. Light is the reference palette and the values below are its tokens. A dark theme (added 2026-11-03, see **Hub calligraphy and dark theme**) redefines the same token names under `:root[data-theme="dark"]`; components never branch on the theme.
 
 ### Primary
 
@@ -704,9 +704,10 @@ announced politely. Reduced motion stops all quiz animation; the flash-card
 back face appears without the 3D turn and the finish scene stays static.
 
 Quiz entry points are the existing secondary desktop rail link, a Home utility
-button, and the mobile Practice hub. The Coming soon illustration retains its
-animated padlock without the dashed lantern outline; its tile uses the standard
-solid border. The quiz never marks study,
+button, and the mobile Practice hub. All four games are playable; a game whose
+requirement is missing (Listen and pick without a local Mandarin voice) stays
+selectable, states the requirement on its tile in warning text, and disables
+Start with a reason. The quiz never marks study,
 enrolls review cards, or changes handwriting status.
 
 ### Bold unification (2026-11-03)
@@ -755,6 +756,45 @@ Requested by the owner so the whole product shares the quiz's bold character.
 - **Quiz fit.** The play stage is exactly one viewport tall below the app chrome, so the
   page never scrolls; only a very short viewport scrolls inside the stage.
 
+### Hub calligraphy and dark theme (2026-11-03)
+
+Requested by the owner.
+
+- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list,
+  Grammar and Topics tiles carry a two-character calligraphic mark in the top-right
+  corner instead of a typed Hanzi with pinyin. Brush forms are baked from Zhi Mang
+  Xing and seal forms from the Kaiyuan small-seal set (both OFL; texts and pinned
+  sources in `components/ui/hub-glyphs.LICENSE.md`) by `scripts/generate-hub-glyphs.mjs`
+  into `hub-glyphs.generated.ts`, so no webfont loads. The marks are decorative
+  (`aria-hidden`); the tile's English title is its name.
+- **Ink bleed → carve.** Hovering with a mouse (or keyboard focus) floods the tile with
+  ink from the pointer's entry point and inverts it: the brush mark swells, runs and
+  blurs into the flood, the seal-script form of the same word is cut contour by
+  contour with stone chips falling from the cut, then fills cinnabar or gold and
+  catches one gleam (about 1.7s). Leaving rewinds 2.4× faster from wherever it is.
+  Touch taps navigate without the effect. Reduced motion replaces it with a 220ms
+  cross-fade of the inverted tile and the two scripts. Colors come from `--hub-*`
+  tokens in `ui.css`, the tile's single owner.
+- **Dark theme.** `lib/ui/theme.ts` resolves Light, Dark or Match device; an inline
+  pre-paint script sets `<html data-theme>` so nothing flashes. The choice is a
+  per-device convenience in `localStorage`, not a learner record. Dark tokens keep the
+  teal identity: background `#0d1d20`, surface `#142a2e`, primary `#8ccfc0`, night
+  `#16484d` with a faint edge, cinnabar `#e2665e`; the quiz overrides its paper and
+  answer tokens. Night panels, the header and pressed choices use `night` in both
+  themes so their light text stays readable.
+- **Theme switch.** The header carries a 58×33 sky window (an illustration, not an
+  icon): to dark, the sun sinks behind the front cloud bank, the sky deepens, the
+  clouds part and the moon rises through them before the stars come out; to light,
+  the order reverses. The page cross-fades through a view transition while the
+  switch keeps animating live. Settings offers the same preference as a segmented
+  **Appearance** control. Choosing the device's own theme from the header returns
+  to Match device.
+- **Listen and pick.** The quiz's fourth game plays a word through device
+  pronunciation and offers four Hanzi whose toned pinyin all differ. The card holds
+  one 96px night play button (gold icon, ink rings spreading while it speaks); after
+  answering it shrinks to a 56px replay beside the prompt so the solution fits.
+  Playback is always a tap or Space, never automatic.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -769,6 +809,8 @@ Requested by the owner so the whole product shares the quiz's bold character.
 - **Do** address the full current critique alongside the shared-component migration.
 
 ### Don't:
+
+- **Don't** make a modal, sheet or dialog scroll. Its content must fit the viewport in every state: compact the layout, size media to the height left over (for example `max-width: calc(85dvh - …)`), and hide secondary content while a task is in progress. Scrolling inside a dialog is a layout defect, not a fallback.
 
 - **Don't** fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.
 - **Don't** present extraction status as learner progress or independent transcription verification.

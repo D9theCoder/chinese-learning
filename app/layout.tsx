@@ -4,6 +4,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/offline/ServiceWorkerRegistration";
 import { InstallAppProvider } from "@/components/offline/InstallApp";
+import { themeScript } from "@/lib/ui/theme";
 
 export const metadata: Metadata = {
   title: { default: "Chinese learning", template: "%s | Chinese learning" },
@@ -19,12 +20,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#123f44",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#123f44" },
+    { media: "(prefers-color-scheme: dark)", color: "#16484d" },
+  ],
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The inline script resolves data-theme before first paint, so the DOM wins.
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Manifest fetches need credentials even for same-origin deployment auth. */}
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
       </head>

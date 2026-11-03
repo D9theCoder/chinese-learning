@@ -3,6 +3,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import type { Card, ReviewLog } from "ts-fsrs";
 import type { QuizGameState } from "@/lib/quiz/game";
+import type { QuizMode } from "@/lib/quiz/types";
 
 export type LessonProgress = {
   lessonId: string;
@@ -112,7 +113,7 @@ export type ReviewSession = {
 };
 export type QuizResult = {
   id: string;
-  mode: "flashcards" | "fill" | "choice";
+  mode: QuizMode;
   chapters: number[];
   length: number;
   lives: number;

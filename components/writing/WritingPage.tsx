@@ -257,7 +257,6 @@ function WritingPractice() {
       ) : null}
       {selected ? (
         <StrokePractice
-          key={selected.character}
           character={selected.character}
           sourceItemId={selected.sourceItemId}
           revision={selected.revision}

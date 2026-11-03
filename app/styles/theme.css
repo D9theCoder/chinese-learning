@@ -1,0 +1,104 @@
+/* ---- Theme switch: a window onto the sky ----------------------------------
+   An authored illustration, not an icon. Each element's transition belongs to
+   the state it is heading for, so the choreography reverses by direction:
+   to dark, the sun sinks behind the front cloud bank, the sky deepens, the
+   clouds stir and the moon rises through them before the stars come out; to
+   light, the moon sets first and the sun climbs back. Scene colors are the
+   illustration's own palette, the same in both themes. */
+.theme-toggle,
+.theme-toggle[data-slot="button"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  width: auto;
+  height: auto;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle[data-slot="button"]:hover { background: transparent; }
+.theme-toggle[data-slot="button"]:focus-visible { box-shadow: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.theme-toggle .sky { display: block; width: 58px; height: 33px; overflow: visible; }
+.sky-frame { fill: none; stroke: rgb(255 255 255 / 0.35); stroke-width: 1; }
+.theme-toggle:hover .sky-frame { stroke: rgb(255 255 255 / 0.7); }
+
+.sky-night { opacity: 0; transition: opacity 520ms ease-out; }
+:root[data-theme="dark"] .sky-night { opacity: 1; transition: opacity 640ms ease-in-out 120ms; }
+
+.sky-stars circle {
+  fill: #fff7d6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition: opacity 160ms ease-in, transform 160ms ease-in;
+}
+:root[data-theme="dark"] .sky-stars circle {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 320ms ease-out calc(640ms + var(--star) * 70ms),
+    transform 520ms cubic-bezier(0.34, 1.8, 0.64, 1) calc(640ms + var(--star) * 70ms);
+}
+:root[data-theme="dark"] .sky[data-ready] .sky-stars circle {
+  animation: star-twinkle 2.8s ease-in-out calc(1.4s + var(--star) * 0.45s) infinite;
+}
+
+.sky-sun-disc { fill: #ffcf5c; }
+.sky-sun-halo { fill: #ffe9a8; opacity: 0.45; }
+.sky-moon circle { fill: #eef6f3; }
+
+/* Day: the sun rises late and overshoots a little; the moon has already set. */
+.sky-sun {
+  transform: translate(21px, 16px);
+  transition: transform 620ms cubic-bezier(0.34, 1.45, 0.64, 1) 340ms;
+}
+.sky-moon {
+  transform: translate(43px, 50px) rotate(-30deg);
+  transition: transform 420ms cubic-bezier(0.55, 0, 0.85, 0.35);
+}
+/* Night: the sun sinks first, then the moon rises through the clouds. */
+:root[data-theme="dark"] .sky-sun {
+  transform: translate(21px, 50px);
+  transition: transform 420ms cubic-bezier(0.55, 0, 0.85, 0.35);
+}
+:root[data-theme="dark"] .sky-moon {
+  transform: translate(43px, 15px) rotate(0deg);
+  transition: transform 640ms cubic-bezier(0.34, 1.45, 0.64, 1) 340ms;
+}
+
+.sky-cloud circle { transition: fill 600ms ease-in-out 120ms; }
+.sky-cloud-back circle { fill: #e9f7f4; }
+.sky-cloud-front circle { fill: #ffffff; }
+:root[data-theme="dark"] .sky-cloud-back circle { fill: #1d4c54; }
+:root[data-theme="dark"] .sky-cloud-front circle { fill: #2b5d65; }
+/* The banks part as the bodies pass: a new animation name per direction
+   restarts the drift on every switch, never on first paint. */
+.sky[data-ready] .sky-cloud-front { animation: cloud-part-front-a 900ms cubic-bezier(0.45, 0, 0.25, 1); }
+.sky[data-ready] .sky-cloud-back { animation: cloud-part-back-a 900ms cubic-bezier(0.45, 0, 0.25, 1); }
+:root[data-theme="dark"] .sky[data-ready] .sky-cloud-front { animation-name: cloud-part-front-b; }
+:root[data-theme="dark"] .sky[data-ready] .sky-cloud-back { animation-name: cloud-part-back-b; }
+@keyframes cloud-part-front-a { 45% { transform: translate(7px, 2px); } }
+@keyframes cloud-part-front-b { 45% { transform: translate(-7px, 2px); } }
+@keyframes cloud-part-back-a { 50% { transform: translate(-5px, -1.5px); } }
+@keyframes cloud-part-back-b { 50% { transform: translate(5px, -1.5px); } }
+@keyframes star-twinkle { 50% { opacity: 0.35; } }
+
+/* The whole page cross-fades on a switch; the toggle keeps playing live
+   above it instead of fading between two snapshots of itself. */
+.theme-toggle { view-transition-name: theme-toggle; }
+::view-transition-old(theme-toggle) { display: none; }
+::view-transition-new(theme-toggle) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky *,
+  :root[data-theme="dark"] .sky * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; }
+}

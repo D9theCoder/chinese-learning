@@ -6,6 +6,7 @@ import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { HubTile } from "@/components/ui/hub-tile";
+import { reviewMark, quizMark, savedMark } from "@/components/ui/hub-glyphs.generated";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/empty";
@@ -109,9 +110,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       </div>
       {recent === "unavailable" ? <StudyAlert variant="error">Your latest study activity could not be read. Check browser storage.</StudyAlert> : null}
       <div className="home-tiles">
-        <HubTile href="/review" title="Review" icon={<History aria-hidden="true" />} mark="复习" pinyin="fùxí" attention={Boolean(review?.due.length)} description={reviewNote} detail={review?.due.length ? `${review.due.length} due` : undefined} />
-        <HubTile href="/quiz" title="Quiz" icon={<Gamepad2 aria-hidden="true" />} mark="测验" pinyin="cèyàn" description="Play a round on the chapters you choose." />
-        <HubTile href="/express/flagged" title="Flagged material" icon={<Bookmark aria-hidden="true" />} mark="标记" pinyin="biāojì" description="Return to what you saved for later." />
+        <HubTile href="/review" title="Review" icon={<History aria-hidden="true" />} glyph={reviewMark} attention={Boolean(review?.due.length)} description={reviewNote} detail={review?.due.length ? `${review.due.length} due` : undefined} />
+        <HubTile href="/quiz" title="Quiz" icon={<Gamepad2 aria-hidden="true" />} glyph={quizMark} description="Play a round on the chapters you choose." />
+        <HubTile href="/express/flagged" title="Flagged material" icon={<Bookmark aria-hidden="true" />} glyph={savedMark} description="Return to what you saved for later." />
       </div>
       <BackupStatus reminder />
     </>

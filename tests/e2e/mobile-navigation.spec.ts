@@ -26,9 +26,9 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await page.getByRole("navigation", { name: "Practice activities" }).getByRole("link", { name: /Quiz/ }).click();
   await expect(page.getByRole("button", { name: "Start quiz" })).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Practice");
-  const comingSoon = page.locator(".quiz-mode-soon");
-  await comingSoon.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
-  await comingSoon.screenshot({ path: testInfo.outputPath("quiz-lock.png") });
+  const listen = page.getByRole("button", { name: /Listen and pick/ });
+  await listen.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await listen.screenshot({ path: testInfo.outputPath("quiz-listen.png") });
   await page.reload();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Practice");
 

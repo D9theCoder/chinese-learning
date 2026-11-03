@@ -52,6 +52,8 @@ export default function StrokePractice({
   const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
   const [feedbackKind, setFeedbackKind] = useState<FeedbackKind>("neutral");
   const [failed, setFailed] = useState(false);
+  // Only a load that actually failed offers Retry; ordinary loading never does.
+  const [loadFailed, setLoadFailed] = useState(false);
   function setFeedback(value: string, error = false, kind: FeedbackKind = "neutral") {
     setFailed(error);
     setFeedbackKind(kind);
@@ -73,6 +75,10 @@ export default function StrokePractice({
   if (loadedKey !== writerKey) {
     setLoadedKey(writerKey);
     setReady(false);
+    setLoadFailed(false);
+    // A failure message must not outlive its character; ordinary switches keep
+    // the previous line until the next one loads, so nothing flickers.
+    if (failed) setFeedback("Loading local stroke geometry…");
     setStarted(false);
     setPips([]);
     setCleanRun(0);
@@ -93,6 +99,8 @@ export default function StrokePractice({
       .then(([module, loaded]) => {
         if (abort.signal.aborted || activeGeneration !== generation.current)
           return;
+        // The previous character stays on the canvas until this one is ready,
+        // so switching characters never flashes an empty surface.
         node.replaceChildren();
         const size = node.clientWidth || 300;
         geometry.current = {
@@ -147,7 +155,9 @@ export default function StrokePractice({
       })
       .catch((error) => {
         if (!abort.signal.aborted) {
+          node.replaceChildren();
           setReady(false);
+          setLoadFailed(true);
           setFeedback(
             !blind && error instanceof Error
               ? error.message
@@ -169,7 +179,6 @@ export default function StrokePractice({
       if (attempt) void db.writingAttempts.put(attempt).catch(() => {});
       writer.current = null;
       geometry.current = null;
-      node.replaceChildren();
     };
   }, [character, retry, blind]);
   async function enroll() {
@@ -375,7 +384,7 @@ export default function StrokePractice({
         >
           Outline
         </Button>
-        {!ready ? (
+        {loadFailed ? (
           <Button
             variant="secondary"
             className="primary-practice"

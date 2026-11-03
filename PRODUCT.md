@@ -294,13 +294,18 @@ links, labels, icons, order, and placement; only phone navigation is regrouped.
 ## Quiz
 
 Requested by the owner on 2026-11-03. `/quiz` offers Flash cards, Fill in the
-blanks, and Multiple choice for chosen chapters or all chapters shuffled, with
-lanterns as health, combo scoring, a speed bonus, and 50/50, Shield, and Skip
-power-ups. Further modes are shown as Coming soon without being playable.
+blanks, Multiple choice, and Listen and pick for chosen chapters or all chapters
+shuffled, with lanterns as health, combo scoring, a speed bonus, and 50/50,
+Shield, and Skip power-ups.
 
 - Flash cards and word-recognition multiple choice derive from canonical
   vocabulary records (Hanzi, printed pinyin, supplied English). Proper names,
   surnames, and affix patterns are not drilled.
+- Listen and pick speaks a drillable word with the same local device
+  pronunciation as Express (explicit tap or Space, no autoplay) and offers four
+  Hanzi whose printed pinyin all differ. It needs a local Mandarin voice; without
+  one the game states that and cannot start. Printed pinyin and meaning appear
+  only after answering.
 - Situational multiple choice and fill-in sentences are app-authored practice
   data in `lib/quiz/bank/lNN.json`, marked `provenance: app-authored` and keyed
   to canonical vocabulary and sentence IDs. They are not textbook answer keys.

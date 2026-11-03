@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
-import { Check, RotateCcw, Shield, SkipForward, Split, X } from "lucide-react";
+import { Check, RotateCcw, Shield, SkipForward, Split, Square, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Icon } from "@/components/layout/Icon";
-import { DevicePronunciationProvider, SoundButton } from "@/components/express/Pronunciation";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton, usePronunciation } from "@/components/express/Pronunciation";
 import { BonusFuse, ComboFlame, FinishScene, Lantern, SealStamp } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import {
@@ -76,6 +76,7 @@ export function QuizGame(props: Props) {
 
 function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   const router = useRouter();
+  const speech = usePronunciation();
   const reduced = usePrefersReducedMotion();
   const [state, dispatch] = useReducer(
     (current: QuizGameState, action: Parameters<typeof quizReducer>[1]) => quizReducer(current, action, deck),
@@ -90,6 +91,8 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   const continueButton = useRef<HTMLButtonElement>(null);
   const fuse = useRef<SVGSVGElement>(null);
   const saved = useRef(false);
+  // Listen and pick starts its speed-bonus clock on the first play, not on arrival.
+  const [heardKey, setHeardKey] = useState("");
 
   // Resume a matching unfinished run, then keep the saved run current.
   useEffect(() => {
@@ -132,6 +135,16 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 
   // Each question starts its speed-bonus clock and takes focus for screen readers.
   const questionKey = `${state.index}:${question?.id ?? ""}`;
+  const listening = question?.kind === "choice" && Boolean(question.audio);
+  const clockStarted = !listening || heardKey === questionKey;
+  function playWord() {
+    if (question?.kind !== "choice" || !question.audio || !speech) return;
+    speech.speak(listenId(question), question.audio);
+    if (heardKey !== questionKey && state.phase === "question") {
+      setHeardKey(questionKey);
+      startedAt.current = performance.now();
+    }
+  }
   useEffect(() => {
     if (!ready || state.phase !== "question") return;
     startedAt.current = performance.now();
@@ -149,7 +162,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 
   function answer(choice: number | null, correct: boolean) {
     if (state.phase !== "question" || !question) return;
-    const elapsed = question.kind === "flash" ? null : performance.now() - startedAt.current;
+    const elapsed = question.kind === "flash" || !clockStarted ? null : performance.now() - startedAt.current;
     dispatch({ type: "answer", choice, correct, elapsedMs: elapsed });
     const streak = correct ? state.streak + 1 : 0;
     const shielded = !correct && state.shield;
@@ -167,11 +180,13 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       dispatch({ type: "shield" });
       setAnnouncement("Shield raised. Your next miss costs no lantern.");
     } else {
+      speech?.stop();
       dispatch({ type: "skip" });
       setAnnouncement("Question skipped. Here is a new one.");
     }
   }
   function next() {
+    speech?.stop();
     dispatch({ type: "next" });
     setAnnouncement("");
   }
@@ -189,6 +204,8 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         if (choice < total && !state.hidden.includes(choice)) { event.preventDefault(); answer(choice, choice === question.answer); }
       } else if (state.phase === "question" && question.kind === "flash" && !onControl && event.key === " ") {
         event.preventDefault(); dispatch({ type: "flip" });
+      } else if (question.kind === "choice" && question.audio && !onControl && event.key === " ") {
+        event.preventDefault(); playWord();
       } else if (state.phase === "feedback" && !onControl && event.key === "Enter") {
         event.preventDefault(); next();
       }
@@ -290,13 +307,14 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         </div>
       </div>
 
-      {timed ? <BonusTimer key={`bonus:${questionKey}`} running={state.phase === "question"} animate={!reduced} fuse={fuse} /> : null}
+      {timed ? <BonusTimer key={`bonus:${questionKey}:${clockStarted}`} waiting={!clockStarted}
+        running={state.phase === "question" && clockStarted} animate={!reduced && clockStarted} fuse={fuse} /> : null}
 
       <section key={questionKey} className="quiz-card quiz-paper" data-result={feedback ? (feedback.correct ? "correct" : "wrong") : undefined}
         aria-labelledby="quiz-question">
         <p className="quiz-card-meta">Chapter {question.lessonNumber}</p>
         {feedback?.correct ? <SealStamp /> : null}
-        <QuestionBody question={question} state={state} heading={heading} flip={() => dispatch({ type: "flip" })} />
+        <QuestionBody question={question} state={state} heading={heading} flip={() => dispatch({ type: "flip" })} onPlay={playWord} />
       </section>
 
       {question.kind === "flash"
@@ -329,14 +347,16 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           description="Swap this question for another"
           disabled={state.phase !== "question" || state.reserveUsed >= deck.reserve.length} onUse={usePower} />
       </div>
-      <p className="quiz-keys small">Keys: 1–4 answer · Space turns a card · Enter continues</p>
+      <p className="quiz-keys small">Keys: 1–4 answer · {config.mode === "listen" ? "Space plays the word" : "Space turns a card"} · Enter continues</p>
       {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
       <p className="sr-only" aria-live="polite">{announcement}</p>
     </div>
   );
 }
 
-function BonusTimer({ running, animate, fuse }: { running: boolean; animate: boolean; fuse: React.RefObject<SVGSVGElement | null> }) {
+function BonusTimer({ running, waiting, animate, fuse }: {
+  running: boolean; waiting: boolean; animate: boolean; fuse: React.RefObject<SVGSVGElement | null>;
+}) {
   const [tier, setTier] = useState<50 | 25 | 0>(50);
   useEffect(() => {
     if (!running) return;
@@ -347,13 +367,14 @@ function BonusTimer({ running, animate, fuse }: { running: boolean; animate: boo
   return (
     <div className="quiz-bonus" data-tier={tier}>
       <BonusFuse ref={fuse} seconds={bonusSeconds} animate={animate} />
-      <p className="small">{tier ? <>Speed bonus <span className="quiz-number">+{tier}</span></> : "Speed bonus burned out"}</p>
+      <p className="small">{waiting ? <>Speed bonus <span className="quiz-number">+50</span> starts when you play the word</>
+        : tier ? <>Speed bonus <span className="quiz-number">+{tier}</span></> : "Speed bonus burned out"}</p>
     </div>
   );
 }
 
-function QuestionBody({ question, state, heading, flip }: {
-  question: QuizQuestion; state: QuizGameState; heading: React.RefObject<HTMLHeadingElement | null>; flip: () => void;
+function QuestionBody({ question, state, heading, flip, onPlay }: {
+  question: QuizQuestion; state: QuizGameState; heading: React.RefObject<HTMLHeadingElement | null>; flip: () => void; onPlay: () => void;
 }) {
   if (question.kind === "flash") return (
     <div className="quiz-flash" data-flipped={state.flipped}>
@@ -398,11 +419,39 @@ function QuestionBody({ question, state, heading, flip }: {
       </div>
     );
   }
+  if (question.audio) return <ListenPrompt question={question} heading={heading} onPlay={onPlay} />;
   return (
     <div className="quiz-choice-question">
       <h2 id="quiz-question" ref={heading} tabIndex={-1} className="quiz-prompt">{question.prompt}</h2>
       {question.promptZh ? <p className="quiz-hanzi quiz-prompt-zh" lang="zh-Hans">{question.promptZh}</p> : null}
       {question.promptPinyin ? <p className="pinyin quiz-prompt-pinyin"><PinyinText>{question.promptPinyin}</PinyinText></p> : null}
+    </div>
+  );
+}
+
+const listenId = (question: QuizQuestion) => `listen:${question.id}`;
+
+/** Listen and pick: the word is heard, never shown, until the answer is in.
+ * Playback is always the learner's tap or Space; nothing autoplays. */
+function ListenPrompt({ question, heading, onPlay }: {
+  question: QuizQuestion & { kind: "choice" }; heading: React.RefObject<HTMLHeadingElement | null>; onPlay: () => void;
+}) {
+  const speech = usePronunciation();
+  const id = listenId(question);
+  const speaking = speech?.state.active === id;
+  const available = Boolean(speech?.state.available);
+  return (
+    <div className="quiz-choice-question quiz-listen" data-speaking={speaking || undefined}>
+      <h2 id="quiz-question" ref={heading} tabIndex={-1} className="quiz-prompt">{question.prompt}</h2>
+      <Button className="quiz-listen-play" disabled={!available} aria-pressed={speaking}
+        aria-label={speaking ? "Stop the word" : "Play the word"} onClick={onPlay}>
+        <span className="quiz-listen-ripple" aria-hidden="true" />
+        <span className="quiz-listen-ripple" aria-hidden="true" />
+        {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      </Button>
+      {available ? <p className="small muted">{speaking ? "Listening…" : "Tap to hear the word, as often as you like."}</p>
+        : speech?.state.status === "loading_voices" ? <p className="small muted" role="status">Checking device pronunciation…</p>
+        : <PronunciationNotice />}
     </div>
   );
 }
