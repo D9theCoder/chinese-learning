@@ -37,18 +37,23 @@ const total = 1700;
 // The WebGL pour is meant to be watched, about two and a half seconds; the
 // brush starts letting go almost as soon as the ink touches the paper.
 const glFlood = 2000;
-const glMorphStart = 250;
-const glMorph = 1750;
+// Each character turns for this long, starting as the ink front reaches it.
+const glMorph = 1000;
 const glTotal = 2500;
+const outQuad = (value: number) => 1 - (1 - value) ** 2;
+/** Timeline ms at which the flood's reach passes a fraction of the distance (inverse of the pour's easing). */
+const floodReaches = (fraction: number) => glFlood * (1 - (1 - Math.min(fraction, 0.97)) ** (1 / 2.2));
 // Timeline ms per real ms: the whole ink-to-seal turn runs in about a second,
 // unhurried enough to watch the ink settle.
 const speed = 1.4;
+// The whole pour, morph and settle plays this much faster than authored
+// (1.8 = 80% faster). Reduced motion keeps its own short timeline.
+const pace = 1.8;
 const rewind = 2.2;
 const reducedTotal = 220;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const span = (time: number, from: number, length: number) => clamp((time - from) / length);
 const outCubic = (value: number) => 1 - (1 - value) ** 3;
-const inOutSine = (value: number) => (1 - Math.cos(Math.PI * value)) / 2;
 const inQuad = (value: number) => value * value;
 
 export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
@@ -65,6 +70,9 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     gl: false,
     // Distance from the pour's origin to the title: the copy turns over when ink reaches it.
     glTitle: null as number | null,
+    // Per character: when the ink reaches it, and the timeline's end once the last has turned.
+    glStarts: [0] as number[],
+    glLength: glTotal,
   });
 
   const render = React.useCallback(() => {
@@ -78,10 +86,10 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       // the wet ink while the seal condenses out of it in one continuous field.
       // Spreading slows as the paper drinks the ink: a quick impact, then a long creep.
       const flood = 1 - (1 - span(time, 0, glFlood)) ** 2.2;
-      current.stage.render({ flood, morph: inOutSine(span(time, glMorphStart, glMorph)) });
+      current.stage.render({ flood, morph: current.glStarts.map((start) => outQuad(span(time, start, glMorph))) });
       tile.toggleAttribute("data-gl", time > 0);
       tile.toggleAttribute("data-ink", current.glTitle !== null && flood * current.reach * 0.9 > current.glTitle);
-      style.setProperty("--ink-copy", span(time, glTotal - 300, 300).toFixed(3));
+      style.setProperty("--ink-copy", span(time, current.glLength - 300, 300).toFixed(3));
       return;
     }
     tile.removeAttribute("data-gl");
@@ -134,12 +142,12 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       const now = performance.now();
       const elapsed = Math.min(64, now - current.last);
       current.last = now;
-      const length = current.reduced ? reducedTotal : current.gl ? glTotal : total;
+      const length = current.reduced ? reducedTotal : current.gl ? current.glLength : total;
       current.time = Math.min(
         length,
         Math.max(
           0,
-          current.time + (current.reduced || current.gl ? 1 : speed) * (current.wanted ? elapsed : -elapsed * rewind),
+          current.time + (current.reduced ? 1 : (current.gl ? 1 : speed) * pace) * (current.wanted ? elapsed : -elapsed * rewind),
         ),
       );
       render();
@@ -195,7 +203,11 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
         if (!current.reduced && stageModule && brush && seal) {
           current.stage ??= stageModule.createInkStage({ tile, brush, seal });
           if (current.stage) {
-            current.stage.prepare({ x, y }, current.reach);
+            const distances = current.stage.prepare({ x, y }, current.reach);
+            // The ink front averages a little under the full reach; starting just
+            // before it lands lets the turn begin as the ink touches the stroke.
+            current.glStarts = distances.map((distance) => Math.max(0, floodReaches(distance / (current.reach * 0.85)) - 60));
+            current.glLength = Math.max(glTotal, Math.max(...current.glStarts) + glMorph + 300);
             // Aim between the title and the description, so most of the copy
             // turns over once the ink actually lies under it.
             const title = tile.querySelector(".hub-title")?.getBoundingClientRect();
