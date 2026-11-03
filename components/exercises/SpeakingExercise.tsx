@@ -5,23 +5,13 @@ import { Mic, RotateCcw, Square } from "lucide-react";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { SelfRatingSelect } from "./SelfRatingSelect";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExerciseDefinition } from "@/lib/exercises/types";
-import {
-  scoreExercise,
-  type ExerciseResponseMap,
-  type ExerciseScore,
-} from "@/lib/exercises/scoring";
+import { scoreExercise, type ExerciseResponseMap, type ExerciseScore } from "@/lib/exercises/scoring";
 import {
   draftAttempt,
   hasResponse,
@@ -30,21 +20,16 @@ import {
   scoredAttempt,
   selfRatedAttempt,
 } from "@/lib/exercises/attempts";
-import {
-  createVoiceRecorder,
-  type VoiceRecorder,
-  type VoiceRecorderState,
-} from "@/lib/speech/recorder";
+import { createVoiceRecorder, type VoiceRecorder, type VoiceRecorderState } from "@/lib/speech/recorder";
 import {
   createSpeechRecognition,
   type RecognitionState,
   type SpeechRecognitionAdapter,
 } from "@/lib/speech/recognition";
-import {
-  useDraftSaver,
-  useExerciseAttempt,
-  type ExerciseAttemptSession,
-} from "./use-exercise-attempt";
+import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
+import { cn } from "@/lib/utils";
+
+const exerciseFeedbackClass = "block mt-1.5 mb-0 mx-0 text-(length:--type-label) leading-[1.5]";
 
 export function SpeakingExercise({
   definition,
@@ -56,14 +41,11 @@ export function SpeakingExercise({
   scored: boolean;
 }) {
   const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed)
-    return <p className="small muted">Loading saved practice…</p>;
+  if (!session.loaded && !session.failed) return <p className="small muted">Loading saved practice…</p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">
-          Saved practice could not be read. Check browser storage.
-        </Alert>
+        <Alert variant="error">Saved practice could not be read. Check browser storage.</Alert>
       ) : null}
       <SpeakingForm
         key={session.latest?.id ?? "new"}
@@ -89,11 +71,8 @@ function SpeakingForm({
 }) {
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = savedResponses(session.latest);
-  const [responses, setResponses] =
-    useState<ExerciseResponseMap>(initialResponses);
-  const [rating, setRating] = useState<SelfRating | "">(
-    session.latest?.selfRating ?? "",
-  );
+  const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
+  const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
   const initialItemId = definition.items[0]?.id ?? "response";
   const [activeItemId, setActiveItemId] = useState(initialItemId);
   const [score, setScore] = useState<ExerciseScore | null>(
@@ -186,24 +165,14 @@ function SpeakingForm({
     draft.cancel();
     try {
       await db.exerciseAttempts.put(
-        scoredAttempt(
-          definition.id,
-          identity.current,
-          responsesRef.current,
-          score,
-          revision,
-        ),
+        scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage(
-        `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`,
-      );
+      setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`);
     } catch {
       setSaveFailed(true);
-      setMessage(
-        "Your attempt could not be saved. Keep a copy and check browser storage.",
-      );
+      setMessage("Your attempt could not be saved. Keep a copy and check browser storage.");
     }
   }
 
@@ -212,23 +181,14 @@ function SpeakingForm({
     draft.cancel();
     try {
       await db.exerciseAttempts.put(
-        selfRatedAttempt(
-          definition.id,
-          identity.current,
-          responsesRef.current,
-          rating,
-        ),
+        selfRatedAttempt(definition.id, identity.current, responsesRef.current, rating),
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage(
-        "Saved as self-rated speaking practice. No automatic correctness score was applied.",
-      );
+      setMessage("Saved as self-rated speaking practice. No automatic correctness score was applied.");
     } catch {
       setSaveFailed(true);
-      setMessage(
-        "Your practice could not be saved. Keep a copy and check browser storage.",
-      );
+      setMessage("Your practice could not be saved. Keep a copy and check browser storage.");
     }
   }
 
@@ -247,19 +207,16 @@ function SpeakingForm({
   const transcript = typeof activeValue === "string" ? activeValue : "";
   const hasTranscript = hasResponse(responses);
   const transcriptId = `${definition.id}-transcript`;
-  const activeItem =
-    definition.items.find((item) => item.id === activeItemId) ??
-    definition.items[0];
+  const activeItem = definition.items.find((item) => item.id === activeItemId) ?? definition.items[0];
 
   return (
-    <div className="exercise-runner">
+    <div className="mt-3.5 mb-1 mx-0 exercise-runner">
       <fieldset className="exercise-item">
         <legend>Record and listen</legend>
         <p className="small muted">
-          Audio stays in this browser and is never uploaded or saved with your
-          attempt.
+          Audio stays in this browser and is never uploaded or saved with your attempt.
         </p>
-        <div className="exercise-actions">
+        <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           {recorder.status === "recording" ? (
             <Button type="button" onClick={() => recorderRef.current?.stop()}>
               <Square aria-hidden="true" />
@@ -269,22 +226,17 @@ function SpeakingForm({
             <Button
               type="button"
               variant="secondary"
-              disabled={
-                recorder.status === "requesting" ||
-                recorder.status === "unsupported"
-              }
+              disabled={recorder.status === "requesting" || recorder.status === "unsupported"}
               onClick={() => void recorderRef.current?.start()}
             >
               <Mic aria-hidden="true" />
-              {recorder.status === "requesting"
-                ? "Requesting access…"
-                : "Record yourself"}
+              {recorder.status === "requesting" ? "Requesting access…" : "Record yourself"}
             </Button>
           )}
         </div>
         {recorder.url ? (
           <audio
-            className="exercise-recording"
+            className="w-full mt-2.5 mb-0 mx-0"
             controls
             src={recorder.url}
             aria-label="Your recording"
@@ -294,7 +246,7 @@ function SpeakingForm({
           recorder.status === "error" ? (
             <Alert variant="error">{recorder.message}</Alert>
           ) : (
-            <p className="exercise-feedback" role="status">
+            <p className={cn(exerciseFeedbackClass, "exercise-feedback")} role="status">
               {recorder.message}
             </p>
           )
@@ -307,7 +259,7 @@ function SpeakingForm({
           <Alert variant="error">{recognition.message}</Alert>
         ) : (
           <p
-            className="exercise-feedback"
+            className={cn(exerciseFeedbackClass, "exercise-feedback")}
             role="status"
             aria-busy={
               recognition.status === "installing" ||
@@ -318,13 +270,9 @@ function SpeakingForm({
             {recognition.message}
           </p>
         )}
-        <div className="exercise-actions">
+        <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           {recognition.canInstall ? (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => void recognitionRef.current?.install()}
-            >
+            <Button type="button" variant="secondary" onClick={() => void recognitionRef.current?.install()}>
               Install language pack
             </Button>
           ) : null}
@@ -332,17 +280,13 @@ function SpeakingForm({
             <Button
               type="button"
               variant={
-                recognition.status === "error" ||
-                recognition.status === "unsupported"
-                  ? "ghost"
-                  : "secondary"
+                recognition.status === "error" || recognition.status === "unsupported" ? "ghost" : "secondary"
               }
               onClick={() => void recognitionRef.current?.check()}
             >
               {recognition.status === "idle"
                 ? "Check on-device recognition"
-                : recognition.status === "error" ||
-                    recognition.status === "unsupported"
+                : recognition.status === "error" || recognition.status === "unsupported"
                   ? "Recheck support"
                   : "Check again"}
             </Button>
@@ -353,21 +297,16 @@ function SpeakingForm({
               Stop listening
             </Button>
           ) : null}
-          {recognition.status === "ready" ||
-          recognition.status === "result" ? (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => recognitionRef.current?.start()}
-            >
+          {recognition.status === "ready" || recognition.status === "result" ? (
+            <Button type="button" variant="secondary" onClick={() => recognitionRef.current?.start()}>
               <Mic aria-hidden="true" />
               Start listening
             </Button>
           ) : null}
         </div>
         <p className="small muted">
-          Recognition is used only when the browser can process Mandarin on this
-          device. This app does not fall back to cloud recognition.
+          Recognition is used only when the browser can process Mandarin on this device. This app does not
+          fall back to cloud recognition.
         </p>
       </fieldset>
 
@@ -395,7 +334,7 @@ function SpeakingForm({
       ) : null}
 
       {activeItem ? (
-        <p className="exercise-item-prompt">
+        <p className="block m-0">
           {activeItem.promptZh}
           {activeItem.promptPinyin ? (
             <>
@@ -424,20 +363,12 @@ function SpeakingForm({
       </Field>
 
       {scored ? (
-        <div className="exercise-actions">
-          <Button
-            type="button"
-            disabled={!hasTranscript}
-            onClick={compare}
-          >
+        <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
+          <Button type="button" disabled={!hasTranscript} onClick={compare}>
             Compare content
           </Button>
           {score && !identity.current.submitted ? (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => void saveScored()}
-            >
+            <Button type="button" variant="secondary" onClick={() => void saveScored()}>
               Save attempt
             </Button>
           ) : null}
@@ -452,40 +383,28 @@ function SpeakingForm({
 
       {score ? (
         <>
-          <Alert
-            variant={
-              score.score === 100
-                ? "success"
-                : score.score === 0
-                  ? "warning"
-                  : "info"
-            }
-          >
-            <p className="exercise-score-value">
+          <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
+            <p className="mt-0 mb-1 mx-0 text-(length:--type-section) font-[650] exercise-score-value">
               Content match {score.score} / 100
             </p>
             <p className="small">
-              {score.earnedPoints} of {score.maxPoints} content points. This
-              compares words only; it is not a pronunciation or tone score.
+              {score.earnedPoints} of {score.maxPoints} content points. This compares words only; it is not a
+              pronunciation or tone score.
             </p>
           </Alert>
           {definition.items.map((item) => {
-            const result = score.results.find(
-              (entry) => entry.itemId === item.id,
-            );
+            const result = score.results.find((entry) => entry.itemId === item.id);
             if (!result) return null;
             return (
               <p
                 key={item.id}
-                className={`exercise-feedback ${
+                className={`block mt-1.5 mb-0 mx-0 text-(length:--type-label) leading-[1.5] exercise-feedback ${
                   result.correct ? "correct" : "wrong"
                 }`}
               >
                 {`${item.number ?? ""}. ${item.promptZh ?? item.id}`.trim()}
                 {`: ${Math.round(result.earned * 100)}% content match estimate.`}
-                {result.correct
-                  ? ""
-                  : ` Expected: ${item.answers.join(" / ")}.`}
+                {result.correct ? "" : ` Expected: ${item.answers.join(" / ")}.`}
               </p>
             );
           })}
@@ -504,7 +423,7 @@ function SpeakingForm({
         onChange={changeRating}
       />
 
-      <div className="exercise-actions">
+      <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
         <Button
           type="button"
           variant={scored ? "ghost" : "default"}
@@ -515,9 +434,7 @@ function SpeakingForm({
         </Button>
       </div>
 
-      {message ? (
-        <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert>
-      ) : null}
+      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
     </div>
   );
 }

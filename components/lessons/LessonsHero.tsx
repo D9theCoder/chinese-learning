@@ -7,11 +7,16 @@ import { Icon } from "@/components/layout/Icon";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 
+const statClass = "text-(length:--type-title-compact) text-gold tabular-nums";
+
 /** Night-stage summary of saved textbook progress with one way back in. */
 export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
   const progress = useLiveQuery(async () => {
-    try { return await db.lessonProgress.toArray(); }
-    catch { return null; }
+    try {
+      return await db.lessonProgress.toArray();
+    } catch {
+      return null;
+    }
   }, []);
   const studiedBy = new Map<string, number>();
   for (const entry of progress ?? []) {
@@ -20,23 +25,43 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
   }
   const started = lessons.filter((lesson) => (studiedBy.get(lesson.id) ?? 0) > 0);
   const sections = [...studiedBy.values()].reduce((sum, count) => sum + count, 0);
-  const latest = [...(progress ?? [])].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
+  const latest = [...(progress ?? [])].sort((a, b) =>
+    String(b.updatedAt).localeCompare(String(a.updatedAt)),
+  )[0];
   const resume = lessons.find((lesson) => lesson.id === latest?.lessonId);
   const target = resume ?? lessons[0];
   return (
-    <NightPanel className="lessons-hero" aria-labelledby="lessons-hero-title">
-      <div className="lessons-hero-copy">
-        <h1 id="lessons-hero-title">Your lessons</h1>
-        <p>Developing Chinese · Elementary Comprehensive Course 1</p>
+    <NightPanel
+      className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-5"
+      aria-labelledby="lessons-hero-title"
+    >
+      <div>
+        <h1 id="lessons-hero-title" className="mt-0 mb-1">
+          Your lessons
+        </h1>
+        <p className="m-0 text-on-night-muted">Developing Chinese · Elementary Comprehensive Course 1</p>
         {progress ? (
-          <ul className="lessons-hero-stats" aria-label="Saved progress">
-            <li><strong>{started.length}</strong> of {lessons.length} lessons started</li>
-            <li><strong>{sections}</strong> {sections === 1 ? "section" : "sections"} studied</li>
+          <ul
+            className="mt-4 mb-0 flex list-none flex-wrap gap-x-[22px] gap-y-1 p-0 text-(length:--type-label) text-on-night-muted"
+            aria-label="Saved progress"
+          >
+            <li>
+              <strong className={statClass}>{started.length}</strong> of {lessons.length} lessons started
+            </li>
+            <li>
+              <strong className={statClass}>{sections}</strong> {sections === 1 ? "section" : "sections"}{" "}
+              studied
+            </li>
           </ul>
         ) : null}
       </div>
       {target ? (
-        <Button asChild data-tone="gold" size="lg" className="lessons-hero-action">
+        <Button
+          asChild
+          data-tone="gold"
+          size="lg"
+          className="flex-none max-[520px]:w-full max-[520px]:justify-between!"
+        >
           <Link href={`/lessons/${target.lesson_number}${resume ? "?resume=1" : ""}`}>
             {resume ? `Continue Lesson ${target.lesson_number}` : `Start Lesson ${target.lesson_number}`}
             <Icon name="arrow" />

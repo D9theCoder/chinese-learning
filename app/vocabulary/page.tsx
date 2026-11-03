@@ -9,7 +9,7 @@ export const metadata = { title: "Explore the source" };
 
 export default function Page() {
   return (
-    <Suspense fallback={<Skeleton className="large" />}>
+    <Suspense fallback={<Skeleton className="h-[200px]" />}>
       <SearchPage />
     </Suspense>
   );

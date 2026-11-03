@@ -16,6 +16,9 @@ import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { recordExportInitiated } from "@/lib/storage/backup-status";
 import { clearSourceCache } from "@/lib/storage/source-cache";
+
+const cellClass = "border border-border px-2 py-1.5 text-left";
+const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 export function SettingsPage() {
   const preferences = useLiveQuery(() => db.preferences.toArray());
   const [message, setMessageText] = useState("");
@@ -37,9 +40,7 @@ export function SettingsPage() {
     setBusy(true);
     try {
       const data = await exportData();
-      const url = URL.createObjectURL(
-        new Blob([data], { type: "application/json" }),
-      );
+      const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = `chinese-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
@@ -49,7 +50,9 @@ export function SettingsPage() {
         await recordExportInitiated(JSON.parse(data).exportedAt);
         setMessage("Export download requested. Keep the file outside browser storage.", false);
       } catch {
-        setMessage("Export download requested, but its date could not be saved. Check that you received the file.");
+        setMessage(
+          "Export download requested, but its date could not be saved. Check that you received the file.",
+        );
       }
     } catch {
       setMessage("Export failed. Check browser storage and retry.");
@@ -63,10 +66,7 @@ export function SettingsPage() {
     try {
       const count = await importData(selection.file, db, selection.preview.fingerprint);
       setSelection(null);
-      setMessage(
-        `Restored ${count} records. Existing records with the same IDs were replaced.`,
-        false,
-      );
+      setMessage(`Restored ${count} records. Existing records with the same IDs were replaced.`, false);
     } catch (error) {
       if (error instanceof Error && error.message.startsWith("The backup preview is out of date")) {
         // Local overlap changed since the preview: refresh it and require a
@@ -96,28 +96,26 @@ export function SettingsPage() {
         file,
         name,
         preview: null,
-        error: error instanceof Error && error.message === "Backup exceeds 50 MB"
-          ? "Choose a backup smaller than 50 MB."
-          : "This backup could not be read. Its format or records failed validation.",
+        error:
+          error instanceof Error && error.message === "Backup exceeds 50 MB"
+            ? "Choose a backup smaller than 50 MB."
+            : "This backup could not be read. Its format or records failed validation.",
       });
     }
   }
   return (
     <>
-      <div className="page-intro">
+      <div className="mb-[30px]">
         <h1>Settings &amp; your data</h1>
-        <p>Keep study preferences and independent backups on your terms.</p>
+        <p className="text-muted-foreground">Keep study preferences and independent backups on your terms.</p>
       </div>
       <InstallApp />
-      <Card className="panel">
+      <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
         <h2>Reading preferences</h2>
         <AppearanceSetting />
-        <div className="toolbar">
+        <div className="my-[18px] flex flex-wrap items-center gap-2.5">
           <CheckboxField
-            checked={
-              preferences?.find((preference) => preference.id === "pinyin")
-                ?.value !== false
-            }
+            checked={preferences?.find((preference) => preference.id === "pinyin")?.value !== false}
             onCheckedChange={(checked) =>
               void db.preferences
                 .put({ id: "pinyin", value: checked === true })
@@ -127,10 +125,7 @@ export function SettingsPage() {
             Show printed pinyin
           </CheckboxField>
           <CheckboxField
-            checked={
-              preferences?.find((preference) => preference.id === "meanings")
-                ?.value !== false
-            }
+            checked={preferences?.find((preference) => preference.id === "meanings")?.value !== false}
             onCheckedChange={(checked) =>
               void db.preferences
                 .put({ id: "meanings", value: checked === true })
@@ -143,8 +138,7 @@ export function SettingsPage() {
         <Field label="Chinese text size" htmlFor="font-size">
           <Select
             value={String(
-              preferences?.find((preference) => preference.id === "fontSize")
-                ?.value ?? "regular",
+              preferences?.find((preference) => preference.id === "fontSize")?.value ?? "regular",
             )}
             onValueChange={(value) =>
               void db.preferences
@@ -152,7 +146,9 @@ export function SettingsPage() {
                 .catch(() => setMessage("Preference could not be saved."))
             }
           >
-            <SelectTrigger id="font-size"><SelectValue /></SelectTrigger>
+            <SelectTrigger id="font-size">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent position="popper" align="start">
               <SelectItem value="regular">Regular</SelectItem>
               <SelectItem value="large">Larger</SelectItem>
@@ -160,28 +156,44 @@ export function SettingsPage() {
           </Select>
         </Field>
       </Card>
-      <Card className="panel">
+      <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
         <h2>Cached study content</h2>
-        <p>Search and Express keep recently loaded content on this device for faster return visits. Cached content may remain readable after sign-out.</p>
-        <p className="small muted">Up to 100 responses or 10 MiB, retained for seven days. Clearing this cache does not remove progress, preferences, or backups.</p>
-        <Button variant="secondary" disabled={busy} onClick={async () => {
-          setBusy(true);
-          try { await clearSourceCache(); setMessage("Cached study content cleared. Your learning records were kept.", false); }
-          catch { setMessage("Cached content could not be cleared. Check browser storage and retry."); }
-          finally { setBusy(false); }
-        }}>Clear cached study content</Button>
+        <p>
+          Search and Express keep recently loaded content on this device for faster return visits. Cached
+          content may remain readable after sign-out.
+        </p>
+        <p className="text-(length:--type-label) text-muted-foreground">
+          Up to 100 responses or 10 MiB, retained for seven days. Clearing this cache does not remove
+          progress, preferences, or backups.
+        </p>
+        <Button
+          variant="secondary"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await clearSourceCache();
+              setMessage("Cached study content cleared. Your learning records were kept.", false);
+            } catch {
+              setMessage("Cached content could not be cleared. Check browser storage and retry.");
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          Clear cached study content
+        </Button>
       </Card>
       <h2 id="backups">Export and restore</h2>
       <BackupStatus />
-      <p className="small muted">
-        Browser storage can be evicted. A backup includes your learning records;
-        keep it private.
+      <p className="text-(length:--type-label) text-muted-foreground">
+        Browser storage can be evicted. A backup includes your learning records; keep it private.
       </p>
       <Button onClick={() => void exportBackup()} disabled={busy}>
         Export backup
       </Button>
       <Field
-        className="file-input"
+        className="my-4 [&_[data-slot=input]]:max-w-[28rem]"
         label="Choose a backup to restore"
         htmlFor="backup-file"
       >
@@ -206,60 +218,79 @@ export function SettingsPage() {
           }}
         />
       </Field>
-      {selection?.error ? (
-        <Alert variant="error">{selection.error}</Alert>
-      ) : null}
+      {selection?.error ? <Alert variant="error">{selection.error}</Alert> : null}
       {selection && !selection.error ? (
         <Alert variant="warning">
           <p>
-            Restore will merge records by ID and replace matching local records.
-            Export your current data first if you want to retain a separate
-            copy.
+            Restore will merge records by ID and replace matching local records. Export your current data
+            first if you want to retain a separate copy.
           </p>
           {selection.preview ? (
-            <div className="backup-preview">
-              <p><strong>{selection.name}</strong></p>
-              <p className="small muted">
-                Exported {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(selection.preview.exportedAt))} ·
-                schema version {selection.preview.schemaVersion}
+            <div className="my-2 overflow-x-auto">
+              <p className="my-1">
+                <strong>{selection.name}</strong>
               </p>
-              <table className="backup-preview-table">
+              <p className="my-1 text-(length:--type-label) text-muted-foreground">
+                Exported{" "}
+                {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(
+                  new Date(selection.preview.exportedAt),
+                )}{" "}
+                · schema version {selection.preview.schemaVersion}
+              </p>
+              <table className="w-full border-collapse text-(length:--type-label)">
                 <thead>
                   <tr>
-                    <th scope="col">Records</th>
-                    <th scope="col">Incoming</th>
-                    <th scope="col">Additions</th>
-                    <th scope="col">Replacements</th>
-                    <th scope="col">Duplicate IDs</th>
+                    <th scope="col" className={headCellClass}>
+                      Records
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Incoming
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Additions
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Replacements
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Duplicate IDs
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {Object.entries(selection.preview.stores).map(([store, counts]) => (
                     <tr key={store}>
-                      <th scope="row">{store.replace(/([A-Z])/gu, " $1").toLowerCase()}</th>
-                      <td>{counts.incoming}</td>
-                      <td>{counts.added}</td>
-                      <td>{counts.replaced}</td>
-                      <td>{counts.duplicates}</td>
+                      <th scope="row" className={cellClass}>
+                        {store.replace(/([A-Z])/gu, " $1").toLowerCase()}
+                      </th>
+                      <td className={cellClass}>{counts.incoming}</td>
+                      <td className={cellClass}>{counts.added}</td>
+                      <td className={cellClass}>{counts.replaced}</td>
+                      <td className={cellClass}>{counts.duplicates}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="small muted">
-                {selection.preview.restored} records will be added or replaced in
-                total. Duplicate incoming IDs keep their last value.
+              <p className="my-1 text-(length:--type-label) text-muted-foreground">
+                {selection.preview.restored} records will be added or replaced in total. Duplicate incoming
+                IDs keep their last value.
               </p>
             </div>
           ) : (
-            <p className="small muted" role="status">Reading the backup preview...</p>
+            <p className="text-(length:--type-label) text-muted-foreground" role="status">
+              Reading the backup preview...
+            </p>
           )}
-          <div className="toolbar">
+          <div className="my-[18px] flex flex-wrap items-center gap-2.5">
             <Button onClick={() => void restore()} disabled={busy || !selection.preview}>
               Restore selected backup
             </Button>
             <Button
               variant="secondary"
-              onClick={() => { selectionRequest.current++; setSelection(null); }}
+              onClick={() => {
+                selectionRequest.current++;
+                setSelection(null);
+              }}
               disabled={busy}
             >
               Cancel restore
@@ -268,10 +299,7 @@ export function SettingsPage() {
         </Alert>
       ) : null}
       {message ? (
-        <Alert
-          variant={failed ? "error" : "success"}
-          role={failed ? undefined : "status"}
-        >
+        <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
           {message}
         </Alert>
       ) : null}

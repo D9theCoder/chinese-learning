@@ -2,11 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import type {
-  IndexKind,
-  SearchLanguage,
-  SearchScope,
-} from "@/lib/corpus/repository";
+import type { IndexKind, SearchLanguage, SearchScope } from "@/lib/corpus/repository";
 import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { VocabularyList } from "./VocabularyList";
 import { SourceContent } from "@/components/lessons/SourceContent";
@@ -31,6 +27,20 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useScrollMemory } from "@/components/express/use-scroll-memory";
 import { cachedSource } from "@/lib/storage/source-cache";
+import { expressWordListClass, lessonSectionClass, studyEmptyClass } from "@/components/ui/class-names";
+import { cn } from "@/lib/utils";
+
+const fieldSearchScopeFieldClass =
+  "mt-0 mb-4.5 mx-0 data-[orientation=vertical]:gap-[7px] flex-[0_1_auto] min-w-0 max-w-full md:m-0 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1 max-md:m-0";
+
+const searchFiltersDialogClass =
+  "data-[slot=dialog-content]:w-[min(500px,_calc(100vw_-_24px))] data-[slot=dialog-content]:max-w-[calc(100vw_-_24px)] data-[slot=dialog-content]:max-h-[calc(100dvh_-_32px)] data-[slot=dialog-content]:pt-6 data-[slot=dialog-content]:pb-5 data-[slot=dialog-content]:px-5 data-[slot=dialog-content]:gap-6";
+
+const searchFiltersTriggerClass =
+  "hidden! max-md:inline-flex! max-md:w-[44px]! max-md:min-w-[44px]! max-md:p-0!";
+
+const searchGroupTitleClass =
+  "flex items-baseline gap-2 mt-0 mb-3.5 mx-0 text-(length:--type-subheading) font-semibold";
 
 /** Result groups, in the order an all-source search presents them. */
 const RESULT_GROUPS: ReadonlyArray<{ kind: IndexKind; label: string }> = [
@@ -71,17 +81,14 @@ function SearchFilters({
     <Tabs
       value={kind}
       onValueChange={(value) => onChoose("kind", value)}
-      className="search-scope"
+      className="md:contents max-md:gap-1 search-scope"
     >
-      <TabsContent value={kind} className="search-scope-dispatch">
-        <FieldSet className="field search-scope-field">
+      <TabsContent value={kind} className="contents search-scope-dispatch">
+        <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
           <FieldLegend variant="label" className="mb-0">
             Search in
           </FieldLegend>
-          <TabsList
-            aria-label="Search in"
-            className="search-tabs-list"
-          >
+          <TabsList aria-label="Search in" className="search-tabs-list">
             {SCOPES.map((scope) => (
               <TabsTrigger key={scope.value} value={scope.value}>
                 {scope.label}
@@ -92,17 +99,14 @@ function SearchFilters({
         <Tabs
           value={language}
           onValueChange={(value) => onChoose("language", value)}
-          className="search-scope search-scope-language"
+          className="md:contents max-md:gap-1 search-scope search-scope-language"
         >
-          <TabsContent value={language} className="search-scope-dispatch">
-            <FieldSet className="field search-scope-field">
+          <TabsContent value={language} className="contents search-scope-dispatch">
+            <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
               <FieldLegend variant="label" className="mb-0">
                 Search language
               </FieldLegend>
-              <TabsList
-                aria-label="Search language"
-                className="search-tabs-list"
-              >
+              <TabsList aria-label="Search language" className="search-tabs-list">
                 {LANGUAGES.map((item) => (
                   <TabsTrigger key={item.value} value={item.value}>
                     {item.label}
@@ -113,9 +117,9 @@ function SearchFilters({
             <Tabs
               value={match}
               onValueChange={(value) => onChoose("match", value)}
-              className="search-scope search-scope-match"
+              className="md:contents max-md:gap-1 search-scope search-scope-match"
             >
-              <FieldSet className="field search-scope-field">
+              <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
                 <FieldLegend variant="label" className="mb-0">
                   Match
                 </FieldLegend>
@@ -127,7 +131,7 @@ function SearchFilters({
                   ))}
                 </TabsList>
               </FieldSet>
-              <TabsContent value={match} className="search-scope-dispatch" />
+              <TabsContent value={match} className="contents search-scope-dispatch" />
             </Tabs>
           </TabsContent>
         </Tabs>
@@ -254,14 +258,12 @@ export function SearchPage() {
         String(entry.id) === selectedId && (kind === "vocabulary" || text(entry.index_type) === "vocabulary"),
     );
   const sourceResult = (entry: SourceObject) => (
-    <section className="lesson-section" key={String(entry.id)}>
-      <Card className="reading-card">
+    <section className={cn(lessonSectionClass, "lesson-section")} key={String(entry.id)}>
+      <Card className="block p-0 gap-0 bg-transparent">
         <SourceContent
           context={`Lesson ${entry.lesson_number} · ${text(entry.topic_zh) ?? text(entry.hanzi) ?? String(entry.id)}`}
           value={Object.fromEntries(
-            Object.entries(entry).filter(
-              ([key]) => !["lesson_id", "section_id", "index_type"].includes(key),
-            ),
+            Object.entries(entry).filter(([key]) => !["lesson_id", "section_id", "index_type"].includes(key)),
           )}
         />
         <Button asChild variant="secondary">
@@ -273,7 +275,7 @@ export function SearchPage() {
     </section>
   );
   const vocabularyResults = (entries: SourceObject[]) => (
-    <Card className="search-vocabulary-list">
+    <Card className={cn(expressWordListClass, "search-vocabulary-list")}>
       <VocabularyList
         layout="stacked"
         entries={entries}
@@ -286,25 +288,25 @@ export function SearchPage() {
   );
   return (
     <>
-      <div className="page-intro">
-        <Button asChild variant="link"><Link href="/express"><Icon name="back" />Back to Express Learn</Link></Button>
+      <div className="mb-7.5 page-intro">
+        <Button asChild variant="link">
+          <Link href="/express">
+            <Icon name="back" />
+            Back to Express Learn
+          </Link>
+        </Button>
         <h1>Explore the source</h1>
         <p>Find vocabulary, grammar, and sentences in your lessons.</p>
       </div>
-      <div className="search-scope-panel">
-        <div className="search-filters-desktop">
-          <SearchFilters
-            kind={kind}
-            language={language}
-            match={match}
-            onChoose={chooseScope}
-          />
+      <div className="md:flex md:flex-wrap md:items-center md:gap-x-7 md:gap-y-4.5">
+        <div className="contents max-md:hidden">
+          <SearchFilters kind={kind} language={language} match={match} onChoose={chooseScope} />
         </div>
-        <div className="search-results">
+        <div className="md:flex-[1_1_100%]">
           <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
             <form onSubmit={submit}>
               <Field label="Search term" htmlFor="search-query">
-                <div className="search-form">
+                <div className="flex gap-2.5 search-form">
                   <Input
                     id="search-query"
                     value={draft}
@@ -321,7 +323,7 @@ export function SearchPage() {
                       type="button"
                       variant="outline"
                       aria-label="Filters"
-                      className="search-filters-trigger"
+                      className={searchFiltersTriggerClass}
                     >
                       <Icon name="filters" size={18} />
                     </Button>
@@ -329,19 +331,12 @@ export function SearchPage() {
                 </div>
               </Field>
             </form>
-            <DialogContent className="search-filters-dialog">
+            <DialogContent className={cn(searchFiltersDialogClass, "search-filters-dialog")}>
               <DialogHeader>
                 <DialogTitle>Search filters</DialogTitle>
-                <DialogDescription>
-                  Choose a section, language, and how closely to match.
-                </DialogDescription>
+                <DialogDescription>Choose a section, language, and how closely to match.</DialogDescription>
               </DialogHeader>
-              <SearchFilters
-                kind={kind}
-                language={language}
-                match={match}
-                onChoose={chooseScope}
-              />
+              <SearchFilters kind={kind} language={language} match={match} onChoose={chooseScope} />
               <DialogFooter>
                 <Button type="button" onClick={() => setFiltersOpen(false)}>
                   Done
@@ -370,26 +365,22 @@ export function SearchPage() {
               <Skeleton />
             </div>
           ) : tone !== "error" && message && results.length === 0 ? (
-            <Empty className="study-empty">
+            <Empty className={studyEmptyClass}>
               <h2>No matching results</h2>
               <p>Try another term.</p>
             </Empty>
           ) : null}
           {kind === "all"
             ? RESULT_GROUPS.map(({ kind: group, label }) => {
-                const entries = results.filter(
-                  (entry) => text(entry.index_type) === group,
-                );
+                const entries = results.filter((entry) => text(entry.index_type) === group);
                 if (!entries.length) return null;
                 return (
                   <section className="search-group" key={group}>
-                    <h2 className="search-group-title">
+                    <h2 className={cn(searchGroupTitleClass, "search-group-title")}>
                       {label}
                       <span className="small muted">{entries.length}</span>
                     </h2>
-                    {group === "vocabulary"
-                      ? vocabularyResults(entries)
-                      : entries.map(sourceResult)}
+                    {group === "vocabulary" ? vocabularyResults(entries) : entries.map(sourceResult)}
                   </section>
                 );
               })

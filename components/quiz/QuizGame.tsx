@@ -9,16 +9,124 @@ import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Icon } from "@/components/layout/Icon";
-import { DevicePronunciationProvider, PronunciationNotice, SoundButton, usePronunciation } from "@/components/express/Pronunciation";
+import {
+  DevicePronunciationProvider,
+  PronunciationNotice,
+  SoundButton,
+  usePronunciation,
+} from "@/components/express/Pronunciation";
 import { BonusFuse, ComboFlame, FinishScene, Lantern, SealStamp } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import {
-  createGame, currentQuestion, isResumable, multiplier, quizReducer, rewardEvery, splitChoices, summarize,
-  type PowerUp, type QuizGameState, type Reward,
+  createGame,
+  currentQuestion,
+  isResumable,
+  multiplier,
+  quizReducer,
+  rewardEvery,
+  splitChoices,
+  summarize,
+  type PowerUp,
+  type QuizGameState,
+  type Reward,
 } from "@/lib/quiz/game";
 import { quizHref } from "@/lib/quiz/deck";
 import { modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck, QuizQuestion, QuizWord } from "@/lib/quiz/types";
+import { cn } from "@/lib/utils";
+import { studyEmptyClass } from "@/components/ui/class-names";
+
+const quizBestBadgeClass =
+  "flex items-center gap-2.5 mt-0 mb-3.5 mx-0 font-[650] text-(color:--quiz-cinnabar-deep)";
+
+const quizBestMarkClass =
+  "grid place-items-center w-9 h-9 rounded-[6px] bg-(color:--quiz-cinnabar) text-(color:--quiz-paper) font-bold [transform:rotate(-8deg)] [animation:seal-stamp_520ms_var(--motion-ease-out)_400ms_backwards]";
+
+const quizBlankClass =
+  "inline-flex items-baseline justify-center gap-1.5 min-w-[2.6em] mx-1 py-0 px-2 border-b-3 border-b-(color:--quiz-gold-deep) rounded-[5px_5px_0_0] [vertical-align:baseline] data-[state=open]:bg-[rgb(227_181_79_/_0.16)] data-[state=open]:[animation:blank-breathe_2.4s_ease-in-out_infinite] data-[state=correct]:bg-accent data-[state=correct]:border-(color:--quiz-correct-border) data-[state=wrong]:bg-(color:--quiz-wrong-bg) data-[state=wrong]:border-(color:--quiz-cinnabar)";
+
+const quizCardMetaClass =
+  "absolute top-3 left-5 m-0 text-(length:--type-micro) font-semibold text-muted-foreground";
+
+const quizCardQuizPaperClass =
+  "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-5.5 pb-6 px-5 flex-[1_1_auto] min-h-37.5 flex flex-col justify-center [animation:card-enter_360ms_var(--motion-ease-out)] data-[result=wrong]:[animation:card-shake_420ms_ease-in-out] md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:py-3.5";
+
+const quizChoiceKeyClass =
+  "grid place-items-center flex-none w-7 h-7 rounded-[7px] bg-muted text-muted-foreground text-(length:--type-label) font-bold tabular-nums";
+
+const quizChoicesClass =
+  "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
+
+const quizComboValueClass = "text-(length:--type-label) font-semibold text-(color:--quiz-on-night-muted)";
+
+const quizFeedbackQuizPaperClass =
+  "bg-(color:--quiz-paper) text-foreground rounded-(--radius) pt-4.5 pb-5 px-5 [animation:feedback-rise_320ms_var(--motion-ease-out)] [@media_(max-height:_760px)]:pt-3 [@media_(max-height:_760px)]:pb-3.5 [@media_(max-height:_760px)]:px-4";
+
+const quizFlashFaceQuizFlashBackClass =
+  "[grid-area:1_/_1] flex flex-col items-center justify-center gap-1.5 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]";
+
+const quizFlashFaceQuizFlashFrontClass =
+  "[grid-area:1_/_1] flex flex-col items-center justify-center gap-1.5 text-center [backface-visibility:hidden]";
+
+const quizFlashInnerClass =
+  "relative grid min-h-52.5 [transform-style:preserve-3d] [transition:transform_560ms_var(--motion-ease-out)] cursor-pointer";
+
+const quizHanziClass =
+  "text-(length:--type-review) font-[450] leading-[1.3] tracking-[0.04em] text-foreground [@media_(max-height:_760px)]:text-(length:--type-lesson-title)";
+
+const quizHanziQuizHanziSmallClass =
+  "[font-size:2rem] font-[450] leading-[1.3] tracking-[0.04em] text-foreground [@media_(max-height:_760px)]:text-(length:--type-lesson-title)";
+
+const quizHanziQuizPromptZhClass =
+  "[font-size:clamp(1.6rem,_6vw,_2.4rem)] font-[450] leading-[1.3] tracking-[0.04em] text-foreground mt-2.5 mb-0 mx-auto text-center [overflow-wrap:anywhere] [@media_(max-height:_760px)]:text-(length:--type-lesson-title)";
+
+const quizHudClass = "grid [grid-template-columns:auto_minmax(0,_1fr)_auto] items-center gap-3";
+
+const quizKeysClass = "hidden m-0 text-center [@media_(hover:_hover)]:[@media_(pointer:_fine)]:block";
+
+const quizListenRippleClass =
+  "absolute inset-0 -z-[1] rounded-[inherit] border-2 border-gold-deep opacity-0 pointer-events-none dark:border-gold";
+
+const quizPaperQuizResultsClass =
+  "bg-(color:--quiz-paper) text-foreground rounded-(--radius) pt-4.5 pb-5 px-5 text-left";
+
+const quizPointsPopClass =
+  "absolute right-0 top-full text-(length:--type-label) font-bold text-(color:--quiz-glow) pointer-events-none [animation:points-pop_1100ms_var(--motion-ease-out)_forwards]";
+
+const quizPowerCountQuizNumberClass =
+  "tabular-nums absolute top-1.5 right-2 min-w-5 h-5 px-[5px] rounded-[8px] bg-(color:--quiz-gold) text-(color:--quiz-night-deep) text-(length:--type-micro) font-bold leading-[20px]";
+
+const quizPowerupsClass = "grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] gap-2 mt-auto";
+
+const quizPromptClass =
+  "text-(length:--type-section) mt-3.5 mb-1.5 mx-0 text-center [text-wrap:balance] focus:[outline:none]";
+
+const quizPromptPinyinClass =
+  "[&.pinyin]:mt-3.5 [&.pinyin]:mb-0 [&.pinyin]:mx-auto [&.pinyin]:[font-size:clamp(1.5rem,_6vw,_2rem)] [&.pinyin]:text-center";
+
+const quizResultListClass =
+  "grid [grid-template-columns:repeat(auto-fit,_minmax(120px,_1fr))] gap-y-2.5 gap-x-4 m-0";
+
+const quizRewardBurstClass =
+  "w-3.5 h-3.5 flex-none rounded-[50%] bg-(color:--quiz-gold) [box-shadow:0_0_0_0_rgb(227_181_79_/_0.6)] [animation:reward-burst_1.2s_var(--motion-ease-out)_2]";
+
+const quizRewardClass =
+  "relative flex items-center gap-2.5 mt-0 mb-2.5 mx-0 py-2 px-3 rounded-[8px] bg-warning text-warning-text font-semibold";
+
+const quizScoreClass =
+  "relative m-0 min-w-[4.5ch] text-right text-(length:--type-title) font-[650] text-(color:--quiz-gold) leading-[1.2]";
+
+const quizSentenceClass =
+  "mt-4 mb-2 mx-auto max-w-none text-center [font-size:clamp(1.45rem,_5.4vw,_2rem)] leading-[1.9] tracking-[0.04em] [overflow-wrap:anywhere]";
+
+const quizShieldArcClass =
+  "absolute [inset:-10px_-6px_auto] w-[calc(100%_+_12px)] h-6.5 overflow-visible pointer-events-none";
+
+const quizStageClass =
+  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
+
+const quizStageQuizFinishClass =
+  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] items-stretch text-center pt-6 max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
 
 const bonusSeconds = 10;
 const rewardText: Record<Reward, string> = {
@@ -63,7 +171,13 @@ function useChromeSize() {
   }, []);
 }
 
-type Props = { config: QuizConfig; deck: QuizDeck; href: string; chapters: number[] | "all"; chapterLabel: string };
+type Props = {
+  config: QuizConfig;
+  deck: QuizDeck;
+  href: string;
+  chapters: number[] | "all";
+  chapterLabel: string;
+};
 
 export function QuizGame(props: Props) {
   useChromeSize();
@@ -80,7 +194,9 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   const reduced = usePrefersReducedMotion();
   const [state, dispatch] = useReducer(
     (current: QuizGameState, action: Parameters<typeof quizReducer>[1]) => quizReducer(current, action, deck),
-    undefined, () => createGame(href, deck, config.lives));
+    undefined,
+    () => createGame(href, deck, config.lives),
+  );
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -97,12 +213,22 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   // Resume a matching unfinished run, then keep the saved run current.
   useEffect(() => {
     let cancelled = false;
-    db.quizSessions.get("current").then((session) => {
-      if (!cancelled && isResumable(session?.state, href, deck)) dispatch({ type: "restore", state: session.state });
-    }).catch(() => {
-      if (!cancelled) setStorageError("Your quiz progress cannot be saved on this device. You can still play this run.");
-    }).finally(() => { if (!cancelled) setReady(true); });
-    return () => { cancelled = true; };
+    db.quizSessions
+      .get("current")
+      .then((session) => {
+        if (!cancelled && isResumable(session?.state, href, deck))
+          dispatch({ type: "restore", state: session.state });
+      })
+      .catch(() => {
+        if (!cancelled)
+          setStorageError("Your quiz progress cannot be saved on this device. You can still play this run.");
+      })
+      .finally(() => {
+        if (!cancelled) setReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [href, deck]);
   useEffect(() => {
     if (!ready) return;
@@ -110,27 +236,48 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       if (saved.current || !state.answers.length) return;
       saved.current = true;
       const summary = summarize(state);
-      const missed = new Set(state.answers.filter((answer) => !answer.correct).flatMap((answer) => {
-        const missedQuestion = [...deck.questions, ...deck.reserve].find((item) => item.id === answer.questionId);
-        return missedQuestion ? wordsOf(missedQuestion).map((word) => word.id) : [];
-      }));
-      void db.transaction("rw", db.quizResults, db.quizSessions, async () => {
-        const previous = await db.quizResults.filter((result) => result.mode === config.mode).toArray();
-        const previousBest = previous.reduce((top, result) => Math.max(top, result.score), 0);
-        await db.quizResults.add({
-          id: `${Date.now().toString(36)}-${config.seed}`, mode: config.mode, chapters: config.chapters,
-          length: state.order.length, lives: config.lives, score: state.score, correct: summary.correct,
-          answered: summary.answered, bestStreak: state.bestStreak, outcome: summary.outcome,
-          missedWordIds: [...missed].slice(0, 100), finishedAt: new Date().toISOString(),
-        });
-        await db.quizSessions.delete("current");
-        return previousBest;
-      }).then((previousBest) => setBest({ previous: previousBest, isNew: state.score > previousBest && state.score > 0 }))
+      const missed = new Set(
+        state.answers
+          .filter((answer) => !answer.correct)
+          .flatMap((answer) => {
+            const missedQuestion = [...deck.questions, ...deck.reserve].find(
+              (item) => item.id === answer.questionId,
+            );
+            return missedQuestion ? wordsOf(missedQuestion).map((word) => word.id) : [];
+          }),
+      );
+      void db
+        .transaction("rw", db.quizResults, db.quizSessions, async () => {
+          const previous = await db.quizResults.filter((result) => result.mode === config.mode).toArray();
+          const previousBest = previous.reduce((top, result) => Math.max(top, result.score), 0);
+          await db.quizResults.add({
+            id: `${Date.now().toString(36)}-${config.seed}`,
+            mode: config.mode,
+            chapters: config.chapters,
+            length: state.order.length,
+            lives: config.lives,
+            score: state.score,
+            correct: summary.correct,
+            answered: summary.answered,
+            bestStreak: state.bestStreak,
+            outcome: summary.outcome,
+            missedWordIds: [...missed].slice(0, 100),
+            finishedAt: new Date().toISOString(),
+          });
+          await db.quizSessions.delete("current");
+          return previousBest;
+        })
+        .then((previousBest) =>
+          setBest({ previous: previousBest, isNew: state.score > previousBest && state.score > 0 }),
+        )
         .catch(() => setStorageError("This result could not be saved to your quiz history."));
       return;
     }
-    db.quizSessions.put({ id: "current", state, updatedAt: new Date().toISOString() })
-      .catch(() => setStorageError("Your quiz progress cannot be saved on this device. You can still play this run."));
+    db.quizSessions
+      .put({ id: "current", state, updatedAt: new Date().toISOString() })
+      .catch(() =>
+        setStorageError("Your quiz progress cannot be saved on this device. You can still play this run."),
+      );
   }, [ready, state, config, deck]);
 
   // Each question starts its speed-bonus clock and takes focus for screen readers.
@@ -167,9 +314,11 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
     const streak = correct ? state.streak + 1 : 0;
     const shielded = !correct && state.shield;
     const lives = correct ? state.lives : shielded ? state.lives : state.lives - 1;
-    setAnnouncement(correct
-      ? `Correct. Combo ×${multiplier(streak)}.`
-      : `${shielded ? "Shield blocked the miss." : `Lantern lost. ${lives} of ${state.maxLives} left.`} ${solutionText(question)}`);
+    setAnnouncement(
+      correct
+        ? `Correct. Combo ×${multiplier(streak)}.`
+        : `${shielded ? "Shield blocked the miss." : `Lantern lost. ${lives} of ${state.maxLives} left.`} ${solutionText(question)}`,
+    );
   }
   function usePower(kind: PowerUp) {
     if (!question) return;
@@ -201,230 +350,484 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       if (state.phase === "question" && question.kind !== "flash" && /^[1-4]$/.test(event.key)) {
         const choice = Number(event.key) - 1;
         const total = question.kind === "fill" ? question.options.length : question.choices.length;
-        if (choice < total && !state.hidden.includes(choice)) { event.preventDefault(); answer(choice, choice === question.answer); }
+        if (choice < total && !state.hidden.includes(choice)) {
+          event.preventDefault();
+          answer(choice, choice === question.answer);
+        }
       } else if (state.phase === "question" && question.kind === "flash" && !onControl && event.key === " ") {
-        event.preventDefault(); dispatch({ type: "flip" });
+        event.preventDefault();
+        dispatch({ type: "flip" });
       } else if (question.kind === "choice" && question.audio && !onControl && event.key === " ") {
-        event.preventDefault(); playWord();
+        event.preventDefault();
+        playWord();
       } else if (state.phase === "feedback" && !onControl && event.key === "Enter") {
-        event.preventDefault(); next();
+        event.preventDefault();
+        next();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  if (!deck.questions.length) return (
-    <Empty className="study-empty">
-      <h1>No questions in this selection</h1>
-      <p>These chapters have no questions for {modeLabels[config.mode].toLowerCase()} yet. Choose other chapters or another game.</p>
-      <Button asChild><Link href="/quiz">Change quiz setup</Link></Button>
-    </Empty>
-  );
+  if (!deck.questions.length)
+    return (
+      <Empty className={studyEmptyClass}>
+        <h1>No questions in this selection</h1>
+        <p>
+          These chapters have no questions for {modeLabels[config.mode].toLowerCase()} yet. Choose other
+          chapters or another game.
+        </p>
+        <Button asChild>
+          <Link href="/quiz">Change quiz setup</Link>
+        </Button>
+      </Empty>
+    );
 
   if (state.phase === "finished") {
     const summary = summarize(state);
-    const missedWords = uniqueWords(state.answers.filter((item) => !item.correct).flatMap((item) => {
-      const missedQuestion = [...deck.questions, ...deck.reserve].find((entry) => entry.id === item.questionId);
-      return missedQuestion ? wordsOf(missedQuestion) : [];
-    }));
+    const missedWords = uniqueWords(
+      state.answers
+        .filter((item) => !item.correct)
+        .flatMap((item) => {
+          const missedQuestion = [...deck.questions, ...deck.reserve].find(
+            (entry) => entry.id === item.questionId,
+          );
+          return missedQuestion ? wordsOf(missedQuestion) : [];
+        }),
+    );
     return (
-      <div className="quiz-stage quiz-finish" data-outcome={summary.outcome}>
+      <div className={cn(quizStageQuizFinishClass, "quiz-stage")} data-outcome={summary.outcome}>
         <FinishScene outcome={summary.outcome} />
         <div className="quiz-finish-copy">
-          <h1 tabIndex={-1} ref={heading}>{summary.outcome === "cleared" ? "Quiz cleared" : "Out of lanterns"}</h1>
-          <p>{summary.outcome === "cleared"
-            ? `You finished all ${state.order.length} questions with ${state.lives} ${state.lives === 1 ? "lantern" : "lanterns"} still lit.`
-            : `Your last lantern went out at question ${state.answers.length} of ${state.order.length}.`}</p>
+          <h1 tabIndex={-1} ref={heading}>
+            {summary.outcome === "cleared" ? "Quiz cleared" : "Out of lanterns"}
+          </h1>
+          <p>
+            {summary.outcome === "cleared"
+              ? `You finished all ${state.order.length} questions with ${state.lives} ${state.lives === 1 ? "lantern" : "lanterns"} still lit.`
+              : `Your last lantern went out at question ${state.answers.length} of ${state.order.length}.`}
+          </p>
         </div>
-        <section className="quiz-paper quiz-results" aria-labelledby="quiz-results-title">
-          <h2 id="quiz-results-title" className="sr-only">Results</h2>
-          {best?.isNew ? <p className="quiz-best-badge"><span className="quiz-best-mark" aria-hidden="true">最</span>New personal best for {modeLabels[config.mode].toLowerCase()}</p> : null}
-          <dl className="quiz-result-list">
-            <div><dt>Score</dt><dd className="quiz-number">{state.score.toLocaleString("en")}</dd></div>
-            <div><dt>Correct</dt><dd><span className="quiz-number">{summary.correct}</span> of {summary.answered} <span className="muted">({summary.accuracy}%)</span></dd></div>
-            <div><dt>Best streak</dt><dd className="quiz-number">{state.bestStreak}</dd></div>
-            {best && !best.isNew && best.previous > 0 ? <div><dt>Personal best</dt><dd className="quiz-number">{best.previous.toLocaleString("en")}</dd></div> : null}
+        <section
+          className={cn(quizPaperQuizResultsClass, "quiz-paper quiz-results")}
+          aria-labelledby="quiz-results-title"
+        >
+          <h2 id="quiz-results-title" className="sr-only">
+            Results
+          </h2>
+          {best?.isNew ? (
+            <p className={quizBestBadgeClass}>
+              <span className={quizBestMarkClass} aria-hidden="true">
+                最
+              </span>
+              New personal best for {modeLabels[config.mode].toLowerCase()}
+            </p>
+          ) : null}
+          <dl className={cn(quizResultListClass, "quiz-result-list")}>
+            <div>
+              <dt>Score</dt>
+              <dd className="tabular-nums quiz-number">{state.score.toLocaleString("en")}</dd>
+            </div>
+            <div>
+              <dt>Correct</dt>
+              <dd>
+                <span className="tabular-nums quiz-number">{summary.correct}</span> of {summary.answered}{" "}
+                <span className="muted">({summary.accuracy}%)</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Best streak</dt>
+              <dd className="tabular-nums quiz-number">{state.bestStreak}</dd>
+            </div>
+            {best && !best.isNew && best.previous > 0 ? (
+              <div>
+                <dt>Personal best</dt>
+                <dd className="tabular-nums quiz-number">{best.previous.toLocaleString("en")}</dd>
+              </div>
+            ) : null}
           </dl>
-          {missedWords.length ? <>
-            <h3>Words to revisit</h3>
-            <ul className="quiz-revisit">
-              {missedWords.map((word) => <li key={word.id}><WordLine word={word} link /></li>)}
-            </ul>
-          </> : <p className="quiz-clean">No misses this run.</p>}
+          {missedWords.length ? (
+            <>
+              <h3>Words to revisit</h3>
+              <ul className="list-none m-0 p-0 quiz-revisit">
+                {missedWords.map((word) => (
+                  <li key={word.id}>
+                    <WordLine word={word} link />
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-4 mb-0 mx-0 text-success-text font-semibold">No misses this run.</p>
+          )}
         </section>
         {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
-        <div className="quiz-finish-actions">
-          <Button className="quiz-primary" onClick={() => router.push(quizHref({ ...config, chapters, seed: newSeed() }))}>
-            <RotateCcw aria-hidden="true" />Play again
+        <div className="grid gap-2.5 md:[grid-template-columns:1fr_1fr] quiz-finish-actions">
+          <Button
+            className="quiz-primary"
+            onClick={() => router.push(quizHref({ ...config, chapters, seed: newSeed() }))}
+          >
+            <RotateCcw aria-hidden="true" />
+            Play again
           </Button>
-          <Button asChild variant="secondary"><Link href="/quiz">Change quiz setup</Link></Button>
+          <Button asChild variant="secondary">
+            <Link href="/quiz">Change quiz setup</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
-  if (!question || !ready) return (
-    <div className="quiz-stage" aria-busy="true">
-      <p className="quiz-loading">Lighting the lanterns…</p>
-    </div>
-  );
+  if (!question || !ready)
+    return (
+      <div className={cn(quizStageClass, "quiz-stage")} aria-busy="true">
+        <p className="m-auto text-(color:--quiz-on-night-muted)">Lighting the lanterns…</p>
+      </div>
+    );
 
   const feedback = state.phase === "feedback" ? state.feedback : null;
   const level = multiplier(state.streak) as 1 | 2 | 3;
   const toReward = rewardEvery - (state.streak % rewardEvery);
   const timed = question.kind !== "flash";
   return (
-    <div className="quiz-stage" data-mode={config.mode} data-phase={state.phase}>
-      <header className="quiz-hud">
+    <div className={cn(quizStageClass, "quiz-stage")} data-mode={config.mode} data-phase={state.phase}>
+      <header className={quizHudClass}>
         <Button asChild variant="ghost" size="icon" className="quiz-quit">
-          <Link href="/quiz" aria-label="Leave quiz. Your progress is saved."><X aria-hidden="true" /></Link>
+          <Link href="/quiz" aria-label="Leave quiz. Your progress is saved.">
+            <X aria-hidden="true" />
+          </Link>
         </Button>
         <div className="quiz-progress">
-          <p><span>{modeLabels[config.mode]} · {chapterLabel}</span><span className="quiz-number">{state.index + 1} / {state.order.length}</span></p>
-          <Progress tone="night" aria-label="Quiz progress" value={state.answers.length} max={state.order.length} />
+          <p>
+            <span>
+              {modeLabels[config.mode]} · {chapterLabel}
+            </span>
+            <span className="tabular-nums quiz-number">
+              {state.index + 1} / {state.order.length}
+            </span>
+          </p>
+          <Progress
+            tone="night"
+            aria-label="Quiz progress"
+            value={state.answers.length}
+            max={state.order.length}
+          />
         </div>
-        <p className="quiz-score" aria-label={`Score ${state.score}`}>
-          <span className="quiz-number">{state.score.toLocaleString("en")}</span>
-          {feedback?.correct ? <span className="quiz-points-pop" key={state.answers.length} aria-hidden="true">+{feedback.points}</span> : null}
+        <p className={quizScoreClass} aria-label={`Score ${state.score}`}>
+          <span className="tabular-nums quiz-number">{state.score.toLocaleString("en")}</span>
+          {feedback?.correct ? (
+            <span className={quizPointsPopClass} key={state.answers.length} aria-hidden="true">
+              +{feedback.points}
+            </span>
+          ) : null}
         </p>
       </header>
 
-      <div className="quiz-status">
-        <div className="quiz-lanterns" data-shield={state.shield} role="img"
-          aria-label={`${state.lives} of ${state.maxLives} lanterns lit${state.shield ? ", shield raised" : ""}`}>
-          {Array.from({ length: state.maxLives }, (_, index) => <Lantern key={index} index={index} lit={index < state.lives} />)}
-          {state.shield ? <svg className="quiz-shield-arc" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 28C14 4 86 4 98 28" pathLength={1} /></svg> : null}
+      <div className="flex items-end justify-between gap-4">
+        <div
+          className="relative flex gap-1 pt-0 pb-1 px-1.5 quiz-lanterns"
+          data-shield={state.shield}
+          role="img"
+          aria-label={`${state.lives} of ${state.maxLives} lanterns lit${state.shield ? ", shield raised" : ""}`}
+        >
+          {Array.from({ length: state.maxLives }, (_, index) => (
+            <Lantern key={index} index={index} lit={index < state.lives} />
+          ))}
+          {state.shield ? (
+            <svg
+              className={cn(quizShieldArcClass, "quiz-shield-arc")}
+              viewBox="0 0 100 30"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M2 28C14 4 86 4 98 28" pathLength={1} />
+            </svg>
+          ) : null}
         </div>
-        <div className="quiz-combo" data-level={level}>
+        <div className="flex items-end gap-1.5 text-right quiz-combo" data-level={level}>
           <ComboFlame level={level} />
           <div>
-            <p className="quiz-combo-value"><span className="quiz-number">×{level}</span> combo</p>
-            <p className="quiz-reward-meter" aria-label={`${toReward} more correct for a reward`}>
-              {Array.from({ length: rewardEvery }, (_, index) => <span key={index} data-filled={index < state.streak % rewardEvery} />)}
+            <p className={cn(quizComboValueClass, "quiz-combo-value")}>
+              <span className="tabular-nums quiz-number">×{level}</span> combo
+            </p>
+            <p
+              className="flex justify-end gap-1 mt-1 quiz-reward-meter"
+              aria-label={`${toReward} more correct for a reward`}
+            >
+              {Array.from({ length: rewardEvery }, (_, index) => (
+                <span key={index} data-filled={index < state.streak % rewardEvery} />
+              ))}
             </p>
           </div>
         </div>
       </div>
 
-      {timed ? <BonusTimer key={`bonus:${questionKey}:${clockStarted}`} waiting={!clockStarted}
-        running={state.phase === "question" && clockStarted} animate={!reduced && clockStarted} fuse={fuse} /> : null}
+      {timed ? (
+        <BonusTimer
+          key={`bonus:${questionKey}:${clockStarted}`}
+          waiting={!clockStarted}
+          running={state.phase === "question" && clockStarted}
+          animate={!reduced && clockStarted}
+          fuse={fuse}
+        />
+      ) : null}
 
-      <section key={questionKey} className="quiz-card quiz-paper" data-result={feedback ? (feedback.correct ? "correct" : "wrong") : undefined}
-        aria-labelledby="quiz-question">
-        <p className="quiz-card-meta">Chapter {question.lessonNumber}</p>
+      <section
+        key={questionKey}
+        className={cn(quizCardQuizPaperClass, "quiz-paper")}
+        data-result={feedback ? (feedback.correct ? "correct" : "wrong") : undefined}
+        aria-labelledby="quiz-question"
+      >
+        <p className={quizCardMetaClass}>Chapter {question.lessonNumber}</p>
         {feedback?.correct ? <SealStamp /> : null}
-        <QuestionBody question={question} state={state} heading={heading} flip={() => dispatch({ type: "flip" })} onPlay={playWord} />
+        <QuestionBody
+          question={question}
+          state={state}
+          heading={heading}
+          flip={() => dispatch({ type: "flip" })}
+          onPlay={playWord}
+        />
       </section>
 
-      {question.kind === "flash"
-        ? <FlashActions state={state} onFlip={() => dispatch({ type: "flip" })} onRate={(knew) => answer(null, knew)} />
-        : <ChoiceGrid question={question} state={state} onAnswer={(choice) => answer(choice, choice === question.answer)} />}
+      {question.kind === "flash" ? (
+        <FlashActions
+          state={state}
+          onFlip={() => dispatch({ type: "flip" })}
+          onRate={(knew) => answer(null, knew)}
+        />
+      ) : (
+        <ChoiceGrid
+          question={question}
+          state={state}
+          onAnswer={(choice) => answer(choice, choice === question.answer)}
+        />
+      )}
 
       {feedback ? (
-        <section className="quiz-feedback quiz-paper" data-correct={feedback.correct} aria-labelledby="quiz-feedback-title">
+        <section
+          className={cn(quizFeedbackQuizPaperClass, "quiz-feedback quiz-paper")}
+          data-correct={feedback.correct}
+          aria-labelledby="quiz-feedback-title"
+        >
           <h2 id="quiz-feedback-title">
-            {feedback.correct ? <Check aria-hidden="true" /> : feedback.shieldUsed ? <Shield aria-hidden="true" /> : <X aria-hidden="true" />}
-            {feedback.correct ? `Correct, +${feedback.points}` : feedback.shieldUsed ? "Missed, but your shield held" : question.kind === "flash" ? "Keep practicing this one" : "Not quite"}
+            {feedback.correct ? (
+              <Check aria-hidden="true" />
+            ) : feedback.shieldUsed ? (
+              <Shield aria-hidden="true" />
+            ) : (
+              <X aria-hidden="true" />
+            )}
+            {feedback.correct
+              ? `Correct, +${feedback.points}`
+              : feedback.shieldUsed
+                ? "Missed, but your shield held"
+                : question.kind === "flash"
+                  ? "Keep practicing this one"
+                  : "Not quite"}
           </h2>
-          {feedback.reward ? <p className="quiz-reward"><span className="quiz-reward-burst" aria-hidden="true" />{rewardEvery} in a row: {rewardText[feedback.reward]}</p> : null}
+          {feedback.reward ? (
+            <p className={quizRewardClass}>
+              <span className={quizRewardBurstClass} aria-hidden="true" />
+              {rewardEvery} in a row: {rewardText[feedback.reward]}
+            </p>
+          ) : null}
           <Solution question={question} />
-          <Button ref={continueButton} className="quiz-primary button-block" onClick={next}>
-            {state.lives === 0 ? "See results" : state.index + 1 >= state.order.length ? "Finish quiz" : "Next question"}
+          <Button ref={continueButton} className="w-full quiz-primary button-block" onClick={next}>
+            {state.lives === 0
+              ? "See results"
+              : state.index + 1 >= state.order.length
+                ? "Finish quiz"
+                : "Next question"}
             <Icon name="arrow" />
           </Button>
         </section>
       ) : null}
 
-      <div className="quiz-powerups" role="group" aria-label="Power-ups">
-        <PowerButton kind="split" label="50/50" count={state.powerUps.split} icon={<Split aria-hidden="true" />}
+      <div className={quizPowerupsClass} role="group" aria-label="Power-ups">
+        <PowerButton
+          kind="split"
+          label="50/50"
+          count={state.powerUps.split}
+          icon={<Split aria-hidden="true" />}
           description="Remove two wrong answers"
-          disabled={state.phase !== "question" || question.kind === "flash" || state.hidden.length > 0} onUse={usePower} />
-        <PowerButton kind="shield" label="Shield" count={state.powerUps.shield} icon={<Shield aria-hidden="true" />}
-          description="Your next miss costs no lantern" active={state.shield}
-          disabled={state.phase !== "question" || state.shield} onUse={usePower} />
-        <PowerButton kind="skip" label="Skip" count={state.powerUps.skip} icon={<SkipForward aria-hidden="true" />}
+          disabled={state.phase !== "question" || question.kind === "flash" || state.hidden.length > 0}
+          onUse={usePower}
+        />
+        <PowerButton
+          kind="shield"
+          label="Shield"
+          count={state.powerUps.shield}
+          icon={<Shield aria-hidden="true" />}
+          description="Your next miss costs no lantern"
+          active={state.shield}
+          disabled={state.phase !== "question" || state.shield}
+          onUse={usePower}
+        />
+        <PowerButton
+          kind="skip"
+          label="Skip"
+          count={state.powerUps.skip}
+          icon={<SkipForward aria-hidden="true" />}
           description="Swap this question for another"
-          disabled={state.phase !== "question" || state.reserveUsed >= deck.reserve.length} onUse={usePower} />
+          disabled={state.phase !== "question" || state.reserveUsed >= deck.reserve.length}
+          onUse={usePower}
+        />
       </div>
-      <p className="quiz-keys small">Keys: 1–4 answer · {config.mode === "listen" ? "Space plays the word" : "Space turns a card"} · Enter continues</p>
+      <p className={cn(quizKeysClass, "small")}>
+        Keys: 1–4 answer · {config.mode === "listen" ? "Space plays the word" : "Space turns a card"} · Enter
+        continues
+      </p>
       {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
-      <p className="sr-only" aria-live="polite">{announcement}</p>
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
     </div>
   );
 }
 
-function BonusTimer({ running, waiting, animate, fuse }: {
-  running: boolean; waiting: boolean; animate: boolean; fuse: React.RefObject<SVGSVGElement | null>;
+function BonusTimer({
+  running,
+  waiting,
+  animate,
+  fuse,
+}: {
+  running: boolean;
+  waiting: boolean;
+  animate: boolean;
+  fuse: React.RefObject<SVGSVGElement | null>;
 }) {
   const [tier, setTier] = useState<50 | 25 | 0>(50);
   useEffect(() => {
     if (!running) return;
     const half = setTimeout(() => setTier(25), (bonusSeconds / 2) * 1000);
     const end = setTimeout(() => setTier(0), bonusSeconds * 1000);
-    return () => { clearTimeout(half); clearTimeout(end); };
+    return () => {
+      clearTimeout(half);
+      clearTimeout(end);
+    };
   }, [running]);
   return (
-    <div className="quiz-bonus" data-tier={tier}>
+    <div className="flex items-center justify-end gap-2.5 mt--1 quiz-bonus" data-tier={tier}>
       <BonusFuse ref={fuse} seconds={bonusSeconds} animate={animate} />
-      <p className="small">{waiting ? <>Speed bonus <span className="quiz-number">+50</span> starts when you play the word</>
-        : tier ? <>Speed bonus <span className="quiz-number">+{tier}</span></> : "Speed bonus burned out"}</p>
+      <p className="small">
+        {waiting ? (
+          <>
+            Speed bonus <span className="tabular-nums quiz-number">+50</span> starts when you play the word
+          </>
+        ) : tier ? (
+          <>
+            Speed bonus <span className="tabular-nums quiz-number">+{tier}</span>
+          </>
+        ) : (
+          "Speed bonus burned out"
+        )}
+      </p>
     </div>
   );
 }
 
-function QuestionBody({ question, state, heading, flip, onPlay }: {
-  question: QuizQuestion; state: QuizGameState; heading: React.RefObject<HTMLHeadingElement | null>; flip: () => void; onPlay: () => void;
+function QuestionBody({
+  question,
+  state,
+  heading,
+  flip,
+  onPlay,
+}: {
+  question: QuizQuestion;
+  state: QuizGameState;
+  heading: React.RefObject<HTMLHeadingElement | null>;
+  flip: () => void;
+  onPlay: () => void;
 }) {
-  if (question.kind === "flash") return (
-    <div className="quiz-flash" data-flipped={state.flipped}>
-      <h2 id="quiz-question" ref={heading} tabIndex={-1} className="sr-only">
-        {state.flipped ? `Answer for ${question.word.hanzi}` : `What is ${question.word.hanzi}? Recall its pinyin and meaning.`}
-      </h2>
-      <div className="quiz-flash-inner" onClick={state.flipped ? undefined : flip} aria-hidden="true">
-        <div className="quiz-flash-face quiz-flash-front">
-          <span className="quiz-hanzi" lang="zh-Hans">{question.word.hanzi}</span>
-          <span className="small muted">Recall its pinyin and meaning</span>
+  if (question.kind === "flash")
+    return (
+      <div className="[perspective:1100px] quiz-flash" data-flipped={state.flipped}>
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} className="sr-only">
+          {state.flipped
+            ? `Answer for ${question.word.hanzi}`
+            : `What is ${question.word.hanzi}? Recall its pinyin and meaning.`}
+        </h2>
+        <div
+          className={cn(quizFlashInnerClass, "quiz-flash-inner")}
+          onClick={state.flipped ? undefined : flip}
+          aria-hidden="true"
+        >
+          <div className={cn(quizFlashFaceQuizFlashFrontClass, "quiz-flash-front")}>
+            <span className={cn(quizHanziClass, "quiz-hanzi")} lang="zh-Hans">
+              {question.word.hanzi}
+            </span>
+            <span className="small muted">Recall its pinyin and meaning</span>
+          </div>
+          <div className={cn(quizFlashFaceQuizFlashBackClass, "quiz-flash-back")}>
+            <span className={cn(quizHanziQuizHanziSmallClass, "quiz-hanzi")} lang="zh-Hans">
+              {question.word.hanzi}
+            </span>
+            <span className="pinyin">
+              <PinyinText>{question.word.pinyin}</PinyinText>
+            </span>
+            <span>{question.word.meaning}</span>
+          </div>
         </div>
-        <div className="quiz-flash-face quiz-flash-back">
-          <span className="quiz-hanzi quiz-hanzi-small" lang="zh-Hans">{question.word.hanzi}</span>
-          <span className="pinyin"><PinyinText>{question.word.pinyin}</PinyinText></span>
-          <span>{question.word.meaning}</span>
-        </div>
+        {state.flipped ? (
+          <div className="absolute right-3 bottom-3">
+            <p className="sr-only">
+              {question.word.pinyin}. {question.word.meaning}.
+            </p>
+            <SoundButton id={`quiz:${question.word.id}`} hanzi={question.word.hanzi} />
+          </div>
+        ) : null}
       </div>
-      {state.flipped ? <div className="quiz-flash-answer">
-        <p className="sr-only">{question.word.pinyin}. {question.word.meaning}.</p>
-        <SoundButton id={`quiz:${question.word.id}`} hanzi={question.word.hanzi} />
-      </div> : null}
-    </div>
-  );
+    );
   if (question.kind === "fill") {
     const feedback = state.phase === "feedback" ? state.feedback : null;
     const chosen = feedback?.choice ?? null;
     return (
       <div className="quiz-fill">
-        <h2 id="quiz-question" ref={heading} tabIndex={-1} className="quiz-prompt">Choose the word that fills the gap.</h2>
-        <p className="quiz-sentence" lang="zh-Hans">
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
+          Choose the word that fills the gap.
+        </h2>
+        <p className={quizSentenceClass} lang="zh-Hans">
           {question.before}
-          <span className="quiz-blank" data-state={feedback ? (feedback.correct ? "correct" : "wrong") : "open"}>
-            {feedback ? <>
-              {!feedback.correct && chosen !== null ? <del>{question.options[chosen]}</del> : null}
-              <ins>{question.options[question.answer]}</ins>
-            </> : <span className="sr-only">blank</span>}
+          <span
+            className={cn(quizBlankClass, "quiz-blank")}
+            data-state={feedback ? (feedback.correct ? "correct" : "wrong") : "open"}
+          >
+            {feedback ? (
+              <>
+                {!feedback.correct && chosen !== null ? <del>{question.options[chosen]}</del> : null}
+                <ins>{question.options[question.answer]}</ins>
+              </>
+            ) : (
+              <span className="sr-only">blank</span>
+            )}
           </span>
           {question.after}
         </p>
-        <p className="quiz-translation">{question.translation}</p>
-        {feedback && question.pinyin ? <p className="pinyin"><PinyinText>{question.pinyin}</PinyinText></p> : null}
+        <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
+        {feedback && question.pinyin ? (
+          <p className="pinyin">
+            <PinyinText>{question.pinyin}</PinyinText>
+          </p>
+        ) : null}
       </div>
     );
   }
   if (question.audio) return <ListenPrompt question={question} heading={heading} onPlay={onPlay} />;
   return (
     <div className="quiz-choice-question">
-      <h2 id="quiz-question" ref={heading} tabIndex={-1} className="quiz-prompt">{question.prompt}</h2>
-      {question.promptZh ? <p className="quiz-hanzi quiz-prompt-zh" lang="zh-Hans">{question.promptZh}</p> : null}
-      {question.promptPinyin ? <p className="pinyin quiz-prompt-pinyin"><PinyinText>{question.promptPinyin}</PinyinText></p> : null}
+      <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
+        {question.prompt}
+      </h2>
+      {question.promptZh ? (
+        <p className={cn(quizHanziQuizPromptZhClass, "quiz-hanzi")} lang="zh-Hans">
+          {question.promptZh}
+        </p>
+      ) : null}
+      {question.promptPinyin ? (
+        <p className={cn(quizPromptPinyinClass, "pinyin")}>
+          <PinyinText>{question.promptPinyin}</PinyinText>
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -433,48 +836,104 @@ const listenId = (question: QuizQuestion) => `listen:${question.id}`;
 
 /** Listen and pick: the word is heard, never shown, until the answer is in.
  * Playback is always the learner's tap or Space; nothing autoplays. */
-function ListenPrompt({ question, heading, onPlay }: {
-  question: QuizQuestion & { kind: "choice" }; heading: React.RefObject<HTMLHeadingElement | null>; onPlay: () => void;
+function ListenPrompt({
+  question,
+  heading,
+  onPlay,
+}: {
+  question: QuizQuestion & { kind: "choice" };
+  heading: React.RefObject<HTMLHeadingElement | null>;
+  onPlay: () => void;
 }) {
   const speech = usePronunciation();
   const id = listenId(question);
   const speaking = speech?.state.active === id;
   const available = Boolean(speech?.state.available);
   return (
-    <div className="quiz-choice-question quiz-listen" data-speaking={speaking || undefined}>
-      <h2 id="quiz-question" ref={heading} tabIndex={-1} className="quiz-prompt">{question.prompt}</h2>
-      <Button className="quiz-listen-play" disabled={!available} aria-pressed={speaking}
-        aria-label={speaking ? "Stop the word" : "Play the word"} onClick={onPlay}>
-        <span className="quiz-listen-ripple" aria-hidden="true" />
-        <span className="quiz-listen-ripple" aria-hidden="true" />
+    <div
+      className="quiz-choice-question grid justify-items-center gap-3 quiz-listen"
+      data-speaking={speaking || undefined}
+    >
+      <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
+        {question.prompt}
+      </h2>
+      <Button
+        className="quiz-listen-play"
+        disabled={!available}
+        aria-pressed={speaking}
+        aria-label={speaking ? "Stop the word" : "Play the word"}
+        onClick={onPlay}
+      >
+        <span className={cn(quizListenRippleClass, "quiz-listen-ripple")} aria-hidden="true" />
+        <span className={cn(quizListenRippleClass, "quiz-listen-ripple")} aria-hidden="true" />
         {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
       </Button>
-      {available ? <p className="small muted">{speaking ? "Listening…" : "Tap to hear the word, as often as you like."}</p>
-        : speech?.state.status === "loading_voices" ? <p className="small muted" role="status">Checking device pronunciation…</p>
-        : <PronunciationNotice />}
+      {available ? (
+        <p className="small muted">
+          {speaking ? "Listening…" : "Tap to hear the word, as often as you like."}
+        </p>
+      ) : speech?.state.status === "loading_voices" ? (
+        <p className="small muted" role="status">
+          Checking device pronunciation…
+        </p>
+      ) : (
+        <PronunciationNotice />
+      )}
     </div>
   );
 }
 
-function ChoiceGrid({ question, state, onAnswer }: {
-  question: Exclude<QuizQuestion, { kind: "flash" }>; state: QuizGameState; onAnswer: (choice: number) => void;
+function ChoiceGrid({
+  question,
+  state,
+  onAnswer,
+}: {
+  question: Exclude<QuizQuestion, { kind: "flash" }>;
+  state: QuizGameState;
+  onAnswer: (choice: number) => void;
 }) {
   const options = question.kind === "fill" ? question.options : question.choices;
   const zh = question.kind === "fill" || question.choiceLang === "zh";
   const feedback = state.phase === "feedback" ? state.feedback : null;
   return (
-    <div className="quiz-choices" data-lang={zh ? "zh" : "en"} role="group" aria-label="Answers">
+    <div
+      className={cn(quizChoicesClass, "quiz-choices")}
+      data-lang={zh ? "zh" : "en"}
+      role="group"
+      aria-label="Answers"
+    >
       {options.map((option, index) => {
         const split = state.hidden.includes(index);
-        const result = feedback ? index === question.answer ? "correct" : index === feedback.choice ? "wrong" : "idle" : undefined;
+        const result = feedback
+          ? index === question.answer
+            ? "correct"
+            : index === feedback.choice
+              ? "wrong"
+              : "idle"
+          : undefined;
         return (
-          <Button key={index} variant="secondary" className="quiz-choice" data-result={result} data-split={split || undefined}
-            disabled={Boolean(feedback) || split} aria-hidden={split || undefined} tabIndex={split ? -1 : undefined}
-            onClick={() => onAnswer(index)}>
-            <span className="quiz-choice-key" aria-hidden="true">{index + 1}</span>
-            <span className="quiz-choice-text" lang={zh ? "zh-Hans" : undefined}>{option}</span>
-            {result === "correct" ? <Check className="quiz-choice-mark" aria-label="Correct answer" /> : null}
-            {result === "wrong" ? <X className="quiz-choice-mark" aria-label="Your answer" /> : null}
+          <Button
+            key={index}
+            variant="secondary"
+            className="quiz-choice"
+            data-result={result}
+            data-split={split || undefined}
+            disabled={Boolean(feedback) || split}
+            aria-hidden={split || undefined}
+            tabIndex={split ? -1 : undefined}
+            onClick={() => onAnswer(index)}
+          >
+            <span className={cn(quizChoiceKeyClass, "quiz-choice-key")} aria-hidden="true">
+              {index + 1}
+            </span>
+            <span
+              className="min-w-0 [overflow-wrap:anywhere] quiz-choice-text"
+              lang={zh ? "zh-Hans" : undefined}
+            >
+              {option}
+            </span>
+            {result === "correct" ? <Check className="ml-auto" aria-label="Correct answer" /> : null}
+            {result === "wrong" ? <X className="ml-auto" aria-label="Your answer" /> : null}
           </Button>
         );
       })}
@@ -482,17 +941,29 @@ function ChoiceGrid({ question, state, onAnswer }: {
   );
 }
 
-function FlashActions({ state, onFlip, onRate }: { state: QuizGameState; onFlip: () => void; onRate: (knew: boolean) => void }) {
+function FlashActions({
+  state,
+  onFlip,
+  onRate,
+}: {
+  state: QuizGameState;
+  onFlip: () => void;
+  onRate: (knew: boolean) => void;
+}) {
   if (state.phase !== "question") return null;
-  if (!state.flipped) return (
-    <div className="quiz-flash-actions">
-      <Button className="quiz-primary button-block" onClick={onFlip}>Show answer</Button>
-    </div>
-  );
+  if (!state.flipped)
+    return (
+      <div className="grid gap-2.5">
+        <Button className="w-full quiz-primary button-block" onClick={onFlip}>
+          Show answer
+        </Button>
+      </div>
+    );
   return (
-    <div className="quiz-flash-actions quiz-flash-rate">
+    <div className="grid gap-2.5 [grid-template-columns:1fr_1fr]">
       <Button variant="secondary" className="quiz-rate" data-rate="missed" onClick={() => onRate(false)}>
-        <X aria-hidden="true" />Still learning
+        <X aria-hidden="true" />
+        Still learning
       </Button>
       <Button variant="secondary" className="quiz-rate" data-rate="knew" onClick={() => onRate(true)}>
         <Check aria-hidden="true" />I knew it
@@ -501,17 +972,42 @@ function FlashActions({ state, onFlip, onRate }: { state: QuizGameState; onFlip:
   );
 }
 
-function PowerButton({ kind, label, description, count, icon, disabled, active, onUse }: {
-  kind: PowerUp; label: string; description: string; count: number; icon: ReactNode;
-  disabled: boolean; active?: boolean; onUse: (kind: PowerUp) => void;
+function PowerButton({
+  kind,
+  label,
+  description,
+  count,
+  icon,
+  disabled,
+  active,
+  onUse,
+}: {
+  kind: PowerUp;
+  label: string;
+  description: string;
+  count: number;
+  icon: ReactNode;
+  disabled: boolean;
+  active?: boolean;
+  onUse: (kind: PowerUp) => void;
 }) {
   return (
-    <Button variant="ghost" className="quiz-power" data-power={kind} data-active={active || undefined}
-      disabled={disabled || count < 1} aria-pressed={active ?? undefined}
-      aria-label={`${label}: ${description}. ${count} left.`} title={description} onClick={() => onUse(kind)}>
+    <Button
+      variant="ghost"
+      className="quiz-power"
+      data-power={kind}
+      data-active={active || undefined}
+      disabled={disabled || count < 1}
+      aria-pressed={active ?? undefined}
+      aria-label={`${label}: ${description}. ${count} left.`}
+      title={description}
+      onClick={() => onUse(kind)}
+    >
       {icon}
       <span>{label}</span>
-      <span className="quiz-power-count quiz-number" aria-hidden="true">{count}</span>
+      <span className={cn(quizPowerCountQuizNumberClass, "quiz-number")} aria-hidden="true">
+        {count}
+      </span>
     </Button>
   );
 }
@@ -521,8 +1017,12 @@ function Solution({ question }: { question: QuizQuestion }) {
   return (
     <div className="quiz-solution">
       {question.kind === "choice" && question.explanation ? <p>{question.explanation}</p> : null}
-      <ul className="quiz-words">
-        {words.map((word) => <li key={word.id}><WordLine word={word} /></li>)}
+      <ul className="list-none m-0 p-0 quiz-words">
+        {words.map((word) => (
+          <li key={word.id}>
+            <WordLine word={word} />
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -530,14 +1030,23 @@ function Solution({ question }: { question: QuizQuestion }) {
 
 function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
   return (
-    <span className="quiz-word">
-      <span className="quiz-word-text">
-        <span className="zh" lang="zh-Hans">{word.hanzi}</span>
-        <span className="pinyin"><PinyinText>{word.pinyin}</PinyinText></span>
-        <span className="quiz-word-meaning">{word.meaning}</span>
-        {link ? <Link className="small" href={`/vocabulary?${new URLSearchParams({ q: word.hanzi, item: word.id })}`}>
-          Chapter {word.lessonNumber} word details
-        </Link> : null}
+    <span className="flex items-center justify-between gap-3 py-2 quiz-word">
+      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0 quiz-word-text">
+        <span className="zh" lang="zh-Hans">
+          {word.hanzi}
+        </span>
+        <span className="pinyin">
+          <PinyinText>{word.pinyin}</PinyinText>
+        </span>
+        <span className="text-muted-foreground [flex-basis:100%]">{word.meaning}</span>
+        {link ? (
+          <Link
+            className="small"
+            href={`/vocabulary?${new URLSearchParams({ q: word.hanzi, item: word.id })}`}
+          >
+            Chapter {word.lessonNumber} word details
+          </Link>
+        ) : null}
       </span>
       <SoundButton id={`quiz-word:${word.id}`} hanzi={word.hanzi} />
     </span>
@@ -552,7 +1061,8 @@ function uniqueWords(words: QuizWord[]) {
   return words.filter((word) => !seen.has(word.id) && Boolean(seen.add(word.id)));
 }
 function solutionText(question: QuizQuestion) {
-  if (question.kind === "flash") return `${question.word.hanzi}: ${question.word.pinyin}, ${question.word.meaning}.`;
+  if (question.kind === "flash")
+    return `${question.word.hanzi}: ${question.word.pinyin}, ${question.word.meaning}.`;
   if (question.kind === "fill") return `The answer is ${question.options[question.answer]}.`;
   return `The answer is ${question.choices[question.answer]}.`;
 }

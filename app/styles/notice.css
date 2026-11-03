@@ -1,26 +1,7 @@
 /* ---- Backup notice: a printed label, not a callout ------------------------
    White ground, copy beside its actions. Reminder copy
    lives in BackupStatus; this only styles that component. */
-.backup-notice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
-  margin-block: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-.backup-notice-copy { padding: 20px 24px 22px; min-width: 0; }
-.backup-notice-copy h2 {
-  margin: 0 0 6px;
-  font-size: var(--type-section);
-  color: var(--primary);
-}
-.backup-notice-copy p { margin: 0; max-width: 64ch; color: var(--muted-foreground); }
-.backup-notice-copy p:first-of-type { color: var(--foreground); }
-.backup-notice-copy p + p { margin-top: 4px; }
-.backup-notice-copy strong { color: var(--foreground); font-variant-numeric: tabular-nums; }
+
 .backup-notice .study-inline-actions {
   flex-direction: column;
   align-items: stretch;
@@ -31,8 +12,8 @@
   background: var(--background);
 }
 @media (max-width: 759px) {
-  .backup-notice { grid-template-columns: 1fr; }
-  .backup-notice-copy { padding: 18px 18px 16px; }
+  
+  
   .backup-notice .study-inline-actions {
     flex-direction: row;
     flex-wrap: wrap;

@@ -29,23 +29,58 @@ export function PronunciationProvider({ children }: { children: ReactNode }) {
 
 /** A feature-scoped provider also usable on pages without search-param hooks. */
 export function DevicePronunciationProvider({ children, scope }: { children: ReactNode; scope: string }) {
-  const [state, setState] = useState<SpeechState>({ status: "loading_voices", available: false, active: null, message: "Checking device pronunciation…" });
+  const [state, setState] = useState<SpeechState>({
+    status: "loading_voices",
+    available: false,
+    active: null,
+    message: "Checking device pronunciation…",
+  });
   const adapter = useRef<ReturnType<typeof createDeviceSpeech> | null>(null);
   const [recording, setRecording] = useState<RecordingState>({ active: null, error: "" });
   const recordings = useRef<ReturnType<typeof createRecordedAudio> | null>(null);
   useEffect(() => {
     recordings.current = createRecordedAudio((src) => new Audio(src), setRecording);
-    adapter.current = createDeviceSpeech("speechSynthesis" in window ? window.speechSynthesis : undefined,
-      (value) => new SpeechSynthesisUtterance(value), setState);
-    const stop = () => { adapter.current?.stop(); recordings.current?.stop(); };
+    adapter.current = createDeviceSpeech(
+      "speechSynthesis" in window ? window.speechSynthesis : undefined,
+      (value) => new SpeechSynthesisUtterance(value),
+      setState,
+    );
+    const stop = () => {
+      adapter.current?.stop();
+      recordings.current?.stop();
+    };
     window.addEventListener("pagehide", stop);
-    return () => { adapter.current?.dispose(); adapter.current = null; recordings.current?.dispose(); recordings.current = null; window.removeEventListener("pagehide", stop); };
+    return () => {
+      adapter.current?.dispose();
+      adapter.current = null;
+      recordings.current?.dispose();
+      recordings.current = null;
+      window.removeEventListener("pagehide", stop);
+    };
   }, [scope]);
-  return <SpeechContext.Provider value={{ state, recording,
-    speak: (id, value) => { recordings.current?.stop(); adapter.current?.speak(id, value); },
-    stop: () => { adapter.current?.stop(); recordings.current?.stop(); },
-    playRecording: (id, src) => { adapter.current?.stop(); recordings.current?.play(id, src); },
-    recheck: () => adapter.current?.discover() }}>{children}</SpeechContext.Provider>;
+  return (
+    <SpeechContext.Provider
+      value={{
+        state,
+        recording,
+        speak: (id, value) => {
+          recordings.current?.stop();
+          adapter.current?.speak(id, value);
+        },
+        stop: () => {
+          adapter.current?.stop();
+          recordings.current?.stop();
+        },
+        playRecording: (id, src) => {
+          adapter.current?.stop();
+          recordings.current?.play(id, src);
+        },
+        recheck: () => adapter.current?.discover(),
+      }}
+    >
+      {children}
+    </SpeechContext.Provider>
+  );
 }
 
 export function PhoneticPronunciation({ printed, sample }: { printed: string; sample: PhoneticSample }) {
@@ -53,26 +88,48 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
   const speech = useContext(SpeechContext);
   const active = speech?.recording.active === id;
   const label = `${sample.pinyin} for ${sample.kind === "initials" ? "initial" : "final"} ${sample.token}`;
-  return <span className="phonetic-sample">
-    <span className="phonetic-sample-copy"><span className="source-prose">{printed}</span><span className="small muted">Example: <PinyinText>{sample.pinyin}</PinyinText></span></span>
-    <Button variant={active ? "default" : "ghost"} size="icon" className="express-sound"
-      disabled={!speech} aria-pressed={active} aria-label={`${active ? "Stop" : "Play"} recorded example: ${label}`}
-      onClick={() => speech?.playRecording(id, sample.src)}>
-      {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-    </Button>
-  </span>;
+  return (
+    <span className="flex items-center justify-between gap-2 min-w-0">
+      <span className="grid gap-0.5 min-w-0">
+        <span className="source-prose">{printed}</span>
+        <span className="small muted">
+          Example: <PinyinText>{sample.pinyin}</PinyinText>
+        </span>
+      </span>
+      <Button
+        variant={active ? "default" : "ghost"}
+        size="icon"
+        className="express-sound"
+        disabled={!speech}
+        aria-pressed={active}
+        aria-label={`${active ? "Stop" : "Play"} recorded example: ${label}`}
+        onClick={() => speech?.playRecording(id, sample.src)}
+      >
+        {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      </Button>
+    </span>
+  );
 }
 
 export function PhoneticPronunciationNotice() {
   const speech = useContext(SpeechContext);
-  return speech?.recording.error ? <StudyAlert variant="error" className="phonetic-audio-note">{speech.recording.error}</StudyAlert> : null;
+  return speech?.recording.error ? (
+    <StudyAlert variant="error" className="mb-4">
+      {speech.recording.error}
+    </StudyAlert>
+  ) : null;
 }
 
 /** Stable identity for source text without a canonical item ID of its own. */
 export function SourcePronunciation({ hanzi, children }: { hanzi: string; children?: ReactNode }) {
   const id = useId();
   if (children === undefined) return <SoundButton id={`source:${id}`} hanzi={hanzi} />;
-  return <span className="pronunciation-text"><span>{children}</span><SoundButton id={`source:${id}`} hanzi={hanzi} /></span>;
+  return (
+    <span className="inline-flex max-w-full align-middle items-center gap-2 min-w-0 [&>:first-child]:min-w-0 [&>:first-child]:[overflow-wrap:anywhere]">
+      <span>{children}</span>
+      <SoundButton id={`source:${id}`} hanzi={hanzi} />
+    </span>
+  );
 }
 const shortStatus: Record<SpeechState["status"], string> = {
   unsupported: "Unavailable",
@@ -88,26 +145,47 @@ export function PronunciationNotice() {
   if (status !== "unsupported" && status !== "unavailable" && status !== "error") return null;
   const unavailable = !speech?.state.available;
   const failed = status === "error";
-  return <div className="express-audio-note">
-    <Volume2 size={18} aria-hidden="true" />
-    <div>
-      <p><strong>Device pronunciation</strong><span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span></p>
-      {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
-      {(unavailable || failed) && <details className="express-audio-setup">
-        <summary>Voice setup</summary>
-        {!failed && <p className="small muted" role="status">{speech?.state.message}</p>}
-        <Button variant="link" onClick={() => speech?.recheck()}>Recheck voices</Button>
-      </details>}
+  return (
+    <div className="express-audio-note">
+      <Volume2 size={18} aria-hidden="true" />
+      <div>
+        <p>
+          <strong>Device pronunciation</strong>
+          <span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span>
+        </p>
+        {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
+        {(unavailable || failed) && (
+          <details className="express-audio-setup">
+            <summary>Voice setup</summary>
+            {!failed && (
+              <p className="small muted" role="status">
+                {speech?.state.message}
+              </p>
+            )}
+            <Button variant="link" onClick={() => speech?.recheck()}>
+              Recheck voices
+            </Button>
+          </details>
+        )}
+      </div>
     </div>
-  </div>;
+  );
 }
 export function SoundButton({ id, hanzi }: { id: string; hanzi: string }) {
   const speech = useContext(SpeechContext);
   const active = speech?.state.active === id;
-  return <Button variant={active ? "default" : "ghost"} size="icon" className="express-sound"
-    disabled={!speech?.state.available} onClick={() => speech?.speak(id, hanzi)}
-    aria-label={active ? `Stop pronunciation of ${hanzi}` : `Device pronunciation: ${hanzi}`}
-    aria-pressed={active} title={speech?.state.available ? "Device pronunciation" : "Pronunciation unavailable"}>
-    {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-  </Button>;
+  return (
+    <Button
+      variant={active ? "default" : "ghost"}
+      size="icon"
+      className="express-sound"
+      disabled={!speech?.state.available}
+      onClick={() => speech?.speak(id, hanzi)}
+      aria-label={active ? `Stop pronunciation of ${hanzi}` : `Device pronunciation: ${hanzi}`}
+      aria-pressed={active}
+      title={speech?.state.available ? "Device pronunciation" : "Pronunciation unavailable"}
+    >
+      {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+    </Button>
+  );
 }

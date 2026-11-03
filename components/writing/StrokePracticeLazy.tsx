@@ -8,7 +8,7 @@ export const StrokePractice = dynamic(() => import("./StrokePractice"), {
   loading: () => (
     <div role="status">
       <p>Loading writing practice…</p>
-      <Skeleton className="large" />
+      <Skeleton className="data-[slot=skeleton]:h-50" />
     </div>
   ),
 });

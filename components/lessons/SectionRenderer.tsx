@@ -11,6 +11,11 @@ import type { ReactNode } from "react";
 import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { meaningLearningTranslationClass } from "@/components/ui/class-names";
+import { cn } from "@/lib/utils";
+
+const speakerClass =
+  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-[6px] bg-accent font-[650] leading-[1.7]";
 
 type Props = {
   section: Section;
@@ -24,7 +29,9 @@ type Props = {
 export function PhoneticsSection({ section, translations, learning }: Props) {
   return (
     <div className="phonetics-content">
-      {records(section.content.notes).some((note) => Array.isArray(note.initials) || Array.isArray(note.finals)) && <PhoneticPronunciationNotice />}
+      {records(section.content.notes).some(
+        (note) => Array.isArray(note.initials) || Array.isArray(note.finals),
+      ) && <PhoneticPronunciationNotice />}
       <SourceContent
         context={section.title?.en ?? section.title?.zh ?? section.id}
         pronunciation
@@ -36,13 +43,7 @@ export function PhoneticsSection({ section, translations, learning }: Props) {
     </div>
   );
 }
-export function VocabularySection({
-  section,
-  revision,
-  referenceEntries,
-  learning,
-  returnTo,
-}: Props) {
+export function VocabularySection({ section, revision, referenceEntries, learning, returnTo }: Props) {
   return (
     <>
       <VocabularyList
@@ -53,9 +54,15 @@ export function VocabularySection({
         returnTo={returnTo}
       />
       {learning && referenceEntries?.length ? (
-        <details className="optional-practice source-reference">
+        <details className="my-6 mx-0 optional-practice source-reference">
           <summary>Names in the source ({referenceEntries.length})</summary>
-          <VocabularyList pronunciation layout="columns" entries={referenceEntries} revision={revision} returnTo={returnTo} />
+          <VocabularyList
+            pronunciation
+            layout="columns"
+            entries={referenceEntries}
+            revision={revision}
+            returnTo={returnTo}
+          />
         </details>
       ) : null}
     </>
@@ -67,35 +74,44 @@ export function TextSection({ section, translations, learning }: Props) {
       {records(section.content.lines).map((line, index) => {
         const hasSpeaker = Boolean(text(line.speaker));
         const hanzi = text(line.hanzi);
-        const suppliedTranslation =
-          text(line.translation) ?? text(line.english);
+        const suppliedTranslation = text(line.translation) ?? text(line.english);
         const learningTranslation =
-          !suppliedTranslation && learning && hanzi
-            ? text(translations?.[hanzi])
-            : undefined;
+          !suppliedTranslation && learning && hanzi ? text(translations?.[hanzi]) : undefined;
         return (
           <div
-            className={`dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
+            className={`py-3.5 px-3 border-b-0 rounded-[8px] dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
             key={text(line.id) ?? index}
             id={text(line.id) ? `source-${line.id}` : undefined}
           >
             {hasSpeaker ? (
-              <div className="speaker" lang="zh-Hans">
+              <div className={speakerClass} lang="zh-Hans">
                 {text(line.speaker)}
               </div>
             ) : null}
-            <div className="dialogue-content">
-              <div className="pronunciation-heading">
-                <div className="zh" lang="zh-Hans">{hanzi}</div>
-                {hanzi && <SoundButton id={`lesson-line:${text(line.id) ?? `${section.id}:${index}`}`} hanzi={hanzi} />}
+            <div className="min-w-0 dialogue-content">
+              <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
+                <div className="zh" lang="zh-Hans">
+                  {hanzi}
+                </div>
+                {hanzi && (
+                  <SoundButton
+                    id={`lesson-line:${text(line.id) ?? `${section.id}:${index}`}`}
+                    hanzi={hanzi}
+                  />
+                )}
               </div>
               {text(line.pinyin) ? (
-                <div className="pinyin"><PinyinText>{text(line.pinyin)}</PinyinText></div>
+                <div className="pinyin">
+                  <PinyinText>{text(line.pinyin)}</PinyinText>
+                </div>
               ) : null}
               {suppliedTranslation ? (
                 <div className="meaning">{suppliedTranslation}</div>
               ) : learningTranslation ? (
-                <div className="meaning learning-translation" lang="en">
+                <div
+                  className={cn(meaningLearningTranslationClass, "meaning learning-translation")}
+                  lang="en"
+                >
                   {learningTranslation}
                 </div>
               ) : null}
@@ -136,11 +152,7 @@ export function ExerciseSection({ section, translations, learning, revision }: P
         const definition = readExercise(exercise);
         return (
           <div className="source-group" key={text(exercise.id) ?? index}>
-            <h3>
-              {exercise.number !== undefined
-                ? `Exercise ${exercise.number}`
-                : "Source exercise"}
-            </h3>
+            <h3>{exercise.number !== undefined ? `Exercise ${exercise.number}` : "Source exercise"}</h3>
             <SourceContent
               context={section.title?.en ?? section.title?.zh ?? section.id}
               pronunciation
@@ -151,9 +163,7 @@ export function ExerciseSection({ section, translations, learning, revision }: P
             {text(exercise.id) ? (
               <ExerciseRunner exercise={exercise} revision={revision} />
             ) : (
-              <Alert variant="info">
-                This exercise has no canonical ID; responses cannot be saved.
-              </Alert>
+              <Alert variant="info">This exercise has no canonical ID; responses cannot be saved.</Alert>
             )}
           </div>
         );
@@ -161,12 +171,7 @@ export function ExerciseSection({ section, translations, learning, revision }: P
     </>
   );
 }
-export function CharacterWritingSection({
-  section,
-  translations,
-  learning,
-  returnTo,
-}: Props) {
+export function CharacterWritingSection({ section, translations, learning, returnTo }: Props) {
   return (
     <>
       <SourceContent
@@ -174,22 +179,22 @@ export function CharacterWritingSection({
         pronunciation
         presentation={learning ? "learning" : "source"}
         value={Object.fromEntries(
-          Object.entries(section.content).filter(
-            ([key]) => key !== "practice_characters",
-          ),
+          Object.entries(section.content).filter(([key]) => key !== "practice_characters"),
         )}
         translations={learning ? translations : undefined}
       />
       <h3>Practice characters</h3>
-      <CharacterPracticeLinks word={records(section.content.practice_characters).map((entry) => text(entry.character) ?? "").join("")} sourceId={section.id} returnTo={returnTo} />
+      <CharacterPracticeLinks
+        word={records(section.content.practice_characters)
+          .map((entry) => text(entry.character) ?? "")
+          .join("")}
+        sourceId={section.id}
+        returnTo={returnTo}
+      />
     </>
   );
 }
-export function ClassroomActivitySection({
-  section,
-  translations,
-  learning,
-}: Props) {
+export function ClassroomActivitySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}

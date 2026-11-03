@@ -4,10 +4,23 @@ import { object, text, type SourceObject } from "@/lib/corpus/content";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
+import { meaningLearningTranslationClass } from "@/components/ui/class-names";
+import { cn } from "@/lib/utils";
+
+const tableScrollClass = "max-w-full overflow-x-auto [overscroll-behavior-x:contain] my-4.5 mx-0";
 
 function canPronounce(value: string, field?: string) {
-  return /\p{Script=Han}/u.test(value) && !/[.…_]/u.test(value) &&
-    !(field?.includes("pinyin") || field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en"));
+  return (
+    /\p{Script=Han}/u.test(value) &&
+    !/[.…_]/u.test(value) &&
+    !(
+      field?.includes("pinyin") ||
+      field?.includes("translation") ||
+      field === "english" ||
+      field === "en" ||
+      field?.endsWith("_en")
+    )
+  );
 }
 
 const omitted = new Set([
@@ -48,14 +61,10 @@ const sentenceTypeLabels: Record<string, string> = {
   text_passage: "Reading passage",
 };
 function label(key: string) {
-  return (
-    labels[key] ??
-    key.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase())
-  );
+  return labels[key] ?? key.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase());
 }
 function hasEnglishSibling(record: SourceObject, key: string) {
-  if (key === "hanzi")
-    return Boolean(text(record.translation)?.trim() || text(record.english)?.trim());
+  if (key === "hanzi") return Boolean(text(record.translation)?.trim() || text(record.english)?.trim());
   const sibling = key === "zh" ? "en" : key.endsWith("_zh") ? `${key.slice(0, -3)}_en` : undefined;
   return sibling !== undefined && Boolean(text(record[sibling])?.trim());
 }
@@ -79,28 +88,33 @@ export function SourceContent({
   /** Human-readable section and entry context for scrollable source tables. */
   context?: string;
 }): ReactNode {
-  if (value === null || value === undefined)
-    return <span className="small muted">Not supplied</span>;
+  if (value === null || value === undefined) return <span className="small muted">Not supplied</span>;
   if (typeof value === "string") {
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
     if (sample) return <PhoneticPronunciation printed={value} sample={sample} />;
     const translation = suppressTranslation ? undefined : translations?.[value];
-    const displayValue = presentation === "learning" && field === "sentence_type"
-      ? sentenceTypeLabels[value] ?? value.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase())
-      : value;
-    const content = <span
-      lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
-      className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
-    >
-      {field?.includes("pinyin") ? <PinyinText>{value}</PinyinText> : displayValue}
-    </span>;
+    const displayValue =
+      presentation === "learning" && field === "sentence_type"
+        ? (sentenceTypeLabels[value] ??
+          value.replaceAll("_", " ").replace(/^./, (char) => char.toUpperCase()))
+        : value;
+    const content = (
+      <span
+        lang={/\p{Script=Han}/u.test(value) ? "zh-Hans" : undefined}
+        className={`source-prose ${field?.includes("pinyin") ? "pinyin" : field?.includes("translation") || field === "english" || field === "en" || field?.endsWith("_en") ? "meaning" : ""}`}
+      >
+        {field?.includes("pinyin") ? <PinyinText>{value}</PinyinText> : displayValue}
+      </span>
+    );
     return (
       <>
-        {pronunciation && canPronounce(value, field)
-          ? <SourcePronunciation hanzi={value}>{content}</SourcePronunciation>
-          : content}
+        {pronunciation && canPronounce(value, field) ? (
+          <SourcePronunciation hanzi={value}>{content}</SourcePronunciation>
+        ) : (
+          content
+        )}
         {translation ? (
-          <span className="meaning learning-translation" lang="en">
+          <span className={cn(meaningLearningTranslationClass, "meaning learning-translation")} lang="en">
             {translation}
           </span>
         ) : null}
@@ -108,19 +122,12 @@ export function SourceContent({
     );
   }
   if (typeof value === "number" || typeof value === "boolean")
-    return (
-      <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>
-    );
+    return <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>;
   if (Array.isArray(value)) {
     if (!value.length) return null;
     if (
       compact &&
-      value.every(
-        (item) =>
-          typeof item === "string" ||
-          typeof item === "number" ||
-          typeof item === "boolean",
-      )
+      value.every((item) => typeof item === "string" || typeof item === "number" || typeof item === "boolean")
     )
       return (
         <ul className="source-list">
@@ -141,13 +148,10 @@ export function SourceContent({
         </ul>
       );
     const allObjects = value.every(
-      (item) =>
-        item !== null && typeof item === "object" && !Array.isArray(item),
+      (item) => item !== null && typeof item === "object" && !Array.isArray(item),
     );
     const keys = allObjects
-      ? [...new Set(value.flatMap((item) => Object.keys(object(item))))].filter(
-          (key) => !omitted.has(key),
-        )
+      ? [...new Set(value.flatMap((item) => Object.keys(object(item))))].filter((key) => !omitted.has(key))
       : [];
     const tabular =
       allObjects &&
@@ -165,7 +169,7 @@ export function SourceContent({
     if (tabular)
       return (
         <div
-          className="table-scroll"
+          className={cn(tableScrollClass, "table-scroll")}
           role="region"
           aria-label={[context, field ? label(field) : "Source table"].filter(Boolean).join(" · ")}
           tabIndex={0}
@@ -183,7 +187,10 @@ export function SourceContent({
             </thead>
             <tbody>
               {value.map((row, index) => (
-                <tr key={text(object(row).id) ?? index} id={text(object(row).id) ? `source-${object(row).id}` : undefined}>
+                <tr
+                  key={text(object(row).id) ?? index}
+                  id={text(object(row).id) ? `source-${object(row).id}` : undefined}
+                >
                   {keys.map((key) => (
                     <td key={key}>
                       <SourceContent
@@ -209,7 +216,9 @@ export function SourceContent({
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
             <SourceContent
-              context={[context, `${field ? label(field) : "Entry"} ${index + 1}`].filter(Boolean).join(" · ")}
+              context={[context, `${field ? label(field) : "Entry"} ${index + 1}`]
+                .filter(Boolean)
+                .join(" · ")}
               presentation={presentation}
               pronunciation={pronunciation}
               value={item}
@@ -235,7 +244,7 @@ export function SourceContent({
   );
   const pairTitle = pairKey ? String(object(value)[pairKey]) : null;
   const pairEnglish = pairKey
-    ? text(object(value)[pairKey.replace(/_zh$/, "_en")]) ?? translations?.[pairTitle ?? ""] ?? null
+    ? (text(object(value)[pairKey.replace(/_zh$/, "_en")]) ?? translations?.[pairTitle ?? ""] ?? null)
     : null;
   if (presentation === "learning" && pairTitle) {
     const skip = [pairKey, pairKey!.replace(/_zh$/, "_en")];
@@ -244,21 +253,27 @@ export function SourceContent({
       <div className="source-fields" id={text(object(value).id) ? `source-${object(value).id}` : undefined}>
         <div className="source-field" data-source-field={pairKey}>
           {pronunciation && canPronounce(pairTitle) ? (
-            <div className="pronunciation-heading">
+            <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
               <h3 lang="zh-Hans">{pairTitle}</h3>
               <SourcePronunciation hanzi={pairTitle} />
             </div>
-          ) : <h3 lang="zh-Hans">{pairTitle}</h3>}
-          {pairEnglish ? <p className={/[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"}><PinyinText>{pairEnglish}</PinyinText></p> : null}
+          ) : (
+            <h3 lang="zh-Hans">{pairTitle}</h3>
+          )}
+          {pairEnglish ? (
+            <p
+              className={
+                /[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"
+              }
+            >
+              <PinyinText>{pairEnglish}</PinyinText>
+            </p>
+          ) : null}
         </div>
         {rest.map(([key, entry]) => (
           <div
             key={key}
-            className={
-              typeof entry === "object"
-                ? "source-field source-field-group"
-                : "source-field"
-            }
+            className={typeof entry === "object" ? "source-field source-field-group" : "source-field"}
             data-source-field={key}
           >
             {typeof entry === "object" ? (
@@ -300,11 +315,7 @@ export function SourceContent({
       {entries.map(([key, entry]) => (
         <div
           key={key}
-          className={
-            typeof entry === "object"
-              ? "source-field source-field-group"
-              : "source-field"
-          }
+          className={typeof entry === "object" ? "source-field source-field-group" : "source-field"}
           data-source-field={key}
         >
           {typeof entry === "object" ? (

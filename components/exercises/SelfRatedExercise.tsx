@@ -9,32 +9,18 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ExerciseDefinition } from "@/lib/exercises/types";
 import { draftAttempt, selfRatedAttempt } from "@/lib/exercises/attempts";
 import { SelfRatingSelect } from "./SelfRatingSelect";
-import {
-  useDraftSaver,
-  useExerciseAttempt,
-  type ExerciseAttemptSession,
-} from "./use-exercise-attempt";
+import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
 
-export function SelfRatedExercise({
-  definition,
-}: {
-  definition: ExerciseDefinition;
-}) {
+export function SelfRatedExercise({ definition }: { definition: ExerciseDefinition }) {
   const session = useExerciseAttempt(definition.id);
   if (!session.loaded && !session.failed)
-    return <p className="small muted">Loading saved practice…</p>;
+    return <p className="text-(length:--type-label) text-muted-foreground">Loading saved practice…</p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">
-          Saved practice could not be read. Check browser storage.
-        </Alert>
+        <Alert variant="error">Saved practice could not be read. Check browser storage.</Alert>
       ) : null}
-      <SelfRatedForm
-        key={session.latest?.id ?? "new"}
-        definition={definition}
-        session={session}
-      />
+      <SelfRatedForm key={session.latest?.id ?? "new"} definition={definition} session={session} />
     </>
   );
 }
@@ -48,9 +34,7 @@ function SelfRatedForm({
 }) {
   const { identity, startDraft, markSubmitted } = session;
   const [answer, setAnswer] = useState(session.latest?.answer ?? "");
-  const [rating, setRating] = useState<SelfRating | "">(
-    session.latest?.selfRating ?? "",
-  );
+  const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const answerRef = useRef(answer);
@@ -60,9 +44,7 @@ function SelfRatedForm({
     if (identity.current.submitted) return;
     const value = answerRef.current;
     void db.exerciseAttempts
-      .put(
-        draftAttempt(definition.id, identity.current, value ? { [itemId]: value } : {}),
-      )
+      .put(draftAttempt(definition.id, identity.current, value ? { [itemId]: value } : {}))
       .catch(() => {});
   });
 
@@ -88,29 +70,20 @@ function SelfRatedForm({
     draft.cancel();
     try {
       await db.exerciseAttempts.put(
-        selfRatedAttempt(
-          definition.id,
-          identity.current,
-          answer.trim() ? { [itemId]: answer } : {},
-          rating,
-        ),
+        selfRatedAttempt(definition.id, identity.current, answer.trim() ? { [itemId]: answer } : {}, rating),
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage(
-        "Saved as self-rated practice. No automatic correctness score was applied.",
-      );
+      setMessage("Saved as self-rated practice. No automatic correctness score was applied.");
     } catch {
       setSaveFailed(true);
-      setMessage(
-        "Your practice could not be saved. Keep a copy and check browser storage.",
-      );
+      setMessage("Your practice could not be saved. Keep a copy and check browser storage.");
     }
   }
 
   const fieldId = `${definition.id}-self-rated`;
   return (
-    <div className="exercise-runner">
+    <div className="mt-3.5 mb-1">
       <Field
         label="Your response"
         htmlFor={fieldId}
@@ -137,19 +110,13 @@ function SelfRatedForm({
         onChange={changeRating}
       />
 
-      <div className="exercise-actions">
-        <Button
-          type="button"
-          disabled={!rating}
-          onClick={() => void save()}
-        >
+      <div className="flex flex-wrap gap-2.5 my-3.5">
+        <Button type="button" className="h-auto min-h-11" disabled={!rating} onClick={() => void save()}>
           Save self-rated practice
         </Button>
       </div>
 
-      {message ? (
-        <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert>
-      ) : null}
+      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
     </div>
   );
 }

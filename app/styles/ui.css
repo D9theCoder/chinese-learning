@@ -184,7 +184,6 @@
   --hub-brush-inked: var(--on-night-muted);
   --hub-flood: var(--night);
   --hub-seal: var(--gold);
-  --hub-chip: var(--glow);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -205,7 +204,6 @@
   --hub-brush-inked: var(--gold-deep);
   --hub-flood: var(--surface);
   --hub-seal: var(--cinnabar);
-  --hub-chip: var(--cinnabar);
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
@@ -273,7 +271,6 @@
   opacity: calc(var(--seal-fill, 0) * 0.7);
   transform: translateX(calc(var(--gleam, 0) * 2700px)) skewX(-18deg);
 }
-.hub-chips path { fill: var(--hub-chip); }
 
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }

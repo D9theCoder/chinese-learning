@@ -9,30 +9,60 @@ import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
   const all = useLiveQuery(async () => {
-    try { return await db.writingAttempts.toArray(); }
-    catch { return null; }
+    try {
+      return await db.writingAttempts.toArray();
+    } catch {
+      return null;
+    }
   }, []);
   if (!all) return null;
   const summary = summarizePractice(all);
   return (
-    <NightPanel className="practice-goal" aria-label="Today's writing">
-      <div className="practice-goal-main">
-        <p className="practice-goal-title">
-          {summary.goalMet ? <Check aria-hidden="true" /> : null}
+    <NightPanel
+      className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"
+      aria-label="Today's writing"
+    >
+      <div className="min-w-0 flex-[1_1_220px]">
+        <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
+          {summary.goalMet ? <Check aria-hidden="true" className="size-[18px] text-gold" /> : null}
           {summary.goalMet ? "Daily goal met" : `${summary.goal - summary.today} more to reach today's goal`}
         </p>
-        <Progress tone="night" aria-label="Characters finished today" value={summary.today} max={summary.goal} complete={summary.goalMet} />
-        <p className="practice-goal-count small">{summary.today} of {summary.goal} characters today</p>
+        <Progress
+          tone="night"
+          aria-label="Characters finished today"
+          value={summary.today}
+          max={summary.goal}
+          complete={summary.goalMet}
+        />
+        <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted">
+          {summary.today} of {summary.goal} characters today
+        </p>
       </div>
-      <ul className="practice-goal-stats">
-        <li data-active={summary.streak > 0 || undefined}>
-          <Flame aria-hidden="true" />
-          <span><strong>{summary.streak}</strong> day streak</span>
+      <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-(length:--type-label) text-on-night-muted">
+        <li data-active={summary.streak > 0 || undefined} className="group flex items-center gap-1.5">
+          <Flame
+            aria-hidden="true"
+            className="size-[18px] group-data-[active]:fill-cinnabar group-data-[active]:text-cinnabar"
+          />
+          <span>
+            <strong className="text-(length:--type-section) text-on-night tabular-nums">
+              {summary.streak}
+            </strong>{" "}
+            day streak
+          </span>
         </li>
-        <li>
-          <Star aria-hidden="true" />
-          <span>Level <strong>{summary.level}</strong>
-            <span className="practice-goal-xp"> · {summary.levelXp}/{xpPerLevel} XP</span></span>
+        <li className="flex items-center gap-1.5">
+          <Star aria-hidden="true" className="size-[18px] text-gold" />
+          <span>
+            Level{" "}
+            <strong className="text-(length:--type-section) text-on-night tabular-nums">
+              {summary.level}
+            </strong>
+            <span className="tabular-nums">
+              {" "}
+              · {summary.levelXp}/{xpPerLevel} XP
+            </span>
+          </span>
         </li>
       </ul>
     </NightPanel>

@@ -19,17 +19,16 @@ export async function generateMetadata({ params }: { params: Promise<{ appendixI
   const appendix = await readAppendix((await params).appendixId);
   return { title: appendix.title.zh };
 }
-export default async function AppendixPage({
-  params,
-}: {
-  params: Promise<{ appendixId: string }>;
-}) {
+export default async function AppendixPage({ params }: { params: Promise<{ appendixId: string }> }) {
   const { appendixId } = await params;
   const appendix = await readAppendix(appendixId);
   return (
-    <article className="reader">
+    <article className="max-w-225 reader">
       <Button asChild variant="link">
-        <Link href="/lessons"><Icon name="back" />Back to lessons</Link>
+        <Link href="/lessons">
+          <Icon name="back" />
+          Back to lessons
+        </Link>
       </Button>
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>
       <p>{appendix.title.en}</p>
@@ -38,13 +37,9 @@ export default async function AppendixPage({
           ? "Partial appendix: the supplied source ends after this page. The remaining summary is not included."
           : "Complete appendix as recorded in the source."}
       </Alert>
-      <Card className="panel">
+      <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5">
         <SourceContent value={appendix.content} context={appendix.title.zh} />
-        <SourceDetails
-          source={appendix.source}
-          verification={appendix.verification}
-          id={appendix.id}
-        />
+        <SourceDetails source={appendix.source} verification={appendix.verification} id={appendix.id} />
       </Card>
     </article>
   );

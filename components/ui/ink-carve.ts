@@ -9,9 +9,7 @@ export type InkCarveParts = {
   dilate: SVGFEMorphologyElement | null;
   displace: SVGFEDisplacementMapElement | null;
   blur: SVGFEGaussianBlurElement | null;
-  chips: SVGPathElement[];
 };
-export type InkChip = { x: number; y: number; vx: number; vy: number; spin: number; size: number; start: number };
 
 // One forward timeline (ms). Entering scrubs forward from wherever it is;
 // leaving rewinds faster, so a quick pass of the pointer never stutters.
@@ -23,8 +21,17 @@ const span = (time: number, from: number, length: number) => clamp((time - from)
 const outCubic = (value: number) => 1 - (1 - value) ** 3;
 const inQuad = (value: number) => value * value;
 
-export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readonly InkChip[]) {
-  const state = React.useRef({ time: 0, wanted: false, frame: 0, last: 0, reach: 0, reduced: false, hovered: false, focused: false });
+export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
+  const state = React.useRef({
+    time: 0,
+    wanted: false,
+    frame: 0,
+    last: 0,
+    reach: 0,
+    reduced: false,
+    hovered: false,
+    focused: false,
+  });
 
   const render = React.useCallback(() => {
     const { tile, flood, wash, dilate, displace, blur } = parts.current;
@@ -68,18 +75,7 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
     style.setProperty("--seal-scale", (1.08 - 0.08 * outCubic(span(time, 380, 1000))).toFixed(4));
     style.setProperty("--gleam", span(time, 1300, 400).toFixed(3));
 
-    const forward = current.wanted;
-    parts.current.chips.forEach((chip, index) => {
-      const data = chips[index];
-      if (!chip || !data) return;
-      const seconds = (time - data.start * total) / 1000;
-      if (!forward || seconds <= 0 || seconds > 0.7) { chip.setAttribute("opacity", "0"); return; }
-      const x = data.x + data.vx * seconds;
-      const y = data.y + data.vy * seconds + 1900 * seconds * seconds;
-      chip.setAttribute("transform", `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(data.spin * seconds).toFixed(0)}) scale(${data.size.toFixed(2)})`);
-      chip.setAttribute("opacity", (1 - seconds / 0.7).toFixed(2));
-    });
-  }, [chips, parts]);
+  }, [parts]);
 
   // Runs frames until the timeline settles at either end.
   const run = React.useCallback(() => {
@@ -88,7 +84,10 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
       const elapsed = Math.min(64, now - current.last);
       current.last = now;
       const length = current.reduced ? reducedTotal : total;
-      current.time = Math.min(length, Math.max(0, current.time + (current.wanted ? elapsed : -elapsed * rewind)));
+      current.time = Math.min(
+        length,
+        Math.max(0, current.time + (current.wanted ? elapsed : -elapsed * rewind)),
+      );
       render();
       const settled = current.wanted ? current.time >= length : current.time <= 0;
       current.frame = settled ? 0 : requestAnimationFrame(step);
@@ -109,7 +108,12 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
       current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const x = origin ? origin.x - box.left : box.width - 70;
       const y = origin ? origin.y - box.top : 60;
-      const reach = Math.max(Math.hypot(x, y), Math.hypot(box.width - x, y), Math.hypot(x, box.height - y), Math.hypot(box.width - x, box.height - y));
+      const reach = Math.max(
+        Math.hypot(x, y),
+        Math.hypot(box.width - x, y),
+        Math.hypot(x, box.height - y),
+        Math.hypot(box.width - x, box.height - y),
+      );
       current.reach = current.reduced ? reach * 2 : reach + 48;
       for (const circle of [flood, wash]) {
         circle?.setAttribute("cx", x.toFixed(0));
