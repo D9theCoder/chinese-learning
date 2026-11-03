@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.22.2"
   },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
@@ -67,6 +67,11 @@
     "tailwind-merge": "3.7.0",
     "three": "0.187.0",
     "ts-fsrs": "5.4.2",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "glob": "14.0.3",
+    "minimatch": "11.0.4",
     "zod": "4.6.7"
   }
 }

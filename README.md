@@ -20,7 +20,7 @@ generation commands, and the current multi-book integration requirements.
 
 ## Run locally
 
-Requires Node.js **22.12 or newer**, Python 3, and Python `jsonschema`.
+Requires Node.js **22.22.2 or newer**, Python 3, and Python `jsonschema`.
 Dependencies are pinned in `package.json` and `package-lock.json`.
 
 ```bash
