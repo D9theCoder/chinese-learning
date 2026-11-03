@@ -211,10 +211,19 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
             className="art-card art-card-back"
             transform="rotate(8 62 39)"
           />
-          <g className="art-flip">
+          <g className="art-flip art-flip-front">
             <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
             <text x="56" y="44" textAnchor="middle" className="art-glyph" lang="zh-Hans">
               你
+            </text>
+          </g>
+          <g className="art-flip art-flip-back">
+            <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
+            <text x="56" y="31" textAnchor="middle" className="art-glyph art-glyph-pinyin">
+              nǐ
+            </text>
+            <text x="56" y="48" textAnchor="middle" className="art-word">
+              you
             </text>
           </g>
         </>
@@ -272,6 +281,64 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
               听
             </text>
           </g>
+        </>
+      ) : null}
+      {mode === "match" ? (
+        <>
+          {[
+            ["人", "man", 8],
+            ["水", "water", 29],
+            ["火", "fire", 50],
+          ].map(([glyph, , y], index) => (
+            <g key={String(glyph)}>
+              <rect x="8" y={y as number} width="30" height="15" rx="4" className="art-card" />
+              <text x="23" y={(y as number) + 12} textAnchor="middle" className="art-glyph art-glyph-tiny" lang="zh-Hans">
+                {glyph}
+              </text>
+              <circle cx="38" cy={(y as number) + 7.5} r="2.5" className="art-node" style={{ "--link": index } as React.CSSProperties} />
+            </g>
+          ))}
+          {[
+            ["fire", 8],
+            ["man", 29],
+            ["water", 50],
+          ].map(([word, y]) => (
+            <g key={String(word)}>
+              <rect x="82" y={y as number} width="30" height="15" rx="4" className="art-card" />
+              <text x="97" y={(y as number) + 10.5} textAnchor="middle" className="art-word">
+                {word}
+              </text>
+              <circle cx="82" cy={(y as number) + 7.5} r="2.5" className="art-node" />
+            </g>
+          ))}
+          <path d="M38 15.5L82 36.5" className="art-link" style={{ "--link": 0 } as React.CSSProperties} />
+          <path d="M38 36.5L82 57.5" className="art-link" style={{ "--link": 1 } as React.CSSProperties} />
+          <path d="M38 57.5L82 15.5" className="art-link" style={{ "--link": 2 } as React.CSSProperties} />
+        </>
+      ) : null}
+      {mode === "scramble" ? (
+        <>
+          <rect x="8" y="38" width="104" height="28" rx="5" className="art-gap" />
+          {[
+            [12, "好", 52, -7],
+            [38, "你", -26, 6],
+            [64, "吗", 26, -4],
+            [90, "们", -52, 5],
+          ].map(([x, glyph, dx, rot]) => (
+            <g key={String(glyph)} className="art-slide" style={{ "--dx": `${dx}px`, "--rot": `${rot}deg` } as React.CSSProperties}>
+              <rect x={x as number} y="6" width="22" height="22" rx="4" className="art-tile" />
+              <text x={(x as number) + 11} y="23" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+                {glyph}
+              </text>
+            </g>
+          ))}
+        </>
+      ) : null}
+      {mode === "tone" ? (
+        <>
+          <path d="M14 52C34 52 40 22 60 22S86 52 106 52" className="art-contour" />
+          <circle cx="60" cy="22" r="5" className="art-pitch" />
+          <path d="M14 62h92" className="art-gap" />
         </>
       ) : null}
     </svg>
@@ -400,6 +467,19 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
           </g>
         </g>
       ))}
+    </svg>
+  );
+}
+
+/** Placeholder tile art for the next game. */
+export function ComingSoonArt() {
+  return (
+    <svg className="block w-full h-auto [aspect-ratio:120_/_72] quiz-mode-art" data-art="soon" viewBox="0 0 120 72" aria-hidden="true">
+      <rect x="22" y="10" width="76" height="52" rx="8" className="art-gap" />
+      <circle cx="60" cy="36" r="13" className="art-soon-glow" />
+      <text x="60" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
+        新
+      </text>
     </svg>
   );
 }

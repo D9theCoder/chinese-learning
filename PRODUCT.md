@@ -294,8 +294,8 @@ links, labels, icons, order, and placement; only phone navigation is regrouped.
 ## Quiz
 
 Requested by the owner on 2026-11-03. `/quiz` offers Flash cards, Fill in the
-blanks, Multiple choice, and Listen and pick for chosen chapters or all chapters
-shuffled, with lanterns as health, combo scoring, a speed bonus, and 50/50,
+blanks, Multiple choice, Listen and pick, Pair lanterns, Sentence scramble, and
+Tone lantern for chosen chapters or all chapters shuffled, with lanterns as health, combo scoring, a speed bonus, and 50/50,
 Shield, and Skip power-ups.
 
 - Flash cards and word-recognition multiple choice derive from canonical
@@ -306,6 +306,30 @@ Shield, and Skip power-ups.
   Hanzi whose printed pinyin all differ. It needs a local Mandarin voice; without
   one the game states that and cannot start. Printed pinyin and meaning appear
   only after answering.
+- Tone lantern speaks a word the same way and asks for its tone pattern
+  (1st, 2nd, 3rd, 4th, neutral per syllable) among four patterns of the same
+  length. The pattern comes only from the diacritics in the printed pinyin, so
+  it drills words of up to four syllables whose pinyin splits cleanly, and skips
+  words a voice would pronounce differently: 一 and 不, erhua, a leading neutral
+  syllable, and two third tones in a row. It needs a local Mandarin voice, and
+  device voices vary in how clearly they render tones, so playback is repeatable.
+  Printed pinyin and meaning appear only after answering.
+- Pair lanterns shows a board of 4 (Easy), 5 (Medium), or 6 (Hard) words with
+  their meanings in two shuffled columns. The learner taps a word, then its
+  meaning. Each wrong link puts out a lantern at once (or spends the Shield)
+  and resets the combo; clearing the board scores like one question. The
+  Questions length counts words, so a 10-word run is two boards. Boards use
+  canonical vocabulary only and never place near-synonymous meanings together.
+  Easy boards print pinyin on each word; Medium and Hard reveal it on a match.
+  A board in progress is not saved: reloading restarts the board, while lanterns
+  already lost stay lost. 50/50 does not apply to boards.
+- Sentence scramble gives the supplied English line and word tiles to put in
+  order. Tiles come from the longest taught vocabulary words in the sentence
+  (a sentence must give 3 to 8 tiles). Sentences are textbook source sentences
+  with supplied English, plus the app-authored fill-in sentences completed with
+  their answers; only a sentence that matches a source sentence shows printed
+  pinyin, and app-authored sentences never get any. Medium adds one extra tile
+  and Hard two, which 50/50 removes. Only the printed order is accepted.
 - Situational multiple choice and fill-in sentences are app-authored practice
   data in `lib/quiz/bank/lNN.json`, marked `provenance: app-authored` and keyed
   to canonical vocabulary and sentence IDs. They are not textbook answer keys.

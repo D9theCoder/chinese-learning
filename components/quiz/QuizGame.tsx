@@ -17,11 +17,15 @@ import {
 import { BonusFuse, ComboFlame, FinishScene, Lantern, SealStamp } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import {
+  canSplit,
   createGame,
   isBossRound,
+  isTimed,
   currentQuestion,
   isResumable,
+  missedWords,
   multiplier,
+  questionWords,
   quizReducer,
   rewardEvery,
   splitChoices,
@@ -32,7 +36,7 @@ import {
 } from "@/lib/quiz/game";
 import { quizHref } from "@/lib/quiz/deck";
 import { difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
-import type { QuizConfig, QuizDeck, QuizQuestion, QuizWord } from "@/lib/quiz/types";
+import type { ChoiceQuestion, FillQuestion, MatchQuestion, QuizConfig, QuizDeck, QuizQuestion, QuizWord, ScrambleQuestion } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
 import { AddMissedToReview } from "@/components/review/AddMissedToReview";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
@@ -128,6 +132,14 @@ const quizStageClass =
 
 const quizStageQuizFinishClass =
   "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] items-stretch text-center pt-6 max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
+
+const quizTileColumnClass = "grid content-start gap-2.5";
+
+const quizTileClass =
+  "min-h-14 justify-start gap-2 py-2 px-3 text-left whitespace-normal data-[picked=true]:border-(color:--quiz-gold) data-[picked=true]:bg-(color:--quiz-paper-hover) data-[picked=true]:[box-shadow:0_0_0_2px_var(--quiz-gold)]";
+
+const quizScrambleRowClass =
+  "flex flex-wrap items-center justify-center gap-2 min-h-17 py-2.5 px-3 rounded-(--radius) border-2 border-dashed border-(color:--quiz-on-night-muted)";
 
 const bonusSeconds = 10;
 const rewardText: Record<Reward, string> = {
@@ -237,16 +249,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       if (saved.current || !state.answers.length) return;
       saved.current = true;
       const summary = summarize(state);
-      const missed = new Set(
-        state.answers
-          .filter((answer) => !answer.correct)
-          .flatMap((answer) => {
-            const missedQuestion = [...deck.questions, ...deck.reserve].find(
-              (item) => item.id === answer.questionId,
-            );
-            return missedQuestion ? wordsOf(missedQuestion).map((word) => word.id) : [];
-          }),
-      );
+      const missed = missedWords(state, deck).map((word) => word.id);
       void db
         .transaction("rw", db.quizResults, db.quizSessions, async () => {
           const previous = await db.quizResults.filter((result) => result.mode === config.mode && (result.difficulty ?? "medium") === config.difficulty).toArray();
@@ -263,7 +266,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
             answered: summary.answered,
             bestStreak: state.bestStreak,
             outcome: summary.outcome,
-            missedWordIds: [...missed].slice(0, 100),
+            missedWordIds: missed.slice(0, 100),
             finishedAt: new Date().toISOString(),
           });
           await db.quizSessions.delete("current");
@@ -311,7 +314,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 
   function answer(choice: number | null, correct: boolean) {
     if (state.phase !== "question" || !question) return;
-    const elapsed = question.kind === "flash" || !clockStarted ? null : performance.now() - startedAt.current;
+    const elapsed = !isTimed(question) || !clockStarted ? null : performance.now() - startedAt.current;
     dispatch({ type: "answer", choice, correct, elapsedMs: elapsed });
     const streak = correct ? state.streak + 1 : 0;
     const shielded = !correct && state.shield;
@@ -349,7 +352,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, [contenteditable]")) return;
       const onControl = Boolean(target?.closest("button, a, summary"));
-      if (state.phase === "question" && question.kind !== "flash" && /^[1-4]$/.test(event.key)) {
+      if (state.phase === "question" && (question.kind === "choice" || question.kind === "fill") && /^[1-4]$/.test(event.key)) {
         const choice = Number(event.key) - 1;
         const total = question.kind === "fill" ? question.options.length : question.choices.length;
         if (choice < total && !state.hidden.includes(choice)) {
@@ -387,16 +390,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 
   if (state.phase === "finished") {
     const summary = summarize(state);
-    const missedWords = uniqueWords(
-      state.answers
-        .filter((item) => !item.correct)
-        .flatMap((item) => {
-          const missedQuestion = [...deck.questions, ...deck.reserve].find(
-            (entry) => entry.id === item.questionId,
-          );
-          return missedQuestion ? wordsOf(missedQuestion) : [];
-        }),
-    );
+    const revisit = missedWords(state, deck);
     return (
       <div className={cn(quizStageQuizFinishClass, "quiz-stage")} data-outcome={summary.outcome}>
         <FinishScene outcome={summary.outcome} />
@@ -448,17 +442,17 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               </div>
             ) : null}
           </dl>
-          {missedWords.length ? (
+          {revisit.length ? (
             <>
               <h3>Words to revisit</h3>
               <ul className="list-none m-0 p-0 quiz-revisit">
-                {missedWords.map((word) => (
+                {revisit.map((word) => (
                   <li key={word.id}>
                     <WordLine word={word} link />
                   </li>
                 ))}
               </ul>
-              <AddMissedToReview words={missedWords} />
+              <AddMissedToReview words={revisit} />
             </>
           ) : (
             <p className="mt-4 mb-0 mx-0 text-success-text font-semibold">No misses this run.</p>
@@ -491,7 +485,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   const feedback = state.phase === "feedback" ? state.feedback : null;
   const level = multiplier(state.streak) as 1 | 2 | 3;
   const toReward = rewardEvery - (state.streak % rewardEvery);
-  const timed = question.kind !== "flash";
+  const timed = isTimed(question);
   return (
     <div className={cn(quizStageClass, "quiz-stage")} data-mode={config.mode} data-phase={state.phase}>
       <header className={quizHudClass}>
@@ -604,6 +598,32 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           onFlip={() => dispatch({ type: "flip" })}
           onRate={(knew) => answer(null, knew)}
         />
+      ) : question.kind === "match" ? (
+        <MatchBoard
+          key={questionKey}
+          question={question}
+          state={state}
+          onMiss={(wordIds) => {
+            dispatch({ type: "miss", wordIds });
+            setAnnouncement(
+              state.shield
+                ? "Not a pair. Shield blocked the miss."
+                : `Not a pair. Lantern lost. ${Math.max(0, state.lives - 1)} of ${state.maxLives} left.`,
+            );
+          }}
+          onMatch={(word) => setAnnouncement(`Matched ${word.hanzi}, ${word.meaning}.`)}
+          onCleared={(flawless) => {
+            dispatch({ type: "answer", choice: null, correct: flawless, elapsedMs: null, cleared: true });
+            setAnnouncement(`Board cleared. Combo ×${multiplier(state.streak + 1)}.`);
+          }}
+        />
+      ) : question.kind === "scramble" ? (
+        <ScrambleBoard
+          key={questionKey}
+          question={question}
+          state={state}
+          onCheck={(correct) => answer(null, correct)}
+        />
       ) : (
         <ChoiceGrid
           question={question}
@@ -627,7 +647,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               <X aria-hidden="true" />
             )}
             {feedback.correct
-              ? `Correct, +${feedback.points}`
+              ? `${question.kind === "match" ? "Board cleared" : "Correct"}, +${feedback.points}`
               : feedback.shieldUsed
                 ? "Missed, but your shield held"
                 : question.kind === "flash"
@@ -659,7 +679,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           count={state.powerUps.split}
           icon={<Split aria-hidden="true" />}
           description="Remove two wrong answers"
-          disabled={state.phase !== "question" || question.kind === "flash" || state.hidden.length > 0}
+          disabled={state.phase !== "question" || !canSplit(question) || state.hidden.length > 0}
           onUse={usePower}
         />
         <PowerButton
@@ -683,8 +703,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         />
       </div>
       <p className={cn(quizKeysClass, "small")}>
-        Keys: 1–4 answer · {config.mode === "listen" ? "Space plays the word" : "Space turns a card"} · Enter
-        continues
+        {keysHint(config.mode)}
       </p>
       {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
       <p className="sr-only" aria-live="polite">
@@ -841,6 +860,40 @@ function QuestionBody({
       </div>
     );
   }
+  if (question.kind === "match")
+    return (
+      <div className="quiz-choice-question">
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
+          Link each word to its meaning.
+        </h2>
+        <p className="my-0 mx-auto text-center text-muted-foreground">
+          Tap a word, then its meaning. A wrong link puts out a lantern.
+        </p>
+      </div>
+    );
+  if (question.kind === "scramble") {
+    const feedback = state.phase === "feedback" ? state.feedback : null;
+    return (
+      <div className="quiz-fill">
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
+          Put the words in order.
+        </h2>
+        <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
+        {feedback ? (
+          <>
+            <p className={quizSentenceClass} lang="zh-Hans">
+              {question.sentence}
+            </p>
+            {question.pinyin ? (
+              <p className="pinyin">
+                <PinyinText>{question.pinyin}</PinyinText>
+              </p>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    );
+  }
   if (question.audio) return <ListenPrompt question={question} heading={heading} onPlay={onPlay} />;
   return (
     <div className="quiz-choice-question">
@@ -917,7 +970,7 @@ function ChoiceGrid({
   state,
   onAnswer,
 }: {
-  question: Exclude<QuizQuestion, { kind: "flash" }>;
+  question: ChoiceQuestion | FillQuestion;
   state: QuizGameState;
   onAnswer: (choice: number) => void;
 }) {
@@ -1042,7 +1095,7 @@ function PowerButton({
 }
 
 function Solution({ question }: { question: QuizQuestion }) {
-  const words = wordsOf(question);
+  const words = questionWords(question);
   return (
     <div className="quiz-solution">
       {question.kind === "choice" && question.explanation ? <p>{question.explanation}</p> : null}
@@ -1082,16 +1135,190 @@ function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
   );
 }
 
-function wordsOf(question: QuizQuestion): QuizWord[] {
-  return question.kind === "choice" ? question.words : [question.word];
+function keysHint(mode: QuizConfig["mode"]) {
+  if (mode === "listen" || mode === "tone") return "Keys: 1–4 answer · Space plays the word · Enter continues";
+  if (mode === "match" || mode === "scramble") return "Tab to a tile and press Enter or Space · Enter continues";
+  return "Keys: 1–4 answer · Space turns a card · Enter continues";
 }
-function uniqueWords(words: QuizWord[]) {
-  const seen = new Set<string>();
-  return words.filter((word) => !seen.has(word.id) && Boolean(seen.add(word.id)));
+
+/** Pair Lanterns: pick a word, then its meaning. Each wrong link costs a lantern
+ * at once; clearing the board scores like a question. */
+function MatchBoard({
+  question,
+  state,
+  onMiss,
+  onMatch,
+  onCleared,
+}: {
+  question: MatchQuestion;
+  state: QuizGameState;
+  onMiss: (wordIds: string[]) => void;
+  onMatch: (word: QuizWord) => void;
+  onCleared: (flawless: boolean) => void;
+}) {
+  const [picked, setPicked] = useState<{ side: "hanzi" | "meaning"; id: string } | null>(null);
+  const [done, setDone] = useState<string[]>([]);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [misses, setMisses] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const locked = state.phase !== "question";
+
+  function choose(side: "hanzi" | "meaning", id: string) {
+    if (locked || wrong.length || done.includes(id)) return;
+    if (!picked || picked.side === side) {
+      setPicked(picked?.side === side && picked.id === id ? null : { side, id });
+      return;
+    }
+    const hanziId = side === "hanzi" ? id : picked.id;
+    const meaningId = side === "meaning" ? id : picked.id;
+    setPicked(null);
+    if (hanziId === meaningId) {
+      const next = [...done, hanziId];
+      setDone(next);
+      const word = question.hanzi.find((entry) => entry.id === hanziId);
+      if (word) onMatch(word);
+      if (next.length === question.hanzi.length) onCleared(misses === 0);
+      return;
+    }
+    setMisses(misses + 1);
+    setWrong([`hanzi:${hanziId}`, `meaning:${meaningId}`]);
+    onMiss([hanziId, meaningId]);
+    timer.current = setTimeout(() => setWrong([]), 650);
+  }
+  function tile(side: "hanzi" | "meaning", word: QuizWord) {
+    const matched = done.includes(word.id);
+    const isPicked = picked?.side === side && picked.id === word.id;
+    const result = matched ? "correct" : wrong.includes(`${side}:${word.id}`) ? "wrong" : undefined;
+    return (
+      <Button
+        key={word.id}
+        variant="secondary"
+        className={cn(quizTileClass, "quiz-choice")}
+        data-result={result}
+        data-picked={isPicked || undefined}
+        aria-pressed={matched ? undefined : isPicked}
+        disabled={locked || matched}
+        onClick={() => choose(side, word.id)}
+      >
+        {side === "hanzi" ? (
+          <span className="grid min-w-0">
+            <span className="min-w-0 [overflow-wrap:anywhere] quiz-choice-text" lang="zh-Hans">
+              {word.hanzi}
+            </span>
+            {question.showPinyin || matched ? (
+              <span className="pinyin small">
+                <PinyinText>{word.pinyin}</PinyinText>
+              </span>
+            ) : null}
+          </span>
+        ) : (
+          <span className="min-w-0 [overflow-wrap:anywhere] quiz-choice-text">{word.meaning}</span>
+        )}
+        {matched ? <Check className="ml-auto" aria-label="Matched" /> : null}
+      </Button>
+    );
+  }
+  return (
+    <div className="grid grid-cols-2 gap-2.5 quiz-match" data-phase={state.phase}>
+      <div className={quizTileColumnClass} role="group" aria-label="Words">
+        {question.hanzi.map((word) => tile("hanzi", word))}
+      </div>
+      <div className={quizTileColumnClass} role="group" aria-label="Meanings">
+        {question.meanings.map((word) => tile("meaning", word))}
+      </div>
+    </div>
+  );
 }
+
+/** Sentence Scramble: tap tiles into the answer row, tap one there to take it
+ * back, then check. Extra tiles (and 50/50) belong to Medium and Hard. */
+function ScrambleBoard({
+  question,
+  state,
+  onCheck,
+}: {
+  question: ScrambleQuestion;
+  state: QuizGameState;
+  onCheck: (correct: boolean) => void;
+}) {
+  const [placed, setPlaced] = useState<number[]>([]);
+  const feedback = state.phase === "feedback" ? state.feedback : null;
+  const needed = question.tiles.filter((tile) => !tile.decoy).length;
+  const attempt = placed.map((index) => question.tiles[index].text).join("");
+  const place = (index: number) => {
+    if (!feedback && placed.length < needed) setPlaced([...placed, index]);
+  };
+  const remove = (index: number) => {
+    if (!feedback) setPlaced(placed.filter((entry) => entry !== index));
+  };
+  return (
+    <div className="grid gap-3 quiz-scramble" data-phase={state.phase}>
+      <div className={quizScrambleRowClass} role="group" aria-label="Your sentence">
+        {placed.map((tileIndex, position) => {
+          const good = feedback ? question.answer.startsWith(placed.slice(0, position + 1).map((entry) => question.tiles[entry].text).join("")) : undefined;
+          return (
+            <Button
+              key={tileIndex}
+              variant="secondary"
+              className={cn(quizTileClass, "min-h-12 quiz-choice")}
+              data-result={good === undefined ? undefined : good ? "correct" : "wrong"}
+              disabled={Boolean(feedback)}
+              aria-label={`${question.tiles[tileIndex].text}, position ${position + 1}. Tap to remove.`}
+              onClick={() => remove(tileIndex)}
+            >
+              <span className="quiz-choice-text" lang="zh-Hans">
+                {question.tiles[tileIndex].text}
+              </span>
+            </Button>
+          );
+        })}
+        {placed.length === 0 ? (
+          <span className="small text-(color:--quiz-on-night-muted)">Tap the words below, in order.</span>
+        ) : null}
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Word tiles">
+        {question.tiles.map((tile, index) => {
+          if (placed.includes(index)) return null;
+          const split = state.hidden.includes(index);
+          return (
+            <Button
+              key={index}
+              variant="secondary"
+              className={cn(quizTileClass, "min-h-12 quiz-choice")}
+              data-split={split || undefined}
+              data-result={feedback && tile.decoy ? "idle" : undefined}
+              disabled={Boolean(feedback) || split || placed.length >= needed}
+              aria-hidden={split || undefined}
+              tabIndex={split ? -1 : undefined}
+              onClick={() => place(index)}
+            >
+              <span className="quiz-choice-text" lang="zh-Hans">
+                {tile.text}
+              </span>
+            </Button>
+          );
+        })}
+      </div>
+      {feedback ? null : (
+        <div className="grid gap-2.5 [grid-template-columns:1fr_2fr]">
+          <Button variant="secondary" disabled={!placed.length} onClick={() => setPlaced([])}>
+            Clear
+          </Button>
+          <Button className="quiz-primary" disabled={placed.length < needed} onClick={() => onCheck(attempt === question.answer)}>
+            Check sentence
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function solutionText(question: QuizQuestion) {
   if (question.kind === "flash")
     return `${question.word.hanzi}: ${question.word.pinyin}, ${question.word.meaning}.`;
   if (question.kind === "fill") return `The answer is ${question.options[question.answer]}.`;
+  if (question.kind === "match") return `The pairs are ${question.hanzi.map((word) => `${word.hanzi}, ${word.meaning}`).join("; ")}.`;
+  if (question.kind === "scramble") return `The sentence is ${question.sentence}`;
   return `The answer is ${question.choices[question.answer]}.`;
 }

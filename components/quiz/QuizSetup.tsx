@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
 import { SlidingGroup } from "@/components/ui/sliding-group";
-import { ModeArt } from "./QuizArt";
+import { ComingSoonArt, ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import { quizHref } from "@/lib/quiz/deck";
 import { preferredVoice } from "@/lib/express/speech";
 import { readVoiceSettings } from "@/lib/express/voice-settings";
-import { chapterLabel, difficultyHints, difficultyLabels, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
+import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsVoice, newSeed } from "@/lib/quiz/labels";
 import {
   quizDifficulties,
   quizLengths,
@@ -158,7 +158,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const selected = setup.scope === "all" ? mounted : setup.chapters;
   const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
   const available = counts[setup.mode];
-  const voiceless = setup.mode === "listen" && voice !== "ready";
+  const voiceless = needsVoice(setup.mode) && voice !== "ready";
   const update = (patch: Partial<Setup>) => setSetup((current) => ({ ...current, ...patch }));
   function toggleChapter(lesson: number) {
     update({
@@ -250,9 +250,9 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>{modeDescriptions[mode]}</span>
               <span
                 className={cn(quizModeMetaClass, "quiz-mode-meta")}
-                data-warning={(mode === "listen" && voice === "missing") || undefined}
+                data-warning={(needsVoice(mode) && voice === "missing") || undefined}
               >
-                {mode === "listen" && voice === "missing"
+                {needsVoice(mode) && voice === "missing"
                   ? "Needs a Mandarin voice"
                   : bests[mode]
                     ? `Best ${bests[mode]!.toLocaleString("en")}`
@@ -260,6 +260,19 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               </span>
             </Button>
           ))}
+          <Button
+            variant="secondary"
+            className={cn(quizModeClass, "quiz-mode")}
+            disabled
+            aria-label="Coming soon: another game is on its way"
+          >
+            <span className={cn(quizModeWindowClass, "quiz-mode-window")}>
+              <ComingSoonArt />
+            </span>
+            <span className="font-[650] text-(length:--type-subheading) px-1 text-primary quiz-mode-name">Coming soon</span>
+            <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>A new game is on its way.</span>
+            <span className={cn(quizModeMetaClass, "quiz-mode-meta")}>Not playable yet</span>
+          </Button>
         </div>
       </section>
 
@@ -354,7 +367,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
       <div className="flex flex-wrap gap-y-3 gap-x-10 mb-7.5">
         <section aria-labelledby="quiz-length-title">
-          <h2 id="quiz-length-title">Questions</h2>
+          <h2 id="quiz-length-title">{lengthLabels[setup.mode]}</h2>
           <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
             {quizLengths.map((length) => (
               <Button
@@ -387,10 +400,10 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
       <NightPanel as="div" className="py-5.5 px-6 mb-7.5 quiz-start">
         <p className="small" role="status">
-          {setup.mode === "listen" && voice === "checking"
+          {needsVoice(setup.mode) && voice === "checking"
             ? "Checking for a Mandarin voice on this device…"
             : voiceless
-              ? "Listen and pick needs a local Mandarin voice. Install or enable one in your device settings, then reload this page."
+              ? `${modeLabels[setup.mode]} needs a local Mandarin voice. Install or enable one in your device settings, then reload this page.`
               : !selected.length
                 ? "Choose at least one chapter."
                 : !available
@@ -409,7 +422,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           {starting ? "Starting…" : "Start quiz"}
         </Button>
         <p className="small muted">
-          Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5
+          Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5
           in a row earns another or relights a lantern. The last question is a boss round worth double.
         </p>
       </NightPanel>

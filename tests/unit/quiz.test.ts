@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { answerForms, chapterScope, loadBank, loadCorpus, validateChapter } from "@/scripts/quiz-bank.mjs";
 import { buildDeck, chapterSummary, drillWords, parseQuizConfig, quizHref, type QuizSentence, type QuizSource, type QuizVocabulary } from "@/lib/quiz/deck";
-import { createGame, currentQuestion, isBossRound, isResumable, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
+import { canSplit, createGame, currentQuestion, isBossRound, isResumable, missedWords, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
+import { matchPairs } from "@/lib/quiz/deck";
+import { quizTones, toneLabel, toneSequence } from "@/lib/quiz/tones";
 import { quizModes, selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
 
 const corpus: { vocabulary: QuizVocabulary[]; sentences: QuizSentence[] } = await loadCorpus();
@@ -51,10 +53,10 @@ describe("quiz decks", () => {
     }
   });
   it("keeps every answer key inside its options and options distinct", () => {
-    for (const mode of ["fill", "choice", "listen"] as QuizMode[]) {
+    for (const mode of ["fill", "choice", "listen", "tone"] as QuizMode[]) {
       const deck = buildDeck(config({ mode, chapters: mounted, length: 30 }), source);
       for (const question of deck.questions) {
-        if (question.kind === "flash") continue;
+        if (question.kind === "flash" || question.kind === "match" || question.kind === "scramble") continue;
         const options = question.kind === "fill" ? question.options : question.choices;
         expect(options).toHaveLength(4);
         expect(new Set(options).size).toBe(4);
@@ -92,7 +94,7 @@ describe("quiz decks", () => {
     const summaries = mounted.map((lessonNumber) => chapterSummary(source, { lessonNumber, titleZh: "", titleEn: null }));
     for (const chapters of [[1], [7], [2, 3], mounted]) {
       const counts = selectionCounts(summaries.filter((summary) => chapters.includes(summary.lessonNumber)));
-      for (const mode of quizModes) {
+      for (const mode of quizModes.filter((entry) => entry !== "match")) {
         const deck = buildDeck(config({ mode, chapters, length: 30 }), source);
         expect(deck.questions.length + deck.reserve.length, `${mode} ${chapters}`).toBe(Math.min(counts[mode], 33));
       }
@@ -196,7 +198,7 @@ describe("quiz game rules", () => {
     const question = currentQuestion(start, deck)!;
     const hidden = splitChoices(question);
     expect(hidden).toHaveLength(2);
-    expect(hidden).not.toContain(question.kind === "flash" ? -1 : question.answer);
+    expect(hidden).not.toContain(question.kind === "choice" || question.kind === "fill" ? question.answer : -1);
     const skipped = play(start, { type: "split", hidden }, { type: "skip" });
     expect(skipped.hidden).toEqual([]);
     expect(currentQuestion(skipped, deck)?.id).toBe(deck.reserve[0].id);
@@ -214,5 +216,108 @@ describe("quiz game rules", () => {
     expect(state).toMatchObject({ phase: "feedback", lives: 0 });
     expect(isResumable(state, "/quiz/play", deck)).toBe(true);
     expect(play(state, next).phase).toBe("finished");
+  });
+});
+
+
+describe("tone patterns", () => {
+  it("reads one tone per syllable from printed pinyin and refuses ambiguous words", () => {
+    expect(toneSequence("nǐ hǎo")).toEqual([3, 3]);
+    expect(toneSequence("xiūxi")).toEqual([1, 5]);
+    expect(toneSequence("tǐyùguǎn")).toEqual([3, 4, 3]);
+    expect(toneSequence("xiānggǎng")).toEqual([1, 3]);
+    expect(quizTones("休息", "xiūxi")).toEqual([1, 5]);
+    expect(quizTones("你好", "nǐ hǎo")).toBeNull(); // spoken 2nd + 3rd
+    expect(quizTones("不是", "bú shì")).toBeNull(); // 不 changes tone
+    expect(quizTones("哪儿", "nǎr")).toBeNull(); // erhua
+  });
+  it("asks for the tones of a heard word with four distinct same-length patterns", () => {
+    const vocabulary = new Map(corpus.vocabulary.map((entry) => [entry.id, entry]));
+    for (const chapters of [[1], [6], mounted]) {
+      const deck = buildDeck(config({ mode: "tone", chapters, length: 30 }), source);
+      expect(deck.questions.length).toBeGreaterThan(0);
+      for (const question of [...deck.questions, ...deck.reserve]) {
+        if (question.kind !== "choice") throw new Error("tone questions are choices");
+        const entry = vocabulary.get(question.words[0].id)!;
+        const tones = quizTones(entry.hanzi, entry.pinyin)!;
+        expect(question.audio).toBe(entry.hanzi);
+        expect(question.choices[question.answer]).toBe(toneLabel(tones));
+        expect(new Set(question.choices).size).toBe(4);
+        for (const choice of question.choices) expect(choice.split(" + ")).toHaveLength(tones.length);
+        expect(question.promptPinyin).toBeNull();
+      }
+    }
+  });
+});
+
+describe("pair lanterns", () => {
+  it("builds boards of distinct words whose two columns hold the same words", () => {
+    for (const difficulty of ["easy", "medium", "hard"] as const) {
+      const deck = buildDeck(config({ mode: "match", difficulty, chapters: mounted, length: 30 }), source);
+      expect(deck.questions).toHaveLength(Math.ceil(30 / matchPairs[difficulty]));
+      const seen = new Set<string>();
+      for (const board of [...deck.questions, ...deck.reserve]) {
+        if (board.kind !== "match") throw new Error("match questions are boards");
+        expect(board.hanzi).toHaveLength(matchPairs[difficulty]);
+        expect(board.meanings.map((word) => word.id).sort()).toEqual(board.hanzi.map((word) => word.id).sort());
+        expect(new Set(board.meanings.map((word) => word.meaning.toLowerCase())).size).toBe(board.meanings.length);
+        expect(board.showPinyin).toBe(difficulty === "easy");
+        for (const word of board.hanzi) { expect(seen.has(word.id)).toBe(false); seen.add(word.id); }
+      }
+    }
+  });
+  it("charges a lantern for each wrong link, lets a shield absorb one, and scores a cleared board", () => {
+    const deck = buildDeck(config({ mode: "match", chapters: [3, 5], length: 10 }), source);
+    const board = currentQuestion(createGame("k", deck, 3), deck)!;
+    if (board.kind !== "match") throw new Error("expected a board");
+    const [one, two] = board.hanzi;
+    const play = (state: QuizGameState, ...actions: QuizAction[]) => actions.reduce((current, action) => quizReducer(current, action, deck), state);
+    const missed = play(createGame("k", deck, 3), { type: "miss", wordIds: [one.id, two.id] });
+    expect(missed).toMatchObject({ lives: 2, streak: 0, phase: "question", missedWordIds: [one.id, two.id] });
+    const shielded = play(createGame("k", deck, 3), { type: "shield" }, { type: "miss", wordIds: [one.id] });
+    expect(shielded).toMatchObject({ lives: 3, shield: false });
+    const cleared = play(missed, { type: "answer", choice: null, correct: false, elapsedMs: null, cleared: true });
+    expect(cleared).toMatchObject({ lives: 2, streak: 1, phase: "feedback", feedback: { correct: true } });
+    expect(cleared.score).toBeGreaterThan(0);
+    expect(summarize(cleared).correct).toBe(0);
+    expect(missedWords(cleared, deck).map((word) => word.id)).toEqual([one.id, two.id]);
+    const out = play(createGame("k", deck, 1), { type: "miss", wordIds: [one.id] });
+    expect(out).toMatchObject({ lives: 0, phase: "feedback", feedback: { correct: false } });
+    expect(isResumable(out, "k", deck)).toBe(true);
+    expect(play(out, { type: "next" }).phase).toBe("finished");
+    expect(canSplit(board)).toBe(false);
+  });
+});
+
+describe("sentence scramble", () => {
+  const han = (value: string) => (value.match(/\p{Script=Han}/gu) ?? []).join("");
+  it("splits taught sentences into shuffled tiles that rebuild exactly the printed sentence", () => {
+    const decoys = { easy: 0, medium: 1, hard: 2 };
+    for (const difficulty of ["easy", "medium", "hard"] as const) {
+      const deck = buildDeck(config({ mode: "scramble", difficulty, chapters: mounted, length: 30 }), source);
+      expect(deck.questions.length).toBeGreaterThan(20);
+      for (const question of [...deck.questions, ...deck.reserve]) {
+        if (question.kind !== "scramble") throw new Error("scramble questions are sentences");
+        const real = question.tiles.filter((tile) => !tile.decoy).map((tile) => tile.text);
+        expect(real.length, question.id).toBeGreaterThanOrEqual(3);
+        expect(real.length).toBeLessThanOrEqual(8);
+        expect(question.tiles.filter((tile) => tile.decoy)).toHaveLength(decoys[difficulty]);
+        expect(han(question.sentence)).toBe(question.answer);
+        expect([...real.join("")].sort()).toEqual([...question.answer].sort());
+        expect(real.join(""), "tiles start already solved").not.toBe(question.answer);
+        expect(question.translation.trim()).not.toBe("");
+        if (!question.fromSource) expect(question.pinyin).toBeNull();
+      }
+    }
+  });
+  it("only offers 50/50 when there are extra tiles to remove", () => {
+    const easy = buildDeck(config({ mode: "scramble", difficulty: "easy", chapters: mounted }), source).questions[0];
+    const hard = buildDeck(config({ mode: "scramble", difficulty: "hard", chapters: mounted }), source).questions[0];
+    expect(canSplit(easy)).toBe(false);
+    expect(canSplit(hard)).toBe(true);
+    if (hard.kind !== "scramble") throw new Error("expected a sentence");
+    const hidden = splitChoices(hard);
+    expect(hidden).toHaveLength(2);
+    for (const index of hidden) expect(hard.tiles[index].decoy).toBe(true);
   });
 });

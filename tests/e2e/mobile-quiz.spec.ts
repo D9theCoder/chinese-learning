@@ -50,3 +50,35 @@ test("an incomplete quiz link explains how to start again", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "This quiz link is incomplete" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Set up a quiz" })).toHaveAttribute("href", "/quiz");
 });
+
+test("pair lanterns and sentence scramble start from setup and play with taps", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  await page.goto("/quiz");
+  await expect(page.getByRole("button", { name: /Tone lantern/ })).toBeVisible();
+
+  await page.getByRole("button", { name: /Pair lanterns/ }).click();
+  await page.getByRole("button", { name: "Start quiz" }).click();
+  await expect(page).toHaveURL(/\/quiz\/play\?mode=match&/);
+  const words = page.getByRole("group", { name: "Words" }).getByRole("button");
+  const meanings = page.getByRole("group", { name: "Meanings" }).getByRole("button");
+  await expect(words.first()).toBeVisible();
+  expect(await words.count()).toBe(await meanings.count());
+  await words.first().click();
+  await expect(words.first()).toHaveAttribute("aria-pressed", "true");
+  await meanings.first().click();
+  await expect(page.getByRole("img", { name: /lanterns lit/ })).toBeVisible();
+
+  await page.goto("/quiz");
+  await page.getByRole("button", { name: /Sentence scramble/ }).click();
+  await page.getByRole("button", { name: "Start quiz" }).click();
+  await expect(page).toHaveURL(/\/quiz\/play\?mode=scramble&/);
+  const check = page.getByRole("button", { name: "Check sentence" });
+  await expect(check).toBeDisabled();
+  const bank = page.getByRole("group", { name: "Word tiles" }).getByRole("button");
+  for (let step = 0; step < 12 && (await check.isDisabled()); step++) await bank.locator(":scope:not([disabled])").first().click();
+  await expect(check).toBeEnabled();
+  await check.click();
+  await expect(page.getByRole("heading", { level: 2, name: /Correct|Not quite|shield held/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

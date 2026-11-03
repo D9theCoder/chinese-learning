@@ -202,7 +202,7 @@ const schemas = {
   // Finished quiz runs only; an unfinished run stays on this device.
   quizResults: z.object({
     id: z.string().min(1).max(100),
-    mode: z.enum(["flashcards", "fill", "choice", "listen"]),
+    mode: z.enum(["flashcards", "fill", "choice", "listen", "match", "scramble", "tone"]),
     difficulty: z.enum(["easy", "medium", "hard"]).optional(),
     chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
     length: z.number().int().min(1).max(100),

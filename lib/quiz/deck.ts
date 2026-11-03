@@ -1,8 +1,9 @@
 import { kindLabels } from "./labels";
+import { quizTones, toneDistance, toneKey, toneLabel, tonePatterns, type Tone } from "./tones";
 import {
   quizDifficulties, quizLengths, quizLives, quizModes,
-  type ChoiceQuestion, type QuizDifficulty, type Tier, type FillQuestion, type FlashQuestion, type QuizBankChapter, type QuizChapterSummary,
-  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord,
+  type ChoiceQuestion, type QuizDifficulty, type Tier, type FillQuestion, type FlashQuestion, type MatchQuestion, type QuizBankChapter, type QuizChapterSummary,
+  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion,
 } from "./types";
 
 export type QuizVocabulary = {
@@ -103,13 +104,16 @@ export function toWord(entry: QuizVocabulary): QuizWord {
 }
 
 /** Taught words worth drilling alone: no proper names, surnames, or affix patterns. */
+function isDrillable(entry: QuizVocabulary) {
+  return entry.group !== "proper_name"
+    && entry.part_of_speech.some((part) => part.trim() && part !== "prop.")
+    && Boolean(meaningOf(entry)) && Boolean(entry.pinyin.trim()) && !entry.hanzi.includes("…");
+}
 export function drillWords(vocabulary: readonly QuizVocabulary[], chapters: readonly number[]) {
   const selected = new Set(chapters);
   const seen = new Set<string>();
   return vocabulary
-    .filter((entry) => selected.has(entry.lesson_number) && entry.group !== "proper_name"
-      && entry.part_of_speech.some((part) => part.trim() && part !== "prop.")
-      && meaningOf(entry) && entry.pinyin.trim() && !entry.hanzi.includes("…"))
+    .filter((entry) => selected.has(entry.lesson_number) && isDrillable(entry))
     .sort((a, b) => a.lesson_number - b.lesson_number || a.id.localeCompare(b.id))
     .filter((entry) => !seen.has(entry.hanzi) && Boolean(seen.add(entry.hanzi)));
 }
@@ -190,6 +194,124 @@ function sentencePool(source: QuizSource, chapters: readonly number[]) {
     taught: source.sentences.filter((entry) => entry.lesson_number <= Math.max(...chapters) && usable(entry)) };
 }
 
+/** Tone Lantern: heard, never read. Distractors are other tone patterns for the
+ * same number of syllables, so length never gives the answer away. */
+function toneChoice(entry: QuizVocabulary, tones: readonly Tone[], random: () => number, difficulty: QuizDifficulty): ChoiceQuestion | null {
+  // Hard offers patterns one tone away; easy offers patterns that differ throughout.
+  const rank = (pattern: readonly Tone[]) => {
+    const distance = toneDistance(pattern, tones);
+    return (difficulty === "hard" ? distance : difficulty === "easy" ? -distance : Math.abs(distance - 1.5)) + random() * 0.9;
+  };
+  const distractors = tonePatterns(tones.length).filter((pattern) => toneDistance(pattern, tones) > 0)
+    .map((pattern) => ({ pattern, key: rank(pattern) })).sort((a, b) => a.key - b.key).slice(0, 3).map(({ pattern }) => pattern);
+  if (distractors.length < 3) return null;
+  const { choices, answer } = shuffleChoices([tones, ...distractors].map(toneLabel), 0, random);
+  return { kind: "choice", id: `tone:${entry.id}`, lessonNumber: entry.lesson_number, prompt: tones.length === 1 ? "Which tone do you hear?" : "Which tones do you hear?",
+    promptZh: null, promptPinyin: null, audio: entry.hanzi, tag: "Tone", difficulty: targetTier[difficulty], choiceLang: "en",
+    choices, answer, explanation: toneKey, words: [toWord(entry)] };
+}
+const toneWords = (vocabulary: readonly QuizVocabulary[], chapters: readonly number[]) =>
+  drillWords(vocabulary, chapters).flatMap((entry) => { const tones = quizTones(entry.hanzi, entry.pinyin); return tones ? [{ entry, tones }] : []; });
+
+/** Words per board; the Hanzi column and the meanings column share them. */
+export const matchPairs: Record<QuizDifficulty, number> = { easy: 4, medium: 5, hard: 6 };
+function matchBoards(words: readonly QuizVocabulary[], difficulty: QuizDifficulty, limit: number, random: () => number): MatchQuestion[] {
+  const size = matchPairs[difficulty];
+  const pending = [...words];
+  const boards: MatchQuestion[] = [];
+  while (boards.length < limit && pending.length >= size) {
+    // Meanings on one board must stay clearly apart, or a pair would be a coin flip.
+    const board: QuizVocabulary[] = [];
+    for (const entry of pending) {
+      if (board.length < size && !board.some((other) => similarMeaning(meaningOf(other), meaningOf(entry)))) board.push(entry);
+    }
+    if (board.length < size) break;
+    for (const entry of board) pending.splice(pending.indexOf(entry), 1);
+    const hanzi = shuffle(board, random);
+    let meanings = shuffle(board, random);
+    if (meanings.every((entry, index) => entry === hanzi[index])) meanings = [...meanings.slice(1), meanings[0]];
+    boards.push({ kind: "match", id: `match:${board[0].id}`, lessonNumber: Math.max(...board.map((entry) => entry.lesson_number)),
+      difficulty: targetTier[difficulty], hanzi: hanzi.map(toWord), meanings: meanings.map(toWord), showPinyin: difficulty === "easy" });
+  }
+  return boards;
+}
+
+type ScrambleSeed = { sentence: string; translation: string; pinyin: string | null; fromSource: boolean; lesson: number; tiles: string[]; words: QuizVocabulary[] };
+const wholeSentence = /^[\p{Script=Han}\s\p{P}]+$/u;
+const hanOnly = (value: string) => (value.match(/\p{Script=Han}/gu) ?? []).join("");
+/** Splits a sentence into the longest taught words, clause by clause. A sentence
+ * that would give fewer than three or more than eight tiles is not a good puzzle. */
+function segment(sentence: string, lexicon: ReadonlyMap<string, QuizVocabulary>) {
+  const tiles: string[] = [];
+  const words: QuizVocabulary[] = [];
+  for (const run of sentence.match(/\p{Script=Han}+/gu) ?? []) {
+    const characters = [...run];
+    for (let at = 0; at < characters.length;) {
+      let length = Math.min(3, characters.length - at);
+      while (length > 1 && !lexicon.has(characters.slice(at, at + length).join(""))) length--;
+      const text = characters.slice(at, at + length).join("");
+      tiles.push(text);
+      const entry = lexicon.get(text);
+      if (entry) words.push(entry);
+      at += length;
+    }
+  }
+  return tiles.length >= 3 && tiles.length <= 8 ? { tiles, words } : null;
+}
+function scrambleSeeds(source: QuizSource, chapters: readonly number[]): ScrambleSeed[] {
+  const selected = new Set(chapters);
+  const lexicons = new Map<number, Map<string, QuizVocabulary>>();
+  const lexiconFor = (lesson: number) => {
+    let lexicon = lexicons.get(lesson);
+    if (!lexicon) {
+      lexicon = new Map();
+      for (const entry of [...source.vocabulary].sort((a, b) => a.lesson_number - b.lesson_number))
+        if (entry.lesson_number <= lesson && /^\p{Script=Han}{1,3}$/u.test(entry.hanzi) && !lexicon.has(entry.hanzi)) lexicon.set(entry.hanzi, entry);
+      lexicons.set(lesson, lexicon);
+    }
+    return lexicon;
+  };
+  const seen = new Set<string>();
+  const seeds: ScrambleSeed[] = [];
+  const add = (sentence: string, translation: string | null | undefined, pinyin: string | null | undefined, fromSource: boolean, lesson: number) => {
+    const text = translation?.trim();
+    const key = hanOnly(sentence);
+    if (!text || seen.has(key) || !wholeSentence.test(sentence) || sentence.includes("…") || sentence.includes("___")) return;
+    const parts = segment(sentence, lexiconFor(lesson));
+    if (!parts) return;
+    seen.add(key);
+    seeds.push({ sentence, translation: text, pinyin: pinyin?.trim() || null, fromSource, lesson, tiles: parts.tiles, words: parts.words });
+  };
+  // Printed source sentences first, so a sentence in both lists keeps its pinyin.
+  for (const entry of source.sentences)
+    if (selected.has(entry.lesson_number)) add(entry.hanzi, entry.translation, entry.pinyin, true, entry.lesson_number);
+  const linked = new Map(source.sentences.map((entry) => [entry.id, entry]));
+  for (const bank of source.banks) {
+    if (!selected.has(bank.lesson_number)) continue;
+    for (const item of bank.fill_blank) {
+      const sentence = item.sentence.replace("___", item.answer);
+      const printed = item.source_sentence_id ? linked.get(item.source_sentence_id) : undefined;
+      add(sentence, printed?.translation?.trim() || item.translation, printed?.pinyin, Boolean(printed), bank.lesson_number);
+    }
+  }
+  return seeds;
+}
+const scrambleTier = (seed: ScrambleSeed): Tier => seed.tiles.length <= 4 ? 1 : seed.tiles.length <= 6 ? 2 : 3;
+const scrambleDecoys: Record<QuizDifficulty, number> = { easy: 0, medium: 1, hard: 2 };
+function scrambleQuestion(seed: ScrambleSeed, source: QuizSource, random: () => number, difficulty: QuizDifficulty): ScrambleQuestion | null {
+  const own = new Set(seed.tiles);
+  const decoys = shuffle(drillWords(source.vocabulary, Array.from({ length: seed.lesson }, (_, index) => index + 1))
+    .filter((entry) => /^\p{Script=Han}{1,3}$/u.test(entry.hanzi) && !own.has(entry.hanzi)), random).slice(0, scrambleDecoys[difficulty]);
+  const tiles = shuffle([...seed.tiles.map((text) => ({ text, decoy: false })), ...decoys.map((entry) => ({ text: entry.hanzi, decoy: true }))], random);
+  // A shuffle that lands on the answer would be solved before it starts.
+  const real = tiles.filter((tile) => !tile.decoy);
+  if (real.map((tile) => tile.text).join("") === hanOnly(seed.sentence) && seed.tiles.length > 1) tiles.push(tiles.shift()!);
+  const seen = new Set<string>();
+  const words = seed.words.filter((entry) => isDrillable(entry) && !seen.has(entry.id) && Boolean(seen.add(entry.id))).map(toWord);
+  return { kind: "scramble", id: `scramble:${hanOnly(seed.sentence)}`, lessonNumber: seed.lesson, difficulty: scrambleTier(seed), tiles,
+    answer: hanOnly(seed.sentence), sentence: seed.sentence, translation: seed.translation, pinyin: seed.pinyin, fromSource: seed.fromSource, words };
+}
+
 function chapterBanks(source: QuizSource, chapters: readonly number[]) {
   const selected = new Set(chapters);
   return source.banks.filter((bank) => selected.has(bank.lesson_number));
@@ -202,6 +324,8 @@ export function chapterSummary(source: QuizSource, lesson: { lessonNumber: numbe
     drillWords: drillWords(source.vocabulary, [lesson.lessonNumber]).map((entry) => entry.hanzi),
     authoredChoice: bank?.multiple_choice.length ?? 0,
     fill: bank?.fill_blank.length ?? 0,
+    toneWords: toneWords(source.vocabulary, [lesson.lessonNumber]).map(({ entry }) => entry.hanzi),
+    scrambleSentences: scrambleSeeds(source, [lesson.lessonNumber]).map((seed) => hanOnly(seed.sentence)),
   };
 }
 
@@ -228,6 +352,16 @@ export function buildDeck(config: QuizConfig, source: QuizSource): QuizDeck {
           pinyin: sourceSentence?.pinyin?.trim() || null, fromSource: Boolean(sourceSentence),
           hideTranslation: config.difficulty === "hard", difficulty: item.difficulty ?? 2, word: toWord(entry) }];
       });
+  } else if (config.mode === "match") {
+    pool = matchBoards(shuffle(words, random), config.difficulty, Math.ceil(config.length / matchPairs[config.difficulty]) + reserveSize, random);
+    return { questions: pool.slice(0, Math.ceil(config.length / matchPairs[config.difficulty])),
+      reserve: pool.slice(Math.ceil(config.length / matchPairs[config.difficulty])) };
+  } else if (config.mode === "scramble") {
+    const seeds = byTier(shuffle(scrambleSeeds(source, config.chapters), random).map((seed) => ({ ...seed, difficulty: scrambleTier(seed) })), config.difficulty, random);
+    pool = collect(seeds, config.length + reserveSize, (seed) => scrambleQuestion(seed, source, random, config.difficulty));
+  } else if (config.mode === "tone") {
+    pool = collect(shuffle(toneWords(source.vocabulary, config.chapters), random), config.length + reserveSize,
+      ({ entry, tones }) => toneChoice(entry, tones, random, config.difficulty));
   } else if (config.mode === "listen") {
     const taught = drillWords(source.vocabulary, Array.from({ length: Math.max(...config.chapters) }, (_, index) => index + 1));
     pool = collect(shuffle(words, random), config.length + reserveSize,

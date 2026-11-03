@@ -5,12 +5,25 @@ export const modeLabels: Record<QuizMode, string> = {
   fill: "Fill in the blanks",
   choice: "Multiple choice",
   listen: "Listen and pick",
+  match: "Pair lanterns",
+  scramble: "Sentence scramble",
+  tone: "Tone lantern",
 };
 export const modeDescriptions: Record<QuizMode, string> = {
   flashcards: "Turn each word, then say honestly whether you knew it.",
   fill: "Complete chapter sentences with the missing word.",
   choice: "Situations, replies, meanings, and pinyin, four options each.",
   listen: "Hear a word with device pronunciation, then choose its Hanzi.",
+  match: "Link each word to its meaning. A wrong link puts out a lantern.",
+  scramble: "Tap word tiles into the right order to rebuild a sentence.",
+  tone: "Hear a word, then pick its tones. Printed pinyin shows after.",
+};
+/** Games that speak words aloud and need a local Mandarin voice. */
+export const voiceModes: readonly QuizMode[] = ["listen", "tone"];
+export const needsVoice = (mode: QuizMode) => voiceModes.includes(mode);
+/** What the length choice counts in each game. */
+export const lengthLabels: Record<QuizMode, string> = {
+  flashcards: "Questions", fill: "Questions", choice: "Questions", listen: "Questions", scramble: "Questions", tone: "Questions", match: "Words",
 };
 
 export const difficultyLabels: Record<QuizDifficulty, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
