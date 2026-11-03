@@ -1,5 +1,20 @@
 "use client";
 import * as React from "react";
+import type { InkStage } from "@/components/ui/ink-stage";
+
+// The WebGL ink lives in its own chunk (three.js): fetched when the browser is
+// idle, so the first hover usually finds it ready and the page never waits on it.
+type StageModule = typeof import("@/components/ui/ink-stage");
+let stageModule: StageModule | null = null;
+let stageRequest: Promise<void> | null = null;
+function loadStage() {
+  stageRequest ??= import("@/components/ui/ink-stage")
+    .then((module) => {
+      stageModule = module;
+    })
+    .catch(() => undefined);
+  return stageRequest;
+}
 
 /** Live nodes of one hub tile that the ink-carve timeline drives each frame. */
 export type InkCarveParts = {
@@ -9,29 +24,67 @@ export type InkCarveParts = {
   dilate: SVGFEMorphologyElement | null;
   displace: SVGFEDisplacementMapElement | null;
   blur: SVGFEGaussianBlurElement | null;
-  chips: SVGPathElement[];
+  goo: SVGFEGaussianBlurElement | null;
+  scatter: SVGFEDisplacementMapElement | null;
+  gooGroup: SVGGElement | null;
+  seal: SVGGElement | null;
+  brush: SVGGElement | null;
 };
-export type InkChip = { x: number; y: number; vx: number; vy: number; spin: number; size: number; start: number };
 
 // One forward timeline (ms). Entering scrubs forward from wherever it is;
 // leaving rewinds faster, so a quick pass of the pointer never stutters.
 const total = 1700;
-const rewind = 2.4;
+// The WebGL pour is meant to be watched, about two and a half seconds; the
+// brush starts letting go almost as soon as the ink touches the paper.
+const glFlood = 2000;
+const glMorphStart = 250;
+const glMorph = 1750;
+const glTotal = 2500;
+// Timeline ms per real ms: the whole ink-to-seal turn runs in about a second,
+// unhurried enough to watch the ink settle.
+const speed = 1.4;
+const rewind = 2.2;
 const reducedTotal = 220;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const span = (time: number, from: number, length: number) => clamp((time - from) / length);
 const outCubic = (value: number) => 1 - (1 - value) ** 3;
+const inOutSine = (value: number) => (1 - Math.cos(Math.PI * value)) / 2;
 const inQuad = (value: number) => value * value;
 
-export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readonly InkChip[]) {
-  const state = React.useRef({ time: 0, wanted: false, frame: 0, last: 0, reach: 0, reduced: false, hovered: false, focused: false });
+export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
+  const state = React.useRef({
+    time: 0,
+    wanted: false,
+    frame: 0,
+    last: 0,
+    reach: 0,
+    reduced: false,
+    hovered: false,
+    focused: false,
+    stage: null as InkStage | null,
+    gl: false,
+    // Distance from the pour's origin to the title: the copy turns over when ink reaches it.
+    glTitle: null as number | null,
+  });
 
   const render = React.useCallback(() => {
-    const { tile, flood, wash, dilate, displace, blur } = parts.current;
+    const { tile, flood, wash, dilate, displace, blur, goo, scatter, gooGroup } = parts.current;
     const current = state.current;
     if (!tile) return;
     const time = current.time;
     const style = tile.style;
+    if (current.gl && current.stage) {
+      // WebGL ink: the drop blooms slowly, and the brush script dissolves into
+      // the wet ink while the seal condenses out of it in one continuous field.
+      // Spreading slows as the paper drinks the ink: a quick impact, then a long creep.
+      const flood = 1 - (1 - span(time, 0, glFlood)) ** 2.2;
+      current.stage.render({ flood, morph: inOutSine(span(time, glMorphStart, glMorph)) });
+      tile.toggleAttribute("data-gl", time > 0);
+      tile.toggleAttribute("data-ink", current.glTitle !== null && flood * current.reach * 0.9 > current.glTitle);
+      style.setProperty("--ink-copy", span(time, glTotal - 300, 300).toFixed(3));
+      return;
+    }
+    tile.removeAttribute("data-gl");
     if (current.reduced) {
       // Reduced motion: the tile and scripts cross-fade in place, nothing travels.
       const fade = clamp(time / reducedTotal);
@@ -39,10 +92,8 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
       tile.style.setProperty("--flood-opacity", String(fade));
       style.setProperty("--brush-opacity", String(1 - fade));
       style.setProperty("--seal-fill", String(fade));
-      style.setProperty("--carve", fade ? "1" : "0");
-      style.setProperty("--trace-opacity", "0");
-      style.setProperty("--seal-scale", "1");
-      style.setProperty("--gleam", "0");
+      style.setProperty("--ink-copy", String(fade));
+      gooGroup?.removeAttribute("filter");
       tile.toggleAttribute("data-ink", fade > 0.5);
       return;
     }
@@ -55,40 +106,42 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
 
     // The brush swells, runs and blurs into wet ink before it disappears.
     const bleed = inQuad(span(time, 0, 620));
-    dilate?.setAttribute("radius", (bleed * 38).toFixed(1));
-    displace?.setAttribute("scale", (bleed * 240).toFixed(1));
+    dilate?.setAttribute("radius", (bleed * 46).toFixed(1));
+    displace?.setAttribute("scale", (bleed * 520).toFixed(1));
     blur?.setAttribute("stdDeviation", (span(time, 220, 400) ** 1.5 * 22).toFixed(1));
-    style.setProperty("--brush-opacity", String(1 - span(time, 300, 360)));
-
-    // The seal is cut contour by contour, then filled, then catches the light.
-    style.setProperty("--carve", span(time, 380, 800).toFixed(3));
-    const fill = outCubic(span(time, 1060, 320));
-    style.setProperty("--seal-fill", fill.toFixed(3));
-    style.setProperty("--trace-opacity", (1 - fill * 0.85).toFixed(3));
-    style.setProperty("--seal-scale", (1.08 - 0.08 * outCubic(span(time, 380, 1000))).toFixed(4));
-    style.setProperty("--gleam", span(time, 1300, 400).toFixed(3));
-
-    const forward = current.wanted;
-    parts.current.chips.forEach((chip, index) => {
-      const data = chips[index];
-      if (!chip || !data) return;
-      const seconds = (time - data.start * total) / 1000;
-      if (!forward || seconds <= 0 || seconds > 0.7) { chip.setAttribute("opacity", "0"); return; }
-      const x = data.x + data.vx * seconds;
-      const y = data.y + data.vy * seconds + 1900 * seconds * seconds;
-      chip.setAttribute("transform", `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(data.spin * seconds).toFixed(0)}) scale(${data.size.toFixed(2)})`);
-      chip.setAttribute("opacity", (1 - seconds / 0.7).toFixed(2));
-    });
-  }, [chips, parts]);
+    // The brush scatters into the spill and is gone before the seal appears;
+    // the seal then gathers out of drifting ink drops that pull together.
+    style.setProperty("--brush-opacity", String(1 - outCubic(span(time, 260, 520))));
+    style.setProperty("--seal-fill", span(time, 640, 200).toFixed(3));
+    const gather = span(time, 640, 900);
+    const pull = (1 - outCubic(gather)) ** 1.3;
+    scatter?.setAttribute("scale", (pull * 1100).toFixed(0));
+    goo?.setAttribute(
+      "stdDeviation",
+      (Math.sin(Math.min(1, gather * 1.15) * Math.PI) ** 0.7 * 46 + pull * 14).toFixed(1),
+    );
+    style.setProperty("--ink-copy", span(time, 1500, 200).toFixed(3));
+    if (gooGroup) {
+      if (gather > 0 && gather < 1) gooGroup.setAttribute("filter", gooGroup.dataset.gather ?? "");
+      else gooGroup.removeAttribute("filter");
+    }
+  }, [parts]);
 
   // Runs frames until the timeline settles at either end.
   const run = React.useCallback(() => {
     const current = state.current;
-    const step = (now: number) => {
+    const step = () => {
+      const now = performance.now();
       const elapsed = Math.min(64, now - current.last);
       current.last = now;
-      const length = current.reduced ? reducedTotal : total;
-      current.time = Math.min(length, Math.max(0, current.time + (current.wanted ? elapsed : -elapsed * rewind)));
+      const length = current.reduced ? reducedTotal : current.gl ? glTotal : total;
+      current.time = Math.min(
+        length,
+        Math.max(
+          0,
+          current.time + (current.reduced || current.gl ? 1 : speed) * (current.wanted ? elapsed : -elapsed * rewind),
+        ),
+      );
       render();
       const settled = current.wanted ? current.time >= length : current.time <= 0;
       current.frame = settled ? 0 : requestAnimationFrame(step);
@@ -97,29 +150,88 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
     current.frame = requestAnimationFrame(step);
   }, [render]);
 
-  const play = React.useCallback((origin?: { x: number; y: number }) => {
-    const current = state.current;
-    const { tile, flood, wash } = parts.current;
-    const wanted = current.hovered || current.focused;
-    if (wanted === current.wanted && current.frame) return;
-    current.wanted = wanted;
-    if (wanted && current.time === 0 && tile) {
-      // A fresh flood starts where the pointer entered, or at the mark for keyboard focus.
-      const box = tile.getBoundingClientRect();
-      current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const x = origin ? origin.x - box.left : box.width - 70;
-      const y = origin ? origin.y - box.top : 60;
-      const reach = Math.max(Math.hypot(x, y), Math.hypot(box.width - x, y), Math.hypot(x, box.height - y), Math.hypot(box.width - x, box.height - y));
-      current.reach = current.reduced ? reach * 2 : reach + 48;
-      for (const circle of [flood, wash]) {
-        circle?.setAttribute("cx", x.toFixed(0));
-        circle?.setAttribute("cy", y.toFixed(0));
-      }
-    }
-    if (!current.frame) run();
-  }, [parts, run]);
+  // Cuts the inverted-text mask from the seal's outlines in tile coordinates.
+  const cutMask = React.useCallback(() => {
+    const { tile, seal } = parts.current;
+    const matrix = seal?.getScreenCTM();
+    if (!tile || !seal || !matrix) return;
+    const box = tile.getBoundingClientRect();
+    const paths = Array.from(
+      seal.querySelectorAll("path"),
+      (path) => `<path d="${path.getAttribute("d")}"/>`,
+    ).join("");
+    const transform = `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e - box.left} ${matrix.f - box.top})`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}"><g transform="${transform}">${paths}</g></svg>`;
+    tile.style.setProperty("--ink-mask", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  }, [parts]);
 
-  React.useEffect(() => () => cancelAnimationFrame(state.current.frame), []);
+  const play = React.useCallback(
+    (origin?: { x: number; y: number }) => {
+      const current = state.current;
+      const { tile, flood, wash } = parts.current;
+      const wanted = current.hovered || current.focused;
+      if (wanted === current.wanted && current.frame) return;
+      current.wanted = wanted;
+      if (wanted && current.time === 0 && tile) {
+        cutMask();
+        current.gl = false;
+        // A fresh flood starts where the pointer entered, or at the mark for keyboard focus.
+        const box = tile.getBoundingClientRect();
+        current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const x = origin ? origin.x - box.left : box.width - 70;
+        const y = origin ? origin.y - box.top : 60;
+        const reach = Math.max(
+          Math.hypot(x, y),
+          Math.hypot(box.width - x, y),
+          Math.hypot(x, box.height - y),
+          Math.hypot(box.width - x, box.height - y),
+        );
+        current.reach = current.reduced ? reach * 2 : reach + 48;
+        for (const circle of [flood, wash]) {
+          circle?.setAttribute("cx", x.toFixed(0));
+          circle?.setAttribute("cy", y.toFixed(0));
+        }
+        const { brush, seal } = parts.current;
+        if (!current.reduced && stageModule && brush && seal) {
+          current.stage ??= stageModule.createInkStage({ tile, brush, seal });
+          if (current.stage) {
+            current.stage.prepare({ x, y }, current.reach);
+            // Aim between the title and the description, so most of the copy
+            // turns over once the ink actually lies under it.
+            const title = tile.querySelector(".hub-title")?.getBoundingClientRect();
+            const words = tile.querySelector(".hub-description")?.getBoundingClientRect() ?? title;
+            current.glTitle =
+              title && words
+                ? Math.hypot(
+                    title.left + Math.min(80, title.width / 2) - box.left - x,
+                    (title.top + words.bottom) / 2 - box.top - y,
+                  )
+                : null;
+            current.gl = true;
+          }
+        }
+      }
+      if (!current.frame) run();
+    },
+    [cutMask, parts, run],
+  );
+
+  React.useEffect(() => {
+    const current = state.current;
+    let idle = 0;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => void loadStage(), { timeout: 2500 })
+        : window.setTimeout(() => void loadStage(), 1200);
+    }
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      cancelAnimationFrame(current.frame);
+      current.stage?.dispose();
+      current.stage = null;
+    };
+  }, []);
 
   return {
     onPointerEnter(event: React.PointerEvent) {
@@ -134,7 +246,8 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>, chips: readon
       play();
     },
     onFocus(event: React.FocusEvent<HTMLElement>) {
-      if (!event.currentTarget.matches(":focus-visible")) return;
+      // The surface itself, or a control inside it, reached from the keyboard.
+      if (!(event.target instanceof Element) || !event.target.matches(":focus-visible")) return;
       state.current.focused = true;
       play();
     },

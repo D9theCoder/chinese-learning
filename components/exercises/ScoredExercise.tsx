@@ -5,16 +5,11 @@ import { RotateCcw } from "lucide-react";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { cn } from "@/lib/utils";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
   scoreExercise,
@@ -30,18 +25,14 @@ import {
   savedResponses,
   scoredAttempt,
 } from "@/lib/exercises/attempts";
-import {
-  useDraftSaver,
-  useExerciseAttempt,
-  type ExerciseAttemptSession,
-} from "./use-exercise-attempt";
+import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
 
 /** Radix rejects empty item values; the blank answer stays empty in storage. */
 const UNSELECTED_OPTION = "__unselected__";
 
 function ItemPrompt({ item }: { item: ExerciseItem }) {
   return (
-    <span className="exercise-item-prompt">
+    <span className="block m-0">
       {item.promptZh && item.number !== undefined ? `${item.number}. ` : null}
       {item.promptZh ?? `Item ${item.number ?? ""}`}
       {item.promptPinyin ? (
@@ -51,7 +42,9 @@ function ItemPrompt({ item }: { item: ExerciseItem }) {
         </>
       ) : null}
       {item.promptEn ? (
-        <span className="exercise-prompt-en">{item.promptEn}</span>
+        <span className="block mt-0.5 text-(length:--type-label) font-normal text-muted-foreground">
+          {item.promptEn}
+        </span>
       ) : null}
     </span>
   );
@@ -69,7 +62,10 @@ function ResultNote({
   if (!result) return null;
   return (
     <span
-      className={`exercise-feedback ${result.correct ? "correct" : "wrong"}`}
+      className={cn(
+        "exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal",
+        result.correct ? "correct text-success-text" : "wrong text-error-text",
+      )}
     >
       {result.correct ? "Correct." : `Not yet. Accepted: ${accepted}.`}
       {explanation ? ` ${explanation}` : ""}
@@ -112,14 +108,9 @@ function SingleItem({
       {options.length ? (
         <Select
           value={value || UNSELECTED_OPTION}
-          onValueChange={(next) =>
-            onChange(next === UNSELECTED_OPTION ? "" : next)
-          }
+          onValueChange={(next) => onChange(next === UNSELECTED_OPTION ? "" : next)}
         >
-          <SelectTrigger
-            id={fieldId}
-            aria-describedby={result ? `${fieldId}-feedback` : undefined}
-          >
+          <SelectTrigger id={fieldId} aria-describedby={result ? `${fieldId}-feedback` : undefined}>
             <SelectValue placeholder="Choose…" />
           </SelectTrigger>
           <SelectContent position="popper" align="start">
@@ -129,9 +120,7 @@ function SingleItem({
                 {option}
               </SelectItem>
             ))}
-            {value && !options.includes(value) ? (
-              <SelectItem value={value}>{value}</SelectItem>
-            ) : null}
+            {value && !options.includes(value) ? <SelectItem value={value}>{value}</SelectItem> : null}
           </SelectContent>
         </Select>
       ) : (
@@ -161,8 +150,8 @@ function BlankItem({
   onChange: (values: string[]) => void;
 }) {
   return (
-    <fieldset className="exercise-item">
-      <legend>
+    <fieldset className="m-0 mb-5 p-0 border-0 min-w-0">
+      <legend className="p-0 mb-2 text-(length:--type-label) font-semibold">
         <ItemPrompt item={item} />
       </legend>
       {item.blanks.map((accepted, index) => {
@@ -175,7 +164,10 @@ function BlankItem({
             helpId={`${fieldId}-feedback`}
             help={
               result && !result.correct ? (
-                <span id={`${fieldId}-feedback`} className="exercise-feedback wrong">
+                <span
+                  id={`${fieldId}-feedback`}
+                  className="exercise-feedback wrong block mt-1.5 text-(length:--type-label) leading-normal text-error-text"
+                >
                   {`Accepted: ${accepted.join(" / ")}.`}
                 </span>
               ) : undefined
@@ -185,15 +177,11 @@ function BlankItem({
               id={fieldId}
               value={values[index] ?? ""}
               maxLength={10000}
-              aria-describedby={
-                result && !result.correct ? `${fieldId}-feedback` : undefined
-              }
+              aria-describedby={result && !result.correct ? `${fieldId}-feedback` : undefined}
               autoComplete="off"
               spellCheck={false}
               onChange={(event) => {
-                const next = item.blanks.map(
-                  (_, blank) => values[blank] ?? "",
-                );
+                const next = item.blanks.map((_, blank) => values[blank] ?? "");
                 next[index] = event.target.value;
                 onChange(next);
               }}
@@ -202,7 +190,7 @@ function BlankItem({
         );
       })}
       {result ? (
-        <p className="exercise-feedback">
+        <p className="exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal">
           {result.earned} of {result.max} blanks correct.
         </p>
       ) : null}
@@ -223,23 +211,20 @@ function OrderingItem({
 }) {
   const toggle = (index: number) => {
     const key = String(index);
-    onChange(
-      order.includes(key)
-        ? order.filter((entry) => entry !== key)
-        : [...order, key],
-    );
+    onChange(order.includes(key) ? order.filter((entry) => entry !== key) : [...order, key]);
   };
   return (
-    <fieldset className="exercise-item">
-      <legend>
+    <fieldset className="m-0 mb-5 p-0 border-0 min-w-0">
+      <legend className="p-0 mb-2 text-(length:--type-label) font-semibold">
         <ItemPrompt item={item} />
       </legend>
-      <div className="exercise-tokens" role="group" aria-label="Word tiles">
+      <div className="flex flex-wrap gap-2 my-2.5" role="group" aria-label="Word tiles">
         {item.tokens.map((token, index) => (
           <Button
             key={`${token}-${index}`}
             type="button"
             variant="outline"
+            className="h-auto min-h-11 px-3 whitespace-normal"
             aria-pressed={order.includes(String(index))}
             onClick={() => toggle(index)}
           >
@@ -247,15 +232,20 @@ function OrderingItem({
           </Button>
         ))}
       </div>
-      <div className="exercise-order" aria-label="Chosen order">
+      <div
+        className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-11 mb-2.5 px-3 py-2.5 border border-dashed border-control-border rounded-[7px]"
+        aria-label="Chosen order"
+      >
         {order.length ? (
           order.map((entry, position) => (
-            <span key={entry} className="exercise-order-token">
+            <span key={entry} className="text-(length:--type-body)">
               {position + 1}. {item.tokens[Number(entry)]}
             </span>
           ))
         ) : (
-          <span className="small muted">Choose the tiles in sentence order.</span>
+          <span className="text-(length:--type-label) text-muted-foreground">
+            Choose the tiles in sentence order.
+          </span>
         )}
       </div>
       {result ? (
@@ -278,13 +268,11 @@ export function ScoredExercise({
 }) {
   const session = useExerciseAttempt(definition.id);
   if (!session.loaded && !session.failed)
-    return <p className="small muted">Loading saved responses…</p>;
+    return <p className="text-(length:--type-label) text-muted-foreground">Loading saved responses…</p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">
-          Saved responses could not be read. Check browser storage.
-        </Alert>
+        <Alert variant="error">Saved responses could not be read. Check browser storage.</Alert>
       ) : null}
       <ScoredForm
         key={session.latest?.id ?? "new"}
@@ -306,22 +294,11 @@ function ScoredForm({
   session: ExerciseAttemptSession;
 }) {
   const { identity, startDraft, markSubmitted } = session;
-  const initialResponses = useMemo(
-    () => savedResponses(session.latest),
-    [session.latest],
-  );
-  const [responses, setResponses] =
-    useState<ExerciseResponseMap>(initialResponses);
-  const savedScore = useMemo(
-    () => readSavedScore(session.latest, revision),
-    [session.latest, revision],
-  );
-  const [score, setScore] = useState<ExerciseScore | null>(
-    () => savedScore?.score ?? null,
-  );
-  const [staleScore, setStaleScore] = useState(
-    () => savedScore?.stale ?? false,
-  );
+  const initialResponses = useMemo(() => savedResponses(session.latest), [session.latest]);
+  const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
+  const savedScore = useMemo(() => readSavedScore(session.latest, revision), [session.latest, revision]);
+  const [score, setScore] = useState<ExerciseScore | null>(() => savedScore?.score ?? null);
+  const [staleScore, setStaleScore] = useState(() => savedScore?.stale ?? false);
   const [message, setMessage] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
@@ -331,15 +308,11 @@ function ScoredForm({
   async function persistDraft() {
     if (identity.current.submitted) return;
     try {
-      await db.exerciseAttempts.put(
-        draftAttempt(definition.id, identity.current, responsesRef.current),
-      );
+      await db.exerciseAttempts.put(draftAttempt(definition.id, identity.current, responsesRef.current));
       setSaveFailed(false);
     } catch {
       setSaveFailed(true);
-      setMessage(
-        "Your response could not be saved. Keep a copy and check browser storage.",
-      );
+      setMessage("Your response could not be saved. Keep a copy and check browser storage.");
     }
   }
   const draft = useDraftSaver(() => void persistDraft());
@@ -360,24 +333,14 @@ function ScoredForm({
     draft.cancel();
     try {
       await db.exerciseAttempts.put(
-        scoredAttempt(
-          definition.id,
-          identity.current,
-          responsesRef.current,
-          score,
-          revision,
-        ),
+        scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage(
-        `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`,
-      );
+      setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`);
     } catch {
       setSaveFailed(true);
-      setMessage(
-        "Your attempt could not be saved. Keep a copy and check browser storage.",
-      );
+      setMessage("Your attempt could not be saved. Keep a copy and check browser storage.");
     }
   }
 
@@ -393,20 +356,27 @@ function ScoredForm({
   }
 
   const hasResponse = anyResponse(responses);
-  const resultByItem = new Map(
-    score?.results.map((result) => [result.itemId, result]) ?? [],
-  );
+  const resultByItem = new Map(score?.results.map((result) => [result.itemId, result]) ?? []);
 
   return (
-    <div className="exercise-runner">
+    <div className="mt-3.5 mb-1">
       {mode === "table" ? (
-        <div className="table-scroll">
-          <table className="source-table exercise-table">
+        <div className="table-scroll max-w-full overflow-x-auto overscroll-x-contain my-[18px]">
+          <table className="border-collapse min-w-full text-(length:--type-label)">
             <thead>
               <tr>
-                <th scope="col">#</th>
+                <th
+                  scope="col"
+                  className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
+                >
+                  #
+                </th>
                 {definition.columns.map((column) => (
-                  <th key={column.key} scope="col">
+                  <th
+                    key={column.key}
+                    scope="col"
+                    className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
+                  >
                     {column.label}
                   </th>
                 ))}
@@ -414,43 +384,41 @@ function ScoredForm({
             </thead>
             <tbody>
               {definition.rows.map((row) => (
-                <tr key={row.index}>
-                  <th scope="row">{row.index + 1}</th>
+                <tr key={row.index} className="even:[&>td]:bg-vocabulary-hover">
+                  <th
+                    scope="row"
+                    className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
+                  >
+                    {row.index + 1}
+                  </th>
                   {definition.columns.map((column) => {
                     const cell = row.values[column.key];
-                    const blank =
-                      cell === undefined || (cell ?? "").trim().length === 0;
+                    const blank = cell === undefined || (cell ?? "").trim().length === 0;
                     const key = tableResponseKey(row.index, column.key);
                     const result = resultByItem.get(key);
                     return (
-                      <td key={column.key}>
+                      <td
+                        key={column.key}
+                        className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px]"
+                      >
                         {blank ? (
                           <>
                             <Input
                               id={`${key}-input`}
+                              className="min-w-[130px]"
                               aria-label={`${column.label}, row ${row.index + 1}`}
-                              aria-describedby={
-                                result ? `${key}-feedback` : undefined
-                              }
-                              value={
-                                typeof responses[key] === "string"
-                                  ? responses[key]
-                                  : ""
-                              }
+                              aria-describedby={result ? `${key}-feedback` : undefined}
+                              value={typeof responses[key] === "string" ? responses[key] : ""}
                               maxLength={10000}
                               autoComplete="off"
                               spellCheck={false}
-                              onChange={(event) =>
-                                update(key, event.target.value)
-                              }
+                              onChange={(event) => update(key, event.target.value)}
                             />
                             {result ? (
                               <span id={`${key}-feedback`}>
                                 <ResultNote
                                   result={result}
-                                  accepted={(row.answers[column.key] ?? []).join(
-                                    " / ",
-                                  )}
+                                  accepted={(row.answers[column.key] ?? []).join(" / ")}
                                 />
                               </span>
                             ) : null}
@@ -504,17 +472,16 @@ function ScoredForm({
         })
       )}
 
-      <div className="exercise-actions">
+      <div className="flex flex-wrap gap-2.5 my-3.5">
         <Button
           type="button"
+          className="h-auto min-h-11"
           disabled={!hasResponse}
           onClick={() => {
             const result = scoreExercise(definition, responsesRef.current);
             if (!result) {
               setSaveFailed(true);
-              setMessage(
-                "This exercise has no supplied answer key, so it cannot be checked.",
-              );
+              setMessage("This exercise has no supplied answer key, so it cannot be checked.");
               return;
             }
             setSaveFailed(false);
@@ -526,12 +493,12 @@ function ScoredForm({
           Check answers
         </Button>
         {score && !submitted ? (
-          <Button type="button" variant="secondary" onClick={() => void submit()}>
+          <Button type="button" variant="secondary" className="h-auto min-h-11" onClick={() => void submit()}>
             Save attempt
           </Button>
         ) : null}
         {score || message ? (
-          <Button type="button" variant="ghost" onClick={retake}>
+          <Button type="button" variant="ghost" className="h-auto min-h-11" onClick={retake}>
             <RotateCcw aria-hidden="true" />
             Practice again
           </Button>
@@ -539,33 +506,24 @@ function ScoredForm({
       </div>
 
       {score ? (
-        <Alert
-          variant={
-            score.score === 100
-              ? "success"
-              : score.score === 0
-                ? "warning"
-                : "info"
-          }
-        >
-          <p className="exercise-score-value">Score {score.score} / 100</p>
-          <p className="small">
-            {score.earnedPoints} of {score.maxPoints} points. This is personal
-            practice feedback, not a textbook grade, and it does not mark the
-            section studied.
+        <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
+          <p className="exercise-score-value m-0 mb-1 text-(length:--type-section) font-[650]">
+            Score {score.score} / 100
+          </p>
+          <p className="text-(length:--type-label)">
+            {score.earnedPoints} of {score.maxPoints} points. This is personal practice feedback, not a
+            textbook grade, and it does not mark the section studied.
           </p>
           {staleScore ? (
-            <p className="small">
-              Saved from an earlier version of this exercise. Check the current
-              text to review per-item feedback.
+            <p className="text-(length:--type-label)">
+              Saved from an earlier version of this exercise. Check the current text to review per-item
+              feedback.
             </p>
           ) : null}
         </Alert>
       ) : null}
 
-      {message ? (
-        <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert>
-      ) : null}
+      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
     </div>
   );
 }

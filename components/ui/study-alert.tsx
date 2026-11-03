@@ -3,6 +3,9 @@ import { Check, TriangleAlert } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 
+const studyAlertClass =
+  "block border-0 gap-2.5 items-start py-3.5 px-4 rounded-[8px] text-(length:--type-label) my-4.5 mx-0";
+
 type Severity = "default" | "info" | "success" | "warning" | "error" | "destructive";
 
 /** Study feedback composes the registry Alert with the app's severity states. */
@@ -15,11 +18,11 @@ export function StudyAlert({ variant = "info", role, className, children, ...pro
     <Alert
       variant={error ? "destructive" : "default"}
       role={role ?? (error ? "alert" : "status")}
-      className={cn("study-alert", `alert-${severity}`, Icon && "study-alert-iconed", className)}
+      className={cn(cn(studyAlertClass, "study-alert"), `alert-${severity}`, Icon && "flex study-alert-iconed", className)}
       {...props}
     >
-      {Icon ? <Icon aria-hidden="true" className="study-alert-icon" /> : null}
-      <AlertDescription className="study-alert-content">{children}</AlertDescription>
+      {Icon ? <Icon aria-hidden="true" className="w-[1rem] h-[1rem] mt-0.5" /> : null}
+      <AlertDescription className="block text-inherit [font-size:inherit] study-alert-content">{children}</AlertDescription>
     </Alert>
   );
 }

@@ -8,30 +8,116 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { StudyAlert } from "@/components/ui/study-alert";
 
-const StrokePractice = dynamic(() => import("@/components/writing/StrokePractice"), { ssr: false, loading: () => <Skeleton className="large" aria-label="Loading recall writing surface" /> });
+const StrokePractice = dynamic(() => import("@/components/writing/StrokePractice"), {
+  ssr: false,
+  loading: () => (
+    <Skeleton className="data-[slot=skeleton]:h-50" aria-label="Loading recall writing surface" />
+  ),
+});
 
-export default function WritingRecall({ card, revealed, onReveal }: { card: ReviewCard; revealed: boolean; onReveal: () => void }) {
+export default function WritingRecall({
+  card,
+  revealed,
+  onReveal,
+}: {
+  card: ReviewCard;
+  revealed: boolean;
+  onReveal: () => void;
+}) {
   const [retry, setRetry] = useState(0);
-  const [resource, setResource] = useState<{ cue?: NonNullable<ReturnType<typeof writingCue>>; error?: string } | null>(null);
+  const [resource, setResource] = useState<{
+    cue?: NonNullable<ReturnType<typeof writingCue>>;
+    error?: string;
+  } | null>(null);
   useEffect(() => {
     const abort = new AbortController();
-    fetch(`/api/corpus/items/${encodeURIComponent(card.sourceItemId)}`, { signal: abort.signal, cache: "no-store" }).then(async (response) => {
-      if (!response.ok) throw new Error("Source unavailable");
-      const envelope = await response.json();
-      if (abort.signal.aborted) return;
-      const cue = envelope.corpus_revision === card.corpusRevision ? writingCue(envelope.data, card.front) : null;
-      setResource(cue ? { cue } : { error: "This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it." });
-    }).catch(() => { if (!abort.signal.aborted) setResource({ error: "The source cue needs a connection. Reconnect and retry, or choose Guided mode." }); });
+    fetch(`/api/corpus/items/${encodeURIComponent(card.sourceItemId)}`, {
+      signal: abort.signal,
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Source unavailable");
+        const envelope = await response.json();
+        if (abort.signal.aborted) return;
+        const cue =
+          envelope.corpus_revision === card.corpusRevision ? writingCue(envelope.data, card.front) : null;
+        setResource(
+          cue
+            ? { cue }
+            : {
+                error:
+                  "This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it.",
+              },
+        );
+      })
+      .catch(() => {
+        if (!abort.signal.aborted)
+          setResource({
+            error: "The source cue needs a connection. Reconnect and retry, or choose Guided mode.",
+          });
+      });
     return () => abort.abort();
   }, [card.sourceItemId, card.front, card.corpusRevision, retry]);
-  if (!resource) return <div role="status" aria-label="Loading source-word cue"><Skeleton /><Skeleton /></div>;
-  if (!resource.cue) return <StudyAlert variant="error"><p>{resource.error}</p><Button variant="secondary" onClick={() => { setResource(null); setRetry((value) => value + 1); }}>Retry source cue</Button></StudyAlert>;
-  return <div className="writing-recall">
-    <p>Write {resource.cue.length === 1 ? "the character" : `character ${resource.cue.position} of ${resource.cue.length}`} in the source word.</p>
-    <p className="recall-cue"><strong>Source word meaning:</strong> {resource.cue.meaning}</p>
-    <p><strong>Printed word pinyin:</strong> <PinyinText>{resource.cue.pinyin}</PinyinText></p>
-    {revealed ? <p className="review-front" lang="zh-Hans">{card.front}</p> : <Button variant="secondary" onClick={onReveal}>Reveal character</Button>}
-    <StrokePractice character={card.front} sourceItemId={card.sourceItemId} revision={card.corpusRevision} blind answerVisible={revealed} allowEnrollment={false} />
-    <p className="small muted">Finish or reveal, then rate your own recall. Stroke feedback does not choose your review rating.</p>
-  </div>;
+  if (!resource)
+    return (
+      <div role="status" aria-label="Loading source-word cue">
+        <Skeleton />
+        <Skeleton />
+      </div>
+    );
+  if (!resource.cue)
+    return (
+      <StudyAlert variant="error">
+        <p>{resource.error}</p>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setResource(null);
+            setRetry((value) => value + 1);
+          }}
+        >
+          Retry source cue
+        </Button>
+      </StudyAlert>
+    );
+  return (
+    <div className="my-4.5 writing-recall">
+      <p>
+        Write{" "}
+        {resource.cue.length === 1
+          ? "the character"
+          : `character ${resource.cue.position} of ${resource.cue.length}`}{" "}
+        in the source word.
+      </p>
+      <p className="text-(length:--type-section)">
+        <strong>Source word meaning:</strong> {resource.cue.meaning}
+      </p>
+      <p>
+        <strong>Printed word pinyin:</strong> <PinyinText>{resource.cue.pinyin}</PinyinText>
+      </p>
+      {revealed ? (
+        <p
+          className="text-(length:--type-review) text-center my-7 mx-0 font-[450] review-front"
+          lang="zh-Hans"
+        >
+          {card.front}
+        </p>
+      ) : (
+        <Button variant="secondary" onClick={onReveal}>
+          Reveal character
+        </Button>
+      )}
+      <StrokePractice
+        character={card.front}
+        sourceItemId={card.sourceItemId}
+        revision={card.corpusRevision}
+        blind
+        answerVisible={revealed}
+        allowEnrollment={false}
+      />
+      <p className="small muted">
+        Finish or reveal, then rate your own recall. Stroke feedback does not choose your review rating.
+      </p>
+    </div>
+  );
 }

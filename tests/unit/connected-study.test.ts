@@ -17,6 +17,23 @@ beforeEach(async () => { for (const table of db.tables) await table.clear(); });
 afterEach(async () => { vi.restoreAllMocks(); for (const database of databases.splice(0)) await database.delete(); });
 
 describe("review management and atomic history", () => {
+  it("does not overwrite a saved session with a competing implicit session", async () => {
+    await enrollVocabulary(source, revision);
+    const saved: ReviewSession = { id: "current", cardIds: ["another-card"], completedIds: [], kind: "all", updatedAt: new Date().toISOString() };
+    await db.reviewSessions.put(saved);
+    await expect(rateCard(cardId, Rating.Good, { ...saved, cardIds: [cardId], updatedAt: "" })).rejects.toThrow(/session changed/);
+    expect(await db.reviewSessions.get("current")).toEqual(saved);
+    expect(await db.reviewLogs.count()).toBe(0);
+    expect((await db.reviewCards.get(cardId))?.card.reps).toBe(0);
+  });
+  it("allows changing review filters when the observed previous session is unchanged", async () => {
+    await enrollVocabulary(source, revision);
+    const saved: ReviewSession = { id: "current", cardIds: ["another-card"], completedIds: [], kind: "writing", updatedAt: new Date().toISOString() };
+    await db.reviewSessions.put(saved);
+    await rateCard(cardId, Rating.Good, { ...saved, cardIds: [cardId], kind: "recognition", updatedAt: "" }, undefined, saved);
+    expect(await db.reviewSessions.get("current")).toMatchObject({ kind: "recognition", completedIds: [cardId] });
+  });
+
   it("keeps paused cards enrolled but out of due and next-due counts", async () => {
     await enrollVocabulary(source, revision);
     const initial = (await db.reviewCards.get(cardId))!;
@@ -85,6 +102,19 @@ describe("writing recall cues", () => {
 });
 
 describe("navigation and compatible backups", () => {
+  it("includes completed quizzes in the backup reminder and export baseline", async () => {
+    const finishedAt = "2026-10-01T00:00:00.000Z";
+    await db.quizResults.bulkPut(Array.from({ length: 10 }, (_, index) => ({
+      id: `quiz-${index}`, mode: "choice" as const, chapters: [1], length: 10, lives: 3,
+      score: 1000, correct: 10, answered: 10, bestStreak: 10, outcome: "cleared" as const,
+      missedWordIds: [], finishedAt,
+    })));
+    const now = Date.parse("2026-10-15T00:00:00.000Z");
+    expect(await readBackupStatus(db, now)).toMatchObject({ changed: 10, remind: true });
+    await recordExportInitiated(new Date(now).toISOString());
+    expect(await readBackupStatus(db, now)).toMatchObject({ changed: 0, remind: false });
+  });
+
   it("accepts study destinations while rejecting external or malformed restore paths", () => {
     for (const path of ["/express/words/dc2-ec1/4?q=study", "/writing?character=学", "/review?kind=writing&mode=recall", "/lessons/15?view=source"]) expect(isStudyPath(path)).toBe(true);
     for (const path of ["//evil.example", "https://evil.example", "/express/../settings", "/express/%2e%2e/settings", "/writing\\evil", "/settings", "/lessons/99"]) expect(isStudyPath(path)).toBe(false);

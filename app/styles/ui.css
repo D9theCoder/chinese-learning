@@ -46,15 +46,17 @@
 /* ---- Night panels and gold actions ------------------------------------
    The quiz's deep teal and lantern gold, promoted to a shared hero surface
    so the bold identity carries across study pages. Flat: no shadows. */
-.night-panel {
-  position: relative;
-  isolation: isolate;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
-    var(--night);
-  color: var(--on-night);
-  padding: 24px 26px;
+@layer components {
+  .night-panel {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
+      var(--night);
+    color: var(--on-night);
+    padding: 24px 26px;
+  }
 }
 /* On the dark ground a night panel is close in value; a hairline keeps its edge. */
 :root[data-theme="dark"] .night-panel { border: 1px solid var(--night-edge); }
@@ -175,16 +177,18 @@
 
    Ink to stone: hovered or keyboard-focused, ink floods the tile from the
    pointer, the running-script mark bleeds away and the same word is carved in
-   its Shuowen small-seal form, cut contour by contour, filled, then struck by
-   a gleam. ink-carve.ts scrubs one interruptible timeline and writes the
-   progress variables below; everything here only maps them to paint. */
+   its Shuowen small-seal form: the two scripts melt into one another under a
+   soft threshold. ink-carve.ts scrubs one interruptible timeline and writes
+   the progress variables below; everything here only maps them to paint. */
 .hub-tile {
   --hub-brush: var(--primary);
   /* The brush ink once the flood overtakes it, so its bleed stays visible. */
   --hub-brush-inked: var(--on-night-muted);
   --hub-flood: var(--night);
+  /* The drying rim and slow tonal drift of the WebGL ink. */
+  --hub-flood-deep: var(--night-deep);
   --hub-seal: var(--gold);
-  --hub-chip: var(--glow);
+  --hub-seal-ink: var(--night-deep);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -204,18 +208,19 @@
   --hub-brush: var(--gold);
   --hub-brush-inked: var(--gold-deep);
   --hub-flood: var(--surface);
+  --hub-flood-deep: var(--muted);
   --hub-seal: var(--cinnabar);
-  --hub-chip: var(--cinnabar);
+  --hub-seal-ink: #fff;
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
-  min-height: 196px;
-  padding-top: 100px;
+  min-height: 256px;
+  padding-top: 148px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
 }
-.hub-tile[data-featured] { justify-content: flex-end; min-height: 320px; padding: 130px 28px 28px; }
+.hub-tile[data-featured] { justify-content: flex-end; min-height: 380px; padding: 184px 28px 28px; }
 .hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
 .hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -233,48 +238,79 @@
   pointer-events: none;
 }
 .hub-flood circle { fill: var(--hub-flood); }
+/* ink-stage.ts paints flood and mark together in WebGL; while it runs the SVG
+   versions step aside (they stay laid out: the seal still cuts the text mask). */
+.hub-ink-gl {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+:is(.hub-tile, .study-hero)[data-gl] > .hub-ink-gl { opacity: 1; }
+:is(.hub-tile, .study-hero)[data-gl] > :is(.hub-flood, .hub-mark) { visibility: hidden; }
 .hub-flood .hub-flood-wash { opacity: 0.28; }
 
 .hub-mark {
   position: absolute;
-  top: 14px;
-  right: 18px;
+  top: -14px;
+  right: -22px;
   z-index: 1;
   width: auto;
-  height: clamp(3.75rem, 8vw, 4.9rem);
+  height: clamp(8.5rem, 13vw, 9.75rem);
+  /* Set on a slant, like a scroll hung askew; both scripts share the tilt. */
+  transform: rotate(-12deg);
+  transform-origin: 70% 40%;
   overflow: visible;
   pointer-events: none;
 }
-.hub-tile[data-featured] .hub-mark { top: 22px; right: 24px; height: clamp(4.75rem, 11vw, 7.25rem); }
+/* The featured Word list tile is tall: its two scripts fill the space above
+   the copy rather than sitting in a corner of it. */
+.hub-tile[data-featured] .hub-mark { top: -4px; right: -14px; height: clamp(11rem, 18vw, 15rem); }
 .hub-brush {
   fill: var(--hub-brush);
   opacity: var(--brush-opacity, 1);
   transition: fill 260ms var(--motion-ease-out);
 }
 .hub-tile[data-ink] .hub-brush { fill: var(--hub-brush-inked); }
-.hub-seal {
-  transform-box: fill-box;
-  transform-origin: center;
-  /* Seal outlines sit small in their em cells; carve them at the brush's size. */
-  transform: scale(calc(var(--seal-scale, 1) * 1.14));
-}
-.hub-seal-fill { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
-.hub-seal-trace path {
-  fill: none;
-  stroke: var(--hub-seal);
-  stroke-width: 10;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  /* Each contour cuts in its own window: it starts at carve = order × 0.6. */
-  stroke-dashoffset: calc(1 - clamp(0, (var(--carve, 0) - var(--order, 0) * 0.6) / 0.4, 1));
-  opacity: var(--trace-opacity, 0);
-}
-.hub-seal-gleam {
-  opacity: calc(var(--seal-fill, 0) * 0.7);
-  transform: translateX(calc(var(--gleam, 0) * 2700px)) skewX(-18deg);
-}
-.hub-chips path { fill: var(--hub-chip); }
 
+/* The home hero holds its own controls, so its ink pours darker than the
+   panel instead of inverting it: the words stay light on deeper ink, and the
+   brush 学习 settles into a cinnabar seal of 學習 like a chop on dark silk. */
+.study-hero {
+  --hub-brush: var(--gold-deep);
+  --hub-brush-inked: var(--gold-deep);
+  --hub-flood: var(--night-deep);
+  --hub-flood-deep: #041517;
+  --hub-seal: var(--cinnabar);
+}
+.study-hero > :not(.hub-flood, .hub-mark, .hub-ink-gl) { position: relative; z-index: 2; }
+.study-hero > .hub-mark { top: 6px; right: 0; height: clamp(7.5rem, 14vw, 10rem); transform: rotate(-8deg); }
+.study-hero > .study-hero-reading { position: absolute; top: clamp(7.75rem, 14.5vw, 10.25rem); right: 30px; }
+.hub-seal { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
+
+/* Where the seal covers the tile's words, an inverted copy of them shows
+   through the seal's own shape (the mask is cut from its outlines when the
+   hover starts), so the text never sinks into the script. */
+.hub-ink-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: inherit;
+  gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+  color: var(--hub-seal-ink);
+  opacity: var(--ink-copy, 0);
+  -webkit-mask: var(--ink-mask, none) center / 100% 100% no-repeat;
+  mask: var(--ink-mask, none) center / 100% 100% no-repeat;
+}
+.hub-tile:not([data-featured]) > .hub-ink-copy { inset: -1px; }
+.hub-ink-copy :is(.hub-title, .hub-description, .hub-detail, .hub-icon) { color: inherit !important; }
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
 .hub-tile[data-featured] .hub-icon { color: var(--glow); }
@@ -318,8 +354,8 @@
 .hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
 .hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
-  .hub-tile:not([data-featured]) { min-height: 176px; padding: 88px 20px 20px; }
-  .hub-tile[data-featured] { min-height: 230px; padding: 100px 20px 20px; }
+  .hub-tile:not([data-featured]) { min-height: 216px; padding: 132px 20px 20px; }
+  .hub-tile[data-featured] { min-height: 320px; padding: 176px 20px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-title > .hub-chevron { transition: none; }

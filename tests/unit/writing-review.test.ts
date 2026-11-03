@@ -9,6 +9,13 @@ beforeEach(async () => {
 });
 
 describe("writing metrics and opt-in review", () => {
+  it("makes concurrent enrollment idempotent for both review kinds", async () => {
+    const source = { id: "dc2-ec1-l04-v003", hanzi: "学习" };
+    expect(await Promise.all([enrollVocabulary(source, "rev"), enrollVocabulary(source, "rev")])).toEqual([true, false]);
+    expect(await Promise.all([enrollWriting("习", source.id, "rev"), enrollWriting("习", source.id, "rev")])).toEqual([true, false]);
+    expect(await db.reviewCards.count()).toBe(2);
+  });
+
   it("records actual callbacks and ignores events after a session closes", () => {
     const session = new PracticeSession(
       "习",

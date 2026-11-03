@@ -1,13 +1,25 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 import { SlidingGroup } from "@/components/ui/sliding-group";
-import { desktopDestinations, mobileDestinations, matchesDestination, type Destination } from "@/lib/navigation/destinations";
+import {
+  desktopDestinations,
+  mobileDestinations,
+  matchesDestination,
+  type Destination,
+} from "@/lib/navigation/destinations";
 
+function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>) {
+  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[8px] px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden", className)} {...props} />;
+}
+
+const headerBarClass =
+  "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline [&>span:last-child]:min-w-0 [&>span:last-child]:[overflow-wrap:normal]";
 const settings: Destination = {
   label: "Settings",
   href: "/settings",
@@ -15,34 +27,38 @@ const settings: Destination = {
 };
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const current = (item: Destination) =>
-    matchesDestination(pathname, item) ? ("page" as const) : undefined;
+  const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="fixed top-2 left-3 z-[100] bg-surface p-3 -translate-y-[150%] focus:translate-y-0"
+        href="#main"
+      >
         Skip to content
       </a>
-      <header className="app-header">
-        <Link href="/" className="brand">
-          <span className="brand-mark" lang="zh-Hans">
+      <header className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
+        <Link href="/" className={headerBarClass}>
+          <span
+            className="brand-mark grid size-[34px] flex-none place-items-center border border-brand-border text-(length:--type-title-compact) font-normal"
+            lang="zh-Hans"
+          >
             习
           </span>
           <span>Chinese learning</span>
         </Link>
-        <div className="header-actions">
+        <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />
-          <Link
+          <HeaderSettingsLink
             href={settings.href}
-            className="header-settings"
             aria-label="Settings"
             aria-current={current(settings)}
           >
             <Icon name={settings.icon} />
-            <span>Settings</span>
-          </Link>
+            <span className="max-xs:hidden">Settings</span>
+          </HeaderSettingsLink>
         </div>
       </header>
-      <div className="app-layout">
+      <div className="app-layout m-auto flex max-w-[1320px]">
         <SlidingGroup as="nav" className="desktop-nav" aria-label="Main navigation">
           {desktopDestinations.map((item) => (
             <Link key={item.href} href={item.href} aria-current={current(item)}>
@@ -50,12 +66,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               {item.label}
             </Link>
           ))}
-          <Separator className="separator" />
+          <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
           <Link href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
-            <Icon name="search" />Vocabulary
+            <Icon name="search" />
+            Vocabulary
           </Link>
-          <Link href="/quiz" aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}>
-            <Icon name="quiz" />Quiz
+          <Link
+            href="/quiz"
+            aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}
+          >
+            <Icon name="quiz" />
+            Quiz
           </Link>
           <Link href={settings.href} aria-current={current(settings)}>
             <Icon name={settings.icon} />
@@ -63,7 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
           <p>Your learning records stay on this device.</p>
         </SlidingGroup>
-        <main id="main" className="main-content">
+        <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>
       </div>

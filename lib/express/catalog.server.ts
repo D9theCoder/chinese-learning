@@ -42,7 +42,10 @@ async function openExpress() {
     if (!catalog.books.some((book) => book.id === bookId)) throw new Error("Unknown source book");
     let pending = repositories.get(bookId);
     if (!pending) {
-      pending = createRepository(root, catalog.corpus_revision, bookId);
+      pending = createRepository(root, catalog.corpus_revision, bookId).catch((error: unknown) => {
+        repositories.delete(bookId);
+        throw error;
+      });
       repositories.set(bookId, pending);
     }
     return pending;
@@ -52,4 +55,7 @@ async function openExpress() {
 export type ExpressSource = Awaited<ReturnType<typeof openExpress>>;
 // Immutable source snapshot only. Restart after intentional source/curation changes.
 let pending: ReturnType<typeof openExpress> | undefined;
-export const getExpressSource = cache(() => pending ??= openExpress());
+export const getExpressSource = cache(() => pending ??= openExpress().catch((error: unknown) => {
+  pending = undefined;
+  throw error;
+}));

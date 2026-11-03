@@ -31,25 +31,59 @@ type HubTileProps = {
   className?: string;
 };
 
-const chipShape = "M0 -14L11 6L-10 9Z";
+/** The nodes an ink-carve timeline drives, and a ref callback for the surface. */
+export function useInkParts() {
+  const parts = React.useRef<InkCarveParts>({
+    tile: null,
+    flood: null,
+    wash: null,
+    dilate: null,
+    displace: null,
+    blur: null,
+    goo: null,
+    scatter: null,
+    gooGroup: null,
+    seal: null,
+    brush: null,
+  });
+  const setSurface = React.useCallback((node: HTMLElement | null) => {
+    parts.current.tile = node;
+  }, []);
+  // The layers register each node they own through this ref callback.
+  const bind = React.useCallback(
+    <K extends Exclude<keyof InkCarveParts, "tile">>(key: K) =>
+      (node: InkCarveParts[K]) => {
+        parts.current[key] = node;
+      },
+    [],
+  );
+  return { parts, setSurface, bind };
+}
 
-/** One door into a section. At rest the mark is written with a brush; hovered
- * or focused, ink floods the tile from the pointer, the brush bleeds away and
- * the same word is carved in its small-seal form. */
-function HubTile({ href, title, description, detail, icon, glyph, featured = false, attention = false, className }: HubTileProps) {
+/** The flood and the two-script mark that `useInkCarve` animates. Place it
+ * first inside a positioned, isolated surface that carries the hover handlers. */
+export function InkLayers({ glyph, bind }: { glyph: HubGlyph; bind: ReturnType<typeof useInkParts>["bind"] }) {
   const id = React.useId().replace(/:/g, "");
-  const parts = React.useRef<InkCarveParts>({ tile: null, flood: null, wash: null, dilate: null, displace: null, blur: null, chips: [] });
   const width = glyph.brush.length * 1000;
-  // Each seal contour is traced on its own, left to right across the word.
-  const contours = React.useMemo(() => glyph.seal
-    .flatMap((d) => d.split(/(?=M)/))
-    .map((d) => ({ d, x: Number(/^M(-?\d+)/.exec(d)?.[1] ?? 0) }))
-    .sort((a, b) => a.x - b.x), [glyph.seal]);
-  const chips = React.useMemo(() => chipPaths(glyph, contours), [glyph, contours]);
-  const handlers = useInkCarve(parts, chips);
+  const brushRef = React.useRef<SVGGElement | null>(null);
+  const sealRef = React.useRef<SVGGElement | null>(null);
 
-  const setTile = React.useCallback((node: HTMLElement | null) => { parts.current.tile = node; }, []);
-  const body = (
+  // The seal lands exactly over the brush: same centre, same extent, so the
+  // morph reads as one word changing script rather than two words swapping.
+  React.useLayoutEffect(() => {
+    const brush = brushRef.current?.getBBox();
+    const seal = sealRef.current?.getBBox();
+    if (!brush || !seal || !seal.width || !seal.height || !sealRef.current) return;
+    const scale = Math.min(brush.width / seal.width, brush.height / seal.height);
+    const dx = brush.x + brush.width / 2 - (seal.x + seal.width / 2) * scale;
+    const dy = brush.y + brush.height / 2 - (seal.y + seal.height / 2) * scale;
+    sealRef.current.setAttribute(
+      "transform",
+      `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${scale.toFixed(4)})`,
+    );
+  }, [glyph]);
+
+  return (
     <>
       <svg className="hub-flood" aria-hidden="true" focusable="false">
         <defs>
@@ -59,50 +93,145 @@ function HubTile({ href, title, description, detail, icon, glyph, featured = fal
           </filter>
         </defs>
         <g filter={`url(#${id}-edge)`}>
-          <circle className="hub-flood-wash" r={0} ref={(node) => { parts.current.wash = node; }} />
-          <circle className="hub-flood-ink" r={0} ref={(node) => { parts.current.flood = node; }} />
+          <circle
+            className="hub-flood-wash"
+            r={0}
+            ref={bind("wash")}
+          />
+          <circle
+            className="hub-flood-ink"
+            r={0}
+            ref={bind("flood")}
+          />
         </g>
       </svg>
       <svg className="hub-mark" viewBox={`0 0 ${width} 1000`} aria-hidden="true" focusable="false">
         <defs>
-          <filter id={`${id}-bleed`} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
-            <feMorphology in="SourceGraphic" operator="dilate" radius={0} result="swell" ref={(node) => { parts.current.dilate = node; }} />
+          <filter
+            id={`${id}-bleed`}
+            x="-30%"
+            y="-30%"
+            width="160%"
+            height="160%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feMorphology
+              in="SourceGraphic"
+              operator="dilate"
+              radius={0}
+              result="swell"
+              ref={bind("dilate")}
+            />
             <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves={2} seed={3} result="grain" />
-            <feDisplacementMap in="swell" in2="grain" scale={0} xChannelSelector="R" yChannelSelector="B" result="run"
-              ref={(node) => { parts.current.displace = node; }} />
-            <feGaussianBlur in="run" stdDeviation={0} ref={(node) => { parts.current.blur = node; }} />
+            <feDisplacementMap
+              in="swell"
+              in2="grain"
+              scale={0}
+              xChannelSelector="R"
+              yChannelSelector="B"
+              result="run"
+              ref={bind("displace")}
+            />
+            <feGaussianBlur
+              in="run"
+              stdDeviation={0}
+              ref={bind("blur")}
+            />
           </filter>
-          <clipPath id={`${id}-seal`}>{glyph.seal.map((d, index) => <path key={index} d={d} />)}</clipPath>
-          <linearGradient id={`${id}-gleam`} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#fff" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
+          <filter
+            id={`${id}-gather`}
+            x="-80%"
+            y="-80%"
+            width="260%"
+            height="260%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves={2} seed={11} result="drift" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="drift"
+              scale={0}
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="scattered"
+              ref={bind("scatter")}
+            />
+            <feGaussianBlur
+              in="scattered"
+              stdDeviation={0}
+              result="soft"
+              ref={bind("goo")}
+            />
+            <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" />
+          </filter>
         </defs>
-        <g className="hub-brush" filter={`url(#${id}-bleed)`}>
-          {glyph.brush.map((d, index) => <path key={index} d={d} />)}
-        </g>
-        <g className="hub-seal">
-          <g className="hub-seal-fill">{glyph.seal.map((d, index) => <path key={index} d={d} />)}</g>
-          <g className="hub-seal-trace">
-            {contours.map((contour, index) => (
-              <path key={index} d={contour.d} pathLength={1}
-                style={{ "--order": contours.length > 1 ? index / (contours.length - 1) : 0 } as React.CSSProperties} />
-            ))}
-          </g>
-          <g clipPath={`url(#${id}-seal)`}>
-            <rect className="hub-seal-gleam" x={-600} y={-200} width={500} height={1400} fill={`url(#${id}-gleam)`} />
-          </g>
-        </g>
-        <g className="hub-chips">
-          {chips.map((_, index) => (
-            <path key={index} d={chipShape} opacity={0} ref={(node) => { if (node) parts.current.chips[index] = node; }} />
+        <g
+          className="hub-brush"
+          ref={(node) => {
+            brushRef.current = node;
+            bind("brush")(node);
+          }}
+          filter={`url(#${id}-bleed)`}
+        >
+          {glyph.brush.map((d, index) => (
+            <path key={index} d={d} />
           ))}
         </g>
+        <g
+          className="hub-seal"
+          ref={bind("gooGroup")}
+          data-gather={`url(#${id}-gather)`}
+        >
+          <g
+            ref={(node) => {
+              sealRef.current = node;
+              bind("seal")(node);
+            }}
+          >
+            {glyph.seal.map((d, index) => (
+              <path key={index} d={d} />
+            ))}
+          </g>
+        </g>
       </svg>
-      <span className="hub-title"><span className="hub-icon">{icon}</span>{title}<ChevronRight className="hub-chevron" aria-hidden="true" /></span>
+    </>
+  );
+}
+
+/** One door into a section. At rest the mark is written with a brush; hovered
+ * or focused, ink floods the tile from the pointer, the brush bleeds away and
+ * scatters into the ink, which gathers into the same word in its small-seal form. */
+function HubTile({
+  href,
+  title,
+  description,
+  detail,
+  icon,
+  glyph,
+  featured = false,
+  attention = false,
+  className,
+}: HubTileProps) {
+  const { parts, setSurface: setTile, bind } = useInkParts();
+  const handlers = useInkCarve(parts);
+  const words = (
+    <>
+      <span className="hub-title">
+        <span className="hub-icon">{icon}</span>
+        {title}
+        <ChevronRight className="hub-chevron" aria-hidden="true" />
+      </span>
       <span className="hub-description">{description}</span>
       {detail ? <span className="hub-detail">{detail}</span> : null}
+    </>
+  );
+  const body = (
+    <>
+      <InkLayers glyph={glyph} bind={bind} />
+      {words}
+      <span className="hub-ink-copy" aria-hidden="true">
+        {words}
+      </span>
     </>
   );
   const shared = {
@@ -112,37 +241,13 @@ function HubTile({ href, title, description, detail, icon, glyph, featured = fal
     "data-attention": attention ? "" : undefined,
     ...handlers,
   };
-  return featured
-    ? <NightPanel as={Link} {...shared} data-featured="">{body}</NightPanel>
-    : <Link {...shared}>{body}</Link>;
-}
-
-/** Stone chips thrown off where the carve is cutting; deterministic per mark.
- * A contour starts cutting at carve progress `order * 0.6` (see ui.css), and
- * the carve spans 380–1180ms of the 1700ms timeline (see ink-carve.ts). */
-function chipPaths(glyph: HubGlyph, contours: readonly { d: string }[]) {
-  let state = [...glyph.text].reduce((hash, character) => Math.imul(hash ^ character.codePointAt(0)!, 16777619), 2166136261) >>> 0;
-  const random = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-  const starts = contours.flatMap((contour, index) => {
-    const match = /^M(-?\d+) (-?\d+)/.exec(contour.d);
-    return match ? [{ x: Number(match[1]), y: Number(match[2]), order: contours.length > 1 ? index / (contours.length - 1) : 0 }] : [];
-  });
-  if (!starts.length) return [];
-  return Array.from({ length: 26 }, () => {
-    const { x, y, order } = starts[Math.floor(random() * starts.length)];
-    const angle = -Math.PI / 2 + (random() - 0.5) * Math.PI * 1.4;
-    const speed = 260 + random() * 520;
-    return {
-      x, y,
-      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-      spin: (random() - 0.5) * 720,
-      size: 1.6 + random() * 2.6,
-      start: (380 + order * 0.6 * 800 + 60 + random() * 80) / 1700,
-    };
-  });
+  return featured ? (
+    <NightPanel as={Link} {...shared} data-featured="">
+      {body}
+    </NightPanel>
+  ) : (
+    <Link {...shared}>{body}</Link>
+  );
 }
 
 export { HubTile };

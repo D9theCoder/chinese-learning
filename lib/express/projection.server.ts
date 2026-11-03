@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { findRecord, object, text, normalizePinyin } from "@/lib/corpus/content";
+import { findRecord, object, records, text, normalizePinyin } from "@/lib/corpus/content";
 import { getLessonTranslations } from "@/lib/learning/translations";
 import { sourceLink } from "./source-link";
 import { categoryLabels, grammarCategories, type BrowsePage, type ExpressOverview, type LearningEntry, type Locator, type Topic } from "./types";
@@ -32,7 +32,10 @@ export function createExpressService(source: ExpressSource) {
     const key = `${locator.bookId}:${locator.lessonId}`;
     let pending = lessons.get(key);
     if (!pending) {
-      pending = source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber));
+      pending = source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber)).catch((error: unknown) => {
+        lessons.delete(key);
+        throw error;
+      });
       lessons.set(key, pending);
     }
     const lesson = await pending;
@@ -101,10 +104,19 @@ export function createExpressService(source: ExpressSource) {
     let entries = await Promise.all(locators.map(project));
     if (options.query) {
       const q = options.query.toLocaleLowerCase();
-      entries = entries.filter(({ record, english }) => {
-        const fields = { hanzi: text(record.hanzi) ?? text(record.topic_zh) ?? "", pinyin: text(record.pinyin) ?? "", english: english.text ?? "" };
-        return Object.entries(fields).some(([key, value]) => (options.language === "all" || options.language === key) &&
-          (value.toLocaleLowerCase().includes(q) || (key === "pinyin" && normalizePinyin(value).includes(normalizePinyin(q)))));
+      entries = entries.filter(({ record, english, aids }) => {
+        const examples = records(record.examples);
+        // Some grammar headings store printed pinyin in topic_en.
+        const title = text(record.topic_en);
+        const pinyinTitle = title && /[\u0300\u0301\u0304\u030c]/u.test(title.normalize("NFD"));
+        const fields = {
+          hanzi: [record.hanzi, record.topic_zh, record.explanation_zh, ...examples.map((example) => example.hanzi)],
+          pinyin: [record.pinyin, pinyinTitle ? title : undefined, ...examples.map((example) => example.pinyin)],
+          english: [english.text, pinyinTitle ? undefined : title, ...examples.map((example) => text(example.translation) ?? aids[String(example.hanzi)])],
+        };
+        return Object.entries(fields).some(([key, values]) => (options.language === "all" || options.language === key) &&
+          values.some((value) => typeof value === "string" && (value.toLocaleLowerCase().includes(q) ||
+            (key === "pinyin" && normalizePinyin(value).includes(normalizePinyin(q))))));
       });
     }
     const binding = createHash("sha256").update(JSON.stringify([scope, options.book, options.lesson, options.category, options.query, options.language, catalog.express_revision])).digest("hex");

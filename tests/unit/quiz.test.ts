@@ -63,6 +63,22 @@ describe("quiz decks", () => {
       }
     }
   });
+  it("keeps derived meaning options distinct across different quiz seeds", () => {
+    const vocabulary = [
+      ["一", "yī", "one"], ["二", "èr", "two"], ["两", "liǎng", "two"],
+      ["三", "sān", "three"], ["四", "sì", "four"],
+    ].map(([hanzi, pinyin, meaning], index): QuizVocabulary => ({
+      id: `word-${index}`, hanzi, pinyin, definitions: { en: meaning },
+      part_of_speech: ["num."], group: "main", lesson_number: 1,
+    }));
+    for (let index = 0; index < 12; index++) {
+      const deck = buildDeck(config({ chapters: [1], length: 10, seed: `audit${index}` }), { banks: [], sentences: [], vocabulary });
+      for (const question of [...deck.questions, ...deck.reserve]) {
+        if (question.kind !== "choice") continue;
+        expect(new Set(question.choices).size, question.id).toBe(question.choices.length);
+      }
+    }
+  });
   it("puts source English and printed pinyin on fill-in sentences that come from the textbook", () => {
     const sentences = new Map(corpus.sentences.map((entry) => [entry.id, entry]));
     const item = source.banks.flatMap((bank) => bank.fill_blank).find((entry) => entry.source_sentence_id && sentences.get(entry.source_sentence_id)?.pinyin);
@@ -152,5 +168,11 @@ describe("quiz game rules", () => {
     expect(isResumable(state, "/quiz/play?b", deck)).toBe(false);
     expect(isResumable({ ...state, order: ["missing", ...state.order.slice(1)] }, "/quiz/play?a", deck)).toBe(false);
     expect(isResumable({ ...state, phase: "finished" }, "/quiz/play?a", deck)).toBe(false);
+  });
+  it("preserves the final missed answer across reload before Continue", () => {
+    const state = play(createGame("/quiz/play", deck, 1), wrong);
+    expect(state).toMatchObject({ phase: "feedback", lives: 0 });
+    expect(isResumable(state, "/quiz/play", deck)).toBe(true);
+    expect(play(state, next).phase).toBe("finished");
   });
 });

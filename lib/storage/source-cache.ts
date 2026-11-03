@@ -71,10 +71,12 @@ export async function cachedSource(url: string, options: { refresh?: boolean } =
   let cached: CachedSource | undefined;
   let diskGeneration = 0;
   try {
-    [cached, diskGeneration] = await Promise.all([
-      sourceCache.responses.get(key),
-      sourceCache.metadata.get("generation").then((value) => value?.generation ?? 0),
-    ]);
+    [cached, diskGeneration] = await sourceCache.transaction("r", sourceCache.responses, sourceCache.metadata, () =>
+      Promise.all([
+        sourceCache.responses.get(key),
+        sourceCache.metadata.get("generation").then((value) => value?.generation ?? 0),
+      ]),
+    );
   } catch { /* Storage denial must not prevent online study. */ }
   if (cached && Date.now() - cached.savedAt > RETAIN_MS) {
     cached = undefined;
@@ -92,7 +94,15 @@ export async function cachedSource(url: string, options: { refresh?: boolean } =
       let response: Response;
       try { response = await fetch(key, { cache: "no-store" }); }
       catch (error) {
-        if (cached && !options.refresh && startedGeneration === generation) return responseFrom(cached);
+        if (cached && !options.refresh && startedGeneration === generation && Date.now() - cached.savedAt <= RETAIN_MS) {
+          // A clear or revision invalidation in another tab also revokes this
+          // request's in-memory fallback. Re-read the row before serving it.
+          const fallback = await sourceCache.transaction("r", sourceCache.responses, sourceCache.metadata, async () => {
+            if (((await sourceCache.metadata.get("generation"))?.generation ?? 0) !== diskGeneration) return undefined;
+            return sourceCache.responses.get(key);
+          }).catch(() => undefined);
+          if (fallback && Date.now() - fallback.savedAt <= RETAIN_MS) return responseFrom(fallback);
+        }
         throw error;
       }
       if (response.redirected || response.status === 401 || response.status === 403) {

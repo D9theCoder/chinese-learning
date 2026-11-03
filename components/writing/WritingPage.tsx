@@ -1,13 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import {
-  object,
-  records,
-  text,
-  characters,
-  type SourceObject,
-} from "@/lib/corpus/content";
+import { object, records, text, characters, type SourceObject } from "@/lib/corpus/content";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPicker } from "./CharacterPicker";
@@ -19,11 +13,21 @@ import { readReturnPath, returnLabel } from "@/lib/navigation/return-context";
 import { useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
-import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import {
+  DevicePronunciationProvider,
+  PronunciationNotice,
+  SoundButton,
+} from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
 import { StrokePractice } from "./StrokePracticeLazy";
+import { cn } from "@/lib/utils";
+
+const practiceNavClass = "grid [grid-template-columns:44px_minmax(0,_1fr)_44px] gap-2 items-end mb-3.5";
+
+const writingSummaryClass =
+  "flex items-center flex-wrap gap-2 justify-between mt-0 mb-1.5 mx-0 gap-x-1.5 gap-y-0";
 type Selection = CharacterChoice;
 function subscribeToLocation(notify: () => void) {
   window.addEventListener("popstate", notify);
@@ -53,15 +57,31 @@ function WritingPractice() {
   const router = useRouter();
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
-  const writing = useWritingProgress([...choices.map((choice) => choice.character), ...(selected ? [selected.character] : [])]);
-  const study = useStudyMarks([...choices.map((choice) => `character:${choice.character}`), ...(selected ? [`character:${selected.character}`] : [])]);
+  const writing = useWritingProgress([
+    ...choices.map((choice) => choice.character),
+    ...(selected ? [selected.character] : []),
+  ]);
+  const study = useStudyMarks([
+    ...choices.map((choice) => `character:${choice.character}`),
+    ...(selected ? [`character:${selected.character}`] : []),
+  ]);
   // The server snapshot also governs the first hydration render.
   const returnTo = useSyncExternalStore(subscribeToLocation, currentReturnPath, () => null);
-  const [message, setMessage] = useState(
-    "Loading characters from your source vocabulary…",
-  );
+  const [message, setMessage] = useState("Loading characters from your source vocabulary…");
   const [tone, setTone] = useState<"info" | "warning" | "error">("info");
-  const destinationError = useStudyDestination(selected ? { id: "writing", href: writingHref(selected.character, { sourceId: selected.sourceItemId, returnTo: returnTo ?? undefined }), label: "Character writing practice", itemId: `character:${selected.character}` } : null);
+  const destinationError = useStudyDestination(
+    selected
+      ? {
+          id: "writing",
+          href: writingHref(selected.character, {
+            sourceId: selected.sourceItemId,
+            returnTo: returnTo ?? undefined,
+          }),
+          label: "Character writing practice",
+          itemId: `character:${selected.character}`,
+        }
+      : null,
+  );
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
@@ -104,16 +124,14 @@ function WritingPractice() {
             sourceItemId: ownsCharacter ? (source ?? undefined) : undefined,
             revision: directRevision,
             sourceWord: ownsCharacter ? text(sourceRecord?.hanzi) : undefined,
-            printedPinyin: ownsCharacter
-              ? text(sourceRecord?.pinyin)
-              : undefined,
+            printedPinyin: ownsCharacter ? text(sourceRecord?.pinyin) : undefined,
           });
         if (ownsCharacter && sourceRecord) {
           const word = text(sourceRecord.hanzi);
           const ordered = word
             ? characters(word)
-            : records(object(sourceRecord.content).practice_characters).flatMap(
-                (entry) => characters(text(entry.character) ?? ""),
+            : records(object(sourceRecord.content).practice_characters).flatMap((entry) =>
+                characters(text(entry.character) ?? ""),
               );
           for (const character of ordered)
             contextual.push({
@@ -146,7 +164,15 @@ function WritingPractice() {
         if (!character) continue;
         const sources = records(record.sources).flatMap((source): CharacterSource[] =>
           text(source.id) && text(source.hanzi) && typeof source.lesson_number === "number"
-            ? [{ id: String(source.id), hanzi: String(source.hanzi), pinyin: text(source.pinyin), english: text(source.english), lesson_number: source.lesson_number }]
+            ? [
+                {
+                  id: String(source.id),
+                  hanzi: String(source.hanzi),
+                  pinyin: text(source.pinyin),
+                  english: text(source.english),
+                  lesson_number: source.lesson_number,
+                },
+              ]
             : [],
         );
         if (seen.has(character)) {
@@ -168,9 +194,7 @@ function WritingPractice() {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
         setTone("warning");
-        setMessage(
-          eligible.length ? "" : "No source characters are available.",
-        );
+        setMessage(eligible.length ? "" : "No source characters are available.");
       }
     })().catch(() => {
       if (active) {
@@ -183,90 +207,145 @@ function WritingPractice() {
       abort.abort();
     };
   }, []);
-  const index = choices.findIndex(
-    (choice) => choice.character === selected?.character,
-  );
+  const index = choices.findIndex((choice) => choice.character === selected?.character);
   function choose(choice: Selection) {
     setSelected(choice);
-    const href = writingHref(choice.character, { sourceId: choice.sourceItemId, returnTo: returnTo ?? undefined });
+    const href = writingHref(choice.character, {
+      sourceId: choice.sourceItemId,
+      returnTo: returnTo ?? undefined,
+    });
     ownQuery = new URL(href, window.location.origin).searchParams.toString();
     window.history.replaceState(null, "", href);
   }
   return (
-    <DevicePronunciationProvider scope={`writing:${selected?.character ?? ""}:${selected?.sourceItemId ?? ""}`}>
-    <div className="practice-region writing-page">
-      <div className="page-intro">
-        {returnTo ? <Button asChild variant="link"><a href={returnTo} onClick={(event) => {
-          event.preventDefault();
-          const referrer = document.referrer ? new URL(document.referrer) : null;
-          if (referrer?.origin === window.location.origin && `${referrer.pathname}${referrer.search}${referrer.hash}` === returnTo && window.history.length > 1) router.back();
-          else router.replace(returnTo);
-        }}><Icon name="back" />{returnLabel(returnTo)}</a></Button> : null}
-        <h1>Writing practice</h1>
-      </div>
-      <PracticeGoal />
-      {selected && <div className="writing-summary" aria-live="polite">
-        <div className="pronunciation-heading">
-          <span className="zh" lang="zh-Hans">{selected.character}</span>
-          <SoundButton id={`writing-character:${selected.character}`} hanzi={selected.character} />
-          {selected.sourceWord ? (
-            <>
-            <p className="small muted writing-source">
-              <span lang="zh-Hans">{selected.sourceWord}</span>
-              {selected.printedPinyin ? (
-                <span className="pinyin"> · <PinyinText>{selected.printedPinyin}</PinyinText></span>
-              ) : null}
-            </p>
-            <SoundButton id={`writing-word:${selected.sourceItemId ?? selected.sourceWord}`} hanzi={selected.sourceWord} />
-            </>
+    <DevicePronunciationProvider
+      scope={`writing:${selected?.character ?? ""}:${selected?.sourceItemId ?? ""}`}
+    >
+      <div className="max-w-145 writing-page">
+        <div className="mb-7.5 page-intro">
+          {returnTo ? (
+            <Button asChild variant="link">
+              <a
+                href={returnTo}
+                onClick={(event) => {
+                  event.preventDefault();
+                  const referrer = document.referrer ? new URL(document.referrer) : null;
+                  if (
+                    referrer?.origin === window.location.origin &&
+                    `${referrer.pathname}${referrer.search}${referrer.hash}` === returnTo &&
+                    window.history.length > 1
+                  )
+                    router.back();
+                  else router.replace(returnTo);
+                }}
+              >
+                <Icon name="back" />
+                {returnLabel(returnTo)}
+              </a>
+            </Button>
           ) : null}
+          <h1>Writing practice</h1>
         </div>
-        <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
-        <StudyActions compact id={`character:${selected.character}`} label={selected.character} mark={study.marks[`character:${selected.character}`]} unavailable={study.isLoading || Boolean(study.error)} />
-      </div>}
-      {choices.length ? (
-        <div className="practice-nav">
-          <Button
-            variant="secondary"
-            size="icon"
-            aria-label="Previous character"
-            disabled={index <= 0}
-            onClick={() => choose(choices[index - 1])}
-          >
-            <Icon name="previous" />
+        <PracticeGoal />
+        {selected && (
+          <div className={cn(writingSummaryClass, "writing-summary")} aria-live="polite">
+            <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
+              <span className="zh" lang="zh-Hans">
+                {selected.character}
+              </span>
+              <SoundButton id={`writing-character:${selected.character}`} hanzi={selected.character} />
+              {selected.sourceWord ? (
+                <>
+                  <p className="small muted m-0">
+                    <span lang="zh-Hans">{selected.sourceWord}</span>
+                    {selected.printedPinyin ? (
+                      <span className="pinyin">
+                        {" "}
+                        · <PinyinText>{selected.printedPinyin}</PinyinText>
+                      </span>
+                    ) : null}
+                  </p>
+                  <SoundButton
+                    id={`writing-word:${selected.sourceItemId ?? selected.sourceWord}`}
+                    hanzi={selected.sourceWord}
+                  />
+                </>
+              ) : null}
+            </div>
+            <WritingBadge status={writing.progress[selected.character] ?? "neutral"} />
+            <StudyActions
+              compact
+              id={`character:${selected.character}`}
+              label={selected.character}
+              mark={study.marks[`character:${selected.character}`]}
+              unavailable={study.isLoading || Boolean(study.error)}
+            />
+          </div>
+        )}
+        {choices.length ? (
+          <div className={cn(practiceNavClass, "practice-nav")}>
+            <Button
+              variant="secondary"
+              size="icon"
+              aria-label="Previous character"
+              disabled={index <= 0}
+              onClick={() => choose(choices[index - 1])}
+            >
+              <Icon name="previous" />
+            </Button>
+            <CharacterPicker
+              choices={choices}
+              selected={selected}
+              onChoose={choose}
+              progress={writing.progress}
+              marks={study.marks}
+              marksLoading={study.isLoading}
+              marksError={Boolean(study.error)}
+            />
+            <Button
+              variant="secondary"
+              size="icon"
+              aria-label="Next character"
+              disabled={index < 0 || index >= choices.length - 1}
+              onClick={() => choose(choices[index + 1])}
+            >
+              <Icon name="next" />
+            </Button>
+          </div>
+        ) : null}
+        <PronunciationNotice />
+        {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
+        {writing.error || study.error ? (
+          <Alert variant="error">
+            {writing.error ?? study.error}
+            <Button
+              variant="secondary"
+              onClick={() => {
+                writing.retry();
+                study.retry();
+              }}
+            >
+              Retry reading progress
+            </Button>
+          </Alert>
+        ) : null}
+        {message ? (
+          <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
+            {message}
+          </Alert>
+        ) : null}
+        {selected ? (
+          <StrokePractice
+            character={selected.character}
+            sourceItemId={selected.sourceItemId}
+            revision={selected.revision}
+          />
+        ) : (
+          <Button asChild>
+            <Link href="/lessons">Choose a lesson</Link>
           </Button>
-          <CharacterPicker choices={choices} selected={selected} onChoose={choose} progress={writing.progress} marks={study.marks} marksLoading={study.isLoading} marksError={Boolean(study.error)} />
-          <Button
-            variant="secondary"
-            size="icon"
-            aria-label="Next character"
-            disabled={index < 0 || index >= choices.length - 1}
-            onClick={() => choose(choices[index + 1])}
-          >
-            <Icon name="next" />
-          </Button>
-        </div>
-      ) : null}
-      <PronunciationNotice />
-      {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
-      {writing.error || study.error ? <Alert variant="error">{writing.error ?? study.error}<Button variant="secondary" onClick={() => { writing.retry(); study.retry(); }}>Retry reading progress</Button></Alert> : null}
-      {message ? (
-        <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
-          {message}
-        </Alert>
-      ) : null}
-      {selected ? (
-        <StrokePractice
-          character={selected.character}
-          sourceItemId={selected.sourceItemId}
-          revision={selected.revision}
-        />
-      ) : (
-        <Button asChild>
-          <Link href="/lessons">Choose a lesson</Link>
-        </Button>
-      )}
-    </div>
+        )}
+      </div>
     </DevicePronunciationProvider>
   );
 }

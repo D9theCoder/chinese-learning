@@ -1,7 +1,11 @@
-/* Entry point. Order matters: base first, then shared primitives, then
+/* Feature CSS shrinks as components move to utilities. It stays unlayered
+   so overrides of the shared primitives keep precedence; bare-element resets
+   in base.css sit in the `components` layer so utilities beat them.
+   Entry point. Order matters: base first, then shared primitives, then
    feature areas, which may place primitives but never restyle them. */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/ui.css";
 @import "./styles/lessons.css";
@@ -11,6 +15,7 @@
 @import "./styles/express.css";
 @import "./styles/notice.css";
 @import "./styles/theme.css";
+@import "../components/quiz/quiz.css";
 
 /* Registry `dark:` utilities follow the app theme, not only the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

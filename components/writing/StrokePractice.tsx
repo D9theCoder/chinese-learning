@@ -9,15 +9,21 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
 import { Confetti } from "./Confetti";
+import { cn } from "@/lib/utils";
 
-type FeedbackKind =
-  | "neutral"
-  | "correct"
-  | "retry"
-  | "complete-clean"
-  | "complete-retry"
-  | "saved"
-  | "error";
+const practiceFeedbackClass =
+  "min-h-[3.2em] mt-0 mb-1 mx-0 text-center font-[550] flex items-center justify-center gap-1.5 [transition:color_var(--motion-feedback)_var(--motion-ease-out)] data-[feedback=correct]:text-success-text data-[feedback=complete-clean]:text-success-text data-[feedback=retry]:text-warning-text data-[feedback=complete-retry]:text-warning-text data-[feedback=saved]:text-info-text data-[feedback=neutral]:text-muted-foreground";
+
+const strokePipsClass =
+  "flex items-center justify-center flex-wrap gap-y-1.5 gap-x-3.5 min-h-5.5 mt-0.5 mb-1.5 mx-0";
+
+const strokeStreakClass =
+  "inline-flex items-center gap-1 text-(length:--type-label) font-[650] text-cinnabar [animation:streak-in_360ms_cubic-bezier(0.34,_1.56,_0.64,_1)]";
+
+const writingCanvasClass =
+  "w-full max-w-[min(360px,_calc(100dvh_-_180px))] [aspect-ratio:1] mt-4 mb-3 mx-auto [scroll-margin-top:12px] border border-writing-border bg-card relative [touch-action:none] rounded-[3px] [&:before]:[content:''] [&:before]:absolute [&:before]:pointer-events-none [&:before]:bg-writing-guide [&:after]:[content:''] [&:after]:absolute [&:after]:pointer-events-none [&:after]:bg-writing-guide [&:before]:h-px [&:before]:w-full [&:before]:top-[50%] [&:after]:w-px [&:after]:h-full [&:after]:left-[50%]";
+
+type FeedbackKind = "neutral" | "correct" | "retry" | "complete-clean" | "complete-retry" | "saved" | "error";
 
 const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof Check>> = {
   correct: Check,
@@ -92,13 +98,9 @@ export default function StrokePractice({
     const abort = new AbortController();
     let instance: HanziWriter | null = null;
     let resize: ResizeObserver | undefined;
-    void Promise.all([
-      import("hanzi-writer"),
-      loadStrokeData(character, abort.signal),
-    ])
+    void Promise.all([import("hanzi-writer"), loadStrokeData(character, abort.signal)])
       .then(([module, loaded]) => {
-        if (abort.signal.aborted || activeGeneration !== generation.current)
-          return;
+        if (abort.signal.aborted || activeGeneration !== generation.current) return;
         // The previous character stays on the canvas until this one is ready,
         // so switching characters never flashes an empty surface.
         node.replaceChildren();
@@ -122,11 +124,7 @@ export default function StrokePractice({
           highlightColor: colors.getPropertyValue("--writing-highlight").trim(),
           highlightOnComplete: false,
           showHintAfterMisses: false,
-          strokeFadeDuration: window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-          ).matches
-            ? 0
-            : 200,
+          strokeFadeDuration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200,
           rendererOverride: {
             createRenderTarget: createManagedTarget(abort.signal, () => resumeQuiz.current?.()),
           },
@@ -136,7 +134,9 @@ export default function StrokePractice({
               setReady(true);
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
-                blind ? "Write from the source-word cue, or reveal the character when needed." : `${loaded.data.strokes.length} strokes.`,
+                blind
+                  ? "Write from the source-word cue, or reveal the character when needed."
+                  : `${loaded.data.strokes.length} strokes.`,
               );
             }
           },
@@ -159,9 +159,7 @@ export default function StrokePractice({
           setReady(false);
           setLoadFailed(true);
           setFeedback(
-            !blind && error instanceof Error
-              ? error.message
-              : "Stroke data could not be loaded.",
+            !blind && error instanceof Error ? error.message : "Stroke data could not be loaded.",
             true,
             "error",
           );
@@ -231,27 +229,16 @@ export default function StrokePractice({
         showHintAfterMisses: false,
         highlightOnComplete: false,
         onCorrectStroke: (stroke) => {
-          if (
-            generation.current !== activeGeneration ||
-            session.current !== attempt
-          )
-            return;
+          if (generation.current !== activeGeneration || session.current !== attempt) return;
           attempt.correct(stroke.strokeNum, mistakesBeforeResume + stroke.totalMistakes);
           const clean = !strokeMistaken;
           strokeMistaken = false;
           setPips((current) => [...current.slice(0, stroke.strokeNum), clean ? "clean" : "retry"]);
           setCleanRun((run) => (clean ? run + 1 : 0));
-          setFeedback(
-            `${attempt.completedStrokes} of ${data.total} strokes complete.`,
-            false,
-            "correct",
-          );
+          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, false, "correct");
         },
         onMistake: (stroke) => {
-          if (
-            generation.current === activeGeneration &&
-            session.current === attempt
-          ) {
+          if (generation.current === activeGeneration && session.current === attempt) {
             const mistakes = mistakesBeforeResume + stroke.totalMistakes;
             attempt.mistake(mistakes);
             strokeMistaken = true;
@@ -264,11 +251,7 @@ export default function StrokePractice({
           }
         },
         onComplete: (summary) => {
-          if (
-            generation.current !== activeGeneration ||
-            session.current !== attempt
-          )
-            return;
+          if (generation.current !== activeGeneration || session.current !== attempt) return;
           resumeQuiz.current = null;
           attempt.mistake(mistakesBeforeResume + summary.totalMistakes);
           const record = attempt.finish(true);
@@ -298,38 +281,45 @@ export default function StrokePractice({
     };
     resumeQuiz.current = () => {
       startQuiz();
-      setFeedback(`Stroke interrupted. Continue with stroke ${attempt.completedStrokes + 1} of ${data.total}; no mistake added.`);
+      setFeedback(
+        `Stroke interrupted. Continue with stroke ${attempt.completedStrokes + 1} of ${data.total}; no mistake added.`,
+      );
     };
     startQuiz();
   }
   const Icon = FEEDBACK_ICONS[feedbackKind];
-  const icon = Icon ? (
-    <Icon aria-hidden="true" focusable="false" className="practice-feedback-icon" />
-  ) : null;
+  const icon = Icon ? <Icon aria-hidden="true" focusable="false" className="practice-feedback-icon" /> : null;
   return (
     <>
-      <Button className="button-block" disabled={!ready} onClick={practice}>
+      <Button className="w-full button-block" disabled={!ready} onClick={practice}>
         {started ? "Restart practice" : "Practice writing"}
       </Button>
       <div
         ref={frame}
-        className="writing-canvas"
+        className={cn(writingCanvasClass, "writing-canvas")}
         role="group"
-        aria-label={blind && !answerVisible ? "Writing surface for recall" : `Writing surface for ${character}`}
+        aria-label={
+          blind && !answerVisible ? "Writing surface for recall" : `Writing surface for ${character}`
+        }
         aria-describedby="writing-feedback"
       >
-        <div className="writer-target" ref={target} />
-        {burst ? <Confetti key={burst.id} count={burst.clean ? 44 : 16} onDone={() => setBurst(null)} /> : null}
+        <div className="absolute inset-0 z-[1] writer-target" ref={target} />
+        {burst ? (
+          <Confetti key={burst.id} count={burst.clean ? 44 : 16} onDone={() => setBurst(null)} />
+        ) : null}
       </div>
       {started && strokeTotal ? (
-        <div className="stroke-pips" aria-hidden="true">
+        <div className={cn(strokePipsClass, "stroke-pips")} aria-hidden="true">
           <ol>
             {Array.from({ length: strokeTotal }, (_, index) => (
               <li key={index} data-state={pips[index] ?? "pending"} />
             ))}
           </ol>
           {cleanRun >= 3 ? (
-            <span className="stroke-streak" key={cleanRun}><Flame />{cleanRun} clean</span>
+            <span className={cn(strokeStreakClass, "stroke-streak")} key={cleanRun}>
+              <Flame />
+              {cleanRun} clean
+            </span>
           ) : null}
         </div>
       ) : null}
@@ -337,7 +327,7 @@ export default function StrokePractice({
         <Alert
           id="writing-feedback"
           variant="error"
-          className="practice-feedback"
+          className={cn(practiceFeedbackClass, "practice-feedback")}
           data-feedback={feedbackKind}
           role="alert"
         >
@@ -347,14 +337,14 @@ export default function StrokePractice({
         <p
           id="writing-feedback"
           role="status"
-          className="practice-feedback"
+          className={cn(practiceFeedbackClass, "practice-feedback")}
           data-feedback={feedbackKind}
         >
           {icon}
           {feedback}
         </p>
       )}
-      <div className="practice-controls">
+      <div className="grid [grid-template-columns:1fr_1fr] gap-2.5 mb-3.5 practice-controls">
         <Button
           variant="secondary"
           disabled={!ready || (blind && !answerVisible)}
@@ -397,7 +387,12 @@ export default function StrokePractice({
           </Button>
         ) : null}
         {allowEnrollment && sourceItemId && revision ? (
-          <Button variant="secondary" aria-label="Add to writing review" title="Add to writing review" onClick={() => void enroll()}>
+          <Button
+            variant="secondary"
+            aria-label="Add to writing review"
+            title="Add to writing review"
+            onClick={() => void enroll()}
+          >
             Review
           </Button>
         ) : null}

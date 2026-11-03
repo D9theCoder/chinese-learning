@@ -593,7 +593,7 @@ test("desktop and phone capture in one inspection batch", async ({
     await tablet.setViewportSize({ width, height: 1024 });
     await tablet.goto(`${baseURL}/`);
     await expect(tablet.getByRole("heading", { name: "Your study space" })).toBeVisible();
-    await expect(tablet.locator(".lesson-row")).toHaveCount(3);
+    await expect(tablet.locator("[data-lesson-row]")).toHaveCount(3);
     expect(
       await tablet.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -689,7 +689,7 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(page.getByRole("button", { name: "Learning", exact: true })).toHaveAttribute("aria-pressed", "true");
   const exerciseSection = page.locator("#dc2-ec1-l15-s10");
   await expect(exerciseSection).toBeVisible();
-  const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content .learning-translation");
+  const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content [data-learning-translation]");
   await expect(readingEnglish).toContainText("Zhu Yun");
   const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
   await meanings.click();
@@ -700,7 +700,7 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(exerciseSection).toContainText("听读辨调");
   await expect(exerciseSection.getByRole("heading", { name: /^Exercise [1-7]$/ })).toHaveCount(7);
   await expect(exerciseSection.getByRole("heading", { name: "Exercise 1", exact: true })).toBeVisible();
-  await expect(page.locator(".learning-translation")).toHaveCount(0);
+  await expect(page.locator("[data-learning-translation]")).toHaveCount(0);
   const canonical = await (await page.request.get("/api/corpus/lessons/15")).json();
   expect(canonical.data.sections[1].content.lines[0].translation).toBeUndefined();
   await page.getByRole("button", { name: "Learning", exact: true }).click();

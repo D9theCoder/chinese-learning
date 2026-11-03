@@ -436,12 +436,9 @@ export async function createRepository(
               (!wholePinyin || wholePinyin.test(value.pinyin))),
         ),
     );
-    // Vocabulary search groups all matching source occurrences before paging.
-    // Other indexes retain their existing per-kind limit behavior.
-    const results = kind === "vocabulary" ? matches : matches.slice(0, limit);
     // A search result must resolve to its canonical record and section.
     const checked = await Promise.all(
-      results.map(async (prepared) => {
+      matches.map(async (prepared) => {
         const { entry } = prepared;
         const lesson = await getLesson(entry.lesson_number);
         return lesson &&
@@ -455,7 +452,7 @@ export async function createRepository(
     );
     return kind === "vocabulary"
       ? groupVocabularyOccurrences(canonicalMatches, limit)
-      : canonicalMatches.map(({ entry }) => entry);
+      : canonicalMatches.slice(0, limit).map(({ entry }) => entry);
   }
   async function search(
     scope: SearchScope,

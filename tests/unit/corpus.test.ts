@@ -359,6 +359,20 @@ describe("canonical corpus integration", () => {
 });
 
 describe("immutable search snapshots", () => {
+  it("fills grammar and sentence result limits after excluding stale locators", async () => {
+    await withSnapshotFixture(async (root) => {
+      for (const [kind, name] of [["grammar", "grammar"], ["sentences", "sentence"]] as const) {
+        const path = join(root, `generated/${name}-index.json`);
+        const index = JSON.parse(await readFile(path, "utf8"));
+        const valid = index.entries[0];
+        index.entries = [{ ...valid, id: "dc2-ec1-l01-a000" }, valid];
+        await writeFile(path, JSON.stringify(index));
+        const snapshot = await createRepository(root);
+        expect((await snapshot.search(kind, "", undefined, 1)).map((entry) => entry.id)).toEqual([valid.id]);
+      }
+    });
+  });
+
   it("keeps a loaded revision coherent while a new repository sees updated sources", async () => {
     await withSnapshotFixture(async (root) => {
       const first = await createRepository(root, "a".repeat(64));

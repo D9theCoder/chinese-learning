@@ -3,8 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check, Grid2X2, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+
+const lessonMapCheckClass = "absolute w-[11px] h-[11px] [stroke-width:2.5] bottom-[3px] left-[3px]";
+
+const lessonMapFlagClass =
+  "absolute w-[11px] h-[11px] [stroke-width:2.5] top-[3px] right-[3px] text-destructive [fill:var(--danger-background)]";
+
+const lessonMapItemsClass =
+  "list-none p-1 -m-1 grid [grid-template-columns:repeat(5,_44px)] gap-1.5 max-h-[min(244px,_35dvh)] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--background)]";
+
+const lessonMapLegendClass =
+  "grid items-center flex-wrap gap-y-1.5 gap-x-3 [grid-template-columns:1fr_1fr] text-(length:--type-micro) text-muted-foreground";
+
+const lessonMapPopoverClass =
+  "data-[slot=popover-content]:w-69.5 data-[slot=popover-content]:max-w-[calc(100vw_-_32px)] data-[slot=popover-content]:max-h-(--radix-popover-content-available-height) data-[slot=popover-content]:overflow-y-auto data-[slot=popover-content]:p-4 data-[slot=popover-content]:bg-card data-[slot=popover-content]:border data-[slot=popover-content]:border-border data-[slot=popover-content]:rounded-(--radius) data-[slot=popover-content]:[box-shadow:none] min-[1100px]:data-[slot=popover-content]:hidden";
+
+const lessonMapPreviewClass = "min-h-19 mt-3.5 mb-2.5 mx-0 text-(length:--type-label) leading-[1.5]";
+
+const lessonMapToggleClass =
+  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-[50%] data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
 
 export type MinimapSection = {
   id: string;
@@ -60,13 +80,13 @@ export function LessonMinimap({
   function map() {
     return (
       <nav className="lesson-map" aria-label="Section quick navigation" aria-busy={loading}>
-        <div className="lesson-map-heading">
+        <div className="flex items-center flex-wrap gap-2 justify-between mb-3 lesson-map-heading">
           <h2>Sections</h2>
           <span className="small muted">{sections.length}</span>
         </div>
         {flaggedCount || flaggedOnly ? (
           <Button
-            className="lesson-map-filter"
+            className="data-[slot=button]:w-full data-[slot=button]:mb-3"
             type="button"
             size="sm"
             variant={flaggedOnly ? "default" : "secondary"}
@@ -79,11 +99,11 @@ export function LessonMinimap({
           </Button>
         ) : null}
         {visible.length ? (
-          <ul className="lesson-map-items" onMouseLeave={() => setPreviewId(null)}>
+          <ul className={lessonMapItemsClass} onMouseLeave={() => setPreviewId(null)}>
             {visible.map((section) => (
               <li key={section.id}>
                 <a
-                  className={`lesson-map-link${section.flagged ? " study-flagged" : ""}`}
+                  className={`relative grid place-items-center w-11 h-11 border border-border rounded-[6px] bg-card text-muted-foreground no-underline data-[state=perfect]:bg-success data-[state=perfect]:text-success-text hover:border-primary aria-[current]:[outline:2px_solid_var(--primary)] aria-[current]:[outline-offset:-2px] aria-[current]:text-primary focus-visible:[outline:3px_solid_var(--focus)] focus-visible:[outline-offset:1px] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform] lesson-map-link${section.flagged ? " study-flagged" : ""}`}
                   data-state={loading ? "loading" : section.studied ? "perfect" : "neutral"}
                   aria-current={selectedId === section.id ? "location" : undefined}
                   aria-label={`${section.order}. ${section.title} · ${status(section)}`}
@@ -99,29 +119,47 @@ export function LessonMinimap({
                     onNavigate(section.id);
                   }}
                 >
-                  <span className="lesson-map-order">{section.order}</span>
-                  {!loading && section.studied ? <Check className="lesson-map-check" aria-hidden="true" /> : null}
-                  {!loading && section.flagged ? <Bookmark className="lesson-map-flag" aria-hidden="true" /> : null}
+                  <span className="text-(length:--type-label) tabular-nums font-[650]">{section.order}</span>
+                  {!loading && section.studied ? (
+                    <Check className={cn(lessonMapCheckClass, "lesson-map-check")} aria-hidden="true" />
+                  ) : null}
+                  {!loading && section.flagged ? (
+                    <Bookmark className={cn(lessonMapFlagClass, "lesson-map-flag")} aria-hidden="true" />
+                  ) : null}
                 </a>
               </li>
             ))}
           </ul>
         ) : (
-          <Empty className="study-empty" role="status">
+          <StudyEmpty role="status">
             <p>No visible sections are flagged. Show all sections to continue.</p>
-          </Empty>
+          </StudyEmpty>
         )}
         {preview ? (
-          <p className="lesson-map-preview">
-            <span lang={preview.lang}>{preview.order}. {preview.title}</span>
+          <p className={cn(lessonMapPreviewClass, "lesson-map-preview")}>
+            <span lang={preview.lang}>
+              {preview.order}. {preview.title}
+            </span>
             <span className="small muted">{status(preview)}</span>
           </p>
         ) : null}
-        <div className="lesson-map-legend" role="group" aria-label="Section status key">
-          <span><Square aria-hidden="true" /> Current</span>
-          <span><Check aria-hidden="true" /> Studied</span>
-          <span><Bookmark aria-hidden="true" /> Flagged</span>
-          <span><Square aria-hidden="true" /> Unfinished</span>
+        <div
+          className={cn(lessonMapLegendClass, "lesson-map-legend")}
+          role="group"
+          aria-label="Section status key"
+        >
+          <span>
+            <Square aria-hidden="true" /> Current
+          </span>
+          <span>
+            <Check aria-hidden="true" /> Studied
+          </span>
+          <span>
+            <Bookmark aria-hidden="true" /> Flagged
+          </span>
+          <span>
+            <Square aria-hidden="true" /> Unfinished
+          </span>
         </div>
       </nav>
     );
@@ -131,11 +169,16 @@ export function LessonMinimap({
 
   return (
     <>
-      <aside className="lesson-map-desktop" aria-label="Lesson sections">{map()}</aside>
+      <aside
+        className="hidden min-[1100px]:block min-[1100px]:self-stretch lesson-map-desktop"
+        aria-label="Lesson sections"
+      >
+        {map()}
+      </aside>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
-            className="lesson-map-toggle"
+            className={cn(lessonMapToggleClass, "lesson-map-toggle")}
             size="icon"
             aria-label="Open section map"
             title={current ? `Sections · current section ${current.order}` : "Sections"}
@@ -144,16 +187,17 @@ export function LessonMinimap({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="lesson-map-popover"
+          className={lessonMapPopoverClass}
           aria-label="Lesson sections"
           side="top"
           align="end"
           sideOffset={12}
           collisionPadding={16}
           onOpenAutoFocus={(event) => {
-            const active = event.currentTarget instanceof HTMLElement
-              ? event.currentTarget.querySelector<HTMLElement>('[aria-current="location"]')
-              : null;
+            const active =
+              event.currentTarget instanceof HTMLElement
+                ? event.currentTarget.querySelector<HTMLElement>('[aria-current="location"]')
+                : null;
             if (active) {
               event.preventDefault();
               active.focus();
