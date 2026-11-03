@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l09-mc-01",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l09-v031"],
       "kind": "context",
       "prompt": "You want to say goodbye to a friend. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l09-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l09-v004"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 起床 mean?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l09-mc-03",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v009"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 差 mean?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l09-mc-04",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v001", "dc2-ec1-l09-v004"],
       "kind": "context",
       "prompt": "You want to ask a friend what time they get up every day. What do you say?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l09-mc-05",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v019", "dc2-ec1-l09-v002"],
       "kind": "context",
       "prompt": "Someone asks what time it is now. You say it is 1:40. What do you say?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l09-mc-06",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v020"],
       "kind": "response",
       "prompt": "Someone asks if you have anything going on. If you have nothing to do, what is the most natural reply?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l09-mc-07",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l09-v004", "dc2-ec1-l09-v002"],
       "kind": "response",
       "prompt": "Someone asks what time you get up. Which answer is most natural?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l09-mc-08",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v005", "dc2-ec1-l09-v021", "dc2-ec1-l09-v022"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I open the door first'?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l09-mc-09",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v030"],
       "kind": "measure_word",
       "prompt": "Which measure word goes with 电影 (film) in 一___电影?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l09-mc-10",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v021"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 开 mean?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l09-mc-11",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v003", "dc2-ec1-l09-v002"],
       "kind": "grammar",
       "prompt": "Which phrase means 'half past two'?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l09-mc-12",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v030", "dc2-ec1-l09-v012"],
       "kind": "response",
       "prompt": "Someone asks what time the movie starts. Which answer is most natural?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l09-mc-13",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v014", "dc2-ec1-l09-v017"],
       "kind": "context",
       "prompt": "You want to say that you often watch TV in the evening. What do you say?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l09-mc-14",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v007"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does 然后 mean?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l09-mc-15",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l09-v015", "dc2-ec1-l09-v017"],
       "kind": "response",
       "prompt": "Someone asks what you do in the evening. Which answer is most natural?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l09-mc-16",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v012"],
       "kind": "context",
       "prompt": "You want to tell a friend that class starts at eight. What do you say?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l09-mc-17",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v022", "dc2-ec1-l09-v021"],
       "kind": "context",
       "prompt": "A friend asks what time the library opens in the morning. What do you say?",
@@ -192,6 +209,7 @@
     },
     {
       "id": "quiz-l09-mc-18",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l09-v001", "dc2-ec1-l09-v004"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I get up at 6:30 every day'?",
@@ -200,11 +218,324 @@
       "choices": ["我起床每天六点半。", "我六点半起床每天。", "我每天六点半起床。", "每天我起床六点半。"],
       "answer": 2,
       "explanation": "Put 每天 and the time before the verb 起床, so 我每天六点半起床 is the correct order."
+    },
+    {
+      "id": "quiz-l09-mc-19",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v011"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong together. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["上午", "下午", "晚上", "教室"],
+      "answer": 3,
+      "explanation": "上午, 下午 and 晚上 are all parts of the day, while 教室 is a place, the classroom where classes are held."
+    },
+    {
+      "id": "quiz-l09-mc-20",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v022"],
+      "kind": "riddle",
+      "prompt": "I am at the entrance of a room. You open me to go in and close me to shut the room. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["门", "书包", "电影", "早饭"],
+      "answer": 0,
+      "explanation": "门 means door or gate. A door is opened to go in and closed to shut a room, so it is the answer."
+    },
+    {
+      "id": "quiz-l09-mc-21",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v026", "dc2-ec1-l09-v013"],
+      "kind": "response",
+      "prompt": "Someone asks about your plans today. Which reply says you are free in the afternoon?",
+      "prompt_zh": "你今天有什么安排？",
+      "choice_lang": "zh",
+      "choices": ["我是中国人。", "谢谢你！", "我下午有时间。", "你好！"],
+      "answer": 2,
+      "explanation": "我下午有时间 means I have time in the afternoon, which directly answers a question about your plans for today."
+    },
+    {
+      "id": "quiz-l09-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v003"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 半 mean?",
+      "prompt_zh": "我两点半去图书馆。",
+      "choice_lang": "en",
+      "choices": ["evening", "half", "tomorrow", "library"],
+      "answer": 1,
+      "explanation": "半 means half, so 两点半 is half past two, the time the speaker goes to the library."
+    },
+    {
+      "id": "quiz-l09-mc-23",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v010"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 刻 mean?",
+      "prompt_zh": "我们十点一刻下课。",
+      "choice_lang": "en",
+      "choices": ["quarter of an hour", "half an hour", "one hour", "one minute"],
+      "answer": 0,
+      "explanation": "刻 is a quarter of an hour, so 十点一刻 means a quarter past ten, which is 10:15 rather than 10:30."
+    },
+    {
+      "id": "quiz-l09-mc-24",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v037", "dc2-ec1-l09-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 打球 mean?",
+      "prompt_zh": "下午我们常常打球。",
+      "choice_lang": "en",
+      "choices": ["play a ball game", "take a bath", "go shopping", "drink coffee"],
+      "answer": 0,
+      "explanation": "打球 means to play a ball game, so the sentence says we often play ball in the afternoon."
+    },
+    {
+      "id": "quiz-l09-mc-25",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v023", "dc2-ec1-l09-v022"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'Please close the door'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["请关门。", "关门请。", "请门关。", "门关请。"],
+      "answer": 0,
+      "explanation": "请 comes before the verb, and 关门 is the verb phrase for closing a door, so 请关门 is the correct order."
+    },
+    {
+      "id": "quiz-l09-mc-26",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v005", "dc2-ec1-l09-v006"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我先洗澡。", "我洗澡先。", "我每天上网。", "我常常看书。"],
+      "answer": 1,
+      "explanation": "先 is an adverb that must come before the verb, so 我先洗澡 is correct while 我洗澡先 puts it after the verb."
+    },
+    {
+      "id": "quiz-l09-mc-27",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v017"],
+      "kind": "measure_word",
+      "prompt": "Which measure word goes with 电视 (TV) in 一___电视?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["台", "本", "口", "张"],
+      "answer": 0,
+      "explanation": "台 is the measure word for machines and appliances such as a TV, so the correct phrase is 一台电视."
+    },
+    {
+      "id": "quiz-l09-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v036", "dc2-ec1-l09-v001", "dc2-ec1-l09-v002"],
+      "kind": "context",
+      "prompt": "You want to say that you go to sleep at ten o'clock every day. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我每天十点起床。", "我每天十点睡觉。", "我每天十点吃早饭。", "我每天十点打球。"],
+      "answer": 1,
+      "explanation": "睡觉 means to sleep. 每天十点睡觉 says you go to sleep at ten every day, while 起床 means to get up."
+    },
+    {
+      "id": "quiz-l09-mc-29",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v035", "dc2-ec1-l09-v014"],
+      "kind": "response",
+      "prompt": "Someone asks whether you go running. Which reply says yes and that you do it often?",
+      "prompt_zh": "你跑步吗？",
+      "choice_lang": "zh",
+      "choices": ["我常常跑步。", "我是留学生。", "不用谢！", "你好！"],
+      "answer": 0,
+      "explanation": "我常常跑步 answers yes and says you often run. The other replies do not respond to a question about running."
+    },
+    {
+      "id": "quiz-l09-mc-30",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v027", "dc2-ec1-l09-v024", "dc2-ec1-l09-v029", "dc2-ec1-l09-v028"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I'll meet my friend tomorrow morning'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["明天上午我跟朋友见面。", "上午明天我跟朋友见面。", "明天上午我朋友见面。", "明天下午我跟朋友见面。"],
+      "answer": 0,
+      "explanation": "明天上午 is the time phrase, and 我跟朋友见面 means I meet with my friend. The other choices reverse the time, drop 跟, or change the time of day."
+    },
+    {
+      "id": "quiz-l09-mc-31",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v033"],
+      "kind": "odd_one_out",
+      "prompt": "Which word does not fit with the other three?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["游泳", "跑步", "打球", "喝咖啡"],
+      "answer": 3,
+      "explanation": "游泳, 跑步 and 打球 are all sports or exercise, while 喝咖啡 means to drink coffee, so it is the odd one out."
+    },
+    {
+      "id": "quiz-l09-mc-32",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v030", "dc2-ec1-l09-v024"],
+      "kind": "response",
+      "prompt": "Your friend invites you to a movie tomorrow. Which reply accepts and asks when it starts?",
+      "prompt_zh": "我们明天一起去看电影，好吗？",
+      "choice_lang": "zh",
+      "choices": ["好啊。几点开始？", "我是中国人。", "不客气！", "我每天洗澡。"],
+      "answer": 0,
+      "explanation": "好啊 accepts the invitation, and 几点开始 asks what time the movie starts, which is a natural follow-up."
+    },
+    {
+      "id": "quiz-l09-mc-33",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v016", "dc2-ec1-l09-v018"],
+      "kind": "grammar",
+      "prompt": "Which sentence correctly means 'I sometimes go online'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我上网有时候。", "我有时候上网。", "有时候上网我。", "我有时候网上。"],
+      "answer": 1,
+      "explanation": "有时候 is an adverb placed before the verb 上网, so 我有时候上网 is the natural order. The other choices put the words in the wrong order."
+    },
+    {
+      "id": "quiz-l09-mc-34",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v029", "dc2-ec1-l09-v024", "dc2-ec1-l09-v027"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 见面 mean?",
+      "prompt_zh": "我们明天上午见面。",
+      "choice_lang": "en",
+      "choices": ["meet", "say goodbye", "wake up", "take a shower"],
+      "answer": 0,
+      "explanation": "见面 means to meet someone in person, so 明天上午见面 means meeting tomorrow morning, not saying goodbye."
+    },
+    {
+      "id": "quiz-l09-mc-35",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v008"],
+      "kind": "riddle",
+      "prompt": "I am the first meal of the day, eaten after you get up. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["早饭", "晚上", "上网", "教室"],
+      "answer": 0,
+      "explanation": "早饭 means breakfast, the meal eaten in the morning after getting up, so it is the first meal of the day."
+    },
+    {
+      "id": "quiz-l09-mc-36",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v037"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I'd like to invite you to play ball'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我想请你打球。", "我请你想打球。", "我想打球请你。", "你想打球请我。"],
+      "answer": 0,
+      "explanation": "想请你打球 uses 想 before 请, with 你 as the person invited and 打球 as the activity. The other choices swap the roles or the word order."
+    },
+    {
+      "id": "quiz-l09-mc-37",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v018", "dc2-ec1-l09-v014"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 上网 mean?",
+      "prompt_zh": "我常常上网。",
+      "choice_lang": "en",
+      "choices": ["go online", "go shopping", "go to bed", "go to school"],
+      "answer": 0,
+      "explanation": "上网 means to be on the Internet or go online, so 我常常上网 says the speaker often goes online."
+    },
+    {
+      "id": "quiz-l09-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v019", "dc2-ec1-l09-v024", "dc2-ec1-l09-v015", "dc2-ec1-l09-v037"],
+      "kind": "odd_one_out",
+      "prompt": "Which one is not a time word?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["现在", "明天", "晚上", "打球"],
+      "answer": 3,
+      "explanation": "现在, 明天 and 晚上 are all time expressions, while 打球 is an activity, to play ball."
+    },
+    {
+      "id": "quiz-l09-mc-39",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v033"],
+      "kind": "response",
+      "prompt": "Someone offers you a cup of coffee. Which reply accepts politely?",
+      "prompt_zh": "你要喝咖啡吗？",
+      "choice_lang": "zh",
+      "choices": ["好啊，谢谢你！", "我是中国人。", "下午两点半开始。", "再见！"],
+      "answer": 0,
+      "explanation": "好啊，谢谢你 accepts the offer politely. The other replies do not respond to an offer of coffee."
+    },
+    {
+      "id": "quiz-l09-mc-40",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v002"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 点 mean?",
+      "prompt_zh": "我们下午两点上课。",
+      "choice_lang": "en",
+      "choices": ["o'clock", "dot", "a little bit", "small piece"],
+      "answer": 0,
+      "explanation": "点 counts hours as a measure word, so 两点 means two o'clock, the time the class starts in the afternoon."
+    },
+    {
+      "id": "quiz-l09-mc-41",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v028"],
+      "kind": "measure_word",
+      "prompt": "Which measure word goes with 朋友 (friend) in 一___朋友?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["个", "本", "台", "块"],
+      "answer": 0,
+      "explanation": "个 is the general measure word for people such as friends, so the correct phrase is 一个朋友."
+    },
+    {
+      "id": "quiz-l09-mc-42",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l09-v002", "dc2-ec1-l09-v003"],
+      "kind": "response",
+      "prompt": "Someone asks when you go to the library. Which reply gives the time as half past two?",
+      "prompt_zh": "你几点去图书馆？",
+      "choice_lang": "zh",
+      "choices": ["我两点半去。", "我是中国人。", "我每天洗澡。", "我有时候上网。"],
+      "answer": 0,
+      "explanation": "两点半 means half past two, and 我两点半去 answers the question about when you go. The other replies do not give a time."
+    },
+    {
+      "id": "quiz-l09-mc-43",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l09-v015"],
+      "kind": "riddle",
+      "prompt": "I am the time after the sun sets and before bedtime. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["晚上", "上午", "下午", "明天"],
+      "answer": 0,
+      "explanation": "晚上 means evening or night. It is the time after sunset and before bedtime, while 下午 is the afternoon, before sunset."
+    },
+    {
+      "id": "quiz-l09-mc-44",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l09-v034", "dc2-ec1-l09-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 游泳 mean?",
+      "prompt_zh": "我每天游泳。",
+      "choice_lang": "en",
+      "choices": ["swim", "sing", "study", "cook"],
+      "answer": 0,
+      "explanation": "游泳 means to swim, so 我每天游泳 says the speaker swims every day."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l09-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v004",
       "sentence": "我每天六点半___。",
       "answer": "起床",
@@ -214,6 +545,7 @@
     },
     {
       "id": "quiz-l09-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v006",
       "sentence": "起床以后先___。",
       "answer": "洗澡",
@@ -223,6 +555,7 @@
     },
     {
       "id": "quiz-l09-fb-03",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v008",
       "sentence": "然后吃___。",
       "answer": "早饭",
@@ -232,6 +565,7 @@
     },
     {
       "id": "quiz-l09-fb-04",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v027",
       "sentence": "___九点我们见面。",
       "answer": "上午",
@@ -241,6 +575,7 @@
     },
     {
       "id": "quiz-l09-fb-05",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v014",
       "sentence": "下午我___去图书馆。",
       "answer": "常常",
@@ -250,6 +585,7 @@
     },
     {
       "id": "quiz-l09-fb-06",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v015",
       "sentence": "我___看电视。",
       "answer": "晚上",
@@ -259,6 +595,7 @@
     },
     {
       "id": "quiz-l09-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v018",
       "sentence": "我有时候___。",
       "answer": "上网",
@@ -268,6 +605,7 @@
     },
     {
       "id": "quiz-l09-fb-08",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v029",
       "sentence": "明天我们___。",
       "answer": "见面",
@@ -277,6 +615,7 @@
     },
     {
       "id": "quiz-l09-fb-09",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v028",
       "sentence": "我有一个中国___。",
       "answer": "朋友",
@@ -286,6 +625,7 @@
     },
     {
       "id": "quiz-l09-fb-10",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v030",
       "sentence": "我想请你看中国___。",
       "answer": "电影",
@@ -295,6 +635,7 @@
     },
     {
       "id": "quiz-l09-fb-11",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v012",
       "sentence": "电影几点___？",
       "answer": "开始",
@@ -304,6 +645,7 @@
     },
     {
       "id": "quiz-l09-fb-12",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v023",
       "sentence": "晚上八点___门。",
       "answer": "关",
@@ -313,6 +655,7 @@
     },
     {
       "id": "quiz-l09-fb-13",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v022",
       "sentence": "早上八点开___。",
       "answer": "门",
@@ -322,6 +665,7 @@
     },
     {
       "id": "quiz-l09-fb-14",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v003",
       "sentence": "我两点___去图书馆看书。",
       "answer": "半",
@@ -331,6 +675,7 @@
     },
     {
       "id": "quiz-l09-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v031",
       "sentence": "好。___！",
       "answer": "再见",
@@ -340,6 +685,7 @@
     },
     {
       "id": "quiz-l09-fb-16",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l09-v010",
       "sentence": "我差一___八点去教室。",
       "answer": "刻",
@@ -349,6 +695,7 @@
     },
     {
       "id": "quiz-l09-fb-17",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v020",
       "sentence": "你有什么___吗？",
       "answer": "事",
@@ -358,6 +705,7 @@
     },
     {
       "id": "quiz-l09-fb-18",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l09-v026",
       "sentence": "你今天有什么___？",
       "answer": "安排",
@@ -367,6 +715,7 @@
     },
     {
       "id": "quiz-l09-fb-19",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l09-v005",
       "sentence": "我___洗澡，然后吃早饭。",
       "answer": "先",
@@ -376,6 +725,7 @@
     },
     {
       "id": "quiz-l09-fb-20",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l09-v019",
       "sentence": "___几点？",
       "answer": "现在",
@@ -385,11 +735,152 @@
     },
     {
       "id": "quiz-l09-fb-21",
+      "difficulty": 3,
       "vocab_id": "dc2-ec1-l09-v013",
       "sentence": "上午九点我跟中国朋友见面，___我有时间。",
       "answer": "下午",
       "distractors": ["很", "二", "呢"],
       "translation": "I meet a Chinese friend at 9 in the morning, and in the afternoon I have time.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-22",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l09-v034",
+      "sentence": "我每天___。",
+      "answer": "游泳",
+      "distractors": ["很", "二", "呢"],
+      "translation": "I swim every day.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-23",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l09-v036",
+      "sentence": "晚上十点我___。",
+      "answer": "睡觉",
+      "distractors": ["吗", "很", "二"],
+      "translation": "I go to sleep at ten in the evening.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-24",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l09-v035",
+      "sentence": "我每天早上___。",
+      "answer": "跑步",
+      "distractors": ["三", "很", "呢"],
+      "translation": "I go running every morning.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-25",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l09-v007",
+      "sentence": "我吃早饭，___上网。",
+      "answer": "然后",
+      "distractors": ["吗", "很", "二"],
+      "translation": "I eat breakfast, and then I go online.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-26",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v033",
+      "sentence": "下午我们一起___吧。",
+      "answer": "喝咖啡",
+      "distractors": ["教室", "上午", "电视"],
+      "translation": "Let's drink coffee together this afternoon.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v032",
+      "sentence": "我们下午去商店___。",
+      "answer": "买东西",
+      "distractors": ["睡觉", "起床", "打球"],
+      "translation": "This afternoon we go to the shop to go shopping.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v002",
+      "sentence": "现在三___。",
+      "answer": "点",
+      "distractors": ["个", "本", "块"],
+      "translation": "It is three o'clock now.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-29",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v017",
+      "sentence": "我家有一台___。",
+      "answer": "电视",
+      "distractors": ["早饭", "书店", "上网"],
+      "translation": "We have a TV at home.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-30",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v011",
+      "sentence": "我们在___上课。",
+      "answer": "教室",
+      "distractors": ["上午", "门", "饭馆"],
+      "translation": "We have classes in the classroom.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-31",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l09-v002",
+      "sentence": "我晚上十___睡觉。",
+      "answer": "点",
+      "distractors": ["半", "刻", "个"],
+      "translation": "I go to sleep at ten o'clock at night.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-32",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l09-v001",
+      "sentence": "我们___八点上课。",
+      "answer": "每天",
+      "distractors": ["很", "半", "刻"],
+      "translation": "We have class at eight every day.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-33",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l09-v037",
+      "sentence": "我们一起___吧。",
+      "answer": "打球",
+      "distractors": ["教室", "门", "二"],
+      "translation": "Let's play ball together.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-34",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l09-v009",
+      "sentence": "现在___一刻八点。",
+      "answer": "差",
+      "distractors": ["半", "常常", "开"],
+      "translation": "It is now a quarter to eight.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l09-fb-35",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l09-v005",
+      "sentence": "吃早饭以前，我___洗澡。",
+      "answer": "先",
+      "distractors": ["然后", "很", "关"],
+      "translation": "Before breakfast, I take a shower first.",
       "source_sentence_id": null
     }
   ]

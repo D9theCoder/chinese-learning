@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l02-mc-01",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l02-v004", "dc2-ec1-l02-v003"],
       "kind": "context",
       "prompt": "You want to ask a new friend which country they are from. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l02-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l02-v003"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does the word 是 mean?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l02-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l02-v001"],
       "kind": "response",
       "prompt": "Someone greets you this way in the morning. What is the most natural reply?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l02-mc-04",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l02-v004", "dc2-ec1-l02-v017"],
       "kind": "response",
       "prompt": "Someone asks you this question. What is the most natural answer?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l02-mc-05",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l02-v008"],
       "kind": "grammar",
       "prompt": "Which sentence is the correct way to say 'And you?'",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l02-mc-06",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l02-v015"],
       "kind": "context",
       "prompt": "You want to say the number ten in Chinese. Which word do you say?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l02-mc-07",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l02-v006", "dc2-ec1-l02-v017"],
       "kind": "meaning_in_context",
       "prompt": "In this sentence, what does the word 人 mean?",
@@ -79,11 +86,204 @@
       "choices": ["country", "morning", "people, human being", "ten"],
       "answer": 2,
       "explanation": "人 means person or people, so 中国人 means Chinese people or a Chinese person."
+    },
+    {
+      "id": "quiz-l02-mc-08",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l02-v026", "dc2-ec1-l02-v003"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are country names. Which one is not a country?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["法国", "英国", "是", "德国"],
+      "answer": 2,
+      "explanation": "法国, 英国 and 德国 are all country names (France, Britain, Germany); 是 means 'be', so it is a verb."
+    },
+    {
+      "id": "quiz-l02-mc-09",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l02-v028", "dc2-ec1-l02-v007"],
+      "kind": "meaning_in_context",
+      "prompt": "In this sentence, what does 泰国 mean?",
+      "prompt_zh": "我是泰国人。",
+      "choice_lang": "en",
+      "choices": ["Thailand", "Germany", "France", "India"],
+      "answer": 0,
+      "explanation": "泰国 is the name of the country Thailand, so 我是泰国人 means I am Thai."
+    },
+    {
+      "id": "quiz-l02-mc-10",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l02-v015"],
+      "kind": "riddle",
+      "prompt": "I come right after nine when you count. What number am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["十", "八", "五", "二"],
+      "answer": 0,
+      "explanation": "Ten comes right after nine when you count, so the answer is 十."
+    },
+    {
+      "id": "quiz-l02-mc-11",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l02-v001"],
+      "kind": "meaning_in_context",
+      "prompt": "In this greeting, what does 早上 mean?",
+      "prompt_zh": "早上好！",
+      "choice_lang": "en",
+      "choices": ["morning", "evening", "night", "noon"],
+      "answer": 0,
+      "explanation": "早上 means morning, so 早上好 is a greeting used in the morning."
+    },
+    {
+      "id": "quiz-l02-mc-12",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l02-v007", "dc2-ec1-l02-v003", "dc2-ec1-l02-v028"],
+      "kind": "context",
+      "prompt": "A new classmate asks where you are from. You want to say that you are Thai. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是泰国人。", "泰国我是人。", "我泰国是人。", "我是人泰国。"],
+      "answer": 0,
+      "explanation": "我是泰国人。 says I am Thai; the other options scramble the words and are not valid Chinese."
+    },
+    {
+      "id": "quiz-l02-mc-13",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v021", "dc2-ec1-l02-v007"],
+      "kind": "context",
+      "prompt": "At a party, someone asks where you come from. You are British. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是英国人。", "我是人英国。", "英国我是人。", "我英国是人。"],
+      "answer": 0,
+      "explanation": "我是英国人。 means I am British; 英国人 is the word for British people, placed after 是."
+    },
+    {
+      "id": "quiz-l02-mc-14",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v008", "dc2-ec1-l02-v007"],
+      "kind": "response",
+      "prompt": "Someone introduces themselves like this. Which reply asks about you in return?",
+      "prompt_zh": "我是韩国人。",
+      "choice_lang": "zh",
+      "choices": ["你呢？", "早上好！", "三。", "十一？"],
+      "answer": 0,
+      "explanation": "你呢？ means 'And you?', the natural way to ask the other person the same question back."
+    },
+    {
+      "id": "quiz-l02-mc-15",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v009", "dc2-ec1-l02-v003", "dc2-ec1-l02-v019"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'He is German'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["他是德国人。", "德国他是人。", "他德国是人。", "是他德国人。"],
+      "answer": 0,
+      "explanation": "The order is subject 他, then 是, then the nationality 德国人, so 他是德国人 means he is German."
+    },
+    {
+      "id": "quiz-l02-mc-16",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l02-v004", "dc2-ec1-l02-v009"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Which country is he from?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["他是哪国人？", "哪国他是人？", "他哪国是人？", "他是国哪人？"],
+      "answer": 0,
+      "explanation": "他是哪国人？ asks which country he is from, with 哪国 placed before 人 as in 你是哪国人？."
+    },
+    {
+      "id": "quiz-l02-mc-17",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "In 你呢？, what does 呢 add to the question?",
+      "prompt_zh": "你呢？",
+      "choice_lang": "en",
+      "choices": ["It asks 'And you?', turning the same topic back to the listener", "It means 'not' and makes the sentence negative", "It means 'very' and adds emphasis", "It is a number meaning two"],
+      "answer": 0,
+      "explanation": "呢 at the end of a short phrase like 你呢？ asks 'And you?', repeating the topic back to the listener."
+    },
+    {
+      "id": "quiz-l02-mc-18",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l02-v006", "dc2-ec1-l02-v004"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是中国人。", "他是印度人。", "你是哪国人？", "哪国是你人？"],
+      "answer": 3,
+      "explanation": "哪国是你人 is wrong; the question phrase 哪国 must sit right before 人, as in 你是哪国人？."
+    },
+    {
+      "id": "quiz-l02-mc-19",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v013"],
+      "kind": "riddle",
+      "prompt": "I sit between two and four when you count. What number am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["三", "十", "五", "八"],
+      "answer": 0,
+      "explanation": "Three sits between two and four in the count, so the answer is 三."
+    },
+    {
+      "id": "quiz-l02-mc-20",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l02-v019", "dc2-ec1-l02-v016"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are people. Which one is a country, not a person?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["德国人", "法国人", "中国", "意大利人"],
+      "answer": 2,
+      "explanation": "德国人, 法国人 and 意大利人 are people (German, French, Italian); 中国 is the name of a country, China."
+    },
+    {
+      "id": "quiz-l02-mc-21",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l02-v021", "dc2-ec1-l02-v004"],
+      "kind": "response",
+      "prompt": "Someone politely asks you this question. Which answer is correct and natural?",
+      "prompt_zh": "您是哪国人？",
+      "choice_lang": "zh",
+      "choices": ["我是英国人。", "您是英国人。", "十是英国人。", "我英国是人。"],
+      "answer": 0,
+      "explanation": "Answering about yourself uses 我, so 我是英国人。 means I am British; 您是英国人 would describe the listener."
+    },
+    {
+      "id": "quiz-l02-mc-22",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v017"],
+      "kind": "meaning_in_context",
+      "prompt": "In 他是德国人, which word means 'he, him'?",
+      "prompt_zh": "他是德国人。",
+      "choice_lang": "zh",
+      "choices": ["他", "是", "人", "国"],
+      "answer": 0,
+      "explanation": "他 is the pronoun for he or him, while 是 means 'be', 人 means person and 国 means country."
+    },
+    {
+      "id": "quiz-l02-mc-23",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l02-v023", "dc2-ec1-l02-v003"],
+      "kind": "translate",
+      "prompt": "How do I say: 'I am Indian'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我是印度人。", "我印度是人。", "印度是我人。", "我是人印度。"],
+      "answer": 0,
+      "explanation": "我是印度人。 means I am Indian: subject, then 是, then the nationality 印度人."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l02-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v001",
       "sentence": "___好！",
       "answer": "早上",
@@ -93,6 +293,7 @@
     },
     {
       "id": "quiz-l02-fb-02",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l02-v004",
       "sentence": "你是___国人？",
       "answer": "哪",
@@ -102,6 +303,7 @@
     },
     {
       "id": "quiz-l02-fb-03",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l02-v008",
       "sentence": "我是美国人。你___？",
       "answer": "呢",
@@ -111,15 +313,17 @@
     },
     {
       "id": "quiz-l02-fb-04",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v009",
       "sentence": "___呢？",
       "answer": "他",
-      "distractors": ["林娜", "马丁", "阿明"],
+      "distractors": ["是", "国", "哪"],
       "translation": "What about him?",
       "source_sentence_id": "dc2-ec1-l02-t006"
     },
     {
       "id": "quiz-l02-fb-05",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l02-v003",
       "sentence": "他___日本人。",
       "answer": "是",
@@ -129,6 +333,7 @@
     },
     {
       "id": "quiz-l02-fb-06",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v006",
       "sentence": "我是中国___。",
       "answer": "人",
@@ -138,6 +343,7 @@
     },
     {
       "id": "quiz-l02-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v005",
       "sentence": "我是美___人。",
       "answer": "国",
@@ -147,15 +353,17 @@
     },
     {
       "id": "quiz-l02-fb-08",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l02-v007",
       "sentence": "___是韩国人。",
       "answer": "我",
-      "distractors": ["林娜", "马丁", "阿明"],
+      "distractors": ["是", "好", "呢"],
       "translation": "I am Korean.",
       "source_sentence_id": "dc2-ec1-l02-t005"
     },
     {
       "id": "quiz-l02-fb-09",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v013",
       "sentence": "一、二、___。",
       "answer": "三",
@@ -165,6 +373,7 @@
     },
     {
       "id": "quiz-l02-fb-10",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l02-v014",
       "sentence": "一、二、三、___。",
       "answer": "四",
@@ -174,20 +383,122 @@
     },
     {
       "id": "quiz-l02-fb-11",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v016",
       "sentence": "他是___人。",
       "answer": "中国",
-      "distractors": ["日本", "印度", "美国"],
+      "distractors": ["你", "好", "呢"],
       "translation": "He is Chinese.",
       "source_sentence_id": null
     },
     {
       "id": "quiz-l02-fb-12",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l02-v018",
       "sentence": "他是___人。",
       "answer": "德国",
-      "distractors": ["中国", "日本", "法国"],
+      "distractors": ["你", "好", "呢"],
       "translation": "He is German.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-13",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l02-v006",
+      "sentence": "他是英国___。",
+      "answer": "人",
+      "distractors": ["国", "好", "呢"],
+      "translation": "He is British.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-14",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l02-v013",
+      "sentence": "二、___、四。",
+      "answer": "三",
+      "distractors": ["五", "十", "八"],
+      "translation": "Two, three, four.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-15",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l02-v001",
+      "sentence": "___，老师好！",
+      "answer": "早上",
+      "distractors": ["呢", "是", "哪"],
+      "translation": "Good morning, teacher!",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-16",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l02-v003",
+      "sentence": "我___美国人。",
+      "answer": "是",
+      "distractors": ["呢", "好", "哪"],
+      "translation": "I am American.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-17",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l02-v005",
+      "sentence": "我是英___人。",
+      "answer": "国",
+      "distractors": ["人", "呢", "是"],
+      "translation": "I am British.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-18",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l02-v009",
+      "sentence": "我是中国人，___是韩国人。",
+      "answer": "他",
+      "distractors": ["呢", "哪", "好"],
+      "translation": "I am Chinese, and he is Korean.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-19",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l02-v003",
+      "sentence": "他是德国人，我___中国人。",
+      "answer": "是",
+      "distractors": ["呢", "好", "哪"],
+      "translation": "He is German, and I am Chinese.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-20",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l02-v028",
+      "sentence": "我是___人。",
+      "answer": "泰国",
+      "distractors": ["呢", "哪", "是"],
+      "translation": "I am Thai.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-21",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l02-v008",
+      "sentence": "我是德国人。他___？",
+      "answer": "呢",
+      "distractors": ["好", "哪", "我"],
+      "translation": "I am German. What about him?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l02-fb-22",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l02-v016",
+      "sentence": "他是中国人，我是___人。",
+      "answer": "中国",
+      "distractors": ["呢", "哪", "是"],
+      "translation": "He is Chinese, and I am Chinese too.",
       "source_sentence_id": null
     }
   ]

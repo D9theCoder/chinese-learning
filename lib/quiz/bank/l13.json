@@ -5,6 +5,7 @@
   "multiple_choice": [
     {
       "id": "quiz-l13-mc-01",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v017"],
       "kind": "context",
       "prompt": "You want to say that you have already moved house. What do you say?",
@@ -16,6 +17,7 @@
     },
     {
       "id": "quiz-l13-mc-02",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v016", "dc2-ec1-l13-v025"],
       "kind": "context",
       "prompt": "You moved house yesterday. Which sentence says so?",
@@ -27,6 +29,7 @@
     },
     {
       "id": "quiz-l13-mc-03",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v031"],
       "kind": "context",
       "prompt": "Someone asks why you missed class. You were ill. What do you say?",
@@ -38,6 +41,7 @@
     },
     {
       "id": "quiz-l13-mc-04",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v026"],
       "kind": "context",
       "prompt": "You want to treat your friends to a meal. What do you say?",
@@ -49,6 +53,7 @@
     },
     {
       "id": "quiz-l13-mc-05",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v001"],
       "kind": "context",
       "prompt": "You would like to rent a house. What do you say?",
@@ -60,6 +65,7 @@
     },
     {
       "id": "quiz-l13-mc-06",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v007"],
       "kind": "meaning_in_context",
       "prompt": "What does 旁边 mean in this sentence?",
@@ -71,6 +77,7 @@
     },
     {
       "id": "quiz-l13-mc-07",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v014"],
       "kind": "meaning_in_context",
       "prompt": "What does 又 mean in this sentence?",
@@ -82,6 +89,7 @@
     },
     {
       "id": "quiz-l13-mc-08",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v012"],
       "kind": "meaning_in_context",
       "prompt": "What does 每 mean in this sentence?",
@@ -93,6 +101,7 @@
     },
     {
       "id": "quiz-l13-mc-09",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v013"],
       "kind": "meaning_in_context",
       "prompt": "What does 最后 mean in this sentence?",
@@ -104,6 +113,7 @@
     },
     {
       "id": "quiz-l13-mc-10",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v011"],
       "kind": "meaning_in_context",
       "prompt": "What does 贵 mean in this sentence?",
@@ -115,6 +125,7 @@
     },
     {
       "id": "quiz-l13-mc-11",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v018", "dc2-ec1-l13-v027"],
       "kind": "response",
       "prompt": "Someone asks how this apartment is. What is the most natural reply?",
@@ -126,6 +137,7 @@
     },
     {
       "id": "quiz-l13-mc-12",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v011"],
       "kind": "response",
       "prompt": "Someone asks whether the rent is expensive. What is the most natural reply?",
@@ -137,6 +149,7 @@
     },
     {
       "id": "quiz-l13-mc-13",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v024", "dc2-ec1-l13-v005"],
       "kind": "response",
       "prompt": "Someone asks whether you have eaten breakfast. You have not. What is the most natural reply?",
@@ -148,6 +161,7 @@
     },
     {
       "id": "quiz-l13-mc-14",
+      "difficulty": 1,
       "vocab_ids": ["dc2-ec1-l13-v018"],
       "kind": "response",
       "prompt": "Someone suggests eating together. What is the most natural reply to accept?",
@@ -159,6 +173,7 @@
     },
     {
       "id": "quiz-l13-mc-15",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v020"],
       "kind": "response",
       "prompt": "Someone asks whether the house is far from school. What is the most natural reply?",
@@ -170,6 +185,7 @@
     },
     {
       "id": "quiz-l13-mc-16",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l13-v025", "dc2-ec1-l13-v005"],
       "kind": "grammar",
       "prompt": "Which sentence means 'I did not go yesterday'?",
@@ -181,6 +197,7 @@
     },
     {
       "id": "quiz-l13-mc-17",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l13-v014"],
       "kind": "grammar",
       "prompt": "Which sentence means 'On Monday Yamada went to look at the house again'?",
@@ -192,6 +209,7 @@
     },
     {
       "id": "quiz-l13-mc-18",
+      "difficulty": 3,
       "vocab_ids": ["dc2-ec1-l13-v027"],
       "kind": "grammar",
       "prompt": "Which question means 'How do you say this in Chinese?'",
@@ -203,6 +221,7 @@
     },
     {
       "id": "quiz-l13-mc-19",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v002", "dc2-ec1-l13-v003"],
       "kind": "measure_word",
       "prompt": "Which phrase means 'one apartment' (a set of rooms)?",
@@ -214,6 +233,7 @@
     },
     {
       "id": "quiz-l13-mc-20",
+      "difficulty": 2,
       "vocab_ids": ["dc2-ec1-l13-v024"],
       "kind": "context",
       "prompt": "Someone asks if you have moved house yet. You have not. What do you say?",
@@ -222,11 +242,324 @@
       "choices": ["我已经搬家了。", "我没有搬家。", "我们一起搬家吧。", "我每天搬家。"],
       "answer": 1,
       "explanation": "没有 before a verb says that the action has not happened yet."
+    },
+    {
+      "id": "quiz-l13-mc-21",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v025"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are time words. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["昨天", "每天", "上午", "大"],
+      "answer": 3,
+      "explanation": "昨天, 每天 and 上午 are all time words, while 大 means big and has nothing to do with time."
+    },
+    {
+      "id": "quiz-l13-mc-22",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v003"],
+      "kind": "riddle",
+      "prompt": "I keep the rain off you, and your whole family lives inside me. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["房子", "公园", "书店", "饭馆"],
+      "answer": 0,
+      "explanation": "房子 means house, the building where a family lives and is sheltered from the rain."
+    },
+    {
+      "id": "quiz-l13-mc-23",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v030"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 玩儿 mean in this sentence?",
+      "prompt_zh": "我们去玩儿吧。",
+      "choice_lang": "en",
+      "choices": ["play, have fun", "write characters", "fall ill", "change money"],
+      "answer": 0,
+      "explanation": "玩儿 means to play or have fun, so the sentence suggests going out to have a good time."
+    },
+    {
+      "id": "quiz-l13-mc-24",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v026"],
+      "kind": "context",
+      "prompt": "A friend treated you to dinner. What do you say to thank them?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["谢谢你请客。", "我想请客。", "你怎么没去？", "我们一起搬家吧。"],
+      "answer": 0,
+      "explanation": "谢谢 thanks someone and 请客 means to treat to a meal, so 谢谢你请客 thanks them for paying."
+    },
+    {
+      "id": "quiz-l13-mc-25",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v030", "dc2-ec1-l13-v025"],
+      "kind": "translate",
+      "prompt": "How do I say: 'We went to play yesterday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我们昨天去玩儿了。", "我们去昨天玩儿了。", "昨天玩儿我们去了。", "我们玩儿昨天去了。"],
+      "answer": 0,
+      "explanation": "The time word 昨天 goes before the verb 去, and 了 marks the completed trip; the other sentences misplace the time word or the verb."
+    },
+    {
+      "id": "quiz-l13-mc-26",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v023", "dc2-ec1-l13-v021"],
+      "kind": "context",
+      "prompt": "Someone asks if they can walk to your place. You say walking is fine. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["走路都行。", "我没吃早饭。", "房租太贵。", "我已经搬家了。"],
+      "answer": 0,
+      "explanation": "行 means it is all right, and 走路都行 says that walking works just as well as the other options."
+    },
+    {
+      "id": "quiz-l13-mc-27",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v019"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 离 mean in this sentence?",
+      "prompt_zh": "学校离这儿很远。",
+      "choice_lang": "en",
+      "choices": ["from, away from", "beside", "after", "until"],
+      "answer": 0,
+      "explanation": "离 marks the starting point of a distance, so the sentence says the school is far away from here."
+    },
+    {
+      "id": "quiz-l13-mc-28",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v024"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 没有 mean in this sentence?",
+      "prompt_zh": "他们还没有来。",
+      "choice_lang": "en",
+      "choices": ["not yet, have not", "was not", "is not busy", "do not want"],
+      "answer": 0,
+      "explanation": "With 还 in front, 没有 means something has not happened yet, so they have not arrived yet."
+    },
+    {
+      "id": "quiz-l13-mc-29",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v004"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 上 mean in this sentence?",
+      "prompt_zh": "他上星期六去看房子了。",
+      "choice_lang": "en",
+      "choices": ["last, previous", "above, on top", "to go up", "on the way"],
+      "answer": 0,
+      "explanation": "In 上星期六, 上 means previous, so the visit happened on last Saturday."
+    },
+    {
+      "id": "quiz-l13-mc-30",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v028"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these belong to the same family or group. Which one does not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["父母", "妹妹", "姐姐", "旁边"],
+      "answer": 3,
+      "explanation": "父母, 妹妹 and 姐姐 are all family members, while 旁边 means beside and is not a person."
+    },
+    {
+      "id": "quiz-l13-mc-31",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v016", "dc2-ec1-l13-v025"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'Yamada moved house yesterday'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["山田昨天搬家了。", "山田搬家昨天了。", "山田昨天了搬家。", "昨天搬家山田了。"],
+      "answer": 0,
+      "explanation": "The time word 昨天 comes after the subject and before the verb 搬家, and 了 closes the sentence."
+    },
+    {
+      "id": "quiz-l13-mc-32",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v002"],
+      "kind": "measure_word",
+      "prompt": "Which phrase means 'one set of clothes'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["一套衣服", "一本衣服", "一支衣服", "一台衣服"],
+      "answer": 0,
+      "explanation": "套 counts a set of things such as a suit of clothes; 本 is for books, 支 for pens and 台 for machines."
+    },
+    {
+      "id": "quiz-l13-mc-33",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v020"],
+      "kind": "riddle",
+      "prompt": "I help you talk to friends who are far away, and you carry me in your bag. What am I?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["手机", "房子", "面包", "篮球"],
+      "answer": 0,
+      "explanation": "手机 is a mobile phone, which lets you call people who are far away; the other choices are not for calling."
+    },
+    {
+      "id": "quiz-l13-mc-34",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v028", "dc2-ec1-l13-v029"],
+      "kind": "response",
+      "prompt": "Someone asks whether your parents came. They did. What do you reply?",
+      "prompt_zh": "你父母来了吗？",
+      "choice_lang": "zh",
+      "choices": ["我父母来了。", "我父母满意。", "我父母大。", "我父母贵。"],
+      "answer": 0,
+      "explanation": "来了 confirms that the parents came; the other replies do not answer whether they came."
+    },
+    {
+      "id": "quiz-l13-mc-35",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l13-v024"],
+      "kind": "spot_the_mistake",
+      "prompt": "Which sentence is NOT correct Chinese?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["我没去。", "我去了。", "我还没去。", "我不没去。"],
+      "answer": 3,
+      "explanation": "不 and 没 cannot both negate the same verb, so 我不没去 is wrong; 我没去 and 我还没去 are both correct."
+    },
+    {
+      "id": "quiz-l13-mc-36",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l13-v014", "dc2-ec1-l13-v017"],
+      "kind": "grammar",
+      "prompt": "Which sentence means 'On Monday Yamada went to look at the apartment again'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["星期一山田又去看房子了。", "星期一山田已经去看房子了。", "星期一山田去又看房子了。", "星期一山田去看房子又了。"],
+      "answer": 0,
+      "explanation": "又 means again and must come directly before the verb 去; 已经 would mean already, and the other two word orders are wrong."
+    },
+    {
+      "id": "quiz-l13-mc-37",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l13-v017", "dc2-ec1-l13-v001", "dc2-ec1-l13-v002"],
+      "kind": "translate",
+      "prompt": "How do I say: 'Yamada has already rented an apartment'?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["山田已经租了一套房子。", "山田又租了一套房子。", "已经山田租了一套房子。", "山田租了已经一套房子。"],
+      "answer": 0,
+      "explanation": "已经 goes before the verb 租 and 了 marks the completed action; 又 would mean again, and the other two word orders are wrong."
+    },
+    {
+      "id": "quiz-l13-mc-38",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l13-v022", "dc2-ec1-l13-v021"],
+      "kind": "odd_one_out",
+      "prompt": "Three of these are verbs of movement. Which one is not?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["走", "来", "路", "去"],
+      "answer": 2,
+      "explanation": "走, 来 and 去 are verbs of movement, while 路 is a noun meaning road, so it does not belong."
+    },
+    {
+      "id": "quiz-l13-mc-39",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v032"],
+      "kind": "context",
+      "prompt": "You notice a friend is sneezing and looks tired. What do you ask?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["你感冒了吗？", "你请客吗？", "你来吗？", "你满意吗？"],
+      "answer": 0,
+      "explanation": "感冒 means to catch a cold, so asking 你感冒了吗 checks whether your friend is unwell."
+    },
+    {
+      "id": "quiz-l13-mc-40",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v027", "dc2-ec1-l13-v002"],
+      "kind": "grammar",
+      "prompt": "Which question means 'How is this apartment?'",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["这套房子怎么样？", "这套怎么样房子？", "怎么这套房子样？", "这套房子样怎么？"],
+      "answer": 0,
+      "explanation": "怎么样 asks about the condition of something, and it follows the noun phrase 这套房子."
+    },
+    {
+      "id": "quiz-l13-mc-41",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v007"],
+      "kind": "context",
+      "prompt": "Someone asks where your new house is. You want to say it is next to the school. What do you say?",
+      "prompt_zh": null,
+      "choice_lang": "zh",
+      "choices": ["房子在学校旁边。", "学校离远吗？", "我每天搬家。", "我们一起吃吧。"],
+      "answer": 0,
+      "explanation": "旁边 means beside, so 房子在学校旁边 says the house is next to the school."
+    },
+    {
+      "id": "quiz-l13-mc-42",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v020"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 远 mean in this sentence?",
+      "prompt_zh": "离学校远吗？",
+      "choice_lang": "en",
+      "choices": ["far, faraway", "near, close", "expensive", "cheap"],
+      "answer": 0,
+      "explanation": "远 means far or faraway, so the question asks whether the home is far from school."
+    },
+    {
+      "id": "quiz-l13-mc-43",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v008"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 方便 mean in this sentence?",
+      "prompt_zh": "去学校很方便。",
+      "choice_lang": "en",
+      "choices": ["convenient", "difficult", "dangerous", "crowded"],
+      "answer": 0,
+      "explanation": "方便 means convenient, so getting to school is easy."
+    },
+    {
+      "id": "quiz-l13-mc-44",
+      "difficulty": 2,
+      "vocab_ids": ["dc2-ec1-l13-v015"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 满意 mean in this sentence?",
+      "prompt_zh": "我对这套房子很满意。",
+      "choice_lang": "en",
+      "choices": ["be satisfied, pleased", "be sick", "be busy", "be tired"],
+      "answer": 0,
+      "explanation": "满意 means to be pleased, so the speaker is happy with this apartment."
+    },
+    {
+      "id": "quiz-l13-mc-45",
+      "difficulty": 1,
+      "vocab_ids": ["dc2-ec1-l13-v009"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 大 mean in this sentence?",
+      "prompt_zh": "这个房间很大。",
+      "choice_lang": "en",
+      "choices": ["big, large", "cheap", "clean", "new"],
+      "answer": 0,
+      "explanation": "大 means big or large, so the room has plenty of space."
+    },
+    {
+      "id": "quiz-l13-mc-46",
+      "difficulty": 3,
+      "vocab_ids": ["dc2-ec1-l13-v027"],
+      "kind": "meaning_in_context",
+      "prompt": "What does 怎么 mean in this sentence?",
+      "prompt_zh": "你们怎么没去？",
+      "choice_lang": "en",
+      "choices": ["why, how come", "how is it", "where", "who"],
+      "answer": 0,
+      "explanation": "In 怎么没去, 怎么 asks for the reason, so the question means why you did not go."
     }
   ],
   "fill_blank": [
     {
       "id": "quiz-l13-fb-01",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v035",
       "sentence": "我们一起___吧。",
       "answer": "做练习",
@@ -236,6 +569,7 @@
     },
     {
       "id": "quiz-l13-fb-02",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v033",
       "sentence": "我每天___。",
       "answer": "写汉字",
@@ -245,6 +579,7 @@
     },
     {
       "id": "quiz-l13-fb-03",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v010",
       "sentence": "每个月的___是四千五百块钱。",
       "answer": "房租",
@@ -254,6 +589,7 @@
     },
     {
       "id": "quiz-l13-fb-04",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v008",
       "sentence": "去学校很___。",
       "answer": "方便",
@@ -263,6 +599,7 @@
     },
     {
       "id": "quiz-l13-fb-05",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v007",
       "sentence": "房子在学校___。",
       "answer": "旁边",
@@ -272,6 +609,7 @@
     },
     {
       "id": "quiz-l13-fb-06",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v030",
       "sentence": "我们去___吧。",
       "answer": "玩儿",
@@ -281,6 +619,7 @@
     },
     {
       "id": "quiz-l13-fb-07",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v013",
       "sentence": "___，他没租。",
       "answer": "最后",
@@ -290,6 +629,7 @@
     },
     {
       "id": "quiz-l13-fb-08",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v001",
       "sentence": "我想___一套房子。",
       "answer": "租",
@@ -299,6 +639,7 @@
     },
     {
       "id": "quiz-l13-fb-09",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v020",
       "sentence": "离学校___吗？",
       "answer": "远",
@@ -308,6 +649,7 @@
     },
     {
       "id": "quiz-l13-fb-10",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v011",
       "sentence": "房租太___了。",
       "answer": "贵",
@@ -317,6 +659,7 @@
     },
     {
       "id": "quiz-l13-fb-11",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v023",
       "sentence": "骑自行车、走路都___。",
       "answer": "行",
@@ -326,6 +669,7 @@
     },
     {
       "id": "quiz-l13-fb-12",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v021",
       "sentence": "我们___路去学校。",
       "answer": "走",
@@ -335,6 +679,7 @@
     },
     {
       "id": "quiz-l13-fb-13",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v027",
       "sentence": "这套房子___样？",
       "answer": "怎么",
@@ -344,6 +689,7 @@
     },
     {
       "id": "quiz-l13-fb-14",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v028",
       "sentence": "我___来了。",
       "answer": "父母",
@@ -353,6 +699,7 @@
     },
     {
       "id": "quiz-l13-fb-15",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v015",
       "sentence": "我很___。",
       "answer": "满意",
@@ -362,6 +709,7 @@
     },
     {
       "id": "quiz-l13-fb-16",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v017",
       "sentence": "我___搬家了。",
       "answer": "已经",
@@ -371,6 +719,7 @@
     },
     {
       "id": "quiz-l13-fb-17",
+      "difficulty": 1,
       "vocab_id": "dc2-ec1-l13-v009",
       "sentence": "那套房子很___。",
       "answer": "大",
@@ -380,6 +729,7 @@
     },
     {
       "id": "quiz-l13-fb-18",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v031",
       "sentence": "我昨天___了。",
       "answer": "生病",
@@ -389,11 +739,152 @@
     },
     {
       "id": "quiz-l13-fb-19",
+      "difficulty": 2,
       "vocab_id": "dc2-ec1-l13-v036",
       "sentence": "我想去银行___。",
       "answer": "换钱",
       "distractors": ["上课", "睡觉", "做练习"],
       "translation": "I want to go to the bank to change money.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-20",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l13-v003",
+      "sentence": "我想租一套___。",
+      "answer": "房子",
+      "distractors": ["水", "书", "牛奶"],
+      "translation": "I want to rent an apartment.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-21",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v014",
+      "sentence": "他___去看房子了。",
+      "answer": "又",
+      "distractors": ["很", "大", "水"],
+      "translation": "He went to look at the apartment again.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-22",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l13-v022",
+      "sentence": "去学校的___很远。",
+      "answer": "路",
+      "distractors": ["书", "水", "饭"],
+      "translation": "The road to school is very far.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-23",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l13-v026",
+      "sentence": "他昨天___，你怎么没去？",
+      "answer": "请客",
+      "distractors": ["大", "水", "面包"],
+      "translation": "He treated everyone yesterday. Why didn't you go?",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-24",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l13-v032",
+      "sentence": "我___了，明天不去上课。",
+      "answer": "感冒",
+      "distractors": ["大", "水", "房租"],
+      "translation": "I caught a cold, so I will not go to class tomorrow.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-25",
+      "difficulty": 1,
+      "vocab_id": "dc2-ec1-l13-v018",
+      "sentence": "你写的汉字很___。",
+      "answer": "不错",
+      "distractors": ["远", "请客", "生病"],
+      "translation": "The characters you wrote are pretty good.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-26",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v004",
+      "sentence": "他___星期六去看房子了。",
+      "answer": "上",
+      "distractors": ["大", "水", "书"],
+      "translation": "He went to look at the apartment last Saturday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-27",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v012",
+      "sentence": "我___天都去上课。",
+      "answer": "每",
+      "distractors": ["大", "水", "书"],
+      "translation": "I go to class every day.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-28",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v024",
+      "sentence": "我昨天___吃早饭。",
+      "answer": "没有",
+      "distractors": ["大", "水", "书"],
+      "translation": "I did not eat breakfast yesterday.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-29",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v019",
+      "sentence": "我家___学校很远。",
+      "answer": "离",
+      "distractors": ["请客", "大", "写汉字"],
+      "translation": "My home is far from school.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-30",
+      "difficulty": 3,
+      "vocab_id": "dc2-ec1-l13-v036",
+      "sentence": "去银行___以后，我们去超市买东西。",
+      "answer": "换钱",
+      "distractors": ["上课", "做练习", "念课文"],
+      "translation": "After going to the bank to change money, we went to the supermarket to shop.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-31",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v007",
+      "sentence": "学校___有一个超市，买东西很方便。",
+      "answer": "旁边",
+      "distractors": ["上课", "念课文", "洗澡"],
+      "translation": "There is a supermarket beside the school, so shopping is convenient.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-32",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v015",
+      "sentence": "我对这套房子很___，我想明天搬家。",
+      "answer": "满意",
+      "distractors": ["请客", "写汉字", "念课文"],
+      "translation": "I am very satisfied with this apartment, so I want to move in tomorrow.",
+      "source_sentence_id": null
+    },
+    {
+      "id": "quiz-l13-fb-33",
+      "difficulty": 2,
+      "vocab_id": "dc2-ec1-l13-v021",
+      "sentence": "我们一起___吧！",
+      "answer": "走",
+      "distractors": ["大", "水", "书"],
+      "translation": "Let's go together!",
       "source_sentence_id": null
     }
   ]
