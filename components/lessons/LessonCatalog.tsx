@@ -8,6 +8,7 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { Icon } from "@/components/layout/Icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ListCard } from "@/components/ui/list-card";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -61,10 +62,10 @@ export function LessonCatalog({
         ).length;
 
         return (
-          <div
+          <ListCard
             className="lesson-catalog-entry"
             key={lesson.id}
-            data-started={studiedCount > 0 && !marksUnavailable ? "" : undefined}
+            started={studiedCount > 0 && !marksUnavailable}
           >
           <Link
             className="lesson-row"
@@ -117,7 +118,7 @@ export function LessonCatalog({
             <Icon name="arrow" />
           </Link>
           {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
-          </div>
+          </ListCard>
         );
       })}
     </div>

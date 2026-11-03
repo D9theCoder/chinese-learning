@@ -22,7 +22,7 @@ function makePieces(count: number): Piece[] {
 
 /**
  * One burst of paper confetti. Mount it with a fresh `key` per celebration; it
- * removes itself after the fall. Hidden under reduced motion (see globals.css).
+ * removes itself after the fall. Hidden under reduced motion (see app/styles/reader.css).
  */
 export function Confetti({ count = 36, onDone }: { count?: number; onDone?: () => void }) {
   const [pieces] = useState(() => makePieces(count));

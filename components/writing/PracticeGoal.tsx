@@ -1,6 +1,8 @@
 "use client";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Check, Flame, Star } from "lucide-react";
+import { NightPanel } from "@/components/ui/night-panel";
+import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/storage/db.client";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 
@@ -12,24 +14,14 @@ export function PracticeGoal() {
   }, []);
   if (!all) return null;
   const summary = summarizePractice(all);
-  const percent = Math.min(100, Math.round((summary.today / summary.goal) * 100));
   return (
-    <section className="night-panel practice-goal" aria-label="Today's writing">
+    <NightPanel className="practice-goal" aria-label="Today's writing">
       <div className="practice-goal-main">
         <p className="practice-goal-title">
           {summary.goalMet ? <Check aria-hidden="true" /> : null}
           {summary.goalMet ? "Daily goal met" : `${summary.goal - summary.today} more to reach today's goal`}
         </p>
-        <div
-          className="practice-goal-track"
-          role="progressbar"
-          aria-label="Characters finished today"
-          aria-valuemin={0}
-          aria-valuemax={summary.goal}
-          aria-valuenow={Math.min(summary.today, summary.goal)}
-        >
-          <span style={{ transform: `scaleX(${percent / 100})` }} data-met={summary.goalMet || undefined} />
-        </div>
+        <Progress tone="night" aria-label="Characters finished today" value={summary.today} max={summary.goal} complete={summary.goalMet} />
         <p className="practice-goal-count small">{summary.today} of {summary.goal} characters today</p>
       </div>
       <ul className="practice-goal-stats">
@@ -43,6 +35,6 @@ export function PracticeGoal() {
             <span className="practice-goal-xp"> · {summary.levelXp}/{xpPerLevel} XP</span></span>
         </li>
       </ul>
-    </section>
+    </NightPanel>
   );
 }

@@ -77,7 +77,7 @@ function SlideIndicator() {
 
 type SlidingGroupProps<T extends React.ElementType> = {
   as?: T;
-  /** Draws the shared segmented-control frame (see globals.css). */
+  /** Draws the shared segmented-control frame (see app/styles/ui.css). */
   segmented?: boolean;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as">
 

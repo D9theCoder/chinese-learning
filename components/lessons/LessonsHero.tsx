@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { db } from "@/lib/storage/db.client";
 import { Icon } from "@/components/layout/Icon";
+import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 
 /** Night-stage summary of saved textbook progress with one way back in. */
@@ -23,7 +24,7 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
   const resume = lessons.find((lesson) => lesson.id === latest?.lessonId);
   const target = resume ?? lessons[0];
   return (
-    <section className="night-panel lessons-hero" aria-labelledby="lessons-hero-title">
+    <NightPanel className="lessons-hero" aria-labelledby="lessons-hero-title">
       <div className="lessons-hero-copy">
         <h1 id="lessons-hero-title">Your lessons</h1>
         <p>Developing Chinese · Elementary Comprehensive Course 1</p>
@@ -42,6 +43,6 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
           </Link>
         </Button>
       ) : null}
-    </section>
+    </NightPanel>
   );
 }

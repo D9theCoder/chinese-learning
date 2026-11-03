@@ -3,6 +3,7 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { LessonsHero } from "@/components/lessons/LessonsHero";
 import { Badge } from "@/components/ui/badge";
+import { ListCard } from "@/components/ui/list-card";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your lessons" };
 export default async function LessonsPage() {
@@ -16,7 +17,7 @@ export default async function LessonsPage() {
         <h2>Language points</h2>
       </div>
       {repository.book.appendices.map((appendix) => (
-        <div className="lesson-catalog-entry" key={appendix.id}>
+        <ListCard className="lesson-catalog-entry" key={appendix.id}>
         <Link
           className="lesson-row"
           href={`/appendices/${appendix.id}`}
@@ -29,7 +30,7 @@ export default async function LessonsPage() {
             </p>
           </div>
         </Link>
-        </div>
+        </ListCard>
       ))}
     </>
   );

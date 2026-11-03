@@ -1,0 +1,100 @@
+/* ---- Reading comfort: lessons, original source, Express ----------------
+   Section titles sit in a deep-teal band, field labels become quiet tags,
+   speakers and drills get tinted grounds, and prose gets a calmer rhythm.
+   Pure presentation: markup, order and source text are untouched. */
+.lesson-section {
+  border: 1px solid var(--vocabulary-border);
+  line-height: 1.75;
+}
+.reader-section-heading {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--night);
+  color: var(--on-night);
+}
+.reader-section-heading h2 { color: var(--on-night); }
+.reader-section-heading p,
+.reader-section-heading .small { color: var(--on-night-muted); margin: 0; }
+.reader-section-heading :focus-visible { outline-color: var(--glow); }
+.lesson-section h3 {
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--primary);
+}
+.source-label {
+  display: inline-block;
+  margin: 0 8px 2px 0;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--muted);
+  color: var(--primary);
+  font-size: var(--type-micro);
+  font-weight: 650;
+  line-height: 1.7;
+  vertical-align: 0.08em;
+}
+.source-fields > div { margin: 12px 0; }
+.source-prose { max-width: 72ch; }
+.speaker {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 650;
+  line-height: 1.7;
+}
+.dialogue-line { padding: 14px 12px; border-radius: 8px; border-bottom: 0; }
+.dialogue-line:nth-child(odd) { background: var(--vocabulary-hover); }
+.reader .dialogue-line { padding: 12px 14px; }
+.phonetics-content .source-list > li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--vocabulary-hover);
+}
+.source-table th { background: var(--table-head); color: var(--primary); }
+.source-table tbody tr:nth-child(even) td { background: var(--vocabulary-hover); }
+.vocabulary-entry { transition: background-color var(--motion-feedback) var(--motion-ease-out); }
+.vocabulary-entry:hover { background: var(--vocabulary-hover); }
+.section-actions { border-top-color: var(--vocabulary-border); }
+
+/* Express hub and lists: separate cards, arrows that lean toward the tap. */
+.express-hub-menu[data-slot="card"] {
+  background: transparent;
+  border: 0;
+  gap: 12px;
+  overflow: visible;
+}
+.express-hub-menu .express-menu-row:last-child { border-bottom: 1px solid var(--border); }
+.express-menu-icon { color: var(--primary); }
+
+/* ---- Motion: view swaps, press feedback, lists -------------------------- */
+/* Switching Learning/Original source remounts the sections; the first two
+   rise in one after another so the swap reads as movement, not a flash. */
+.reader > .lesson-section:nth-of-type(-n + 2) {
+  animation: panel-rise var(--motion-rise) var(--motion-ease-glide) backwards;
+}
+.reader > .lesson-section:nth-of-type(2) { animation-delay: 70ms; }
+[data-slot="button"]:not(:disabled):active,
+.express-menu-row:active,
+.lesson-row:active,
+.study-hub-row:active {
+  transform: scale(0.98);
+}
+[data-slot="button"],
+.express-menu-row,
+.lesson-row,
+.study-hub-row {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--motion-feedback);
+  transition-timing-function: var(--motion-ease-out);
+}
+.vocabulary-entry, .vocab-row, .character-chip, .lesson-map-link {
+  transition-property: background-color, border-color, color, opacity, transform;
+}
+.study-hub-row > svg:last-child {
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+.study-hub-row:hover > svg:last-child { transform: translateX(4px); }

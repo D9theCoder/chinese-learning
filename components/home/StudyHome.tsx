@@ -5,6 +5,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
+import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
@@ -55,7 +56,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <p>Read at your pace. Practice what you learn.</p>
       </div>
       <div className="home-columns">
-        <Card className="panel current-lesson night-panel">
+        <NightPanel as={Card} className="panel current-lesson">
           {otherActivity ? <div className="recent-study">
             <h2>{otherActivity.label}</h2>
             <p className="small muted">Your latest study activity. Return to your saved place.</p>
@@ -77,7 +78,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               <Icon name="arrow" />
             </Link>
           </Button>
-        </Card>
+        </NightPanel>
         <section>
           <div className="section-heading">
             <h2>Explore lessons</h2>

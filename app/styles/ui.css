@@ -1,0 +1,169 @@
+/* Shared primitives. Each owns its look; feature CSS may only place them. */
+
+/* Sliding selection: one decorative indicator glides behind whichever option
+   is selected (aria-pressed, aria-selected, aria-current or Radix active).
+   Before the first measurement the selected option paints its own fill, so
+   selection is never invisible without script. */
+:where([data-slide-group]) {
+  position: relative;
+  --slide-bg: var(--primary);
+  --slide-fg: var(--primary-foreground);
+  --slide-radius: 7px;
+}
+[data-slide-group] { isolation: isolate; }
+.slide-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--slide-w, 0px);
+  height: var(--slide-h, 0px);
+  transform: translate(var(--slide-x, 0px), var(--slide-y, 0px));
+  border-radius: var(--slide-radius);
+  background: var(--slide-bg);
+  pointer-events: none;
+}
+[data-slide-ready] > .slide-indicator {
+  transition:
+    transform var(--motion-glide) var(--motion-ease-glide),
+    width var(--motion-glide) var(--motion-ease-glide),
+    height var(--motion-glide) var(--motion-ease-glide);
+}
+[data-slide-group]:not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  background: var(--slide-bg);
+}
+[data-slide-group][data-slide-group][data-slide-ready] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--slide-fg);
+}
+[data-slide-group][data-slide-group] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  color: var(--slide-fg);
+}
+.bottom-nav { --slide-fg: var(--primary); }
+.search-filters-dialog [data-slide-group] > .slide-indicator { display: none; }
+
+/* ---- Night panels and gold actions ------------------------------------
+   The quiz's deep teal and lantern gold, promoted to a shared hero surface
+   so the bold identity carries across study pages. Flat: no shadows. */
+.night-panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
+    var(--night);
+  color: var(--on-night);
+  padding: 24px 26px;
+}
+.night-panel h1,
+.night-panel h2 { color: var(--on-night); }
+.night-panel :focus-visible { outline-color: var(--glow); }
+/* Gold call to action on night panels: a tone, not a registry variant. */
+[data-slot="button"][data-tone="gold"] {
+  background: var(--gold);
+  color: var(--night-deep);
+}
+[data-slot="button"][data-tone="gold"]:hover {
+  background: var(--glow);
+}
+
+/* Home's current lesson uses the shared night panel. Tone colors in printed
+   pinyin are tuned for light grounds, so on night they inherit muted ink. */
+.night-panel .small.muted,
+.night-panel .muted { color: var(--on-night-muted); }
+.night-panel .pinyin,
+.night-panel .pinyin * { color: var(--on-night-muted); }
+.night-panel .recent-study { border-bottom-color: rgb(255 255 255 / 0.18); }
+.current-lesson.night-panel { border: 0; }
+.current-lesson.night-panel [data-slot="button"][data-tone="gold"] { color: var(--night-deep); }
+
+/* ---- Segmented control: the one look for every exclusive choice ----------
+   Owned here, applied by SlidingGroup (segmented) and the shared TabsList, so
+   search scopes, the Learning/Original source toggle and quiz settings cannot
+   drift apart. Per-feature CSS may only place a control, never restyle it.
+   The phone filter dialog keeps its own full-width tile layout. */
+[data-segmented]:not(.search-filters-dialog [data-segmented]) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  --slide-radius: 6px;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--type-button);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
+  color: var(--muted-foreground);
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+  color: var(--primary);
+}
+
+/* ---- Progress: the one bar -------------------------------------------- */
+[data-slot="progress"] {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--muted);
+  overflow: hidden;
+}
+[data-slot="progress"] > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transform-origin: left;
+  transition:
+    transform 600ms var(--motion-ease-glide),
+    background-color var(--motion-reveal) var(--motion-ease-out);
+}
+[data-slot="progress"][data-tone="night"] { background: rgb(255 255 255 / 0.16); }
+[data-slot="progress"][data-tone="night"] > span { background: var(--gold); }
+[data-slot="progress"][data-tone="night"] > span[data-complete] { background: var(--glow); }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="progress"] > span { transition: none; }
+}
+
+/* ---- List card: the one navigable row-card ------------------------------
+   Used by the lesson catalog and the Express hub rows. */
+:is([data-slot="list-card"], .express-hub-menu .express-menu-row) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+:is([data-slot="list-card"]:is(:hover, :focus-within, [data-started]), .express-hub-menu a.express-menu-row:hover) {
+  border-color: var(--selected-border);
+}
+:is([data-slot="list-card"], .express-hub-menu .express-menu-row) a > svg:last-child,
+.express-hub-menu a.express-menu-row > svg:last-child {
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+:is([data-slot="list-card"]:hover a, a.express-menu-row:hover, a.express-menu-row:focus-visible) > svg:last-child {
+  transform: translateX(4px);
+}

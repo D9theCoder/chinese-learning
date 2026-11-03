@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { Check, RotateCcw, Shield, SkipForward, Split, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -264,10 +265,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         </Button>
         <div className="quiz-progress">
           <p><span>{modeLabels[config.mode]} · {chapterLabel}</span><span className="quiz-number">{state.index + 1} / {state.order.length}</span></p>
-          <div className="quiz-progress-track" role="progressbar" aria-label="Quiz progress"
-            aria-valuemin={0} aria-valuemax={state.order.length} aria-valuenow={state.answers.length}>
-            <span style={{ transform: `scaleX(${state.answers.length / state.order.length})` }} />
-          </div>
+          <Progress tone="night" aria-label="Quiz progress" value={state.answers.length} max={state.order.length} />
         </div>
         <p className="quiz-score" aria-label={`Score ${state.score}`}>
           <span className="quiz-number">{state.score.toLocaleString("en")}</span>

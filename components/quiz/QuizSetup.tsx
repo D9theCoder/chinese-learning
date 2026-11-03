@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Check, Dices, Play } from "lucide-react";
+import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
@@ -176,7 +177,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </section>
       </div>
 
-      <div className="quiz-start night-panel">
+      <NightPanel as="div" className="quiz-start">
         <p className="small" role="status">
           {!selected.length ? "Choose at least one chapter."
             : !available ? `${chapterLabel(selected, setup.scope === "all")} has no ${modeLabels[setup.mode].toLowerCase()} questions yet.`
@@ -187,7 +188,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           <Play aria-hidden="true" />{starting ? "Starting…" : "Start quiz"}
         </Button>
         <p className="small muted">Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern.</p>
-      </div>
+      </NightPanel>
 
       {results === null ? <StudyAlert variant="error">Quiz history could not be read. Check browser storage.</StudyAlert> : null}
       {results?.length ? (
