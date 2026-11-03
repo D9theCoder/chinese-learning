@@ -20,13 +20,15 @@ import {
 export type InkFrame = {
   /** 0..1 reach of the ink front. */
   flood: number;
-  /** 0..1 brush-to-seal morph; 0 is the brush at rest, 1 the settled seal. */
-  morph: number;
+  /** 0..1 brush-to-seal morph of each character, in reading order; 0 is the
+   * brush at rest, 1 the settled seal. Each character turns when the ink reaches it. */
+  morph: readonly number[];
 };
 
 export type InkStage = {
-  /** Re-reads layout, colours and glyph shapes; call when a hover starts. */
-  prepare(origin: { x: number; y: number }, reach: number): void;
+  /** Re-reads layout, colours and glyph shapes; call when a hover starts.
+   * Returns each character's distance (tile px) from the origin to its nearest edge. */
+  prepare(origin: { x: number; y: number }, reach: number): number[];
   render(frame: InkFrame): void;
   dispose(): void;
 };
@@ -41,6 +43,8 @@ type StageParts = {
 // texture. The shader walks between them, so a stroke can soften into wet
 // ink and resolve again without any per-frame blurring.
 const blurLevels = [0, 5, 13, 28];
+/** Characters per mark the shader can turn independently. */
+const maxChars = 4;
 
 const vertex = /* glsl */ `
   varying vec2 vUv;
@@ -57,7 +61,9 @@ const fragment = /* glsl */ `
   uniform vec2 uOrigin;
   uniform float uReach;
   uniform float uFlood;
-  uniform float uMorph;
+  uniform float uCount;
+  uniform float uCenters[4];
+  uniform float uMorphs[4];
   uniform float uSeed;
   uniform sampler2D uBrush;
   uniform sampler2D uSeal;
@@ -172,7 +178,15 @@ const fragment = /* glsl */ `
     // ---- The mark: brush script dissolves, seal script soaks in -----------
     // The brush lets go of its ink like a stroke dropped into water: it
     // softens, curls into smoke and sinks into the flood's own colour.
-    float release = smoothstep(0.0, 0.7, uMorph);
+    // Each character turns on its own clock, started when the ink reaches it;
+    // neighbours blend across the gap between them. The pixel's own wetness
+    // gates it, so a stroke never turns before ink is actually on it.
+    float morph = uMorphs[0];
+    for (int i = 1; i < 4; i++) {
+      if (float(i) < uCount) morph = mix(morph, uMorphs[i], smoothstep(-12.0, 12.0, p.x - 0.5 * (uCenters[i - 1] + uCenters[i])));
+    }
+    morph *= smoothstep(0.05, 0.7, core);
+    float release = smoothstep(0.0, 0.7, morph);
     vec2 curl = (vec2(fbm(p * 0.012 + 3.0 + release), fbm(p * 0.012 + 8.0 - release)) - 0.5) * 120.0 * release;
     vec2 atBrush = (p + curl) / uSize;
     atBrush.y = 1.0 - atBrush.y;
@@ -182,7 +196,7 @@ const fragment = /* glsl */ `
     vec3 brushColor = mix(mix(uBrushColor, uBrushInked, floodAlpha), uInk, release * 0.6);
     // The seal takes its paste from the centre of each stroke outward, the
     // front of colour feeling its way to the outline before it settles.
-    float gather = smoothstep(0.28, 0.95, uMorph);
+    float gather = smoothstep(0.28, 0.95, morph);
     vec2 at = p / uSize;
     at.y = 1.0 - at.y;
     vec4 sealField = texture2D(uSeal, at);
@@ -192,7 +206,7 @@ const fragment = /* glsl */ `
     float sealAlpha = outline * smoothstep(sweep, sweep + 0.1, depth);
     // The settled seal is a stamp: the paste misses a few fibres of the paper.
     float stamp = smoothstep(0.66, 0.74, fbm(p * 0.11 + uSeed * 5.0));
-    sealAlpha *= 1.0 - stamp * 0.5 * smoothstep(0.85, 1.0, uMorph);
+    sealAlpha *= 1.0 - stamp * 0.5 * smoothstep(0.85, 1.0, morph);
 
     vec3 color = mix(mix(ink, brushColor, brushAlpha), uSealColor, sealAlpha);
     float alpha = max(max(floodAlpha, brushAlpha), sealAlpha);
@@ -284,7 +298,9 @@ export function createInkStage({ tile, brush, seal }: StageParts): InkStage | nu
     uOrigin: { value: new Vector2() },
     uReach: { value: 1 },
     uFlood: { value: 0 },
-    uMorph: { value: 0 },
+    uCount: { value: 1 },
+    uCenters: { value: new Array<number>(maxChars).fill(0) },
+    uMorphs: { value: new Array<number>(maxChars).fill(0) },
     uSeed: { value: Math.random() * 40 },
     uBrush: { value: null as DataTexture | null },
     uSeal: { value: null as DataTexture | null },
@@ -321,6 +337,17 @@ export function createInkStage({ tile, brush, seal }: StageParts): InkStage | nu
       uniforms.uSize.value.set(box.width, box.height);
       uniforms.uOrigin.value.set(origin.x, origin.y);
       uniforms.uReach.value = reach;
+      // Where each character sits, so the ink can reach them one at a time.
+      const marks = Array.from(brush.querySelectorAll("path"), (path) => path.getBoundingClientRect()).slice(0, maxChars);
+      const centres = marks.map((mark) => (mark.left + mark.right) / 2 - box.left);
+      uniforms.uCount.value = Math.max(1, marks.length);
+      uniforms.uCenters.value = Array.from({ length: maxChars }, (_, index) => centres[Math.min(index, centres.length - 1)] ?? 0);
+      const distances = marks.map((mark) =>
+        Math.hypot(
+          Math.max(mark.left - box.left - origin.x, 0, origin.x - (mark.right - box.left)),
+          Math.max(mark.top - box.top - origin.y, 0, origin.y - (mark.bottom - box.top)),
+        ),
+      );
       uniforms.uSeed.value = Math.random() * 40;
       const style = getComputedStyle(tile);
       const read = (name: string) => cssColor(probe, style.getPropertyValue(name).trim() || "transparent");
@@ -329,10 +356,11 @@ export function createInkStage({ tile, brush, seal }: StageParts): InkStage | nu
       uniforms.uBrushColor.value = read("--hub-brush");
       uniforms.uBrushInked.value = read("--hub-brush-inked");
       uniforms.uSealColor.value = read("--hub-seal");
+      return distances.length ? distances : [0];
     },
     render({ flood, morph }) {
       uniforms.uFlood.value = flood;
-      uniforms.uMorph.value = morph;
+      uniforms.uMorphs.value = Array.from({ length: maxChars }, (_, index) => morph[Math.min(index, morph.length - 1)] ?? 0);
       renderer.render(scene, camera);
     },
     dispose() {
