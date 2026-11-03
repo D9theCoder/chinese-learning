@@ -565,6 +565,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         <BonusTimer
           key={`bonus:${questionKey}:${clockStarted}`}
           waiting={!clockStarted}
+          listening={listening}
           running={state.phase === "question" && clockStarted}
           animate={!reduced && clockStarted}
           fuse={fuse}
@@ -687,11 +688,14 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 function BonusTimer({
   running,
   waiting,
+  listening,
   animate,
   fuse,
 }: {
   running: boolean;
   waiting: boolean;
+  /** Listen and pick waits for the first play, so its row also reserves that label. */
+  listening: boolean;
   animate: boolean;
   fuse: React.RefObject<SVGSVGElement | null>;
 }) {
@@ -708,18 +712,31 @@ function BonusTimer({
   return (
     <div className="flex items-center justify-end gap-2.5 mt--1 quiz-bonus" data-tier={tier}>
       <BonusFuse ref={fuse} seconds={bonusSeconds} animate={animate} />
-      <p className="small">
-        {waiting ? (
-          <>
-            Speed bonus <span className="tabular-nums quiz-number">+50</span> starts when you play the word
-          </>
-        ) : tier ? (
-          <>
-            Speed bonus <span className="tabular-nums quiz-number">+{tier}</span>
-          </>
-        ) : (
-          "Speed bonus burned out"
-        )}
+      {/* Every label shares one grid cell, so the row keeps the width of the
+          longest and the fuse never shifts when the word is first played. */}
+      <p className="small grid">
+        {(listening ? (["waiting", "running", "out"] as const) : (["running", "out"] as const)).map((label) => {
+          const shown = waiting ? label === "waiting" : tier ? label === "running" : label === "out";
+          return (
+            <span
+              key={label}
+              className={cn("col-start-1 row-start-1", shown ? undefined : "invisible")}
+              aria-hidden={shown ? undefined : true}
+            >
+              {label === "waiting" ? (
+                <>
+                  Speed bonus <span className="tabular-nums quiz-number">+50</span> starts when you play the word
+                </>
+              ) : label === "running" ? (
+                <>
+                  Speed bonus <span className="tabular-nums quiz-number">+{tier || 50}</span>
+                </>
+              ) : (
+                "Speed bonus burned out"
+              )}
+            </span>
+          );
+        })}
       </p>
     </div>
   );
