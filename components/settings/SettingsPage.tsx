@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
+import { VoiceSetting } from "./VoiceSetting";
 import { recordExportInitiated } from "@/lib/storage/backup-status";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
@@ -156,6 +157,7 @@ export function SettingsPage() {
           </Select>
         </Field>
       </Card>
+      <VoiceSetting />
       <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
         <h2>Cached study content</h2>
         <p>
