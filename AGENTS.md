@@ -50,6 +50,7 @@ Preserve canonical IDs, section order, printed pinyin, nulls, and partial covera
 - Invoke Impeccable skills for broader design reviews, refinements, or when explicitly requested.
 - Do not modify `DESIGN.md` unless the design system itself is intentionally changed through explicit user instructions or through Impeccable commands.
 - Preserve existing responsive behavior and accessibility.
+- Style feature code with Tailwind v4 utilities, following the "Tailwind v4 implementation rules" in `DESIGN.md` (token font sizes as `text-(length:--var)`, unlayered CSS beats utilities so overrides need `!` or an owned rule, constants or components instead of long class strings, classes on children instead of `[&_x]:`). Compare computed styles against the previous build before calling a conversion done.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

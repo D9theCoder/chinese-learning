@@ -767,14 +767,21 @@ Requested by the owner.
   sources in `components/ui/hub-glyphs.LICENSE.md`) by `scripts/generate-hub-glyphs.mjs`
   into `hub-glyphs.generated.ts`, so no webfont loads. The marks are decorative
   (`aria-hidden`); the tile's English title is its name.
-- **Ink bleed → carve.** Hovering with a mouse (or keyboard focus) floods the tile with
-  ink from the pointer's entry point and inverts it: the brush mark swells, runs and
-  blurs into the flood, the seal-script form of the same word is cut contour by
-  contour with stone chips falling from the cut, then fills cinnabar or gold and
-  catches one gleam (about 1.7s). Leaving rewinds 2.4× faster from wherever it is.
+- **Ink bleed → gather.** Hovering with a mouse (or keyboard focus) floods the tile with
+  ink from the pointer's entry point and inverts it. The brush mark swells, runs and
+  disperses into the spill and is fully gone before the seal appears; the seal-script
+  form of the same word then gathers out of drifting ink drops that pull together
+  through one displacement, blur and threshold filter, and settles into cinnabar or
+  gold. No brush residue forms the seal, and there is no outline drawing, no falling
+  chips and no gleam. The seal is scaled and centred onto the brush's bounding box, so
+  the word changes script in place. The whole turn takes about 0.6s (a 1.7s timeline
+  played at 3x); leaving rewinds faster from wherever it is. Both scripts are large
+  (about 120px tall, up to about 215px on featured tiles), tilted -12°, and bleed past
+  the tile's top-right corner; tiles reserve headroom so titles stay clear. Where the
+  settled seal covers the tile's words, an inverted copy of the text shows through the
+  seal's own outline, cut as a mask when the hover starts, so words stay legible.
   Touch taps navigate without the effect. Reduced motion replaces it with a 220ms
-  cross-fade of the inverted tile and the two scripts. Colors come from `--hub-*`
-  tokens in `ui.css`, the tile's single owner.
+  cross-fade. Colors come from `--hub-*` tokens in `ui.css`, the tile's single owner.
 - **Dark theme.** `lib/ui/theme.ts` resolves Light, Dark or Match device; an inline
   pre-paint script sets `<html data-theme>` so nothing flashes. The choice is a
   per-device convenience in `localStorage`, not a learner record. Dark tokens keep the
@@ -795,6 +802,66 @@ Requested by the owner.
   answering it shrinks to a 56px replay beside the prompt so the solution fits.
   Playback is always a tap or Space, never automatic.
 
+### Tailwind v4 implementation rules (2026-11-03)
+
+Feature code is styled with Tailwind utilities. Requested by the owner after the
+CSS-to-Tailwind migration; these are the rules that kept it visually identical to
+the previous build.
+
+**Syntax**
+
+- Font sizes from tokens use `text-(length:--type-label)`. `text-(--type-label)` is
+  parsed as a color, and arbitrary sizes such as `text-[1.25rem]` fail
+  `npm run ui:foundation:check`. Colors from variables use `text-(color:--x)`.
+- Radii, durations and similar tokens use the variable shorthand:
+  `rounded-(--radius)`, `duration-(--motion-feedback)`. Prefer a named token
+  (`rounded-card`, `text-on-night-muted`) from `app/styles/tokens.css` over a variable.
+- Breakpoints are `xs` 420px, `md` 760px and `lg` 1040px (`max-md:`, `md:`, `lg:`);
+  use `max-[Npx]:` only for a legacy breakpoint with no token.
+- Keep units as the legacy CSS had them. A control that was `44px` is `w-[44px]`, not
+  `w-11`: rem utilities scale with 200% text and broke the phone reflow test.
+- `hover:` is wrapped in `@media (hover: hover)`, so touch devices never get it;
+  `translate-*` and `scale-*` set the `translate` and `scale` properties, not
+  `transform`. Do not combine them with a `transform:` rule on the same element.
+- Negative values are `-m-1`, not `m--1`. Never rewrite tokens inside string values
+  (`"large"` is data, not a class).
+
+**Cascade and layering**
+
+- Feature CSS in `app/styles/*.css` is unlayered; only the bare-element resets in
+  `base.css` sit in `@layer components`. Unlayered CSS beats Tailwind utilities
+  whatever the specificity.
+- So a utility on an element that unlayered CSS already styles loses silently:
+  `[data-slot="button"]` (display, padding, font, radius, gap), `.pinyin`, `.zh`,
+  `.small`, `.night-panel`, `[data-slot="empty"]`. Override with `!` (`justify-between!`,
+  `p-7!`) or move the rule into an owned CSS rule such as `.vocab-row`,
+  `.character-chip[data-slot="button"]` or `.character-picker-trigger[data-slot="button"]`.
+- Do not wrap `ui.css` or the button primitive in a layer to make utilities win; it
+  changes tabs, fields and every Button's geometry.
+- Before declaring a conversion done, compare computed styles against the previous
+  build at 390px and 1280px in both themes. A utility that is present in the class
+  list but overridden looks identical in the markup and different on screen.
+
+**Structure**
+
+- Recurring patterns are components (`NightPanel`, `ListCard`, `HubTile`, `Empty`,
+  `Badge`) or module-level named constants (`lessonRowClass`, `studyEmptyClass`), never
+  repeated 40-class strings. A constant belongs next to the component that owns it.
+- Put classes on the child element rather than `[&_h2]:` / `[&_p]:` selectors on the
+  parent. Child selectors remain only inside shared `components/ui/` primitives.
+- Marker classes (`study-state`, `vocab-row`, `lesson-row`, `dialogue-line`) exist only
+  as hooks for remaining CSS and tests. Do not add one without a rule or selector that
+  needs it, and prefer a `data-*` attribute or role.
+- Sanctioned global semantic classes: `.zh`, `.pinyin`, `.small`, `.muted`,
+  `.source-prose`, `.hide-pinyin`, `.font-large` and `sr-only`.
+- Real CSS stays for keyframes, the theme-toggle sky, the `.reader` / `:has()` layout
+  rules and the hub tile's `--hub-*` paint.
+- Ownership guards run in `npm run lint`: `.night-panel`, `.hub-tile`, `[data-segmented`,
+  `[data-slot="progress"]` and `[data-slot="list-card"]` are styled only in
+  `app/styles/ui.css`; feature code uses `<NightPanel>`, `<HubTile>`, `<ListCard>`,
+  `<Progress>`. `scripts/check-ui-foundation.mjs` rejects raw controls, font overrides
+  and arbitrary font sizes.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -807,6 +874,7 @@ Requested by the owner.
 - **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
 - **Do** use themed shadcn primitives for shared UI and Lucide for interface icons.
 - **Do** address the full current critique alongside the shared-component migration.
+- **Do** style feature code with Tailwind utilities, named constants or shared components, following the Tailwind v4 implementation rules above.
 
 ### Don't:
 
@@ -820,3 +888,4 @@ Requested by the owner.
 - **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
 - **Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented below. The shared night and gold tokens are not restricted.
 - **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.
+- **Don't** write `text-(--var)` for sizes, arbitrary `text-[..]` sizes, `[&_x]:` child selectors in feature code, or long repeated class strings; and don't trust a utility that unlayered CSS also styles without checking the computed result.
