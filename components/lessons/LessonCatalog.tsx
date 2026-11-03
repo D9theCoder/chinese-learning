@@ -61,12 +61,15 @@ export function LessonCatalog({
         ).length;
 
         return (
-          <div className="lesson-catalog-entry" key={lesson.id}>
+          <div
+            className="lesson-catalog-entry"
+            key={lesson.id}
+            data-started={studiedCount > 0 && !marksUnavailable ? "" : undefined}
+          >
           <Link
             className="lesson-row"
             href={`/lessons/${lesson.lesson_number}`}
           >
-            <span className="lesson-number">{lesson.lesson_number}</span>
             <div className="lesson-row-body">
               <div className="zh" lang="zh-Hans">
                 {lesson.title.zh}
@@ -77,6 +80,7 @@ export function LessonCatalog({
                 </div>
               ) : null}
               <div className="small">
+                <span className="lesson-row-no">Lesson {lesson.lesson_number}</span>
                 {lesson.title.en ?? "English title not supplied"}
               </div>
               {lesson.extraction.status !== "completed" ? (
@@ -104,6 +108,9 @@ export function LessonCatalog({
                       {flaggedCount} flagged
                     </Badge>
                   ) : null}
+                  <Badge variant="secondary" className="study-state" data-state="neutral">
+                    {lesson.vocabularyCount} words
+                  </Badge>
                 </div>
               ) : null}
             </div>

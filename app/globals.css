@@ -45,6 +45,17 @@
   --radius: 14px;
   --focus: #326fe4;
 
+  /* Night palette: the quiz's deep teal and lantern gold, shared so tabs,
+     hero panels and primary calls to action read as one bold system. */
+  --night: #123f44;
+  --night-deep: #0c3034;
+  --on-night: #eef6f3;
+  --on-night-muted: #a9c6c1;
+  --gold: #e3b54f;
+  --gold-deep: #b4872a;
+  --glow: #ffd27a;
+  --cinnabar: #c8423b;
+
   /* Typography: one Chinese-capable UI stack and the semantic roles in
      DESIGN.md. Values stay in rem so browser text scaling and the saved
      font-large preference keep working. */
@@ -77,6 +88,10 @@
   --motion-sheet-exit: 180ms;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Selection glide: indicators travel between options, panels rise in. */
+  --motion-glide: 420ms;
+  --motion-rise: 300ms;
+  --motion-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @theme inline {
   /* Tailwind's sans utility and preflight inherit the same Chinese-capable
@@ -631,14 +646,16 @@ a.express-menu-row:focus-visible {
    to the direct main child so reading sections never reveal individually;
    where React reuses the element across routes, nothing re-animates. */
 .main-content > :first-child {
-  animation: page-appear 140ms var(--motion-ease-out);
+  animation: page-appear var(--motion-rise) var(--motion-ease-glide);
 }
 @keyframes page-appear {
   from {
-    opacity: 0.55;
+    opacity: 0.4;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
+    transform: none;
   }
 }
 .desktop-nav {
@@ -711,12 +728,20 @@ a.express-menu-row:focus-visible {
   color: var(--primary);
 }
 .bottom-nav a[aria-current] svg {
-  background: var(--accent);
-  border-radius: 6px;
   box-sizing: content-box;
   padding: 3px 12px;
   margin-top: -3px;
   margin-bottom: -3px;
+}
+/* The mint backing is the gliding indicator: a pill centred over the icon. */
+.bottom-nav {
+  --slide-bg: var(--accent);
+  --slide-radius: 6px;
+}
+.bottom-nav > .slide-indicator {
+  width: 46px;
+  height: 28px;
+  transform: translate(calc(var(--slide-x, 0px) + (var(--slide-w, 0px) - 46px) / 2), var(--slide-y, 0px));
 }
 .skip-link {
   position: fixed;
@@ -1237,6 +1262,7 @@ a.express-menu-row:focus-visible {
   min-width: 0;
 }
 .search-tabs-list {
+  --slide-radius: 6px;
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
@@ -1258,9 +1284,6 @@ a.express-menu-row:focus-visible {
 }
 .search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
   box-shadow: none;
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--primary);
 }
 .search-scope-field {
   flex: 0 1 auto;
@@ -1432,14 +1455,26 @@ a.express-menu-row:focus-visible {
 .reader-view-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0;
   margin: 16px 0 8px;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  --slide-radius: 6px;
 }
-.reader-view-controls button[aria-pressed="true"] {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
+.reader-view-controls button {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  border-radius: 6px;
+  white-space: normal;
 }
+.reader-view-controls button:hover { color: var(--primary); }
 .learning-availability,
 .resume-source-notice {
   font-size: var(--type-label);
@@ -2004,19 +2039,19 @@ a.express-menu-row:focus-visible {
 .writing-page .express-audio-setup > summary { min-height: 44px; display: flex; align-items: center; font-size: inherit; }
 .writing-page .express-audio-setup[open] { flex-basis: 100%; }
 .writing-page .writing-canvas {
-  max-width: min(360px, max(210px, calc(100dvh - 590px - var(--writing-return-space, 0px))));
+  max-width: min(360px, max(210px, calc(100dvh - 700px - var(--writing-return-space, 0px))));
   margin-block: 8px;
 }
 .writing-page .practice-feedback { min-height: 2em; font-size: var(--type-label); margin-bottom: 4px; }
 .writing-page .practice-controls { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-bottom: 0; }
 .writing-page .practice-controls [data-slot="button"] { padding-inline: 8px; }
-.writing-page .practice-controls [aria-pressed="true"] { background: var(--accent); color: var(--primary); }
+.writing-page .practice-controls [aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
 @media (min-width: 760px) {
   .main-content:has(> .writing-page) { padding-bottom: 12px; }
   .writing-page .writing-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; }
   .writing-page .writing-summary > .writing-status { order: 1; }
   .writing-page .writing-summary > .study-actions { order: 2; }
-  .writing-page .writing-canvas { max-width: min(360px, max(240px, calc(100dvh - 500px - var(--writing-return-space, 0px)))); }
+  .writing-page .writing-canvas { max-width: min(360px, max(240px, calc(100dvh - 612px - var(--writing-return-space, 0px)))); }
 }
 .writing-canvas {
   width: 100%;
@@ -2727,8 +2762,61 @@ summary {
    Radix force-mounts inactive panels with hidden content, so inactive
    panels never animate. */
 [data-slot="tabs-content"][data-state="active"] {
-  animation: disclosure-in var(--motion-fast) var(--motion-ease-out);
+  animation: panel-rise var(--motion-rise) var(--motion-ease-glide);
 }
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sliding selection: one decorative indicator glides behind whichever option
+   is selected (aria-pressed, aria-selected, aria-current or Radix active).
+   Before the first measurement the selected option paints its own fill, so
+   selection is never invisible without script. */
+:where([data-slide-group]) {
+  position: relative;
+  --slide-bg: var(--primary);
+  --slide-fg: var(--primary-foreground);
+  --slide-radius: 7px;
+}
+[data-slide-group] { isolation: isolate; }
+.slide-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--slide-w, 0px);
+  height: var(--slide-h, 0px);
+  transform: translate(var(--slide-x, 0px), var(--slide-y, 0px));
+  border-radius: var(--slide-radius);
+  background: var(--slide-bg);
+  pointer-events: none;
+}
+[data-slide-ready] > .slide-indicator {
+  transition:
+    transform var(--motion-glide) var(--motion-ease-glide),
+    width var(--motion-glide) var(--motion-ease-glide),
+    height var(--motion-glide) var(--motion-ease-glide);
+}
+[data-slide-group]:not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  background: var(--slide-bg);
+}
+[data-slide-group][data-slide-group][data-slide-ready] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--slide-fg);
+}
+[data-slide-group][data-slide-group] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+  color: var(--slide-fg);
+}
+.bottom-nav { --slide-fg: var(--primary); }
+.search-filters-dialog [data-slide-group] > .slide-indicator { display: none; }
 @keyframes disclosure-in {
   from {
     opacity: 0.001;
@@ -2780,6 +2868,9 @@ details[open] > *:not(summary) {
   }
   .desktop-nav a:hover {
     background: var(--muted);
+  }
+  .desktop-nav {
+    --slide-radius: 8px;
   }
   .desktop-nav a[aria-current] {
     background: var(--primary);
@@ -3067,3 +3158,382 @@ details[open] > *:not(summary) {
   .session-heading { align-items: start; }
   .session-heading > [data-slot="button"] { margin-left: auto; }
 }
+
+/* ---- Night panels and gold actions ------------------------------------
+   The quiz's deep teal and lantern gold, promoted to a shared hero surface
+   so the bold identity carries across study pages. Flat: no shadows. */
+.night-panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
+    var(--night);
+  color: var(--on-night);
+  padding: 24px 26px;
+}
+.night-panel h1,
+.night-panel h2 { color: var(--on-night); }
+.night-panel :focus-visible { outline-color: var(--glow); }
+/* Gold call to action on night panels: a tone, not a registry variant. */
+[data-slot="button"][data-tone="gold"] {
+  background: var(--gold);
+  color: var(--night-deep);
+}
+[data-slot="button"][data-tone="gold"]:hover {
+  background: var(--glow);
+}
+
+/* ---- Lesson catalog ----------------------------------------------------
+   Lesson entries are cards with a studied-sections trail along the bottom
+   edge; a started lesson gets a teal edge so progress shows at a glance. */
+.lessons-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 28px;
+}
+.lessons-hero-copy h1 { margin: 0 0 4px; }
+.lessons-hero-copy p { margin: 0; color: var(--on-night-muted); }
+.lessons-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--on-night-muted);
+  font-size: var(--type-label);
+}
+.lessons-hero-stats strong {
+  color: var(--gold);
+  font-size: var(--type-title-compact);
+  font-variant-numeric: tabular-nums;
+}
+.lessons-hero-action[data-slot="button"] { flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .lessons-hero-action[data-slot="button"] { width: 100%; justify-content: space-between; }
+}
+
+.lesson-catalog-entry {
+  position: relative;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding-right: 8px;
+  transition:
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+.lesson-catalog-entry:hover,
+.lesson-catalog-entry:focus-within {
+  border-color: var(--selected-border);
+}
+.lesson-catalog-entry[data-started] { border-color: var(--selected-border); }
+.lesson-catalog-entry > .lesson-row {
+  padding: 18px 8px 22px 22px;
+}
+.lesson-row > svg {
+  flex: none;
+  color: var(--muted-foreground);
+  transition:
+    transform var(--motion-rise) var(--motion-ease-glide),
+    color var(--motion-feedback) var(--motion-ease-out);
+}
+.lesson-catalog-entry:hover .lesson-row > svg,
+.lesson-row:focus-visible > svg {
+  color: var(--primary);
+  transform: translateX(4px);
+}
+.lesson-row-no {
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid var(--border);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+.lesson-catalog-entry .lesson-row .zh {
+  font-size: var(--type-chinese);
+  font-weight: 500;
+  color: var(--primary);
+}
+.lesson-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5px;
+  background: var(--muted);
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+.lesson-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transform-origin: left;
+  transition: transform 700ms var(--motion-ease-glide);
+}
+
+/* ---- Writing: goal strip, stroke pips, confetti ------------------------- */
+.practice-goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 10px;
+  padding: 10px 16px;
+}
+.practice-goal-main { flex: 1 1 220px; min-width: 0; }
+.practice-goal-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: var(--type-label);
+  font-weight: 650;
+}
+.practice-goal-title svg { width: 18px; height: 18px; color: var(--gold); }
+.practice-goal-track {
+  height: 8px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.16);
+  overflow: hidden;
+}
+.practice-goal-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transform-origin: left;
+  transition: transform 700ms var(--motion-ease-glide), background-color var(--motion-reveal) var(--motion-ease-out);
+}
+.practice-goal-track > span[data-met] { background: var(--glow); }
+.practice-goal-count { margin: 6px 0 0; color: var(--on-night-muted); }
+.practice-goal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-label);
+  color: var(--on-night-muted);
+}
+.practice-goal-stats li { display: flex; align-items: center; gap: 6px; }
+.practice-goal-stats svg { width: 18px; height: 18px; }
+.practice-goal-stats strong { color: var(--on-night); font-size: var(--type-section); font-variant-numeric: tabular-nums; }
+.practice-goal-stats li[data-active] svg { color: var(--cinnabar); fill: var(--cinnabar); }
+.practice-goal-stats li:last-child svg { color: var(--gold); }
+.practice-goal-xp { font-variant-numeric: tabular-nums; }
+
+.stroke-pips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-height: 22px;
+  margin: 2px 0 6px;
+}
+.stroke-pips ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.stroke-pips li {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--control-border);
+  background: transparent;
+  transition: background-color var(--motion-reveal) var(--motion-ease-out), border-color var(--motion-reveal) var(--motion-ease-out);
+}
+.stroke-pips li[data-state="clean"] {
+  background: var(--gold);
+  border-color: var(--gold-deep);
+  animation: pip-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stroke-pips li[data-state="retry"] {
+  background: var(--warning-background);
+  border-color: var(--warning-text);
+  animation: pip-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pip-pop {
+  from { transform: rotate(45deg) scale(0.3); }
+  to { transform: rotate(45deg) scale(1); }
+}
+.stroke-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--type-label);
+  font-weight: 650;
+  color: var(--cinnabar);
+  animation: streak-in 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stroke-streak svg { width: 16px; height: 16px; fill: currentColor; }
+@keyframes streak-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confetti-fall 1.7s var(--motion-ease-out) var(--delay, 0ms) forwards;
+}
+.confetti-piece[data-wide] { width: 11px; height: 5px; }
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  45% { opacity: 1; transform: translate(calc(var(--dx) * 0.85), var(--dy)) rotate(calc(var(--rot) * 0.5)); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 240px)) rotate(var(--rot)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
+
+/* ---- Reading comfort: lessons, original source, Express ----------------
+   Section titles sit in a deep-teal band, field labels become quiet tags,
+   speakers and drills get tinted grounds, and prose gets a calmer rhythm.
+   Pure presentation: markup, order and source text are untouched. */
+.lesson-section {
+  border: 1px solid var(--vocabulary-border);
+  line-height: 1.75;
+}
+.reader-section-heading {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--night);
+  color: var(--on-night);
+}
+.reader-section-heading h2 { color: var(--on-night); }
+.reader-section-heading p,
+.reader-section-heading .small { color: var(--on-night-muted); margin: 0; }
+.reader-section-heading :focus-visible { outline-color: var(--glow); }
+.lesson-section h3 {
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--primary);
+}
+.source-label {
+  display: inline-block;
+  margin: 0 8px 2px 0;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--muted);
+  color: var(--primary);
+  font-size: var(--type-micro);
+  font-weight: 650;
+  line-height: 1.7;
+  vertical-align: 0.08em;
+}
+.source-fields > div { margin: 12px 0; }
+.source-prose { max-width: 72ch; }
+.speaker {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 650;
+  line-height: 1.7;
+}
+.dialogue-line { padding: 14px 12px; border-radius: 8px; border-bottom: 0; }
+.dialogue-line:nth-child(odd) { background: var(--vocabulary-hover); }
+.reader .dialogue-line { padding: 12px 14px; }
+.phonetics-content .source-list > li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--vocabulary-hover);
+}
+.source-table th { background: var(--table-head); color: var(--primary); }
+.source-table tbody tr:nth-child(even) td { background: var(--vocabulary-hover); }
+.vocabulary-entry { transition: background-color var(--motion-feedback) var(--motion-ease-out); }
+.vocabulary-entry:hover { background: var(--vocabulary-hover); }
+.section-actions { border-top-color: var(--vocabulary-border); }
+
+/* Express hub and lists: separate cards, arrows that lean toward the tap. */
+.express-hub-menu[data-slot="card"] {
+  background: transparent;
+  border: 0;
+  gap: 12px;
+  overflow: visible;
+}
+.express-hub-menu .express-menu-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+.express-hub-menu .express-menu-row:last-child { border-bottom: 1px solid var(--border); }
+a.express-hub-menu .express-menu-row:hover,
+.express-hub-menu a.express-menu-row:hover {
+  background: var(--surface);
+  border-color: var(--selected-border);
+}
+.express-menu-row > svg:last-child {
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+a.express-menu-row:hover > svg:last-child,
+a.express-menu-row:focus-visible > svg:last-child {
+  transform: translateX(4px);
+}
+.express-menu-icon { color: var(--primary); }
+
+/* ---- Motion: view swaps, press feedback, lists -------------------------- */
+/* Switching Learning/Original source remounts the sections; the first two
+   rise in one after another so the swap reads as movement, not a flash. */
+.reader > .lesson-section:nth-of-type(-n + 2) {
+  animation: panel-rise var(--motion-rise) var(--motion-ease-glide) backwards;
+}
+.reader > .lesson-section:nth-of-type(2) { animation-delay: 70ms; }
+[data-slot="button"]:not(:disabled):active,
+.express-menu-row:active,
+.lesson-row:active,
+.study-hub-row:active {
+  transform: scale(0.98);
+}
+[data-slot="button"],
+.express-menu-row,
+.lesson-row,
+.study-hub-row {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--motion-feedback);
+  transition-timing-function: var(--motion-ease-out);
+}
+.vocabulary-entry, .vocab-row, .character-chip, .lesson-map-link {
+  transition-property: background-color, border-color, color, opacity, transform;
+}
+.study-hub-row > svg:last-child {
+  transition: transform var(--motion-rise) var(--motion-ease-glide);
+}
+.study-hub-row:hover > svg:last-child { transform: translateX(4px); }
+
+/* Home's current lesson uses the shared night panel. Tone colors in printed
+   pinyin are tuned for light grounds, so on night they inherit muted ink. */
+.night-panel .small.muted,
+.night-panel .muted { color: var(--on-night-muted); }
+.night-panel .pinyin,
+.night-panel .pinyin * { color: var(--on-night-muted); }
+.night-panel .recent-study { border-bottom-color: rgb(255 255 255 / 0.18); }
+.current-lesson.night-panel { border: 0; }
+.current-lesson.night-panel [data-slot="button"][data-tone="gold"] { color: var(--night-deep); }

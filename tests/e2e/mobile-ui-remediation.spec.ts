@@ -14,8 +14,11 @@ for (const phone of [false, true]) {
     page.on("console", (message) => { if (message.type() === "error" && /hydrat|#418/i.test(message.text())) errors.push(message.text()); });
     try {
       await page.goto("/vocabulary");
+      // Phone layouts keep the scope tabs inside the Filters dialog.
+      if (phone) await page.getByRole("button", { name: "Filters", exact: true }).click();
       await page.getByRole("tab", { name: "Vocabulary", exact: true }).click();
       await page.getByRole("tab", { name: "Hanzi", exact: true }).click();
+      if (phone) await page.getByRole("button", { name: "Done", exact: true }).click();
       await page.getByRole("textbox", { name: "Search term" }).fill("你");
       await page.getByRole("button", { name: "Search", exact: true }).click();
       await expect(page.locator(".vocab-row").first()).toBeVisible();
@@ -35,7 +38,10 @@ for (const phone of [false, true]) {
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page.locator(".vocab-row")).toHaveCount(count);
       await expect(page.locator("#search-query")).toHaveValue("你");
-      await expect(page.locator(".search-scope-language [role=tab][data-state=active]")).toHaveText("Hanzi");
+      // Scoped to the language tablist: the nested Match tablist also has an active tab.
+      // On phone the item sheet covers the Filters dialog here, so only desktop checks it.
+      // A CSS locator is used because the open item sheet hides the page from role queries.
+      if (!phone) await expect(page.locator('[role=tablist][aria-label="Search language"] [role=tab][data-state=active]')).toHaveText("Hanzi");
       await page.goForward();
       await expect(page).toHaveURL(writingURL);
       await page.getByRole("link", { name: "Back to source search" }).click();

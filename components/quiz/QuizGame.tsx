@@ -39,9 +39,33 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+/** Publishes the real header and bottom-nav heights so the stage fits the viewport at any text size. */
+function useChromeSize() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const header = document.querySelector<HTMLElement>(".app-header");
+    const nav = document.querySelector<HTMLElement>(".bottom-nav");
+    const measure = () => {
+      root.style.setProperty("--chrome-top", `${header?.offsetHeight ?? 76}px`);
+      root.style.setProperty("--chrome-nav", `${nav?.offsetHeight ?? 0}px`);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    for (const node of [header, nav]) if (node) observer?.observe(node);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--chrome-top");
+      root.style.removeProperty("--chrome-nav");
+    };
+  }, []);
+}
+
 type Props = { config: QuizConfig; deck: QuizDeck; href: string; chapters: number[] | "all"; chapterLabel: string };
 
 export function QuizGame(props: Props) {
+  useChromeSize();
   return (
     <DevicePronunciationProvider scope={props.href}>
       <QuizRun key={props.href} {...props} />

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Dices, Play } from "lucide-react";
+import { Check, Dices, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
+import { SlidingGroup } from "@/components/ui/sliding-group";
 import { ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import { quizHref } from "@/lib/quiz/deck";
@@ -129,18 +130,21 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           <h2 id="quiz-chapters-title">Chapters</h2>
           <Button variant="ghost" onClick={surprise}><Dices aria-hidden="true" />Surprise me</Button>
         </div>
-        <div className="quiz-segmented" role="group" aria-label="Chapter scope">
+        <SlidingGroup className="quiz-segmented" role="group" aria-label="Chapter scope">
           <Button variant="secondary" aria-pressed={setup.scope === "chapters"} onClick={() => update({ scope: "chapters" })}>Choose chapters</Button>
           <Button variant="secondary" aria-pressed={setup.scope === "all"} onClick={() => update({ scope: "all" })}>All, shuffled</Button>
-        </div>
+        </SlidingGroup>
         {setup.scope === "chapters" ? <>
           <div className="quiz-chapters" role="group" aria-label="Chapters to include">
             {chapters.map((chapter) => (
               <Button key={chapter.lessonNumber} variant="secondary" className="quiz-chapter"
                 aria-pressed={setup.chapters.includes(chapter.lessonNumber)} onClick={() => toggleChapter(chapter.lessonNumber)}
                 aria-label={`Chapter ${chapter.lessonNumber}: ${chapter.titleEn ?? chapter.titleZh}`}>
-                <span className="quiz-chapter-number quiz-number">{chapter.lessonNumber}</span>
-                <span className="quiz-chapter-title" lang="zh-Hans">{chapter.titleZh}</span>
+                <span className="quiz-chapter-label">
+                  <span className="quiz-chapter-no quiz-number">Chapter {chapter.lessonNumber}</span>
+                  <span className="quiz-chapter-title" lang="zh-Hans">{chapter.titleZh}</span>
+                </span>
+                <Check className="quiz-chapter-check" aria-hidden="true" />
               </Button>
             ))}
           </div>
@@ -154,32 +158,32 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
       <div className="quiz-options">
         <section aria-labelledby="quiz-length-title">
           <h2 id="quiz-length-title">Questions</h2>
-          <div className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
+          <SlidingGroup className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
             {quizLengths.map((length) => (
               <Button key={length} variant="secondary" aria-pressed={setup.length === length} onClick={() => update({ length })}>{length}</Button>
             ))}
-          </div>
+          </SlidingGroup>
         </section>
         <section aria-labelledby="quiz-lives-title">
           <h2 id="quiz-lives-title">Lanterns</h2>
-          <div className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
+          <SlidingGroup className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
             {quizLives.map((lives) => (
               <Button key={lives} variant="secondary" aria-pressed={setup.lives === lives} onClick={() => update({ lives })}>
                 {lives === 5 ? "5, relaxed" : "3, strict"}
               </Button>
             ))}
-          </div>
+          </SlidingGroup>
         </section>
       </div>
 
-      <div className="quiz-start">
+      <div className="quiz-start night-panel">
         <p className="small" role="status">
           {!selected.length ? "Choose at least one chapter."
             : !available ? `${chapterLabel(selected, setup.scope === "all")} has no ${modeLabels[setup.mode].toLowerCase()} questions yet.`
             : available < setup.length ? `${chapterLabel(selected, setup.scope === "all")} has ${available} questions for this game, so the quiz will use all ${available}.`
             : `${modeLabels[setup.mode]} · ${chapterLabel(selected, setup.scope === "all")} · ${setup.length} questions from ${available} available`}
         </p>
-        <Button className="button-block quiz-start-button" disabled={!selected.length || !available || starting} onClick={start}>
+        <Button data-tone="gold" className="button-block quiz-start-button" disabled={!selected.length || !available || starting} onClick={start}>
           <Play aria-hidden="true" />{starting ? "Starting…" : "Start quiz"}
         </Button>
         <p className="small muted">Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern.</p>
