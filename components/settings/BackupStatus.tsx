@@ -11,17 +11,20 @@ export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
   const [busy, setBusy] = useState(false);
   if (status === undefined || (reminder && !status?.remind)) return null;
   if (status === null) return <StudyAlert variant="error">Export history could not be read. Check browser storage.</StudyAlert>;
-  const description = <>
-    <p>{status.lastExportAt ? `Last export on this browser: ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(status.lastExportAt))}.` : "No export has been recorded on this browser."}</p>
-    <p className="small muted">{status.changed} study records created or updated {status.lastExportAt ? "since that export" : "so far"}. An export records a download request; keep the file somewhere safe.</p>
-  </>;
-  if (!reminder) return <div className="backup-status" role="status">{description}</div>;
+  const lastExport = status.lastExportAt
+    ? `Last export on this browser: ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(status.lastExportAt))}.`
+    : "No export has been recorded on this browser.";
+  const changes = <><strong>{status.changed}</strong> study records created or updated {status.lastExportAt ? "since that export" : "so far"}. An export records a download request; keep the file somewhere safe.</>;
+  if (!reminder) return <div className="backup-status" role="status"><p>{lastExport}</p><p className="small muted">{changes}</p></div>;
   return <>
-    <StudyAlert variant="info" className="backup-reminder">
-      <strong>Keep a copy of your study records</strong>
-      {description}
+    <section className="backup-notice" role="status" aria-labelledby="backup-notice-title">
+      <div className="backup-notice-copy">
+        <h2 id="backup-notice-title">Keep a copy of your study records</h2>
+        <p>{lastExport}</p>
+        <p>{changes}</p>
+      </div>
       <div className="study-inline-actions">
-        <Button asChild variant="secondary"><Link href="/settings#backups">Export a backup</Link></Button>
+        <Button asChild><Link href="/settings#backups">Export a backup</Link></Button>
         <Button variant="ghost" disabled={busy} onClick={async () => {
           setBusy(true);
           try { await dismissBackupReminder(); setError(""); }
@@ -29,7 +32,7 @@ export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
           finally { setBusy(false); }
         }}>Remind me in a week</Button>
       </div>
-    </StudyAlert>
+    </section>
     {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}
   </>;
 }

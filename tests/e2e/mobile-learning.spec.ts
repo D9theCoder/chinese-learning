@@ -258,7 +258,7 @@ test("source order, vocabulary focus, scored and ungraded responses, and persist
   await vocabulary.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Practice writing 习", exact: true }),
+    page.getByRole("button", { name: "Practice writing 习", exact: true }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Add to vocabulary review", exact: true })

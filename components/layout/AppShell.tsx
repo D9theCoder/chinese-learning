@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import { desktopDestinations, mobileDestinations, matchesDestination, type Destination } from "@/lib/navigation/destinations";
@@ -28,15 +29,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
           <span>Chinese learning</span>
         </Link>
-        <Link
-          href={settings.href}
-          className="header-settings"
-          aria-label="Settings"
-          aria-current={current(settings)}
-        >
-          <Icon name={settings.icon} />
-          <span>Settings</span>
-        </Link>
+        <div className="header-actions">
+          <ThemeToggle />
+          <Link
+            href={settings.href}
+            className="header-settings"
+            aria-label="Settings"
+            aria-current={current(settings)}
+          >
+            <Icon name={settings.icon} />
+            <span>Settings</span>
+          </Link>
+        </div>
       </header>
       <div className="app-layout">
         <SlidingGroup as="nav" className="desktop-nav" aria-label="Main navigation">

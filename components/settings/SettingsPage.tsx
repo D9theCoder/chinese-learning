@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
+import { AppearanceSetting } from "./AppearanceSetting";
 import { recordExportInitiated } from "@/lib/storage/backup-status";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 export function SettingsPage() {
@@ -110,6 +111,7 @@ export function SettingsPage() {
       <InstallApp />
       <Card className="panel">
         <h2>Reading preferences</h2>
+        <AppearanceSetting />
         <div className="toolbar">
           <CheckboxField
             checked={

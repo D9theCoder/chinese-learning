@@ -91,7 +91,7 @@ export const BonusFuse = forwardRef<SVGSVGElement, { seconds: number; animate: b
 
 /** Small scene per game mode on the setup tiles; it plays while the tile is
  * hovered, focused, or selected. */
-export function ModeArt({ mode }: { mode: QuizMode | "soon" }) {
+export function ModeArt({ mode }: { mode: QuizMode }) {
   return (
     <svg className="quiz-mode-art" data-art={mode} viewBox="0 0 120 72" aria-hidden="true">
       {mode === "flashcards" ? <>
@@ -122,10 +122,15 @@ export function ModeArt({ mode }: { mode: QuizMode | "soon" }) {
         ))}
         <path d="M18 51l4 4 7-8" className="art-check" />
       </> : null}
-      {mode === "soon" ? <>
-        <g className="art-padlock">
-          <path d="M53 33v-5a7 7 0 0 1 14 0v5" />
-          <rect x="50" y="33" width="20" height="15" rx="3" />
+      {mode === "listen" ? <>
+        <path d="M14 30h8l10-9v30l-10-9h-8z" className="art-speaker" />
+        {[0, 1, 2].map((wave) => (
+          <path key={wave} className="art-wave" style={{ "--wave": wave } as React.CSSProperties}
+            d={`M${40 + wave * 7} ${28 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${16 + wave * 8}`} />
+        ))}
+        <g className="art-heard">
+          <rect x="74" y="20" width="32" height="32" rx="5" className="art-card" />
+          <text x="90" y="43" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">听</text>
         </g>
       </> : null}
     </svg>

@@ -18,7 +18,21 @@
   --quiz-correct-border: #3f8a6f;
   --quiz-wrong-bg: #fbe5e1;
   --quiz-wrong-text: #7d211d;
+  --quiz-paper-hover: #ffffff;
+  --quiz-missed-hover: #f6d3cd;
+  --quiz-knew-hover: #a3dbc6;
   --quiz-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Dark theme: paper becomes a dark card on the night stage; feedback keeps
+   its cinnabar and mint meaning at dark-ground contrast. */
+:root[data-theme="dark"] :is(.quiz-setup, .quiz-stage) {
+  --quiz-paper: #142a2e;
+  --quiz-paper-hover: #1b3539;
+  --quiz-correct-border: #5fae92;
+  --quiz-wrong-bg: #3b1e21;
+  --quiz-wrong-text: #f6a9ac;
+  --quiz-missed-hover: #4a2528;
+  --quiz-knew-hover: #255a4e;
 }
 .quiz-number { font-variant-numeric: tabular-nums; }
 
@@ -48,10 +62,10 @@
   text-align: left;
   white-space: normal;
 }
-.quiz-modes .quiz-mode[data-slot="button"]:hover { background: var(--vocabulary-hover); }
+.quiz-modes .quiz-mode[data-slot="button"]:hover:not([aria-pressed="true"]) { background: var(--vocabulary-hover); }
 .quiz-modes .quiz-mode[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--night);
+  border-color: var(--night);
 }
 .quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-window { background: var(--night-deep); }
 .quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-name { color: var(--on-night); }
@@ -68,10 +82,8 @@
 .quiz-mode-copy { font-weight: 400; font-size: var(--type-label); color: var(--muted-foreground); line-height: 1.45; padding-inline: 4px; }
 .quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-copy { color: var(--on-night-muted); }
 .quiz-mode-meta { margin-top: 6px; padding-inline: 4px; font-size: var(--type-micro); font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.quiz-mode-soon { opacity: 1; background: transparent; }
-.quiz-mode-soon .quiz-mode-window { background: var(--muted); }
-.quiz-mode-soon .quiz-mode-name { color: var(--muted-foreground); }
-.quiz-mode-soon .quiz-mode-meta { color: var(--warning-text); }
+.quiz-modes .quiz-mode .quiz-mode-meta[data-warning] { color: var(--warning-text); }
+.quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-meta[data-warning] { color: var(--gold); }
 
 .quiz-chapter-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .quiz-chapter-heading h2 { margin: 0; }
@@ -92,9 +104,9 @@
   white-space: normal;
 }
 .quiz-chapters .quiz-chapter[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--on-night);
 }
 .quiz-chapter-label { display: grid; gap: 1px; min-width: 0; }
 .quiz-chapter-no {
@@ -139,7 +151,7 @@
 .quiz-mode-art,
 .quiz-modes .quiz-mode[data-slot="button"] svg.quiz-mode-art { display: block; width: 100%; height: auto; aspect-ratio: 120 / 72; }
 .quiz-mode-art .art-card { fill: var(--quiz-paper); }
-.quiz-mode-art .art-card-back { fill: #d8e7e2; }
+.quiz-mode-art .art-card-back { fill: var(--muted); }
 .quiz-mode-art .art-glyph { fill: var(--foreground); font-size: 26px; font-family: var(--font-ui); font-weight: 450; }
 .quiz-mode-art .art-glyph-small { font-size: 17px; }
 .quiz-mode-art .art-gap { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
@@ -150,14 +162,16 @@
 .quiz-mode-art .art-option circle { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; }
 .quiz-mode-art .art-option line { stroke: var(--quiz-on-night-muted); stroke-width: 3; stroke-linecap: round; }
 .quiz-mode-art .art-check { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
-.quiz-mode-art .art-padlock * { fill: var(--muted); stroke: var(--muted-foreground); stroke-width: 2; }
-.quiz-mode-art .art-padlock path { fill: none; }
+.quiz-mode-art .art-speaker { fill: var(--quiz-gold); }
+.quiz-mode-art .art-wave { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
+.quiz-mode-art .art-heard { transform-box: fill-box; transform-origin: center; }
 
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip { animation: art-flip 2.4s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-drop { animation: art-drop 2.2s var(--quiz-ease-spring) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-option[data-correct="true"] rect { animation: art-pick 2.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-check { animation: art-check 2.2s var(--motion-ease-out) infinite; }
-.quiz-mode-soon:hover .art-padlock { animation: art-rattle 0.5s ease-in-out; transform-box: fill-box; transform-origin: top center; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-wave { animation: art-wave 1.6s var(--motion-ease-out) calc(var(--wave) * 0.18s) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-heard { animation: art-heard 1.6s var(--quiz-ease-spring) infinite; }
 @keyframes art-flip {
   0%, 30% { transform: rotateY(0); }
   50%, 80% { transform: rotateY(180deg); }
@@ -178,9 +192,13 @@
   55%, 90% { stroke-dashoffset: 0; }
   100% { stroke-dashoffset: 20; }
 }
-@keyframes art-rattle {
-  25% { transform: rotate(-6deg); }
-  75% { transform: rotate(6deg); }
+@keyframes art-wave {
+  0%, 100% { stroke: var(--quiz-on-night-muted); opacity: 0.45; }
+  25% { stroke: var(--quiz-gold); opacity: 1; }
+}
+@keyframes art-heard {
+  0%, 40%, 100% { transform: scale(1); }
+  55% { transform: scale(1.12) rotate(-3deg); }
 }
 
 /* ---------- Stage ---------- */
@@ -339,6 +357,56 @@
 .quiz-prompt-zh { margin: 10px auto 0; text-align: center; font-size: clamp(1.6rem, 6vw, 2.4rem); overflow-wrap: anywhere; }
 .quiz-prompt-pinyin.pinyin { margin: 14px auto 0; font-size: clamp(1.5rem, 6vw, 2rem); text-align: center; }
 
+/* Listen and pick: one large play control in place of written prompt text.
+   While the word plays, two ink rings spread from it like sound on water. */
+.quiz-listen { display: grid; justify-items: center; gap: 12px; }
+.quiz-listen > p { margin: 0; text-align: center; }
+.quiz-stage .quiz-listen-play[data-slot="button"] {
+  position: relative;
+  isolation: isolate;
+  width: 96px;
+  height: 96px;
+  min-height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--gold);
+  box-shadow: 0 0 0 6px var(--quiz-paper), 0 0 0 7px var(--border);
+  transition: transform var(--motion-feedback) var(--quiz-ease-spring), background var(--motion-feedback) var(--motion-ease-out);
+}
+.quiz-stage .quiz-listen-play[data-slot="button"] svg { width: 38px; height: 38px; }
+.quiz-stage .quiz-listen-play[data-slot="button"]:hover:not(:disabled) { background: var(--night-deep); transform: scale(1.04); }
+.quiz-stage .quiz-listen-play[data-slot="button"]:active:not(:disabled) { transform: scale(0.96); }
+.quiz-stage .quiz-listen-play[data-slot="button"]:disabled { background: var(--muted); color: var(--muted-foreground); }
+.quiz-listen-ripple {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 2px solid var(--gold-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .quiz-listen-ripple { border-color: var(--gold); }
+.quiz-listen[data-speaking] .quiz-listen-ripple { animation: listen-ripple 1.3s var(--motion-ease-out) infinite; }
+.quiz-listen[data-speaking] .quiz-listen-ripple + .quiz-listen-ripple { animation-delay: 0.65s; }
+@keyframes listen-ripple {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.quiz-listen .express-audio-note { justify-self: stretch; }
+/* Once answered, the card gives its height to the solution: prompt and a
+   smaller replay control share one row. */
+.quiz-stage[data-phase="feedback"] .quiz-listen { grid-auto-flow: column; justify-content: center; align-items: center; gap: 16px; }
+.quiz-stage[data-phase="feedback"] .quiz-listen .quiz-prompt { margin: 0; }
+.quiz-stage[data-phase="feedback"] .quiz-listen > p { display: none; }
+.quiz-stage[data-phase="feedback"] .quiz-listen-play[data-slot="button"] { width: 56px; height: 56px; min-height: 56px; box-shadow: none; }
+.quiz-stage[data-phase="feedback"] .quiz-listen-play[data-slot="button"] svg { width: 26px; height: 26px; }
+@media (max-height: 760px) {
+  .quiz-stage .quiz-listen-play[data-slot="button"] { width: 76px; height: 76px; min-height: 76px; }
+}
+
 .quiz-seal {
   position: absolute;
   top: 10px;
@@ -425,8 +493,8 @@
 .quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; }
 .quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); }
 .quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); }
-.quiz-stage .quiz-rate[data-rate="missed"]:hover { background: #f6d3cd; }
-.quiz-stage .quiz-rate[data-rate="knew"]:hover { background: #a3dbc6; }
+.quiz-stage .quiz-rate[data-rate="missed"]:hover { background: var(--quiz-missed-hover); }
+.quiz-stage .quiz-rate[data-rate="knew"]:hover { background: var(--quiz-knew-hover); }
 
 /* Answer options */
 .quiz-choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -439,7 +507,7 @@
   padding: 10px 14px 10px 10px;
   border: 1.5px solid transparent;
   border-radius: 8px;
-  background: rgb(251 250 245 / 0.96);
+  background: var(--quiz-paper);
   color: var(--foreground);
   text-align: left;
   font-weight: 500;
@@ -450,7 +518,7 @@
     border-color var(--motion-feedback) var(--motion-ease-out),
     opacity 300ms ease;
 }
-.quiz-stage .quiz-choice[data-slot="button"]:hover:not(:disabled) { background: #ffffff; border-color: var(--quiz-gold); }
+.quiz-stage .quiz-choice[data-slot="button"]:hover:not(:disabled) { background: var(--quiz-paper-hover); border-color: var(--quiz-gold); }
 .quiz-stage .quiz-choice[data-slot="button"]:active:not(:disabled) { transform: scale(0.98); }
 .quiz-choices[data-lang="zh"] .quiz-choice-text { font-size: var(--type-chinese-compact); font-weight: 450; letter-spacing: 0.03em; }
 .quiz-choice-text { min-width: 0; overflow-wrap: anywhere; }

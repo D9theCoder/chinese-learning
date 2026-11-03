@@ -95,10 +95,25 @@ function derivedChoice(entry: QuizVocabulary, pool: readonly QuizVocabulary[], r
   const options = variant === 0 ? [entry, ...distractors].map(meaningOf) : [entry, ...distractors].map((item) => item.hanzi);
   const { choices, answer } = shuffleChoices(options, 0, random);
   const base = { kind: "choice" as const, id: `derived:${entry.id}:${variant}`, lessonNumber: entry.lesson_number,
-    choices, answer, explanation: null, words: [toWord(entry)] };
+    choices, answer, explanation: null, audio: null, words: [toWord(entry)] };
   if (variant === 0) return { ...base, prompt: "What does this word mean?", promptZh: entry.hanzi, promptPinyin: null, choiceLang: "en" };
   if (variant === 1) return { ...base, prompt: `Which word means “${meaningOf(entry)}”?`, promptZh: null, promptPinyin: null, choiceLang: "zh" };
   return { ...base, prompt: "Which word has this printed pinyin?", promptZh: null, promptPinyin: entry.pinyin, choiceLang: "zh" };
+}
+
+/** Heard, not read: distractors never share the word's toned pinyin, so each
+ * option sounds different, and words of the same length come first so length
+ * alone does not give the answer away. */
+function listenChoice(entry: QuizVocabulary, pool: readonly QuizVocabulary[], random: () => number): ChoiceQuestion | null {
+  const length = [...entry.hanzi].length;
+  const distractors = shuffle(pool.filter((other) => other.hanzi !== entry.hanzi
+    && pinyinKey(other.pinyin) !== pinyinKey(entry.pinyin)), random)
+    .sort((a, b) => Number([...a.hanzi].length !== length) - Number([...b.hanzi].length !== length))
+    .slice(0, 3);
+  if (distractors.length < 3) return null;
+  const { choices, answer } = shuffleChoices([entry, ...distractors].map((item) => item.hanzi), 0, random);
+  return { kind: "choice", id: `listen:${entry.id}`, lessonNumber: entry.lesson_number, prompt: "Which word do you hear?",
+    promptZh: null, promptPinyin: null, audio: entry.hanzi, choiceLang: "zh", choices, answer, explanation: null, words: [toWord(entry)] };
 }
 
 function chapterBanks(source: QuizSource, chapters: readonly number[]) {
@@ -138,6 +153,9 @@ export function buildDeck(config: QuizConfig, source: QuizSource): QuizDeck {
           translation: sourceSentence?.translation?.trim() || item.translation,
           pinyin: sourceSentence?.pinyin?.trim() || null, fromSource: Boolean(sourceSentence), word: toWord(entry) }];
       });
+  } else if (config.mode === "listen") {
+    const taught = drillWords(source.vocabulary, Array.from({ length: Math.max(...config.chapters) }, (_, index) => index + 1));
+    pool = shuffle(words, random).flatMap((entry) => listenChoice(entry, words, random) ?? listenChoice(entry, taught, random) ?? []);
   } else {
     // Distractors come from the selected chapters, widening to everything
     // taught so far only when a small selection cannot supply three.
@@ -146,7 +164,7 @@ export function buildDeck(config: QuizConfig, source: QuizSource): QuizDeck {
     const authored = shuffle(banks.flatMap((bank) => bank.multiple_choice.map((item): ChoiceQuestion => {
       const { choices, answer } = shuffleChoices(item.choices, item.answer, random);
       return { kind: "choice", id: item.id, lessonNumber: bank.lesson_number, prompt: item.prompt, promptZh: item.prompt_zh,
-        promptPinyin: null, choiceLang: item.choice_lang, choices, answer, explanation: item.explanation,
+        promptPinyin: null, audio: null, choiceLang: item.choice_lang, choices, answer, explanation: item.explanation,
         words: item.vocab_ids.flatMap((id) => { const entry = vocabulary.get(id); return entry ? [toWord(entry)] : []; }) };
     })), random);
     const derived = shuffle(words, random).flatMap((entry) => derivedChoice(entry, words, random) ?? derivedChoice(entry, taught, random) ?? []);

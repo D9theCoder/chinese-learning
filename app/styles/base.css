@@ -118,10 +118,71 @@
   --default-transition-duration: var(--motion-feedback);
   --default-transition-timing-function: var(--motion-ease-out);
 }
+/* Dark theme: night study. The deep-teal shell becomes the ground, study
+   surfaces lift one step above it, and teal flips to a light mint ink so it
+   still marks primary actions and headings. Every text pair keeps the light
+   theme's contrast floor (4.5:1, tone colors included on mint selection).
+   The resolved theme is written to <html data-theme> before first paint by
+   the inline script in app/layout.tsx. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d1d20;
+  --foreground: #dbe7e4;
+  --surface: #142a2e;
+  --primary: #8ccfc0;
+  --primary-hover: #a6ddcf;
+  --primary-foreground: #0a2226;
+  --muted: #1c3438;
+  --muted-foreground: #a0b6b2;
+  --border: #2b4448;
+  --accent: #1d483f;
+  --pinyin-ink: #c1b1dc;
+  --tone-1: #f39aa8;
+  --tone-2: #97bdf0;
+  --tone-3: #dcc45f;
+  --tone-4: #d0a7e6;
+  --info-background: #18304a;
+  --info-text: #aecbf3;
+  --control-border: #6a8682;
+  --scrollbar-thumb: #3a5559;
+  --destructive: #f0868a;
+  --danger-background: #3b1e21;
+  --error-text: #f6a9ac;
+  --warning-background: #382f14;
+  --warning-text: #ecd28d;
+  --success-background: #16352a;
+  --success-text: #a3dcb8;
+  --selected-border: #5fae92;
+  --vocabulary-hover: #193236;
+  --vocabulary-border: #26403f;
+  --dialogue-border: #26403f;
+  --table-head: #1c3438;
+  --skeleton: #22393d;
+  --brand-border: #4d7d79;
+  --header-muted: #a9c6c1;
+  --writing-border: #6a8682;
+  --writing-guide: #26403f;
+  --writing-ink: #8ccfc0;
+  --writing-outline: #2f4a4e;
+  --writing-highlight: #6cc3a2;
+  --sheet-overlay: #020c0eb3;
+  --focus: #7aa5ff;
+  --night: #16484d;
+  --night-edge: rgb(255 255 255 / 0.08);
+  --cinnabar: #e2665e;
+}
 * {
   box-sizing: border-box;
 }
+/* The gutter is always reserved, so the scroll lock that Radix applies while a
+   select or dialog is open must not add its own scrollbar compensation. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+html .right-scroll-bar-position { right: 0 !important; }
 html {
+  scrollbar-gutter: stable;
   scroll-padding-top: 88px;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -325,12 +386,6 @@ a.express-menu-row:focus-visible {
   font-weight: 650;
   line-height: 1.4;
   color: var(--primary);
-}
-.express-hub-menu .express-menu-row {
-  min-height: 142px;
-}
-.express-hub-menu .express-menu-title {
-  font-size: var(--type-title);
 }
 .express-menu-description {
   display: block;
@@ -564,9 +619,6 @@ a.express-menu-row:focus-visible {
   .express-menu-icon {
     width: 30px;
   }
-  .express-hub-menu .express-menu-title {
-    font-size: var(--type-title-compact);
-  }
   .express-sentence[data-slot="card"],
   .express-grammar-detail[data-slot="card"] {
     padding: 20px 18px;
@@ -579,8 +631,9 @@ a.express-menu-row:focus-visible {
 .app-header {
   min-height: 76px;
   padding: 16px 24px;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  /* The shell is always night, in both themes. */
+  background: var(--night);
+  color: var(--on-night);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -624,8 +677,14 @@ a.express-menu-row:focus-visible {
   color: var(--header-muted);
 }
 .header-settings[aria-current] {
-  background: var(--primary-hover);
-  color: var(--primary-foreground);
+  background: rgb(255 255 255 / 0.12);
+  color: var(--on-night);
+}
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
 }
 .app-layout {
   max-width: 1320px;
@@ -637,23 +696,6 @@ a.express-menu-row:focus-visible {
   min-width: 0;
   width: 100%;
   overflow-wrap: anywhere;
-}
-/* Newly mounted route content appears with an almost-imperceptible fade.
-   Content is visible without the animation (graceful degradation). Scoped
-   to the direct main child so reading sections never reveal individually;
-   where React reuses the element across routes, nothing re-animates. */
-.main-content > :first-child {
-  animation: page-appear var(--motion-rise) var(--motion-ease-glide);
-}
-@keyframes page-appear {
-  from {
-    opacity: 0.4;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .desktop-nav {
   display: none;
@@ -801,22 +843,6 @@ a.express-menu-row:focus-visible {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 24px;
-}
-.current-lesson {
-  padding: 28px;
-}
-/* Lesson-title role for the Chinese title only. The recent-activity heading
-   above it keeps the shared section-heading role. */
-.current-lesson > h2 {
-  font-size: var(--type-lesson-title);
-  font-weight: 450;
-  letter-spacing: 0.02em;
-  margin: 10px 0 6px;
-}
-.current-lesson [data-slot="button"] {
-  margin-top: 24px;
-  width: 100%;
-  justify-content: space-between;
 }
 [data-slot="button"] {
   display: inline-flex;
@@ -1880,6 +1906,35 @@ a.express-menu-row:focus-visible {
 .sheet-practice {
   margin-top: 24px;
 }
+/* In-sheet writing practice: one compact screen with no scrolling. The canvas
+   takes whatever height the controls leave; Practice, Animate and Outline share
+   one row beneath it. */
+.sheet-writing {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.sheet-writing > [data-slot="button"]:first-child { grid-column: 1 / -1; justify-self: start; }
+.sheet-writing > .writing-canvas {
+  grid-column: 1 / -1;
+  order: 1;
+  width: 100%;
+  max-width: min(360px, max(110px, calc(85dvh - 420px)));
+  margin: 0 auto;
+}
+.sheet-writing > .stroke-pips { grid-column: 1 / -1; order: 2; }
+.sheet-writing > .practice-feedback { grid-column: 1 / -1; order: 3; min-height: 1.6em; margin: 0; }
+.sheet-writing > .button-block { grid-column: 1 / -1; order: 4; padding-inline: 8px; }
+.sheet-writing [data-slot="button"] { font-size: var(--type-label); white-space: nowrap; }
+.sheet-writing > .practice-controls { display: contents; }
+.sheet-writing .practice-controls > [data-slot="button"] { grid-column: span 3; order: 5; padding-inline: 8px; }
+.sheet-writing:has(.practice-controls > :nth-child(3)) .practice-controls > [data-slot="button"] { grid-column: span 2; }
+.sheet-writing:has(.practice-controls) .practice-controls > [data-slot="button"].primary-practice { grid-column: 1 / -1; }
+.vocabulary-sheet:has(.sheet-writing) { padding-top: 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.vocabulary-sheet:has(.sheet-writing) .sheet-head { margin-bottom: 4px; }
+.vocabulary-sheet:has(.sheet-writing) .meaning { margin: 0 0 4px; }
+.vocabulary-sheet:has(.sheet-writing) .vocab-meta { display: none; }
 .sheet-practice h3 {
   margin: 0 0 8px;
 }
@@ -2701,24 +2756,6 @@ summary {
     opacity var(--motion-feedback) var(--motion-ease-out);
 }
 
-/* Tabs: trigger feedback comes from the shared transition list above; the
-   mounted panel gets the same brief opacity feedback as native disclosures.
-   Radix force-mounts inactive panels with hidden content, so inactive
-   panels never animate. */
-[data-slot="tabs-content"][data-state="active"] {
-  animation: panel-rise var(--motion-rise) var(--motion-ease-glide);
-}
-@keyframes panel-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes disclosure-in {
   from {
     opacity: 0.001;
@@ -2790,9 +2827,6 @@ details[open] > *:not(summary) {
     margin: 10px 14px;
     width: auto;
   }
-  .current-lesson {
-    padding: 36px;
-  }
   .vocabulary-sheet {
     left: 50%;
     right: auto;
@@ -2819,10 +2853,7 @@ details[open] > *:not(summary) {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 36px;
-    align-items: start;
-  }
-  .home-columns > .panel {
-    margin-top: 30px;
+    align-items: stretch;
   }
   .reader-header {
     display: grid;
@@ -2965,9 +2996,6 @@ details[open] > *:not(summary) {
   .lesson-section {
     padding: 24px 18px;
   }
-  .current-lesson {
-    padding: 25px 22px;
-  }
   .reader-tools.toolbar {
     gap: 7px;
   }
@@ -3011,7 +3039,6 @@ details[open] > *:not(summary) {
 
 /* Connected study flows extend the existing flat, bilingual surfaces. */
 .recent-study { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
-.home-utilities { margin-block: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .study-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .study-filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-block: 18px; }
 .study-filter-row > *, .collection-practice-start > *, .flagged-row > *, .session-heading > * { min-width: 0; }
@@ -3051,7 +3078,6 @@ details[open] > *:not(summary) {
 .flagged-row > div { flex: 1; }
 .flagged-row > [data-slot="button"] { flex-shrink: 0; }
 .backup-status { margin-block: 16px; }
-.backup-reminder { margin-block: 24px; }
 #backups { scroll-margin-top: 24px; }
 @media (max-width: 759px) {
   .collection-practice-options [data-slot="select-trigger"] { width: 100%; }

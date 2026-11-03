@@ -12,20 +12,35 @@ import { SlidingGroup } from "@/components/ui/sliding-group";
 import { ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import { quizHref } from "@/lib/quiz/deck";
+import { mandarinVoice } from "@/lib/express/speech";
 import { chapterLabel, modeDescriptions, modeLabels, newSeed } from "@/lib/quiz/labels";
 import { quizLengths, quizLives, quizModes, selectionCounts, type QuizChapterSummary, type QuizConfig, type QuizMode } from "@/lib/quiz/types";
 
 type Setup = { mode: QuizMode; scope: "chapters" | "all"; chapters: number[]; length: QuizConfig["length"]; lives: QuizConfig["lives"] };
 const preferenceId = "quiz-setup";
-const comingSoon = [
-  { title: "Listen and pick", description: "Hear a word with device pronunciation, then choose it." },
-];
+
+/** Whether this device has a local Mandarin voice for Listen and pick. Voices
+ * can arrive late, so a missing voice is only reported after a short wait. */
+function useMandarinVoice() {
+  const [status, setStatus] = useState<"checking" | "ready" | "missing">("checking");
+  useEffect(() => {
+    const engine = "speechSynthesis" in window ? window.speechSynthesis : undefined;
+    if (!engine) { queueMicrotask(() => setStatus("missing")); return; }
+    const check = () => { if (mandarinVoice(engine.getVoices())) setStatus("ready"); };
+    check();
+    const timer = setTimeout(() => setStatus((current) => current === "ready" ? current : "missing"), 1500);
+    engine.addEventListener("voiceschanged", check);
+    return () => { clearTimeout(timer); engine.removeEventListener("voiceschanged", check); };
+  }, []);
+  return status;
+}
 
 export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const router = useRouter();
   const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
   const [setup, setSetup] = useState<Setup>({ mode: "choice", scope: "chapters", chapters: mounted.slice(0, 1), length: 10, lives: 5 });
   const [starting, setStarting] = useState(false);
+  const voice = useMandarinVoice();
 
   // Restore the last setup used on this device; ignore anything stale.
   useEffect(() => {
@@ -60,6 +75,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const selected = setup.scope === "all" ? mounted : setup.chapters;
   const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
   const available = counts[setup.mode];
+  const voiceless = setup.mode === "listen" && voice !== "ready";
   const update = (patch: Partial<Setup>) => setSetup((current) => ({ ...current, ...patch }));
   function toggleChapter(lesson: number) {
     update({ chapters: setup.chapters.includes(lesson)
@@ -73,7 +89,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     update({ scope: "chapters", chapters: picked.sort((a, b) => a - b) });
   }
   function start() {
-    if (!selected.length || !available) return;
+    if (!selected.length || !available || voiceless) return;
     setStarting(true);
     void db.preferences.put({ id: preferenceId, value: JSON.stringify(setup) }).catch(() => undefined);
     router.push(quizHref({ mode: setup.mode, chapters: setup.scope === "all" ? "all" : setup.chapters,
@@ -112,16 +128,11 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               <span className="quiz-mode-window"><ModeArt mode={mode} /></span>
               <span className="quiz-mode-name">{modeLabels[mode]}</span>
               <span className="quiz-mode-copy">{modeDescriptions[mode]}</span>
-              <span className="quiz-mode-meta">{bests[mode] ? `Best ${bests[mode]!.toLocaleString("en")}` : "No runs yet"}</span>
+              <span className="quiz-mode-meta" data-warning={mode === "listen" && voice === "missing" || undefined}>
+                {mode === "listen" && voice === "missing" ? "Needs a Mandarin voice"
+                  : bests[mode] ? `Best ${bests[mode]!.toLocaleString("en")}` : "No runs yet"}
+              </span>
             </Button>
-          ))}
-          {comingSoon.map((item) => (
-            <div key={item.title} className="quiz-mode quiz-mode-soon" aria-disabled="true">
-              <span className="quiz-mode-window"><ModeArt mode="soon" /></span>
-              <span className="quiz-mode-name">{item.title}</span>
-              <span className="quiz-mode-copy">{item.description}</span>
-              <span className="quiz-mode-meta">Coming soon</span>
-            </div>
           ))}
         </div>
       </section>
@@ -179,12 +190,14 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
       <NightPanel as="div" className="quiz-start">
         <p className="small" role="status">
-          {!selected.length ? "Choose at least one chapter."
+          {setup.mode === "listen" && voice === "checking" ? "Checking for a Mandarin voice on this device…"
+            : voiceless ? "Listen and pick needs a local Mandarin voice. Install or enable one in your device settings, then reload this page."
+            : !selected.length ? "Choose at least one chapter."
             : !available ? `${chapterLabel(selected, setup.scope === "all")} has no ${modeLabels[setup.mode].toLowerCase()} questions yet.`
             : available < setup.length ? `${chapterLabel(selected, setup.scope === "all")} has ${available} questions for this game, so the quiz will use all ${available}.`
             : `${modeLabels[setup.mode]} · ${chapterLabel(selected, setup.scope === "all")} · ${setup.length} questions from ${available} available`}
         </p>
-        <Button data-tone="gold" className="button-block quiz-start-button" disabled={!selected.length || !available || starting} onClick={start}>
+        <Button data-tone="gold" className="button-block quiz-start-button" disabled={!selected.length || !available || voiceless || starting} onClick={start}>
           <Play aria-hidden="true" />{starting ? "Starting…" : "Start quiz"}
         </Button>
         <p className="small muted">Power-ups: 50/50 removes two wrong answers, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern.</p>

@@ -60,23 +60,9 @@
 .vocabulary-entry:hover { background: var(--vocabulary-hover); }
 .section-actions { border-top-color: var(--vocabulary-border); }
 
-/* Express hub and lists: separate cards, arrows that lean toward the tap. */
-.express-hub-menu[data-slot="card"] {
-  background: transparent;
-  border: 0;
-  gap: 12px;
-  overflow: visible;
-}
-.express-hub-menu .express-menu-row:last-child { border-bottom: 1px solid var(--border); }
 .express-menu-icon { color: var(--primary); }
 
 /* ---- Motion: view swaps, press feedback, lists -------------------------- */
-/* Switching Learning/Original source remounts the sections; the first two
-   rise in one after another so the swap reads as movement, not a flash. */
-.reader > .lesson-section:nth-of-type(-n + 2) {
-  animation: panel-rise var(--motion-rise) var(--motion-ease-glide) backwards;
-}
-.reader > .lesson-section:nth-of-type(2) { animation-delay: 70ms; }
 [data-slot="button"]:not(:disabled):active,
 .express-menu-row:active,
 .lesson-row:active,

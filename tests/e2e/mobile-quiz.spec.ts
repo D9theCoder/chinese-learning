@@ -27,6 +27,7 @@ test("quiz setup starts a chapter run, saves progress, and records the finished 
   await page.goto("/quiz");
   await expect(page.getByRole("heading", { name: "Continue your quiz" })).toBeVisible();
   await page.getByRole("link", { name: "Continue" }).click();
+  await expect(page.locator(".quiz-progress .quiz-number")).toHaveText("2 / 10");
 
   // Keys 1–4 answer and Enter continues until the run ends.
   for (let index = 0; index < 12; index++) {

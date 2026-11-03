@@ -16,11 +16,12 @@ import { fileURLToPath } from "node:url";
 import process from "node:process";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const OWNED = [".night-panel", "[data-segmented", '[data-slot="progress"]', '[data-slot="list-card"]'];
+const OWNED = [".night-panel", ".hub-tile", "[data-segmented", '[data-slot="progress"]', '[data-slot="list-card"]'];
 const OWNER_CSS = "app/styles/ui.css";
 const TSX_BANS = [
   [/["'`\s]night-panel["'`\s]/, "use <NightPanel> from components/ui/night-panel"],
   [/["'`\s]list-card["'`\s]/, "use <ListCard> from components/ui/list-card"],
+  [/["'`\s]hub-tile["'`\s]/, "use <HubTile> from components/ui/hub-tile"],
   [/role=["']progressbar["']/, "use <Progress> from components/ui/progress"],
 ];
 

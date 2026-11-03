@@ -28,7 +28,7 @@ export type QuizBankChapter = {
   fill_blank: BankFillBlank[];
 };
 
-export const quizModes = ["flashcards", "fill", "choice"] as const;
+export const quizModes = ["flashcards", "fill", "choice", "listen"] as const;
 export type QuizMode = (typeof quizModes)[number];
 export const quizLengths = [10, 20, 30] as const;
 export const quizLives = [5, 3] as const;
@@ -59,6 +59,8 @@ export type ChoiceQuestion = {
   promptZh: string | null;
   /** Printed pinyin shown as the question itself (pronunciation items). */
   promptPinyin: string | null;
+  /** Hanzi heard through device pronunciation instead of read (Listen and pick). */
+  audio: string | null;
   choiceLang: "zh" | "en";
   choices: string[];
   answer: number;
@@ -102,6 +104,7 @@ export function selectionCounts(chapters: readonly QuizChapterSummary[]): Record
   return {
     flashcards: words,
     choice: words + chapters.reduce((total, chapter) => total + chapter.authoredChoice, 0),
+    listen: words,
     fill: chapters.reduce((total, chapter) => total + chapter.fill, 0),
   };
 }

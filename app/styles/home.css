@@ -1,0 +1,55 @@
+/* ---- Home: a hero lesson beside the catalog, then doors into practice ----
+   Placement only; the hero is a NightPanel and the doors are HubTiles. */
+.home-columns { margin-bottom: 28px; }
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.home-hero-body { display: grid; gap: 6px; }
+.home-hero-zh {
+  margin: 0;
+  font-size: clamp(3.25rem, 11vw, 6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--glow);
+}
+.home-hero-body .pinyin { margin: 0; font-size: var(--type-title-compact); }
+.home-hero-en { margin: 0; font-size: var(--type-title); color: var(--on-night); }
+.home-hero-lesson { margin: 4px 0 0; }
+.home-hero [data-slot="button"] { margin-top: 20px; width: 100%; justify-content: space-between; }
+.home-columns > section > .section-heading:first-child { margin-top: 0; }
+.home-tiles {
+  display: grid;
+  gap: 14px;
+  margin-block: 8px 28px;
+}
+@media (min-width: 760px) {
+  .home-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .home-hero { margin-bottom: 0; padding: 36px; }
+}
+.home-hero-mark {
+  position: absolute;
+  inset: 20px 26px auto auto;
+  z-index: -1;
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+  pointer-events: none;
+}
+.home-hero-mark-zh {
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgb(255 210 122 / 0.22);
+}
+.home-hero-mark-pinyin { margin-top: 6px; font-size: var(--type-label); letter-spacing: 0.08em; color: var(--on-night-muted); }
