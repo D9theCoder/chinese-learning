@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
   desktopDestinations,
@@ -13,11 +14,12 @@ import {
   type Destination,
 } from "@/lib/navigation/destinations";
 
+function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>) {
+  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[8px] px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden", className)} {...props} />;
+}
+
 const headerBarClass =
   "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline [&>span:last-child]:min-w-0 [&>span:last-child]:[overflow-wrap:normal]";
-const headerSettingsClass =
-  "header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[8px] px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden";
-
 const settings: Destination = {
   label: "Settings",
   href: "/settings",
@@ -46,15 +48,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
         <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />
-          <Link
+          <HeaderSettingsLink
             href={settings.href}
-            className={headerSettingsClass}
             aria-label="Settings"
             aria-current={current(settings)}
           >
             <Icon name={settings.icon} />
             <span className="max-xs:hidden">Settings</span>
-          </Link>
+          </HeaderSettingsLink>
         </div>
       </header>
       <div className="app-layout m-auto flex max-w-[1320px]">

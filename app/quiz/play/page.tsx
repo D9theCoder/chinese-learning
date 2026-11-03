@@ -5,8 +5,7 @@ import { buildDeck, parseQuizConfig, quizHref } from "@/lib/quiz/deck";
 import { chapterLabel, modeLabels } from "@/lib/quiz/labels";
 import { QuizGame } from "@/components/quiz/QuizGame";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
-import { studyEmptyClass } from "@/components/ui/class-names";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
 export const dynamic = "force-dynamic";
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
@@ -31,13 +30,13 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   const { config, all } = await readConfig(searchParams);
   if (!config)
     return (
-      <Empty className={studyEmptyClass}>
+      <StudyEmpty>
         <h1>This quiz link is incomplete</h1>
         <p>Choose a game and chapters to start a new quiz.</p>
         <Button asChild>
           <Link href="/quiz">Set up a quiz</Link>
         </Button>
-      </Empty>
+      </StudyEmpty>
     );
   const deck = buildDeck(config, await getQuizSource());
   const chapters = all ? ("all" as const) : config.chapters;

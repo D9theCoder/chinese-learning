@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -28,7 +28,6 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PronunciationNotice, PronunciationProvider, SoundButton } from "./Pronunciation";
@@ -45,8 +44,14 @@ import {
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { cachedSource } from "@/lib/storage/source-cache";
-import { expressWordListClass, studyStateClass, studyEmptyClass } from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { studyState } from "@/components/ui/study-state";
+import { WordListCard } from "@/components/express/WordListCard";
+
+function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
+  return <Card className={cn("data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-[420px]:data-[slot=card]:[--express-menu-inset:18px]", className)} {...props} />;
+}
 
 const expressControlsClass =
   "grid [grid-template-columns:minmax(0,_1fr)] gap-4 py-5 px-0 [border-block:1px_solid_var(--border)] lg:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] lg:gap-6";
@@ -60,9 +65,6 @@ const expressGrammarExampleClass = "py-5 px-0 border-b border-b-vocabulary-borde
 
 const expressHubMenuClass =
   "grid gap-3.5 mb-6.5 md:[grid-template-columns:minmax(0,_1.15fr)_minmax(0,_1fr)] md:[grid-template-rows:1fr_1fr]";
-
-const expressMenuClass =
-  "data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-[420px]:data-[slot=card]:[--express-menu-inset:18px]";
 
 const expressMenuCopyClass = "flex flex-1 min-w-0 flex-col items-start gap-[3px] [overflow-wrap:anywhere]";
 
@@ -340,7 +342,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         {overview.books.map((book) => (
           <section key={book.id} className="express-book">
             <h2>{book.title}</h2>
-            <Card className={expressMenuClass}>
+            <ExpressMenu>
               {book.chapters.map((chapter) => (
                 <MenuRow
                   key={chapter.lessonId}
@@ -362,7 +364,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
                   detail={`${chapter.wordCount} words`}
                 />
               ))}
-            </Card>
+            </ExpressMenu>
           </section>
         ))}
       </>
@@ -375,7 +377,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           description="Find the pattern behind the sentence."
           back={{ href: "/express", label: "Express Learn" }}
         />
-        <Card className={expressMenuClass}>
+        <ExpressMenu>
           {overview.categories.map((category) => (
             <MenuRow
               key={category.id}
@@ -391,7 +393,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
               detail={`${category.count} points`}
             />
           ))}
-        </Card>
+        </ExpressMenu>
         {overview.coverage.unclassified > 0 && (
           <p className="small muted">
             {overview.coverage.unclassified} further points await classification and remain in the source
@@ -408,7 +410,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           description="Choose a collection, then a situation you want to explore."
           back={{ href: "/express", label: "Express Learn" }}
         />
-        <Card className={expressMenuClass}>
+        <ExpressMenu>
           {overview.courses.map((course) =>
             course.status === "published" ? (
               <MenuRow
@@ -431,7 +433,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
               </div>
             ),
           )}
-        </Card>
+        </ExpressMenu>
       </>
     );
   if (path[0] === "topics" && path.length === 2) return <CourseTopics courseId={path[1]} />;
@@ -471,12 +473,12 @@ function CourseTopics({ courseId }: { courseId: string }) {
       ) : (
         <>
           {value.course.status === "upcoming" ? (
-            <Empty className={studyEmptyClass}>
+            <StudyEmpty>
               <h2>Upcoming</h2>
               <p>This level has no published material yet.</p>
-            </Empty>
+            </StudyEmpty>
           ) : (
-            <Card className={expressMenuClass}>
+            <ExpressMenu>
               {value.topics.map((topic) => (
                 <MenuRow
                   key={topic.id}
@@ -492,7 +494,7 @@ function CourseTopics({ courseId }: { courseId: string }) {
                     .join(" · ")}
                 />
               ))}
-            </Card>
+            </ExpressMenu>
           )}
         </>
       )}
@@ -838,7 +840,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 {search.get("q") ? ` matching “${search.get("q")}”` : ""}
               </p>
               {!current.entries.length ? (
-                <Empty className={studyEmptyClass}>
+                <StudyEmpty>
                   <h2>No matching entries</h2>
                   <p>Try another spelling or clear your search.</p>
                   {search.get("q") && (
@@ -852,21 +854,21 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                       Clear search
                     </Button>
                   )}
-                </Empty>
+                </StudyEmpty>
               ) : flaggedOnly && study.isLoading ? (
                 <Skeleton aria-label="Reading saved flags" />
               ) : flaggedOnly && study.error ? null : !displayed.length ? (
-                <Empty className={studyEmptyClass}>
+                <StudyEmpty>
                   <h2>No flagged entries here</h2>
                   <p>Flag an entry to return to it here. Load more to check the rest of this collection.</p>
                   <Button variant="secondary" onClick={() => setFlaggedOnly(false)}>
                     Show all entries
                   </Button>
-                </Empty>
+                </StudyEmpty>
               ) : branch === "words" ? (
                 <WordGroups entries={displayed} revision={current.revision} returnTo={currentRoute} />
               ) : branch === "grammar" ? (
-                <Card className={expressMenuClass}>
+                <ExpressMenu>
                   {displayed.map((entry) => (
                     <div
                       className="pb-3 border-b border-b-border last:border-b-0 express-grammar-row"
@@ -893,7 +895,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                       />
                     </div>
                   ))}
-                </Card>
+                </ExpressMenu>
               ) : (
                 <TopicEntries entries={displayed} revision={current.revision} returnTo={currentRoute} />
               )}
@@ -947,7 +949,7 @@ function WordGroups({
       {groups.map((group) => (
         <section className="express-word-group" key={group.id}>
           <h2>{group.title}</h2>
-          <Card className={expressWordListClass}>
+          <WordListCard>
             <VocabularyList
               pronunciation
               progressSnapshot={{ writing, study }}
@@ -964,7 +966,7 @@ function WordGroups({
                   .map((entry) => [entry.locator.itemId, entry.sourceHref!]),
               )}
             />
-          </Card>
+          </WordListCard>
         </section>
       ))}
     </>
@@ -988,7 +990,7 @@ function TopicEntries({
     <div className="grid gap-4">
       {entries.map((entry) =>
         entry.locator.kind === "word" ? (
-          <Card className={expressWordListClass} key={entry.locator.itemId}>
+          <WordListCard key={entry.locator.itemId}>
             <VocabularyList
               pronunciation
               progressSnapshot={{ writing, study }}
@@ -997,7 +999,7 @@ function TopicEntries({
               returnTo={returnTo}
               sourceLinks={entry.sourceHref ? { [entry.locator.itemId]: entry.sourceHref } : {}}
             />
-          </Card>
+          </WordListCard>
         ) : (
           <Card
             className={cn(expressGrammarDetailClass, "express-sentence")}
@@ -1085,7 +1087,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
     <Card className={cn(expressGrammarDetailClass, "express-grammar-detail")}>
       {study.error && <Failure message={study.error} retry={study.retry} />}
       {marks[entry.locator.itemId]?.studied ? (
-        <Badge variant="secondary" className={cn(studyStateClass, "study-state")} data-state="perfect">
+        <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
           Studied
         </Badge>
       ) : null}

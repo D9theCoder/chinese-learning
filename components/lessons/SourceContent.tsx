@@ -4,8 +4,8 @@ import { object, text, type SourceObject } from "@/lib/corpus/content";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
-import { meaningLearningTranslationClass } from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { LearningTranslation } from "@/components/lessons/LearningTranslation";
 
 const tableScrollClass = "max-w-full overflow-x-auto [overscroll-behavior-x:contain] my-4.5 mx-0";
 
@@ -114,9 +114,9 @@ export function SourceContent({
           content
         )}
         {translation ? (
-          <span className={cn(meaningLearningTranslationClass, "meaning learning-translation")} lang="en">
+          <LearningTranslation lang="en">
             {translation}
-          </span>
+          </LearningTranslation>
         ) : null}
       </>
     );

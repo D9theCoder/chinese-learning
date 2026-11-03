@@ -64,8 +64,8 @@ test("section study and flags survive reload and support quick return", async ({
   await jump.click();
   await expect(page).toHaveURL(new RegExp(`#${id}$`));
   await page.goto("/lessons");
-  await expect(page.locator('.lesson-row[href="/lessons/1"]')).toContainText("1 section studied");
-  await expect(page.locator('.lesson-row[href="/lessons/1"]')).toContainText("1 flagged");
+  await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 section studied");
+  await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 flagged");
 });
 
 test("real strokes synchronize neutral, yellow, and green across all study surfaces", async ({ page, context, browserName }) => {

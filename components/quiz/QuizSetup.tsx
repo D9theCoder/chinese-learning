@@ -360,7 +360,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </section>
       </div>
 
-      <NightPanel as="div" className="py-5.5! px-6! mb-7.5 quiz-start">
+      <NightPanel as="div" className="py-5.5 px-6 mb-7.5 quiz-start">
         <p className="small" role="status">
           {setup.mode === "listen" && voice === "checking"
             ? "Checking for a Mandarin voice on this device…"

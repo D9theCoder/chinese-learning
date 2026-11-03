@@ -5,7 +5,6 @@ import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { Check, RotateCcw, Shield, SkipForward, Split, Square, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Icon } from "@/components/layout/Icon";
@@ -34,7 +33,7 @@ import { quizHref } from "@/lib/quiz/deck";
 import { modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck, QuizQuestion, QuizWord } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
-import { studyEmptyClass } from "@/components/ui/class-names";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
 const quizBestBadgeClass =
   "flex items-center gap-2.5 mt-0 mb-3.5 mx-0 font-[650] text-(color:--quiz-cinnabar-deep)";
@@ -371,7 +370,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
 
   if (!deck.questions.length)
     return (
-      <Empty className={studyEmptyClass}>
+      <StudyEmpty>
         <h1>No questions in this selection</h1>
         <p>
           These chapters have no questions for {modeLabels[config.mode].toLowerCase()} yet. Choose other
@@ -380,7 +379,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         <Button asChild>
           <Link href="/quiz">Change quiz setup</Link>
         </Button>
-      </Empty>
+      </StudyEmpty>
     );
 
   if (state.phase === "finished") {

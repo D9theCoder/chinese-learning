@@ -10,17 +10,17 @@ import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
 import { toggleStudyMark, type StudyMarkState } from "@/lib/progress/study-marks";
 import { writingHref } from "@/lib/navigation/return-context";
-import { studyStateClass } from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { studyState } from "@/components/ui/study-state";
 
 const characterChipStudyStateClass =
   "border border-border bg-(color:--state-background) aria-[pressed=true]:bg-accent aria-[pressed=true]:border-selected-border [--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] data-[state=neutral]:bg-card hover:bg-(color:--state-background) [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform]";
 
-const writingCueStudyStateClass =
-  "[--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] bg-transparent text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] inline-flex items-center gap-1 text-(length:--type-label) font-semibold whitespace-nowrap";
+const writingCueClass =
+  "inline-flex items-center gap-1 text-(length:--type-label) font-semibold whitespace-nowrap";
 
-const writingStatusStudyStateClass =
-  "[--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] bg-(color:--state-background) text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] inline-flex items-center gap-1.5 w-fit py-1 px-2 rounded-[5px] text-(length:--type-micro) leading-[1.5] font-semibold";
+const writingStatusClass =
+  "inline-flex items-center gap-1.5 w-fit py-1 px-2 rounded-[5px] text-(length:--type-micro) leading-[1.5] font-semibold";
 
 export const writingLabels: Record<WritingStatus, string> = {
   neutral: "Writing not finished",
@@ -33,7 +33,7 @@ export function WritingBadge({ status }: { status: WritingStatus }) {
   return (
     <Badge
       variant="secondary"
-      className={cn(writingStatusStudyStateClass, "writing-status study-state")}
+      className={cn(studyState(), writingStatusClass, "writing-status study-state")}
       data-state={status}
       style={{ borderWidth: 0, whiteSpace: "normal" }}
     >
@@ -71,14 +71,14 @@ export function WritingCue({ status }: { status: WritingStatus }) {
   const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
   if (status === "neutral") {
     return (
-      <span className={cn(writingCueStudyStateClass, "writing-cue study-state")} data-state={status}>
+      <span className={cn(studyState({ surface: "bare" }), writingCueClass, "writing-cue study-state")} data-state={status}>
         <StatusIcon size={15} aria-hidden="true" />
         <span className="sr-only">{writingLabels.neutral}</span>
       </span>
     );
   }
   return (
-    <span className={cn(writingCueStudyStateClass, "writing-cue study-state")} data-state={status}>
+    <span className={cn(studyState({ surface: "bare" }), writingCueClass, "writing-cue study-state")} data-state={status}>
       <StatusIcon size={15} aria-hidden="true" />
       {writingLabels[status]}
     </span>
@@ -120,7 +120,7 @@ export function StudyActions({
           variant="secondary"
           aria-pressed={mark?.studied ?? false}
           disabled={busy || unavailable}
-          className={mark?.studied ? cn(studyStateClass, "study-state") : undefined}
+          className={mark?.studied ? cn(studyState(), "study-state") : undefined}
           data-state={mark?.studied ? "perfect" : undefined}
           onClick={() => void toggle("studied")}
         >

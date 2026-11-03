@@ -26,12 +26,10 @@ import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 
 import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
-import {
-  lessonSectionClass,
-  meaningLearningTranslationClass,
-  studyStateClass,
-} from "@/components/ui/class-names";
 import { cn } from "@/lib/utils";
+import { studyState } from "@/components/ui/study-state";
+import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
+import { LearningTranslation } from "@/components/lessons/LearningTranslation";
 
 const learningAvailabilityClass = "text-(length:--type-label) text-muted-foreground leading-[1.5]";
 
@@ -381,11 +379,10 @@ function LessonReaderContent({
     const studied = sectionIsStudied(section.id);
     const flagged = sectionIsFlagged(section.id);
     return (
-      <section
+      <LessonSectionShell
         key={`${mode}:${section.id}`}
         id={section.id}
         tabIndex={-1}
-        className={cn(lessonSectionClass, "lesson-section")}
         data-section-type={section.type}
       >
         <div className={cn(readerSectionHeadingClass, "reader-section-heading")}>
@@ -394,12 +391,11 @@ function LessonReaderContent({
               {section.title?.en ? (
                 section.title.en
               ) : translated ? (
-                <span
-                  className={cn(meaningLearningTranslationClass, "meaning learning-translation")}
+                <LearningTranslation
                   lang="en"
                 >
                   {translated}
-                </span>
+                </LearningTranslation>
               ) : (
                 section.type.replaceAll("_", " ")
               )}
@@ -407,7 +403,7 @@ function LessonReaderContent({
             {studied || flagged ? (
               <Badge
                 variant="secondary"
-                className={`[--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] bg-(color:--state-background) text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] study-state${flagged ? " study-flagged" : ""}`}
+                className={`${studyState()} study-state${flagged ? " study-flagged" : ""}`}
                 data-state={flagged ? "practiced" : "perfect"}
               >
                 {flagged && studied ? "Flagged · studied" : flagged ? "Flagged" : "Studied"}
@@ -454,7 +450,7 @@ function LessonReaderContent({
               <Button
                 variant="secondary"
                 size="lg"
-                className={studied ? cn(studyStateClass, "study-state") : undefined}
+                className={studied ? cn(studyState(), "study-state") : undefined}
                 data-state={studied ? "perfect" : undefined}
                 data-study-action="studied"
                 aria-pressed={studied}
@@ -482,7 +478,7 @@ function LessonReaderContent({
             id={section.id}
           />
         </div>
-      </section>
+      </LessonSectionShell>
     );
   };
   const viewControls = (

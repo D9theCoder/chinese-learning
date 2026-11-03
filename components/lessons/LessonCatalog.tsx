@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 
 import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
@@ -8,9 +7,7 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { Icon } from "@/components/layout/Icon";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { studyStateClass } from "@/components/ui/class-names";
 import { Button } from "@/components/ui/button";
-import { ListCard } from "@/components/ui/list-card";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import {
   DevicePronunciationProvider,
@@ -18,7 +15,8 @@ import {
   SoundButton,
 } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { lessonEntryClass, lessonRowClass } from "@/components/lessons/lesson-row-styles";
+import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
+import { studyState } from "@/components/ui/study-state";
 export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
   const lessonProgress = useLiveQuery(() => db.lessonProgress.toArray(), []);
   const { marks, isLoading: marksLoading, error: marksError, retry: retryStudyMarks } = useStudyMarks();
@@ -51,12 +49,11 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
           ).length;
 
           return (
-            <ListCard
-              className={lessonEntryClass}
+            <LessonEntry
               key={lesson.id}
               started={studiedCount > 0 && !marksUnavailable}
             >
-              <Link className={lessonRowClass} href={`/lessons/${lesson.lesson_number}`}>
+              <LessonRow href={`/lessons/${lesson.lesson_number}`}>
                 <div className="min-w-0 flex-1">
                   <div className="zh font-medium!" lang="zh-Hans">
                     {lesson.title.zh}
@@ -81,7 +78,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge
                         variant="secondary"
-                        className={cn(studyStateClass, "study-state")}
+                        className={cn(studyState(), "study-state")}
                         data-state={studiedCount ? "perfect" : "neutral"}
                       >
                         {studiedCount
@@ -91,7 +88,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                       {flaggedCount ? (
                         <Badge
                           variant="secondary"
-                          className={cn(studyStateClass, "study-state study-flagged")}
+                          className={cn(studyState(), "study-state study-flagged")}
                           data-state="practiced"
                         >
                           {flaggedCount} flagged
@@ -99,7 +96,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                       ) : null}
                       <Badge
                         variant="secondary"
-                        className={cn(studyStateClass, "study-state")}
+                        className={cn(studyState(), "study-state")}
                         data-state="neutral"
                       >
                         {lesson.vocabularyCount} words
@@ -108,9 +105,9 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                   ) : null}
                 </div>
                 <Icon name="arrow" />
-              </Link>
+              </LessonRow>
               {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
-            </ListCard>
+            </LessonEntry>
           );
         })}
       </div>
