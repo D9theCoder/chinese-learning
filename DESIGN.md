@@ -723,6 +723,11 @@ Requested by the owner so the whole product shares the quiz's bold character.
   quiz modes and chapters, navigation) are marked by a filled deep-teal indicator with
   white text. Mint remains for the mobile navigation backing, text selection, character
   chips, and search-filter tiles.
+- **One segmented frame.** Every exclusive choice (shared `TabsList`, `SlidingGroup
+  segmented`) is framed by a single `[data-segmented]` rule in `globals.css`: white
+  ground, 1px `control-border`, 8px frame, 3px inset, 44px options at button size and
+  weight 600. Feature CSS may place a control but never restyle it. The phone filter
+  dialog keeps its own full-width tile layout.
 - **Sliding indicator.** `SlidingGroup` and the shared `TabsList` render one decorative
   indicator that glides (420ms, `--motion-ease-glide`) to the selected option using
   transforms; the first paint is untransitioned, and the selected option paints its own

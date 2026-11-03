@@ -80,7 +80,7 @@ function SearchFilters({
           </FieldLegend>
           <TabsList
             aria-label="Search in"
-            className="search-tabs-list grid w-full grid-cols-4"
+            className="search-tabs-list"
           >
             {SCOPES.map((scope) => (
               <TabsTrigger key={scope.value} value={scope.value}>
@@ -101,7 +101,7 @@ function SearchFilters({
               </FieldLegend>
               <TabsList
                 aria-label="Search language"
-                className="search-tabs-list grid w-full grid-cols-4"
+                className="search-tabs-list"
               >
                 {LANGUAGES.map((item) => (
                   <TabsTrigger key={item.value} value={item.value}>

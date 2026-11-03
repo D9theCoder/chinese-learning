@@ -481,7 +481,7 @@ function LessonReaderContent({
     );
   };
   const viewControls = (
-    <SlidingGroup className="reader-view-controls" role="group" aria-label="Lesson view">
+    <SlidingGroup segmented className="reader-view-controls" role="group" aria-label="Lesson view">
       {(
         [
           ["learning", "Learning"],

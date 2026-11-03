@@ -130,7 +130,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           <h2 id="quiz-chapters-title">Chapters</h2>
           <Button variant="ghost" onClick={surprise}><Dices aria-hidden="true" />Surprise me</Button>
         </div>
-        <SlidingGroup className="quiz-segmented" role="group" aria-label="Chapter scope">
+        <SlidingGroup segmented className="quiz-segmented" role="group" aria-label="Chapter scope">
           <Button variant="secondary" aria-pressed={setup.scope === "chapters"} onClick={() => update({ scope: "chapters" })}>Choose chapters</Button>
           <Button variant="secondary" aria-pressed={setup.scope === "all"} onClick={() => update({ scope: "all" })}>All, shuffled</Button>
         </SlidingGroup>
@@ -158,7 +158,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
       <div className="quiz-options">
         <section aria-labelledby="quiz-length-title">
           <h2 id="quiz-length-title">Questions</h2>
-          <SlidingGroup className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
+          <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
             {quizLengths.map((length) => (
               <Button key={length} variant="secondary" aria-pressed={setup.length === length} onClick={() => update({ length })}>{length}</Button>
             ))}
@@ -166,7 +166,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </section>
         <section aria-labelledby="quiz-lives-title">
           <h2 id="quiz-lives-title">Lanterns</h2>
-          <SlidingGroup className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
+          <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
             {quizLives.map((lives) => (
               <Button key={lives} variant="secondary" aria-pressed={setup.lives === lives} onClick={() => update({ lives })}>
                 {lives === 5 ? "5, relaxed" : "3, strict"}

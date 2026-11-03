@@ -1261,30 +1261,6 @@ a.express-menu-row:focus-visible {
 .search-form [data-slot="input"] {
   min-width: 0;
 }
-.search-tabs-list {
-  --slide-radius: 6px;
-  display: inline-flex;
-  width: fit-content;
-  max-width: 100%;
-  height: auto;
-  flex-wrap: wrap;
-}
-.search-tabs-list [data-slot="tabs-trigger"] {
-  height: auto;
-  min-height: 44px;
-  min-width: 44px;
-  flex: none;
-  padding: 0 8px;
-  box-shadow: none;
-  color: var(--muted-foreground);
-  font-size: var(--type-label);
-}
-.search-tabs-list [data-slot="tabs-trigger"]:hover {
-  color: var(--foreground);
-}
-.search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
-  box-shadow: none;
-}
 .search-scope-field {
   flex: 0 1 auto;
   min-width: 0;
@@ -1329,9 +1305,6 @@ a.express-menu-row:focus-visible {
   .search-results {
     flex: 1 1 100%;
   }
-  .search-tabs-list [data-slot="tabs-trigger"] {
-    padding: 0 16px;
-  }
 }
 @media (max-width: 759px) {
   .search-filters-desktop {
@@ -1357,10 +1330,6 @@ a.express-menu-row:focus-visible {
   }
   .search-scope-field [data-slot="field-legend"] {
     display: contents;
-    font-size: var(--type-micro);
-  }
-  .search-tabs-list [data-slot="tabs-trigger"] {
-    padding: 0 4px;
     font-size: var(--type-micro);
   }
   .reader-header { gap: 2px 12px; }
@@ -1452,29 +1421,7 @@ a.express-menu-row:focus-visible {
 .reader {
   max-width: 900px;
 }
-.reader-view-controls {
-  display: flex;
-  flex-wrap: wrap;
-  width: fit-content;
-  max-width: 100%;
-  gap: 0;
-  margin: 16px 0 8px;
-  padding: 3px;
-  border: 1px solid var(--control-border);
-  border-radius: 8px;
-  background: var(--surface);
-  --slide-radius: 6px;
-}
-.reader-view-controls button {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted-foreground);
-  border-radius: 6px;
-  white-space: normal;
-}
-.reader-view-controls button:hover { color: var(--primary); }
+.reader-view-controls { margin: 16px 0 8px; }
 .learning-availability,
 .resume-source-notice {
   font-size: var(--type-label);
@@ -3537,3 +3484,48 @@ a.express-menu-row:focus-visible > svg:last-child {
 .night-panel .recent-study { border-bottom-color: rgb(255 255 255 / 0.18); }
 .current-lesson.night-panel { border: 0; }
 .current-lesson.night-panel [data-slot="button"][data-tone="gold"] { color: var(--night-deep); }
+
+/* ---- Segmented control: the one look for every exclusive choice ----------
+   Owned here, applied by SlidingGroup (segmented) and the shared TabsList, so
+   search scopes, the Learning/Original source toggle and quiz settings cannot
+   drift apart. Per-feature CSS may only place a control, never restyle it.
+   The phone filter dialog keeps its own full-width tile layout. */
+[data-segmented]:not(.search-filters-dialog [data-segmented]) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  --slide-radius: 6px;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--type-button);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
+  color: var(--muted-foreground);
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+  color: var(--primary);
+}
