@@ -8,6 +8,7 @@ import { useStudyMarks } from "@/lib/progress/study-marks";
 import { Icon } from "@/components/layout/Icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ListCard } from "@/components/ui/list-card";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -61,12 +62,15 @@ export function LessonCatalog({
         ).length;
 
         return (
-          <div className="lesson-catalog-entry" key={lesson.id}>
+          <ListCard
+            className="lesson-catalog-entry"
+            key={lesson.id}
+            started={studiedCount > 0 && !marksUnavailable}
+          >
           <Link
             className="lesson-row"
             href={`/lessons/${lesson.lesson_number}`}
           >
-            <span className="lesson-number">{lesson.lesson_number}</span>
             <div className="lesson-row-body">
               <div className="zh" lang="zh-Hans">
                 {lesson.title.zh}
@@ -77,6 +81,7 @@ export function LessonCatalog({
                 </div>
               ) : null}
               <div className="small">
+                <span className="lesson-row-no">Lesson {lesson.lesson_number}</span>
                 {lesson.title.en ?? "English title not supplied"}
               </div>
               {lesson.extraction.status !== "completed" ? (
@@ -104,13 +109,16 @@ export function LessonCatalog({
                       {flaggedCount} flagged
                     </Badge>
                   ) : null}
+                  <Badge variant="secondary" className="study-state" data-state="neutral">
+                    {lesson.vocabularyCount} words
+                  </Badge>
                 </div>
               ) : null}
             </div>
             <Icon name="arrow" />
           </Link>
           {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
-          </div>
+          </ListCard>
         );
       })}
     </div>

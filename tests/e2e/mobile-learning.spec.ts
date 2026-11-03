@@ -94,6 +94,9 @@ test("select menus and search tabs preserve preferences, character context, and 
   await expect(size).toHaveText("Larger");
 
   await page.goto("/vocabulary");
+  // Phone layouts move these scope tabs into the Filters dialog; this flow checks the inline desktop tabs.
+  const phoneViewport = page.viewportSize()!;
+  await page.setViewportSize({ width: 1280, height: 900 });
   const kind = page.getByRole("tablist", { name: "Search in" });
   const language = page.getByRole("tablist", { name: "Search language" });
   await language.getByRole("tab", { name: "Pinyin", exact: true }).click();
@@ -177,6 +180,7 @@ test("select menus and search tabs preserve preferences, character context, and 
       page.locator(".search-group-title").filter({ hasText: group }),
     ).toBeVisible();
 
+  await page.setViewportSize(phoneViewport);
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   const character = page.getByRole("button", { name: "Choose a source character", exact: true });
   await expect(character).toHaveText("习");

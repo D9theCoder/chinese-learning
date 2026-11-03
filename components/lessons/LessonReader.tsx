@@ -11,6 +11,7 @@ import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "./SourceDetails";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
+import { SlidingGroup } from "@/components/ui/sliding-group";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Badge } from "@/components/ui/badge";
 import { CheckboxField } from "@/components/ui/checkbox-field";
@@ -366,7 +367,7 @@ function LessonReaderContent({
     const flagged = sectionIsFlagged(section.id);
     return (
       <section
-        key={section.id}
+        key={`${mode}:${section.id}`}
         id={section.id}
         tabIndex={-1}
         className="lesson-section"
@@ -480,7 +481,7 @@ function LessonReaderContent({
     );
   };
   const viewControls = (
-    <div className="reader-view-controls" role="group" aria-label="Lesson view">
+    <SlidingGroup segmented className="reader-view-controls" role="group" aria-label="Lesson view">
       {(
         [
           ["learning", "Learning"],
@@ -490,7 +491,7 @@ function LessonReaderContent({
         <Button
           key={view}
           size="lg"
-          variant={mode === view ? "default" : "secondary"}
+          variant="secondary"
           aria-pressed={mode === view}
           onClick={() => {
             setMode(view);
@@ -500,7 +501,7 @@ function LessonReaderContent({
           {label}
         </Button>
       ))}
-    </div>
+    </SlidingGroup>
   );
   return (
     <DevicePronunciationProvider scope={`${lesson.id}:${mode}`}>

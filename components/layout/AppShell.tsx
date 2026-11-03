@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 import { Separator } from "@/components/ui/separator";
+import { SlidingGroup } from "@/components/ui/sliding-group";
 import { desktopDestinations, mobileDestinations, matchesDestination, type Destination } from "@/lib/navigation/destinations";
 
 const settings: Destination = {
@@ -38,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
       </header>
       <div className="app-layout">
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <SlidingGroup as="nav" className="desktop-nav" aria-label="Main navigation">
           {desktopDestinations.map((item) => (
             <Link key={item.href} href={item.href} aria-current={current(item)}>
               <Icon name={item.icon} />
@@ -57,19 +58,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             {settings.label}
           </Link>
           <p>Your learning records stay on this device.</p>
-        </nav>
+        </SlidingGroup>
         <main id="main" className="main-content">
           {children}
         </main>
       </div>
-      <nav className="bottom-nav" aria-label="Mobile navigation">
+      <SlidingGroup as="nav" className="bottom-nav" aria-label="Mobile navigation">
         {mobileDestinations.map((item) => (
           <Link key={item.href} href={item.href} aria-current={current(item)}>
             <Icon name={item.icon} />
             <span>{item.label}</span>
           </Link>
         ))}
-      </nav>
+      </SlidingGroup>
     </>
   );
 }

@@ -471,7 +471,7 @@ Character chips are direct one-character targets, with minimum width and height 
 
 ### Cards / Containers
 
-White, flat panels frame one study unit. Their shared surface radius and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a quiet divider border. Lesson catalog entries remain divider-separated rows rather than independent cards; their metadata explicitly labels `Extraction:`.
+White, flat panels frame one study unit. Their shared surface radius and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a quiet divider border. Lesson catalog entries are individual bordered cards (revised 2026-11-03); their metadata explicitly labels `Extraction:`.
 
 ### Inputs / Fields
 
@@ -681,7 +681,7 @@ lanterns (`quiz-cinnabar`), gold score and actions (`quiz-gold`), warm glow
 (`quiz-glow`, also the stage's focus outline), and light text on teal
 (`quiz-on-night`, `quiz-on-night-muted`). Correct answers use mint with
 `quiz-correct-border`; misses use `quiz-wrong-bg` with a cinnabar border.
-These tokens never leave the quiz. On phones the stage bleeds to the content
+The night, gold, glow, and cinnabar values were promoted to shared `:root` tokens on 2026-11-03 (see Bold unification); paper, correct, and wrong tokens stay quiz-only. On phones the stage bleeds to the content
 edges; from (760px) it becomes a centered (720px) panel with `quiz-stage`
 corners. Choice buttons stack on phones and pair into two columns for Chinese
 answers, and for English answers from (760px).
@@ -709,6 +709,52 @@ animated padlock without the dashed lantern outline; its tile uses the standard
 solid border. The quiz never marks study,
 enrolls review cards, or changes handwriting status.
 
+### Bold unification (2026-11-03)
+
+Requested by the owner so the whole product shares the quiz's bold character.
+
+- **Shared night palette.** `night`, `night-deep`, `on-night`, `on-night-muted`, `gold`,
+  `gold-deep`, `glow`, and `cinnabar` live in `:root`. `.night-panel` is the shared
+  hero surface (deep teal with a faint lantern glow) used by Home's current lesson,
+  the Lessons hero, the writing goal strip, and the quiz start panel. Its primary action
+  is gold, set with `data-tone="gold"` on the shared `Button` (registry source stays
+  untouched).
+- **Selection.** Mutually exclusive choices (tabs, view toggles, segmented controls,
+  quiz modes and chapters, navigation) are marked by a filled deep-teal indicator with
+  white text. Mint remains for the mobile navigation backing, text selection, character
+  chips, and search-filter tiles.
+- **One segmented frame.** Every exclusive choice (shared `TabsList`, `SlidingGroup
+  segmented`) is framed by a single `[data-segmented]` rule in `app/styles/ui.css`: white
+  ground, 1px `control-border`, 8px frame, 3px inset, 44px options at button size and
+  weight 600. Feature CSS may place a control but never restyle it. The phone filter
+  dialog keeps its own full-width tile layout.
+- **Single owner per shared pattern.** `NightPanel`, `Progress` (one 6px bar, `night` or
+  `light` tone) and `ListCard` (also the Express hub rows) live in `components/ui` and are
+  styled only in `app/styles/ui.css`, alongside the segmented frame. Feature stylesheets
+  (`lessons.css`, `writing.css`, `reader.css`, `quiz.css`) may place them, never restyle
+  them; `npm run ui:ownership:check` (part of `lint`) fails when they do.
+- **Sliding indicator.** `SlidingGroup` and the shared `TabsList` render one decorative
+  indicator that glides (420ms, `--motion-ease-glide`) to the selected option using
+  transforms; the first paint is untransitioned, and the selected option paints its own
+  fill until the indicator is measured. Desktop and mobile navigation use it too.
+- **Motion.** New tokens: `--motion-glide` (420ms), `--motion-rise` (300ms), and
+  `--motion-ease-glide`. Route content and tab panels rise 8-10px while fading in;
+  switching Learning/Original source rises the first two sections; arrows lean 4px on
+  hover; buttons and rows press to 0.98. Reduced motion removes all of it.
+- **Lessons.** The catalog opens with a night hero (lessons started, sections studied,
+  one gold continue action) and shows each lesson as a card with a progress trail along
+  its bottom edge, the lesson number in the English line, and the word count.
+- **Reading comfort.** Section titles sit in a deep-teal band; field labels become
+  quiet tags; dialogue speakers are mint tags on alternately tinted lines; drills and
+  tables get tinted grounds. Source text, order, and pinyin are unchanged.
+- **Writing rewards.** A night goal strip shows today's finished characters against a
+  goal of five, the day streak, and a level (100 XP per level; 10 base, one per stroke,
+  10 for a clean character). Stroke pips fill gold as strokes land, a flame counts runs of
+  clean strokes, and finishing a character releases confetti (large when clean). All
+  of it is derived from saved attempts and hidden or static under reduced motion.
+- **Quiz fit.** The play stage is exactly one viewport tall below the app chrome, so the
+  page never scrolls; only a very short viewport scrolls inside the stage.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -730,5 +776,5 @@ enrolls review cards, or changes handwriting status.
 - **Don't** add decorative shadows to the documented flat surface system.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
 - **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
-- **Don't** use the quiz game palette or spring motion outside `/quiz`.
+- **Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented below. The shared night and gold tokens are not restricted.
 - **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.

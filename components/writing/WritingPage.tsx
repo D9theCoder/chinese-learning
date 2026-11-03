@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPicker } from "./CharacterPicker";
+import { PracticeGoal } from "./PracticeGoal";
 import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -213,6 +214,7 @@ function WritingPractice() {
         }}><Icon name="back" />{returnLabel(returnTo)}</a></Button> : null}
         <h1>Writing practice</h1>
       </div>
+      <PracticeGoal />
       {selected && <div className="writing-summary" aria-live="polite">
         <div className="pronunciation-heading">
           <span className="zh" lang="zh-Hans">{selected.character}</span>

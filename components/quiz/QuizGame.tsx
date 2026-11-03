@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { Check, RotateCcw, Shield, SkipForward, Split, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Empty } from "@/components/ui/empty";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -39,9 +40,33 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+/** Publishes the real header and bottom-nav heights so the stage fits the viewport at any text size. */
+function useChromeSize() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const header = document.querySelector<HTMLElement>(".app-header");
+    const nav = document.querySelector<HTMLElement>(".bottom-nav");
+    const measure = () => {
+      root.style.setProperty("--chrome-top", `${header?.offsetHeight ?? 76}px`);
+      root.style.setProperty("--chrome-nav", `${nav?.offsetHeight ?? 0}px`);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    for (const node of [header, nav]) if (node) observer?.observe(node);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--chrome-top");
+      root.style.removeProperty("--chrome-nav");
+    };
+  }, []);
+}
+
 type Props = { config: QuizConfig; deck: QuizDeck; href: string; chapters: number[] | "all"; chapterLabel: string };
 
 export function QuizGame(props: Props) {
+  useChromeSize();
   return (
     <DevicePronunciationProvider scope={props.href}>
       <QuizRun key={props.href} {...props} />
@@ -240,10 +265,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         </Button>
         <div className="quiz-progress">
           <p><span>{modeLabels[config.mode]} · {chapterLabel}</span><span className="quiz-number">{state.index + 1} / {state.order.length}</span></p>
-          <div className="quiz-progress-track" role="progressbar" aria-label="Quiz progress"
-            aria-valuemin={0} aria-valuemax={state.order.length} aria-valuenow={state.answers.length}>
-            <span style={{ transform: `scaleX(${state.answers.length / state.order.length})` }} />
-          </div>
+          <Progress tone="night" aria-label="Quiz progress" value={state.answers.length} max={state.order.length} />
         </div>
         <p className="quiz-score" aria-label={`Score ${state.score}`}>
           <span className="quiz-number">{state.score.toLocaleString("en")}</span>

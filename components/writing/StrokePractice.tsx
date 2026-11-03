@@ -7,7 +7,8 @@ import { PracticeSession } from "@/lib/writing/practice-model";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Check, CircleCheck, RotateCcw } from "lucide-react";
+import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
+import { Confetti } from "./Confetti";
 
 type FeedbackKind =
   | "neutral"
@@ -57,6 +58,11 @@ export default function StrokePractice({
     setFeedbackText(value);
   }
   const [ready, setReady] = useState(false);
+  // Per-stroke result pips, the running clean-stroke streak, and the finish burst.
+  const [strokeTotal, setStrokeTotal] = useState(0);
+  const [pips, setPips] = useState<("clean" | "retry")[]>([]);
+  const [cleanRun, setCleanRun] = useState(0);
+  const [burst, setBurst] = useState<{ id: number; clean: boolean } | null>(null);
   const [outline, setOutline] = useState(!blind);
   const [started, setStarted] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -68,6 +74,9 @@ export default function StrokePractice({
     setLoadedKey(writerKey);
     setReady(false);
     setStarted(false);
+    setPips([]);
+    setCleanRun(0);
+    setBurst(null);
     setOutline(!blind);
   }
   useEffect(() => {
@@ -117,6 +126,7 @@ export default function StrokePractice({
           onLoadCharDataSuccess: () => {
             if (!abort.signal.aborted) {
               setReady(true);
+              setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind ? "Write from the source-word cue, or reveal the character when needed." : `${loaded.data.strokes.length} strokes.`,
               );
@@ -195,6 +205,9 @@ export default function StrokePractice({
     session.current = attempt;
     const activeGeneration = generation.current;
     setStarted(true);
+    setPips([]);
+    setCleanRun(0);
+    setBurst(null);
     setFeedback("Draw the first stroke.");
     frame.current?.scrollIntoView({ block: "start", behavior: "instant" });
     void instance.hideCharacter();
@@ -203,6 +216,7 @@ export default function StrokePractice({
       // Restart only the interrupted stroke through the public API. Completed
       // strokes and mistakes still belong to the same saved practice attempt.
       const mistakesBeforeResume = attempt.mistakes;
+      let strokeMistaken = false;
       void instance.quiz({
         quizStartStrokeNum: attempt.completedStrokes,
         showHintAfterMisses: false,
@@ -214,6 +228,10 @@ export default function StrokePractice({
           )
             return;
           attempt.correct(stroke.strokeNum, mistakesBeforeResume + stroke.totalMistakes);
+          const clean = !strokeMistaken;
+          strokeMistaken = false;
+          setPips((current) => [...current.slice(0, stroke.strokeNum), clean ? "clean" : "retry"]);
+          setCleanRun((run) => (clean ? run + 1 : 0));
           setFeedback(
             `${attempt.completedStrokes} of ${data.total} strokes complete.`,
             false,
@@ -227,6 +245,8 @@ export default function StrokePractice({
           ) {
             const mistakes = mistakesBeforeResume + stroke.totalMistakes;
             attempt.mistake(mistakes);
+            strokeMistaken = true;
+            setCleanRun(0);
             setFeedback(
               `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
               false,
@@ -247,12 +267,14 @@ export default function StrokePractice({
             void db.writingAttempts
               .put(record)
               .then(() => {
-                if (generation.current === activeGeneration)
+                if (generation.current === activeGeneration) {
+                  setBurst({ id: Date.now(), clean: record.totalMistakes === 0 });
                   setFeedback(
                     `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
                     false,
                     record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
                   );
+                }
               })
               .catch(() => {
                 if (generation.current === activeGeneration)
@@ -288,7 +310,20 @@ export default function StrokePractice({
         aria-describedby="writing-feedback"
       >
         <div className="writer-target" ref={target} />
+        {burst ? <Confetti key={burst.id} count={burst.clean ? 44 : 16} onDone={() => setBurst(null)} /> : null}
       </div>
+      {started && strokeTotal ? (
+        <div className="stroke-pips" aria-hidden="true">
+          <ol>
+            {Array.from({ length: strokeTotal }, (_, index) => (
+              <li key={index} data-state={pips[index] ?? "pending"} />
+            ))}
+          </ol>
+          {cleanRun >= 3 ? (
+            <span className="stroke-streak" key={cleanRun}><Flame />{cleanRun} clean</span>
+          ) : null}
+        </div>
+      ) : null}
       {failed ? (
         <Alert
           id="writing-feedback"
