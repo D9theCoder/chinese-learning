@@ -23,6 +23,23 @@ afterAll(async () => { await rm(fixture, { recursive: true, force: true }); });
 const browse = (params: string) => parseBrowse(new URLSearchParams(params));
 
 describe("Express canonical browsing", () => {
+  it("retries a failed lesson projection on the same service", async () => {
+    const catalog = await loadCatalog(process.cwd(), process.cwd(), "generated/express-catalog.json");
+    const repository = vi.fn(() => createRepository(process.cwd(), catalog.corpus_revision));
+    repository.mockRejectedValueOnce(new Error("book temporarily unavailable"));
+    const retrying = createExpressService({ catalog, repository });
+    const options = browse("book=dc2-ec1&lesson=1");
+    await expect(retrying.words(options)).rejects.toThrow("temporarily unavailable");
+    expect((await retrying.words(options)).entries.length).toBeGreaterThan(0);
+  });
+
+  it("searches printed grammar pinyin and English titles in their language filters", async () => {
+    const pinyin = await service.grammar(browse("book=dc2-ec1&category=word&q=nin+hao&language=pinyin"));
+    expect(pinyin.entries.map((entry) => entry.record.id)).toContain("dc2-ec1-l01-g01");
+    const english = await service.grammar(browse("book=dc2-ec1&category=sentence&q=S%2BV%2BO&language=english"));
+    expect(english.entries.map((entry) => entry.record.id)).toContain("dc2-ec1-l04-g01");
+  });
+
   it("discovers chapters, preserves every source word/group in order, and classifies all grammar", async () => {
     const overview = await service.overview();
     expect(overview.coverage).toEqual({ words: 501, grammar: 54, unclassified: 0 });

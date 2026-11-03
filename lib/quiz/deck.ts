@@ -90,7 +90,13 @@ function derivedChoice(entry: QuizVocabulary, pool: readonly QuizVocabulary[], r
     && (variant !== 2 || pinyinKey(other.pinyin) !== pinyinKey(entry.pinyin))), random)
     .sort((a, b) => Number(!a.part_of_speech.some((part) => entry.part_of_speech.includes(part)))
       - Number(!b.part_of_speech.some((part) => entry.part_of_speech.includes(part))));
-  const distractors = candidates.slice(0, 3);
+  const seenOptions = new Set<string>();
+  const distractors = candidates.filter((candidate) => {
+    const option = variant === 0 ? meaningOf(candidate).toLowerCase() : candidate.hanzi;
+    if (seenOptions.has(option)) return false;
+    seenOptions.add(option);
+    return true;
+  }).slice(0, 3);
   if (distractors.length < 3) return null;
   const options = variant === 0 ? [entry, ...distractors].map(meaningOf) : [entry, ...distractors].map((item) => item.hanzi);
   const { choices, answer } = shuffleChoices(options, 0, random);

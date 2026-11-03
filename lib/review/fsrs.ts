@@ -14,23 +14,25 @@ export async function enrollVocabulary(
   corpusRevision: string,
 ) {
   const id = `vocab:${source.id}:recognition`;
-  if (await db.reviewCards.get(id)) return false;
-  const card = createEmptyCard(new Date());
-  await db.reviewCards.add({
-    id,
-    sourceItemId: source.id,
-    kind: "recognition",
-    front: source.hanzi,
-    back: [source.pinyin, source.meaning].filter(Boolean).join("\n"),
-    corpusRevision,
-    card,
-    due: card.due.getTime(),
-    algorithmVersion: FSRSVersion,
-    updatedAt: new Date().toISOString(),
+  return db.transaction("rw", db.reviewCards, async () => {
+    if (await db.reviewCards.get(id)) return false;
+    const card = createEmptyCard(new Date());
+    await db.reviewCards.add({
+      id,
+      sourceItemId: source.id,
+      kind: "recognition",
+      front: source.hanzi,
+      back: [source.pinyin, source.meaning].filter(Boolean).join("\n"),
+      corpusRevision,
+      card,
+      due: card.due.getTime(),
+      algorithmVersion: FSRSVersion,
+      updatedAt: new Date().toISOString(),
+    });
+    return true;
   });
-  return true;
 }
-export async function rateCard(id: string, rating: Grade, session?: ReviewSession, expectedCard?: ReviewCard) {
+export async function rateCard(id: string, rating: Grade, session?: ReviewSession, expectedCard?: ReviewCard, expectedSession?: ReviewSession | null) {
   if (![Rating.Again, Rating.Hard, Rating.Good, Rating.Easy].includes(rating))
     throw new Error("Choose a valid review rating");
   return db.transaction("rw", db.reviewCards, db.reviewLogs, db.reviewSessions, async () => {
@@ -38,9 +40,11 @@ export async function rateCard(id: string, rating: Grade, session?: ReviewSessio
     if (!record) throw new Error("Review card was removed");
     if (record.suspended) throw new Error("This card is paused. Resume it before rating.");
     if (expectedCard && cardIdentity(record) !== cardIdentity(expectedCard)) throw new Error("This card changed in another tab. Reload and retry.");
-    if (session?.updatedAt) {
+    if (session) {
       const storedSession = await db.reviewSessions.get("current");
-      if (!storedSession || JSON.stringify(storedSession) !== JSON.stringify(session)) throw new Error("The review session changed in another tab. Reload and retry.");
+      const expected = session.updatedAt ? session : expectedSession;
+      if (JSON.stringify(storedSession ?? null) !== JSON.stringify(expected ?? null))
+        throw new Error("The review session changed in another tab. Reload and retry.");
     }
     const latest = await db.reviewLogs.orderBy("reviewedAt").last();
     const now = new Date(Math.max(Date.now(), latest ? Date.parse(latest.reviewedAt) + 1 : 0));
@@ -77,21 +81,23 @@ export async function enrollWriting(
   corpusRevision: string,
 ) {
   const id = `character:${character.codePointAt(0)?.toString(16)}:writing`;
-  if (await db.reviewCards.get(id)) return false;
-  const card = createEmptyCard(new Date());
-  await db.reviewCards.add({
-    id,
-    sourceItemId,
-    kind: "writing",
-    front: character,
-    back: "Practice this character, then choose a rating based on your own recall.",
-    corpusRevision,
-    card,
-    due: card.due.getTime(),
-    algorithmVersion: FSRSVersion,
-    updatedAt: new Date().toISOString(),
+  return db.transaction("rw", db.reviewCards, async () => {
+    if (await db.reviewCards.get(id)) return false;
+    const card = createEmptyCard(new Date());
+    await db.reviewCards.add({
+      id,
+      sourceItemId,
+      kind: "writing",
+      front: character,
+      back: "Practice this character, then choose a rating based on your own recall.",
+      corpusRevision,
+      card,
+      due: card.due.getTime(),
+      algorithmVersion: FSRSVersion,
+      updatedAt: new Date().toISOString(),
+    });
+    return true;
   });
-  return true;
 }
 
 function cardIdentity(card: ReviewCard) {

@@ -5,7 +5,7 @@ import type {
 } from "./types";
 
 /** Bump when evaluation semantics change; stored attempts keep their version. */
-export const EVALUATOR_VERSION = "v1";
+export const EVALUATOR_VERSION = "v2";
 
 export type ExerciseResponseMap = Record<string, string | string[]>;
 
@@ -45,29 +45,38 @@ export function normalizeAnswer(value: string): string {
 
 /**
  * Pinyin normalization: strips spaces and accepts either tone marks or
- * numeric tones. Strict mode keeps one tone digit per marked syllable;
+ * numeric tones. Strict mode keeps each tone attached to its vowel;
  * toneless mode compares base letters only (`ü` stays distinct from `u`).
  */
 export function normalizePinyinAnswer(
   value: string,
   mode: PinyinMode,
 ): string {
-  const decomposed = value
+  const normalized = value
     .normalize("NFKC")
     .toLocaleLowerCase()
     .replace(/v/gu, "ü")
-    .normalize("NFD");
+    .normalize("NFC");
+  // Convert numeric syllables to marks before removing spacing. The final
+  // vowel group belongs to the numbered syllable, including in joined input.
+  const marks = ["", "\u0304", "\u0301", "\u030c", "\u0300"];
+  const decomposed = normalized.replace(/([a-zü]+)([0-5])/gu, (token, letters: string, digit: string) => {
+    const tone = Number(digit);
+    if (tone === 0 || tone === 5) return letters;
+    const vowelGroup = /[aeiouü]+(?=[^aeiouü]*$)/u.exec(letters);
+    if (!vowelGroup) return token;
+    const vowels = vowelGroup[0];
+    const preferred = /[aeo]/u.exec(vowels);
+    const position = vowelGroup.index + (preferred?.index ?? vowels.length - 1);
+    return letters.slice(0, position + 1) + marks[tone] + letters.slice(position + 1);
+  }).normalize("NFD");
   const base: string[] = [];
-  const tones: number[] = [];
+  const tones: string[] = [];
+  let letterPosition = -1;
   for (const character of decomposed) {
-    if (/^[0-9]$/u.test(character)) {
-      const tone = Number(character);
-      tones.push(tone === 0 || tone === 5 ? 5 : tone);
-      continue;
-    }
     const mark = TONE_MARKS[character];
     if (mark !== undefined) {
-      tones.push(mark);
+      tones.push(`${letterPosition}:${mark}`);
       continue;
     }
     if (/\p{M}/u.test(character)) {
@@ -77,10 +86,10 @@ export function normalizePinyinAnswer(
     }
     if (/[\s'’·-]/u.test(character)) continue;
     base.push(character);
+    letterPosition += 1;
   }
-  while (tones.at(-1) === 5) tones.pop();
   const letters = base.join("").normalize("NFC");
-  return mode === "strict" ? `${letters}|${tones.join("")}` : letters;
+  return mode === "strict" ? `${letters}|${tones.join(",")}` : letters;
 }
 
 function normalizedValue(value: string, pinyin: PinyinMode | null): string {

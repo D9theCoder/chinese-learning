@@ -10,6 +10,26 @@ beforeEach(async () => { await clearSourceCache(); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("disposable persistent source cache", () => {
+  it("does not resurrect fallback content cleared by another tab while fetching", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
+    await cachedSource(url);
+    await sourceCache.responses.update(url, { savedAt: Date.now() - 6 * 60 * 1000 });
+    let reject!: (error: Error) => void;
+    const fetcher = vi.fn(() => new Promise<Response>((_, fail) => { reject = fail; }));
+    vi.stubGlobal("fetch", fetcher);
+    const request = cachedSource(url);
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+    // Another tab changes persistent state without this module's in-memory generation.
+    await sourceCache.transaction("rw", sourceCache.responses, sourceCache.metadata, async () => {
+      await sourceCache.responses.clear();
+      const previous = await sourceCache.metadata.get("generation");
+      await sourceCache.metadata.put({ id: "generation", generation: (previous?.generation ?? 0) + 1 });
+    });
+    const rejected = expect(request).rejects.toThrow("offline");
+    reject(new TypeError("offline"));
+    await rejected;
+  });
+
   it("reuses successful content across database reopen without another fetch", async () => {
     const fetcher = vi.fn().mockImplementation(() => Promise.resolve(envelope()));
     vi.stubGlobal("fetch", fetcher);

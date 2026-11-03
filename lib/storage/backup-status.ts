@@ -28,7 +28,7 @@ function countChangedSince(
 }
 
 export async function readBackupStatus(database: LearningDatabase = db, now = Date.now()) {
-  return database.transaction("r", [database.deviceState, database.lessonProgress, database.exerciseAttempts, database.writingAttempts, database.reviewLogs, database.reviewCards, database.studyMarks, database.collectionPractice], async () => {
+  return database.transaction("r", [database.deviceState, database.lessonProgress, database.exerciseAttempts, database.writingAttempts, database.reviewLogs, database.reviewCards, database.studyMarks, database.collectionPractice, database.quizResults], async () => {
     const state = await database.deviceState.get("backup");
     const since = state?.lastExportAt ? Date.parse(state.lastExportAt) : 0;
     const table = (value: Table) => value as unknown as TimestampedTable;
@@ -42,6 +42,7 @@ export async function readBackupStatus(database: LearningDatabase = db, now = Da
       countChangedSince(table(database.reviewCards), "updatedAt", since),
       countChangedSince(table(database.studyMarks), "updatedAt", since),
       countChangedSince(table(database.collectionPractice), "updatedAt", since),
+      countChangedSince(table(database.quizResults), "finishedAt", since),
     ]);
     const changed = counts.reduce((total, count) => total + count, 0);
     return {

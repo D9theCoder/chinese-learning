@@ -129,7 +129,7 @@ export function ReviewPage({
     if (!current || rating === Rating.Manual) return;
     setBusy(true);
     try {
-      const at = await rateCard(current.id, rating, session, current);
+      const at = await rateCard(current.id, rating, session, current, saved);
       setNow(at);
       setFailed(false);
       setMessage("Rating saved. The next review is scheduled on this device.");

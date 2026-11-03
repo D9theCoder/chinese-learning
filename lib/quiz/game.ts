@@ -143,7 +143,8 @@ export function isResumable(saved: QuizGameState | undefined | null, key: string
   if (!saved || saved.version !== 1 || saved.key !== key || saved.phase === "finished") return false;
   const ids = new Set([...deck.questions, ...deck.reserve].map((question) => question.id));
   return saved.order.length === deck.questions.length && saved.order.every((id) => ids.has(id))
-    && saved.index >= 0 && saved.index < saved.order.length && saved.lives > 0;
+    && saved.index >= 0 && saved.index < saved.order.length
+    && (saved.lives > 0 || (saved.lives === 0 && saved.phase === "feedback" && saved.feedback?.correct === false));
 }
 
 export function summarize(state: QuizGameState) {

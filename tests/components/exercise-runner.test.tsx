@@ -10,6 +10,7 @@ import {
 import { ExerciseRunner } from "@/components/exercises/ExerciseRunner";
 import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
 import type { SourceObject } from "@/lib/corpus/content";
+import { EVALUATOR_VERSION } from "@/lib/exercises/scoring";
 
 const REVISION = "a".repeat(64);
 
@@ -88,7 +89,7 @@ const submittedAttempt: ExerciseAttempt = {
     { itemId: "dc2-ec1-l04-ex02-i01", correct: true, earned: 1, max: 1 },
     { itemId: "dc2-ec1-l04-ex02-i02", correct: false, earned: 0, max: 1 },
   ],
-  evaluatorVersion: "v1",
+  evaluatorVersion: EVALUATOR_VERSION,
   corpusRevision: REVISION,
 };
 
@@ -145,7 +146,7 @@ describe("scored exercise runner", () => {
       score: 100,
       maxPoints: 2,
       earnedPoints: 2,
-      evaluatorVersion: "v1",
+      evaluatorVersion: EVALUATOR_VERSION,
       corpusRevision: REVISION,
     });
   });
@@ -201,6 +202,12 @@ describe("scored exercise runner", () => {
     await seedSubmittedAttempt({ corpusRevision: "b".repeat(64) });
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
 
+    expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
+    expect(document.querySelectorAll(".exercise-feedback")).toHaveLength(0);
+  });
+  it("keeps the previous evaluator's score without attaching obsolete correctness", async () => {
+    await seedSubmittedAttempt({ evaluatorVersion: "v1" });
+    render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
     expect(document.querySelectorAll(".exercise-feedback")).toHaveLength(0);
   });

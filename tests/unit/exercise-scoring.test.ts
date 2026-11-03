@@ -105,6 +105,13 @@ describe("exercise definitions", () => {
 });
 
 describe("answer normalization", () => {
+  it("keeps tones attached to the syllable that supplied them", () => {
+    expect(normalizePinyinAnswer("nǐ hao", "strict")).not.toBe(normalizePinyinAnswer("ni hǎo", "strict"));
+    expect(normalizePinyinAnswer("nǐ hǎo", "strict")).toBe(normalizePinyinAnswer("ni3hao3", "strict"));
+    expect(normalizePinyinAnswer("lǎo shi", "strict")).toBe(normalizePinyinAnswer("lao3shi5", "strict"));
+    expect(normalizePinyinAnswer("wo5men3", "strict")).toBe(normalizePinyinAnswer("wo měn", "strict"));
+  });
+
   it("normalizes whitespace, case, and terminal punctuation without rewriting Hanzi", () => {
     expect(normalizeAnswer("  Hàn   yǔ!  ")).toBe("hàn yǔ");
     expect(normalizeAnswer("我学习汉语。")).toBe("我学习汉语");
@@ -114,8 +121,8 @@ describe("answer normalization", () => {
     expect(normalizePinyinAnswer("xuéxí", "strict")).toBe(
       normalizePinyinAnswer("xue2xi2", "strict"),
     );
-    expect(normalizePinyinAnswer("mā", "strict")).toBe("ma|1");
-    expect(normalizePinyinAnswer("ma1", "strict")).toBe("ma|1");
+    expect(normalizePinyinAnswer("mā", "strict")).toBe("ma|1:1");
+    expect(normalizePinyinAnswer("ma1", "strict")).toBe("ma|1:1");
     expect(normalizePinyinAnswer("ma", "strict")).toBe("ma|");
   });
 
