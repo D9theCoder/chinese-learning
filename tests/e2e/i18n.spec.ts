@@ -41,3 +41,13 @@ test("source content and search follow the chosen language", async ({ page, requ
   const bahasa = await (await request.get("/api/corpus/search?kind=vocabulary&language=english&q=baik&lang=id")).json();
   expect(bahasa.data.length).toBeGreaterThan(0);
 });
+
+test("quiz questions, tags and feedback are Indonesian", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
+  await page.goto("/quiz/play?mode=choice&difficulty=easy&chapters=1&length=10&lives=5&seed=abcd1234");
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  const prompt = page.locator("#quiz-question");
+  await expect(prompt).toBeVisible();
+  await expect(page.getByText(/What does|Which word|Which sentence|Which tone|You want|In this/u)).toHaveCount(0);
+  await expect(page.locator("main").getByText(/\bChapter \d/u)).toHaveCount(0);
+});

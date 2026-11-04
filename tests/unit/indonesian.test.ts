@@ -5,6 +5,9 @@ import { compactPinyinQuery, derivePinyin, buildPinyinLexicon } from "@/lib/corp
 import { applyOverlay } from "@/lib/corpus/localize";
 import { applyBankOverlay } from "@/lib/quiz/localize";
 import { getLessonTranslations } from "@/lib/learning/translations";
+import { buildDeck } from "@/lib/quiz/deck";
+import { readFile } from "node:fs/promises";
+import type { QuizBankChapter } from "@/lib/quiz/types";
 import { records, text, object } from "@/lib/corpus/content";
 
 let repository: Awaited<ReturnType<typeof createRepository>>;
@@ -103,5 +106,30 @@ describe("Indonesian corpus", () => {
     expect(localized.multiple_choice[0].prompt).not.toBe(bank.multiple_choice[0].prompt);
     expect(applyOverlay({ a: ["x"] }, { "/a/0": "y" })).toEqual({ a: ["y"] });
     expect(records([{}]).length).toBe(1);
+  });
+
+  it("builds Indonesian quiz decks with translated text and the same answer key", async () => {
+    const load = async (language: "en" | "id") => {
+      const banks = await Promise.all([1, 2, 3].map(async (n) => {
+        const name = `l${String(n).padStart(2, "0")}.json`;
+        const bank: QuizBankChapter = JSON.parse(await readFile(`lib/quiz/bank/${name}`, "utf8"));
+        return language === "en" ? bank : applyBankOverlay(bank, JSON.parse(await readFile(`lib/quiz/bank/id/${name}`, "utf8")));
+      }));
+      return {
+        banks,
+        vocabulary: (await repository.index("vocabulary", language, false)) as never,
+        sentences: (await repository.index("sentences", language, false)) as never,
+      };
+    };
+    const [en, id] = [await load("en"), await load("id")];
+    for (const mode of ["choice", "fill"] as const) {
+      const config = { mode, difficulty: "medium" as const, chapters: [1, 2, 3], length: 30 as const, lives: 3 as const, seed: "xyz1" };
+      const a = buildDeck(config, en as never), b = buildDeck(config, id as never);
+      expect(b.questions.length).toBe(a.questions.length);
+      expect(b.questions.length).toBeGreaterThan(0);
+      const authored = (deck: typeof a) => deck.questions.filter((q) => q.id.startsWith("quiz-")).map((q) => q.id).sort();
+      expect(authored(b)).toEqual(authored(a));
+      expect(JSON.stringify(b.questions)).not.toEqual(JSON.stringify(a.questions));
+    }
   });
 });

@@ -35,7 +35,7 @@ import {
   type Reward,
 } from "@/lib/quiz/game";
 import { quizHref } from "@/lib/quiz/deck";
-import { chapterLabel, difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
+import { chapterLabel, difficultyLabels, modeLabels, newSeed, quizText } from "@/lib/quiz/labels";
 import type { ChoiceQuestion, FillQuestion, MatchQuestion, QuizConfig, QuizDeck, QuizQuestion, QuizWord, ScrambleQuestion } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
 import { AddMissedToReview } from "@/components/review/AddMissedToReview";
@@ -325,8 +325,8 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
     const lives = correct ? state.lives : shielded ? state.lives : state.lives - 1;
     setAnnouncement(
       correct
-        ? `Correct. Combo ×${multiplier(streak)}.`
-        : `${shielded ? t("Shield blocked the miss.") : `Lantern lost. ${lives} of ${state.maxLives} left.`} ${solutionText(question)}`,
+        ? t("Correct. Combo ×{multiplier}.", { multiplier: multiplier(streak) })
+        : `${shielded ? t("Shield blocked the miss.") : t("Lantern lost. {lives} of {max} left.", { lives, max: state.maxLives })} ${solutionText(t, question)}`,
     );
   }
   function usePower(kind: PowerUp) {
@@ -581,7 +581,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
       >
         <p className={quizCardMetaClass}>
           <T params={{ number: question.lessonNumber }}>{"Chapter {number}"}</T>
-          {question.kind === "choice" && question.tag ? ` · ${question.tag}` : null}
+          {question.kind === "choice" && question.tag ? ` · ${quizText(t, question.tag)}` : null}
           {` · ${t(difficultyLabels[config.difficulty])}`}
           {isBossRound(state) ? ` · ${t("Boss round, double points")}` : null}
         </p>
@@ -611,7 +611,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
             setAnnouncement(
               state.shield
                 ? t("Not a pair. Shield blocked the miss.")
-                : `Not a pair. Lantern lost. ${Math.max(0, state.lives - 1)} of ${state.maxLives} left.`,
+                : `${t("Not a pair.")} ${t("Lantern lost. {lives} of {max} left.", { lives: Math.max(0, state.lives - 1), max: state.maxLives })}`,
             );
           }}
           onMatch={(word) => setAnnouncement(`Matched ${word.hanzi}, ${word.meaning}.`)}
@@ -786,13 +786,14 @@ function QuestionBody({
   flip: () => void;
   onPlay: () => void;
 }) {
+  const t = useT();
   if (question.kind === "flash")
     return (
       <div className="[perspective:1100px] quiz-flash" data-flipped={state.flipped}>
         <h2 id="quiz-question" ref={heading} tabIndex={-1} className="sr-only">
           {state.flipped
-            ? `Answer for ${question.word.hanzi}`
-            : `What is ${question.word.hanzi}? Recall its pinyin and meaning.`}
+            ? t("Answer for {hanzi}", { hanzi: question.word.hanzi })
+            : t("What is {hanzi}? Recall its pinyin and meaning.", { hanzi: question.word.hanzi })}
         </h2>
         <div
           className={cn(quizFlashInnerClass, "quiz-flash-inner")}
@@ -901,7 +902,7 @@ function QuestionBody({
   return (
     <div className="quiz-choice-question">
       <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-        {question.prompt}
+        {quizText(t, question.prompt)}
       </h2>
       {question.promptZh ? (
         <p className={cn(quizHanziQuizPromptZhClass, "quiz-hanzi")} lang="zh-Hans">
@@ -1100,10 +1101,11 @@ function PowerButton({
 }
 
 function Solution({ question }: { question: QuizQuestion }) {
+  const t = useT();
   const words = questionWords(question);
   return (
     <div className="quiz-solution">
-      {question.kind === "choice" && question.explanation ? <p>{question.explanation}</p> : null}
+      {question.kind === "choice" && question.explanation ? <p>{quizText(t, question.explanation)}</p> : null}
       <ul className="list-none m-0 p-0 quiz-words">
         {words.map((word) => (
           <li key={word.id}>
@@ -1321,11 +1323,12 @@ function ScrambleBoard({
   );
 }
 
-function solutionText(question: QuizQuestion) {
+function solutionText(t: ReturnType<typeof useT>, question: QuizQuestion) {
   if (question.kind === "flash")
     return `${question.word.hanzi}: ${question.word.pinyin}, ${question.word.meaning}.`;
-  if (question.kind === "fill") return `The answer is ${question.options[question.answer]}.`;
-  if (question.kind === "match") return `The pairs are ${question.hanzi.map((word) => `${word.hanzi}, ${word.meaning}`).join("; ")}.`;
-  if (question.kind === "scramble") return `The sentence is ${question.sentence}`;
-  return `The answer is ${question.choices[question.answer]}.`;
+  if (question.kind === "fill") return t("The answer is {answer}.", { answer: question.options[question.answer] });
+  if (question.kind === "match")
+    return t("The pairs are {pairs}.", { pairs: question.hanzi.map((word) => `${word.hanzi}, ${word.meaning}`).join("; ") });
+  if (question.kind === "scramble") return t("The sentence is {sentence}", { sentence: question.sentence });
+  return t("The answer is {answer}.", { answer: question.choices[question.answer] });
 }
