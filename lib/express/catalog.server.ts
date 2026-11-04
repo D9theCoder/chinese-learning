@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { cache } from "react";
 import { createRepository } from "@/lib/corpus/repository";
 import { computeCorpusRevision } from "@/lib/corpus/version.server";
+import type { Language } from "@/lib/i18n";
 import type { ExpressCatalog } from "./types";
 
 function canonicalJson(value: unknown): string {
@@ -50,7 +51,20 @@ async function openExpress() {
     }
     return pending;
   }
-  return { catalog, repository };
+  async function curation(language: Language): Promise<Record<string, string>> {
+    if (language === "en") return {};
+    try {
+      return JSON.parse(await readFile(resolve(appRoot, "lib/express/curation", `${language}.json`), "utf8"));
+    } catch {
+      return {};
+    }
+  }
+  const curations = new Map<Language, Promise<Record<string, string>>>();
+  return { catalog, repository, curation: (language: Language) => {
+    let pending = curations.get(language);
+    if (!pending) curations.set(language, pending = curation(language));
+    return pending;
+  } };
 }
 export type ExpressSource = Awaited<ReturnType<typeof openExpress>>;
 // Immutable source snapshot only. Restart after intentional source/curation changes.

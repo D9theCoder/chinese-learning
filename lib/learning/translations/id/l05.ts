@@ -1,0 +1,32 @@
+/** App-authored Indonesian learning aids; not validated textbook translations. */
+const translations: Record<string, string> = {
+  "我叫林娜，我是法国留学生。我家有四口人：爸爸、妈妈、哥哥和我。我爸爸是职员，我妈妈是老师，哥哥和我都是大学生。": "Nama saya Linna, dan saya mahasiswa asing asal Prancis. Ada empat orang dalam keluarga saya: ayah, ibu, kakak laki-laki, dan saya. Ayah saya pegawai kantor, ibu saya guru, dan kakak laki-laki serta saya keduanya mahasiswa.",
+  "你家有几口人？": "Berapa jumlah anggota keluarga kamu?",
+  "我家有三口人。": "Ada tiga orang dalam keluarga saya.",
+  "你家有什么人？": "Siapa saja anggota keluarga kamu?",
+  "我家有爸爸、妈妈和我。": "Dalam keluarga saya ada ayah, ibu, dan saya.",
+  "你爸爸、妈妈做什么工作？": "Apa pekerjaan ayah dan ibu kamu?",
+  "我爸爸是律师，妈妈是医生。": "Ayah saya pengacara, dan ibu saya dokter.",
+  "林娜，你们班有多少个学生？": "Linna, berapa jumlah siswa di kelasmu?",
+  "十六个。": "Enam belas siswa.",
+  "你们班有几个法国人？": "Berapa jumlah orang Prancis di kelasmu?",
+  "我们班有两个法国人。": "Ada dua orang Prancis di kelas kami.",
+  "你们班有韩国人吗？": "Apakah ada siswa Korea di kelasmu?",
+  "有。": "Ada.",
+  "有几个韩国人？": "Berapa jumlah siswa Korea?",
+  "有四个韩国人。": "Ada empat siswa Korea.",
+  "林娜家有几口人？": "Berapa jumlah anggota keluarga Linna?",
+  "林娜家有什么人？": "Siapa saja anggota keluarga Linna?",
+  "林娜的爸爸做什么工作？妈妈呢？": "Apa pekerjaan ayah Linna? Bagaimana dengan ibunya?",
+  "朱云家有几口人？": "Berapa jumlah anggota keluarga Zhu Yun?",
+  "朱云家有什么人？": "Siapa saja anggota keluarga Zhu Yun?",
+  "朱云的爸爸做什么工作？妈妈呢？": "Apa pekerjaan ayah Zhu Yun? Bagaimana dengan ibunya?",
+  "林娜的班有多少学生？": "Berapa jumlah siswa di kelas Linna?",
+  "林娜的班有几个法国人？": "Berapa jumlah orang Prancis di kelas Linna?",
+  "斜钩": "goresan kait miring",
+  "卧钩": "goresan kait rebah",
+  "横折钩": "goresan mendatar-patah-kait",
+  "横折弯钩": "goresan mendatar-patah-lengkung-kait",
+};
+
+export default translations;

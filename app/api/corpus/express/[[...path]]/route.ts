@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService, ExpressRequestError, parseBrowse } from "@/lib/express/projection.server";
+import { requestLanguage } from "@/lib/i18n/server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
 
 export const runtime = "nodejs";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
   try {
-    const service = createExpressService(await getExpressSource());
+    const service = await createExpressService(await getExpressSource(), await requestLanguage(request));
     const path = (await params).path ?? [];
     const options = parseBrowse(new URL(request.url).searchParams);
     let data: unknown;

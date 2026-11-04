@@ -33,7 +33,7 @@ export async function generateMetadata({ params, searchParams }: {
         if (course) title = topic ? `${topic.title} · HSK ${course.level}` : `HSK ${course.level} topics`;
       } else if (path[0] === "grammar" && path[2]) {
         const book = (await searchParams).book ?? source.catalog.books[0]?.id ?? "";
-        const entry = await createExpressService(source).grammarDetail(book, path[1], path[2]);
+        const entry = await (await createExpressService(source)).grammarDetail(book, path[1], path[2]);
         title = `${text(entry.record.topic_zh) ?? "Grammar point"} · ${title}`;
       }
     } catch {

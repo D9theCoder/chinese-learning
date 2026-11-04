@@ -48,7 +48,7 @@ import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
 import { WordListCard } from "@/components/express/WordListCard";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLanguage, useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
@@ -91,6 +91,7 @@ function useResource<T>(url: string | null) {
   } | null>(null);
   const [retry, setRetry] = useState(0);
   const refreshRequest = useRef(false);
+  const { language } = useLanguage();
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
@@ -119,7 +120,7 @@ function useResource<T>(url: string | null) {
           });
       });
     return () => controller.abort();
-  }, [url, retry]);
+  }, [url, retry, language]);
   return {
     value: resource?.url === url ? resource.value : undefined,
     error: resource?.url === url ? resource.error : undefined,

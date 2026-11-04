@@ -65,3 +65,15 @@ export function chapterLabel(
     ? t("Chapters {from}–{to}", { from: chapters[0], to: chapters.at(-1) ?? chapters[0] })
     : t("{count} chapters", { count: chapters.length });
 }
+
+/** Translates generated question text. Authored bank text arrives already
+ * translated and passes through unchanged. */
+export function quizText(t: (key: string, params?: Params) => string, text: string): string {
+  const meaning = /^Which word means “([\s\S]*)”\?$/u.exec(text);
+  if (meaning) return t("Which word means “{meaning}”?", { meaning: meaning[1] });
+  const sentence = /^Which sentence says “([\s\S]*)”\?$/u.exec(text);
+  if (sentence) return t("Which sentence says “{translation}”?", { translation: sentence[1] });
+  const pinyin = /^Printed pinyin: ([\s\S]*)$/u.exec(text);
+  if (pinyin) return t("Printed pinyin: {pinyin}", { pinyin: pinyin[1] });
+  return t(text);
+}

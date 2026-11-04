@@ -5,15 +5,26 @@ import type { CorpusManifest } from "./manifest.generated";
 import type { BookMetadata } from "./book.generated";
 import type { LessonCorpus, Section } from "./lesson.generated";
 import type { AppendixRecord } from "./appendix.generated";
+import type { Language } from "@/lib/i18n";
+import { getLessonTranslations } from "@/lib/learning/translations";
+import { applyOverlay, overlayDictionary, type Overlay } from "./localize";
 import { createValidator } from "./schema-validation";
 import {
   characters,
+  strings,
   findRecord,
   normalizePinyin,
   object,
   records,
   text,
 } from "./content";
+import {
+  buildPinyinLexicon,
+  compactPinyin,
+  compactPinyinQuery,
+  derivePinyin,
+  type PinyinLexicon,
+} from "./pinyin";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
 import type { CharacterSource } from "@/lib/writing/character-options";
 
@@ -80,7 +91,7 @@ function vocabularySearchKey(entry: IndexEntry) {
     .join("|");
 }
 
-type SearchValue = { lower: string; pinyin?: string };
+type SearchValue = { lower: string; pinyin?: string; compact?: string };
 type PreparedEntry = {
   entry: IndexEntry;
   values: Record<SearchLanguage, SearchValue[]>;
@@ -144,34 +155,41 @@ function groupVocabularyOccurrences(
 
 const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
   vocabulary: {
-    all: ["hanzi", "pinyin", "definitions"],
+    all: ["hanzi", "pinyin", "definitions", "alt_en"],
     hanzi: ["hanzi"],
     pinyin: ["pinyin"],
-    english: ["definitions.en"],
+    english: ["definitions.en", "alt_en"],
   },
   grammar: {
     all: [
       "topic_zh",
+      "topic_pinyin",
       "topic_en",
       "explanation_zh",
       "explanation_en",
       "examples.hanzi",
       "examples.pinyin",
       "examples.translation",
+      "alt_en",
     ],
     hanzi: ["topic_zh", "explanation_zh", "examples.hanzi"],
-    pinyin: ["topic_en", "examples.pinyin"],
-    english: ["topic_en", "explanation_en", "examples.translation"],
+    pinyin: ["topic_pinyin", "topic_en", "examples.pinyin"],
+    english: ["topic_en", "explanation_en", "examples.translation", "alt_en"],
   },
   sentences: {
-    all: ["hanzi", "speaker", "pinyin", "translation"],
+    all: ["hanzi", "speaker", "pinyin", "translation", "alt_en"],
     hanzi: ["hanzi", "speaker"],
     pinyin: ["pinyin"],
-    english: ["translation"],
+    english: ["translation", "alt_en"],
   },
 };
 
-function prepareEntry(kind: IndexKind, entry: IndexEntry): PreparedEntry {
+function prepareEntry(
+  kind: IndexKind,
+  entry: IndexEntry,
+  extras: Record<string, unknown> = {},
+): PreparedEntry {
+  const source: IndexEntry = { ...entry, ...extras };
   const fields = new Map<string, { value: SearchValue; isPinyin: boolean }[]>();
   const values: PreparedEntry["values"] = {
     all: [],
@@ -184,19 +202,22 @@ function prepareEntry(kind: IndexKind, entry: IndexEntry): PreparedEntry {
       let prepared = fields.get(field);
       if (!prepared) {
         const sourceValues = field.startsWith("examples.")
-          ? records(entry.examples).map((example) =>
+          ? records(source.examples).map((example) =>
               text(example[field.slice("examples.".length)]),
             )
           : field === "definitions.en"
-            ? [text(object(entry.definitions).en)]
+            ? [text(object(source.definitions).en)]
             : field === "definitions"
-              ? Object.values(object(entry.definitions)).map((value) => text(value))
-              : [text(entry[field])];
+              ? Object.values(object(source.definitions)).map((value) => text(value))
+              : field === "alt_en"
+                ? strings(source.alt_en).map((value) => text(value))
+                : [text(source[field])];
         prepared = [];
         for (const value of sourceValues) {
           if (value === undefined) continue;
           const isPinyin =
             field === "pinyin" ||
+            field === "topic_pinyin" ||
             field === "examples.pinyin" ||
             (field === "topic_en" &&
               /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD")));
@@ -204,6 +225,7 @@ function prepareEntry(kind: IndexKind, entry: IndexEntry): PreparedEntry {
             value: {
               lower: value.toLocaleLowerCase(),
               pinyin: isPinyin ? normalizePinyin(value) : undefined,
+              compact: isPinyin ? compactPinyin(value) : undefined,
             },
             isPinyin,
           });
@@ -277,8 +299,32 @@ export async function createRepository(
   if (book.schema_version !== manifest.schema_version)
     throw new Error("Book schema version does not match its manifest");
   const lessonCache = new Map<number, Promise<LessonCorpus>>();
+  const localizedLessons = new Map<string, Promise<LessonCorpus>>();
+  const overlays = new Map<string, Promise<Overlay>>();
+  /** Reviewed translations for one source file; a missing file falls back to English. */
+  function overlayFor(file: string, locale: Language): Promise<Overlay> {
+    if (locale === "en") return Promise.resolve({});
+    const name = file.replace(/^.*\//u, "").replace(/\.json$/u, "");
+    return memoize(overlays, `${locale}:${name}`, async () => {
+      try {
+        return object(await read(`${base}/i18n/${locale}/${name}.json`)).strings as Overlay ?? {};
+      } catch (error) {
+        // Only an absent overlay falls back to English; a corrupt one must surface.
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+        throw error;
+      }
+    });
+  }
   const recordIds = new WeakMap<LessonCorpus, Map<string, Set<string>>>();
-  async function getLesson(number: number): Promise<LessonCorpus | null> {
+  async function getLesson(number: number, locale: Language = "en"): Promise<LessonCorpus | null> {
+    const source = await getSourceLesson(number);
+    if (!source || locale === "en") return source;
+    const reference = book.lessons.find((lesson) => lesson.lesson_number === number)!;
+    return memoize(localizedLessons, `${locale}:${number}`, async () =>
+      freezeSource(applyOverlay(source, await overlayFor(reference.file, locale))),
+    );
+  }
+  async function getSourceLesson(number: number): Promise<LessonCorpus | null> {
     const reference = book.lessons.find(
       (lesson) => lesson.lesson_number === number,
     );
@@ -296,7 +342,7 @@ export async function createRepository(
       return freezeSource(lesson);
     });
   }
-  async function getAppendix(id: string): Promise<AppendixRecord | null> {
+  async function getAppendix(id: string, locale: Language = "en"): Promise<AppendixRecord | null> {
     const reference = book.appendices.find((appendix) => appendix.id === id);
     if (!reference) return null;
     const path = `${base}/${reference.file}`;
@@ -311,12 +357,14 @@ export async function createRepository(
       appendix.schema_version !== manifest.schema_version
     )
       throw new Error("Appendix identity does not match book metadata");
-    return appendix;
+    return locale === "en"
+      ? appendix
+      : applyOverlay(appendix, await overlayFor(reference.file, locale));
   }
-  async function listLessons(): Promise<LessonSummary[]> {
+  async function listLessons(locale: Language = "en"): Promise<LessonSummary[]> {
     return Promise.all(
       book.lessons.map(async (reference) => {
-        const lesson = await getLesson(reference.lesson_number);
+        const lesson = await getLesson(reference.lesson_number, locale);
         if (!lesson) throw new Error("Missing catalog lesson");
         return {
           id: lesson.id,
@@ -343,23 +391,23 @@ export async function createRepository(
     );
   }
   /** The lesson a canonical record ID belongs to, or null for foreign IDs. */
-  async function lessonForId(id: string) {
+  async function lessonForId(id: string, locale: Language = "en") {
     const match = /^dc2-ec1-l(\d{2})-[a-z0-9]+$/.exec(id);
-    return match ? getLesson(Number(match[1])) : null;
+    return match ? getLesson(Number(match[1]), locale) : null;
   }
-  async function getSection(id: string): Promise<Section | null> {
+  async function getSection(id: string, locale: Language = "en"): Promise<Section | null> {
     return (
-      (await lessonForId(id))?.sections.find(
+      (await lessonForId(id, locale))?.sections.find(
         (section) => section.id === id,
       ) ?? null
     );
   }
-  async function getItem(id: string) {
-    const lesson = await lessonForId(id);
+  async function getItem(id: string, locale: Language = "en") {
+    const lesson = await lessonForId(id, locale);
     return lesson ? findRecord(lesson, id) : null;
   }
-  async function getExercise(id: string) {
-    const lesson = await lessonForId(id);
+  async function getExercise(id: string, locale: Language = "en") {
+    const lesson = await lessonForId(id, locale);
     if (!lesson) return null;
     for (const section of lesson.sections) {
       if (section.type !== "exercise" && section.type !== "phonetics") continue;
@@ -376,10 +424,13 @@ export async function createRepository(
     }
     return null;
   }
-  const indexCache = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
-  const preparedIndexes = new Map<IndexKind, Promise<PreparedEntry[]>>();
-  function index(kind: IndexKind): Promise<readonly IndexEntry[]> {
-    return memoize(indexCache, kind, async () =>
+  const rawIndexes = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
+  const indexCache = new Map<string, Promise<readonly IndexEntry[]>>();
+  const preparedIndexes = new Map<string, Promise<PreparedEntry[]>>();
+  const lessonTexts = new Map<string, Promise<LessonText>>();
+  type LessonText = { dictionary: Map<string, string>; aids: Readonly<Record<string, string>> };
+  function rawIndex(kind: IndexKind): Promise<readonly IndexEntry[]> {
+    return memoize(rawIndexes, kind, async () =>
       freezeSource(
         records(object(await read(manifest.generated_indexes[kind])).entries).filter(
           (entry): entry is IndexEntry =>
@@ -390,12 +441,109 @@ export async function createRepository(
       ),
     );
   }
-  function searchIndex(kind: IndexKind) {
-    return memoize(preparedIndexes, kind, async () =>
-      (await index(kind))
-        .map((entry) => prepareEntry(kind, entry))
-        .sort((a, b) => compareEntries(a.entry, b.entry)),
+  /** English→translation pairs and learning aids for one lesson and language. */
+  function lessonText(lessonNumber: number, locale: Language): Promise<LessonText> {
+    return memoize(lessonTexts, `${locale}:${lessonNumber}`, async () => {
+      const reference = book.lessons.find((lesson) => lesson.lesson_number === lessonNumber);
+      const source = await getSourceLesson(lessonNumber);
+      return {
+        dictionary:
+          reference && source
+            ? overlayDictionary(source, await overlayFor(reference.file, locale))
+            : new Map(),
+        aids: getLessonTranslations(`${book.id}-l${String(lessonNumber).padStart(2, "0")}`, locale),
+      };
+    });
+  }
+  /** Index entries in the requested language. Missing sentence English is filled
+   * from the authored learning aids so it is searchable too. */
+  async function localizeEntry(
+    kind: IndexKind,
+    entry: IndexEntry,
+    locale: Language,
+    fillAids: boolean,
+  ): Promise<IndexEntry> {
+    const { dictionary, aids } = await lessonText(entry.lesson_number, locale);
+    const tr = (value: unknown) => {
+      const english = text(value);
+      return english === undefined ? value : (dictionary.get(english) ?? english);
+    };
+    if (kind === "vocabulary") {
+      const definitions = object(entry.definitions);
+      return { ...entry, definitions: { ...definitions, en: tr(definitions.en) } };
+    }
+    if (kind === "grammar")
+      return {
+        ...entry,
+        topic_en: tr(entry.topic_en),
+        explanation_en: tr(entry.explanation_en),
+        examples: records(entry.examples).map((example) => ({
+          ...example,
+          translation: tr(example.translation),
+        })),
+      };
+    const hanzi = text(entry.hanzi);
+    const aid = hanzi && fillAids
+      ? (aids[hanzi] ?? aids[`${hanzi} ${text(entry.pinyin) ?? ""}`.trim()])
+      : undefined;
+    return { ...entry, translation: text(entry.translation) ? tr(entry.translation) : (aid ?? entry.translation) };
+  }
+  /** `fillAids: false` keeps only the source's own English, as quizzes require. */
+  function index(
+    kind: IndexKind,
+    locale: Language = "en",
+    fillAids = true,
+  ): Promise<readonly IndexEntry[]> {
+    if (locale === "en" && (kind !== "sentences" || !fillAids)) return rawIndex(kind);
+    return memoize(indexCache, `${locale}:${kind}:${fillAids}`, async () =>
+      freezeSource(
+        await Promise.all(
+          (await rawIndex(kind)).map((entry) => localizeEntry(kind, entry, locale, fillAids)),
+        ),
+      ),
     );
+  }
+  let lexicon: Promise<PinyinLexicon> | undefined;
+  function pinyinLexicon() {
+    return (lexicon ??= rawIndex("vocabulary").then((entries) => buildPinyinLexicon(entries)));
+  }
+  /** Extra search-only fields. Grammar topics are Chinese-only in the source, so
+   * pinyin searches match a form derived from printed vocabulary pinyin; in a
+   * translated language the original English stays searchable too. */
+  async function searchExtras(
+    kind: IndexKind,
+    entry: IndexEntry,
+    original: IndexEntry,
+    locale: Language,
+  ): Promise<Record<string, unknown>> {
+    const extras: Record<string, unknown> = {};
+    if (kind === "grammar") {
+      const topic = text(entry.topic_zh);
+      const topic_pinyin = topic ? derivePinyin(topic, await pinyinLexicon()) : undefined;
+      if (topic_pinyin) extras.topic_pinyin = topic_pinyin;
+    }
+    if (locale !== "en") {
+      const alt = kind === "vocabulary"
+        ? [object(original.definitions).en]
+        : kind === "grammar"
+          ? [original.topic_en, original.explanation_en, ...records(original.examples).map((e) => e.translation)]
+          : [original.translation];
+      extras.alt_en = alt.filter((value) => typeof value === "string");
+    }
+    return extras;
+  }
+  function searchIndex(kind: IndexKind, locale: Language = "en") {
+    return memoize(preparedIndexes, `${locale}:${kind}`, async () => {
+      const originals = await index(kind, "en");
+      const localized = await index(kind, locale);
+      return (
+        await Promise.all(
+          localized.map(async (entry, position) =>
+            prepareEntry(kind, entry, await searchExtras(kind, entry, originals[position], locale)),
+          ),
+        )
+      ).sort((a, b) => compareEntries(a.entry, b.entry));
+    });
   }
   function sectionRecordIds(lesson: LessonCorpus) {
     let sections = recordIds.get(lesson);
@@ -418,13 +566,15 @@ export async function createRepository(
     limit: number,
     language: SearchLanguage,
     wholeWord: boolean,
+    locale: Language,
   ) {
-    const normalized = query.normalize("NFC").toLocaleLowerCase();
-    const normalizedPinyin = normalizePinyin(query);
+    const normalized = query.trim().normalize("NFC").toLocaleLowerCase();
+    const normalizedPinyin = normalizePinyin(query.trim());
+    const compactQuery = compactPinyinQuery(query);
     const whole = wholeWord && normalized.length > 0;
     const wholeLower = whole ? wholeWordPattern(normalized) : null;
     const wholePinyin = whole ? wholeWordPattern(normalizedPinyin) : null;
-    const matches = (await searchIndex(kind)).filter(
+    const matches = (await searchIndex(kind, locale)).filter(
       ({ entry, values }) =>
         (lessonNumber === undefined || entry.lesson_number === lessonNumber) &&
         values[language].some(
@@ -433,7 +583,11 @@ export async function createRepository(
               (!wholeLower || wholeLower.test(value.lower))) ||
             (value.pinyin !== undefined &&
               value.pinyin.includes(normalizedPinyin) &&
-              (!wholePinyin || wholePinyin.test(value.pinyin))),
+              (!wholePinyin || wholePinyin.test(value.pinyin))) ||
+            // Loose pinyin: tone digits, spaces and apostrophes do not matter.
+            (!whole &&
+              compactQuery !== undefined &&
+              value.compact?.includes(compactQuery)),
         ),
     );
     // A search result must resolve to its canonical record and section.
@@ -461,28 +615,35 @@ export async function createRepository(
     limit = 30,
     language: SearchLanguage = "all",
     wholeWord = false,
+    locale: Language = "en",
   ) {
     const bounded = Math.min(50, Math.max(1, limit));
     const searchIn = (kind: IndexKind) =>
-      searchKind(kind, query, lessonNumber, bounded, language, wholeWord);
+      searchKind(kind, query, lessonNumber, bounded, language, wholeWord, locale);
     if (scope !== "all") return searchIn(scope);
     const groups = await Promise.all(
       SEARCH_KINDS.map(async (kind) => [kind, await searchIn(kind)] as const),
     );
     // Tag each merged entry with its index so the reader can present it.
-    return groups
-      .flatMap(([kind, entries]) =>
-        entries.map((entry) => ({ ...entry, index_type: kind })),
-      )
-      .sort(compareEntries)
-      .slice(0, bounded);
+    // Interleave the indexes so one kind or early lessons cannot crowd out the rest.
+    const merged: ((typeof groups)[number][1][number] & { index_type: IndexKind })[] = [];
+    for (let position = 0; merged.length < bounded; position++) {
+      let added = false;
+      for (const [kind, entries] of groups)
+        if (position < entries.length && merged.length < bounded) {
+          merged.push({ ...entries[position], index_type: kind });
+          added = true;
+        }
+      if (!added) break;
+    }
+    return merged.sort(compareEntries);
   }
   /**
    * Every practice character in the vocabulary index, in lesson order, with
    * the first source entry plus every vocabulary occurrence. Search results are paged, so this
    * is the only complete character inventory the writing surface can use.
    */
-  async function listCharacters() {
+  async function listCharacters(locale: Language = "en") {
     type CharacterEntry = {
       character: string;
       id: string;
@@ -491,7 +652,7 @@ export async function createRepository(
       sources: CharacterSource[];
     };
     const byCharacter = new Map<string, CharacterEntry>();
-    const entries = (await index("vocabulary")).toSorted(compareEntries);
+    const entries = (await index("vocabulary", locale)).toSorted(compareEntries);
     for (const entry of entries) {
       const hanzi = text(entry.hanzi);
       if (!hanzi) continue;
@@ -544,5 +705,7 @@ export async function createRepository(
     search,
     listCharacters,
     envelope,
+    /** Pinyin of Chinese text from printed vocabulary pinyin, if any resolves. */
+    derivedPinyin: async (chinese: string) => derivePinyin(chinese, await pinyinLexicon()),
   };
 }

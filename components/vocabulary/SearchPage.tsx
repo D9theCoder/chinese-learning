@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { WordListCard } from "@/components/express/WordListCard";
 import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
-import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
+import { useLanguage, useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const fieldSearchScopeFieldClass =
@@ -147,6 +147,7 @@ function SearchFilters({
 export function SearchPage() {
   const t = useT();
   const tStable = useStableT();
+  const { language: uiLanguage } = useLanguage();
   const pathname = usePathname();
   const params = useSearchParams();
   // The submitted term, scope, language, and selected entry live in the URL, so
@@ -219,7 +220,7 @@ export function SearchPage() {
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, kind, language, match, term, tStable]);
+  }, [submitted, requestKey, kind, language, match, term, tStable, uiLanguage]);
   // Restores list position once the matching results are ready. The key
   // includes the search, so a new search starts at its own results.
   useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));

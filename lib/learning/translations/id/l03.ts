@@ -1,0 +1,33 @@
+/** App-authored Indonesian learning aids; not validated textbook translations. */
+const translations: Record<string, string> = {
+  "你好！请问，你叫什么名字？": "Halo! Permisi, siapa namamu?",
+  "我叫林娜。你呢？": "Nama saya Linna. Kalau kamu?",
+  "我叫山田佑，姓山田。认识你很高兴。": "Nama saya Yamada Yu, marga saya Yamada. Senang berkenalan denganmu.",
+  "认识你我也很高兴。": "Saya juga senang berkenalan denganmu.",
+  "老师，您贵姓？": "Guru, boleh saya tahu marga Anda?",
+  "我姓李。": "Marga saya Li.",
+  "李老师，您好！": "Halo, Guru Li!",
+  "你好！你叫什么名字？": "Halo! Siapa namamu?",
+  "我叫马丁。": "Nama saya Martin.",
+  "六": "enam",
+  "七": "tujuh",
+  "九": "sembilan",
+  "您贵姓？": "Boleh tahu marga Anda?",
+  "拼读练习": "Latihan membaca suku kata",
+  "你姓什么？": "Marga kamu apa?",
+  "我姓……。": "Marga saya …",
+  "你叫什么名字？": "Siapa namamu?",
+  "我叫……。": "Nama saya …",
+  "______ ！请问，______ ？(贵姓)": "______! Permisi, ______? (贵姓)",
+  "我姓王。": "Marga saya Wang.",
+  "你 ______ ？(什么)": "Kamu ______? (什么)",
+  "我叫阿明。______ ？(呢)": "Nama saya A'ming. ______? (呢)",
+  "我叫马丁。认识你很高兴。": "Nama saya Martin. Senang berkenalan denganmu.",
+  "认识你 ______ 。(也)": "Senang berkenalan denganmu ______. (也)",
+  "横钩": "goresan kait horizontal",
+  "竖钩": "goresan kait vertikal",
+  "弯钩": "goresan kait melengkung",
+  "竖弯钩": "goresan kait lengkung vertikal",
+};
+
+export default translations;

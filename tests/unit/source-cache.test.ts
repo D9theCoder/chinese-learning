@@ -5,6 +5,7 @@ import { waitFor } from "@testing-library/react";
 import { cachedSource, clearSourceCache, sourceCache } from "@/lib/storage/source-cache";
 
 const url = "/api/corpus/search?q=study";
+const key = `${url}&lang=en`;
 const envelope = (revision = "revision-a", express = "curation-a") => new Response(JSON.stringify({ corpus_revision: revision, express_revision: express, data: [{ hanzi: "学习" }] }));
 beforeEach(async () => { await clearSourceCache(); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -13,7 +14,7 @@ describe("disposable persistent source cache", () => {
   it("does not resurrect fallback content cleared by another tab while fetching", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
     await cachedSource(url);
-    await sourceCache.responses.update(url, { savedAt: Date.now() - 6 * 60 * 1000 });
+    await sourceCache.responses.update(key, { savedAt: Date.now() - 6 * 60 * 1000 });
     let reject!: (error: Error) => void;
     const fetcher = vi.fn(() => new Promise<Response>((_, fail) => { reject = fail; }));
     vi.stubGlobal("fetch", fetcher);
@@ -53,10 +54,10 @@ describe("disposable persistent source cache", () => {
   it("revalidates stale content, purges old revisions, and lets refresh bypass fresh content", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
     await cachedSource(url);
-    await sourceCache.responses.update(url, { savedAt: Date.now() - 6 * 60 * 1000 });
+    await sourceCache.responses.update(key, { savedAt: Date.now() - 6 * 60 * 1000 });
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope("revision-b"))));
     await cachedSource("/api/corpus/search?q=hello");
-    expect(await sourceCache.responses.get(url)).toBeUndefined();
+    expect(await sourceCache.responses.get(key)).toBeUndefined();
     const fetcher = vi.fn().mockImplementation(() => Promise.resolve(envelope("revision-c")));
     vi.stubGlobal("fetch", fetcher);
     await cachedSource("/api/corpus/search?q=hello", { refresh: true });
@@ -66,11 +67,11 @@ describe("disposable persistent source cache", () => {
   it("serves retained content on network failure but never expired content or forced retry", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
     await cachedSource(url);
-    await sourceCache.responses.update(url, { savedAt: Date.now() - 6 * 60 * 1000 });
+    await sourceCache.responses.update(key, { savedAt: Date.now() - 6 * 60 * 1000 });
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     expect((await (await cachedSource(url)).json()).data[0].hanzi).toBe("学习");
     await expect(cachedSource(url, { refresh: true })).rejects.toThrow("offline");
-    await sourceCache.responses.update(url, { savedAt: Date.now() - 8 * 24 * 60 * 60 * 1000 });
+    await sourceCache.responses.update(key, { savedAt: Date.now() - 8 * 24 * 60 * 60 * 1000 });
     await expect(cachedSource(url)).rejects.toThrow("offline");
   });
   it("does not mask authentication failures or persist errors", async () => {
@@ -98,11 +99,11 @@ describe("disposable persistent source cache", () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
     await cachedSource(url);
     const template = (await sourceCache.responses.toArray())[0];
-    await sourceCache.responses.bulkPut(Array.from({ length: 100 }, (_, i) => ({ ...template, url: `/api/corpus/search?q=${i}`, accessedAt: i })));
+    await sourceCache.responses.bulkPut(Array.from({ length: 100 }, (_, i) => ({ ...template, url: `/api/corpus/search?q=${i}&lang=en`, accessedAt: i })));
     await cachedSource("/api/corpus/search?q=new");
     expect(await sourceCache.responses.count()).toBe(100);
-    expect(await sourceCache.responses.get("/api/corpus/search?q=0")).toBeUndefined();
-    expect(await sourceCache.responses.get("/api/corpus/search?q=new")).toBeDefined();
+    expect(await sourceCache.responses.get("/api/corpus/search?q=0&lang=en")).toBeUndefined();
+    expect(await sourceCache.responses.get("/api/corpus/search?q=new&lang=en")).toBeDefined();
   });
   it("serves an oversized update without retaining either it or the obsolete cached response", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
