@@ -138,7 +138,7 @@ def build(root, app_root):
             raise ValueError("Published essentials require exactly 40 distinct utterances")
         if topic["status"] == "published" and not seen:
             raise ValueError("Published topics cannot be empty")
-    app_files = [schema_path, *sorted(schema_path.parent.glob("*.json")),
+    app_files = [schema_path, *sorted(path for path in schema_path.parent.glob("*.json") if path.name != "id.json"),
                  app_root / "scripts/build_express_catalog.py",
                  app_root / "lib/learning/translations.ts",
                  *sorted((app_root / "lib/learning/translations").glob("*.ts"))]
