@@ -1,0 +1,15 @@
+import { expect, test } from "@playwright/test";
+
+test("interface switches to Indonesian and persists across pages", async ({ page }) => {
+  await page.goto("/settings");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/^Settings/);
+  await page.goto("/quiz");
+  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).or(
+    page.getByRole("navigation", { name: "Navigasi seluler" }))).toBeVisible();
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});

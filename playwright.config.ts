@@ -11,14 +11,14 @@ export default defineConfig({
     { name: "api", testMatch: /foundation\.spec\.ts/ },
     {
       name: "mobile-chromium",
-      testMatch: /mobile.*\.spec\.ts/,
+      testMatch: /(mobile.*|i18n)\.spec\.ts/,
       use: { ...devices["Pixel 7"] },
     },
     // Safari validation is optional for the current Chromium-only use case.
     ...(process.env.PLAYWRIGHT_WEBKIT === "1"
       ? [{
           name: "mobile-webkit",
-          testMatch: /mobile.*\.spec\.ts/,
+          testMatch: /(mobile.*|i18n)\.spec\.ts/,
           use: { ...devices["iPhone 13"] },
         }]
       : []),
