@@ -199,6 +199,9 @@
   overflow: hidden;
   border-radius: var(--radius);
   text-decoration: none;
+  /* A press-and-hold on touch previews the carve; it must not open a callout or select text. */
+  -webkit-touch-callout: none;
+  user-select: none;
   isolation: isolate;
   transition:
     border-color var(--motion-feedback) var(--motion-ease-out),

@@ -780,7 +780,11 @@ Requested by the owner.
   the tile's top-right corner; tiles reserve headroom so titles stay clear. Where the
   settled seal covers the tile's words, an inverted copy of the text shows through the
   seal's own outline, cut as a mask when the hover starts, so words stay legible.
-  Touch taps navigate without the effect. Reduced motion replaces it with a 220ms
+  On touch, a quick tap navigates without the effect; pressing and holding for about
+  250ms plays it from the finger and holds the tile (lifting rewinds it, and a second
+  tap navigates). On a coarse-pointer phone, the first tile to reach the middle of the
+  screen plays it once per device as a reveal, tracked by one `localStorage` flag. Reduced
+  motion replaces it with a 220ms
   cross-fade. Colors come from `--hub-*` tokens in `ui.css`, the tile's single owner.
 - **Dark theme.** `lib/ui/theme.ts` resolves Light, Dark or Match device; an inline
   pre-paint script sets `<html data-theme>` so nothing flashes. The choice is a

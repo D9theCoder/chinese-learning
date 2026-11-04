@@ -51,6 +51,31 @@ const speed = 1.4;
 const pace = 1.8;
 const rewind = 2.2;
 const reducedTotal = 220;
+// Touch: a press held this long plays the carve from the finger and keeps the
+// link from navigating; a quicker tap navigates as before.
+const holdMs = 250;
+// The first-visit reveal plays once per device for the first tile that scrolls
+// into the middle of a phone screen, then never again.
+const revealMs = 2000;
+const revealKey = "hub-ink-revealed";
+let revealedThisLoad = false;
+const revealSeen = () => {
+  if (revealedThisLoad) return true;
+  try {
+    return window.localStorage.getItem(revealKey) === "1";
+  } catch {
+    // Storage blocked: the reveal can only be limited to this page load.
+    return false;
+  }
+};
+const markRevealSeen = () => {
+  revealedThisLoad = true;
+  try {
+    window.localStorage.setItem(revealKey, "1");
+  } catch {
+    // Storage blocked: the next load will show the reveal again.
+  }
+};
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const span = (time: number, from: number, length: number) => clamp((time - from) / length);
 const outCubic = (value: number) => 1 - (1 - value) ** 3;
@@ -66,6 +91,14 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     reduced: false,
     hovered: false,
     focused: false,
+    // Touch press held past holdMs; the carve is playing from the finger.
+    pressing: false,
+    // The press turned into a carve, so the click that ends it must not navigate.
+    held: false,
+    holdTimer: 0,
+    // The first-visit reveal is playing on this tile.
+    revealing: false,
+    revealTimer: 0,
     stage: null as InkStage | null,
     gl: false,
     // Distance from the pour's origin to the title: the copy turns over when ink reaches it.
@@ -177,7 +210,7 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     (origin?: { x: number; y: number }) => {
       const current = state.current;
       const { tile, flood, wash } = parts.current;
-      const wanted = current.hovered || current.focused;
+      const wanted = current.hovered || current.focused || current.pressing || current.revealing;
       if (wanted === current.wanted && current.frame) return;
       current.wanted = wanted;
       if (wanted && current.time === 0 && tile) {
@@ -228,6 +261,36 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     [cutMask, parts, run],
   );
 
+  // First visit on a phone: the first tile to reach the middle of the screen plays the carve once.
+  React.useEffect(() => {
+    const current = state.current;
+    const tile = parts.current.tile;
+    if (!tile || !window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || revealSeen()) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        if (revealSeen()) return;
+        markRevealSeen();
+        const box = tile.getBoundingClientRect();
+        current.revealing = true;
+        play({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+        current.revealTimer = window.setTimeout(() => {
+          current.revealTimer = 0;
+          current.revealing = false;
+          play();
+        }, revealMs);
+      },
+      { rootMargin: "-35% 0px -35% 0px" },
+    );
+    observer.observe(tile);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(current.revealTimer);
+    };
+  }, [parts, play]);
+
   React.useEffect(() => {
     const current = state.current;
     let idle = 0;
@@ -245,9 +308,19 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
     };
   }, []);
 
+  // Lifts a touch press: a carve that was playing rewinds, as leaving with a mouse does.
+  const endPress = () => {
+    const current = state.current;
+    window.clearTimeout(current.holdTimer);
+    current.holdTimer = 0;
+    if (!current.pressing) return;
+    current.pressing = false;
+    play();
+  };
+
   return {
     onPointerEnter(event: React.PointerEvent) {
-      // Touch taps navigate at once; the carve is for a pointer that lingers.
+      // Touch presses are handled by onPointerDown; hover needs a pointer that lingers.
       if (event.pointerType === "touch") return;
       state.current.hovered = true;
       play({ x: event.clientX, y: event.clientY });
@@ -256,6 +329,40 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       if (event.pointerType === "touch") return;
       state.current.hovered = false;
       play();
+    },
+    onPointerDown(event: React.PointerEvent) {
+      const current = state.current;
+      current.held = false;
+      if (event.pointerType !== "touch") return;
+      // A quick tap navigates at once; a press that lasts plays the carve from the finger.
+      window.clearTimeout(current.holdTimer);
+      const origin = { x: event.clientX, y: event.clientY };
+      current.holdTimer = window.setTimeout(() => {
+        current.holdTimer = 0;
+        current.pressing = true;
+        current.held = true;
+        play(origin);
+      }, holdMs);
+    },
+    onPointerUp(event: React.PointerEvent) {
+      if (event.pointerType !== "touch") return;
+      endPress();
+    },
+    onPointerCancel(event: React.PointerEvent) {
+      if (event.pointerType !== "touch") return;
+      // The browser took the gesture (usually a scroll): no navigation and no carve.
+      state.current.held = false;
+      endPress();
+    },
+    onClick(event: React.MouseEvent) {
+      // The click that ends a carved press stays on the tile; a second tap navigates.
+      if (!state.current.held) return;
+      state.current.held = false;
+      event.preventDefault();
+    },
+    onContextMenu(event: React.MouseEvent) {
+      // Long-press on Android would otherwise open the link menu over the carve.
+      if (state.current.held) event.preventDefault();
     },
     onFocus(event: React.FocusEvent<HTMLElement>) {
       // The surface itself, or a control inside it, reached from the keyboard.
