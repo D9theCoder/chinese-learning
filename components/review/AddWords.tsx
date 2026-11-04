@@ -192,7 +192,7 @@ export function AddWords({
       {chapter ? (
         <div className="mt-5 grid gap-3" aria-live="polite">
           {words === "loading" || (!loaded && words !== "failed") ? (
-            <p className="m-0 text-muted-foreground"><T params={{ number: chapter.lessonNumber }}>{t("Reading Chapter {number}…")}</T></p>
+            <p className="m-0 text-muted-foreground"><T params={{ number: chapter.lessonNumber }}>{"Reading Chapter {number}…"}</T></p>
           ) : words === "failed" ? (
             <StudyAlert variant="error"><T>This chapter could not be loaded. Check your connection and try again.</T></StudyAlert>
           ) : loaded ? (

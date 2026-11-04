@@ -14,3 +14,11 @@ test("interface switches to Indonesian and persists across pages", async ({ page
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("a stored Indonesian preference applies on first load without English text", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ruang belajar Anda");
+  await expect(page.locator("#language-pending")).toHaveCount(0);
+});

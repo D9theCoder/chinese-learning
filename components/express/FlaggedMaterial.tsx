@@ -13,7 +13,7 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const flaggedRowClass =
@@ -21,6 +21,7 @@ const flaggedRowClass =
 
 export default function FlaggedMaterial() {
   const t = useT();
+  const tStable = useStableT();
   const [retry, setRetry] = useState(0);
   const marks = useLiveQuery(async () => {
     try {
@@ -54,11 +55,11 @@ export default function FlaggedMaterial() {
         if (!abort.signal.aborted)
           setResource({
             key,
-            error: t("Your flags are saved, but their source material needs a connection. Reconnect and retry."),
+            error: tStable("Your flags are saved, but their source material needs a connection. Reconnect and retry."),
           });
       });
     return () => abort.abort();
-  }, [key, retry, t]);
+  }, [key, retry, tStable]);
   const current = resource?.key === key ? resource : null;
   async function unflag(id: string) {
     setBusy(id);
@@ -163,7 +164,7 @@ export default function FlaggedMaterial() {
                         aria-label={`Remove flag: ${entry.title}`}
                       >
                         <Bookmark size={18} fill="currentColor" aria-hidden="true" />
-                        {busy === entry.id ? "Removing…" : t("Remove flag")}
+                        {busy === entry.id ? t("Removing…") : t("Remove flag")}
                       </Button>
                     </div>
                   ))}

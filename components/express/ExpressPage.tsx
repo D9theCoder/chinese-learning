@@ -913,7 +913,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                   onClick={() => setCursor(current.next)}
                 >
                   {" "}
-                  {resource.value ? t("Load more") : "Loading…"}
+                  {resource.value ? t("Load more") : t("Loading…")}
                   <ArrowRight size={18} aria-hidden="true" />
                 </Button>
               )}
@@ -1161,7 +1161,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </section>
       )}
       <div className={expressEntryFooterClass}>
-        <span className="small muted"><T params={{ number: entry.locator.lessonNumber }}>{t("Chapter {number} · App-classified grammar")}</T></span>
+        <span className="small muted"><T params={{ number: entry.locator.lessonNumber }}>{"Chapter {number} · App-classified grammar"}</T></span>
         {entry.sourceHref && (
           <Button asChild variant="link">
             <Link href={entry.sourceHref}>

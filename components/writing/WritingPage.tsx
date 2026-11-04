@@ -23,7 +23,7 @@ import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
 import { StrokePractice } from "./StrokePracticeLazy";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const practiceNavClass = "grid [grid-template-columns:44px_minmax(0,_1fr)_44px] gap-2 items-end mb-3.5";
@@ -57,6 +57,7 @@ export function WritingPage() {
 }
 function WritingPractice() {
   const t = useT();
+  const tStable = useStableT();
   const router = useRouter();
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
@@ -156,7 +157,7 @@ function WritingPractice() {
       if (!response?.ok) {
         if (active) {
           setTone("error");
-          setMessage(t("Source characters need a connection. Reconnect and try again."));
+          setMessage(tStable("Source characters need a connection. Reconnect and try again."));
         }
         return;
       }
@@ -197,19 +198,19 @@ function WritingPractice() {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
         setTone("warning");
-        setMessage(eligible.length ? "" : t("No source characters are available."));
+        setMessage(eligible.length ? "" : tStable("No source characters are available."));
       }
     })().catch(() => {
       if (active) {
         setTone("error");
-        setMessage(t("Source characters need a connection. Reconnect and try again."));
+        setMessage(tStable("Source characters need a connection. Reconnect and try again."));
       }
     });
     return () => {
       active = false;
       abort.abort();
     };
-  }, [t]);
+  }, [tStable]);
   const index = choices.findIndex((choice) => choice.character === selected?.character);
   function choose(choice: Selection) {
     setSelected(choice);

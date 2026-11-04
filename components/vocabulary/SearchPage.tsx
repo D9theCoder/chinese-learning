@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { WordListCard } from "@/components/express/WordListCard";
 import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const fieldSearchScopeFieldClass =
@@ -146,6 +146,7 @@ function SearchFilters({
 
 export function SearchPage() {
   const t = useT();
+  const tStable = useStableT();
   const pathname = usePathname();
   const params = useSearchParams();
   // The submitted term, scope, language, and selected entry live in the URL, so
@@ -201,8 +202,8 @@ export function SearchPage() {
           results: data,
           revision: text(value.corpus_revision) ?? "",
           message: data.length
-            ? t("Up to 30 matching source records.")
-            : t("No source matches. Try another spelling or term."),
+            ? tStable("Up to 30 matching source records.")
+            : tStable("No source matches. Try another spelling or term."),
           tone: "info",
         });
       } catch {
@@ -211,14 +212,14 @@ export function SearchPage() {
           key: requestKey,
           results: [],
           revision: "",
-          message: t("Search needs a connection. Reconnect and try again."),
+          message: tStable("Search needs a connection. Reconnect and try again."),
           tone: "error",
         });
       }
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, kind, language, match, term, t]);
+  }, [submitted, requestKey, kind, language, match, term, tStable]);
   // Restores list position once the matching results are ready. The key
   // includes the search, so a new search starts at its own results.
   useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
@@ -321,7 +322,7 @@ export function SearchPage() {
                   />
                   <Button disabled={busy} type="submit">
                     <Icon name="search" size={18} />
-                    {busy ? "Searching..." : t("Search")}
+                    {busy ? t("Searching...") : t("Search")}
                   </Button>
                   <DialogTrigger asChild data-slot="button">
                     <Button

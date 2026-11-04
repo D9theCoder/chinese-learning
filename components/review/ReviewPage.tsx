@@ -27,7 +27,7 @@ import { writingHref } from "@/lib/navigation/return-context";
 import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { SessionHeading } from "@/components/review/SessionHeading";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLanguage, useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const ratingGuideClass =
@@ -54,7 +54,7 @@ export function ReviewPage({
   initialKind,
   initialWritingMode = "guided",
 }: { initialKind?: ReviewSession["kind"]; initialWritingMode?: "guided" | "recall" } = {}) {
-  const t = useT();
+  const { t, language } = useLanguage();
   const [now, setNow] = useState(() => Date.now());
   const [attempt, setAttempt] = useState(0);
   const cards = useLiveQuery(async () => {
@@ -347,7 +347,7 @@ export function ReviewPage({
               </h2>
               <p>
                 {summary?.nextDueAt
-                  ? `Your next review opens ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(summary.nextDueAt))}.`
+                  ? t("Your next review opens {date}.", { date: new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(summary.nextDueAt)) })
                   : t("Your next review opens when a scheduled card is due.")}
               </p>
             </StudyEmpty>
@@ -365,7 +365,7 @@ export function ReviewPage({
           className="mt-7 border-t border-t-border pt-4 review-manager"
           onToggle={(event) => setManage(event.currentTarget.open)}
         >
-          <summary><T params={{ count: cards.length }}>{t("Manage cards · {count} enrolled")}</T></summary>
+          <summary><T params={{ count: cards.length }}>{"Manage cards · {count} enrolled"}</T></summary>
           {manage ? <CardBrowser cards={cards} /> : null}
         </details>
       ) : null}

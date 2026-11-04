@@ -17,6 +17,7 @@ import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
 import { recordExportInitiated } from "@/lib/storage/backup-status";
 import { LanguageSetting } from "./LanguageSetting";
+import type { Params } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
@@ -25,11 +26,11 @@ const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 export function SettingsPage() {
   const { t, language } = useLanguage();
   const preferences = useLiveQuery(() => db.preferences.toArray());
-  const [message, setMessageText] = useState("");
+  const [message, setMessageText] = useState<{ key: string; params?: Params } | null>(null);
   const [failed, setFailed] = useState(false);
-  const setMessage = (value: string, error = true) => {
+  const setMessage = (value: string, error = true, params?: Params) => {
     setFailed(error);
-    setMessageText(value);
+    setMessageText({ key: value, params });
   };
   type BackupSelection = {
     file: string;
@@ -52,14 +53,13 @@ export function SettingsPage() {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       try {
         await recordExportInitiated(JSON.parse(data).exportedAt);
-        setMessage(t("Export download requested. Keep the file outside browser storage."), false);
+        setMessage("Export download requested. Keep the file outside browser storage.", false);
       } catch {
-        setMessage(
-          t("Export download requested, but its date could not be saved. Check that you received the file."),
+        setMessage("Export download requested, but its date could not be saved. Check that you received the file.",
         );
       }
     } catch {
-      setMessage(t("Export failed. Check browser storage and retry."));
+      setMessage("Export failed. Check browser storage and retry.");
     } finally {
       setBusy(false);
     }
@@ -70,16 +70,15 @@ export function SettingsPage() {
     try {
       const count = await importData(selection.file, db, selection.preview.fingerprint);
       setSelection(null);
-      setMessage(t("Restored {count} records. Existing records with the same IDs were replaced.", { count }), false);
+      setMessage("Restored {count} records. Existing records with the same IDs were replaced.", false, { count });
     } catch (error) {
       if (error instanceof Error && error.message.startsWith("The backup preview is out of date")) {
         // Local overlap changed since the preview: refresh it and require a
         // fresh confirmation before applying a changed replacement set.
         await previewSelection(selection.file, selection.name);
-        setMessage(t("The backup preview is out of date. Review the updated preview and restore again."));
+        setMessage("The backup preview is out of date. Review the updated preview and restore again.");
       } else {
-        setMessage(
-          t("This backup could not be restored. Its format or records failed validation; existing data was retained."),
+        setMessage("This backup could not be restored. Its format or records failed validation; existing data was retained.",
         );
       }
     } finally {
@@ -102,8 +101,8 @@ export function SettingsPage() {
         preview: null,
         error:
           error instanceof Error && error.message === "Backup exceeds 50 MB"
-            ? t("Choose a backup smaller than 50 MB.")
-            : t("This backup could not be read. Its format or records failed validation."),
+            ? "Choose a backup smaller than 50 MB."
+            : "This backup could not be read. Its format or records failed validation.",
       });
     }
   }
@@ -124,7 +123,7 @@ export function SettingsPage() {
             onCheckedChange={(checked) =>
               void db.preferences
                 .put({ id: "pinyin", value: checked === true })
-                .catch(() => setMessage(t("Preference could not be saved.")))
+                .catch(() => setMessage("Preference could not be saved."))
             }
           >
             {t("Show printed pinyin")}
@@ -134,7 +133,7 @@ export function SettingsPage() {
             onCheckedChange={(checked) =>
               void db.preferences
                 .put({ id: "meanings", value: checked === true })
-                .catch(() => setMessage(t("Preference could not be saved.")))
+                .catch(() => setMessage("Preference could not be saved."))
             }
           >
             {t("Show English meanings and explanations")}
@@ -148,7 +147,7 @@ export function SettingsPage() {
             onValueChange={(value) =>
               void db.preferences
                 .put({ id: "fontSize", value })
-                .catch(() => setMessage(t("Preference could not be saved.")))
+                .catch(() => setMessage("Preference could not be saved."))
             }
           >
             <SelectTrigger id="font-size">
@@ -177,9 +176,9 @@ export function SettingsPage() {
             setBusy(true);
             try {
               await clearSourceCache();
-              setMessage(t("Cached study content cleared. Your learning records were kept."), false);
+              setMessage("Cached study content cleared. Your learning records were kept.", false);
             } catch {
-              setMessage(t("Cached content could not be cleared. Check browser storage and retry."));
+              setMessage("Cached content could not be cleared. Check browser storage and retry.");
             } finally {
               setBusy(false);
             }
@@ -216,13 +215,13 @@ export function SettingsPage() {
                 .text()
                 .then((text) => previewSelection(text, file.name, request))
                 .catch(() => {
-                  if (request === selectionRequest.current) setMessage(t("This backup could not be read."));
+                  if (request === selectionRequest.current) setMessage("This backup could not be read.");
                 });
-            else if (file) setMessage(t("Choose a backup smaller than 50 MB."));
+            else if (file) setMessage("Choose a backup smaller than 50 MB.");
           }}
         />
       </Field>
-      {selection?.error ? <Alert variant="error">{selection.error}</Alert> : null}
+      {selection?.error ? <Alert variant="error">{t(selection.error)}</Alert> : null}
       {selection && !selection.error ? (
         <Alert variant="warning">
           <p>
@@ -303,7 +302,7 @@ export function SettingsPage() {
       ) : null}
       {message ? (
         <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
-          {message}
+          {t(message.key, message.params)}
         </Alert>
       ) : null}
     </>

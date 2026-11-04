@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { StudyAlert } from "@/components/ui/study-alert";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const StrokePractice = dynamic(() => import("@/components/writing/StrokePractice"), {
@@ -27,6 +27,7 @@ export default function WritingRecall({
   onReveal: () => void;
 }) {
   const t = useT();
+  const tStable = useStableT();
   const [retry, setRetry] = useState(0);
   const [resource, setResource] = useState<{
     cue?: NonNullable<ReturnType<typeof writingCue>>;
@@ -49,18 +50,18 @@ export default function WritingRecall({
             ? { cue }
             : {
                 error:
-                  t("This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it."),
+                  tStable("This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it."),
               },
         );
       })
       .catch(() => {
         if (!abort.signal.aborted)
           setResource({
-            error: t("The source cue needs a connection. Reconnect and retry, or choose Guided mode."),
+            error: tStable("The source cue needs a connection. Reconnect and retry, or choose Guided mode."),
           });
       });
     return () => abort.abort();
-  }, [card.sourceItemId, card.front, card.corpusRevision, retry, t]);
+  }, [card.sourceItemId, card.front, card.corpusRevision, retry, tStable]);
   if (!resource)
     return (
       <div role="status" aria-label={t("Loading source-word cue")}>

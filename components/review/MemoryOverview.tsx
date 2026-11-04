@@ -82,7 +82,7 @@ export function MemoryOverview({
                     </span>
                   </span>
                   <span className="text-(length:--type-label) font-semibold whitespace-nowrap text-error-text tabular-nums">
-                    <T params={{ count: card.card.lapses }}>{t("Forgot ×{count}")}</T>
+                    <T params={{ count: card.card.lapses }}>{"Forgot ×{count}"}</T>
                   </span>
                   <SoundButton id={`slipping:${card.id}`} hanzi={card.front} />
                 </li>

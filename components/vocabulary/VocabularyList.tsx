@@ -406,7 +406,7 @@ function VocabularyRows({
                               <span lang="zh-Hans">{title}</span> <T params={{ number: String(occurrence.lesson_number) }}>{"· Lesson {number}"}</T>
                             </>
                           ) : (
-                            <T params={{ number: String(occurrence.lesson_number) }}>{t("Lesson {number}")}</T>
+                            <T params={{ number: String(occurrence.lesson_number) }}>{"Lesson {number}"}</T>
                           )}
                         </Link>
                       </Button>

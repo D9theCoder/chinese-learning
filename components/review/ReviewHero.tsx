@@ -4,12 +4,10 @@ import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
 import { cn } from "@/lib/utils";
 import { T } from "@/components/ui/T";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 type Forecast = { start: number; count: number }[];
 
-const dateTime = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
-const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" });
 
 /** Today's review at a glance: what is waiting, one action, and the week ahead. */
 export function ReviewHero({
@@ -33,7 +31,9 @@ export function ReviewHero({
   onStart: () => void;
   busy: boolean;
 }) {
-  const t = useT();
+  const { t, language } = useLanguage();
+  const dateTime = new Intl.DateTimeFormat(language, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const weekday = new Intl.DateTimeFormat(language, { weekday: "short" });
   const peak = Math.max(1, ...forecast.map((entry) => entry.count));
   const minutes = Math.max(1, Math.round((Math.min(due, 10) * 9) / 60));
   const status =
@@ -44,9 +44,11 @@ export function ReviewHero({
         : state === "empty"
           ? t("Nothing to review yet. Add a chapter’s words below and they are ready at once.")
           : state === "due"
-            ? `${due} ${due === 1 ? "card is" : "cards are"} ready. A round of ${Math.min(due, 10)} takes about ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`
+            ? t(due === 1
+              ? (minutes === 1 ? "{count} card is ready. A round of {round} takes about {minutes} minute." : "{count} card is ready. A round of {round} takes about {minutes} minutes.")
+              : (minutes === 1 ? "{count} cards are ready. A round of {round} takes about {minutes} minute." : "{count} cards are ready. A round of {round} takes about {minutes} minutes."), { count: due, round: Math.min(due, 10), minutes })
             : nextDueAt
-              ? `All caught up. The next card returns ${dateTime.format(new Date(nextDueAt))}.`
+              ? t("All caught up. The next card returns {date}.", { date: dateTime.format(new Date(nextDueAt)) })
               : t("All caught up.");
   return (
     <NightPanel className="mb-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-end">

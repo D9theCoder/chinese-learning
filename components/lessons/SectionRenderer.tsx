@@ -45,7 +45,6 @@ export function PhoneticsSection({ section, translations, learning }: Props) {
   );
 }
 export function VocabularySection({ section, revision, referenceEntries, learning, returnTo }: Props) {
-  const t = useT();
   return (
     <>
       <VocabularyList
@@ -57,7 +56,7 @@ export function VocabularySection({ section, revision, referenceEntries, learnin
       />
       {learning && referenceEntries?.length ? (
         <details className="my-6 mx-0 optional-practice source-reference">
-          <summary><T params={{ count: referenceEntries.length }}>{t("Names in the source ({count})")}</T></summary>
+          <summary><T params={{ count: referenceEntries.length }}>{"Names in the source ({count})"}</T></summary>
           <VocabularyList
             pronunciation
             layout="columns"

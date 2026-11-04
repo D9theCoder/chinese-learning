@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   const t = useT();
+  const tStable = useStableT();
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -33,7 +34,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         if (active) {
           setFailed(true);
           setMessage(
-            t("Saved responses could not be read. Check browser storage."),
+            tStable("Saved responses could not be read. Check browser storage."),
           );
         }
       });
@@ -43,7 +44,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
       if (draft.current && edited.current)
         void db.exerciseAttempts.put(draft.current).catch(() => {});
     };
-  }, [exerciseId, t]);
+  }, [exerciseId, tStable]);
   async function persist(completed: boolean) {
     if (!draft.current) return;
     try {

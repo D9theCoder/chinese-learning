@@ -1,7 +1,8 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import {
+  languagePendingId,
   languageStorageKey,
   readLanguage,
   translate,
@@ -43,8 +44,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     writeLanguage(next);
     listeners.forEach((listener) => listener());
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = language;
+    // Reveal the page once hydration matches the stored language (see languageScript).
+    if (language === readLanguage()) document.getElementById(languagePendingId)?.remove();
   }, [language]);
   const value = useMemo<Context>(
     () => ({
@@ -60,3 +63,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 export const useLanguage = () => useContext(LanguageContext);
 /** Returns the translate function for the active language. */
 export const useT = () => useContext(LanguageContext).t;
+
+/** A translate function with a fixed identity that always reads the latest language.
+ * Use it inside effects so a language switch does not re-run them (resetting
+ * in-progress strokes, searches or drafts); render code should keep using `useT`. */
+export function useStableT(): Translate {
+  const t = useT();
+  const latest = useRef(t);
+  useLayoutEffect(() => {
+    latest.current = t;
+  });
+  return useCallback((key, params) => latest.current(key, params), []);
+}

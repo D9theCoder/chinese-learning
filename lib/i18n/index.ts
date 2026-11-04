@@ -37,9 +37,17 @@ export function writeLanguage(language: Language) {
 
 /** Looks up `key` in `catalog`, then substitutes `{name}` placeholders. */
 export function translate(catalog: Catalog | undefined, key: string, params?: Params): string {
-  const text = catalog?.[key] ?? key;
+  const text = catalog && Object.hasOwn(catalog, key) ? catalog[key] : key;
   if (!params) return text;
   return text.replace(/\{(\w+)\}/gu, (match, name: string) =>
     name in params ? String(params[name]) : match,
   );
 }
+
+export const languagePendingId = "language-pending";
+
+/** Inline, pre-paint: applies a stored non-English language to <html lang> and
+ * hides the page until the provider has hydrated in that language, so server-
+ * rendered English never flashes. A timer removes the guard if hydration stalls.
+ * Keep it dependency-free. */
+export const languageScript = `(function(){try{var l=localStorage.getItem("${languageStorageKey}");if(l==="id"){var d=document.documentElement;d.lang=l;var s=document.createElement("style");s.id="${languagePendingId}";s.textContent="body{visibility:hidden}";document.head.appendChild(s);setTimeout(function(){s.remove()},3000)}}catch(e){}})()`;

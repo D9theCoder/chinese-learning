@@ -5,6 +5,7 @@ import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/offline/ServiceWorkerRegistration";
 import { InstallAppProvider } from "@/components/offline/InstallApp";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
+import { languageScript } from "@/lib/i18n";
 import { themeScript } from "@/lib/ui/theme";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
         {/* Manifest fetches need credentials even for same-origin deployment auth. */}
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
       </head>

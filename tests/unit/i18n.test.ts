@@ -11,6 +11,11 @@ describe("i18n", () => {
     expect(translate(undefined, "Lesson {number}", { number: 3 })).toBe("Lesson 3");
   });
 
+  it("does not treat inherited object properties as translations", () => {
+    expect(translate({}, "constructor")).toBe("constructor");
+    expect(translate({}, "toString")).toBe("toString");
+  });
+
   it("substitutes placeholders and leaves unknown ones intact", () => {
     expect(translate({ "{count} due": "{count} jatuh tempo" }, "{count} due", { count: 2 })).toBe("2 jatuh tempo");
     expect(translate(undefined, "{a} {b}", { a: 1 })).toBe("1 {b}");

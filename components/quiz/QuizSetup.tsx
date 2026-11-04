@@ -26,7 +26,7 @@ import {
   type QuizMode,
 } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const panelQuizResumeClass =
@@ -98,7 +98,7 @@ function useMandarinVoice() {
 }
 
 export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
-  const t = useT();
+  const { t, language } = useLanguage();
   const router = useRouter();
   const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
   const [setup, setSetup] = useState<Setup>({
@@ -361,7 +361,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           </>
         ) : (
           <p className="mt-3.5 text-muted-foreground">
-            <T params={{ count: mounted.length }}>{t("Questions are drawn from all {count} chapters in random order.")}</T>
+            <T params={{ count: mounted.length }}>{"Questions are drawn from all {count} chapters in random order."}</T>
           </p>
         )}
       </section>
@@ -420,7 +420,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           onClick={start}
         >
           <Play aria-hidden="true" />
-          {starting ? "Starting…" : t("Start quiz")}
+          {starting ? t("Starting…") : t("Start quiz")}
         </Button>
         <p className="small muted">
           <T>Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern. The last question is a boss round worth double.</T>
@@ -447,7 +447,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                       t,
                     )}{" "}
                     ·{" "}
-                    {new Date(result.finishedAt).toLocaleDateString(undefined, {
+                    {new Date(result.finishedAt).toLocaleDateString(language, {
                       month: "short",
                       day: "numeric",
                     })}

@@ -10,7 +10,7 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
 import { Confetti } from "./Confetti";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const practiceFeedbackClass =
@@ -51,6 +51,7 @@ export default function StrokePractice({
   allowEnrollment?: boolean;
 }) {
   const t = useT();
+  const tStable = useStableT();
   const target = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const writer = useRef<HanziWriter | null>(null);
@@ -138,7 +139,7 @@ export default function StrokePractice({
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind
-                  ? t("Write from the source-word cue, or reveal the character when needed.")
+                  ? tStable("Write from the source-word cue, or reveal the character when needed.")
                   : `${loaded.data.strokes.length} strokes.`,
               );
             }
@@ -162,7 +163,7 @@ export default function StrokePractice({
           setReady(false);
           setLoadFailed(true);
           setFeedback(
-            !blind && error instanceof Error ? error.message : t("Stroke data could not be loaded."),
+            !blind && error instanceof Error ? error.message : tStable("Stroke data could not be loaded."),
             true,
             "error",
           );
@@ -181,7 +182,7 @@ export default function StrokePractice({
       writer.current = null;
       geometry.current = null;
     };
-  }, [character, retry, blind, t]);
+  }, [character, retry, blind, tStable]);
   async function enroll() {
     if (!sourceItemId || !revision) return;
     try {

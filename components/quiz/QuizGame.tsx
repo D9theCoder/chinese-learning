@@ -383,7 +383,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
       <StudyEmpty>
         <h1><T>No questions in this selection</T></h1>
         <p>
-          <T params={{ mode: modeLabels[config.mode] }} translate={["mode"]}>{t("These chapters have no {mode} questions yet. Choose other chapters or another game.")}</T>
+          <T params={{ mode: modeLabels[config.mode] }} translate={["mode"]}>{"These chapters have no {mode} questions yet. Choose other chapters or another game."}</T>
         </p>
         <Button asChild>
           <Link href="/quiz"><T>Change quiz setup</T></Link>
@@ -419,7 +419,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
               <span className={quizBestMarkClass} aria-hidden="true">
                 最
               </span>
-              <T params={{ mode: modeLabels[config.mode], difficulty: difficultyLabels[config.difficulty] }} translate={["mode", "difficulty"]}>{t("New personal best for {mode} on {difficulty}")}</T>
+              <T params={{ mode: modeLabels[config.mode], difficulty: difficultyLabels[config.difficulty] }} translate={["mode", "difficulty"]}>{"New personal best for {mode} on {difficulty}"}</T>
             </p>
           ) : null}
           <dl className={cn(quizResultListClass, "quiz-result-list")}>
@@ -580,7 +580,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
         aria-labelledby="quiz-question"
       >
         <p className={quizCardMetaClass}>
-          <T params={{ number: question.lessonNumber }}>{t("Chapter {number}")}</T>
+          <T params={{ number: question.lessonNumber }}>{"Chapter {number}"}</T>
           {question.kind === "choice" && question.tag ? ` · ${question.tag}` : null}
           {` · ${t(difficultyLabels[config.difficulty])}`}
           {isBossRound(state) ? ` · ${t("Boss round, double points")}` : null}
@@ -730,7 +730,6 @@ function BonusTimer({
   animate: boolean;
   fuse: React.RefObject<SVGSVGElement | null>;
 }) {
-  const t = useT();
   const [tier, setTier] = useState<50 | 25 | 0>(50);
   useEffect(() => {
     if (!running) return;
@@ -757,11 +756,11 @@ function BonusTimer({
             >
               {label === "waiting" ? (
                 <>
-                  <T params={{ points: 50 }}>{t("Speed bonus +{points} starts when you play the word")}</T>
+                  <T params={{ points: 50 }}>{"Speed bonus +{points} starts when you play the word"}</T>
                 </>
               ) : label === "running" ? (
                 <>
-                  <T params={{ points: tier || 50 }}>{t("Speed bonus +{points}")}</T>
+                  <T params={{ points: tier || 50 }}>{"Speed bonus +{points}"}</T>
                 </>
               ) : (
                 <T>Speed bonus burned out</T>
@@ -957,7 +956,7 @@ function ListenPrompt({
       </Button>
       {available ? (
         <p className="small muted">
-          {speaking ? "Listening…" : t("Tap to hear the word, as often as you like.")}
+          {speaking ? t("Listening…") : t("Tap to hear the word, as often as you like.")}
         </p>
       ) : speech?.state.status === "loading_voices" ? (
         <p className="small muted" role="status">
@@ -1117,7 +1116,6 @@ function Solution({ question }: { question: QuizQuestion }) {
 }
 
 function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
-  const t = useT();
   return (
     <span className="flex items-center justify-between gap-3 py-2 quiz-word">
       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0 quiz-word-text">
@@ -1133,7 +1131,7 @@ function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
             className="small"
             href={`/vocabulary?${new URLSearchParams({ q: word.hanzi, item: word.id })}`}
           >
-            <T params={{ number: word.lessonNumber }}>{t("Chapter {number} word details")}</T>
+            <T params={{ number: word.lessonNumber }}>{"Chapter {number} word details"}</T>
           </Link>
         ) : null}
       </span>

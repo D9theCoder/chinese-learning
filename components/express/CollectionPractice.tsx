@@ -148,7 +148,7 @@ export default function CollectionPractice({
             </p>
             {session && resolved && index < session.entryIds.length ? (
               <Button onClick={() => onActiveChange(true)}>
-                <T params={{ done: index, total: session.entryIds.length }}>{t("Resume practice · {done} of {total} done")}</T>
+                <T params={{ done: index, total: session.entryIds.length }}>{"Resume practice · {done} of {total} done"}</T>
               </Button>
             ) : (
               <>
@@ -211,7 +211,7 @@ export default function CollectionPractice({
         <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
           {again ? (
             <Button disabled={busy} onClick={() => start(true)}>
-              <T params={{ count: again }}>{t("Practice {count} again")}</T>
+              <T params={{ count: again }}>{"Practice {count} again"}</T>
             </Button>
           ) : null}
           <Button variant="secondary" onClick={() => onActiveChange(false)}>
