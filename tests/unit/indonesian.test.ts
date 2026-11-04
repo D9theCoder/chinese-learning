@@ -132,4 +132,25 @@ describe("Indonesian corpus", () => {
       expect(JSON.stringify(b.questions)).not.toEqual(JSON.stringify(a.questions));
     }
   });
+
+  it("keeps every quiz bank's answer key and distractors intact in all 15 chapters", async () => {
+    for (let n = 1; n <= 15; n++) {
+      const name = `l${String(n).padStart(2, "0")}.json`;
+      const bank: QuizBankChapter = JSON.parse(await readFile(`lib/quiz/bank/${name}`, "utf8"));
+      const local = applyBankOverlay(bank, JSON.parse(await readFile(`lib/quiz/bank/id/${name}`, "utf8")));
+      local.multiple_choice.forEach((q, i) => {
+        const source = bank.multiple_choice[i];
+        expect(q.id).toBe(source.id);
+        expect(q.answer, q.id).toBe(source.answer);
+        expect(q.choices.length, q.id).toBe(source.choices.length);
+        expect(new Set(q.choices).size, `${q.id} choices stay distinct`).toBe(new Set(source.choices).size);
+        if (source.choice_lang === "zh") expect(q.choices).toEqual(source.choices);
+        expect(q.prompt, q.id).not.toBe(source.prompt);
+      });
+      local.fill_blank.forEach((q, i) => {
+        const source = bank.fill_blank[i];
+        expect([q.answer, q.distractors, q.sentence]).toEqual([source.answer, source.distractors, source.sentence]);
+      });
+    }
+  });
 });

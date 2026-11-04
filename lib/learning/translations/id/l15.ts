@@ -18,7 +18,7 @@ const translations: Record<string, string> = {
   "不用，我知道你假期还要去工作。": "Tidak perlu, saya tahu kamu masih harus bekerja selama liburan.",
   "你会不会开车？": "Apakah kamu bisa menyetir?",
   "会。": "Bisa.",
-  "我可以帮你租一辆汽车，开车比较方便。": "Saya bisa membantu menyewakan mobil untukmu; menyetir lebih praktis.",
+  "我可以帮你租一辆汽车，开车比较方便。": "Saya bisa membantu menyewa mobil untukmu; menyetir lebih praktis.",
   "非常感谢！": "Terima kasih banyak!",
   "马丁假期想做什么？": "Apa yang ingin Martin lakukan selama liburan?",
   "阿明假期要做什么？": "Apa yang harus dilakukan A'ming selama liburan?",
