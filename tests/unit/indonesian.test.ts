@@ -47,7 +47,7 @@ describe("pinyin search", () => {
     expect(await ids("sentences", "Hello! (polite)", "english")).toContain("dc2-ec1-l01-t004");
     // Found through the aid, but the aid is not presented as the source's own translation.
     const [hit] = await repository.search("sentences", "Hello! (polite)", undefined, 5, "english", false);
-    expect((hit as { translation: unknown }).translation).toBeNull();
+    expect((hit as unknown as { translation: unknown }).translation).toBeNull();
     expect(await ids("sentences", "Halo", "english", "id")).toContain("dc2-ec1-l01-t004");
   });
 });
