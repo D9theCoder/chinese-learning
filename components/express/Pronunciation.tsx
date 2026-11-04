@@ -10,6 +10,7 @@ import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/record
 import type { PhoneticSample } from "@/lib/phonetics/samples";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 const SpeechContext = createContext<{
   state: SpeechState;
@@ -31,11 +32,12 @@ export function PronunciationProvider({ children }: { children: ReactNode }) {
 
 /** A feature-scoped provider also usable on pages without search-param hooks. */
 export function DevicePronunciationProvider({ children, scope }: { children: ReactNode; scope: string }) {
+  const t = useT();
   const [state, setState] = useState<SpeechState>({
     status: "loading_voices",
     available: false,
     active: null,
-    message: "Checking device pronunciation…",
+    message: t("Checking device pronunciation…"),
   });
   const adapter = useRef<ReturnType<typeof createDeviceSpeech> | null>(null);
   const [recording, setRecording] = useState<RecordingState>({ active: null, error: "" });
@@ -90,6 +92,7 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
 }
 
 export function PhoneticPronunciation({ printed, sample }: { printed: string; sample: PhoneticSample }) {
+  const t = useT();
   const id = useId();
   const speech = useContext(SpeechContext);
   const active = speech?.recording.active === id;
@@ -108,7 +111,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
         className="express-sound"
         disabled={!speech}
         aria-pressed={active}
-        aria-label={`${active ? "Stop" : "Play"} recorded example: ${label}`}
+        aria-label={`${active ? t("Stop") : t("Play")} recorded example: ${label}`}
         onClick={() => speech?.playRecording(id, sample.src)}
       >
         {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
@@ -157,7 +160,7 @@ export function PronunciationNotice() {
       <div>
         <p>
           <strong><T>Device pronunciation</T></strong>
-          <span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span>
+          <span className="small muted"> · <T>{shortStatus[status]}</T></span>
         </p>
         {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
         {(unavailable || failed) && (
@@ -178,6 +181,7 @@ export function PronunciationNotice() {
   );
 }
 export function SoundButton({ id, hanzi }: { id: string; hanzi: string }) {
+  const t = useT();
   const speech = useContext(SpeechContext);
   const active = speech?.state.active === id;
   return (
@@ -189,7 +193,7 @@ export function SoundButton({ id, hanzi }: { id: string; hanzi: string }) {
       onClick={() => speech?.speak(id, hanzi)}
       aria-label={active ? `Stop pronunciation of ${hanzi}` : `Device pronunciation: ${hanzi}`}
       aria-pressed={active}
-      title={speech?.state.available ? "Device pronunciation" : "Pronunciation unavailable"}
+      title={speech?.state.available ? t("Device pronunciation") : t("Pronunciation unavailable")}
     >
       {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
     </Button>

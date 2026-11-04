@@ -49,18 +49,18 @@ export default function WritingRecall({
             ? { cue }
             : {
                 error:
-                  "This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it.",
+                  t("This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it."),
               },
         );
       })
       .catch(() => {
         if (!abort.signal.aborted)
           setResource({
-            error: "The source cue needs a connection. Reconnect and retry, or choose Guided mode.",
+            error: t("The source cue needs a connection. Reconnect and retry, or choose Guided mode."),
           });
       });
     return () => abort.abort();
-  }, [card.sourceItemId, card.front, card.corpusRevision, retry]);
+  }, [card.sourceItemId, card.front, card.corpusRevision, retry, t]);
   if (!resource)
     return (
       <div role="status" aria-label={t("Loading source-word cue")}>
@@ -86,11 +86,7 @@ export default function WritingRecall({
   return (
     <div className="my-4.5 writing-recall">
       <p>
-        <T>Write</T>{" "}
-        {resource.cue.length === 1
-          ? "the character"
-          : `character ${resource.cue.position} of ${resource.cue.length}`}{" "}
-        <T>in the source word.</T>
+        <T params={{ position: resource.cue.position, total: resource.cue.length }}>{resource.cue.length === 1 ? t("Write the character in the source word.") : t("Write character {position} of {total} in the source word.")}</T>
       </p>
       <p className="text-(length:--type-section)">
         <strong><T>Source word meaning:</T></strong> {resource.cue.meaning}

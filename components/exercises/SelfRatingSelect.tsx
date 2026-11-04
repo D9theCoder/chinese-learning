@@ -50,7 +50,7 @@ export function SelfRatingSelect({
           <SelectItem value={UNSELECTED_RATING}><T>Choose a self-rating</T></SelectItem>
           {(Object.keys(RATING_LABELS) as SelfRating[]).map((rating) => (
             <SelectItem key={rating} value={rating}>
-              {RATING_LABELS[rating]}
+              <T>{RATING_LABELS[rating]}</T>
             </SelectItem>
           ))}
         </SelectContent>

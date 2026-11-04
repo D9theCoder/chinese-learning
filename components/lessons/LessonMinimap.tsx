@@ -72,12 +72,12 @@ export function LessonMinimap({
   }, []);
 
   function status(section: MinimapSection) {
-    if (loading) return "Loading status";
+    if (loading) return t("Loading status");
     if (flagsUnavailable) {
-      return section.studied ? "Studied · flag status unavailable" : "Status unavailable";
+      return section.studied ? t("Studied · flag status unavailable") : t("Status unavailable");
     }
-    if (section.flagged) return section.studied ? "Flagged · studied" : "Flagged";
-    return section.studied ? "Studied" : "Unfinished";
+    if (section.flagged) return section.studied ? t("Flagged · studied") : t("Flagged");
+    return section.studied ? t("Studied") : t("Unfinished");
   }
 
   function map() {
@@ -98,7 +98,7 @@ export function LessonMinimap({
             onClick={() => setFlaggedOnly((value) => !value)}
           >
             <Bookmark aria-hidden="true" />
-            {flaggedOnly ? "Show all sections" : `Flagged only (${flaggedCount})`}
+            {flaggedOnly ? t("Show all sections") : `Flagged only (${flaggedCount})`}
           </Button>
         ) : null}
         {visible.length ? (
@@ -184,7 +184,7 @@ export function LessonMinimap({
             className={cn(lessonMapToggleClass, "lesson-map-toggle")}
             size="icon"
             aria-label={t("Open section map")}
-            title={current ? `Sections · current section ${current.order}` : "Sections"}
+            title={current ? `Sections · current section ${current.order}` : t("Sections")}
           >
             <Grid2X2 aria-hidden="true" />
           </Button>

@@ -211,8 +211,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           <div>
             <h2 id="quiz-resume-title"><T>Continue your quiz</T></h2>
             <p className="small muted">
-              {modeLabels[savedMode]} <T>· question</T> {savedState.index + 1} of {savedState.order.length} ·{" "}
-              {savedState.lives} {savedState.lives === 1 ? "lantern" : "lanterns"} <T>lit</T>
+              <T params={{ mode: t(modeLabels[savedMode]), number: savedState.index + 1, total: savedState.order.length, lives: savedState.lives }}>{savedState.lives === 1 ? "{mode} · question {number} of {total} · {lives} lantern lit" : "{mode} · question {number} of {total} · {lives} lanterns lit"}</T>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
@@ -247,18 +246,18 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 <ModeArt mode={mode} />
               </span>
               <span className="font-[650] text-(length:--type-subheading) px-1 text-primary quiz-mode-name">
-                {modeLabels[mode]}
+                {t(modeLabels[mode])}
               </span>
-              <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>{modeDescriptions[mode]}</span>
+              <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>{t(modeDescriptions[mode])}</span>
               <span
                 className={cn(quizModeMetaClass, "quiz-mode-meta")}
                 data-warning={(needsVoice(mode) && voice === "missing") || undefined}
               >
                 {needsVoice(mode) && voice === "missing"
-                  ? "Needs a Mandarin voice"
+                  ? t("Needs a Mandarin voice")
                   : bests[mode]
                     ? `Best ${bests[mode]!.toLocaleString("en")}`
-                    : "No runs yet"}
+                    : t("No runs yet")}
               </span>
             </Button>
           ))}
@@ -288,11 +287,11 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               aria-pressed={setup.difficulty === level}
               onClick={() => update({ difficulty: level })}
             >
-              {difficultyLabels[level]}
+              {t(difficultyLabels[level])}
             </Button>
           ))}
         </SlidingGroup>
-        <p className="mt-3 small muted">{difficultyHints[setup.difficulty]}</p>
+        <p className="mt-3 small muted">{t(difficultyHints[setup.difficulty])}</p>
       </section>
 
       <section aria-labelledby="quiz-chapters-title">
@@ -362,14 +361,14 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           </>
         ) : (
           <p className="mt-3.5 text-muted-foreground">
-            <T>Questions are drawn from all</T> {mounted.length} <T>chapters in random order.</T>
+            <T params={{ count: mounted.length }}>{t("Questions are drawn from all {count} chapters in random order.")}</T>
           </p>
         )}
       </section>
 
       <div className="flex flex-wrap gap-y-3 gap-x-10 mb-7.5">
         <section aria-labelledby="quiz-length-title">
-          <h2 id="quiz-length-title">{lengthLabels[setup.mode]}</h2>
+          <h2 id="quiz-length-title">{t(lengthLabels[setup.mode])}</h2>
           <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
             {quizLengths.map((length) => (
               <Button
@@ -403,16 +402,16 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
       <NightPanel as="div" className="py-5.5 px-6 mb-7.5 quiz-start">
         <p className="small" role="status">
           {needsVoice(setup.mode) && voice === "checking"
-            ? "Checking for a Mandarin voice on this device…"
+            ? t("Checking for a Mandarin voice on this device…")
             : voiceless
-              ? `${modeLabels[setup.mode]} needs a local Mandarin voice. Install or enable one in your device settings, then reload this page.`
+              ? t("{mode} needs a local Mandarin voice. Install or enable one in your device settings, then reload this page.", { mode: t(modeLabels[setup.mode]) })
               : !selected.length
-                ? "Choose at least one chapter."
+                ? t("Choose at least one chapter.")
                 : !available
-                  ? `${chapterLabel(selected, setup.scope === "all")} has no ${modeLabels[setup.mode].toLowerCase()} questions yet.`
+                  ? t("{chapters} has no {mode} questions yet.", { chapters: chapterLabel(selected, setup.scope === "all", t), mode: t(modeLabels[setup.mode]) })
                   : available < setup.length
-                    ? `${chapterLabel(selected, setup.scope === "all")} has ${available} questions for this game, so the quiz will use all ${available}.`
-                    : `${modeLabels[setup.mode]} · ${chapterLabel(selected, setup.scope === "all")} · ${setup.length} questions from ${available} available`}
+                    ? t("{chapters} has {count} questions for this game, so the quiz will use all {count}.", { chapters: chapterLabel(selected, setup.scope === "all", t), count: available })
+                    : t("{mode} · {chapters} · {length} questions from {count} available", { mode: t(modeLabels[setup.mode]), chapters: chapterLabel(selected, setup.scope === "all", t), length: setup.length, count: available })}
         </p>
         <Button
           data-tone="gold"
@@ -421,7 +420,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           onClick={start}
         >
           <Play aria-hidden="true" />
-          {starting ? "Starting…" : "Start quiz"}
+          {starting ? "Starting…" : t("Start quiz")}
         </Button>
         <p className="small muted">
           <T>Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern. The last question is a boss round worth double.</T>
@@ -439,12 +438,13 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               <li key={result.id}>
                 <div>
                   <strong>
-                    {modeLabels[result.mode]} · {difficultyLabels[result.difficulty ?? "medium"]}
+                    {t(modeLabels[result.mode])} · {t(difficultyLabels[result.difficulty ?? "medium"])}
                   </strong>
                   <span className="small muted">
                     {chapterLabel(
                       result.chapters,
                       result.chapters.length === mounted.length && mounted.length > 1,
+                      t,
                     )}{" "}
                     ·{" "}
                     {new Date(result.finishedAt).toLocaleDateString(undefined, {

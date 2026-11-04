@@ -95,7 +95,7 @@ function SearchFilters({
           <TabsList aria-label={t("Search in")} className="search-tabs-list">
             {SCOPES.map((scope) => (
               <TabsTrigger key={scope.value} value={scope.value}>
-                {scope.label}
+                <T>{scope.label}</T>
               </TabsTrigger>
             ))}
           </TabsList>
@@ -113,7 +113,7 @@ function SearchFilters({
               <TabsList aria-label={t("Search language")} className="search-tabs-list">
                 {LANGUAGES.map((item) => (
                   <TabsTrigger key={item.value} value={item.value}>
-                    {item.label}
+                    <T>{item.label}</T>
                   </TabsTrigger>
                 ))}
               </TabsList>
@@ -130,7 +130,7 @@ function SearchFilters({
                 <TabsList aria-label={t("Match")} className="search-tabs-list">
                   {MATCHES.map((item) => (
                     <TabsTrigger key={item.value} value={item.value}>
-                      {item.label}
+                      <T>{item.label}</T>
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -201,8 +201,8 @@ export function SearchPage() {
           results: data,
           revision: text(value.corpus_revision) ?? "",
           message: data.length
-            ? "Up to 30 matching source records."
-            : "No source matches. Try another spelling or term.",
+            ? t("Up to 30 matching source records.")
+            : t("No source matches. Try another spelling or term."),
           tone: "info",
         });
       } catch {
@@ -211,14 +211,14 @@ export function SearchPage() {
           key: requestKey,
           results: [],
           revision: "",
-          message: "Search needs a connection. Reconnect and try again.",
+          message: t("Search needs a connection. Reconnect and try again."),
           tone: "error",
         });
       }
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, kind, language, match, term]);
+  }, [submitted, requestKey, kind, language, match, term, t]);
   // Restores list position once the matching results are ready. The key
   // includes the search, so a new search starts at its own results.
   useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
@@ -321,7 +321,7 @@ export function SearchPage() {
                   />
                   <Button disabled={busy} type="submit">
                     <Icon name="search" size={18} />
-                    {busy ? "Searching..." : "Search"}
+                    {busy ? "Searching..." : t("Search")}
                   </Button>
                   <DialogTrigger asChild data-slot="button">
                     <Button

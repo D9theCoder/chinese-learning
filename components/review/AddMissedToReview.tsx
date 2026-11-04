@@ -5,9 +5,11 @@ import { History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { QuizWord } from "@/lib/quiz/types";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 /** An explicit hand-off from a quiz run to spaced review; nothing is enrolled without this tap. */
 export function AddMissedToReview({ words }: { words: QuizWord[] }) {
+  const t = useT();
   const [state, setState] = useState<{ status: "idle" | "busy" | "done" | "failed"; added?: number }>({
     status: "idle",
   });
@@ -32,7 +34,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
       <p className="mt-3 mb-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" role="status">
         {state.added
           ? `${state.added} ${state.added === 1 ? "word" : "words"} added to review.`
-          : "These words are already in review."}
+          : t("These words are already in review.")}
         <Link href="/review" className="font-semibold text-(color:--quiz-gold) underline underline-offset-4">
           <T>Open review</T>
         </Link>
@@ -42,7 +44,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
     <div className="mt-3 grid justify-items-center gap-1.5">
       <Button variant="secondary" disabled={state.status === "busy"} onClick={() => void add()}>
         <History aria-hidden="true" />
-        <T>Add</T> {words.length === 1 ? "this word" : `these ${words.length} words`} <T>to review</T>
+        <T params={{ count: words.length }}>{words.length === 1 ? t("Add this word to review") : t("Add these {count} words to review")}</T>
       </Button>
       {state.status === "failed" ? (
         <p className="m-0 text-(length:--type-label)" role="alert">

@@ -146,7 +146,7 @@ export function ExpressLoading() {
 function Failure({ message, retry, children }: { message: string; retry: () => void; children?: ReactNode }) {
   return (
     <StudyAlert variant="error">
-      <p>{message}</p>
+      <p><T>{message}</T></p>
       <Button variant="secondary" onClick={retry}>
         <T>Retry</T>
       </Button>
@@ -268,7 +268,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     const hskDescription =
       publishedCourses.length === 1
         ? `Everyday Chinese, curated from your textbook. Start with HSK ${publishedCourses[0].level}.`
-        : "Useful Chinese for everyday situations.";
+        : t("Useful Chinese for everyday situations.");
     return (
       <>
         <PageHeading title={t("Express Learn")} description={t("A few words. A useful pattern. Something to say.")} />
@@ -280,7 +280,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
             icon={<List aria-hidden="true" />}
             glyph={vocabularyMark}
             description={t("Find a word, chapter by chapter.")}
-            detail={`${overview.coverage.words} words · ${overview.books.reduce((sum, book) => sum + book.chapters.length, 0)} chapters`}
+            detail={t("{words} words · {chapters} chapters", { words: overview.coverage.words, chapters: overview.books.reduce((sum, book) => sum + book.chapters.length, 0) })}
           />
           <HubTile
             href="/express/grammar"
@@ -288,7 +288,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
             icon={<Languages aria-hidden="true" />}
             glyph={grammarMark}
             description={t("Understand how words fit together.")}
-            detail={`${overview.coverage.grammar - overview.coverage.unclassified} points · Word, phrase & sentence`}
+            detail={t("{count} points · Word, phrase & sentence", { count: overview.coverage.grammar - overview.coverage.unclassified })}
           />
           <HubTile
             href={hskHref}
@@ -299,7 +299,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
             detail={
               publishedCourses.length === 1
                 ? `App-curated collections · HSK ${publishedCourses[0].level}`
-                : "App-curated collections"
+                : t("App-curated collections")
             }
           />
         </div>
@@ -324,7 +324,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         <PageHeading
           title={t("Word list")}
           description={t("Every source word, in chapter order.")}
-          back={{ href: "/express", label: "Express Learn" }}
+          back={{ href: "/express", label: t("Express Learn") }}
         />
         <div className={cn(expressControlsClass, "express-controls")}>
           <LabeledField label={t("Jump to chapter")} htmlFor="express-chapter-jump">
@@ -366,7 +366,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
                       <span className="meaning">{text(chapter.title.en)}</span>
                     </>
                   }
-                  detail={`${chapter.wordCount} words`}
+                  detail={t("{count} words", { count: chapter.wordCount })}
                 />
               ))}
             </ExpressMenu>
@@ -380,7 +380,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         <PageHeading
           title={t("Grammar")}
           description={t("Find the pattern behind the sentence.")}
-          back={{ href: "/express", label: "Express Learn" }}
+          back={{ href: "/express", label: t("Express Learn") }}
         />
         <ExpressMenu>
           {overview.categories.map((category) => (
@@ -390,18 +390,18 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
               title={category.title}
               description={
                 {
-                  word: "How an individual word is used.",
-                  phrase: "How words combine into a phrase.",
-                  sentence: "Word order, questions, and sentence patterns.",
+                  word: t("How an individual word is used."),
+                  phrase: t("How words combine into a phrase."),
+                  sentence: t("Word order, questions, and sentence patterns."),
                 }[category.id]
               }
-              detail={`${category.count} points`}
+              detail={t("{count} points", { count: category.count })}
             />
           ))}
         </ExpressMenu>
         {overview.coverage.unclassified > 0 && (
           <p className="small muted">
-            {overview.coverage.unclassified} <T>further points await classification and remain in the source reader.</T>
+            <T params={{ count: overview.coverage.unclassified }}>{"{count} further points await classification and remain in the source reader."}</T>
           </p>
         )}
       </>
@@ -412,7 +412,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         <PageHeading
           title={t("Specialized HSK topics")}
           description={t("Choose a collection, then a situation you want to explore.")}
-          back={{ href: "/express", label: "Express Learn" }}
+          back={{ href: "/express", label: t("Express Learn") }}
         />
         <ExpressMenu>
           {overview.courses.map((course) =>
@@ -422,7 +422,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
                 href={`/express/topics/${course.id}`}
                 title={`HSK ${course.level}`}
                 description={t("Everyday Chinese, curated from your textbook.")}
-                detail={`${course.topicCount} collections · ${course.entryCount} source entries`}
+                detail={t("{collections} collections · {entries} source entries", { collections: course.topicCount, entries: course.entryCount })}
               />
             ) : (
               <div
@@ -467,9 +467,9 @@ function CourseTopics({ courseId }: { courseId: string }) {
   return (
     <>
       <PageHeading
-        title={value ? `HSK ${value.course.level}` : "HSK topics"}
+        title={value ? `HSK ${value.course.level}` : t("HSK topics")}
         description={t("Choose what you want to say.")}
-        back={{ href: "/express/topics", label: "All HSK levels" }}
+        back={{ href: "/express/topics", label: t("All HSK levels") }}
       />
       {resource.error ? (
         <Failure message={resource.error} retry={resource.retry} />
@@ -492,8 +492,8 @@ function CourseTopics({ courseId }: { courseId: string }) {
                   title={topic.title}
                   description={topic.description}
                   detail={[
-                    topic.sentenceCount ? `${topic.sentenceCount} sentences` : "",
-                    topic.wordCount ? `${topic.wordCount} words` : "",
+                    topic.sentenceCount ? t("{count} sentences", { count: topic.sentenceCount }) : "",
+                    topic.wordCount ? t("{count} words", { count: topic.wordCount }) : "",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -630,23 +630,23 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   }
   const back =
     branch === "words"
-      ? { href: "/express/words", label: "All chapters" }
+      ? { href: "/express/words", label: t("All chapters") }
       : branch === "topics"
         ? {
             href: `/express/topics/${path[1]}`,
-            label: topicResource.value ? `HSK ${topicResource.value.data.course.level} topics` : "All topics",
+            label: topicResource.value ? `HSK ${topicResource.value.data.course.level} topics` : t("All topics"),
           }
         : grammarDetail
-          ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? "Grammar" }
-          : { href: "/express/grammar", label: "All grammar" };
+          ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? t("Grammar") }
+          : { href: "/express/grammar", label: t("All grammar") };
   const title =
     branch === "words"
       ? `Chapter ${path[2]}`
       : branch === "topics"
-        ? (topic?.title ?? "Topic material")
+        ? (topic?.title ?? t("Topic material"))
         : grammarDetail
-          ? (text(detail?.record.topic_zh) ?? "Grammar")
-          : (categoryLabels[category] ?? "Grammar");
+          ? (text(detail?.record.topic_zh) ?? t("Grammar"))
+          : (categoryLabels[category] ?? t("Grammar"));
   const destinationError = useStudyDestination(
     (current || detail) && !practiceActive && !restoringPages
       ? { id: "express", href: currentRoute, label: title, itemId: detail?.locator.itemId }
@@ -701,7 +701,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 {[
                   search.get("q") ? `“${search.get("q")}”` : "",
                   branch === "grammar" && chapterNumber ? `Chapter ${chapterNumber}` : "",
-                  flaggedOnly ? "Flagged only" : "",
+                  flaggedOnly ? t("Flagged only") : "",
                 ]
                   .filter(Boolean)
                   .join(" · ") || "no filters"}
@@ -754,7 +754,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 }}
               >
                 <LabeledField
-                  label={branch === "words" ? "Find in this chapter" : "Find in this collection"}
+                  label={branch === "words" ? t("Find in this chapter") : t("Find in this collection")}
                   htmlFor="express-query"
                 >
                   <div className="flex gap-2 min-w-0 express-search">
@@ -837,9 +837,9 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
               <p className="small muted mt-5 mb-3 mx-0 tabular-nums" role="status">
                 {flaggedOnly
                   ? study.isLoading
-                    ? "Reading saved flags…"
+                    ? t("Reading saved flags…")
                     : study.error
-                      ? "Flag status unavailable"
+                      ? t("Flag status unavailable")
                       : `${displayed.length} flagged · ${current.entries.length} loaded of ${current.available}`
                   : `${current.entries.length} of ${current.available}`}{" "}
                 {branch === "words" ? "words" : branch === "grammar" ? "points" : "entries"}
@@ -882,7 +882,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                     >
                       <MenuRow
                         href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
-                        title={text(entry.record.topic_zh) ?? "Grammar point"}
+                        title={text(entry.record.topic_zh) ?? t("Grammar point")}
                         description={
                           <span
                             className={isPrintedPinyin(text(entry.record.topic_en)) ? "pinyin" : "meaning"}
@@ -913,7 +913,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                   onClick={() => setCursor(current.next)}
                 >
                   {" "}
-                  {resource.value ? "Load more" : "Loading…"}
+                  {resource.value ? t("Load more") : "Loading…"}
                   <ArrowRight size={18} aria-hidden="true" />
                 </Button>
               )}
@@ -987,6 +987,7 @@ function TopicEntries({
   revision: string;
   returnTo: string;
 }) {
+  const t = useT();
   const study = useStudyMarks(entries.map((entry) => entry.locator.itemId));
   const { marks } = study;
   const writing = useWritingProgress(entries.flatMap((entry) => characters(text(entry.record.hanzi) ?? "")));
@@ -1019,9 +1020,9 @@ function TopicEntries({
                   <div key={context.locator.itemId}>
                     <p lang="zh-Hans">{text(context.record.hanzi)}</p>
                     <p className="pinyin">
-                      <PinyinText>{text(context.record.pinyin) ?? "Pinyin not supplied"}</PinyinText>
+                      <PinyinText>{text(context.record.pinyin) ?? t("Pinyin not supplied")}</PinyinText>
                     </p>
-                    <p className="meaning">{context.english.text ?? "Meaning not supplied"}</p>
+                    <p className="meaning">{context.english.text ?? t("Meaning not supplied")}</p>
                   </div>
                 ))}
               </div>
@@ -1032,12 +1033,12 @@ function TopicEntries({
                   {text(entry.record.hanzi)}
                 </p>
                 <p className="pinyin">
-                  <PinyinText>{text(entry.record.pinyin) ?? "Pinyin not supplied"}</PinyinText>
+                  <PinyinText>{text(entry.record.pinyin) ?? t("Pinyin not supplied")}</PinyinText>
                 </p>
               </div>
               <SoundButton id={entry.locator.itemId} hanzi={text(entry.record.hanzi) ?? ""} />
             </div>
-            <p className="meaning">{entry.english.text ?? "Meaning not supplied"}</p>
+            <p className="meaning">{entry.english.text ?? t("Meaning not supplied")}</p>
             <StudyActions
               id={entry.locator.itemId}
               label={text(entry.record.hanzi) ?? "sentence"}
@@ -1081,6 +1082,7 @@ function TopicEntries({
   );
 }
 function GrammarDetail({ entry }: { entry: LearningEntry }) {
+  const t = useT();
   const study = useStudyMarks([entry.locator.itemId]);
   const { marks } = study;
   const examples = entry.record.examples;
@@ -1098,7 +1100,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </Badge>
       ) : null}
       <SourceContent
-        context={text(entry.record.topic_zh) ?? "Grammar point"}
+        context={text(entry.record.topic_zh) ?? t("Grammar point")}
         value={Object.fromEntries(
           Object.entries(entry.record).filter(
             ([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key),
@@ -1129,16 +1131,16 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
                   )}
                 </div>
                 <p className="pinyin">
-                  <PinyinText>{text(example.pinyin) ?? "Pinyin not supplied"}</PinyinText>
+                  <PinyinText>{text(example.pinyin) ?? t("Pinyin not supplied")}</PinyinText>
                 </p>
                 <p className="meaning">
                   {text(example.translation) ??
                     text(example.english) ??
                     entry.aids[String(example.hanzi)] ??
-                    "Meaning not supplied"}
+                    t("Meaning not supplied")}
                 </p>
                 <SourceContent
-                  context={`${text(entry.record.topic_zh) ?? "Grammar point"} · Example ${index + 1}`}
+                  context={`${text(entry.record.topic_zh) ?? t("Grammar point")} · Example ${index + 1}`}
                   value={Object.fromEntries(
                     Object.entries(example).filter(
                       ([key]) => !["id", "hanzi", "pinyin", "translation", "english"].includes(key),
@@ -1150,7 +1152,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
             ))
           ) : (
             <SourceContent
-              context={text(entry.record.topic_zh) ?? "Grammar point"}
+              context={text(entry.record.topic_zh) ?? t("Grammar point")}
               value={examples}
               field="examples"
               translations={entry.aids}
@@ -1159,7 +1161,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </section>
       )}
       <div className={expressEntryFooterClass}>
-        <span className="small muted"><T>Chapter</T> {entry.locator.lessonNumber} <T>· App-classified grammar</T></span>
+        <span className="small muted"><T params={{ number: entry.locator.lessonNumber }}>{t("Chapter {number} · App-classified grammar")}</T></span>
         {entry.sourceHref && (
           <Button asChild variant="link">
             <Link href={entry.sourceHref}>

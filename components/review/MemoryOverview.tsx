@@ -5,6 +5,7 @@ import { SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { cn } from "@/lib/utils";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 const stages: { stage: MemoryStage; label: string; note: string; className: string }[] = [
   { stage: "new", label: "New", note: "not yet reviewed", className: "bg-muted-foreground/35" },
@@ -21,6 +22,7 @@ export function MemoryOverview({
   counts: Record<MemoryStage, number>;
   slipping: ReviewCard[];
 }) {
+  const t = useT();
   const total = stages.reduce((sum, item) => sum + counts[item.stage], 0);
   if (!total) return null;
   return (
@@ -29,7 +31,7 @@ export function MemoryOverview({
       <div
         className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-muted"
         role="img"
-        aria-label={stages.map((item) => `${counts[item.stage]} ${item.label.toLowerCase()}`).join(", ")}
+        aria-label={stages.map((item) => `${counts[item.stage]} ${t(item.label).toLowerCase()}`).join(", ")}
       >
         {stages.map((item) =>
           counts[item.stage] ? (
@@ -45,7 +47,7 @@ export function MemoryOverview({
         {stages.map((item) => (
           <div key={item.stage} className="grid grid-cols-[10px_1fr] items-baseline gap-x-2">
             <span aria-hidden="true" className={cn("size-2.5 translate-y-[-1px] rounded-full", item.className)} />
-            <dt className="text-(length:--type-label) font-semibold">{item.label}</dt>
+            <dt className="text-(length:--type-label) font-semibold"><T>{item.label}</T></dt>
             <dd className="col-start-2 m-0 text-(length:--type-label) text-muted-foreground">
               <span className="font-semibold tabular-nums text-foreground">{counts[item.stage]}</span> · {item.note}
             </dd>
@@ -76,11 +78,11 @@ export function MemoryOverview({
                       </span>
                     ) : null}
                     <span className="block truncate text-(length:--type-label) text-muted-foreground">
-                      {card.kind === "writing" ? "Writing" : meaning.join(" ") || "Meaning not supplied"}
+                      {card.kind === "writing" ? t("Writing") : meaning.join(" ") || t("Meaning not supplied")}
                     </span>
                   </span>
                   <span className="text-(length:--type-label) font-semibold whitespace-nowrap text-error-text tabular-nums">
-                    <T params={{ count: card.card.lapses }}>{"Forgot ×{count}"}</T>
+                    <T params={{ count: card.card.lapses }}>{t("Forgot ×{count}")}</T>
                   </span>
                   <SoundButton id={`slipping:${card.id}`} hanzi={card.front} />
                 </li>

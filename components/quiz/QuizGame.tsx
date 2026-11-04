@@ -35,7 +35,7 @@ import {
   type Reward,
 } from "@/lib/quiz/game";
 import { quizHref } from "@/lib/quiz/deck";
-import { difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
+import { chapterLabel, difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { ChoiceQuestion, FillQuestion, MatchQuestion, QuizConfig, QuizDeck, QuizQuestion, QuizWord, ScrambleQuestion } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
 import { AddMissedToReview } from "@/components/review/AddMissedToReview";
@@ -191,7 +191,7 @@ type Props = {
   deck: QuizDeck;
   href: string;
   chapters: number[] | "all";
-  chapterLabel: string;
+  all: boolean;
 };
 
 export function QuizGame(props: Props) {
@@ -203,8 +203,9 @@ export function QuizGame(props: Props) {
   );
 }
 
-function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
+function QuizRun({ config, deck, href, chapters, all }: Props) {
   const t = useT();
+  const chapterText = chapterLabel(config.chapters, all, t);
   const router = useRouter();
   const speech = usePronunciation();
   const reduced = usePrefersReducedMotion();
@@ -325,7 +326,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
     setAnnouncement(
       correct
         ? `Correct. Combo ×${multiplier(streak)}.`
-        : `${shielded ? "Shield blocked the miss." : `Lantern lost. ${lives} of ${state.maxLives} left.`} ${solutionText(question)}`,
+        : `${shielded ? t("Shield blocked the miss.") : `Lantern lost. ${lives} of ${state.maxLives} left.`} ${solutionText(question)}`,
     );
   }
   function usePower(kind: PowerUp) {
@@ -382,7 +383,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
       <StudyEmpty>
         <h1><T>No questions in this selection</T></h1>
         <p>
-          <T>These chapters have no questions for</T> {modeLabels[config.mode].toLowerCase()} <T>yet. Choose other chapters or another game.</T>
+          <T params={{ mode: modeLabels[config.mode] }} translate={["mode"]}>{t("These chapters have no {mode} questions yet. Choose other chapters or another game.")}</T>
         </p>
         <Button asChild>
           <Link href="/quiz"><T>Change quiz setup</T></Link>
@@ -398,12 +399,12 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         <FinishScene outcome={summary.outcome} />
         <div className="quiz-finish-copy">
           <h1 tabIndex={-1} ref={heading}>
-            {summary.outcome === "cleared" ? "Quiz cleared" : "Out of lanterns"}
+            {summary.outcome === "cleared" ? t("Quiz cleared") : t("Out of lanterns")}
           </h1>
           <p>
             {summary.outcome === "cleared"
-              ? `You finished all ${state.order.length} questions with ${state.lives} ${state.lives === 1 ? "lantern" : "lanterns"} still lit.`
-              : `Your last lantern went out at question ${state.answers.length} of ${state.order.length}.`}
+              ? t(state.lives === 1 ? "You finished all {total} questions with {lives} lantern still lit." : "You finished all {total} questions with {lives} lanterns still lit.", { total: state.order.length, lives: state.lives })
+              : t("Your last lantern went out at question {number} of {total}.", { number: state.answers.length, total: state.order.length })}
           </p>
         </div>
         <section
@@ -418,7 +419,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               <span className={quizBestMarkClass} aria-hidden="true">
                 最
               </span>
-              <T>New personal best for</T> {modeLabels[config.mode].toLowerCase()} on {difficultyLabels[config.difficulty]}
+              <T params={{ mode: modeLabels[config.mode], difficulty: difficultyLabels[config.difficulty] }} translate={["mode", "difficulty"]}>{t("New personal best for {mode} on {difficulty}")}</T>
             </p>
           ) : null}
           <dl className={cn(quizResultListClass, "quiz-result-list")}>
@@ -499,7 +500,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         <div className="quiz-progress">
           <p>
             <span>
-              {modeLabels[config.mode]} · {chapterLabel}
+              {t(modeLabels[config.mode])} · {chapterText}
             </span>
             <span className="tabular-nums quiz-number">
               {state.index + 1} / {state.order.length}
@@ -547,7 +548,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           <ComboFlame level={level} />
           <div>
             <p className={cn(quizComboValueClass, "quiz-combo-value")}>
-              <span className="tabular-nums quiz-number">×{level}</span> <T>combo</T>
+              <T params={{ level }}>{"×{level} combo"}</T>
             </p>
             <p
               className="flex justify-end gap-1 mt-1 quiz-reward-meter"
@@ -579,10 +580,10 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         aria-labelledby="quiz-question"
       >
         <p className={quizCardMetaClass}>
-          <T>Chapter</T> {question.lessonNumber}
+          <T params={{ number: question.lessonNumber }}>{t("Chapter {number}")}</T>
           {question.kind === "choice" && question.tag ? ` · ${question.tag}` : null}
-          {` · ${difficultyLabels[config.difficulty]}`}
-          {isBossRound(state) ? " · Boss round, double points" : null}
+          {` · ${t(difficultyLabels[config.difficulty])}`}
+          {isBossRound(state) ? ` · ${t("Boss round, double points")}` : null}
         </p>
         {feedback?.correct ? <SealStamp /> : null}
         <QuestionBody
@@ -609,7 +610,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
             dispatch({ type: "miss", wordIds });
             setAnnouncement(
               state.shield
-                ? "Not a pair. Shield blocked the miss."
+                ? t("Not a pair. Shield blocked the miss.")
                 : `Not a pair. Lantern lost. ${Math.max(0, state.lives - 1)} of ${state.maxLives} left.`,
             );
           }}
@@ -649,26 +650,26 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               <X aria-hidden="true" />
             )}
             {feedback.correct
-              ? `${question.kind === "match" ? "Board cleared" : "Correct"}, +${feedback.points}`
+              ? `${question.kind === "match" ? t("Board cleared") : t("Correct")}, +${feedback.points}`
               : feedback.shieldUsed
-                ? "Missed, but your shield held"
+                ? t("Missed, but your shield held")
                 : question.kind === "flash"
-                  ? "Keep practicing this one"
-                  : "Not quite"}
+                  ? t("Keep practicing this one")
+                  : t("Not quite")}
           </h2>
           {feedback.reward ? (
             <p className={quizRewardClass}>
               <span className={quizRewardBurstClass} aria-hidden="true" />
-              {rewardEvery} <T>in a row:</T> {rewardText[feedback.reward]}
+              <T params={{ count: rewardEvery }}>{"{count} in a row:"}</T> <T>{rewardText[feedback.reward]}</T>
             </p>
           ) : null}
           <Solution question={question} />
           <Button ref={continueButton} className="w-full quiz-primary button-block" onClick={next}>
             {state.lives === 0
-              ? "See results"
+              ? t("See results")
               : state.index + 1 >= state.order.length
-                ? "Finish quiz"
-                : "Next question"}
+                ? t("Finish quiz")
+                : t("Next question")}
             <Icon name="arrow" />
           </Button>
         </section>
@@ -705,7 +706,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         />
       </div>
       <p className={cn(quizKeysClass, "small")}>
-        {keysHint(config.mode)}
+        <T>{keysHint(config.mode)}</T>
       </p>
       {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
       <p className="sr-only" aria-live="polite">
@@ -729,6 +730,7 @@ function BonusTimer({
   animate: boolean;
   fuse: React.RefObject<SVGSVGElement | null>;
 }) {
+  const t = useT();
   const [tier, setTier] = useState<50 | 25 | 0>(50);
   useEffect(() => {
     if (!running) return;
@@ -755,14 +757,14 @@ function BonusTimer({
             >
               {label === "waiting" ? (
                 <>
-                  <T>Speed bonus</T> <span className="tabular-nums quiz-number">+50</span> <T>starts when you play the word</T>
+                  <T params={{ points: 50 }}>{t("Speed bonus +{points} starts when you play the word")}</T>
                 </>
               ) : label === "running" ? (
                 <>
-                  <T>Speed bonus</T> <span className="tabular-nums quiz-number">+{tier || 50}</span>
+                  <T params={{ points: tier || 50 }}>{t("Speed bonus +{points}")}</T>
                 </>
               ) : (
-                "Speed bonus burned out"
+                <T>Speed bonus burned out</T>
               )}
             </span>
           );
@@ -929,6 +931,7 @@ function ListenPrompt({
   heading: React.RefObject<HTMLHeadingElement | null>;
   onPlay: () => void;
 }) {
+  const t = useT();
   const speech = usePronunciation();
   const id = listenId(question);
   const speaking = speech?.state.active === id;
@@ -945,7 +948,7 @@ function ListenPrompt({
         className="quiz-listen-play"
         disabled={!available}
         aria-pressed={speaking}
-        aria-label={speaking ? "Stop the word" : "Play the word"}
+        aria-label={speaking ? t("Stop the word") : t("Play the word")}
         onClick={onPlay}
       >
         <span className={cn(quizListenRippleClass, "quiz-listen-ripple")} aria-hidden="true" />
@@ -954,7 +957,7 @@ function ListenPrompt({
       </Button>
       {available ? (
         <p className="small muted">
-          {speaking ? "Listening…" : "Tap to hear the word, as often as you like."}
+          {speaking ? "Listening…" : t("Tap to hear the word, as often as you like.")}
         </p>
       ) : speech?.state.status === "loading_voices" ? (
         <p className="small muted" role="status">
@@ -1114,6 +1117,7 @@ function Solution({ question }: { question: QuizQuestion }) {
 }
 
 function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
+  const t = useT();
   return (
     <span className="flex items-center justify-between gap-3 py-2 quiz-word">
       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0 quiz-word-text">
@@ -1129,7 +1133,7 @@ function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
             className="small"
             href={`/vocabulary?${new URLSearchParams({ q: word.hanzi, item: word.id })}`}
           >
-            <T>Chapter</T> {word.lessonNumber} <T>word details</T>
+            <T params={{ number: word.lessonNumber }}>{t("Chapter {number} word details")}</T>
           </Link>
         ) : null}
       </span>

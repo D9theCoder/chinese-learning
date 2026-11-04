@@ -80,7 +80,7 @@ function WritingPractice() {
             sourceId: selected.sourceItemId,
             returnTo: returnTo ?? undefined,
           }),
-          label: "Character writing practice",
+          label: t("Character writing practice"),
           itemId: `character:${selected.character}`,
         }
       : null,
@@ -197,7 +197,7 @@ function WritingPractice() {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
         setTone("warning");
-        setMessage(eligible.length ? "" : "No source characters are available.");
+        setMessage(eligible.length ? "" : t("No source characters are available."));
       }
     })().catch(() => {
       if (active) {

@@ -194,7 +194,7 @@ function BlankItem({
       })}
       {result ? (
         <p className="exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal">
-          {result.earned} of {result.max} <T>blanks correct.</T>
+          <T params={{ earned: result.earned, max: result.max }}>{"{earned} of {max} blanks correct."}</T>
         </p>
       ) : null}
     </fieldset>
@@ -516,7 +516,7 @@ function ScoredForm({
             <T>Score</T> {score.score} / 100
           </p>
           <p className="text-(length:--type-label)">
-            {score.earnedPoints} of {score.maxPoints} <T>points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied.</T>
+            <T params={{ earned: score.earnedPoints, max: score.maxPoints }}>{"{earned} of {max} points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied."}</T>
           </p>
           {staleScore ? (
             <p className="text-(length:--type-label)">
