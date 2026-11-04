@@ -9,15 +9,16 @@ import type { QuizSource, QuizSentence, QuizVocabulary } from "./deck";
 import type { QuizBankChapter } from "./types";
 
 async function openLocalizedQuizSource(language: Language): Promise<QuizSource> {
-  const source = await openQuizSource();
+  const source = await getQuizSource("en");
   const repository = await getRepository();
   const bankDirectory = resolve(process.cwd(), "lib/quiz/bank", language);
   const banks = await Promise.all(source.banks.map(async (bank) => {
     const name = `l${String(bank.lesson_number).padStart(2, "0")}.json`;
     try {
       return applyBankOverlay(bank, JSON.parse(await readFile(resolve(bankDirectory, name), "utf8")));
-    } catch {
-      return bank;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return bank;
+      throw error;
     }
   }));
   return {

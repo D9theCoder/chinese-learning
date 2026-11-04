@@ -52,13 +52,10 @@ def context_at(root, pointer: str) -> str:
     parts = pointer.strip("/").split("/")
     for part in parts[:-1]:
         node = node[int(part)] if isinstance(node, list) else node[part]
-    holder = node
-    for _ in range(3):
-        if isinstance(holder, dict):
-            for key in ("hanzi", "zh", "topic_zh", "question_zh", "prompt_zh", "explanation_zh", "text_zh"):
-                if isinstance(holder.get(key), str):
-                    return holder[key][:120]
-        break
+    if isinstance(node, dict):
+        for key in ("hanzi", "zh", "topic_zh", "question_zh", "prompt_zh", "explanation_zh", "text_zh"):
+            if isinstance(node.get(key), str):
+                return node[key][:120]
     return ""
 
 
@@ -113,7 +110,7 @@ def source_pack(name: str) -> dict:
     corpus = corpus_strings(lesson)
     pack = {
         "corpus": corpus,
-        "context": {p: context_at(lesson, p) for p in corpus if context_at(lesson, p)},
+        "context": {p: zh for p in corpus if (zh := context_at(lesson, p))},
         "aids": read_aids(ROOT / "lib" / "learning" / "translations" / f"{name}.ts"),
         "quiz": quiz_strings(json.loads((ROOT / "lib" / "quiz" / "bank" / f"{name}.json").read_text("utf8"))),
     }
@@ -171,8 +168,6 @@ def merge(in_dir: Path):
             continue
         done = json.loads(path.read_text("utf8"))
         problems += pack_problems(name, src, done)
-        if problems and problems[-1].startswith(name):
-            pass
     if problems:
         print("\n".join(problems[:80]))
         print(f"{len(problems)} problems")

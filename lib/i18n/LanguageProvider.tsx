@@ -48,10 +48,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     listeners.forEach((listener) => listener());
   }, []);
   const router = useContext(AppRouterContext);
+  const syncedCookie = useRef<Language | null>(null);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     // Server-rendered source content follows the cookie; re-render it when it lags the choice.
-    if (readLanguageCookie() !== language) {
+    // Once per language: blocked cookies must not trigger a refresh on every render.
+    if (syncedCookie.current !== language && readLanguageCookie() !== language) {
+      syncedCookie.current = language;
       try {
         writeLanguageCookie(language);
         router?.refresh();

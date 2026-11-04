@@ -308,8 +308,10 @@ export async function createRepository(
     return memoize(overlays, `${locale}:${name}`, async () => {
       try {
         return object(await read(`${base}/i18n/${locale}/${name}.json`)).strings as Overlay ?? {};
-      } catch {
-        return {};
+      } catch (error) {
+        // Only an absent overlay falls back to English; a corrupt one must surface.
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+        throw error;
       }
     });
   }

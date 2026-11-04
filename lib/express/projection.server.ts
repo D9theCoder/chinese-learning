@@ -29,6 +29,7 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
 /** Curated titles, descriptions and rationales in another language; keys are
  * `course/<id>/title`, `topic/<id>/<field or itemId>` and `grammar/<pointId>`. */
 function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
+  if (Object.keys(strings).length === 0) return catalog;
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
     courses: catalog.courses.map((course) => ({ ...course,
