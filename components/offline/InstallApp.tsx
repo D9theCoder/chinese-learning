@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import {
   createContext,
   useContext,
@@ -102,55 +103,55 @@ export function InstallAppProvider({ children }: { children: ReactNode }) {
 }
 
 export function InstallApp() {
+  const t = useT();
   const app = useContext(InstallContext);
   const environment = useSyncExternalStore(subscribeEnvironment, installEnvironment, () => "checking");
   if (!app) return null;
   return (
     <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5" aria-labelledby="install-app-title">
-      <h2 id="install-app-title">Install Chinese learning</h2>
-      <p>Open Chinese learning from your home screen or desktop in its own app window.</p>
+      <h2 id="install-app-title">{t("Install Chinese learning")}</h2>
+      <p>{t("Open Chinese learning from your home screen or desktop in its own app window.")}</p>
       {app.installed || environment === "standalone" ? (
-        <p role="status">App installed. You can open it from your home screen or app launcher.</p>
+        <p role="status">{t("App installed. You can open it from your home screen or app launcher.")}</p>
       ) : (
         <>
           {app.available && (
             <Button onClick={() => void app.install()} disabled={app.busy}>
               <Download aria-hidden="true" />
-              Install app
+              {t("Install app")}
             </Button>
           )}
-          {app.busy && <p role="status">Complete the installation in your browser’s prompt.</p>}
+          {app.busy && <p role="status">{t("Complete the installation in your browser’s prompt.")}</p>}
           {app.message && (
             <StudyAlert variant={app.failed ? "error" : "info"} role={app.failed ? undefined : "status"}>
-              {app.message}
+              {t(app.message)}
             </StudyAlert>
           )}
           {environment === "checking" ? (
-            <p className="small muted">Checking install options…</p>
+            <p className="small muted">{t("Checking install options…")}</p>
           ) : environment === "insecure" ? (
             <p className="small muted">
-              Installation requires a secure connection. Open this site over HTTPS, then try again.
+              {t("Installation requires a secure connection. Open this site over HTTPS, then try again.")}
             </p>
           ) : (
             <details>
-              <summary>Install from your browser menu</summary>
+              <summary>{t("Install from your browser menu")}</summary>
               <ul>
                 <li>
-                  <strong>Android Chrome or Brave:</strong> open the browser menu and choose Install app or
-                  Add to Home screen, if offered.
+                  <strong>{t("Android Chrome or Brave:")}</strong>{" "}
+                  {t("open the browser menu and choose Install app or Add to Home screen, if offered.")}
                 </li>
                 <li>
-                  <strong>iPhone or iPad:</strong> open this site in Safari, tap Share, then Add to Home
-                  Screen. Enable Open as Web App if shown.
+                  <strong>{t("iPhone or iPad:")}</strong>{" "}
+                  {t("open this site in Safari, tap Share, then Add to Home Screen. Enable Open as Web App if shown.")}
                 </li>
                 <li>
-                  <strong>Desktop Chrome, Edge, or Brave:</strong> use the install icon in the address bar or
-                  the browser menu’s install option, if offered.
+                  <strong>{t("Desktop Chrome, Edge, or Brave:")}</strong>{" "}
+                  {t("use the install icon in the address bar or the browser menu’s install option, if offered.")}
                 </li>
               </ul>
               <p className="small muted">
-                If no install option appears, this browser may not support installation, the app may already
-                be installed, or browser policy may prevent it.
+                {t("If no install option appears, this browser may not support installation, the app may already be installed, or browser policy may prevent it.")}
               </p>
             </details>
           )}

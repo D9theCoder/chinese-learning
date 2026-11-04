@@ -4,6 +4,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/offline/ServiceWorkerRegistration";
 import { InstallAppProvider } from "@/components/offline/InstallApp";
+import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { themeScript } from "@/lib/ui/theme";
 
 export const metadata: Metadata = {
@@ -35,12 +36,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
       </head>
       <body>
+        <LanguageProvider>
         <InstallAppProvider>
           <AppShell>
             <ServiceWorkerRegistration />
             {children}
           </AppShell>
         </InstallAppProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

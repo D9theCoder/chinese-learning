@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
@@ -18,6 +19,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
 import { studyState } from "@/components/ui/study-state";
 export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
+  const t = useT();
   const lessonProgress = useLiveQuery(() => db.lessonProgress.toArray(), []);
   const { marks, isLoading: marksLoading, error: marksError, retry: retryStudyMarks } = useStudyMarks();
   const progressByLesson = new Map((lessonProgress ?? []).map((progress) => [progress.lessonId, progress]));
@@ -31,12 +33,12 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
           <Alert variant="error">
             {marksError}{" "}
             <Button type="button" size="sm" variant="secondary" onClick={retryStudyMarks}>
-              Retry saved marks
+              {t("Retry saved marks")}
             </Button>
           </Alert>
         ) : marksLoadingState ? (
           <p className="text-(length:--type-label) text-muted-foreground" role="status">
-            Loading saved study marks…
+            {t("Loading saved study marks…")}
           </p>
         ) : null}
         {lessons.map((lesson) => {
@@ -65,13 +67,13 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                   ) : null}
                   <div className="text-(length:--type-label) text-muted-foreground">
                     <span className="mr-2 border-r border-border pr-2 font-semibold tabular-nums text-primary">
-                      Lesson {lesson.lesson_number}
+                      {t("Lesson {number}", { number: lesson.lesson_number })}
                     </span>
-                    {lesson.title.en ?? "English title not supplied"}
+                    {lesson.title.en ?? t("English title not supplied")}
                   </div>
                   {lesson.extraction.status !== "completed" ? (
                     <Badge variant="secondary" className="status status-warning">
-                      Extraction {lesson.extraction.status.replaceAll("_", " ")}
+                      {t("Extraction {status}", { status: lesson.extraction.status.replaceAll("_", " ") })}
                     </Badge>
                   ) : null}
                   {!marksUnavailable ? (
@@ -82,8 +84,8 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                         data-state={studiedCount ? "perfect" : "neutral"}
                       >
                         {studiedCount
-                          ? `${studiedCount} section${studiedCount === 1 ? "" : "s"} studied`
-                          : "No sections studied"}
+                          ? t(studiedCount === 1 ? "{count} section studied" : "{count} sections studied", { count: studiedCount })
+                          : t("No sections studied")}
                       </Badge>
                       {flaggedCount ? (
                         <Badge
@@ -91,7 +93,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                           className={cn(studyState(), "study-state study-flagged")}
                           data-state="practiced"
                         >
-                          {flaggedCount} flagged
+                          {t("{count} flagged", { count: flaggedCount })}
                         </Badge>
                       ) : null}
                       <Badge
