@@ -1060,7 +1060,7 @@ function TopicEntries({
               <span className="small muted">
                 <T>Chapter</T> {entry.locator.lessonNumber}
                 {text(entry.record.speaker) ? ` · ${text(entry.record.speaker)}` : ""}
-                {entry.english.provenance === "learning_aid" ? " · English learning aid" : ""}
+                {entry.english.provenance === "learning_aid" ? ` · ${t("English learning aid")}` : ""}
               </span>
               {entry.sourceHref && (
                 <Button asChild variant="link">

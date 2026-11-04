@@ -51,3 +51,12 @@ test("quiz questions, tags and feedback are Indonesian", async ({ page }) => {
   await expect(page.getByText(/What does|Which word|Which sentence|Which tone|You want|In this/u)).toHaveCount(0);
   await expect(page.locator("main").getByText(/\bChapter \d/u)).toHaveCount(0);
 });
+
+test("search language tab names the content language", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
+  await page.goto("/vocabulary");
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await expect(page.getByText("Inggris", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("radio", { name: "Indonesia", exact: true }).or(
+    page.getByText("Indonesia", { exact: true })).first()).toBeAttached();
+});
