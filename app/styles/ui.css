@@ -32,12 +32,12 @@
 [data-slide-group]:not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
   background: var(--slide-bg);
 }
-[data-slide-group][data-slide-group][data-slide-ready] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+[data-slide-group][data-slide-group][data-slide-ready]:not(.search-filters-dialog [data-slide-group]) > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
   background: transparent;
   border-color: transparent;
   color: var(--slide-fg);
 }
-[data-slide-group][data-slide-group] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
+[data-slide-group][data-slide-group]:not(.search-filters-dialog [data-slide-group]) > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-state="active"]) {
   color: var(--slide-fg);
 }
 .bottom-nav { --slide-fg: var(--primary); }
