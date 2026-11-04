@@ -26,6 +26,8 @@ import {
   scoredAttempt,
 } from "@/lib/exercises/attempts";
 import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 /** Radix rejects empty item values; the blank answer stays empty in storage. */
 const UNSELECTED_OPTION = "__unselected__";
@@ -88,6 +90,7 @@ function SingleItem({
   result: ExerciseItemResult | undefined;
   onChange: (value: string) => void;
 }) {
+  const t = useT();
   return (
     <Field
       label={<ItemPrompt item={item} />}
@@ -111,10 +114,10 @@ function SingleItem({
           onValueChange={(next) => onChange(next === UNSELECTED_OPTION ? "" : next)}
         >
           <SelectTrigger id={fieldId} aria-describedby={result ? `${fieldId}-feedback` : undefined}>
-            <SelectValue placeholder="Choose…" />
+            <SelectValue placeholder={t("Choose…")} />
           </SelectTrigger>
           <SelectContent position="popper" align="start">
-            <SelectItem value={UNSELECTED_OPTION}>Choose…</SelectItem>
+            <SelectItem value={UNSELECTED_OPTION}><T>Choose…</T></SelectItem>
             {options.map((option) => (
               <SelectItem key={option} value={option}>
                 {option}
@@ -191,7 +194,7 @@ function BlankItem({
       })}
       {result ? (
         <p className="exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal">
-          {result.earned} of {result.max} blanks correct.
+          {result.earned} of {result.max} <T>blanks correct.</T>
         </p>
       ) : null}
     </fieldset>
@@ -209,6 +212,7 @@ function OrderingItem({
   result: ExerciseItemResult | undefined;
   onChange: (order: string[]) => void;
 }) {
+  const t = useT();
   const toggle = (index: number) => {
     const key = String(index);
     onChange(order.includes(key) ? order.filter((entry) => entry !== key) : [...order, key]);
@@ -218,7 +222,7 @@ function OrderingItem({
       <legend className="p-0 mb-2 text-(length:--type-label) font-semibold">
         <ItemPrompt item={item} />
       </legend>
-      <div className="flex flex-wrap gap-2 my-2.5" role="group" aria-label="Word tiles">
+      <div className="flex flex-wrap gap-2 my-2.5" role="group" aria-label={t("Word tiles")}>
         {item.tokens.map((token, index) => (
           <Button
             key={`${token}-${index}`}
@@ -234,7 +238,7 @@ function OrderingItem({
       </div>
       <div
         className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-11 mb-2.5 px-3 py-2.5 border border-dashed border-control-border rounded-[7px]"
-        aria-label="Chosen order"
+        aria-label={t("Chosen order")}
       >
         {order.length ? (
           order.map((entry, position) => (
@@ -244,7 +248,7 @@ function OrderingItem({
           ))
         ) : (
           <span className="text-(length:--type-label) text-muted-foreground">
-            Choose the tiles in sentence order.
+            <T>Choose the tiles in sentence order.</T>
           </span>
         )}
       </div>
@@ -268,11 +272,11 @@ export function ScoredExercise({
 }) {
   const session = useExerciseAttempt(definition.id);
   if (!session.loaded && !session.failed)
-    return <p className="text-(length:--type-label) text-muted-foreground">Loading saved responses…</p>;
+    return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved responses…</T></p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">Saved responses could not be read. Check browser storage.</Alert>
+        <Alert variant="error"><T>Saved responses could not be read. Check browser storage.</T></Alert>
       ) : null}
       <ScoredForm
         key={session.latest?.id ?? "new"}
@@ -293,6 +297,7 @@ function ScoredForm({
   revision: string;
   session: ExerciseAttemptSession;
 }) {
+  const t = useT();
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = useMemo(() => savedResponses(session.latest), [session.latest]);
   const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
@@ -312,7 +317,7 @@ function ScoredForm({
       setSaveFailed(false);
     } catch {
       setSaveFailed(true);
-      setMessage("Your response could not be saved. Keep a copy and check browser storage.");
+      setMessage(t("Your response could not be saved. Keep a copy and check browser storage."));
     }
   }
   const draft = useDraftSaver(() => void persistDraft());
@@ -340,7 +345,7 @@ function ScoredForm({
       setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`);
     } catch {
       setSaveFailed(true);
-      setMessage("Your attempt could not be saved. Keep a copy and check browser storage.");
+      setMessage(t("Your attempt could not be saved. Keep a copy and check browser storage."));
     }
   }
 
@@ -351,7 +356,7 @@ function ScoredForm({
     setResponses({});
     setScore(null);
     setStaleScore(false);
-    setMessage("New practice attempt. Your previous attempt is unchanged.");
+    setMessage(t("New practice attempt. Your previous attempt is unchanged."));
     setSaveFailed(false);
   }
 
@@ -481,7 +486,7 @@ function ScoredForm({
             const result = scoreExercise(definition, responsesRef.current);
             if (!result) {
               setSaveFailed(true);
-              setMessage("This exercise has no supplied answer key, so it cannot be checked.");
+              setMessage(t("This exercise has no supplied answer key, so it cannot be checked."));
               return;
             }
             setSaveFailed(false);
@@ -490,17 +495,17 @@ function ScoredForm({
             setMessage("");
           }}
         >
-          Check answers
+          <T>Check answers</T>
         </Button>
         {score && !submitted ? (
           <Button type="button" variant="secondary" className="h-auto min-h-11" onClick={() => void submit()}>
-            Save attempt
+            <T>Save attempt</T>
           </Button>
         ) : null}
         {score || message ? (
           <Button type="button" variant="ghost" className="h-auto min-h-11" onClick={retake}>
             <RotateCcw aria-hidden="true" />
-            Practice again
+            <T>Practice again</T>
           </Button>
         ) : null}
       </div>
@@ -508,16 +513,14 @@ function ScoredForm({
       {score ? (
         <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
           <p className="exercise-score-value m-0 mb-1 text-(length:--type-section) font-[650]">
-            Score {score.score} / 100
+            <T>Score</T> {score.score} / 100
           </p>
           <p className="text-(length:--type-label)">
-            {score.earnedPoints} of {score.maxPoints} points. This is personal practice feedback, not a
-            textbook grade, and it does not mark the section studied.
+            {score.earnedPoints} of {score.maxPoints} <T>points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied.</T>
           </p>
           {staleScore ? (
             <p className="text-(length:--type-label)">
-              Saved from an earlier version of this exercise. Check the current text to review per-item
-              feedback.
+              <T>Saved from an earlier version of this exercise. Check the current text to review per-item feedback.</T>
             </p>
           ) : null}
         </Alert>

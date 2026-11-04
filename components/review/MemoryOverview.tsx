@@ -4,6 +4,7 @@ import type { MemoryStage } from "@/lib/review/insights";
 import { SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/ui/T";
 
 const stages: { stage: MemoryStage; label: string; note: string; className: string }[] = [
   { stage: "new", label: "New", note: "not yet reviewed", className: "bg-muted-foreground/35" },
@@ -24,7 +25,7 @@ export function MemoryOverview({
   if (!total) return null;
   return (
     <section aria-labelledby="memory-title" className="mt-9">
-      <h2 id="memory-title">Your memory</h2>
+      <h2 id="memory-title"><T>Your memory</T></h2>
       <div
         className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-muted"
         role="img"
@@ -53,9 +54,9 @@ export function MemoryOverview({
       </dl>
       {slipping.length ? (
         <>
-          <h3 className="mt-7 mb-1">Words that keep slipping</h3>
+          <h3 className="mt-7 mb-1"><T>Words that keep slipping</T></h3>
           <p className="mt-0 mb-2 text-(length:--type-label) text-muted-foreground">
-            Forgotten after you had learned them. They return sooner on their own, and a minute of writing helps them stick.
+            <T>Forgotten after you had learned them. They return sooner on their own, and a minute of writing helps them stick.</T>
           </p>
           <ul className="m-0 list-none p-0">
             {slipping.map((card) => {
@@ -79,7 +80,7 @@ export function MemoryOverview({
                     </span>
                   </span>
                   <span className="text-(length:--type-label) font-semibold whitespace-nowrap text-error-text tabular-nums">
-                    Forgot ×{card.card.lapses}
+                    <T params={{ count: card.card.lapses }}>{"Forgot ×{count}"}</T>
                   </span>
                   <SoundButton id={`slipping:${card.id}`} hanzi={card.front} />
                 </li>

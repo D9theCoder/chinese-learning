@@ -10,6 +10,8 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
 import { Confetti } from "./Confetti";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const practiceFeedbackClass =
   "min-h-[3.2em] mt-0 mb-1 mx-0 text-center font-[550] flex items-center justify-center gap-1.5 [transition:color_var(--motion-feedback)_var(--motion-ease-out)] data-[feedback=correct]:text-success-text data-[feedback=complete-clean]:text-success-text data-[feedback=retry]:text-warning-text data-[feedback=complete-retry]:text-warning-text data-[feedback=saved]:text-info-text data-[feedback=neutral]:text-muted-foreground";
@@ -48,6 +50,7 @@ export default function StrokePractice({
   answerVisible?: boolean;
   allowEnrollment?: boolean;
 }) {
+  const t = useT();
   const target = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const writer = useRef<HanziWriter | null>(null);
@@ -84,7 +87,7 @@ export default function StrokePractice({
     setLoadFailed(false);
     // A failure message must not outlive its character; ordinary switches keep
     // the previous line until the next one loads, so nothing flickers.
-    if (failed) setFeedback("Loading local stroke geometry…");
+    if (failed) setFeedback(t("Loading local stroke geometry…"));
     setStarted(false);
     setPips([]);
     setCleanRun(0);
@@ -192,7 +195,7 @@ export default function StrokePractice({
         "saved",
       );
     } catch {
-      setFeedback("Writing review could not be saved. Check browser storage.", true, "error");
+      setFeedback(t("Writing review could not be saved. Check browser storage."), true, "error");
     }
   }
   function practice() {
@@ -215,7 +218,7 @@ export default function StrokePractice({
     setPips([]);
     setCleanRun(0);
     setBurst(null);
-    setFeedback("Draw the first stroke.");
+    setFeedback(t("Draw the first stroke."));
     frame.current?.scrollIntoView({ block: "start", behavior: "instant" });
     void instance.hideCharacter();
     const startQuiz = () => {
@@ -271,7 +274,7 @@ export default function StrokePractice({
               .catch(() => {
                 if (generation.current === activeGeneration)
                   setFeedback(
-                    "Character complete, but this device could not save the attempt. Check browser storage.",
+                    t("Character complete, but this device could not save the attempt. Check browser storage."),
                     true,
                     "error",
                   );
@@ -318,7 +321,7 @@ export default function StrokePractice({
           {cleanRun >= 3 ? (
             <span className={cn(strokeStreakClass, "stroke-streak")} key={cleanRun}>
               <Flame />
-              {cleanRun} clean
+              {cleanRun} <T>clean</T>
             </span>
           ) : null}
         </div>
@@ -355,10 +358,10 @@ export default function StrokePractice({
             resumeQuiz.current = null;
             if (record) void db.writingAttempts.put(record).catch(() => {});
             void writer.current?.animateCharacter();
-            setFeedback("Watch the stroke order.");
+            setFeedback(t("Watch the stroke order."));
           }}
         >
-          Animate
+          <T>Animate</T>
         </Button>
         <Button
           variant="secondary"
@@ -372,28 +375,28 @@ export default function StrokePractice({
             setOutline(!outline);
           }}
         >
-          Outline
+          <T>Outline</T>
         </Button>
         {loadFailed ? (
           <Button
             variant="secondary"
             className="primary-practice"
             onClick={() => {
-              setFeedback("Loading local stroke geometry…");
+              setFeedback(t("Loading local stroke geometry…"));
               setRetry((value) => value + 1);
             }}
           >
-            Retry loading
+            <T>Retry loading</T>
           </Button>
         ) : null}
         {allowEnrollment && sourceItemId && revision ? (
           <Button
             variant="secondary"
-            aria-label="Add to writing review"
-            title="Add to writing review"
+            aria-label={t("Add to writing review")}
+            title={t("Add to writing review")}
             onClick={() => void enroll()}
           >
-            Review
+            <T>Review</T>
           </Button>
         ) : null}
       </div>

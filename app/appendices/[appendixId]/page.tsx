@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
+import { T } from "@/components/ui/T";
 export const dynamic = "force-dynamic";
 const readAppendix = cache(async (appendixId: string) => {
   const repository = await getRepository();
@@ -27,7 +28,7 @@ export default async function AppendixPage({ params }: { params: Promise<{ appen
       <Button asChild variant="link">
         <Link href="/lessons">
           <Icon name="back" />
-          Back to lessons
+          <T>Back to lessons</T>
         </Link>
       </Button>
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>

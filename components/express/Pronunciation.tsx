@@ -9,6 +9,7 @@ import { readVoiceSettings, subscribeVoiceSettings } from "@/lib/express/voice-s
 import { createRecordedAudio, type RecordingState } from "@/lib/phonetics/recorded-audio";
 import type { PhoneticSample } from "@/lib/phonetics/samples";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { T } from "@/components/ui/T";
 
 const SpeechContext = createContext<{
   state: SpeechState;
@@ -98,7 +99,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
       <span className="grid gap-0.5 min-w-0">
         <span className="source-prose">{printed}</span>
         <span className="small muted">
-          Example: <PinyinText>{sample.pinyin}</PinyinText>
+          <T>Example:</T> <PinyinText>{sample.pinyin}</PinyinText>
         </span>
       </span>
       <Button
@@ -155,20 +156,20 @@ export function PronunciationNotice() {
       <Volume2 size={18} aria-hidden="true" />
       <div>
         <p>
-          <strong>Device pronunciation</strong>
+          <strong><T>Device pronunciation</T></strong>
           <span className="small muted"> · {shortStatus[speech?.state.status ?? "loading_voices"]}</span>
         </p>
         {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
         {(unavailable || failed) && (
           <details className="express-audio-setup">
-            <summary>Voice setup</summary>
+            <summary><T>Voice setup</T></summary>
             {!failed && (
               <p className="small muted" role="status">
                 {speech?.state.message}
               </p>
             )}
             <Button variant="link" onClick={() => speech?.recheck()}>
-              Recheck voices
+              <T>Recheck voices</T>
             </Button>
           </details>
         )}

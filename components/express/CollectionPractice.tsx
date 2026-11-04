@@ -16,6 +16,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SourceContent } from "@/components/lessons/SourceContent";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SessionHeading } from "@/components/review/SessionHeading";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 export default function CollectionPractice({
   entries,
@@ -36,6 +38,7 @@ export default function CollectionPractice({
   active: boolean;
   onActiveChange: (value: boolean) => void;
 }) {
+  const t = useT();
   const saved = useLiveQuery(async () => {
     try {
       return (await db.collectionPractice.get(route)) ?? null;
@@ -115,14 +118,14 @@ export default function CollectionPractice({
   if (saved === "unavailable")
     return (
       <StudyAlert variant="error">
-        Saved practice could not be read. Check browser storage, then reload this collection.
+        <T>Saved practice could not be read. Check browser storage, then reload this collection.</T>
       </StudyAlert>
     );
   if (saved === undefined)
     return (
       <div className="absolute top-[5px] right-0 h-11 flex items-center collection-practice-start">
-        <Button variant="secondary" disabled aria-label="Checking saved practice">
-          Practice
+        <Button variant="secondary" disabled aria-label={t("Checking saved practice")}>
+          <T>Practice</T>
         </Button>
       </div>
     );
@@ -131,26 +134,25 @@ export default function CollectionPractice({
       <div className="absolute top-[5px] right-0 h-11 flex items-center collection-practice-start">
         <Popover>
           <PopoverTrigger asChild>
-            <Button data-slot="button" variant="secondary" aria-label="Practice this collection">
-              Practice
+            <Button data-slot="button" variant="secondary" aria-label={t("Practice this collection")}>
+              <T>Practice</T>
             </Button>
           </PopoverTrigger>
           <PopoverContent
             align="end"
             className="w-[min(340px,_calc(100vw_-_36px))] p-4.5 collection-practice-options"
           >
-            <strong>Practice this collection</strong>
+            <strong><T>Practice this collection</T></strong>
             <p className="small muted">
-              Recall a small set, then reveal the supporting text. Lesson completion and review enrollment
-              stay separate.
+              <T>Recall a small set, then reveal the supporting text. Lesson completion and review enrollment stay separate.</T>
             </p>
             {session && resolved && index < session.entryIds.length ? (
               <Button onClick={() => onActiveChange(true)}>
-                Resume practice · {index} of {session.entryIds.length} done
+                <T>Resume practice ·</T> {index} of {session.entryIds.length} <T>done</T>
               </Button>
             ) : (
               <>
-                <LabeledField label="Session size" htmlFor="practice-size">
+                <LabeledField label={t("Session size")} htmlFor="practice-size">
                   <Select value={size} onValueChange={setSize}>
                     <SelectTrigger id="practice-size">
                       <SelectValue />
@@ -158,14 +160,14 @@ export default function CollectionPractice({
                     <SelectContent>
                       {[5, 8, 10].map((value) => (
                         <SelectItem key={value} value={String(value)}>
-                          Up to {value} entries
+                          Up to {value} <T>entries</T>
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </LabeledField>
                 <Button disabled={busy || !selection.length} onClick={() => start()}>
-                  Start practice
+                  <T>Start practice</T>
                 </Button>
               </>
             )}
@@ -177,7 +179,7 @@ export default function CollectionPractice({
   if (!session || !resolved)
     return (
       <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
-        <h2>Start a fresh practice session</h2>
+        <h2><T>Start a fresh practice session</T></h2>
         <p>
           {session
             ? "The source or collection changed, or a saved entry is no longer in this selection. Your previous answers are retained until you start again."
@@ -185,11 +187,11 @@ export default function CollectionPractice({
         </p>
         <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
           <Button disabled={busy || !selection.length} onClick={() => start()}>
-            Start a new session
+            <T>Start a new session</T>
           </Button>
           <Button variant="secondary" onClick={() => onActiveChange(false)}>
             <Icon name="back" />
-            Back to collection
+            <T>Back to collection</T>
           </Button>
         </div>
         {feedback}
@@ -200,22 +202,21 @@ export default function CollectionPractice({
     return (
       <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
         <h2 ref={heading} tabIndex={-1}>
-          Practice session complete
+          <T>Practice session complete</T>
         </h2>
         <p>
-          {session.entryIds.length} entries practiced. You marked {session.entryIds.length - again} recalled
-          and {again} to try again.
+          {session.entryIds.length} <T>entries practiced. You marked</T> {session.entryIds.length - again} <T>recalled and</T> {again} <T>to try again.</T>
         </p>
-        <p className="small muted">These are your recall ratings, without a correctness score.</p>
+        <p className="small muted"><T>These are your recall ratings, without a correctness score.</T></p>
         <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
           {again ? (
             <Button disabled={busy} onClick={() => start(true)}>
-              Practice {again} again
+              <T>Practice</T> {again} <T>again</T>
             </Button>
           ) : null}
           <Button variant="secondary" onClick={() => onActiveChange(false)}>
             <Icon name="back" />
-            Back to collection
+            <T>Back to collection</T>
           </Button>
         </div>
         {feedback}
@@ -227,28 +228,28 @@ export default function CollectionPractice({
     <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
       <SessionHeading>
         <h2 ref={heading} tabIndex={-1}>
-          Entry {index + 1} of {session.entryIds.length}
+          <T>Entry</T> {index + 1} of {session.entryIds.length}
         </h2>
         <Button variant="ghost" onClick={() => onActiveChange(false)}>
-          Save and leave practice
+          <T>Save and leave practice</T>
         </Button>
       </SessionHeading>
       {current.context?.length ? (
-        <p className="small muted">From a source dialogue. Reveal the answer to see the preceding turn.</p>
+        <p className="small muted"><T>From a source dialogue. Reveal the answer to see the preceding turn.</T></p>
       ) : null}
       <p className="text-(length:--type-review) text-center my-7 mx-0 font-[450] review-front" lang="zh-Hans">
         {hanzi}
       </p>
       <p>
-        Recall{" "}
+        <T>Recall</T>{" "}
         {current.locator.kind === "grammar" ? "how this pattern is used" : "the pronunciation and meaning"}{" "}
-        before revealing.
+        <T>before revealing.</T>
       </p>
       {session.revealed ? (
         <div className="pt-4 border-t border-t-border practice-answer">
           {current.context?.map((context) => (
             <div key={context.locator.itemId}>
-              <span className="small muted">Previous source turn</span>
+              <span className="small muted"><T>Previous source turn</T></span>
               <p lang="zh-Hans">{text(context.record.hanzi)}</p>
               <p>{context.english.text ?? "Meaning not supplied"}</p>
             </div>
@@ -271,7 +272,7 @@ export default function CollectionPractice({
                 void write({ ...session, answers: [...session.answers, "again"], revealed: false })
               }
             >
-              Try again later
+              <T>Try again later</T>
             </Button>
             <Button
               disabled={busy}
@@ -279,7 +280,7 @@ export default function CollectionPractice({
                 void write({ ...session, answers: [...session.answers, "recalled"], revealed: false })
               }
             >
-              I recalled it
+              <T>I recalled it</T>
             </Button>
           </div>
           {current.locator.kind === "word" ? (
@@ -302,19 +303,19 @@ export default function CollectionPractice({
                   );
                   setMessage(added ? "Added to vocabulary review." : "Already in vocabulary review.");
                 } catch {
-                  setError("Review enrollment could not be saved. Check browser storage and retry.");
+                  setError(t("Review enrollment could not be saved. Check browser storage and retry."));
                 } finally {
                   setBusy(false);
                 }
               }}
             >
-              Add to vocabulary review
+              <T>Add to vocabulary review</T>
             </Button>
           ) : null}
         </div>
       ) : (
         <Button disabled={busy} onClick={() => void write({ ...session, revealed: true })}>
-          Reveal supporting text
+          <T>Reveal supporting text</T>
         </Button>
       )}
       {feedback}

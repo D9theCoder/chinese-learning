@@ -22,6 +22,8 @@ import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StrokePractice } from "@/components/writing/StrokePracticeLazy";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const sheetCloseClass =
   "absolute right-4 top-4 min-w-11 min-h-11 border-0 bg-transparent text-primary inline-flex items-center justify-center p-0";
@@ -82,6 +84,7 @@ function VocabularyRows({
   onSelectedChange,
   snapshot: { writing, study },
 }: VocabularyProps & { snapshot: VocabularyProgress }) {
+  const t = useT();
   const [openId, setOpenId] = useState<string | null>(null);
   const controlled = onSelectedChange !== undefined;
   const activeId = controlled ? (selectedId ?? null) : openId;
@@ -193,7 +196,7 @@ function VocabularyRows({
               study.retry();
             }}
           >
-            Retry reading progress
+            <T>Retry reading progress</T>
           </Button>
         </Alert>
       )}
@@ -235,27 +238,27 @@ function VocabularyRows({
                     <PinyinText>{text(entry.pinyin)}</PinyinText>
                   </span>
                 ) : (
-                  <span className="small muted">Pinyin not supplied</span>
+                  <span className="small muted"><T>Pinyin not supplied</T></span>
                 )}
                 <Icon name="arrow" />
                 <span className="vocab-context">
                   {text(object(entry.definitions).en) ? (
                     <span className="meaning">{text(object(entry.definitions).en)}</span>
                   ) : pronunciation ? (
-                    <span className="meaning muted">Meaning not supplied</span>
+                    <span className="meaning muted"><T>Meaning not supplied</T></span>
                   ) : null}
                   {pronunciation && entry.group === "proper_name" ? (
-                    <span className="small muted">Proper name</span>
+                    <span className="small muted"><T>Proper name</T></span>
                   ) : null}
                   {measureWords.length ? (
                     <span className="block mt-1 vocab-measure-words">
-                      Measure words: <span lang="zh-Hans">{measureWords.join(" / ")}</span>
+                      <T>Measure words:</T> <span lang="zh-Hans">{measureWords.join(" / ")}</span>
                     </span>
                   ) : null}
                   <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                   {records(entry.source_occurrences).length > 1 && (
                     <span className="small muted">
-                      {records(entry.source_occurrences).length} source occurrences
+                      {records(entry.source_occurrences).length} <T>source occurrences</T>
                     </span>
                   )}
                 </span>
@@ -304,7 +307,7 @@ function VocabularyRows({
               variant="ghost"
               size="icon"
               className={cn(sheetCloseClass, "sheet-close")}
-              aria-label="Close vocabulary"
+              aria-label={t("Close vocabulary")}
             >
               <Icon name="close" />
             </Button>
@@ -334,7 +337,7 @@ function VocabularyRows({
             <p className="small muted m-0 vocab-meta">
               {selectedMeasureWords.length ? (
                 <>
-                  Measure words: <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
+                  <T>Measure words:</T> <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
                 </>
               ) : null}
               {selectedMeasureWords.length && strings(selected?.part_of_speech).length ? " · " : null}
@@ -345,7 +348,7 @@ function VocabularyRows({
             <div className={cn(sheetWritingClass, "sheet-writing")}>
               <Button variant="ghost" autoFocus onClick={() => setPractice(null)}>
                 <Icon name="back" />
-                Back to word
+                <T>Back to word</T>
               </Button>
               <StrokePractice
                 key={practiceCharacter}
@@ -357,7 +360,7 @@ function VocabularyRows({
           ) : (
             <>
               <div className="mt-6 sheet-practice">
-                <h3>Practice one character</h3>
+                <h3><T>Practice one character</T></h3>
                 <div className="flex items-center flex-wrap gap-y-2 gap-x-3 sheet-practice-row">
                   <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
                   <CharacterPracticeLinks
@@ -370,11 +373,11 @@ function VocabularyRows({
               </div>
               {text(selected?.id) ? (
                 <Button variant="secondary" onClick={enroll}>
-                  Add to vocabulary review
+                  <T>Add to vocabulary review</T>
                 </Button>
               ) : (
                 <p className="small muted">
-                  This source entry has no canonical ID; review enrollment is unavailable.
+                  <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
                 </p>
               )}
               {message ? (
@@ -384,12 +387,12 @@ function VocabularyRows({
               ) : null}
               {selected && sourceLinks[String(selected.id)] ? (
                 <Button asChild variant="link">
-                  <Link href={sourceLinks[String(selected.id)]}>Open original source</Link>
+                  <Link href={sourceLinks[String(selected.id)]}><T>Open original source</T></Link>
                 </Button>
               ) : null}
               {records(selected?.source_occurrences).length ? (
                 <div className="vocabulary-occurrences">
-                  <h3>In your lessons</h3>
+                  <h3><T>In your lessons</T></h3>
                   {records(selected?.source_occurrences).map((occurrence) => {
                     const title = text(occurrence.lesson_title);
                     return (
@@ -400,7 +403,7 @@ function VocabularyRows({
                         >
                           {title ? (
                             <>
-                              <span lang="zh-Hans">{title}</span> · Lesson {String(occurrence.lesson_number)}
+                              <span lang="zh-Hans">{title}</span> <T>· Lesson</T> {String(occurrence.lesson_number)}
                             </>
                           ) : (
                             `Lesson ${String(occurrence.lesson_number)}`

@@ -6,6 +6,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
 import { cn } from "@/lib/utils";
 import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { T } from "@/components/ui/T";
 
 const tableScrollClass = "max-w-full overflow-x-auto [overscroll-behavior-x:contain] my-4.5 mx-0";
 
@@ -88,7 +89,7 @@ export function SourceContent({
   /** Human-readable section and entry context for scrollable source tables. */
   context?: string;
 }): ReactNode {
-  if (value === null || value === undefined) return <span className="small muted">Not supplied</span>;
+  if (value === null || value === undefined) return <span className="small muted"><T>Not supplied</T></span>;
   if (typeof value === "string") {
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
     if (sample) return <PhoneticPronunciation printed={value} sample={sample} />;

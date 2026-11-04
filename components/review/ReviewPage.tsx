@@ -27,6 +27,8 @@ import { writingHref } from "@/lib/navigation/return-context";
 import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { SessionHeading } from "@/components/review/SessionHeading";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const ratingGuideClass =
   "grid gap-1 mt-0 mb-3.5 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground";
@@ -52,6 +54,7 @@ export function ReviewPage({
   initialKind,
   initialWritingMode = "guided",
 }: { initialKind?: ReviewSession["kind"]; initialWritingMode?: "guided" | "recall" } = {}) {
+  const t = useT();
   const [now, setNow] = useState(() => Date.now());
   const [attempt, setAttempt] = useState(0);
   const cards = useLiveQuery(async () => {
@@ -152,7 +155,7 @@ export function ReviewPage({
       const at = await rateCard(current.id, rating, session, current, saved);
       setNow(at);
       setFailed(false);
-      setMessage("Rating saved. The next review is scheduled on this device.");
+      setMessage(t("Rating saved. The next review is scheduled on this device."));
     } catch (error) {
       setFailed(true);
       setMessage(
@@ -214,7 +217,7 @@ export function ReviewPage({
         <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
           <div className="grid gap-2">
             <span id="review-kind-label" className="text-(length:--type-label) font-semibold">
-              Review
+              <T>Review</T>
             </span>
             <SlidingGroup segmented role="group" aria-labelledby="review-kind-label">
               {kinds.map((option) => (
@@ -231,14 +234,14 @@ export function ReviewPage({
             </SlidingGroup>
           </div>
           {hasWriting && filter !== "recognition" ? (
-            <LabeledField label="Writing mode" htmlFor="writing-mode">
+            <LabeledField label={t("Writing mode")} htmlFor="writing-mode">
               <Select value={writingMode} disabled={busy} onValueChange={changeWritingMode}>
                 <SelectTrigger id="writing-mode" className="min-w-[15rem]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="guided">Guided · character visible</SelectItem>
-                  <SelectItem value="recall">Recall · character hidden</SelectItem>
+                  <SelectItem value="guided"><T>Guided · character visible</T></SelectItem>
+                  <SelectItem value="recall"><T>Recall · character hidden</T></SelectItem>
                 </SelectContent>
               </Select>
             </LabeledField>
@@ -260,19 +263,19 @@ export function ReviewPage({
             void action(undoLastRating, "Last rating undone. The previous schedule was restored.")
           }
         >
-          Undo last rating
+          <T>Undo last rating</T>
         </Button>
       ) : null}
       {cards === null || stored === "unavailable" ? (
         <Alert variant="error">
-          Your saved review cards could not be read. Check browser storage and retry.
+          <T>Your saved review cards could not be read. Check browser storage and retry.</T>
           <Button variant="secondary" onClick={() => setAttempt((count) => count + 1)}>
-            Retry
+            <T>Retry</T>
           </Button>
         </Alert>
       ) : cards === undefined || stored === undefined ? (
-        <div role="status" aria-label="Checking your cards">
-          <p>Checking your cards...</p>
+        <div role="status" aria-label={t("Checking your cards")}>
+          <p><T>Checking your cards...</T></p>
           <Skeleton className="data-[slot=skeleton]:h-50" />
         </div>
       ) : current ? (
@@ -280,12 +283,12 @@ export function ReviewPage({
           <div className="mt-5 mb-3 grid gap-2">
             <p className="small muted m-0" role="status">
               {session.completedIds.length} of {session.cardIds.length}{" "}
-              {session.cardIds.length === 1 ? "card" : "cards"} rated this session
+              {session.cardIds.length === 1 ? "card" : "cards"} <T>rated this session</T>
             </p>
             <Progress
               value={session.completedIds.length}
               max={session.cardIds.length}
-              aria-label="Cards rated this session"
+              aria-label={t("Cards rated this session")}
             />
           </div>
           <ReviewCardPanel
@@ -308,14 +311,13 @@ export function ReviewPage({
         <>
           {sessionDone ? (
             <div className="py-6">
-              <h2>Review session complete</h2>
+              <h2><T>Review session complete</T></h2>
               <p>
-                {session.completedIds.length} {session.completedIds.length === 1 ? "card" : "cards"} rated.
-                Paused or unavailable cards were left out.
+                {session.completedIds.length} {session.completedIds.length === 1 ? "card" : "cards"} <T>rated. Paused or unavailable cards were left out.</T>
               </p>
               {summary?.due.length ? (
                 <Button disabled={busy} onClick={() => void startSession()}>
-                  Review another {Math.min(10, summary.due.length)}{" "}
+                  <T>Review another</T> {Math.min(10, summary.due.length)}{" "}
                   {summary.due.length === 1 ? "card" : "cards"}
                 </Button>
               ) : null}
@@ -325,17 +327,16 @@ export function ReviewPage({
             <StudyEmpty>
               <h2>{cards.length ? "No cards of this type" : "No review cards yet"}</h2>
               <p>
-                Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail
-                sheet in any word list.
+                <T>Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail sheet in any word list.</T>
               </p>
               <Button asChild variant="secondary">
-                <Link href="/vocabulary">Explore vocabulary</Link>
+                <Link href="/vocabulary"><T>Explore vocabulary</T></Link>
               </Button>
             </StudyEmpty>
           ) : summary?.paused === scoped.length ? (
             <StudyEmpty>
-              <h2>All cards are paused</h2>
-              <p>Open Manage cards to resume any card with its existing schedule.</p>
+              <h2><T>All cards are paused</T></h2>
+              <p><T>Open Manage cards to resume any card with its existing schedule.</T></p>
             </StudyEmpty>
           ) : !summary?.due.length ? (
             <StudyEmpty>
@@ -344,7 +345,7 @@ export function ReviewPage({
                   aria-hidden="true"
                   className="flex-none w-[1.35rem] h-[1.35rem] text-success-text"
                 />
-                All caught up
+                <T>All caught up</T>
               </h2>
               <p>
                 {summary?.nextDueAt
@@ -366,7 +367,7 @@ export function ReviewPage({
           className="mt-7 border-t border-t-border pt-4 review-manager"
           onToggle={(event) => setManage(event.currentTarget.open)}
         >
-          <summary>Manage cards · {cards.length} enrolled</summary>
+          <summary><T>Manage cards ·</T> {cards.length} <T>enrolled</T></summary>
           {manage ? <CardBrowser cards={cards} /> : null}
         </details>
       ) : null}
@@ -392,6 +393,7 @@ function ReviewCardPanel({
   onRate: (rating: Rating) => Promise<void>;
   onPause: () => void;
 }) {
+  const t = useT();
   const [revealed, setRevealed] = useState(false);
   const back = card.back.split("\n");
   const recall = card.kind === "writing" && writingMode === "recall";
@@ -428,11 +430,11 @@ function ReviewCardPanel({
     >
       <SessionHeading>
         <span className="small muted">
-          {due} {due === 1 ? "card" : "cards"} due · {enrolled} enrolled ·{" "}
-          {card.kind === "writing" ? "Writing" : "Recognition"}
+          <T params={{ count: due, enrolled }}>{due === 1 ? "{count} card due · {enrolled} enrolled ·" : "{count} cards due · {enrolled} enrolled ·"}</T>{" "}
+          {card.kind === "writing" ? <T>Writing</T> : <T>Recognition</T>}
         </span>
         <Button variant="ghost" disabled={busy} onClick={onPause}>
-          Pause this card
+          <T>Pause this card</T>
         </Button>
       </SessionHeading>
       {recall ? (
@@ -462,7 +464,7 @@ function ReviewCardPanel({
               {card.kind === "writing" ? (
                 <Button asChild variant="secondary" className="w-full button-block">
                   <Link href={writingHref(card.front, { sourceId: card.sourceItemId, returnTo: "/review" })}>
-                    Open writing practice
+                    <T>Open writing practice</T>
                   </Link>
                 </Button>
               ) : null}
@@ -486,7 +488,7 @@ function ReviewCardPanel({
           <div
             className="grid [grid-template-columns:1fr_1fr] gap-2.5 rating-buttons"
             role="group"
-            aria-label="How well did you recall it?"
+            aria-label={t("How well did you recall it?")}
             aria-describedby="rating-guide"
           >
             {ratings.map((item, index) => (
@@ -512,8 +514,8 @@ function ReviewCardPanel({
         </>
       ) : null}
       <p className="small muted mt-5">
-        Writing mistakes do not determine this rating. Recognition review is separate from writing practice.
-        <span className="max-md:hidden"> Keys: Space reveals, 1–4 rate.</span>
+        <T>Writing mistakes do not determine this rating. Recognition review is separate from writing practice.</T>
+        <span className="max-md:hidden"> <T>Keys: Space reveals, 1–4 rate.</T></span>
       </p>
     </Card>
   );

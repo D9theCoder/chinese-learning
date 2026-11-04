@@ -9,6 +9,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const RATING_LABELS: Record<SelfRating, string> = {
   not_yet: "Not yet — needs more practice",
@@ -34,6 +36,7 @@ export function SelfRatingSelect({
   value: SelfRating | "";
   onChange: (value: SelfRating | "") => void;
 }) {
+  const t = useT();
   return (
     <Field label={label} htmlFor={id} helpId={`${id}-help`} help={help}>
       <Select
@@ -41,10 +44,10 @@ export function SelfRatingSelect({
         onValueChange={(next) => onChange(isRating(next) ? next : "")}
       >
         <SelectTrigger id={id} aria-describedby={`${id}-help`}>
-          <SelectValue placeholder="Choose a self-rating" />
+          <SelectValue placeholder={t("Choose a self-rating")} />
         </SelectTrigger>
         <SelectContent position="popper" align="start">
-          <SelectItem value={UNSELECTED_RATING}>Choose a self-rating</SelectItem>
+          <SelectItem value={UNSELECTED_RATING}><T>Choose a self-rating</T></SelectItem>
           {(Object.keys(RATING_LABELS) as SelfRating[]).map((rating) => (
             <SelectItem key={rating} value={rating}>
               {RATING_LABELS[rating]}

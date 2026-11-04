@@ -48,6 +48,8 @@ import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
 import { WordListCard } from "@/components/express/WordListCard";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
   return <Card className={cn("data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-[420px]:data-[slot=card]:[--express-menu-inset:18px]", className)} {...props} />;
@@ -131,8 +133,9 @@ function useResource<T>(url: string | null) {
 }
 
 export function ExpressLoading() {
+  const t = useT();
   return (
-    <div className="grid gap-4 max-w-225 express-loading" role="status" aria-label="Loading Express Learn">
+    <div className="grid gap-4 max-w-225 express-loading" role="status" aria-label={t("Loading Express Learn")}>
       <Skeleton className="express-title-skeleton" />
       <Skeleton />
       <Skeleton />
@@ -145,7 +148,7 @@ function Failure({ message, retry, children }: { message: string; retry: () => v
     <StudyAlert variant="error">
       <p>{message}</p>
       <Button variant="secondary" onClick={retry}>
-        Retry
+        <T>Retry</T>
       </Button>
       {children}
     </StudyAlert>
@@ -210,7 +213,7 @@ function PageHeading({
           <Button asChild variant="link">
             <Link href="/vocabulary">
               <Search size={17} aria-hidden="true" />
-              Search source
+              <T>Search source</T>
             </Link>
           </Button>
         </div>
@@ -228,6 +231,7 @@ export function ExpressPage({ path }: { path: string[] }) {
   return <ExpressCatalogPage path={path} />;
 }
 function ExpressCatalogPage({ path }: { path: string[] }) {
+  const t = useT();
   const overview = useResource<ExpressOverview>("/api/corpus/express");
   useScrollMemory(Boolean(overview.value && path.length <= 1));
   const preferences = useLiveQuery(() => db.preferences.toArray());
@@ -241,7 +245,7 @@ function ExpressCatalogPage({ path }: { path: string[] }) {
     <div className={classes}>
       {overview.error ? (
         <>
-          <PageHeading title="Express Learn" />
+          <PageHeading title={t("Express Learn")} />
           <Failure message={overview.error} retry={overview.retry} />
         </>
       ) : !overview.value ? (
@@ -253,6 +257,7 @@ function ExpressCatalogPage({ path }: { path: string[] }) {
   );
 }
 function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
+  const t = useT();
   const router = useRouter();
   if (!path.length) {
     // When configuration publishes exactly one HSK level, its topics are one
@@ -266,28 +271,28 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         : "Useful Chinese for everyday situations.";
     return (
       <>
-        <PageHeading title="Express Learn" description="A few words. A useful pattern. Something to say." />
+        <PageHeading title={t("Express Learn")} description={t("A few words. A useful pattern. Something to say.")} />
         <div className={cn(expressHubMenuClass, "express-hub-menu")}>
           <HubTile
             featured
             href="/express/words"
-            title="Word list"
+            title={t("Word list")}
             icon={<List aria-hidden="true" />}
             glyph={vocabularyMark}
-            description="Find a word, chapter by chapter."
+            description={t("Find a word, chapter by chapter.")}
             detail={`${overview.coverage.words} words · ${overview.books.reduce((sum, book) => sum + book.chapters.length, 0)} chapters`}
           />
           <HubTile
             href="/express/grammar"
-            title="Grammar"
+            title={t("Grammar")}
             icon={<Languages aria-hidden="true" />}
             glyph={grammarMark}
-            description="Understand how words fit together."
+            description={t("Understand how words fit together.")}
             detail={`${overview.coverage.grammar - overview.coverage.unclassified} points · Word, phrase & sentence`}
           />
           <HubTile
             href={hskHref}
-            title="Specialized HSK topics"
+            title={t("Specialized HSK topics")}
             icon={<MessagesSquare aria-hidden="true" />}
             glyph={topicsMark}
             description={hskDescription}
@@ -301,13 +306,13 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         <Button asChild variant="link">
           <Link href="/vocabulary">
             <Search size={18} aria-hidden="true" />
-            Search source
+            <T>Search source</T>
           </Link>
         </Button>
         <Button asChild variant="link">
           <Link href="/express/flagged">
             <Bookmark size={18} aria-hidden="true" />
-            Flagged material
+            <T>Flagged material</T>
           </Link>
         </Button>
       </>
@@ -317,21 +322,21 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return (
       <>
         <PageHeading
-          title="Word list"
-          description="Every source word, in chapter order."
+          title={t("Word list")}
+          description={t("Every source word, in chapter order.")}
           back={{ href: "/express", label: "Express Learn" }}
         />
         <div className={cn(expressControlsClass, "express-controls")}>
-          <LabeledField label="Jump to chapter" htmlFor="express-chapter-jump">
+          <LabeledField label={t("Jump to chapter")} htmlFor="express-chapter-jump">
             <Select value="" onValueChange={(value) => router.push(`/express/words/${value}`)}>
               <SelectTrigger id="express-chapter-jump">
-                <SelectValue placeholder="Choose a chapter" />
+                <SelectValue placeholder={t("Choose a chapter")} />
               </SelectTrigger>
               <SelectContent>
                 {overview.books.flatMap((book) =>
                   book.chapters.map((chapter) => (
                     <SelectItem key={chapter.lessonId} value={`${book.id}/${chapter.lessonNumber}`}>
-                      Chapter {chapter.lessonNumber} · {text(chapter.title.zh)}
+                      <T>Chapter</T> {chapter.lessonNumber} · {text(chapter.title.zh)}
                     </SelectItem>
                   )),
                 )}
@@ -373,8 +378,8 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return (
       <>
         <PageHeading
-          title="Grammar"
-          description="Find the pattern behind the sentence."
+          title={t("Grammar")}
+          description={t("Find the pattern behind the sentence.")}
           back={{ href: "/express", label: "Express Learn" }}
         />
         <ExpressMenu>
@@ -396,8 +401,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         </ExpressMenu>
         {overview.coverage.unclassified > 0 && (
           <p className="small muted">
-            {overview.coverage.unclassified} further points await classification and remain in the source
-            reader.
+            {overview.coverage.unclassified} <T>further points await classification and remain in the source reader.</T>
           </p>
         )}
       </>
@@ -406,8 +410,8 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return (
       <>
         <PageHeading
-          title="Specialized HSK topics"
-          description="Choose a collection, then a situation you want to explore."
+          title={t("Specialized HSK topics")}
+          description={t("Choose a collection, then a situation you want to explore.")}
           back={{ href: "/express", label: "Express Learn" }}
         />
         <ExpressMenu>
@@ -417,7 +421,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
                 key={course.id}
                 href={`/express/topics/${course.id}`}
                 title={`HSK ${course.level}`}
-                description="Everyday Chinese, curated from your textbook."
+                description={t("Everyday Chinese, curated from your textbook.")}
                 detail={`${course.topicCount} collections · ${course.entryCount} source entries`}
               />
             ) : (
@@ -426,10 +430,10 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
                 key={course.id}
               >
                 <span className={expressMenuCopyClass}>
-                  <span className={cn(expressMenuTitleClass, "express-menu-title")}>HSK {course.level}</span>
-                  <span className="block express-menu-description">Material has not been curated yet.</span>
+                  <span className={cn(expressMenuTitleClass, "express-menu-title")}><T>HSK</T> {course.level}</span>
+                  <span className="block express-menu-description"><T>Material has not been curated yet.</T></span>
                 </span>
-                <Badge variant="secondary">Upcoming</Badge>
+                <Badge variant="secondary"><T>Upcoming</T></Badge>
               </div>
             ),
           )}
@@ -456,6 +460,7 @@ type TopicsResponse = {
   }[];
 };
 function CourseTopics({ courseId }: { courseId: string }) {
+  const t = useT();
   const resource = useResource<TopicsResponse>(`/api/corpus/express/topics/${encodeURIComponent(courseId)}`);
   const value = resource.value?.data;
   useScrollMemory(Boolean(value));
@@ -463,7 +468,7 @@ function CourseTopics({ courseId }: { courseId: string }) {
     <>
       <PageHeading
         title={value ? `HSK ${value.course.level}` : "HSK topics"}
-        description="Choose what you want to say."
+        description={t("Choose what you want to say.")}
         back={{ href: "/express/topics", label: "All HSK levels" }}
       />
       {resource.error ? (
@@ -474,8 +479,8 @@ function CourseTopics({ courseId }: { courseId: string }) {
         <>
           {value.course.status === "upcoming" ? (
             <StudyEmpty>
-              <h2>Upcoming</h2>
-              <p>This level has no published material yet.</p>
+              <h2><T>Upcoming</T></h2>
+              <p><T>This level has no published material yet.</T></p>
             </StudyEmpty>
           ) : (
             <ExpressMenu>
@@ -503,6 +508,7 @@ function CourseTopics({ courseId }: { courseId: string }) {
 }
 
 function MaterialSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
+  const t = useT();
   const pathname = usePathname();
   const router = useRouter();
   const search = useSearchParams();
@@ -690,7 +696,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
         <div className="relative express-material-tools">
           <details className="[border-block:1px_solid_var(--border)] py-1 express-tools">
             <summary>
-              Find and filter
+              <T>Find and filter</T>
               <span className="font-normal small muted">
                 {[
                   search.get("q") ? `“${search.get("q")}”` : "",
@@ -703,7 +709,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
             </summary>
             <div className={cn(expressControlsClass, "express-controls")}>
               {branch !== "topics" && book && (
-                <LabeledField label="Chapter" htmlFor="express-chapter">
+                <LabeledField label={t("Chapter")} htmlFor="express-chapter">
                   <Select
                     value={String(chapterNumber ?? "all")}
                     onValueChange={(value) => {
@@ -715,10 +721,10 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {branch === "grammar" && <SelectItem value="all">All chapters</SelectItem>}
+                      {branch === "grammar" && <SelectItem value="all"><T>All chapters</T></SelectItem>}
                       {book.chapters.map((chapter) => (
                         <SelectItem key={chapter.lessonId} value={String(chapter.lessonNumber)}>
-                          Chapter {chapter.lessonNumber} · {text(chapter.title.zh)}
+                          <T>Chapter</T> {chapter.lessonNumber} · {text(chapter.title.zh)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -726,7 +732,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 </LabeledField>
               )}
               {branch === "grammar" && overview.books.length > 1 && (
-                <LabeledField label="Book" htmlFor="express-book">
+                <LabeledField label={t("Book")} htmlFor="express-book">
                   <Select value={bookId} onValueChange={(value) => updateFilter("book", value)}>
                     <SelectTrigger id="express-book">
                       <SelectValue />
@@ -757,9 +763,9 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                       maxLength={100}
                       value={query}
                       onChange={(event) => setQuery(event.target.value)}
-                      placeholder="Hanzi, pinyin, or English"
+                      placeholder={t("Hanzi, pinyin, or English")}
                     />
-                    <Button variant="secondary" type="submit" aria-label="Search this collection">
+                    <Button variant="secondary" type="submit" aria-label={t("Search this collection")}>
                       <Search size={18} aria-hidden="true" />
                     </Button>
                   </div>
@@ -777,7 +783,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                     router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false });
                   }}
                 >
-                  Clear filters
+                  <T>Clear filters</T>
                 </Button>
               )}
               <CheckboxField
@@ -785,7 +791,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 disabled={study.isLoading || Boolean(study.error)}
                 onCheckedChange={(checked) => setFlaggedOnly(checked === true)}
               >
-                Flagged only
+                <T>Flagged only</T>
               </CheckboxField>
               {branch === "words" && <WritingStatusKey />}
             </div>
@@ -798,7 +804,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
       {destinationError ? <StudyAlert variant="error">{destinationError}</StudyAlert> : null}
       {restoringPages ? (
         <p role="status" className="small muted">
-          Loading entries up to your saved place…
+          <T>Loading entries up to your saved place…</T>
         </p>
       ) : null}
       {resource.error && (
@@ -812,7 +818,7 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                 resource.retry();
               }}
             >
-              Refresh collection
+              <T>Refresh collection</T>
             </Button>
           )}
         </Failure>
@@ -841,8 +847,8 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
               </p>
               {!current.entries.length ? (
                 <StudyEmpty>
-                  <h2>No matching entries</h2>
-                  <p>Try another spelling or clear your search.</p>
+                  <h2><T>No matching entries</T></h2>
+                  <p><T>Try another spelling or clear your search.</T></p>
                   {search.get("q") && (
                     <Button
                       variant="secondary"
@@ -851,18 +857,18 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
                         updateFilter("q", "");
                       }}
                     >
-                      Clear search
+                      <T>Clear search</T>
                     </Button>
                   )}
                 </StudyEmpty>
               ) : flaggedOnly && study.isLoading ? (
-                <Skeleton aria-label="Reading saved flags" />
+                <Skeleton aria-label={t("Reading saved flags")} />
               ) : flaggedOnly && study.error ? null : !displayed.length ? (
                 <StudyEmpty>
-                  <h2>No flagged entries here</h2>
-                  <p>Flag an entry to return to it here. Load more to check the rest of this collection.</p>
+                  <h2><T>No flagged entries here</T></h2>
+                  <p><T>Flag an entry to return to it here. Load more to check the rest of this collection.</T></p>
                   <Button variant="secondary" onClick={() => setFlaggedOnly(false)}>
-                    Show all entries
+                    <T>Show all entries</T>
                   </Button>
                 </StudyEmpty>
               ) : branch === "words" ? (
@@ -1008,7 +1014,7 @@ function TopicEntries({
           >
             {entry.context && entry.context.length > 0 && (
               <div className="bg-vocabulary-hover py-3 px-4 mb-2 rounded-(--radius) express-context">
-                <span className="small muted">Previous source turn</span>
+                <span className="small muted"><T>Previous source turn</T></span>
                 {entry.context.map((context) => (
                   <div key={context.locator.itemId}>
                     <p lang="zh-Hans">{text(context.record.hanzi)}</p>
@@ -1040,7 +1046,7 @@ function TopicEntries({
               allowStudied
             />
             <details className="mt-3.5 sentence-writing">
-              <summary>Practice writing these characters</summary>
+              <summary><T>Practice writing these characters</T></summary>
               <WritingBadge status={getWordWritingStatus(text(entry.record.hanzi) ?? "", progress)} />
               <CharacterPracticeLinks
                 word={text(entry.record.hanzi) ?? ""}
@@ -1050,14 +1056,14 @@ function TopicEntries({
             </details>
             <div className={expressEntryFooterClass}>
               <span className="small muted">
-                Chapter {entry.locator.lessonNumber}
+                <T>Chapter</T> {entry.locator.lessonNumber}
                 {text(entry.record.speaker) ? ` · ${text(entry.record.speaker)}` : ""}
                 {entry.english.provenance === "learning_aid" ? " · English learning aid" : ""}
               </span>
               {entry.sourceHref && (
                 <Button asChild variant="link">
                   <Link href={entry.sourceHref}>
-                    Original source
+                    <T>Original source</T>
                     <ChevronRight size={16} aria-hidden="true" />
                   </Link>
                 </Button>
@@ -1088,7 +1094,7 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
       {study.error && <Failure message={study.error} retry={study.retry} />}
       {marks[entry.locator.itemId]?.studied ? (
         <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
-          Studied
+          <T>Studied</T>
         </Badge>
       ) : null}
       <SourceContent
@@ -1100,10 +1106,10 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         )}
         translations={entry.aids}
       />
-      {!entry.english.text && <p className="meaning muted">English explanation not supplied.</p>}
+      {!entry.english.text && <p className="meaning muted"><T>English explanation not supplied.</T></p>}
       {examples !== undefined && examples !== null && (
         <section className="express-grammar-examples">
-          <h2>Source examples</h2>
+          <h2><T>Source examples</T></h2>
           {exampleRows?.some((example) => speakable(String(example.hanzi))) && <PronunciationNotice />}
           {exampleRows ? (
             exampleRows.map((example, index) => (
@@ -1153,11 +1159,11 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </section>
       )}
       <div className={expressEntryFooterClass}>
-        <span className="small muted">Chapter {entry.locator.lessonNumber} · App-classified grammar</span>
+        <span className="small muted"><T>Chapter</T> {entry.locator.lessonNumber} <T>· App-classified grammar</T></span>
         {entry.sourceHref && (
           <Button asChild variant="link">
             <Link href={entry.sourceHref}>
-              Original source
+              <T>Original source</T>
               <ChevronRight size={16} aria-hidden="true" />
             </Link>
           </Button>

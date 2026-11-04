@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { T } from "@/components/ui/T";
 
 const UPDATE_CHECK_MS = 10 * 60 * 1000;
 
@@ -70,8 +71,7 @@ export function ServiceWorkerRegistration() {
   }, []);
   return failed ? (
     <Alert variant="error">
-      The offline app could not be installed. Reconnect and reload to install
-      it.
+      <T>The offline app could not be installed. Reconnect and reload to install it.</T>
     </Alert>
   ) : null;
 }

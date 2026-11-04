@@ -30,6 +30,8 @@ import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { WordListCard } from "@/components/express/WordListCard";
 import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const fieldSearchScopeFieldClass =
   "mt-0 mb-4.5 mx-0 data-[orientation=vertical]:gap-[7px] flex-[0_1_auto] min-w-0 max-w-full md:m-0 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1 max-md:m-0";
@@ -78,6 +80,7 @@ function SearchFilters({
   match: "contains" | "whole";
   onChoose: (key: FilterKey, value: string) => void;
 }) {
+  const t = useT();
   return (
     <Tabs
       value={kind}
@@ -87,9 +90,9 @@ function SearchFilters({
       <TabsContent value={kind} className="contents search-scope-dispatch">
         <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
           <FieldLegend variant="label" className="mb-0">
-            Search in
+            <T>Search in</T>
           </FieldLegend>
-          <TabsList aria-label="Search in" className="search-tabs-list">
+          <TabsList aria-label={t("Search in")} className="search-tabs-list">
             {SCOPES.map((scope) => (
               <TabsTrigger key={scope.value} value={scope.value}>
                 {scope.label}
@@ -105,9 +108,9 @@ function SearchFilters({
           <TabsContent value={language} className="contents search-scope-dispatch">
             <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
               <FieldLegend variant="label" className="mb-0">
-                Search language
+                <T>Search language</T>
               </FieldLegend>
-              <TabsList aria-label="Search language" className="search-tabs-list">
+              <TabsList aria-label={t("Search language")} className="search-tabs-list">
                 {LANGUAGES.map((item) => (
                   <TabsTrigger key={item.value} value={item.value}>
                     {item.label}
@@ -122,9 +125,9 @@ function SearchFilters({
             >
               <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
                 <FieldLegend variant="label" className="mb-0">
-                  Match
+                  <T>Match</T>
                 </FieldLegend>
-                <TabsList aria-label="Match" className="search-tabs-list">
+                <TabsList aria-label={t("Match")} className="search-tabs-list">
                   {MATCHES.map((item) => (
                     <TabsTrigger key={item.value} value={item.value}>
                       {item.label}
@@ -142,6 +145,7 @@ function SearchFilters({
 }
 
 export function SearchPage() {
+  const t = useT();
   const pathname = usePathname();
   const params = useSearchParams();
   // The submitted term, scope, language, and selected entry live in the URL, so
@@ -269,7 +273,7 @@ export function SearchPage() {
         />
         <Button asChild variant="secondary">
           <Link prefetch={false} href={`/lessons/${entry.lesson_number}?view=source#source-${entry.id}`}>
-            Open source section
+            <T>Open source section</T>
           </Link>
         </Button>
       </Card>
@@ -293,11 +297,11 @@ export function SearchPage() {
         <Button asChild variant="link">
           <Link href="/express">
             <Icon name="back" />
-            Back to Express Learn
+            <T>Back to Express Learn</T>
           </Link>
         </Button>
-        <h1>Explore the source</h1>
-        <p>Find vocabulary, grammar, and sentences in your lessons.</p>
+        <h1><T>Explore the source</T></h1>
+        <p><T>Find vocabulary, grammar, and sentences in your lessons.</T></p>
       </div>
       <div className="md:flex md:flex-wrap md:items-center md:gap-x-7 md:gap-y-4.5">
         <div className="contents max-md:hidden">
@@ -306,14 +310,14 @@ export function SearchPage() {
         <div className="md:flex-[1_1_100%]">
           <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
             <form onSubmit={submit}>
-              <Field label="Search term" htmlFor="search-query">
+              <Field label={t("Search term")} htmlFor="search-query">
                 <div className="flex gap-2.5 search-form">
                   <Input
                     id="search-query"
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     maxLength={100}
-                    placeholder="Enter a term"
+                    placeholder={t("Enter a term")}
                   />
                   <Button disabled={busy} type="submit">
                     <Icon name="search" size={18} />
@@ -323,7 +327,7 @@ export function SearchPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      aria-label="Filters"
+                      aria-label={t("Filters")}
                       className={searchFiltersTriggerClass}
                     >
                       <Icon name="filters" size={18} />
@@ -334,13 +338,13 @@ export function SearchPage() {
             </form>
             <DialogContent className={cn(searchFiltersDialogClass, "search-filters-dialog")}>
               <DialogHeader>
-                <DialogTitle>Search filters</DialogTitle>
-                <DialogDescription>Choose a section, language, and how closely to match.</DialogDescription>
+                <DialogTitle><T>Search filters</T></DialogTitle>
+                <DialogDescription><T>Choose a section, language, and how closely to match.</T></DialogDescription>
               </DialogHeader>
               <SearchFilters kind={kind} language={language} match={match} onChoose={chooseScope} />
               <DialogFooter>
                 <Button type="button" onClick={() => setFiltersOpen(false)}>
-                  Done
+                  <T>Done</T>
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -350,25 +354,25 @@ export function SearchPage() {
               {message}
               {tone === "error" ? (
                 <Button variant="secondary" onClick={retry}>
-                  Try again
+                  <T>Try again</T>
                 </Button>
               ) : null}
             </Alert>
           ) : null}
           {selectionUnavailable ? (
             <Alert variant="warning">
-              That vocabulary entry is not in these results. Search again or choose another entry.
+              <T>That vocabulary entry is not in these results. Search again or choose another entry.</T>
             </Alert>
           ) : null}
           {busy ? (
-            <div role="status" aria-label="Searching the source">
+            <div role="status" aria-label={t("Searching the source")}>
               <Skeleton />
               <Skeleton />
             </div>
           ) : tone !== "error" && message && results.length === 0 ? (
             <StudyEmpty>
-              <h2>No matching results</h2>
-              <p>Try another term.</p>
+              <h2><T>No matching results</T></h2>
+              <p><T>Try another term.</T></p>
             </StudyEmpty>
           ) : null}
           {kind === "all"

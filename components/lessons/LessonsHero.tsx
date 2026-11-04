@@ -6,11 +6,14 @@ import { db } from "@/lib/storage/db.client";
 import { Icon } from "@/components/layout/Icon";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const statClass = "text-(length:--type-title-compact) text-gold tabular-nums";
 
 /** Night-stage summary of saved textbook progress with one way back in. */
 export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
+  const t = useT();
   const progress = useLiveQuery(async () => {
     try {
       return await db.lessonProgress.toArray();
@@ -37,20 +40,20 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
     >
       <div>
         <h1 id="lessons-hero-title" className="mt-0 mb-1">
-          Your lessons
+          <T>Your lessons</T>
         </h1>
-        <p className="m-0 text-on-night-muted">Developing Chinese · Elementary Comprehensive Course 1</p>
+        <p className="m-0 text-on-night-muted"><T>Developing Chinese · Elementary Comprehensive Course 1</T></p>
         {progress ? (
           <ul
             className="mt-4 mb-0 flex list-none flex-wrap gap-x-[22px] gap-y-1 p-0 text-(length:--type-label) text-on-night-muted"
-            aria-label="Saved progress"
+            aria-label={t("Saved progress")}
           >
             <li>
-              <strong className={statClass}>{started.length}</strong> of {lessons.length} lessons started
+              <strong className={statClass}>{started.length}</strong> of {lessons.length} <T>lessons started</T>
             </li>
             <li>
               <strong className={statClass}>{sections}</strong> {sections === 1 ? "section" : "sections"}{" "}
-              studied
+              <T>studied</T>
             </li>
           </ul>
         ) : null}

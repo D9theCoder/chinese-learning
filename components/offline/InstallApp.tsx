@@ -43,6 +43,7 @@ function installEnvironment() {
 
 /** Capture the one-use browser prompt across client-side navigation. */
 export function InstallAppProvider({ children }: { children: ReactNode }) {
+  const t = useT();
   const prompt = useRef<InstallPrompt | null>(null);
   const [available, setAvailable] = useState(false);
   const [installed, setInstalled] = useState(false);
@@ -90,7 +91,7 @@ export function InstallAppProvider({ children }: { children: ReactNode }) {
       );
     } catch {
       setFailed(true);
-      setMessage("The install prompt could not open. Try installing from your browser menu instead.");
+      setMessage(t("The install prompt could not open. Try installing from your browser menu instead."));
     } finally {
       setBusy(false);
     }

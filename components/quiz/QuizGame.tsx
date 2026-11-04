@@ -40,6 +40,8 @@ import type { ChoiceQuestion, FillQuestion, MatchQuestion, QuizConfig, QuizDeck,
 import { cn } from "@/lib/utils";
 import { AddMissedToReview } from "@/components/review/AddMissedToReview";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const quizBestBadgeClass =
   "flex items-center gap-2.5 mt-0 mb-3.5 mx-0 font-[650] text-(color:--quiz-cinnabar-deep)";
@@ -202,6 +204,7 @@ export function QuizGame(props: Props) {
 }
 
 function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
+  const t = useT();
   const router = useRouter();
   const speech = usePronunciation();
   const reduced = usePrefersReducedMotion();
@@ -329,14 +332,14 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
     if (!question) return;
     if (kind === "split") {
       dispatch({ type: "split", hidden: splitChoices(question) });
-      setAnnouncement("Two wrong answers removed.");
+      setAnnouncement(t("Two wrong answers removed."));
     } else if (kind === "shield") {
       dispatch({ type: "shield" });
-      setAnnouncement("Shield raised. Your next miss costs no lantern.");
+      setAnnouncement(t("Shield raised. Your next miss costs no lantern."));
     } else {
       speech?.stop();
       dispatch({ type: "skip" });
-      setAnnouncement("Question skipped. Here is a new one.");
+      setAnnouncement(t("Question skipped. Here is a new one."));
     }
   }
   function next() {
@@ -377,13 +380,12 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   if (!deck.questions.length)
     return (
       <StudyEmpty>
-        <h1>No questions in this selection</h1>
+        <h1><T>No questions in this selection</T></h1>
         <p>
-          These chapters have no questions for {modeLabels[config.mode].toLowerCase()} yet. Choose other
-          chapters or another game.
+          <T>These chapters have no questions for</T> {modeLabels[config.mode].toLowerCase()} <T>yet. Choose other chapters or another game.</T>
         </p>
         <Button asChild>
-          <Link href="/quiz">Change quiz setup</Link>
+          <Link href="/quiz"><T>Change quiz setup</T></Link>
         </Button>
       </StudyEmpty>
     );
@@ -409,42 +411,42 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           aria-labelledby="quiz-results-title"
         >
           <h2 id="quiz-results-title" className="sr-only">
-            Results
+            <T>Results</T>
           </h2>
           {best?.isNew ? (
             <p className={quizBestBadgeClass}>
               <span className={quizBestMarkClass} aria-hidden="true">
                 最
               </span>
-              New personal best for {modeLabels[config.mode].toLowerCase()} on {difficultyLabels[config.difficulty]}
+              <T>New personal best for</T> {modeLabels[config.mode].toLowerCase()} on {difficultyLabels[config.difficulty]}
             </p>
           ) : null}
           <dl className={cn(quizResultListClass, "quiz-result-list")}>
             <div>
-              <dt>Score</dt>
+              <dt><T>Score</T></dt>
               <dd className="tabular-nums quiz-number">{state.score.toLocaleString("en")}</dd>
             </div>
             <div>
-              <dt>Correct</dt>
+              <dt><T>Correct</T></dt>
               <dd>
                 <span className="tabular-nums quiz-number">{summary.correct}</span> of {summary.answered}{" "}
                 <span className="muted">({summary.accuracy}%)</span>
               </dd>
             </div>
             <div>
-              <dt>Best streak</dt>
+              <dt><T>Best streak</T></dt>
               <dd className="tabular-nums quiz-number">{state.bestStreak}</dd>
             </div>
             {best && !best.isNew && best.previous > 0 ? (
               <div>
-                <dt>Personal best</dt>
+                <dt><T>Personal best</T></dt>
                 <dd className="tabular-nums quiz-number">{best.previous.toLocaleString("en")}</dd>
               </div>
             ) : null}
           </dl>
           {revisit.length ? (
             <>
-              <h3>Words to revisit</h3>
+              <h3><T>Words to revisit</T></h3>
               <ul className="list-none m-0 p-0 quiz-revisit">
                 {revisit.map((word) => (
                   <li key={word.id}>
@@ -455,7 +457,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
               <AddMissedToReview words={revisit} />
             </>
           ) : (
-            <p className="mt-4 mb-0 mx-0 text-success-text font-semibold">No misses this run.</p>
+            <p className="mt-4 mb-0 mx-0 text-success-text font-semibold"><T>No misses this run.</T></p>
           )}
         </section>
         {storageError ? <StudyAlert variant="error">{storageError}</StudyAlert> : null}
@@ -465,10 +467,10 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
             onClick={() => router.push(quizHref({ ...config, chapters, seed: newSeed() }))}
           >
             <RotateCcw aria-hidden="true" />
-            Play again
+            <T>Play again</T>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/quiz">Change quiz setup</Link>
+            <Link href="/quiz"><T>Change quiz setup</T></Link>
           </Button>
         </div>
       </div>
@@ -478,7 +480,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
   if (!question || !ready)
     return (
       <div className={cn(quizStageClass, "quiz-stage")} aria-busy="true">
-        <p className="m-auto text-(color:--quiz-on-night-muted)">Lighting the lanterns…</p>
+        <p className="m-auto text-(color:--quiz-on-night-muted)"><T>Lighting the lanterns…</T></p>
       </div>
     );
 
@@ -490,7 +492,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
     <div className={cn(quizStageClass, "quiz-stage")} data-mode={config.mode} data-phase={state.phase}>
       <header className={quizHudClass}>
         <Button asChild variant="ghost" size="icon" className="quiz-quit">
-          <Link href="/quiz" aria-label="Leave quiz. Your progress is saved.">
+          <Link href="/quiz" aria-label={t("Leave quiz. Your progress is saved.")}>
             <X aria-hidden="true" />
           </Link>
         </Button>
@@ -505,7 +507,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           </p>
           <Progress
             tone="night"
-            aria-label="Quiz progress"
+            aria-label={t("Quiz progress")}
             value={state.answers.length}
             max={state.order.length}
           />
@@ -545,7 +547,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           <ComboFlame level={level} />
           <div>
             <p className={cn(quizComboValueClass, "quiz-combo-value")}>
-              <span className="tabular-nums quiz-number">×{level}</span> combo
+              <span className="tabular-nums quiz-number">×{level}</span> <T>combo</T>
             </p>
             <p
               className="flex justify-end gap-1 mt-1 quiz-reward-meter"
@@ -577,7 +579,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         aria-labelledby="quiz-question"
       >
         <p className={quizCardMetaClass}>
-          Chapter {question.lessonNumber}
+          <T>Chapter</T> {question.lessonNumber}
           {question.kind === "choice" && question.tag ? ` · ${question.tag}` : null}
           {` · ${difficultyLabels[config.difficulty]}`}
           {isBossRound(state) ? " · Boss round, double points" : null}
@@ -657,7 +659,7 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
           {feedback.reward ? (
             <p className={quizRewardClass}>
               <span className={quizRewardBurstClass} aria-hidden="true" />
-              {rewardEvery} in a row: {rewardText[feedback.reward]}
+              {rewardEvery} <T>in a row:</T> {rewardText[feedback.reward]}
             </p>
           ) : null}
           <Solution question={question} />
@@ -672,32 +674,32 @@ function QuizRun({ config, deck, href, chapters, chapterLabel }: Props) {
         </section>
       ) : null}
 
-      <div className={quizPowerupsClass} role="group" aria-label="Power-ups">
+      <div className={quizPowerupsClass} role="group" aria-label={t("Power-ups")}>
         <PowerButton
           kind="split"
           label="50/50"
           count={state.powerUps.split}
           icon={<Split aria-hidden="true" />}
-          description="Remove two wrong answers"
+          description={t("Remove two wrong answers")}
           disabled={state.phase !== "question" || !canSplit(question) || state.hidden.length > 0}
           onUse={usePower}
         />
         <PowerButton
           kind="shield"
-          label="Shield"
+          label={t("Shield")}
           count={state.powerUps.shield}
           icon={<Shield aria-hidden="true" />}
-          description="Your next miss costs no lantern"
+          description={t("Your next miss costs no lantern")}
           active={state.shield}
           disabled={state.phase !== "question" || state.shield}
           onUse={usePower}
         />
         <PowerButton
           kind="skip"
-          label="Skip"
+          label={t("Skip")}
           count={state.powerUps.skip}
           icon={<SkipForward aria-hidden="true" />}
-          description="Swap this question for another"
+          description={t("Swap this question for another")}
           disabled={state.phase !== "question" || state.reserveUsed >= deck.reserve.length}
           onUse={usePower}
         />
@@ -753,11 +755,11 @@ function BonusTimer({
             >
               {label === "waiting" ? (
                 <>
-                  Speed bonus <span className="tabular-nums quiz-number">+50</span> starts when you play the word
+                  <T>Speed bonus</T> <span className="tabular-nums quiz-number">+50</span> <T>starts when you play the word</T>
                 </>
               ) : label === "running" ? (
                 <>
-                  Speed bonus <span className="tabular-nums quiz-number">+{tier || 50}</span>
+                  <T>Speed bonus</T> <span className="tabular-nums quiz-number">+{tier || 50}</span>
                 </>
               ) : (
                 "Speed bonus burned out"
@@ -800,7 +802,7 @@ function QuestionBody({
             <span className={cn(quizHanziClass, "quiz-hanzi")} lang="zh-Hans">
               {question.word.hanzi}
             </span>
-            <span className="small muted">Recall its pinyin and meaning</span>
+            <span className="small muted"><T>Recall its pinyin and meaning</T></span>
           </div>
           <div className={cn(quizFlashFaceQuizFlashBackClass, "quiz-flash-back")}>
             <span className={cn(quizHanziQuizHanziSmallClass, "quiz-hanzi")} lang="zh-Hans">
@@ -828,7 +830,7 @@ function QuestionBody({
     return (
       <div className="quiz-fill">
         <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-          Choose the word that fills the gap.
+          <T>Choose the word that fills the gap.</T>
         </h2>
         <p className={quizSentenceClass} lang="zh-Hans">
           {question.before}
@@ -842,13 +844,13 @@ function QuestionBody({
                 <ins>{question.options[question.answer]}</ins>
               </>
             ) : (
-              <span className="sr-only">blank</span>
+              <span className="sr-only"><T>blank</T></span>
             )}
           </span>
           {question.after}
         </p>
         {question.hideTranslation && !feedback ? (
-          <p className="my-0 mx-auto text-center text-muted-foreground">English hint hidden on Hard</p>
+          <p className="my-0 mx-auto text-center text-muted-foreground"><T>English hint hidden on Hard</T></p>
         ) : (
           <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
         )}
@@ -864,10 +866,10 @@ function QuestionBody({
     return (
       <div className="quiz-choice-question">
         <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-          Link each word to its meaning.
+          <T>Link each word to its meaning.</T>
         </h2>
         <p className="my-0 mx-auto text-center text-muted-foreground">
-          Tap a word, then its meaning. A wrong link puts out a lantern.
+          <T>Tap a word, then its meaning. A wrong link puts out a lantern.</T>
         </p>
       </div>
     );
@@ -876,7 +878,7 @@ function QuestionBody({
     return (
       <div className="quiz-fill">
         <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-          Put the words in order.
+          <T>Put the words in order.</T>
         </h2>
         <p className="my-0 mx-auto text-center text-muted-foreground">{question.translation}</p>
         {feedback ? (
@@ -956,7 +958,7 @@ function ListenPrompt({
         </p>
       ) : speech?.state.status === "loading_voices" ? (
         <p className="small muted" role="status">
-          Checking device pronunciation…
+          <T>Checking device pronunciation…</T>
         </p>
       ) : (
         <PronunciationNotice />
@@ -974,6 +976,7 @@ function ChoiceGrid({
   state: QuizGameState;
   onAnswer: (choice: number) => void;
 }) {
+  const t = useT();
   const options = question.kind === "fill" ? question.options : question.choices;
   const zh = question.kind === "fill" || question.choiceLang === "zh";
   const feedback = state.phase === "feedback" ? state.feedback : null;
@@ -982,7 +985,7 @@ function ChoiceGrid({
       className={cn(quizChoicesClass, "quiz-choices")}
       data-lang={zh ? "zh" : "en"}
       role="group"
-      aria-label="Answers"
+      aria-label={t("Answers")}
     >
       {options.map((option, index) => {
         const split = state.hidden.includes(index);
@@ -1014,8 +1017,8 @@ function ChoiceGrid({
             >
               {option}
             </span>
-            {result === "correct" ? <Check className="ml-auto" aria-label="Correct answer" /> : null}
-            {result === "wrong" ? <X className="ml-auto" aria-label="Your answer" /> : null}
+            {result === "correct" ? <Check className="ml-auto" aria-label={t("Correct answer")} /> : null}
+            {result === "wrong" ? <X className="ml-auto" aria-label={t("Your answer")} /> : null}
           </Button>
         );
       })}
@@ -1037,7 +1040,7 @@ function FlashActions({
     return (
       <div className="grid gap-2.5">
         <Button className="w-full quiz-primary button-block" onClick={onFlip}>
-          Show answer
+          <T>Show answer</T>
         </Button>
       </div>
     );
@@ -1045,10 +1048,10 @@ function FlashActions({
     <div className="grid gap-2.5 [grid-template-columns:1fr_1fr]">
       <Button variant="secondary" className="quiz-rate" data-rate="missed" onClick={() => onRate(false)}>
         <X aria-hidden="true" />
-        Still learning
+        <T>Still learning</T>
       </Button>
       <Button variant="secondary" className="quiz-rate" data-rate="knew" onClick={() => onRate(true)}>
-        <Check aria-hidden="true" />I knew it
+        <Check aria-hidden="true" /><T>I knew it</T>
       </Button>
     </div>
   );
@@ -1126,7 +1129,7 @@ function WordLine({ word, link }: { word: QuizWord; link?: boolean }) {
             className="small"
             href={`/vocabulary?${new URLSearchParams({ q: word.hanzi, item: word.id })}`}
           >
-            Chapter {word.lessonNumber} word details
+            <T>Chapter</T> {word.lessonNumber} <T>word details</T>
           </Link>
         ) : null}
       </span>
@@ -1156,6 +1159,7 @@ function MatchBoard({
   onMatch: (word: QuizWord) => void;
   onCleared: (flawless: boolean) => void;
 }) {
+  const t = useT();
   const [picked, setPicked] = useState<{ side: "hanzi" | "meaning"; id: string } | null>(null);
   const [done, setDone] = useState<string[]>([]);
   const [wrong, setWrong] = useState<string[]>([]);
@@ -1215,16 +1219,16 @@ function MatchBoard({
         ) : (
           <span className="min-w-0 [overflow-wrap:anywhere] quiz-choice-text">{word.meaning}</span>
         )}
-        {matched ? <Check className="ml-auto" aria-label="Matched" /> : null}
+        {matched ? <Check className="ml-auto" aria-label={t("Matched")} /> : null}
       </Button>
     );
   }
   return (
     <div className="grid grid-cols-2 gap-2.5 quiz-match" data-phase={state.phase}>
-      <div className={quizTileColumnClass} role="group" aria-label="Words">
+      <div className={quizTileColumnClass} role="group" aria-label={t("Words")}>
         {question.hanzi.map((word) => tile("hanzi", word))}
       </div>
-      <div className={quizTileColumnClass} role="group" aria-label="Meanings">
+      <div className={quizTileColumnClass} role="group" aria-label={t("Meanings")}>
         {question.meanings.map((word) => tile("meaning", word))}
       </div>
     </div>
@@ -1242,6 +1246,7 @@ function ScrambleBoard({
   state: QuizGameState;
   onCheck: (correct: boolean) => void;
 }) {
+  const t = useT();
   const [placed, setPlaced] = useState<number[]>([]);
   const feedback = state.phase === "feedback" ? state.feedback : null;
   const needed = question.tiles.filter((tile) => !tile.decoy).length;
@@ -1254,7 +1259,7 @@ function ScrambleBoard({
   };
   return (
     <div className="grid gap-3 quiz-scramble" data-phase={state.phase}>
-      <div className={quizScrambleRowClass} role="group" aria-label="Your sentence">
+      <div className={quizScrambleRowClass} role="group" aria-label={t("Your sentence")}>
         {placed.map((tileIndex, position) => {
           const good = feedback ? question.answer.startsWith(placed.slice(0, position + 1).map((entry) => question.tiles[entry].text).join("")) : undefined;
           return (
@@ -1274,10 +1279,10 @@ function ScrambleBoard({
           );
         })}
         {placed.length === 0 ? (
-          <span className="small text-(color:--quiz-on-night-muted)">Tap the words below, in order.</span>
+          <span className="small text-(color:--quiz-on-night-muted)"><T>Tap the words below, in order.</T></span>
         ) : null}
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Word tiles">
+      <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label={t("Word tiles")}>
         {question.tiles.map((tile, index) => {
           if (placed.includes(index)) return null;
           const split = state.hidden.includes(index);
@@ -1303,10 +1308,10 @@ function ScrambleBoard({
       {feedback ? null : (
         <div className="grid gap-2.5 [grid-template-columns:1fr_2fr]">
           <Button variant="secondary" disabled={!placed.length} onClick={() => setPlaced([])}>
-            Clear
+            <T>Clear</T>
           </Button>
           <Button className="quiz-primary" disabled={placed.length < needed} onClick={() => onCheck(attempt === question.answer)}>
-            Check sentence
+            <T>Check sentence</T>
           </Button>
         </div>
       )}
