@@ -45,6 +45,10 @@ describe("pinyin search", () => {
   });
   it("searches the authored English aids for sentences the source leaves untranslated", async () => {
     expect(await ids("sentences", "Hello! (polite)", "english")).toContain("dc2-ec1-l01-t004");
+    // Found through the aid, but the aid is not presented as the source's own translation.
+    const [hit] = await repository.search("sentences", "Hello! (polite)", undefined, 5, "english", false);
+    expect((hit as { translation: unknown }).translation).toBeNull();
+    expect(await ids("sentences", "Halo", "english", "id")).toContain("dc2-ec1-l01-t004");
   });
 });
 
@@ -117,8 +121,8 @@ describe("Indonesian corpus", () => {
       }));
       return {
         banks,
-        vocabulary: (await repository.index("vocabulary", language, false)) as never,
-        sentences: (await repository.index("sentences", language, false)) as never,
+        vocabulary: (await repository.index("vocabulary", language)) as never,
+        sentences: (await repository.index("sentences", language)) as never,
       };
     };
     const [en, id] = [await load("en"), await load("id")];

@@ -5,6 +5,7 @@ import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/offline/ServiceWorkerRegistration";
 import { InstallAppProvider } from "@/components/offline/InstallApp";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
+import { LanguageRefresh } from "@/lib/i18n/LanguageRefresh";
 import { languageScript } from "@/lib/i18n";
 import { themeScript } from "@/lib/ui/theme";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <LanguageProvider>
+        <LanguageRefresh />
         <InstallAppProvider>
           <AppShell>
             <ServiceWorkerRegistration />

@@ -23,8 +23,8 @@ async function openLocalizedQuizSource(language: Language): Promise<QuizSource> 
   }));
   return {
     banks,
-    vocabulary: (await repository.index("vocabulary", language, false)) as unknown as QuizVocabulary[],
-    sentences: (await repository.index("sentences", language, false)) as unknown as QuizSentence[],
+    vocabulary: (await repository.index("vocabulary", language)) as unknown as QuizVocabulary[],
+    sentences: (await repository.index("sentences", language)) as unknown as QuizSentence[],
   };
 }
 
