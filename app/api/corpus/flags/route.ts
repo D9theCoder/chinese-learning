@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
 import { isStudyMarkId } from "@/lib/progress/ids";
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Supply valid source or character flag IDs." }, { status: 400, headers: privateHeaders });
     }
     const repository = await getRepository();
-    const data = await resolveFlags(repository, [...new Set<string>(ids)]);
+    const data = await resolveFlags(repository, [...new Set<string>(ids)], await requestLanguage(request));
     return NextResponse.json(await repository.envelope(data, {}), { headers: privateHeaders });
   } catch (error) {
     const response = apiError(error);

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ sectionId: string }> },
 ) {
   const { sectionId } = await context.params;
@@ -13,7 +14,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid section ID." }, { status: 400 });
   try {
     const repository = await getRepository();
-    const section = await repository.getSection(sectionId);
+    const section = await repository.getSection(sectionId, await requestLanguage(request));
     if (!section)
       return NextResponse.json(
         { error: "Section not found." },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { getQuizSource } from "@/lib/quiz/source.server";
 import { buildDeck, parseQuizConfig, quizHref } from "@/lib/quiz/deck";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
 async function readConfig(searchParams: Params) {
-  const lessons = await (await getRepository()).listLessons();
+  const lessons = await (await getRepository()).listLessons(await requestLanguage());
   const params = await searchParams;
   const config = parseQuizConfig(
     params,
@@ -39,7 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         </Button>
       </StudyEmpty>
     );
-  const deck = buildDeck(config, await getQuizSource());
+  const deck = buildDeck(config, await getQuizSource(await requestLanguage()));
   const chapters = all ? ("all" as const) : config.chapters;
   return (
     <QuizGame

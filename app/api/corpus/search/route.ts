@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
 import { parseSearchParams } from "@/lib/corpus/search-params";
@@ -24,6 +25,7 @@ export async function GET(request: Request) {
       params.limit,
       params.language,
       params.wholeWord,
+      await requestLanguage(request),
     );
     return NextResponse.json(
       await repository.envelope(results, {

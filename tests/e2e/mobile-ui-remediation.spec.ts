@@ -65,7 +65,7 @@ test("chapter jump and configured HSK shortcuts retain complete level access", a
   await expect(page).toHaveURL(/\/express\/topics$/);
   await expect(page.getByText("Upcoming", { exact: true })).toHaveCount(2);
   for (const published of [0, 2]) {
-    await page.route("**/api/corpus/express", async (route) => {
+    await page.route(/\/api\/corpus\/express(\?.*)?$/u, async (route) => {
       const response = await route.fetch();
       const value = await response.json();
       value.data.courses.forEach((course: { status: string }, i: number) => { course.status = i < published ? "published" : "upcoming"; });
@@ -77,7 +77,7 @@ test("chapter jump and configured HSK shortcuts retain complete level access", a
     await page.goto("/express");
     await page.getByRole("link", { name: /^Specialized HSK topics/ }).click();
     await expect(page).toHaveURL(/\/express\/topics$/);
-    await page.unroute("**/api/corpus/express");
+    await page.unroute(/\/api\/corpus\/express(\?.*)?$/u);
   }
 });
 

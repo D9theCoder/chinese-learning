@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requestLanguage } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getRepository } from "@/lib/corpus/repository.server";
@@ -12,7 +13,7 @@ import { T } from "@/components/ui/T";
 export const dynamic = "force-dynamic";
 const readAppendix = cache(async (appendixId: string) => {
   const repository = await getRepository();
-  const appendix = await repository.getAppendix(appendixId);
+  const appendix = await repository.getAppendix(appendixId, await requestLanguage());
   if (!appendix) notFound();
   return appendix;
 });

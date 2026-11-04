@@ -10,11 +10,11 @@ import { createRepository } from "@/lib/corpus/repository";
 import { findRecord } from "@/lib/corpus/content";
 import { computeCorpusRevision } from "@/lib/corpus/version.server";
 
-let service: ReturnType<typeof createExpressService>;
+let service: Awaited<ReturnType<typeof createExpressService>>;
 let fixture: string;
 beforeAll(async () => {
   const catalog = await loadCatalog(process.cwd(), process.cwd(), "generated/express-catalog.json");
-  service = createExpressService({ catalog, repository: (bookId) => createRepository(process.cwd(), catalog.corpus_revision, bookId) });
+  service = await createExpressService({ catalog, curation: async () => ({}), repository: (bookId) => createRepository(process.cwd(), catalog.corpus_revision, bookId) });
   fixture = await mkdtemp(join(tmpdir(), "express-source-"));
   for (const path of ["manifest.json", "schemas", "books", "generated"])
     await cp(path, join(fixture, path), { recursive: true });
@@ -27,7 +27,7 @@ describe("Express canonical browsing", () => {
     const catalog = await loadCatalog(process.cwd(), process.cwd(), "generated/express-catalog.json");
     const repository = vi.fn(() => createRepository(process.cwd(), catalog.corpus_revision));
     repository.mockRejectedValueOnce(new Error("book temporarily unavailable"));
-    const retrying = createExpressService({ catalog, repository });
+    const retrying = await createExpressService({ catalog, curation: async () => ({}), repository });
     const options = browse("book=dc2-ec1&lesson=1");
     await expect(retrying.words(options)).rejects.toThrow("temporarily unavailable");
     expect((await retrying.words(options)).entries.length).toBeGreaterThan(0);
@@ -121,7 +121,7 @@ describe("Express canonical browsing", () => {
     generate(second);
     const catalog = await loadCatalog(fixture, process.cwd(), second);
     expect(catalog.corpus_revision).toBe(await computeCorpusRevision(fixture));
-    const future = createExpressService({ catalog, repository: (bookId) => createRepository(fixture, catalog.corpus_revision, bookId) });
+    const future = await createExpressService({ catalog, curation: async () => ({}), repository: (bookId) => createRepository(fixture, catalog.corpus_revision, bookId) });
     const full = await future.words(browse("book=future-book&lesson=16&limit=100"));
     const page = await future.words(browse("book=future-book&lesson=16"));
     expect(full.available).toBeGreaterThan(50);

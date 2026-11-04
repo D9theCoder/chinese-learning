@@ -1,5 +1,6 @@
 "use client";
 import Dexie, { type EntityTable } from "dexie";
+import { readLanguage } from "@/lib/i18n";
 
 const FRESH_MS = 5 * 60 * 1000;
 const RETAIN_MS = 7 * 24 * 60 * 60 * 1000;
@@ -66,7 +67,9 @@ export async function cachedSource(url: string, options: { refresh?: boolean } =
       !/^\/api\/corpus\/(?:search|express(?:\/[^?#]*)?)$/u.test(parsed.pathname)) {
     throw new Error("Only Search and Express source responses can be cached");
   }
+  // Responses differ by language, so the language is part of the cache key.
   parsed.searchParams.sort();
+  if (!parsed.searchParams.has("lang")) parsed.searchParams.append("lang", readLanguage());
   const key = parsed.pathname + parsed.search;
   let cached: CachedSource | undefined;
   let diskGeneration = 0;

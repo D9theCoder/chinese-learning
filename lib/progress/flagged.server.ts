@@ -1,16 +1,17 @@
+import type { Language } from "@/lib/i18n";
 import type { createRepository } from "@/lib/corpus/repository";
 import { findRecord, object, text } from "@/lib/corpus/content";
 import type { FlaggedEntry } from "./flagged";
 
-export async function resolveFlags(repository: Awaited<ReturnType<typeof createRepository>>, ids: readonly string[]): Promise<FlaggedEntry[]> {
+export async function resolveFlags(repository: Awaited<ReturnType<typeof createRepository>>, ids: readonly string[], locale: Language = "en"): Promise<FlaggedEntry[]> {
   const numbers = [...new Set(ids.flatMap((id) => {
     const match = /^dc2-ec1-l(\d{2})-/u.exec(id);
     return match ? [Number(match[1])] : [];
   }))];
   const [lessons, words, grammar, sentences, characters] = await Promise.all([
-    Promise.all(numbers.map((number) => repository.getLesson(number))),
-    repository.index("vocabulary"), repository.index("grammar"), repository.index("sentences"),
-    ids.some((id) => id.startsWith("character:")) ? repository.listCharacters() : Promise.resolve([]),
+    Promise.all(numbers.map((number) => repository.getLesson(number, locale))),
+    repository.index("vocabulary", locale), repository.index("grammar", locale), repository.index("sentences", locale),
+    ids.some((id) => id.startsWith("character:")) ? repository.listCharacters(locale) : Promise.resolve([]),
   ]);
   const kinds = new Map<string, FlaggedEntry["kind"]>([
     ...words.map((entry) => [entry.id, "words"] as const),

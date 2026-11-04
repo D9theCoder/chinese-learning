@@ -1,4 +1,6 @@
 import "server-only";
+import type { Language } from "@/lib/i18n";
+import { compactPinyin, compactPinyinQuery } from "@/lib/corpus/pinyin";
 import { createHash } from "node:crypto";
 import { findRecord, object, records, text, normalizePinyin } from "@/lib/corpus/content";
 import { getLessonTranslations } from "@/lib/learning/translations";
@@ -24,15 +26,28 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
     category: params.get("category") ?? undefined, query, language, limit: Number(limit), after };
 }
 
-export function createExpressService(source: ExpressSource) {
-  const { catalog } = source;
+/** Curated titles, descriptions and rationales in another language; keys are
+ * `course/<id>/title`, `topic/<id>/<field or itemId>` and `grammar/<pointId>`. */
+function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
+  const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
+  return { ...catalog,
+    courses: catalog.courses.map((course) => ({ ...course,
+      title: pick(`course/${course.id}/title`, course.title), coverage: pick(`course/${course.id}/coverage`, course.coverage) })),
+    topics: catalog.topics.map((topic) => ({ ...topic,
+      title: pick(`topic/${topic.id}/title`, topic.title), description: pick(`topic/${topic.id}/description`, topic.description),
+      entries: topic.entries.map((entry) => ({ ...entry, rationale: pick(`topic/${topic.id}/${entry.itemId}`, entry.rationale) })) })),
+    grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
+}
+
+export async function createExpressService(source: ExpressSource, language: Language = "en") {
+  const catalog = localizeCatalog(source.catalog, await source.curation(language));
   const byId = new Map(catalog.records.map((locator) => [`${locator.bookId}:${locator.itemId}`, locator]));
   const lessons = new Map<string, ReturnType<Awaited<ReturnType<typeof source.repository>>["getLesson"]>>();
   async function lessonFor(locator: Locator) {
     const key = `${locator.bookId}:${locator.lessonId}`;
     let pending = lessons.get(key);
     if (!pending) {
-      pending = source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber)).catch((error: unknown) => {
+      pending = source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber, language)).catch((error: unknown) => {
         lessons.delete(key);
         throw error;
       });
@@ -48,7 +63,7 @@ export function createExpressService(source: ExpressSource) {
     if (section?.id !== locator.sectionId) throw new Error("Stale Express section locator");
     const record = findRecord(section.content, locator.itemId);
     if (!record) throw new Error("Stale Express item locator");
-    const allAids = getLessonTranslations(lesson.id);
+    const allAids = getLessonTranslations(lesson.id, language);
     const aids: Record<string, string> = {};
     function collect(value: unknown) {
       if (typeof value === "string" && Object.hasOwn(allAids, value)) aids[value] = allAids[value];
@@ -78,7 +93,7 @@ export function createExpressService(source: ExpressSource) {
     const books = await Promise.all(catalog.books.map(async (book) => {
       const repo = await source.repository(book.id);
       const chapters = await Promise.all(book.chapters.map(async (chapter) => {
-        const lesson = await repo.getLesson(chapter.lessonNumber);
+        const lesson = await repo.getLesson(chapter.lessonNumber, language);
         if (!lesson) throw new Error("Missing Express chapter");
         return { ...chapter, bookId: book.id, title: object(lesson.title) };
       }));
@@ -104,19 +119,25 @@ export function createExpressService(source: ExpressSource) {
     let entries = await Promise.all(locators.map(project));
     if (options.query) {
       const q = options.query.toLocaleLowerCase();
-      entries = entries.filter(({ record, english, aids }) => {
+      const compactQuery = compactPinyinQuery(options.query);
+      const derived = await Promise.all(entries.map(async ({ record, locator }) => {
+        const topic = text(record.topic_zh);
+        return topic ? (await source.repository(locator.bookId)).derivedPinyin(topic) : undefined;
+      }));
+      entries = entries.filter(({ record, english, aids }, position) => {
         const examples = records(record.examples);
         // Some grammar headings store printed pinyin in topic_en.
         const title = text(record.topic_en);
         const pinyinTitle = title && /[\u0300\u0301\u0304\u030c]/u.test(title.normalize("NFD"));
         const fields = {
           hanzi: [record.hanzi, record.topic_zh, record.explanation_zh, ...examples.map((example) => example.hanzi)],
-          pinyin: [record.pinyin, pinyinTitle ? title : undefined, ...examples.map((example) => example.pinyin)],
+          pinyin: [record.pinyin, derived[position], pinyinTitle ? title : undefined, ...examples.map((example) => example.pinyin)],
           english: [english.text, pinyinTitle ? undefined : title, ...examples.map((example) => text(example.translation) ?? aids[String(example.hanzi)])],
         };
         return Object.entries(fields).some(([key, values]) => (options.language === "all" || options.language === key) &&
           values.some((value) => typeof value === "string" && (value.toLocaleLowerCase().includes(q) ||
-            (key === "pinyin" && normalizePinyin(value).includes(normalizePinyin(q))))));
+            (key === "pinyin" && (normalizePinyin(value).includes(normalizePinyin(q)) ||
+              (compactQuery !== undefined && compactPinyin(value).includes(compactQuery)))))));
       });
     }
     const binding = createHash("sha256").update(JSON.stringify([scope, options.book, options.lesson, options.category, options.query, options.language, catalog.express_revision])).digest("hex");

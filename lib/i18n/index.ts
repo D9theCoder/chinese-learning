@@ -1,7 +1,7 @@
 /** Interface language. English strings in code are the message keys; a
  * locale catalog maps them to translations and missing keys fall back to the
  * English source. The choice is a per-device display convenience kept in
- * localStorage, like the theme. Textbook corpus content is never translated. */
+ * localStorage, like the theme. Textbook content is translated only through reviewed per-language overlays. */
 export type Language = "en" | "id";
 
 export const languages: { code: Language; label: string }[] = [
@@ -27,11 +27,27 @@ export function readLanguage(): Language {
   }
 }
 
+/** The server renders translated source content from this cookie, which mirrors
+ * the stored preference (it holds no learner data). */
+export function readLanguageCookie(): Language {
+  const match = new RegExp(`(?:^|; )${languageStorageKey}=([^;]*)`, "u").exec(document.cookie);
+  return isLanguage(match?.[1]) ? match[1] : "en";
+}
+
+export function writeLanguageCookie(language: Language) {
+  document.cookie = `${languageStorageKey}=${language}; path=/; max-age=31536000; samesite=lax`;
+}
+
 export function writeLanguage(language: Language) {
   try {
     localStorage.setItem(languageStorageKey, language);
   } catch {
     // Blocked storage: the choice still applies for this page view.
+  }
+  try {
+    writeLanguageCookie(language);
+  } catch {
+    // Cookies unavailable: translated source content falls back to English.
   }
 }
 

@@ -4,6 +4,7 @@
   "app_inputs": {
     "lib/express/curation/courses.json": "c86dcfaba2c3fc5ecded81c278194bdc6317790a0e277602887c1db5f48fdc44",
     "lib/express/curation/grammar.json": "0239de30fdb19c3fe74cf32ac3166d27e691e92bc2c6279a504686cdf9e08c03",
+    "lib/express/curation/id.json": "b028a2388ece38c5f9c7404554b80f0898da98725ad428690c9c5b06dd1670d8",
     "lib/express/curation/schema.json": "dc1495ad9acd265cfffb3a38a26398acb724626e1954d477a73f7e9cd6a65eee",
     "lib/express/curation/topics.json": "a5340b88e73eb7eebf13820a6e7ba1371248e72730ae1871b1d7a85c40a8f4cb",
     "lib/learning/translations/l01.ts": "7df64b58a14e3dda20bebb59dd0c001809d353db734bd0785a8caa1d6934cdae",
@@ -21,7 +22,7 @@
     "lib/learning/translations/l13.ts": "0caa8dd047734c13670d9673405221cd8a51f6ab5476f123ae6dc88a49f32201",
     "lib/learning/translations/l14.ts": "6bae15d62ec2b319ccc1c111ff7db6cd2865e3579debcd0872d20ae6d094e7d6",
     "lib/learning/translations/l15.ts": "4ce272cbfa15613e225941b1b4648421a94186184c7f96d368b36de40373e1a2",
-    "lib/learning/translations.ts": "cdb35640e9ccfb11bb8194930d29bae2b09af5b7489bab4412c58bf6f62b7766",
+    "lib/learning/translations.ts": "da1b10e6c5056e32e7dc51cf36ca12b9c8af036b91510b4896d227288218647d",
     "scripts/build_express_catalog.py": "e8cc1cb7d4f646debc36715f026582af343f87aa5ede1c9502c46e600741abe7"
   },
   "books": [
@@ -9684,5 +9685,5 @@
     "grammar": 54,
     "unclassified": 0
   },
-  "express_revision": "6f04c57f20de5a5f0692672962af97b02d218f47e5e5ef44d6dea639910f18f2"
+  "express_revision": "776cd70ae0a385391ec6dd2ebee571f036a5a7b2c42bc6eed757e5dd77c9ed89"
 }
