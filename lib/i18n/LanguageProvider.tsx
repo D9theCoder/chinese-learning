@@ -1,8 +1,8 @@
 "use client";
-import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import {
+  languageCookieSyncedEvent,
   languagePendingId,
   languageStorageKey,
   readLanguage,
@@ -47,7 +47,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     writeLanguage(next);
     listeners.forEach((listener) => listener());
   }, []);
-  const router = useContext(AppRouterContext);
   const syncedCookie = useRef<Language | null>(null);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
@@ -57,14 +56,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       syncedCookie.current = language;
       try {
         writeLanguageCookie(language);
-        router?.refresh();
+        // Passive effects (the refresh listener) subscribe after this layout effect.
+        setTimeout(() => window.dispatchEvent(new Event(languageCookieSyncedEvent)), 0);
       } catch {
         // Cookies unavailable: source content stays in English.
       }
     }
     // Reveal the page once hydration matches the stored language (see languageScript).
     if (language === readLanguage()) document.getElementById(languagePendingId)?.remove();
-  }, [language, router]);
+  }, [language]);
   const value = useMemo<Context>(
     () => ({
       language,

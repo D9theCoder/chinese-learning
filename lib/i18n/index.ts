@@ -29,6 +29,8 @@ export function readLanguage(): Language {
 
 /** The server renders translated source content from this cookie, which mirrors
  * the stored preference (it holds no learner data). */
+export const languageCookieSyncedEvent = "language-cookie-synced";
+
 export function readLanguageCookie(): Language {
   const match = new RegExp(`(?:^|; )${languageStorageKey}=([^;]*)`, "u").exec(document.cookie);
   return isLanguage(match?.[1]) ? match[1] : "en";

@@ -7,7 +7,7 @@ import type { LessonCorpus, Section } from "./lesson.generated";
 import type { AppendixRecord } from "./appendix.generated";
 import type { Language } from "@/lib/i18n";
 import { getLessonTranslations } from "@/lib/learning/translations";
-import { applyOverlay, overlayDictionary, type Overlay } from "./localize";
+import { applyOverlay, type Overlay } from "./localize";
 import { createValidator } from "./schema-validation";
 import {
   characters,
@@ -427,8 +427,6 @@ export async function createRepository(
   const rawIndexes = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
   const indexCache = new Map<string, Promise<readonly IndexEntry[]>>();
   const preparedIndexes = new Map<string, Promise<PreparedEntry[]>>();
-  const lessonTexts = new Map<string, Promise<LessonText>>();
-  type LessonText = { dictionary: Map<string, string>; aids: Readonly<Record<string, string>> };
   function rawIndex(kind: IndexKind): Promise<readonly IndexEntry[]> {
     return memoize(rawIndexes, kind, async () =>
       freezeSource(
@@ -441,66 +439,35 @@ export async function createRepository(
       ),
     );
   }
-  /** English→translation pairs and learning aids for one lesson and language. */
-  function lessonText(lessonNumber: number, locale: Language): Promise<LessonText> {
-    return memoize(lessonTexts, `${locale}:${lessonNumber}`, async () => {
-      const reference = book.lessons.find((lesson) => lesson.lesson_number === lessonNumber);
-      const source = await getSourceLesson(lessonNumber);
-      return {
-        dictionary:
-          reference && source
-            ? overlayDictionary(source, await overlayFor(reference.file, locale))
-            : new Map(),
-        aids: getLessonTranslations(`${book.id}-l${String(lessonNumber).padStart(2, "0")}`, locale),
-      };
-    });
-  }
-  /** Index entries in the requested language. Missing sentence English is filled
-   * from the authored learning aids so it is searchable too. */
-  async function localizeEntry(
-    kind: IndexKind,
-    entry: IndexEntry,
-    locale: Language,
-    fillAids: boolean,
-  ): Promise<IndexEntry> {
-    const { dictionary, aids } = await lessonText(entry.lesson_number, locale);
-    const tr = (value: unknown) => {
-      const english = text(value);
-      return english === undefined ? value : (dictionary.get(english) ?? english);
-    };
-    if (kind === "vocabulary") {
-      const definitions = object(entry.definitions);
-      return { ...entry, definitions: { ...definitions, en: tr(definitions.en) } };
-    }
-    if (kind === "grammar")
+  /** Index entries in the requested language, taking each English field from the
+   * same record of the translated lesson, so identical English in two places
+   * keeps its own translation. */
+  async function localizeEntry(kind: IndexKind, entry: IndexEntry, locale: Language): Promise<IndexEntry> {
+    const record = findRecord(await getLesson(entry.lesson_number, locale), entry.id);
+    if (!record) return entry;
+    const pick = (value: unknown, fallback: unknown) => text(value) ?? fallback;
+    if (kind === "vocabulary")
+      return { ...entry, definitions: { ...object(entry.definitions), en: pick(object(record.definitions).en, object(entry.definitions).en) } };
+    if (kind === "grammar") {
+      const translated = records(record.examples);
       return {
         ...entry,
-        topic_en: tr(entry.topic_en),
-        explanation_en: tr(entry.explanation_en),
-        examples: records(entry.examples).map((example) => ({
+        topic_en: pick(record.topic_en, entry.topic_en),
+        explanation_en: pick(record.explanation_en, entry.explanation_en),
+        examples: records(entry.examples).map((example, position) => ({
           ...example,
-          translation: tr(example.translation),
+          translation: pick(translated[position]?.translation, example.translation),
         })),
       };
-    const hanzi = text(entry.hanzi);
-    const aid = hanzi && fillAids
-      ? (aids[hanzi] ?? aids[`${hanzi} ${text(entry.pinyin) ?? ""}`.trim()])
-      : undefined;
-    return { ...entry, translation: text(entry.translation) ? tr(entry.translation) : (aid ?? entry.translation) };
+    }
+    return text(entry.translation)
+      ? { ...entry, translation: pick(record.translation, pick(record.english, entry.translation)) }
+      : entry;
   }
-  /** `fillAids: false` keeps only the source's own English, as quizzes require. */
-  function index(
-    kind: IndexKind,
-    locale: Language = "en",
-    fillAids = true,
-  ): Promise<readonly IndexEntry[]> {
-    if (locale === "en" && (kind !== "sentences" || !fillAids)) return rawIndex(kind);
-    return memoize(indexCache, `${locale}:${kind}:${fillAids}`, async () =>
-      freezeSource(
-        await Promise.all(
-          (await rawIndex(kind)).map((entry) => localizeEntry(kind, entry, locale, fillAids)),
-        ),
-      ),
+  function index(kind: IndexKind, locale: Language = "en"): Promise<readonly IndexEntry[]> {
+    if (locale === "en") return rawIndex(kind);
+    return memoize(indexCache, `${locale}:${kind}`, async () =>
+      freezeSource(await Promise.all((await rawIndex(kind)).map((entry) => localizeEntry(kind, entry, locale)))),
     );
   }
   let lexicon: Promise<PinyinLexicon> | undefined;
@@ -522,14 +489,26 @@ export async function createRepository(
       const topic_pinyin = topic ? derivePinyin(topic, await pinyinLexicon()) : undefined;
       if (topic_pinyin) extras.topic_pinyin = topic_pinyin;
     }
-    if (locale !== "en") {
-      const alt = kind === "vocabulary"
-        ? [object(original.definitions).en]
-        : kind === "grammar"
-          ? [original.topic_en, original.explanation_en, ...records(original.examples).map((e) => e.translation)]
-          : [original.translation];
-      extras.alt_en = alt.filter((value) => typeof value === "string");
+    const alt: unknown[] = [];
+    if (locale !== "en")
+      alt.push(
+        ...(kind === "vocabulary"
+          ? [object(original.definitions).en]
+          : kind === "grammar"
+            ? [original.topic_en, original.explanation_en, ...records(original.examples).map((e) => e.translation)]
+            : [original.translation]),
+      );
+    if (kind === "sentences") {
+      // Most printed sentences carry no English; the authored learning aids make them
+      // searchable without presenting app-authored text as the source's translation.
+      const hanzi = text(entry.hanzi);
+      const lessonId = `${book.id}-l${String(entry.lesson_number).padStart(2, "0")}`;
+      for (const language of locale === "en" ? (["en"] as const) : (["en", locale] as const)) {
+        const aids = getLessonTranslations(lessonId, language);
+        if (hanzi) alt.push(aids[hanzi] ?? aids[`${hanzi} ${text(entry.pinyin) ?? ""}`.trim()]);
+      }
     }
+    extras.alt_en = alt.filter((value) => typeof value === "string");
     return extras;
   }
   function searchIndex(kind: IndexKind, locale: Language = "en") {
