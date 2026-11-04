@@ -1,5 +1,6 @@
 import { object, text, strings, type SourceObject } from "@/lib/corpus/content";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 export function SourceDetails({
   source,
   verification,
@@ -13,6 +14,7 @@ export function SourceDetails({
   content?: SourceObject;
   id?: string;
 }) {
+  const t = useT();
   const issues = strings(verification?.issues);
   return (
     <details className="source-details">
@@ -26,7 +28,7 @@ export function SourceDetails({
         ) : null}
         <dt><T>PDF page</T></dt>
         <dd>
-          {String(source.pdf_page ?? source.pdf_page_start ?? "Not supplied")}
+          {String(source.pdf_page ?? source.pdf_page_start ?? t("Not supplied"))}
           {source.pdf_page_end && source.pdf_page_end !== source.pdf_page_start
             ? ` to ${source.pdf_page_end}`
             : ""}
@@ -34,7 +36,7 @@ export function SourceDetails({
         <dt><T>Printed page</T></dt>
         <dd>
           {String(
-            source.printed_page ?? source.printed_page_start ?? "Not supplied",
+            source.printed_page ?? source.printed_page_start ?? t("Not supplied"),
           )}
           {source.printed_page_end &&
           source.printed_page_end !== source.printed_page_start
@@ -52,10 +54,10 @@ export function SourceDetails({
             <dt><T>Recorded status</T></dt>
             <dd>
               {text(verification.status)?.replaceAll("_", " ") ??
-                "Not supplied"}
+                t("Not supplied")}
             </dd>
             <dt><T>Origin</T></dt>
-            <dd>{text(verification.source_origin) ?? "Not supplied"}</dd>
+            <dd>{text(verification.source_origin) ?? t("Not supplied")}</dd>
           </>
         ) : null}
       </dl>

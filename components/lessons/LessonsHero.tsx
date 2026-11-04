@@ -49,11 +49,10 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
             aria-label={t("Saved progress")}
           >
             <li>
-              <strong className={statClass}>{started.length}</strong> of {lessons.length} <T>lessons started</T>
+              <T strong={statClass} params={{ started: started.length, total: lessons.length }}>{"**{started}** of {total} lessons started"}</T>
             </li>
             <li>
-              <strong className={statClass}>{sections}</strong> {sections === 1 ? "section" : "sections"}{" "}
-              <T>studied</T>
+              <T strong={statClass} params={{ count: sections }}>{sections === 1 ? "**{count}** section studied" : "**{count}** sections studied"}</T>
             </li>
           </ul>
         ) : null}

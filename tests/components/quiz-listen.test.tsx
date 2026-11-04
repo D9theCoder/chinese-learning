@@ -39,7 +39,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 async function start() {
   const engine = speech();
-  render(<QuizGame config={config} deck={deck} href="/quiz/play?test" chapters={[1]} chapterLabel="Chapter 1" />);
+  render(<QuizGame config={config} deck={deck} href="/quiz/play?test" chapters={[1]} all={false} />);
   const play = await screen.findByRole("button", { name: "Play the word" });
   return { engine, play };
 }

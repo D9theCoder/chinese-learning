@@ -285,7 +285,7 @@ export function CharacterPicker({
             className={cn(studyState(), "character-picker-trigger study-state")}
             data-state={progress[selected?.character ?? ""] ?? "neutral"}
           >
-            <span lang="zh-Hans">{selected?.character ?? "Choose a character"}</span>
+            <span lang="zh-Hans">{selected?.character ?? t("Choose a character")}</span>
             <ChevronDown size={18} aria-hidden="true" />
           </Button>
         </PopoverTrigger>
@@ -403,7 +403,7 @@ export function CharacterPicker({
                 "Reading saved flags…"
               ) : (
                 <>
-                  {filtered.length} {filtered.length === 1 ? "character" : "characters"} <T>· All lessons</T>
+                  <T params={{ count: filtered.length }}>{filtered.length === 1 ? "{count} character · All lessons" : "{count} characters · All lessons"}</T>
                 </>
               )}
             </p>
@@ -426,8 +426,8 @@ export function CharacterPicker({
             <StudyEmpty className="my-3.5 mx-0" role="status">
               <p>
                 {flaggedOnly
-                  ? "No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter."
-                  : "No matching characters. Try another term or turn off the lesson filter."}
+                  ? t("No flagged characters match. Turn off Flagged only, change your search, or clear the lesson filter.")
+                  : t("No matching characters. Try another term or turn off the lesson filter.")}
               </p>
             </StudyEmpty>
           ) : null}

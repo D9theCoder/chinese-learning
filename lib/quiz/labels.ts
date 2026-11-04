@@ -1,3 +1,4 @@
+import { translate, type Params } from "@/lib/i18n";
 import type { BankKind, QuizDifficulty, QuizMode } from "./types";
 
 export const modeLabels: Record<QuizMode, string> = {
@@ -51,9 +52,16 @@ export function newSeed() {
   return [...values].map((value) => value.toString(36).padStart(7, "0")).join("").slice(0, 12);
 }
 
-export function chapterLabel(chapters: readonly number[], all: boolean) {
-  if (all) return "All chapters";
-  if (chapters.length === 1) return `Chapter ${chapters[0]}`;
+/** English by default; pass the active `t` to localize. */
+export function chapterLabel(
+  chapters: readonly number[],
+  all: boolean,
+  t: (key: string, params?: Params) => string = (key, params) => translate(undefined, key, params),
+) {
+  if (all) return t("All chapters");
+  if (chapters.length === 1) return t("Chapter {number}", { number: chapters[0] });
   const contiguous = chapters.every((chapter, index) => index === 0 || chapter === chapters[index - 1] + 1);
-  return contiguous ? `Chapters ${chapters[0]}–${chapters.at(-1)}` : `${chapters.length} chapters`;
+  return contiguous
+    ? t("Chapters {from}–{to}", { from: chapters[0], to: chapters.at(-1) ?? chapters[0] })
+    : t("{count} chapters", { count: chapters.length });
 }

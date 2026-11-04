@@ -54,11 +54,11 @@ export default function FlaggedMaterial() {
         if (!abort.signal.aborted)
           setResource({
             key,
-            error: "Your flags are saved, but their source material needs a connection. Reconnect and retry.",
+            error: t("Your flags are saved, but their source material needs a connection. Reconnect and retry."),
           });
       });
     return () => abort.abort();
-  }, [key, retry]);
+  }, [key, retry, t]);
   const current = resource?.key === key ? resource : null;
   async function unflag(id: string) {
     setBusy(id);
@@ -86,7 +86,7 @@ export default function FlaggedMaterial() {
       {actionError ? <StudyAlert variant="error">{actionError}</StudyAlert> : null}
       {marks === null || current?.error ? (
         <StudyAlert variant="error">
-          <p>{current?.error ?? "Your saved flags could not be read. Check browser storage and retry."}</p>
+          <p>{current?.error ?? t("Your saved flags could not be read. Check browser storage and retry.")}</p>
           <Button
             variant="secondary"
             onClick={() => {
@@ -116,7 +116,7 @@ export default function FlaggedMaterial() {
       ) : (
         <>
           <p className="small muted" role="status">
-            {marks.length} <T>saved flags</T>
+            <T params={{ count: marks.length }}>{"{count} saved flags"}</T>
           </p>
           {flagGroups.map((group) => {
             const entries = current?.entries?.filter((entry) => entry.kind === group.kind) ?? [];
@@ -143,15 +143,15 @@ export default function FlaggedMaterial() {
                           {entry.lessonNumber
                             ? `Lesson ${entry.lessonNumber}`
                             : entry.kind === "unavailable"
-                              ? "The source item is unavailable. Your flag is retained."
-                              : "Character practice"}
+                              ? t("The source item is unavailable. Your flag is retained.")
+                              : t("Character practice")}
                         </p>
                         {entry.href ? (
                           <Button asChild variant="link">
                             <Link prefetch={false} href={entry.href}>
                               {entry.kind === "characters"
-                                ? "Open writing practice"
-                                : "Open original context"}
+                                ? t("Open writing practice")
+                                : t("Open original context")}
                             </Link>
                           </Button>
                         ) : null}
@@ -163,7 +163,7 @@ export default function FlaggedMaterial() {
                         aria-label={`Remove flag: ${entry.title}`}
                       >
                         <Bookmark size={18} fill="currentColor" aria-hidden="true" />
-                        {busy === entry.id ? "Removing…" : "Remove flag"}
+                        {busy === entry.id ? "Removing…" : t("Remove flag")}
                       </Button>
                     </div>
                   ))}

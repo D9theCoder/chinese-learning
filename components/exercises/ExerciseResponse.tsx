@@ -51,8 +51,8 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
       setFailed(false);
       setMessage(
         completed
-          ? "Response saved. This exercise is ungraded."
-          : "Draft saved on this device.",
+          ? t("Response saved. This exercise is ungraded.")
+          : t("Draft saved on this device."),
       );
     } catch {
       setFailed(true);

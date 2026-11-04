@@ -90,7 +90,7 @@ function SpeakingForm({
   });
   const [recognition, setRecognition] = useState<RecognitionState>({
     status: "checking",
-    message: "Checking on-device Mandarin speech recognition…",
+    message: t("Checking on-device Mandarin speech recognition…"),
     transcript: "",
     canInstall: false,
     canCheck: false,
@@ -233,7 +233,7 @@ function SpeakingForm({
               onClick={() => void recorderRef.current?.start()}
             >
               <Mic aria-hidden="true" />
-              {recorder.status === "requesting" ? "Requesting access…" : "Record yourself"}
+              {recorder.status === "requesting" ? t("Requesting access…") : t("Record yourself")}
             </Button>
           )}
         </div>
@@ -288,10 +288,10 @@ function SpeakingForm({
               onClick={() => void recognitionRef.current?.check()}
             >
               {recognition.status === "idle"
-                ? "Check on-device recognition"
+                ? t("Check on-device recognition")
                 : recognition.status === "error" || recognition.status === "unsupported"
-                  ? "Recheck support"
-                  : "Check again"}
+                  ? t("Recheck support")
+                  : t("Check again")}
             </Button>
           ) : null}
           {recognition.status === "recording" ? (
@@ -348,7 +348,7 @@ function SpeakingForm({
       ) : null}
 
       <Field
-        label={scored ? "What you said" : "Transcript or notes (optional)"}
+        label={scored ? t("What you said") : t("Transcript or notes (optional)")}
         htmlFor={transcriptId}
         helpId={`${transcriptId}-help`}
         help="Edit the transcript before comparing; recognition can mishear. A content match estimate measures words, never tones or pronunciation."
@@ -390,7 +390,7 @@ function SpeakingForm({
               <T>Content match</T> {score.score} / 100
             </p>
             <p className="small">
-              {score.earnedPoints} of {score.maxPoints} <T>content points. This compares words only; it is not a pronunciation or tone score.</T>
+              <T params={{ earned: score.earnedPoints, max: score.maxPoints }}>{"{earned} of {max} content points. This compares words only; it is not a pronunciation or tone score."}</T>
             </p>
           </Alert>
           {definition.items.map((item) => {
@@ -417,8 +417,8 @@ function SpeakingForm({
         label={t("Self-rating")}
         help={
           scored
-            ? "Use this when on-device recognition is unavailable or when you only want your own judgement."
-            : "Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
+            ? t("Use this when on-device recognition is unavailable or when you only want your own judgement.")
+            : t("Self-rating is your own judgement. It does not enroll review cards or mark the section studied.")
         }
         value={rating}
         onChange={changeRating}

@@ -409,7 +409,7 @@ function LessonReaderContent({
                 className={`${studyState()} study-state${flagged ? " study-flagged" : ""}`}
                 data-state={flagged ? "practiced" : "perfect"}
               >
-                {flagged && studied ? "Flagged · studied" : flagged ? "Flagged" : "Studied"}
+                {flagged && studied ? t("Flagged · studied") : flagged ? t("Flagged") : t("Studied")}
               </Badge>
             ) : null}
           </div>
@@ -435,7 +435,7 @@ function LessonReaderContent({
         />
         {mode === "learning" && learningEntry?.optionalExercises?.length ? (
           <details className="my-6 mx-0 optional-practice">
-            <summary><T params={{ count: learningEntry.optionalExercises.length }}>{"Optional exercises ({count})"}</T></summary>
+            <summary><T params={{ count: learningEntry.optionalExercises.length }}>{t("Optional exercises ({count})")}</T></summary>
             <SectionRenderer
               section={{
                 ...section,
@@ -459,7 +459,7 @@ function LessonReaderContent({
                 aria-pressed={studied}
                 onClick={() => void saveSection(section.id, true)}
               >
-                {studied ? "Studied · undo" : "Mark studied"}
+                {studied ? t("Studied · undo") : t("Mark studied")}
               </Button>
             ) : null}
             <Button
@@ -471,7 +471,7 @@ function LessonReaderContent({
               onClick={() => void toggleFlag(section.id)}
             >
               <Bookmark aria-hidden="true" />
-              {flagged ? "Remove flag" : "Flag for later"}
+              {flagged ? t("Remove flag") : t("Flag for later")}
             </Button>
           </div>
           <SourceDetails
@@ -584,7 +584,7 @@ function LessonReaderContent({
           <PronunciationNotice />
           {mode === "learning" && plan.core.length ? (
             <p className="small muted" aria-live="polite">
-              {completedCore} of {plan.core.length} <T>core sections studied</T>
+              <T params={{ done: completedCore, total: plan.core.length }}>{"{done} of {total} core sections studied"}</T>
             </p>
           ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
@@ -604,7 +604,7 @@ function LessonReaderContent({
           ) : null}
           {absentProgress ? (
             <Alert variant="warning" role="status">
-              <T>Saved progress refers to</T> {absentProgress} <T>sections absent from this source revision. Those records are retained.</T>
+              <T params={{ count: absentProgress }}>{t("Saved progress refers to {count} sections absent from this source revision. Those records are retained.")}</T>
             </Alert>
           ) : null}
           {mode === "source" ? (
@@ -623,7 +623,7 @@ function LessonReaderContent({
               {plan.unavailable.length > 0 || plan.excludedItems > 0 ? (
                 <details className={cn(learningAvailabilityClass, "learning-availability")}>
                   <summary>
-                    <T params={{ unavailable: plan.unavailable.length, items: plan.excludedItems }}>{"Source material outside Learning ({unavailable} unavailable, {items} items outside core study)"}</T>
+                    <T params={{ unavailable: plan.unavailable.length, items: plan.excludedItems }}>{t("Source material outside Learning ({unavailable} unavailable, {items} items outside core study)")}</T>
                   </summary>
                   <p>
                     <T>Optional/reference items and activities requiring unsupplied source materials stay outside core completion. Original source preserves the complete textbook record.</T>
@@ -656,7 +656,7 @@ function LessonReaderContent({
                     setOptionalOpen(event.currentTarget.open);
                   }}
                 >
-                  <summary><T params={{ count: plan.optional.length }}>{"Optional practice and reference ({count})"}</T></summary>
+                  <summary><T params={{ count: plan.optional.length }}>{t("Optional practice and reference ({count})")}</T></summary>
                   {plan.optional.map((item) =>
                     renderSection(item.section, learningSectionById.get(item.section.id)),
                   )}

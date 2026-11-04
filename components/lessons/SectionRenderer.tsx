@@ -13,6 +13,7 @@ import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/P
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/lessons/LearningTranslation";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-[6px] bg-accent font-[650] leading-[1.7]";
@@ -44,6 +45,7 @@ export function PhoneticsSection({ section, translations, learning }: Props) {
   );
 }
 export function VocabularySection({ section, revision, referenceEntries, learning, returnTo }: Props) {
+  const t = useT();
   return (
     <>
       <VocabularyList
@@ -55,7 +57,7 @@ export function VocabularySection({ section, revision, referenceEntries, learnin
       />
       {learning && referenceEntries?.length ? (
         <details className="my-6 mx-0 optional-practice source-reference">
-          <summary><T params={{ count: referenceEntries.length }}>{"Names in the source ({count})"}</T></summary>
+          <summary><T params={{ count: referenceEntries.length }}>{t("Names in the source ({count})")}</T></summary>
           <VocabularyList
             pronunciation
             layout="columns"
@@ -145,13 +147,14 @@ export function GrammarSection({ section, translations, learning }: Props) {
   );
 }
 export function ExerciseSection({ section, translations, learning, revision }: Props) {
+  const t = useT();
   return (
     <>
       {records(section.content.exercises).map((exercise, index) => {
         const definition = readExercise(exercise);
         return (
           <div className="source-group" key={text(exercise.id) ?? index}>
-            <h3>{exercise.number !== undefined ? `Exercise ${exercise.number}` : "Source exercise"}</h3>
+            <h3>{exercise.number !== undefined ? `Exercise ${exercise.number}` : t("Source exercise")}</h3>
             <SourceContent
               context={section.title?.en ?? section.title?.zh ?? section.id}
               pronunciation

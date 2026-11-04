@@ -7,6 +7,7 @@ import { phoneticSample } from "@/lib/phonetics/samples";
 import { cn } from "@/lib/utils";
 import { LearningTranslation } from "@/components/lessons/LearningTranslation";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 const tableScrollClass = "max-w-full overflow-x-auto [overscroll-behavior-x:contain] my-4.5 mx-0";
 
@@ -89,6 +90,7 @@ export function SourceContent({
   /** Human-readable section and entry context for scrollable source tables. */
   context?: string;
 }): ReactNode {
+  const t = useT();
   if (value === null || value === undefined) return <span className="small muted"><T>Not supplied</T></span>;
   if (typeof value === "string") {
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
@@ -172,16 +174,16 @@ export function SourceContent({
         <div
           className={cn(tableScrollClass, "table-scroll")}
           role="region"
-          aria-label={[context, field ? label(field) : "Source table"].filter(Boolean).join(" · ")}
+          aria-label={[context, field ? t(label(field)) : t("Source table")].filter(Boolean).join(" · ")}
           tabIndex={0}
         >
           <table className="source-table">
-            <caption>{field ? label(field) : "Source table"}</caption>
+            <caption>{field ? t(label(field)) : t("Source table")}</caption>
             <thead>
               <tr>
                 {keys.map((key) => (
                   <th key={key} scope="col">
-                    {label(key)}
+                    {t(label(key))}
                   </th>
                 ))}
               </tr>
@@ -217,7 +219,7 @@ export function SourceContent({
         {value.map((item, index) => (
           <div className="source-group" key={text(object(item).id) ?? index}>
             <SourceContent
-              context={[context, `${field ? label(field) : "Entry"} ${index + 1}`]
+              context={[context, `${field ? t(label(field)) : t("Entry")} ${index + 1}`]
                 .filter(Boolean)
                 .join(" · ")}
               presentation={presentation}
@@ -279,7 +281,7 @@ export function SourceContent({
           >
             {typeof entry === "object" ? (
               <>
-                <h3>{label(key)}</h3>
+                <h3>{t(label(key))}</h3>
                 <SourceContent
                   context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
@@ -293,7 +295,7 @@ export function SourceContent({
               </>
             ) : (
               <>
-                <span className="source-label">{label(key)}</span>
+                <span className="source-label">{t(label(key))}</span>
                 <SourceContent
                   context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
@@ -321,7 +323,7 @@ export function SourceContent({
         >
           {typeof entry === "object" ? (
             <>
-              <h3>{label(key)}</h3>
+              <h3>{t(label(key))}</h3>
               <SourceContent
                 context={context}
                 presentation={presentation}
@@ -335,7 +337,7 @@ export function SourceContent({
             </>
           ) : (
             <>
-              <span className="source-label">{label(key)}</span>
+              <span className="source-label">{t(label(key))}</span>
               <SourceContent
                 context={context}
                 presentation={presentation}

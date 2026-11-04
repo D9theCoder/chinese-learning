@@ -138,7 +138,7 @@ export default function StrokePractice({
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind
-                  ? "Write from the source-word cue, or reveal the character when needed."
+                  ? t("Write from the source-word cue, or reveal the character when needed.")
                   : `${loaded.data.strokes.length} strokes.`,
               );
             }
@@ -162,7 +162,7 @@ export default function StrokePractice({
           setReady(false);
           setLoadFailed(true);
           setFeedback(
-            !blind && error instanceof Error ? error.message : "Stroke data could not be loaded.",
+            !blind && error instanceof Error ? error.message : t("Stroke data could not be loaded."),
             true,
             "error",
           );
@@ -181,7 +181,7 @@ export default function StrokePractice({
       writer.current = null;
       geometry.current = null;
     };
-  }, [character, retry, blind]);
+  }, [character, retry, blind, t]);
   async function enroll() {
     if (!sourceItemId || !revision) return;
     try {
@@ -189,8 +189,8 @@ export default function StrokePractice({
       const added = await enrollWriting(character, sourceItemId, revision);
       setFeedback(
         added
-          ? "Added to your separate writing review."
-          : "This character is already enrolled in writing review.",
+          ? t("Added to your separate writing review.")
+          : t("This character is already enrolled in writing review."),
         false,
         "saved",
       );
@@ -295,14 +295,14 @@ export default function StrokePractice({
   return (
     <>
       <Button className="w-full button-block" disabled={!ready} onClick={practice}>
-        {started ? "Restart practice" : "Practice writing"}
+        {started ? t("Restart practice") : t("Practice writing")}
       </Button>
       <div
         ref={frame}
         className={cn(writingCanvasClass, "writing-canvas")}
         role="group"
         aria-label={
-          blind && !answerVisible ? "Writing surface for recall" : `Writing surface for ${character}`
+          blind && !answerVisible ? t("Writing surface for recall") : `Writing surface for ${character}`
         }
         aria-describedby="writing-feedback"
       >
@@ -321,7 +321,7 @@ export default function StrokePractice({
           {cleanRun >= 3 ? (
             <span className={cn(strokeStreakClass, "stroke-streak")} key={cleanRun}>
               <Flame />
-              {cleanRun} <T>clean</T>
+              <T params={{ count: cleanRun }}>{"{count} clean"}</T>
             </span>
           ) : null}
         </div>

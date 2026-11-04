@@ -86,8 +86,8 @@ export function InstallAppProvider({ children }: { children: ReactNode }) {
       const choice = await request.userChoice;
       setMessage(
         choice.outcome === "accepted"
-          ? "Installation requested. Follow your browser’s instructions to finish."
-          : "Installation cancelled. You can still install later from your browser menu.",
+          ? t("Installation requested. Follow your browser’s instructions to finish.")
+          : t("Installation cancelled. You can still install later from your browser menu."),
       );
     } catch {
       setFailed(true);

@@ -30,7 +30,7 @@ beforeEach(async () => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 function play(mode: QuizConfig["mode"], deck: QuizDeck) {
-  render(<QuizGame config={config(mode)} deck={deck} href={`/quiz/play?${mode}`} chapters={[1]} chapterLabel="Chapter 1" />);
+  render(<QuizGame config={config(mode)} deck={deck} href={`/quiz/play?${mode}`} chapters={[1]} all={false} />);
 }
 const link = (hanzi: string, meaning: string) => {
   fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${hanzi}`, "u") }));

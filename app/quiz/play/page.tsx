@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
       deck={deck}
       chapters={chapters}
       href={quizHref({ ...config, chapters })}
-      chapterLabel={chapterLabel(config.chapters, all)}
+      all={all}
     />
   );
 }

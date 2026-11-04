@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
 import { cn } from "@/lib/utils";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
 
 type Forecast = { start: number; count: number }[];
 
@@ -32,20 +33,21 @@ export function ReviewHero({
   onStart: () => void;
   busy: boolean;
 }) {
+  const t = useT();
   const peak = Math.max(1, ...forecast.map((entry) => entry.count));
   const minutes = Math.max(1, Math.round((Math.min(due, 10) * 9) / 60));
   const status =
     state === "loading"
-      ? "Checking your cards…"
+      ? t("Checking your cards…")
       : state === "failed"
-        ? "Your review cards could not be read on this device."
+        ? t("Your review cards could not be read on this device.")
         : state === "empty"
-          ? "Nothing to review yet. Add a chapter’s words below and they are ready at once."
+          ? t("Nothing to review yet. Add a chapter’s words below and they are ready at once.")
           : state === "due"
             ? `${due} ${due === 1 ? "card is" : "cards are"} ready. A round of ${Math.min(due, 10)} takes about ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`
             : nextDueAt
               ? `All caught up. The next card returns ${dateTime.format(new Date(nextDueAt))}.`
-              : "All caught up.";
+              : t("All caught up.");
   return (
     <NightPanel className="mb-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-end">
       <div className="grid gap-4">
@@ -75,7 +77,7 @@ export function ReviewHero({
             className="m-0 grid h-[88px] list-none grid-cols-7 items-end gap-1.5 p-0 md:h-[112px]"
           >
             {forecast.map((entry, index) => {
-              const label = index === 0 ? "Today" : weekday.format(new Date(entry.start));
+              const label = index === 0 ? t("Today") : weekday.format(new Date(entry.start));
               return (
                 <li key={entry.start} className="grid h-full grid-rows-[auto_1fr_auto] items-end gap-1 text-center">
                   <span className="sr-only">

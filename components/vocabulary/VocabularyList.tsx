@@ -178,7 +178,7 @@ function VocabularyRows({
         },
         itemRevision,
       );
-      notify(added ? "Added to your vocabulary review." : "This entry is already in your review.");
+      notify(added ? t("Added to your vocabulary review.") : t("This entry is already in your review."));
     } catch {
       notify("This device could not save the review card. Check browser storage and retry.", true);
     }
@@ -231,7 +231,7 @@ function VocabularyRows({
                 aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
               >
                 <span lang="zh-Hans" className="zh">
-                  {text(entry.hanzi) ?? "Word not supplied"}
+                  {text(entry.hanzi) ?? t("Word not supplied")}
                 </span>
                 {text(entry.pinyin) ? (
                   <span className="pinyin">
@@ -258,7 +258,7 @@ function VocabularyRows({
                   <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                   {records(entry.source_occurrences).length > 1 && (
                     <span className="small muted">
-                      {records(entry.source_occurrences).length} <T>source occurrences</T>
+                      <T params={{ count: records(entry.source_occurrences).length }}>{"{count} source occurrences"}</T>
                     </span>
                   )}
                 </span>
@@ -317,7 +317,7 @@ function VocabularyRows({
               className="text-(length:--type-lesson-title) mb-[5px] font-[450] pr-11 sheet-title"
               lang="zh-Hans"
             >
-              {text(selected?.hanzi) ?? "Vocabulary"}
+              {text(selected?.hanzi) ?? t("Vocabulary")}
             </SheetTitle>
             <SheetDescription className="pinyin sheet-pinyin">
               {text(selected?.pinyin) ? (
@@ -331,7 +331,7 @@ function VocabularyRows({
             )}
           </div>
           <p className="meaning">
-            {text(object(selected?.definitions).en) ?? "Meaning not supplied in the source."}
+            {text(object(selected?.definitions).en) ?? t("Meaning not supplied in the source.")}
           </p>
           {selectedMeasureWords.length || strings(selected?.part_of_speech).length ? (
             <p className="small muted m-0 vocab-meta">
@@ -403,10 +403,10 @@ function VocabularyRows({
                         >
                           {title ? (
                             <>
-                              <span lang="zh-Hans">{title}</span> <T>· Lesson</T> {String(occurrence.lesson_number)}
+                              <span lang="zh-Hans">{title}</span> <T params={{ number: String(occurrence.lesson_number) }}>{"· Lesson {number}"}</T>
                             </>
                           ) : (
-                            `Lesson ${String(occurrence.lesson_number)}`
+                            <T params={{ number: String(occurrence.lesson_number) }}>{t("Lesson {number}")}</T>
                           )}
                         </Link>
                       </Button>

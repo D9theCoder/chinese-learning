@@ -28,7 +28,7 @@ export function PracticeGoal() {
       <div className="min-w-0 flex-[1_1_220px]">
         <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
           {summary.goalMet ? <Check aria-hidden="true" className="size-[18px] text-gold" /> : null}
-          {summary.goalMet ? "Daily goal met" : `${summary.goal - summary.today} more to reach today's goal`}
+          {summary.goalMet ? t("Daily goal met") : `${summary.goal - summary.today} more to reach today's goal`}
         </p>
         <Progress
           tone="night"
@@ -38,7 +38,7 @@ export function PracticeGoal() {
           complete={summary.goalMet}
         />
         <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted">
-          {summary.today} of {summary.goal} <T>characters today</T>
+          <T params={{ today: summary.today, goal: summary.goal }}>{"{today} of {goal} characters today"}</T>
         </p>
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-(length:--type-label) text-on-night-muted">
@@ -51,7 +51,7 @@ export function PracticeGoal() {
             <strong className="text-(length:--type-section) text-on-night tabular-nums">
               {summary.streak}
             </strong>{" "}
-            <T>day streak</T>
+            <T>{"day streak"}</T>
           </span>
         </li>
         <li className="flex items-center gap-1.5">

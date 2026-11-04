@@ -40,7 +40,7 @@ export function WritingBadge({ status }: { status: WritingStatus }) {
       style={{ borderWidth: 0, whiteSpace: "normal" }}
     >
       <StatusIcon size={15} style={{ width: 15, height: 15 }} aria-hidden="true" />
-      {writingLabels[status]}
+      <T>{writingLabels[status]}</T>
     </Badge>
   );
 }
@@ -81,7 +81,7 @@ export function WritingCue({ status }: { status: WritingStatus }) {
   return (
     <span className={cn(studyState({ surface: "bare" }), writingCueClass, "writing-cue study-state")} data-state={status}>
       <StatusIcon size={15} aria-hidden="true" />
-      {writingLabels[status]}
+      <T>{writingLabels[status]}</T>
     </span>
   );
 }
@@ -127,7 +127,7 @@ export function StudyActions({
           onClick={() => void toggle("studied")}
         >
           <Check size={16} aria-hidden="true" />
-          {mark?.studied ? "Studied · undo" : "Mark studied"}
+          {mark?.studied ? t("Studied · undo") : t("Mark studied")}
         </Button>
       )}
       <Button
@@ -137,14 +137,14 @@ export function StudyActions({
         className={mark?.flagged ? "bg-danger text-error-text study-flagged" : undefined}
         aria-label={
           compact
-            ? `${mark?.flagged ? "Unflag" : "Flag"} ${label}`
-            : `${mark?.flagged ? "Flagged" : "Flag for later"}: ${label}`
+            ? `${mark?.flagged ? t("Unflag") : t("Flag")} ${label}`
+            : `${mark?.flagged ? t("Flagged") : t("Flag for later")}: ${label}`
         }
         aria-pressed={mark?.flagged ?? false}
         onClick={() => void toggle("flagged")}
       >
         <Bookmark size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
-        {!compact && (mark?.flagged ? "Flagged" : "Flag for later")}
+        {!compact && (mark?.flagged ? t("Flagged") : t("Flag for later"))}
       </Button>
       {error && <StudyAlert variant="error">{error}</StudyAlert>}
     </div>
@@ -163,6 +163,7 @@ export function CharacterPracticeLinks({
   returnTo?: string;
   onPractice?: (character: string) => void;
 }) {
+  const t = useT();
   const id = useId();
   const chars = characters(word);
   const writing = useWritingProgress(chars);
@@ -187,14 +188,14 @@ export function CharacterPracticeLinks({
                 className={cn(characterChipStudyStateClass, "character-chip study-state")}
                 data-state={status}
                 key={character}
-                aria-label={`Practice writing ${character}`}
+                aria-label={t("Practice writing {character}", { character })}
                 aria-describedby={`${id}-${character}-status`}
-                title={`${character} · ${writingLabels[status]}`}
+                title={`${character} · ${t(writingLabels[status])}`}
                 onClick={() => onPractice(character)}
               >
                 <span lang="zh-Hans">{character}</span>
                 <span id={`${id}-${character}-status`} className="sr-only">
-                  {writingLabels[status]}
+                  <T>{writingLabels[status]}</T>
                 </span>
                 {status !== "neutral" && <Check size={14} aria-hidden="true" />}
               </Button>
@@ -210,13 +211,13 @@ export function CharacterPracticeLinks({
               <Link
                 prefetch={false}
                 href={writingHref(character, { sourceId, returnTo })}
-                aria-label={`Practice writing ${character}`}
+                aria-label={t("Practice writing {character}", { character })}
                 aria-describedby={`${id}-${character}-status`}
-                title={`${character} · ${writingLabels[status]}`}
+                title={`${character} · ${t(writingLabels[status])}`}
               >
                 <span lang="zh-Hans">{character}</span>
                 <span id={`${id}-${character}-status`} className="sr-only">
-                  {writingLabels[status]}
+                  <T>{writingLabels[status]}</T>
                 </span>
                 {status !== "neutral" && <Check size={14} aria-hidden="true" />}
               </Link>

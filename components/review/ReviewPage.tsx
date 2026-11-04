@@ -119,7 +119,7 @@ export function ReviewPage({
   const reviewRoute = `/review?kind=${filter}&mode=${writingMode}`;
   const destinationError = useStudyDestination(
     cards && current
-      ? { id: "review", href: reviewRoute, label: "Vocabulary review", itemId: current.sourceItemId }
+      ? { id: "review", href: reviewRoute, label: t("Vocabulary review"), itemId: current.sourceItemId }
       : null,
   );
   function changeFilter(value: ReviewSession["kind"]) {
@@ -142,7 +142,7 @@ export function ReviewPage({
       setMessage(
         error instanceof Error && /changed|paused|Undo is unavailable|No rating/u.test(error.message)
           ? error.message
-          : "Your review change could not be saved. Check browser storage and retry.",
+          : t("Your review change could not be saved. Check browser storage and retry."),
       );
     } finally {
       setBusy(false);
@@ -161,7 +161,7 @@ export function ReviewPage({
       setMessage(
         error instanceof Error && /changed|paused/u.test(error.message)
           ? error.message
-          : "Rating could not be saved. Check browser storage and retry.",
+          : t("Rating could not be saved. Check browser storage and retry."),
       );
     } finally {
       setBusy(false);
@@ -228,7 +228,7 @@ export function ReviewPage({
                   aria-pressed={filter === option.value}
                   onClick={() => changeFilter(option.value)}
                 >
-                  {option.label}
+                  <T>{option.label}</T>
                 </Button>
               ))}
             </SlidingGroup>
@@ -282,8 +282,7 @@ export function ReviewPage({
         <div ref={sessionRef} className="scroll-mt-6">
           <div className="mt-5 mb-3 grid gap-2">
             <p className="small muted m-0" role="status">
-              {session.completedIds.length} of {session.cardIds.length}{" "}
-              {session.cardIds.length === 1 ? "card" : "cards"} <T>rated this session</T>
+              <T params={{ done: session.completedIds.length, total: session.cardIds.length }}>{session.cardIds.length === 1 ? "{done} of {total} card rated this session" : "{done} of {total} cards rated this session"}</T>
             </p>
             <Progress
               value={session.completedIds.length}
@@ -313,19 +312,18 @@ export function ReviewPage({
             <div className="py-6">
               <h2><T>Review session complete</T></h2>
               <p>
-                {session.completedIds.length} {session.completedIds.length === 1 ? "card" : "cards"} <T>rated. Paused or unavailable cards were left out.</T>
+                <T params={{ count: session.completedIds.length }}>{session.completedIds.length === 1 ? "{count} card rated. Paused or unavailable cards were left out." : "{count} cards rated. Paused or unavailable cards were left out."}</T>
               </p>
               {summary?.due.length ? (
                 <Button disabled={busy} onClick={() => void startSession()}>
-                  <T>Review another</T> {Math.min(10, summary.due.length)}{" "}
-                  {summary.due.length === 1 ? "card" : "cards"}
+                  <T params={{ count: Math.min(10, summary.due.length) }}>{summary.due.length === 1 ? t("Review another {count} card") : t("Review another {count} cards")}</T>
                 </Button>
               ) : null}
             </div>
           ) : null}
           {!scoped.length ? (
             <StudyEmpty>
-              <h2>{cards.length ? "No cards of this type" : "No review cards yet"}</h2>
+              <h2>{cards.length ? t("No cards of this type") : t("No review cards yet")}</h2>
               <p>
                 <T>Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail sheet in any word list.</T>
               </p>
@@ -350,7 +348,7 @@ export function ReviewPage({
               <p>
                 {summary?.nextDueAt
                   ? `Your next review opens ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(summary.nextDueAt))}.`
-                  : "Your next review opens when a scheduled card is due."}
+                  : t("Your next review opens when a scheduled card is due.")}
               </p>
             </StudyEmpty>
           ) : null}
@@ -367,7 +365,7 @@ export function ReviewPage({
           className="mt-7 border-t border-t-border pt-4 review-manager"
           onToggle={(event) => setManage(event.currentTarget.open)}
         >
-          <summary><T>Manage cards ·</T> {cards.length} <T>enrolled</T></summary>
+          <summary><T params={{ count: cards.length }}>{t("Manage cards · {count} enrolled")}</T></summary>
           {manage ? <CardBrowser cards={cards} /> : null}
         </details>
       ) : null}
@@ -458,7 +456,7 @@ function ReviewCardPanel({
                     <div>{back.slice(1).join("\n")}</div>
                   </>
                 ) : (
-                  back[0] || "No additional source text is supplied."
+                  back[0] || t("No additional source text is supplied.")
                 )}
               </div>
               {card.kind === "writing" ? (
@@ -471,7 +469,7 @@ function ReviewCardPanel({
             </div>
           ) : (
             <Button className="w-full button-block" data-review-primary onClick={() => setRevealed(true)}>
-              {card.kind === "writing" ? "Show writing review actions" : "Reveal source meaning"}
+              {card.kind === "writing" ? t("Show writing review actions") : t("Reveal source meaning")}
             </Button>
           )}
         </>
@@ -481,7 +479,7 @@ function ReviewCardPanel({
           <ul className={cn(ratingGuideClass, "rating-guide")} id="rating-guide">
             {ratings.map((item) => (
               <li key={item.rating}>
-                <strong>{item.label}:</strong> {item.recall}
+                <strong><T>{item.label}</T>:</strong> <T>{item.recall}</T>
               </li>
             ))}
           </ul>
@@ -497,12 +495,12 @@ function ReviewCardPanel({
                 variant="secondary"
                 disabled={busy}
                 data-rating={item.label.toLowerCase()}
-                aria-label={item.label}
+                aria-label={t(item.label)}
                 aria-keyshortcuts={String(index + 1)}
                 className="flex-col! gap-0!"
                 onClick={() => void onRate(item.rating)}
               >
-                <span>{item.label}</span>
+                <span><T>{item.label}</T></span>
                 {intervals ? (
                   <span aria-hidden="true" className="text-(length:--type-micro) font-normal tabular-nums opacity-80">
                     {intervals[item.rating]}

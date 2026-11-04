@@ -175,7 +175,7 @@ export function VoiceSetting() {
             onClick={() => speech.current?.speak("voice-test", sample)}
           >
             {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-            {speaking ? "Stop" : "Play a test sentence"}
+            {speaking ? t("Stop") : t("Play a test sentence")}
           </Button>
           <span className="zh text-(length:--type-chinese-compact)" lang="zh-Hans">
             {sample}

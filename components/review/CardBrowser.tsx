@@ -42,6 +42,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       setBusy(false);
     }
   }
+  const pausedCount = cards.filter((card) => card.suspended).length;
   return (
     <div className="card-browser">
       <StudyFilterRow>
@@ -97,8 +98,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}
       {message ? <StudyAlert variant="success">{message}</StudyAlert> : null}
       <p className="small muted" role="status">
-        {filtered.length} <T>matching</T> {filtered.length === 1 ? "card" : "cards"} ·{" "}
-        {cards.filter((card) => card.suspended).length} <T>paused</T>
+        <T params={{ count: filtered.length, paused: pausedCount }}>{filtered.length === 1 ? "{count} matching card · {paused} paused" : "{count} matching cards · {paused} paused"}</T>
       </p>
       {!filtered.length ? (
         <StudyEmpty>
@@ -114,8 +114,8 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                   {card.front}
                 </strong>
                 <p className="small muted">
-                  {card.kind === "writing" ? "Writing" : "Recognition"} ·{" "}
-                  {card.suspended ? "Paused" : "Active"}
+                  {card.kind === "writing" ? t("Writing") : t("Recognition")} ·{" "}
+                  {card.suspended ? t("Paused") : t("Active")}
                 </p>
                 <p className="[white-space:pre-line] [overflow-wrap:anywhere]">{card.back}</p>
               </div>
@@ -127,12 +127,12 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                     void change(
                       () => pauseCard(card.id, !card.suspended),
                       card.suspended
-                        ? "Card resumed. Its existing schedule is retained."
-                        : "Card paused. It will stay out of review until resumed.",
+                        ? t("Card resumed. Its existing schedule is retained.")
+                        : t("Card paused. It will stay out of review until resumed."),
                     )
                   }
                 >
-                  {card.suspended ? "Resume card" : "Pause card"}
+                  {card.suspended ? t("Resume card") : t("Pause card")}
                 </Button>
                 {removing === card.id ? (
                   <div className="[flex-basis:100%] remove-card-confirmation">

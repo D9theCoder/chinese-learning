@@ -125,7 +125,7 @@ export function AddWords({
         text: `Added ${ids.length} ${ids.length === 1 ? "word" : "words"} from Chapter ${chapter.lessonNumber}. They are ready to review now.`,
       });
     } catch {
-      setMessage({ text: "The words could not be added. Check browser storage and retry.", failed: true });
+      setMessage({ text: t("The words could not be added. Check browser storage and retry."), failed: true });
     } finally {
       setBusy(false);
     }
@@ -139,7 +139,7 @@ export function AddWords({
       setMessage({ text: `Took back ${removed} ${removed === 1 ? "word" : "words"} from Chapter ${result.chapter}.` });
       setResult(null);
     } catch {
-      setMessage({ text: "The words could not be taken back. Check browser storage and retry.", failed: true });
+      setMessage({ text: t("The words could not be taken back. Check browser storage and retry."), failed: true });
     } finally {
       setBusy(false);
     }
@@ -177,7 +177,7 @@ export function AddWords({
               >
                 <span className="text-(length:--type-label) font-semibold whitespace-nowrap"><T>Chapter</T> {entry.lessonNumber}</span>
                 <span className="text-(length:--type-micro) font-normal whitespace-nowrap tabular-nums text-muted-foreground">
-                  {count ? `${count} in review` : `${entry.wordCount} words`}
+                  {count ? t("{count} in review", { count }) : t("{count} words", { count: entry.wordCount })}
                 </span>
                 <span
                   aria-hidden="true"
@@ -192,7 +192,7 @@ export function AddWords({
       {chapter ? (
         <div className="mt-5 grid gap-3" aria-live="polite">
           {words === "loading" || (!loaded && words !== "failed") ? (
-            <p className="m-0 text-muted-foreground"><T>Reading Chapter</T> {chapter.lessonNumber}…</p>
+            <p className="m-0 text-muted-foreground"><T params={{ number: chapter.lessonNumber }}>{t("Reading Chapter {number}…")}</T></p>
           ) : words === "failed" ? (
             <StudyAlert variant="error"><T>This chapter could not be loaded. Check your connection and try again.</T></StudyAlert>
           ) : loaded ? (

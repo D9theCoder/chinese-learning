@@ -102,7 +102,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                         className={cn(studyState(), "study-state")}
                         data-state="neutral"
                       >
-                        {lesson.vocabularyCount} <T>words</T>
+                        <T params={{ count: lesson.vocabularyCount }}>{"{count} words"}</T>
                       </Badge>
                     </div>
                   ) : null}

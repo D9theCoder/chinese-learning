@@ -13,12 +13,16 @@ for path in [*root.glob("components/**/*.tsx"), *root.glob("app/**/*.tsx"), *roo
     # ternaries inside t(...): t(cond ? "a" : "b", ...)
     for m in re.finditer(r'\bt\(\s*[^"()]{1,80}\?\s*' + literal + r'\s*:\s*' + literal, text):
         keys.update(m.groups())
-    for m in re.finditer(r"(?<!\w)<T(?:\s[^>]*)?>((?:(?!<T[ >]).){0,600}?)</T>", text, re.S):
+    for m in re.finditer(r"(?<!\w)<T(?:\s(?:=>|[^>])*)?>((?:(?!<T[ >]).){0,600}?)</T>", text, re.S):
         body = m.group(1).strip()
         if body.startswith("{"):
             keys.update(re.findall(literal, body))
         else:
             keys.add(" ".join(body.split()))
+# Label tables rendered through t() at the call site.
+labels = root / "lib" / "quiz" / "labels.ts"
+for m in re.finditer(r':\s*' + literal, labels.read_text()):
+    keys.add(m.group(1))
 # Data-driven labels translated at render time.
 extra = Path(__file__).resolve().parent / "i18n-extra-keys.json"
 if extra.exists():
