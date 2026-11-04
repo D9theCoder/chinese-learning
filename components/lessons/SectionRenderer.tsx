@@ -12,6 +12,7 @@ import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { T } from "@/components/ui/T";
 
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-[6px] bg-accent font-[650] leading-[1.7]";
@@ -54,7 +55,7 @@ export function VocabularySection({ section, revision, referenceEntries, learnin
       />
       {learning && referenceEntries?.length ? (
         <details className="my-6 mx-0 optional-practice source-reference">
-          <summary>Names in the source ({referenceEntries.length})</summary>
+          <summary><T params={{ count: referenceEntries.length }}>{"Names in the source ({count})"}</T></summary>
           <VocabularyList
             pronunciation
             layout="columns"
@@ -119,7 +120,7 @@ export function TextSection({ section, translations, learning }: Props) {
       })}
       {records(section.content.comprehension_questions).length ? (
         <>
-          <h3>Comprehension questions</h3>
+          <h3><T>Comprehension questions</T></h3>
           <SourceContent
             context={section.title?.en ?? section.title?.zh ?? section.id}
             pronunciation
@@ -161,7 +162,7 @@ export function ExerciseSection({ section, translations, learning, revision }: P
             {text(exercise.id) ? (
               <ExerciseRunner exercise={exercise} revision={revision} />
             ) : (
-              <Alert variant="info">This exercise has no canonical ID; responses cannot be saved.</Alert>
+              <Alert variant="info"><T>This exercise has no canonical ID; responses cannot be saved.</T></Alert>
             )}
           </div>
         );
@@ -181,7 +182,7 @@ export function CharacterWritingSection({ section, translations, learning, retur
         )}
         translations={learning ? translations : undefined}
       />
-      <h3>Practice characters</h3>
+      <h3><T>Practice characters</T></h3>
       <CharacterPracticeLinks
         word={records(section.content.practice_characters)
           .map((entry) => text(entry.character) ?? "")

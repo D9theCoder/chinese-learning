@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 type Chapter = { bookId: string; lessonId: string; lessonNumber: number; wordCount: number; title?: { zh?: string; en?: string } };
 type Word = { id: string; hanzi: string; pinyin?: string; meaning?: string };
@@ -61,6 +63,7 @@ export function AddWords({
   /** Called after cards are added or taken back, so due counts use a fresh clock. */
   onChange: () => void;
 }) {
+  const t = useT();
   const [overview, setOverview] = useState<Overview | null | "failed">(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const [words, setWords] = useState<{ lessonId: string; list: Word[]; revision: string } | "loading" | "failed" | null>(null);
@@ -144,20 +147,19 @@ export function AddWords({
 
   return (
     <details className="mt-9 border-t border-t-border pt-4 review-add" open={startOpen || undefined}>
-      <summary className="min-h-11 cursor-pointer py-2.5 font-semibold">Add words from a chapter</summary>
+      <summary className="min-h-11 cursor-pointer py-2.5 font-semibold"><T>Add words from a chapter</T></summary>
       <p className="mt-1 mb-4 max-w-[60ch] text-muted-foreground">
-        Pick a chapter to put its vocabulary into review. Words already in review keep their schedule; proper names
-        stay out.
+        <T>Pick a chapter to put its vocabulary into review. Words already in review keep their schedule; proper names stay out.</T>
       </p>
       {overview === null ? (
         <Skeleton className="data-[slot=skeleton]:h-24" />
       ) : overview === "failed" ? (
-        <StudyAlert variant="error">Chapters could not be loaded. Check your connection and reopen this page.</StudyAlert>
+        <StudyAlert variant="error"><T>Chapters could not be loaded. Check your connection and reopen this page.</T></StudyAlert>
       ) : (
         <div
           className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2"
           role="group"
-          aria-label="Chapters"
+          aria-label={t("Chapters")}
         >
           {chapters.map((entry) => {
             const count = enrolledByLesson.get(entry.lessonId) ?? 0;
@@ -173,7 +175,7 @@ export function AddWords({
                 )}
                 onClick={() => setChosen(entry.lessonId)}
               >
-                <span className="text-(length:--type-label) font-semibold whitespace-nowrap">Chapter {entry.lessonNumber}</span>
+                <span className="text-(length:--type-label) font-semibold whitespace-nowrap"><T>Chapter</T> {entry.lessonNumber}</span>
                 <span className="text-(length:--type-micro) font-normal whitespace-nowrap tabular-nums text-muted-foreground">
                   {count ? `${count} in review` : `${entry.wordCount} words`}
                 </span>
@@ -190,9 +192,9 @@ export function AddWords({
       {chapter ? (
         <div className="mt-5 grid gap-3" aria-live="polite">
           {words === "loading" || (!loaded && words !== "failed") ? (
-            <p className="m-0 text-muted-foreground">Reading Chapter {chapter.lessonNumber}…</p>
+            <p className="m-0 text-muted-foreground"><T>Reading Chapter</T> {chapter.lessonNumber}…</p>
           ) : words === "failed" ? (
-            <StudyAlert variant="error">This chapter could not be loaded. Check your connection and try again.</StudyAlert>
+            <StudyAlert variant="error"><T>This chapter could not be loaded. Check your connection and try again.</T></StudyAlert>
           ) : loaded ? (
             <>
               <p className="m-0 flex flex-wrap gap-x-2.5 gap-y-1" lang="zh-Hans">
@@ -219,7 +221,7 @@ export function AddWords({
                 {result ? (
                   <Button variant="ghost" disabled={busy} onClick={() => void undo()}>
                     <Undo2 aria-hidden="true" />
-                    Undo
+                    <T>Undo</T>
                   </Button>
                 ) : null}
               </div>

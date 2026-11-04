@@ -10,15 +10,17 @@ import type { ExerciseDefinition } from "@/lib/exercises/types";
 import { draftAttempt, selfRatedAttempt } from "@/lib/exercises/attempts";
 import { SelfRatingSelect } from "./SelfRatingSelect";
 import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 export function SelfRatedExercise({ definition }: { definition: ExerciseDefinition }) {
   const session = useExerciseAttempt(definition.id);
   if (!session.loaded && !session.failed)
-    return <p className="text-(length:--type-label) text-muted-foreground">Loading saved practice…</p>;
+    return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved practice…</T></p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">Saved practice could not be read. Check browser storage.</Alert>
+        <Alert variant="error"><T>Saved practice could not be read. Check browser storage.</T></Alert>
       ) : null}
       <SelfRatedForm key={session.latest?.id ?? "new"} definition={definition} session={session} />
     </>
@@ -32,6 +34,7 @@ function SelfRatedForm({
   definition: ExerciseDefinition;
   session: ExerciseAttemptSession;
 }) {
+  const t = useT();
   const { identity, startDraft, markSubmitted } = session;
   const [answer, setAnswer] = useState(session.latest?.answer ?? "");
   const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
@@ -74,10 +77,10 @@ function SelfRatedForm({
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage("Saved as self-rated practice. No automatic correctness score was applied.");
+      setMessage(t("Saved as self-rated practice. No automatic correctness score was applied."));
     } catch {
       setSaveFailed(true);
-      setMessage("Your practice could not be saved. Keep a copy and check browser storage.");
+      setMessage(t("Your practice could not be saved. Keep a copy and check browser storage."));
     }
   }
 
@@ -85,7 +88,7 @@ function SelfRatedForm({
   return (
     <div className="mt-3.5 mb-1">
       <Field
-        label="Your response"
+        label={t("Your response")}
         htmlFor={fieldId}
         helpId={`${fieldId}-help`}
         help="Saved on this device as personal practice. This task has no supplied answer key, so it is never given a correctness score."
@@ -95,7 +98,7 @@ function SelfRatedForm({
           rows={5}
           maxLength={10000}
           value={answer}
-          placeholder="Write your response here"
+          placeholder={t("Write your response here")}
           aria-describedby={`${fieldId}-help`}
           onChange={(event) => change(event.target.value)}
           onBlur={draft.flush}
@@ -104,7 +107,7 @@ function SelfRatedForm({
 
       <SelfRatingSelect
         id={`${fieldId}-rating`}
-        label="How did it go?"
+        label={t("How did it go?")}
         help="Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
         value={rating}
         onChange={changeRating}
@@ -112,7 +115,7 @@ function SelfRatedForm({
 
       <div className="flex flex-wrap gap-2.5 my-3.5">
         <Button type="button" className="h-auto min-h-11" disabled={!rating} onClick={() => void save()}>
-          Save self-rated practice
+          <T>Save self-rated practice</T>
         </Button>
       </div>
 

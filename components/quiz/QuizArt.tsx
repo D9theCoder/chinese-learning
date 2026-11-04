@@ -2,6 +2,7 @@
 import { forwardRef, useId } from "react";
 import type { QuizMode } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/ui/T";
 
 const finishBurstClass =
   "opacity-0 [animation:finish-burst_2.6s_var(--motion-ease-out)_infinite] motion-reduce:opacity-100";
@@ -223,7 +224,7 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
               nǐ
             </text>
             <text x="56" y="48" textAnchor="middle" className="art-word">
-              you
+              <T>you</T>
             </text>
           </g>
         </>

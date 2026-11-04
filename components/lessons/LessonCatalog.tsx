@@ -18,6 +18,7 @@ import {
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
 import { studyState } from "@/components/ui/study-state";
+import { T } from "@/components/ui/T";
 export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
   const lessonProgress = useLiveQuery(() => db.lessonProgress.toArray(), []);
@@ -101,7 +102,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                         className={cn(studyState(), "study-state")}
                         data-state="neutral"
                       >
-                        {lesson.vocabularyCount} words
+                        {lesson.vocabularyCount} <T>words</T>
                       </Badge>
                     </div>
                   ) : null}

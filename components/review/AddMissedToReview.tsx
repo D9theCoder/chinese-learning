@@ -4,6 +4,7 @@ import Link from "next/link";
 import { History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { QuizWord } from "@/lib/quiz/types";
+import { T } from "@/components/ui/T";
 
 /** An explicit hand-off from a quiz run to spaced review; nothing is enrolled without this tap. */
 export function AddMissedToReview({ words }: { words: QuizWord[] }) {
@@ -33,7 +34,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
           ? `${state.added} ${state.added === 1 ? "word" : "words"} added to review.`
           : "These words are already in review."}
         <Link href="/review" className="font-semibold text-(color:--quiz-gold) underline underline-offset-4">
-          Open review
+          <T>Open review</T>
         </Link>
       </p>
     );
@@ -41,11 +42,11 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
     <div className="mt-3 grid justify-items-center gap-1.5">
       <Button variant="secondary" disabled={state.status === "busy"} onClick={() => void add()}>
         <History aria-hidden="true" />
-        Add {words.length === 1 ? "this word" : `these ${words.length} words`} to review
+        <T>Add</T> {words.length === 1 ? "this word" : `these ${words.length} words`} <T>to review</T>
       </Button>
       {state.status === "failed" ? (
         <p className="m-0 text-(length:--type-label)" role="alert">
-          The words could not be added. Check your connection and browser storage, then retry.
+          <T>The words could not be added. Check your connection and browser storage, then retry.</T>
         </p>
       ) : null}
     </div>

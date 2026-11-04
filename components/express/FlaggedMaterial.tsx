@@ -13,11 +13,14 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const flaggedRowClass =
   "flex items-start justify-between gap-5 py-5 max-md:flex-col max-md:gap-2.5 [&+&]:border-t [&+&]:border-border [&_p]:mt-0 [&_p]:mb-1.5 [&_p]:[overflow-wrap:anywhere] [&>div]:flex-1 [&>[data-slot=button]]:shrink-0";
 
 export default function FlaggedMaterial() {
+  const t = useT();
   const [retry, setRetry] = useState(0);
   const marks = useLiveQuery(async () => {
     try {
@@ -73,12 +76,12 @@ export default function FlaggedMaterial() {
       <Button asChild variant="link">
         <Link href="/express">
           <Icon name="back" />
-          Express Learn
+          <T>Express Learn</T>
         </Link>
       </Button>
       <div className="page-intro">
-        <h1>Flagged material</h1>
-        <p>Everything you saved for later, across your textbook and practice.</p>
+        <h1><T>Flagged material</T></h1>
+        <p><T>Everything you saved for later, across your textbook and practice.</T></p>
       </div>
       {actionError ? <StudyAlert variant="error">{actionError}</StudyAlert> : null}
       {marks === null || current?.error ? (
@@ -91,29 +94,29 @@ export default function FlaggedMaterial() {
               setRetry((value) => value + 1);
             }}
           >
-            Retry
+            <T>Retry</T>
           </Button>
         </StudyAlert>
       ) : marks === undefined || (key !== "[]" && !current?.entries) ? (
-        <div role="status" aria-label="Loading flagged material">
+        <div role="status" aria-label={t("Loading flagged material")}>
           <Skeleton />
           <Skeleton />
         </div>
       ) : !marks.length ? (
         <Empty className="study-empty">
           <Bookmark size={24} aria-hidden="true" />
-          <h2>No flagged material yet</h2>
+          <h2><T>No flagged material yet</T></h2>
           <p>
-            Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.
+            <T>Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.</T>
           </p>
           <Button asChild>
-            <Link href="/express">Explore material</Link>
+            <Link href="/express"><T>Explore material</T></Link>
           </Button>
         </Empty>
       ) : (
         <>
           <p className="small muted" role="status">
-            {marks.length} saved flags
+            {marks.length} <T>saved flags</T>
           </p>
           {flagGroups.map((group) => {
             const entries = current?.entries?.filter((entry) => entry.kind === group.kind) ?? [];

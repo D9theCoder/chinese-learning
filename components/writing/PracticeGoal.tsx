@@ -5,9 +5,12 @@ import { NightPanel } from "@/components/ui/night-panel";
 import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/storage/db.client";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
+  const t = useT();
   const all = useLiveQuery(async () => {
     try {
       return await db.writingAttempts.toArray();
@@ -20,7 +23,7 @@ export function PracticeGoal() {
   return (
     <NightPanel
       className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"
-      aria-label="Today's writing"
+      aria-label={t("Today's writing")}
     >
       <div className="min-w-0 flex-[1_1_220px]">
         <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
@@ -29,13 +32,13 @@ export function PracticeGoal() {
         </p>
         <Progress
           tone="night"
-          aria-label="Characters finished today"
+          aria-label={t("Characters finished today")}
           value={summary.today}
           max={summary.goal}
           complete={summary.goalMet}
         />
         <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted">
-          {summary.today} of {summary.goal} characters today
+          {summary.today} of {summary.goal} <T>characters today</T>
         </p>
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-(length:--type-label) text-on-night-muted">
@@ -48,13 +51,13 @@ export function PracticeGoal() {
             <strong className="text-(length:--type-section) text-on-night tabular-nums">
               {summary.streak}
             </strong>{" "}
-            day streak
+            <T>day streak</T>
           </span>
         </li>
         <li className="flex items-center gap-1.5">
           <Star aria-hidden="true" className="size-[18px] text-gold" />
           <span>
-            Level{" "}
+            <T>Level</T>{" "}
             <strong className="text-(length:--type-section) text-on-night tabular-nums">
               {summary.level}
             </strong>

@@ -30,6 +30,8 @@ import { cn } from "@/lib/utils";
 import { studyState } from "@/components/ui/study-state";
 import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
 import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const learningAvailabilityClass = "text-(length:--type-label) text-muted-foreground leading-[1.5]";
 
@@ -70,6 +72,7 @@ function LessonReaderContent({
   translations: LearningTranslations;
   initialMode?: "learning" | "source";
 }) {
+  const t = useT();
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"learning" | "source">(initialMode);
   const [optionalOpen, setOptionalOpen] = useState(false);
@@ -125,7 +128,7 @@ function LessonReaderContent({
           }
         }
       } catch {
-        if (active) setMessage("Your saved place could not be read. Check browser storage.");
+        if (active) setMessage(t("Your saved place could not be read. Check browser storage."));
       } finally {
         if (active) setNavigationReady(true);
       }
@@ -133,7 +136,7 @@ function LessonReaderContent({
     return () => {
       active = false;
     };
-  }, [lesson.id, lesson.sections, plan]);
+  }, [lesson.id, lesson.sections, plan, t]);
   const reader = useRef<HTMLElement>(null);
   const tools = useRef<HTMLDivElement>(null);
   // Let the browser own disclosure attributes: fragment navigation can reveal
@@ -192,7 +195,7 @@ function LessonReaderContent({
   const pinyin = preference("pinyin") !== false;
   const meanings = preference("meanings") !== false;
   const savePreference = (id: string, value: boolean) =>
-    void db.preferences.put({ id, value }).catch(() => setMessage("Preference could not be saved."));
+    void db.preferences.put({ id, value }).catch(() => setMessage(t("Preference could not be saved.")));
   const visibleSections = useMemo(
     () =>
       mode === "source"
@@ -249,7 +252,7 @@ function LessonReaderContent({
     try {
       await writeProgress(id, complete);
     } catch {
-      setMessage("Progress could not be saved. Check browser storage and retry.");
+      setMessage(t("Progress could not be saved. Check browser storage and retry."));
     }
   }
   async function toggleFlag(id: string) {
@@ -257,7 +260,7 @@ function LessonReaderContent({
     try {
       await toggleStudyMark(id, "flagged");
     } catch {
-      setMessage("Section flag could not be saved. Check browser storage and retry.");
+      setMessage(t("Section flag could not be saved. Check browser storage and retry."));
     } finally {
       setPendingFlagId(null);
     }
@@ -285,12 +288,12 @@ function LessonReaderContent({
         }
       })
       .catch(() => {
-        if (!cancelled) setMessage("Progress could not be read. Check browser storage.");
+        if (!cancelled) setMessage(t("Progress could not be read. Check browser storage."));
       });
     return () => {
       cancelled = true;
     };
-  }, [lesson.id, lesson.sections, plan]);
+  }, [lesson.id, lesson.sections, plan, t]);
   const selectedId = visibleSections.some((section) => section.id === active)
     ? active
     : (visibleSections[0]?.id ?? "");
@@ -326,7 +329,7 @@ function LessonReaderContent({
           const id = entry.target.id;
           setActive(id);
           void writeProgress(id).catch(() =>
-            setMessage("Progress could not be saved. Check browser storage."),
+            setMessage(t("Progress could not be saved. Check browser storage.")),
           );
         }, 250);
       },
@@ -340,7 +343,7 @@ function LessonReaderContent({
       observer.disconnect();
       clearTimeout(timer!);
     };
-  }, [visibleSections, writeProgress]);
+  }, [visibleSections, writeProgress, t]);
   useEffect(() => {
     if (
       !resumeTarget ||
@@ -419,7 +422,7 @@ function LessonReaderContent({
         {learningEntry?.note ? <p className="small muted">{learningEntry.note}</p> : null}
         {learningEntry?.excludedCount && !learningEntry.note ? (
           <p className="small muted">
-            Some source items are outside core study; Original source retains the complete record.
+            <T>Some source items are outside core study; Original source retains the complete record.</T>
           </p>
         ) : null}
         <SectionRenderer
@@ -432,7 +435,7 @@ function LessonReaderContent({
         />
         {mode === "learning" && learningEntry?.optionalExercises?.length ? (
           <details className="my-6 mx-0 optional-practice">
-            <summary>Optional exercises ({learningEntry.optionalExercises.length})</summary>
+            <summary><T params={{ count: learningEntry.optionalExercises.length }}>{"Optional exercises ({count})"}</T></summary>
             <SectionRenderer
               section={{
                 ...section,
@@ -486,7 +489,7 @@ function LessonReaderContent({
       segmented
       className="max-md:mt-2 max-md:mb-1.5 max-md:mx-0 mt-4 mb-2 mx-0 reader-view-controls"
       role="group"
-      aria-label="Lesson view"
+      aria-label={t("Lesson view")}
     >
       {(
         [
@@ -527,7 +530,7 @@ function LessonReaderContent({
             <Button asChild variant="link">
               <Link href="/lessons">
                 <Icon name="back" />
-                Back to lessons
+                <T>Back to lessons</T>
               </Link>
             </Button>
             <div className="lg:grid lg:gap-1 lg:min-w-0 reader-title-group">
@@ -546,10 +549,10 @@ function LessonReaderContent({
             </div>
             <div className="lg:grid lg:gap-1 lg:pt-1 lg:min-w-0 reader-meta">
               <p className="small muted">
-                Lesson {lesson.lesson_number}{" "}
+                <T>Lesson</T> {lesson.lesson_number}{" "}
                 {lesson.extraction.status !== "completed" ? (
                   <Badge variant="secondary" className={cn(statusStatusWarningClass, "status")}>
-                    Extraction {lesson.extraction.status.replaceAll("_", " ")}
+                    <T>Extraction</T> {lesson.extraction.status.replaceAll("_", " ")}
                   </Badge>
                 ) : null}
               </p>
@@ -566,7 +569,7 @@ function LessonReaderContent({
                 checked={pinyin}
                 onCheckedChange={(checked) => savePreference("pinyin", checked === true)}
               >
-                Pinyin
+                <T>Pinyin</T>
               </CheckboxField>
             ) : null}
             {mode === "learning" && hasMeaning ? (
@@ -574,14 +577,14 @@ function LessonReaderContent({
                 checked={meanings}
                 onCheckedChange={(checked) => savePreference("meanings", checked === true)}
               >
-                Meanings
+                <T>Meanings</T>
               </CheckboxField>
             ) : null}
           </div>
           <PronunciationNotice />
           {mode === "learning" && plan.core.length ? (
             <p className="small muted" aria-live="polite">
-              {completedCore} of {plan.core.length} core sections studied
+              {completedCore} of {plan.core.length} <T>core sections studied</T>
             </p>
           ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
@@ -590,7 +593,7 @@ function LessonReaderContent({
             <Alert variant="error">
               {marksError}{" "}
               <Button type="button" size="sm" variant="secondary" onClick={retryStudyMarks}>
-                Retry saved marks
+                <T>Retry saved marks</T>
               </Button>
             </Alert>
           ) : null}
@@ -601,8 +604,7 @@ function LessonReaderContent({
           ) : null}
           {absentProgress ? (
             <Alert variant="warning" role="status">
-              Saved progress refers to {absentProgress} sections absent from this source revision. Those
-              records are retained.
+              <T>Saved progress refers to</T> {absentProgress} <T>sections absent from this source revision. Those records are retained.</T>
             </Alert>
           ) : null}
           {mode === "source" ? (
@@ -610,7 +612,7 @@ function LessonReaderContent({
               lesson.sections.map((section) => renderSection(section))
             ) : (
               <Alert variant="warning" role="status">
-                No sections are supplied in this source record.
+                <T>No sections are supplied in this source record.</T>
               </Alert>
             )
           ) : (
@@ -621,12 +623,10 @@ function LessonReaderContent({
               {plan.unavailable.length > 0 || plan.excludedItems > 0 ? (
                 <details className={cn(learningAvailabilityClass, "learning-availability")}>
                   <summary>
-                    Source material outside Learning ({plan.unavailable.length} unavailable,{" "}
-                    {plan.excludedItems} items outside core study)
+                    <T params={{ unavailable: plan.unavailable.length, items: plan.excludedItems }}>{"Source material outside Learning ({unavailable} unavailable, {items} items outside core study)"}</T>
                   </summary>
                   <p>
-                    Optional/reference items and activities requiring unsupplied source materials stay outside
-                    core completion. Original source preserves the complete textbook record.
+                    <T>Optional/reference items and activities requiring unsupplied source materials stay outside core completion. Original source preserves the complete textbook record.</T>
                   </p>
                   {plan.unavailable.length ? (
                     <ul>
@@ -638,7 +638,7 @@ function LessonReaderContent({
                     </ul>
                   ) : null}
                   <Button variant="secondary" onClick={() => setMode("source")}>
-                    Open Original source
+                    <T>Open Original source</T>
                   </Button>
                 </details>
               ) : null}
@@ -646,7 +646,7 @@ function LessonReaderContent({
               !plan.optional.length &&
               !plan.unavailable.length &&
               !plan.excludedItems ? (
-                <Alert variant="info">No core or optional material is available in Learning.</Alert>
+                <Alert variant="info"><T>No core or optional material is available in Learning.</T></Alert>
               ) : null}
               {plan.optional.length ? (
                 <details
@@ -656,7 +656,7 @@ function LessonReaderContent({
                     setOptionalOpen(event.currentTarget.open);
                   }}
                 >
-                  <summary>Optional practice and reference ({plan.optional.length})</summary>
+                  <summary><T params={{ count: plan.optional.length }}>{"Optional practice and reference ({count})"}</T></summary>
                   {plan.optional.map((item) =>
                     renderSection(item.section, learningSectionById.get(item.section.id)),
                   )}

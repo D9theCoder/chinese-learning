@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { StudyAlert } from "@/components/ui/study-alert";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const StrokePractice = dynamic(() => import("@/components/writing/StrokePractice"), {
   ssr: false,
@@ -24,6 +26,7 @@ export default function WritingRecall({
   revealed: boolean;
   onReveal: () => void;
 }) {
+  const t = useT();
   const [retry, setRetry] = useState(0);
   const [resource, setResource] = useState<{
     cue?: NonNullable<ReturnType<typeof writingCue>>;
@@ -60,7 +63,7 @@ export default function WritingRecall({
   }, [card.sourceItemId, card.front, card.corpusRevision, retry]);
   if (!resource)
     return (
-      <div role="status" aria-label="Loading source-word cue">
+      <div role="status" aria-label={t("Loading source-word cue")}>
         <Skeleton />
         <Skeleton />
       </div>
@@ -76,24 +79,24 @@ export default function WritingRecall({
             setRetry((value) => value + 1);
           }}
         >
-          Retry source cue
+          <T>Retry source cue</T>
         </Button>
       </StudyAlert>
     );
   return (
     <div className="my-4.5 writing-recall">
       <p>
-        Write{" "}
+        <T>Write</T>{" "}
         {resource.cue.length === 1
           ? "the character"
           : `character ${resource.cue.position} of ${resource.cue.length}`}{" "}
-        in the source word.
+        <T>in the source word.</T>
       </p>
       <p className="text-(length:--type-section)">
-        <strong>Source word meaning:</strong> {resource.cue.meaning}
+        <strong><T>Source word meaning:</T></strong> {resource.cue.meaning}
       </p>
       <p>
-        <strong>Printed word pinyin:</strong> <PinyinText>{resource.cue.pinyin}</PinyinText>
+        <strong><T>Printed word pinyin:</T></strong> <PinyinText>{resource.cue.pinyin}</PinyinText>
       </p>
       {revealed ? (
         <p
@@ -104,7 +107,7 @@ export default function WritingRecall({
         </p>
       ) : (
         <Button variant="secondary" onClick={onReveal}>
-          Reveal character
+          <T>Reveal character</T>
         </Button>
       )}
       <StrokePractice
@@ -116,7 +119,7 @@ export default function WritingRecall({
         allowEnrollment={false}
       />
       <p className="small muted">
-        Finish or reveal, then rate your own recall. Stroke feedback does not choose your review rating.
+        <T>Finish or reveal, then rate your own recall. Stroke feedback does not choose your review rating.</T>
       </p>
     </div>
   );

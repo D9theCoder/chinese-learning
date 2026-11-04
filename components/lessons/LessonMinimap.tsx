@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const lessonMapCheckClass = "absolute w-[11px] h-[11px] [stroke-width:2.5] bottom-[3px] left-[3px]";
 
@@ -48,6 +50,7 @@ export function LessonMinimap({
   flagsUnavailable: boolean;
   onNavigate: (id: string) => void;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
@@ -79,9 +82,9 @@ export function LessonMinimap({
 
   function map() {
     return (
-      <nav className="lesson-map" aria-label="Section quick navigation" aria-busy={loading}>
+      <nav className="lesson-map" aria-label={t("Section quick navigation")} aria-busy={loading}>
         <div className="flex items-center flex-wrap gap-2 justify-between mb-3 lesson-map-heading">
-          <h2>Sections</h2>
+          <h2><T>Sections</T></h2>
           <span className="small muted">{sections.length}</span>
         </div>
         {flaggedCount || flaggedOnly ? (
@@ -132,7 +135,7 @@ export function LessonMinimap({
           </ul>
         ) : (
           <StudyEmpty role="status">
-            <p>No visible sections are flagged. Show all sections to continue.</p>
+            <p><T>No visible sections are flagged. Show all sections to continue.</T></p>
           </StudyEmpty>
         )}
         {preview ? (
@@ -146,19 +149,19 @@ export function LessonMinimap({
         <div
           className={cn(lessonMapLegendClass, "lesson-map-legend")}
           role="group"
-          aria-label="Section status key"
+          aria-label={t("Section status key")}
         >
           <span>
-            <Square aria-hidden="true" /> Current
+            <Square aria-hidden="true" /> <T>Current</T>
           </span>
           <span>
-            <Check aria-hidden="true" /> Studied
+            <Check aria-hidden="true" /> <T>Studied</T>
           </span>
           <span>
-            <Bookmark aria-hidden="true" /> Flagged
+            <Bookmark aria-hidden="true" /> <T>Flagged</T>
           </span>
           <span>
-            <Square aria-hidden="true" /> Unfinished
+            <Square aria-hidden="true" /> <T>Unfinished</T>
           </span>
         </div>
       </nav>
@@ -171,7 +174,7 @@ export function LessonMinimap({
     <>
       <aside
         className="hidden min-[1100px]:block min-[1100px]:self-stretch lesson-map-desktop"
-        aria-label="Lesson sections"
+        aria-label={t("Lesson sections")}
       >
         {map()}
       </aside>
@@ -180,7 +183,7 @@ export function LessonMinimap({
           <Button
             className={cn(lessonMapToggleClass, "lesson-map-toggle")}
             size="icon"
-            aria-label="Open section map"
+            aria-label={t("Open section map")}
             title={current ? `Sections · current section ${current.order}` : "Sections"}
           >
             <Grid2X2 aria-hidden="true" />
@@ -188,7 +191,7 @@ export function LessonMinimap({
         </PopoverTrigger>
         <PopoverContent
           className={lessonMapPopoverClass}
-          aria-label="Lesson sections"
+          aria-label={t("Lesson sections")}
           side="top"
           align="end"
           sideOffset={12}

@@ -26,6 +26,8 @@ import {
   type QuizMode,
 } from "@/lib/quiz/types";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const panelQuizResumeClass =
   "flex gap-y-3 gap-x-5 bg-card rounded-(--radius) p-6 mb-6.5 flex-wrap items-center justify-between border border-selected-border";
@@ -96,6 +98,7 @@ function useMandarinVoice() {
 }
 
 export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
+  const t = useT();
   const router = useRouter();
   const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
   const [setup, setSetup] = useState<Setup>({
@@ -197,26 +200,25 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   return (
     <div className={cn(quizSetupClass, "quiz-setup")}>
       <div className="mb-7.5 page-intro">
-        <h1>Quiz</h1>
+        <h1><T>Quiz</T></h1>
         <p>
-          Test the words and sentences from your chapters. Each miss puts out a lantern; keep one lit to
-          finish.
+          <T>Test the words and sentences from your chapters. Each miss puts out a lantern; keep one lit to finish.</T>
         </p>
       </div>
 
       {savedState && savedState.phase !== "finished" && savedMode ? (
         <section className={cn(panelQuizResumeClass, "quiz-resume")} aria-labelledby="quiz-resume-title">
           <div>
-            <h2 id="quiz-resume-title">Continue your quiz</h2>
+            <h2 id="quiz-resume-title"><T>Continue your quiz</T></h2>
             <p className="small muted">
-              {modeLabels[savedMode]} · question {savedState.index + 1} of {savedState.order.length} ·{" "}
-              {savedState.lives} {savedState.lives === 1 ? "lantern" : "lanterns"} lit
+              {modeLabels[savedMode]} <T>· question</T> {savedState.index + 1} of {savedState.order.length} ·{" "}
+              {savedState.lives} {savedState.lives === 1 ? "lantern" : "lanterns"} <T>lit</T>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
             <Button asChild>
               <Link href={savedState.key}>
-                Continue
+                <T>Continue</T>
                 <Icon name="arrow" />
               </Link>
             </Button>
@@ -224,15 +226,15 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               variant="ghost"
               onClick={() => void db.quizSessions.delete("current").catch(() => undefined)}
             >
-              Discard
+              <T>Discard</T>
             </Button>
           </div>
         </section>
       ) : null}
 
       <section aria-labelledby="quiz-mode-title">
-        <h2 id="quiz-mode-title">Game</h2>
-        <div className={cn(quizModesClass, "quiz-modes")} role="group" aria-label="Game">
+        <h2 id="quiz-mode-title"><T>Game</T></h2>
+        <div className={cn(quizModesClass, "quiz-modes")} role="group" aria-label={t("Game")}>
           {quizModes.map((mode) => (
             <Button
               key={mode}
@@ -264,20 +266,20 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             variant="secondary"
             className={cn(quizModeClass, "quiz-mode")}
             disabled
-            aria-label="Coming soon: another game is on its way"
+            aria-label={t("Coming soon: another game is on its way")}
           >
             <span className={cn(quizModeWindowClass, "quiz-mode-window")}>
               <ComingSoonArt />
             </span>
-            <span className="font-[650] text-(length:--type-subheading) px-1 text-primary quiz-mode-name">Coming soon</span>
-            <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>A new game is on its way.</span>
-            <span className={cn(quizModeMetaClass, "quiz-mode-meta")}>Not playable yet</span>
+            <span className="font-[650] text-(length:--type-subheading) px-1 text-primary quiz-mode-name"><T>Coming soon</T></span>
+            <span className={cn(quizModeCopyClass, "quiz-mode-copy")}><T>A new game is on its way.</T></span>
+            <span className={cn(quizModeMetaClass, "quiz-mode-meta")}><T>Not playable yet</T></span>
           </Button>
         </div>
       </section>
 
       <section aria-labelledby="quiz-difficulty-title">
-        <h2 id="quiz-difficulty-title">Difficulty</h2>
+        <h2 id="quiz-difficulty-title"><T>Difficulty</T></h2>
         <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-difficulty-title">
           {quizDifficulties.map((level) => (
             <Button
@@ -295,26 +297,26 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
       <section aria-labelledby="quiz-chapters-title">
         <div className={cn(sectionHeadingQuizChapterHeadingClass, "section-heading quiz-chapter-heading")}>
-          <h2 id="quiz-chapters-title">Chapters</h2>
+          <h2 id="quiz-chapters-title"><T>Chapters</T></h2>
           <Button variant="ghost" onClick={surprise}>
             <Dices aria-hidden="true" />
-            Surprise me
+            <T>Surprise me</T>
           </Button>
         </div>
-        <SlidingGroup segmented className="quiz-segmented" role="group" aria-label="Chapter scope">
+        <SlidingGroup segmented className="quiz-segmented" role="group" aria-label={t("Chapter scope")}>
           <Button
             variant="secondary"
             aria-pressed={setup.scope === "chapters"}
             onClick={() => update({ scope: "chapters" })}
           >
-            Choose chapters
+            <T>Choose chapters</T>
           </Button>
           <Button
             variant="secondary"
             aria-pressed={setup.scope === "all"}
             onClick={() => update({ scope: "all" })}
           >
-            All, shuffled
+            <T>All, shuffled</T>
           </Button>
         </SlidingGroup>
         {setup.scope === "chapters" ? (
@@ -322,7 +324,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             <div
               className={cn(quizChaptersClass, "quiz-chapters")}
               role="group"
-              aria-label="Chapters to include"
+              aria-label={t("Chapters to include")}
             >
               {chapters.map((chapter) => (
                 <Button
@@ -335,7 +337,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 >
                   <span className="grid gap-px min-w-0">
                     <span className={cn(quizChapterNoQuizNumberClass, "quiz-chapter-no quiz-number")}>
-                      Chapter {chapter.lessonNumber}
+                      <T>Chapter</T> {chapter.lessonNumber}
                     </span>
                     <span className={quizChapterTitleClass} lang="zh-Hans">
                       {chapter.titleZh}
@@ -347,20 +349,20 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             </div>
             <div className="flex flex-wrap items-center gap-2.5 mt-2 study-inline-actions">
               <Button variant="ghost" onClick={() => update({ chapters: [...mounted] })}>
-                Select all
+                <T>Select all</T>
               </Button>
               <Button
                 variant="ghost"
                 onClick={() => update({ chapters: [] })}
                 disabled={!setup.chapters.length}
               >
-                Clear
+                <T>Clear</T>
               </Button>
             </div>
           </>
         ) : (
           <p className="mt-3.5 text-muted-foreground">
-            Questions are drawn from all {mounted.length} chapters in random order.
+            <T>Questions are drawn from all</T> {mounted.length} <T>chapters in random order.</T>
           </p>
         )}
       </section>
@@ -382,7 +384,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           </SlidingGroup>
         </section>
         <section aria-labelledby="quiz-lives-title">
-          <h2 id="quiz-lives-title">Lanterns</h2>
+          <h2 id="quiz-lives-title"><T>Lanterns</T></h2>
           <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
             {quizLives.map((lives) => (
               <Button
@@ -422,17 +424,16 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           {starting ? "Starting…" : "Start quiz"}
         </Button>
         <p className="small muted">
-          Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5
-          in a row earns another or relights a lantern. The last question is a boss round worth double.
+          <T>Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern. The last question is a boss round worth double.</T>
         </p>
       </NightPanel>
 
       {results === null ? (
-        <StudyAlert variant="error">Quiz history could not be read. Check browser storage.</StudyAlert>
+        <StudyAlert variant="error"><T>Quiz history could not be read. Check browser storage.</T></StudyAlert>
       ) : null}
       {results?.length ? (
         <section aria-labelledby="quiz-history-title" className="quiz-history">
-          <h2 id="quiz-history-title">Recent runs</h2>
+          <h2 id="quiz-history-title"><T>Recent runs</T></h2>
           <ul>
             {results.slice(0, 5).map((result) => (
               <li key={result.id}>

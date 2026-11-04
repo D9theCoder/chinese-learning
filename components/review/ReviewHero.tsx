@@ -3,6 +3,7 @@ import { Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/ui/T";
 
 type Forecast = { start: number; count: number }[];
 
@@ -48,7 +49,7 @@ export function ReviewHero({
   return (
     <NightPanel className="mb-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-end">
       <div className="grid gap-4">
-        <h1 className="m-0">Vocabulary review</h1>
+        <h1 className="m-0"><T>Vocabulary review</T></h1>
         <p className="m-0 max-w-[46ch] text-on-night">{status}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           {state === "due" ? (
@@ -59,7 +60,7 @@ export function ReviewHero({
           {streak ? (
             <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold text-glow">
               <Flame aria-hidden="true" className="size-[18px]" />
-              {streak}-day review streak
+              <T params={{ count: streak }}>{"{count}-day review streak"}</T>
             </span>
           ) : null}
         </div>
@@ -67,7 +68,7 @@ export function ReviewHero({
       {state === "due" || state === "caught-up" ? (
         <div>
           <p id="review-forecast-title" className="m-0 mb-2 text-(length:--type-label) text-on-night-muted">
-            Due this week
+            <T>Due this week</T>
           </p>
           <ol
             aria-labelledby="review-forecast-title"

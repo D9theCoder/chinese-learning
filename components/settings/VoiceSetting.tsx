@@ -18,6 +18,8 @@ import {
   subscribeVoiceSettings,
   volumeOptions,
 } from "@/lib/express/voice-settings";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const automatic = "automatic";
 // A short, everyday line with all four tones, so a voice can be judged quickly.
@@ -73,6 +75,7 @@ function Choice<T extends number>({
 
 /** One device voice for every pronunciation control: lessons, writing, Express and the quiz. */
 export function VoiceSetting() {
+  const t = useT();
   const settings = useSyncExternalStore(subscribeVoiceSettings, readVoiceSettings, serverVoiceSettings);
   const voices = useVoices();
   const [test, setTest] = useState<SpeechState | null>(null);
@@ -111,23 +114,23 @@ export function VoiceSetting() {
 
   return (
     <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
-      <h2 id="voice-title">Pronunciation voice</h2>
+      <h2 id="voice-title"><T>Pronunciation voice</T></h2>
       <p className="mb-5 max-w-[60ch] text-muted-foreground">
-        Used everywhere Chinese can be played: lessons, writing, Express and Listen and pick.
+        <T>Used everywhere Chinese can be played: lessons, writing, Express and Listen and pick.</T>
       </p>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-        <Field label="Voice" htmlFor="voice-choice">
+        <Field label={t("Voice")} htmlFor="voice-choice">
           <Select
             value={chosen ?? automatic}
             onValueChange={(value) => update({ voice: value === automatic ? null : value })}
             disabled={!voices.length}
           >
             <SelectTrigger id="voice-choice" className="w-full max-w-md min-w-0 *:data-[slot=select-value]:truncate">
-              <SelectValue placeholder="No Mandarin voice found" />
+              <SelectValue placeholder={t("No Mandarin voice found")} />
             </SelectTrigger>
             <SelectContent position="popper" align="start">
               <SelectItem value={automatic}>
-                Automatic{fallback ? ` · ${fallback.name}` : " · no on-device voice"}
+                {fallback ? t("Automatic · {name}", { name: fallback.name }) : t("Automatic · no on-device voice")}
               </SelectItem>
               {voices.map((voice) => (
                 <SelectItem key={voice.voiceURI} value={voice.voiceURI}>
@@ -144,21 +147,21 @@ export function VoiceSetting() {
         ) : null}
         <div className="grid gap-5 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <Choice
-            label="Speed"
+            label={t("Speed")}
             id="voice-rate"
             value={settings.rate}
             options={rateOptions}
             onChange={(rate) => update({ rate })}
           />
           <Choice
-            label="Pitch"
+            label={t("Pitch")}
             id="voice-pitch"
             value={settings.pitch}
             options={pitchOptions}
             onChange={(pitch) => update({ pitch })}
           />
           <Choice
-            label="Volume"
+            label={t("Volume")}
             id="voice-volume"
             value={settings.volume}
             options={volumeOptions}
@@ -180,7 +183,7 @@ export function VoiceSetting() {
           {changed ? (
             <Button variant="ghost" onClick={() => update({ ...defaultVoiceSettings })}>
               <RotateCcw aria-hidden="true" />
-              Reset
+              <T>Reset</T>
             </Button>
           ) : null}
         </div>

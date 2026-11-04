@@ -1,4 +1,5 @@
 import { object, text, strings, type SourceObject } from "@/lib/corpus/content";
+import { T } from "@/components/ui/T";
 export function SourceDetails({
   source,
   verification,
@@ -15,22 +16,22 @@ export function SourceDetails({
   const issues = strings(verification?.issues);
   return (
     <details className="source-details">
-      <summary>Source &amp; verification</summary>
+      <summary><T>Source & verification</T></summary>
       <dl>
         {id ? (
           <>
-            <dt>Canonical ID</dt>
+            <dt><T>Canonical ID</T></dt>
             <dd>{id}</dd>
           </>
         ) : null}
-        <dt>PDF page</dt>
+        <dt><T>PDF page</T></dt>
         <dd>
           {String(source.pdf_page ?? source.pdf_page_start ?? "Not supplied")}
           {source.pdf_page_end && source.pdf_page_end !== source.pdf_page_start
             ? ` to ${source.pdf_page_end}`
             : ""}
         </dd>
-        <dt>Printed page</dt>
+        <dt><T>Printed page</T></dt>
         <dd>
           {String(
             source.printed_page ?? source.printed_page_start ?? "Not supplied",
@@ -42,18 +43,18 @@ export function SourceDetails({
         </dd>
         {extraction ? (
           <>
-            <dt>Extraction</dt>
+            <dt><T>Extraction</T></dt>
             <dd>{extraction.replaceAll("_", " ")}</dd>
           </>
         ) : null}
         {verification ? (
           <>
-            <dt>Recorded status</dt>
+            <dt><T>Recorded status</T></dt>
             <dd>
               {text(verification.status)?.replaceAll("_", " ") ??
                 "Not supplied"}
             </dd>
-            <dt>Origin</dt>
+            <dt><T>Origin</T></dt>
             <dd>{text(verification.source_origin) ?? "Not supplied"}</dd>
           </>
         ) : null}
@@ -74,7 +75,7 @@ export function AudioNotice({ content }: { content: SourceObject }) {
   if (!content.track_indicator && !audio.track_indicator) return null;
   return (
     <p className="small muted">
-      Audio track {String(audio.track_indicator ?? content.track_indicator)}:{" "}
+      <T>Audio track</T> {String(audio.track_indicator ?? content.track_indicator)}:{" "}
       {audio.available === true
         ? "playback is unavailable until a licensed asset is configured."
         : "not included in the supplied source."}

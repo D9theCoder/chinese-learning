@@ -12,6 +12,8 @@ import { toggleStudyMark, type StudyMarkState } from "@/lib/progress/study-marks
 import { writingHref } from "@/lib/navigation/return-context";
 import { cn } from "@/lib/utils";
 import { studyState } from "@/components/ui/study-state";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const characterChipStudyStateClass =
   "border border-border bg-(color:--state-background) aria-[pressed=true]:bg-accent aria-[pressed=true]:border-selected-border [--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] data-[state=neutral]:bg-card hover:bg-(color:--state-background) [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform]";
@@ -46,7 +48,7 @@ export function WritingBadge({ status }: { status: WritingStatus }) {
 export function WritingStatusKey() {
   return (
     <details className="writing-status-key">
-      <summary>Writing status key</summary>
+      <summary><T>Writing status key</T></summary>
       <ul className="mt-2 mb-3.5 mx-0 source-list">
         <li>
           <WritingBadge status="neutral" />
@@ -59,8 +61,7 @@ export function WritingStatusKey() {
         </li>
       </ul>
       <p className="small muted">
-        The latest completed attempt sets each character’s status. A word is finished when every distinct
-        character is finished.
+        <T>The latest completed attempt sets each character’s status. A word is finished when every distinct character is finished.</T>
       </p>
     </details>
   );
@@ -100,6 +101,7 @@ export function StudyActions({
   compact?: boolean;
   unavailable?: boolean;
 }) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function toggle(field: "flagged" | "studied") {
@@ -108,7 +110,7 @@ export function StudyActions({
     try {
       await toggleStudyMark(id, field);
     } catch {
-      setError("Could not save. Check browser storage and retry.");
+      setError(t("Could not save. Check browser storage and retry."));
     } finally {
       setBusy(false);
     }
@@ -171,7 +173,7 @@ export function CharacterPracticeLinks({
         <StudyAlert variant="error">
           {writing.error}
           <Button variant="secondary" onClick={writing.retry}>
-            Retry writing status
+            <T>Retry writing status</T>
           </Button>
         </StudyAlert>
       )}

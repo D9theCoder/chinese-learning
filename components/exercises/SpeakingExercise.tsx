@@ -28,6 +28,8 @@ import {
 } from "@/lib/speech/recognition";
 import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const exerciseFeedbackClass = "block mt-1.5 mb-0 mx-0 text-(length:--type-label) leading-[1.5]";
 
@@ -41,11 +43,11 @@ export function SpeakingExercise({
   scored: boolean;
 }) {
   const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed) return <p className="small muted">Loading saved practice…</p>;
+  if (!session.loaded && !session.failed) return <p className="small muted"><T>Loading saved practice…</T></p>;
   return (
     <>
       {session.failed ? (
-        <Alert variant="error">Saved practice could not be read. Check browser storage.</Alert>
+        <Alert variant="error"><T>Saved practice could not be read. Check browser storage.</T></Alert>
       ) : null}
       <SpeakingForm
         key={session.latest?.id ?? "new"}
@@ -69,6 +71,7 @@ function SpeakingForm({
   scored: boolean;
   session: ExerciseAttemptSession;
 }) {
+  const t = useT();
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = savedResponses(session.latest);
   const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
@@ -152,7 +155,7 @@ function SpeakingForm({
     const result = scoreExercise(definition, responsesRef.current);
     if (!result) {
       setSaveFailed(true);
-      setMessage("This exercise has no supplied answer key to compare with.");
+      setMessage(t("This exercise has no supplied answer key to compare with."));
       return;
     }
     setSaveFailed(false);
@@ -172,7 +175,7 @@ function SpeakingForm({
       setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`);
     } catch {
       setSaveFailed(true);
-      setMessage("Your attempt could not be saved. Keep a copy and check browser storage.");
+      setMessage(t("Your attempt could not be saved. Keep a copy and check browser storage."));
     }
   }
 
@@ -185,10 +188,10 @@ function SpeakingForm({
       );
       markSubmitted();
       setSaveFailed(false);
-      setMessage("Saved as self-rated speaking practice. No automatic correctness score was applied.");
+      setMessage(t("Saved as self-rated speaking practice. No automatic correctness score was applied."));
     } catch {
       setSaveFailed(true);
-      setMessage("Your practice could not be saved. Keep a copy and check browser storage.");
+      setMessage(t("Your practice could not be saved. Keep a copy and check browser storage."));
     }
   }
 
@@ -199,7 +202,7 @@ function SpeakingForm({
     setResponses({});
     setScore(null);
     setRating("");
-    setMessage("New practice attempt. Your previous attempt is unchanged.");
+    setMessage(t("New practice attempt. Your previous attempt is unchanged."));
     setSaveFailed(false);
   }
 
@@ -212,15 +215,15 @@ function SpeakingForm({
   return (
     <div className="mt-3.5 mb-1 mx-0 exercise-runner">
       <fieldset className="exercise-item">
-        <legend>Record and listen</legend>
+        <legend><T>Record and listen</T></legend>
         <p className="small muted">
-          Audio stays in this browser and is never uploaded or saved with your attempt.
+          <T>Audio stays in this browser and is never uploaded or saved with your attempt.</T>
         </p>
         <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           {recorder.status === "recording" ? (
             <Button type="button" onClick={() => recorderRef.current?.stop()}>
               <Square aria-hidden="true" />
-              Stop recording
+              <T>Stop recording</T>
             </Button>
           ) : (
             <Button
@@ -239,7 +242,7 @@ function SpeakingForm({
             className="w-full mt-2.5 mb-0 mx-0"
             controls
             src={recorder.url}
-            aria-label="Your recording"
+            aria-label={t("Your recording")}
           />
         ) : null}
         {recorder.message ? (
@@ -254,7 +257,7 @@ function SpeakingForm({
       </fieldset>
 
       <fieldset className="exercise-item">
-        <legend>On-device transcript</legend>
+        <legend><T>On-device transcript</T></legend>
         {recognition.status === "error" ? (
           <Alert variant="error">{recognition.message}</Alert>
         ) : (
@@ -273,7 +276,7 @@ function SpeakingForm({
         <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           {recognition.canInstall ? (
             <Button type="button" variant="secondary" onClick={() => void recognitionRef.current?.install()}>
-              Install language pack
+              <T>Install language pack</T>
             </Button>
           ) : null}
           {recognition.canCheck && !recognition.canInstall ? (
@@ -294,24 +297,23 @@ function SpeakingForm({
           {recognition.status === "recording" ? (
             <Button type="button" onClick={() => recognitionRef.current?.stop()}>
               <Square aria-hidden="true" />
-              Stop listening
+              <T>Stop listening</T>
             </Button>
           ) : null}
           {recognition.status === "ready" || recognition.status === "result" ? (
             <Button type="button" variant="secondary" onClick={() => recognitionRef.current?.start()}>
               <Mic aria-hidden="true" />
-              Start listening
+              <T>Start listening</T>
             </Button>
           ) : null}
         </div>
         <p className="small muted">
-          Recognition is used only when the browser can process Mandarin on this device. This app does not
-          fall back to cloud recognition.
+          <T>Recognition is used only when the browser can process Mandarin on this device. This app does not fall back to cloud recognition.</T>
         </p>
       </fieldset>
 
       {definition.items.length > 1 ? (
-        <Field label="Transcript for" htmlFor={`${transcriptId}-item`}>
+        <Field label={t("Transcript for")} htmlFor={`${transcriptId}-item`}>
           <Select
             value={activeItemId}
             onValueChange={(next) => {
@@ -356,7 +358,7 @@ function SpeakingForm({
           rows={3}
           maxLength={10000}
           value={transcript}
-          placeholder="Type or dictate what you said"
+          placeholder={t("Type or dictate what you said")}
           aria-describedby={`${transcriptId}-help`}
           onChange={(event) => edit(event.target.value)}
         />
@@ -365,17 +367,17 @@ function SpeakingForm({
       {scored ? (
         <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           <Button type="button" disabled={!hasTranscript} onClick={compare}>
-            Compare content
+            <T>Compare content</T>
           </Button>
           {score && !identity.current.submitted ? (
             <Button type="button" variant="secondary" onClick={() => void saveScored()}>
-              Save attempt
+              <T>Save attempt</T>
             </Button>
           ) : null}
           {score || message ? (
             <Button type="button" variant="ghost" onClick={retake}>
               <RotateCcw aria-hidden="true" />
-              Practice again
+              <T>Practice again</T>
             </Button>
           ) : null}
         </div>
@@ -385,11 +387,10 @@ function SpeakingForm({
         <>
           <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
             <p className="mt-0 mb-1 mx-0 text-(length:--type-section) font-[650] exercise-score-value">
-              Content match {score.score} / 100
+              <T>Content match</T> {score.score} / 100
             </p>
             <p className="small">
-              {score.earnedPoints} of {score.maxPoints} content points. This compares words only; it is not a
-              pronunciation or tone score.
+              {score.earnedPoints} of {score.maxPoints} <T>content points. This compares words only; it is not a pronunciation or tone score.</T>
             </p>
           </Alert>
           {definition.items.map((item) => {
@@ -413,7 +414,7 @@ function SpeakingForm({
 
       <SelfRatingSelect
         id={`${transcriptId}-rating`}
-        label="Self-rating"
+        label={t("Self-rating")}
         help={
           scored
             ? "Use this when on-device recognition is unavailable or when you only want your own judgement."
@@ -430,7 +431,7 @@ function SpeakingForm({
           disabled={!rating}
           onClick={() => void saveSelfRated()}
         >
-          Save self-rated practice
+          <T>Save self-rated practice</T>
         </Button>
       </div>
 

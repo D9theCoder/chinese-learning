@@ -3,6 +3,7 @@ import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { LessonsHero } from "@/components/lessons/LessonsHero";
 import { Badge } from "@/components/ui/badge";
 import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
+import { T } from "@/components/ui/T";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your lessons" };
 export default async function LessonsPage() {
@@ -13,7 +14,7 @@ export default async function LessonsPage() {
       <LessonsHero lessons={lessons} />
       <LessonCatalog lessons={lessons} />
       <div className="mt-[30px] mb-1.5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="m-0">Language points</h2>
+        <h2 className="m-0"><T>Language points</T></h2>
       </div>
       {repository.book.appendices.map((appendix) => (
         <LessonEntry key={appendix.id}>
@@ -24,7 +25,7 @@ export default async function LessonsPage() {
                 {appendix.completeness}
               </Badge>
               <p className="text-(length:--type-label) text-muted-foreground">
-                The source includes the beginning of this summary.
+                <T>The source includes the beginning of this summary.</T>
               </p>
             </div>
           </LessonRow>

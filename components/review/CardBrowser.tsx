@@ -9,8 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { StudyAlert } from "@/components/ui/study-alert";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { StudyFilterRow } from "@/components/review/SessionHeading";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
@@ -34,7 +37,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       setRemoving(null);
       setMessage(success);
     } catch {
-      setError("The card could not be updated. Check browser storage and retry.");
+      setError(t("The card could not be updated. Check browser storage and retry."));
     } finally {
       setBusy(false);
     }
@@ -42,7 +45,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
   return (
     <div className="card-browser">
       <StudyFilterRow>
-        <LabeledField label="Find an enrolled card" htmlFor="card-query">
+        <LabeledField label={t("Find an enrolled card")} htmlFor="card-query">
           <Input
             id="card-query"
             value={query}
@@ -51,10 +54,10 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
               setQuery(event.target.value);
               setLimit(20);
             }}
-            placeholder="Hanzi, pinyin, or meaning"
+            placeholder={t("Hanzi, pinyin, or meaning")}
           />
         </LabeledField>
-        <LabeledField label="Card type" htmlFor="card-kind">
+        <LabeledField label={t("Card type")} htmlFor="card-kind">
           <Select
             value={kind}
             onValueChange={(value) => {
@@ -66,13 +69,13 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All types</SelectItem>
-              <SelectItem value="recognition">Recognition</SelectItem>
-              <SelectItem value="writing">Writing</SelectItem>
+              <SelectItem value="all"><T>All types</T></SelectItem>
+              <SelectItem value="recognition"><T>Recognition</T></SelectItem>
+              <SelectItem value="writing"><T>Writing</T></SelectItem>
             </SelectContent>
           </Select>
         </LabeledField>
-        <LabeledField label="Card status" htmlFor="card-status">
+        <LabeledField label={t("Card status")} htmlFor="card-status">
           <Select
             value={status}
             onValueChange={(value) => {
@@ -84,9 +87,9 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All cards</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="paused">Paused</SelectItem>
+              <SelectItem value="all"><T>All cards</T></SelectItem>
+              <SelectItem value="active"><T>Active</T></SelectItem>
+              <SelectItem value="paused"><T>Paused</T></SelectItem>
             </SelectContent>
           </Select>
         </LabeledField>
@@ -94,13 +97,13 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}
       {message ? <StudyAlert variant="success">{message}</StudyAlert> : null}
       <p className="small muted" role="status">
-        {filtered.length} matching {filtered.length === 1 ? "card" : "cards"} ·{" "}
-        {cards.filter((card) => card.suspended).length} paused
+        {filtered.length} <T>matching</T> {filtered.length === 1 ? "card" : "cards"} ·{" "}
+        {cards.filter((card) => card.suspended).length} <T>paused</T>
       </p>
       {!filtered.length ? (
         <StudyEmpty>
-          <h2>No matching cards</h2>
-          <p>Change the filters or add vocabulary from its detail sheet.</p>
+          <h2><T>No matching cards</T></h2>
+          <p><T>Change the filters or add vocabulary from its detail sheet.</T></p>
         </StudyEmpty>
       ) : (
         <ul className="list-none p-0 card-browser-list">
@@ -134,8 +137,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                 {removing === card.id ? (
                   <div className="[flex-basis:100%] remove-card-confirmation">
                     <p>
-                      Remove this card and its schedule? Review history is retained. You can enroll it again
-                      later.
+                      <T>Remove this card and its schedule? Review history is retained. You can enroll it again later.</T>
                     </p>
                     <Button
                       variant="destructive"
@@ -144,15 +146,15 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                         void change(() => removeCard(card.id), "Card removed. Review history was retained.")
                       }
                     >
-                      Remove card
+                      <T>Remove card</T>
                     </Button>
                     <Button variant="ghost" disabled={busy} onClick={() => setRemoving(null)}>
-                      Cancel
+                      <T>Cancel</T>
                     </Button>
                   </div>
                 ) : (
                   <Button variant="ghost" disabled={busy} onClick={() => setRemoving(card.id)}>
-                    Remove…
+                    <T>Remove…</T>
                   </Button>
                 )}
               </div>
@@ -162,7 +164,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       )}
       {filtered.length > limit ? (
         <Button variant="secondary" onClick={() => setLimit((value) => value + 20)}>
-          Load more cards
+          <T>Load more cards</T>
         </Button>
       ) : null}
     </div>

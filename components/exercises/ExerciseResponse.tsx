@@ -5,8 +5,11 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
+  const t = useT();
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -30,7 +33,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         if (active) {
           setFailed(true);
           setMessage(
-            "Saved responses could not be read. Check browser storage.",
+            t("Saved responses could not be read. Check browser storage."),
           );
         }
       });
@@ -40,7 +43,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
       if (draft.current && edited.current)
         void db.exerciseAttempts.put(draft.current).catch(() => {});
     };
-  }, [exerciseId]);
+  }, [exerciseId, t]);
   async function persist(completed: boolean) {
     if (!draft.current) return;
     try {
@@ -54,7 +57,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
     } catch {
       setFailed(true);
       setMessage(
-        "Your response could not be saved. Keep a copy and check browser storage.",
+        t("Your response could not be saved. Keep a copy and check browser storage."),
       );
     }
   }
@@ -80,7 +83,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   return (
     <div className="source-group">
       <Field
-        label="Your response to this exercise"
+        label={t("Your response to this exercise")}
         htmlFor={`response-${exerciseId}`}
         helpId={`response-help-${exerciseId}`}
         help="You can number your answers to match the source questions. No source answer key is provided; responses are saved as personal practice, without a correctness score."
@@ -96,7 +99,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
           }}
           onChange={(event) => change(event.target.value)}
           maxLength={10000}
-          placeholder="Write your response here"
+          placeholder={t("Write your response here")}
         />
       </Field>
       <Button
@@ -107,7 +110,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
         }}
         disabled={!answer.trim()}
       >
-        Save response
+        <T>Save response</T>
       </Button>
       {message ? (
         <Alert

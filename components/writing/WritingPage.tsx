@@ -23,6 +23,8 @@ import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
 import { StrokePractice } from "./StrokePracticeLazy";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const practiceNavClass = "grid [grid-template-columns:44px_minmax(0,_1fr)_44px] gap-2 items-end mb-3.5";
 
@@ -54,6 +56,7 @@ export function WritingPage() {
   return <WritingPractice key={view.generation} />;
 }
 function WritingPractice() {
+  const t = useT();
   const router = useRouter();
   const [selected, setSelected] = useState<Selection | null>(null);
   const [choices, setChoices] = useState<Selection[]>([]);
@@ -153,7 +156,7 @@ function WritingPractice() {
       if (!response?.ok) {
         if (active) {
           setTone("error");
-          setMessage("Source characters need a connection. Reconnect and try again.");
+          setMessage(t("Source characters need a connection. Reconnect and try again."));
         }
         return;
       }
@@ -199,14 +202,14 @@ function WritingPractice() {
     })().catch(() => {
       if (active) {
         setTone("error");
-        setMessage("Source characters need a connection. Reconnect and try again.");
+        setMessage(t("Source characters need a connection. Reconnect and try again."));
       }
     });
     return () => {
       active = false;
       abort.abort();
     };
-  }, []);
+  }, [t]);
   const index = choices.findIndex((choice) => choice.character === selected?.character);
   function choose(choice: Selection) {
     setSelected(choice);
@@ -244,7 +247,7 @@ function WritingPractice() {
               </a>
             </Button>
           ) : null}
-          <h1>Writing practice</h1>
+          <h1><T>Writing practice</T></h1>
         </div>
         <PracticeGoal />
         {selected && (
@@ -287,7 +290,7 @@ function WritingPractice() {
             <Button
               variant="secondary"
               size="icon"
-              aria-label="Previous character"
+              aria-label={t("Previous character")}
               disabled={index <= 0}
               onClick={() => choose(choices[index - 1])}
             >
@@ -305,7 +308,7 @@ function WritingPractice() {
             <Button
               variant="secondary"
               size="icon"
-              aria-label="Next character"
+              aria-label={t("Next character")}
               disabled={index < 0 || index >= choices.length - 1}
               onClick={() => choose(choices[index + 1])}
             >
@@ -325,7 +328,7 @@ function WritingPractice() {
                 study.retry();
               }}
             >
-              Retry reading progress
+              <T>Retry reading progress</T>
             </Button>
           </Alert>
         ) : null}
@@ -342,7 +345,7 @@ function WritingPractice() {
           />
         ) : (
           <Button asChild>
-            <Link href="/lessons">Choose a lesson</Link>
+            <Link href="/lessons"><T>Choose a lesson</T></Link>
           </Button>
         )}
       </div>

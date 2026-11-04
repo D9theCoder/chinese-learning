@@ -6,6 +6,7 @@ import { chapterLabel, modeLabels } from "@/lib/quiz/labels";
 import { QuizGame } from "@/components/quiz/QuizGame";
 import { Button } from "@/components/ui/button";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { T } from "@/components/ui/T";
 export const dynamic = "force-dynamic";
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
@@ -31,10 +32,10 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   if (!config)
     return (
       <StudyEmpty>
-        <h1>This quiz link is incomplete</h1>
-        <p>Choose a game and chapters to start a new quiz.</p>
+        <h1><T>This quiz link is incomplete</T></h1>
+        <p><T>Choose a game and chapters to start a new quiz.</T></p>
         <Button asChild>
-          <Link href="/quiz">Set up a quiz</Link>
+          <Link href="/quiz"><T>Set up a quiz</T></Link>
         </Button>
       </StudyEmpty>
     );

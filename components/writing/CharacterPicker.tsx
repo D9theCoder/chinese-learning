@@ -23,6 +23,8 @@ import { writingLabels } from "@/components/progress/StudyProgress";
 import { cn } from "@/lib/utils";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { T } from "@/components/ui/T";
 
 const characterPickerClass =
   "flex flex-col z-[50] w-[min(400px,_calc(100vw_-_24px))] max-h-(--radix-popover-content-available-height) overflow-y-auto [overscroll-behavior:contain] pt-3 pb-3.5 px-4 border border-border rounded-(--radius) bg-card text-foreground [box-shadow:none] [&[data-slot='popover-content'][data-state]]:[animation:none]";
@@ -56,6 +58,7 @@ function CharacterGrid({
   onChoose: (choice: CharacterChoice) => void;
   ref: Ref<CharacterGridHandle>;
 }) {
+  const t = useT();
   const grid = useRef<HTMLDivElement>(null);
   const rowSizer = useRef<HTMLDivElement>(null);
   const options = useRef(new Map<number, HTMLButtonElement>());
@@ -164,7 +167,7 @@ function CharacterGrid({
       id={`${id}-results`}
       className={cn(characterPickerGridClass, "character-picker-grid")}
       role="listbox"
-      aria-label="Source characters"
+      aria-label={t("Source characters")}
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
       onKeyDown={navigate}
       onBlurCapture={(event) => {
@@ -249,6 +252,7 @@ export function CharacterPicker({
   marksLoading?: boolean;
   marksError?: boolean;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [lesson, setLesson] = useState<number | null>(null);
@@ -266,7 +270,7 @@ export function CharacterPicker({
   );
 
   return (
-    <Field label="Choose a source character" htmlFor="writing-character">
+    <Field label={t("Choose a source character")} htmlFor="writing-character">
       <Popover
         open={open}
         onOpenChange={(value) => {
@@ -290,7 +294,7 @@ export function CharacterPicker({
           align="center"
           sideOffset={8}
           collisionPadding={12}
-          aria-label="Choose a source character"
+          aria-label={t("Choose a source character")}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             // Focusing the search field on open summons the virtual keyboard on
@@ -302,12 +306,12 @@ export function CharacterPicker({
         >
           <div className="flex items-center justify-between gap-3 mb-1.5 character-picker-heading">
             <h2 ref={heading} tabIndex={-1}>
-              Find a character
+              <T>Find a character</T>
             </h2>
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Close character picker"
+              aria-label={t("Close character picker")}
               onClick={() => {
                 setOpen(false);
                 setQuery("");
@@ -320,10 +324,10 @@ export function CharacterPicker({
             <InputGroup>
               <InputGroupInput
                 id={`${id}-search`}
-                aria-label="Search characters"
+                aria-label={t("Search characters")}
                 ref={search}
                 type="search"
-                placeholder="Hanzi, pinyin, English"
+                placeholder={t("Hanzi, pinyin, English")}
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={100}
@@ -349,8 +353,8 @@ export function CharacterPicker({
               size="icon"
               className="size-11"
               aria-pressed={flaggedOnly}
-              aria-label="Flagged only"
-              title="Flagged only"
+              aria-label={t("Flagged only")}
+              title={t("Flagged only")}
               disabled={marksLoading || marksError}
               onClick={() => setFlaggedOnly((value) => !value)}
             >
@@ -361,8 +365,8 @@ export function CharacterPicker({
               size="icon"
               className="size-11"
               aria-pressed={lesson !== null}
-              aria-label="Filter by lesson"
-              title="Filter by lesson"
+              aria-label={t("Filter by lesson")}
+              title={t("Filter by lesson")}
               onClick={() => setLesson((value) => (value === null ? 1 : null))}
             >
               <BookOpen size={18} aria-hidden="true" />
@@ -375,7 +379,7 @@ export function CharacterPicker({
                 setLesson(Number(value));
               }}
             >
-              <SelectTrigger id={`${id}-lesson`} className="character-picker-lesson" aria-label="Lesson">
+              <SelectTrigger id={`${id}-lesson`} className="character-picker-lesson" aria-label={t("Lesson")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper" align="start">
@@ -387,7 +391,7 @@ export function CharacterPicker({
                   .sort((a, b) => a - b)
                   .map((number) => (
                     <SelectItem key={number} value={String(number)}>
-                      Lesson {number}
+                      <T>Lesson</T> {number}
                     </SelectItem>
                   ))}
               </SelectContent>
@@ -399,7 +403,7 @@ export function CharacterPicker({
                 "Reading saved flags…"
               ) : (
                 <>
-                  {filtered.length} {filtered.length === 1 ? "character" : "characters"} · All lessons
+                  {filtered.length} {filtered.length === 1 ? "character" : "characters"} <T>· All lessons</T>
                 </>
               )}
             </p>
