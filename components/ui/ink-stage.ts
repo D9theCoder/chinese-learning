@@ -204,9 +204,10 @@ const fragment = /* glsl */ `
     float depth = level(sealField, 2.2) + (fbm(p * 0.045 + uSeed) - 0.5) * 0.35;
     float sweep = 0.62 - gather * 0.9;
     float sealAlpha = outline * smoothstep(sweep, sweep + 0.1, depth);
-    // The settled seal is a stamp: the paste misses a few fibres of the paper.
+    // The seal is a stamp: the paste misses a few fibres of the paper. The
+    // fibres drop out as the seal condenses, not only once the turn has ended.
     float stamp = smoothstep(0.66, 0.74, fbm(p * 0.11 + uSeed * 5.0));
-    sealAlpha *= 1.0 - stamp * 0.5 * smoothstep(0.85, 1.0, morph);
+    sealAlpha *= 1.0 - stamp * 0.5 * smoothstep(0.02, 0.3, gather);
 
     vec3 color = mix(mix(ink, brushColor, brushAlpha), uSealColor, sealAlpha);
     float alpha = max(max(floodAlpha, brushAlpha), sealAlpha);
