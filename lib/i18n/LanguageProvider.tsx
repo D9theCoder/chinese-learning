@@ -1,0 +1,62 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
+import {
+  languageStorageKey,
+  readLanguage,
+  translate,
+  writeLanguage,
+  type Catalog,
+  type Language,
+  type Params,
+} from "./index";
+import id from "./messages.id.json";
+
+const catalogs: Record<Language, Catalog | undefined> = { en: undefined, id };
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === languageStorageKey) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+type Translate = (key: string, params?: Params) => string;
+type Context = { language: Language; setLanguage: (language: Language) => void; t: Translate };
+
+const LanguageContext = createContext<Context>({
+  language: "en",
+  setLanguage: () => {},
+  t: (key, params) => translate(undefined, key, params),
+});
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  // The server and first client render use English; the stored choice applies after hydration.
+  const language = useSyncExternalStore(subscribe, readLanguage, () => "en" as const);
+  const setLanguage = useCallback((next: Language) => {
+    writeLanguage(next);
+    listeners.forEach((listener) => listener());
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+  const value = useMemo<Context>(
+    () => ({
+      language,
+      setLanguage,
+      t: (key, params) => translate(catalogs[language], key, params),
+    }),
+    [language, setLanguage],
+  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+export const useLanguage = () => useContext(LanguageContext);
+/** Returns the translate function for the active language. */
+export const useT = () => useContext(LanguageContext).t;

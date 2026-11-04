@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon, type IconName } from "@/components/layout/Icon";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { db } from "@/lib/storage/db.client";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
@@ -59,6 +60,7 @@ const hubs = {
 >;
 
 export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
+  const t = useT();
   const hub = hubs[kind];
   const recent = useLiveQuery(async () => {
     try {
@@ -79,17 +81,17 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
   return (
     <>
       <div className="mb-[30px]">
-        <h1>{hub.title}</h1>
-        <p className="text-muted-foreground">{hub.description}</p>
+        <h1>{t(hub.title)}</h1>
+        <p className="text-muted-foreground">{t(hub.description)}</p>
       </div>
       <Card className="block p-0 overflow-hidden @container">
-        <nav aria-label={`${hub.title} activities`}>
+        <nav aria-label={t("{title} activities", { title: t(hub.title) })}>
           {hub.entries.map((entry) => (
             <HubRow href={entry.href} key={entry.href}>
               <Icon name={entry.icon} size={26} />
               <span className="grid flex-1 min-w-0 gap-1.5 [overflow-wrap:anywhere] @max-[18rem]:col-span-full @max-[18rem]:row-start-2">
-                <span className="text-(length:--type-title) font-[650] text-primary">{entry.title}</span>
-                <span>{entry.description}</span>
+                <span className="text-(length:--type-title) font-[650] text-primary">{t(entry.title)}</span>
+                <span>{t(entry.description)}</span>
               </span>
               <Icon name="next" size={20} />
             </HubRow>
@@ -98,17 +100,17 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
       </Card>
       {recent === "unavailable" ? (
         <StudyAlert variant="error">
-          Your saved place could not be read. You can still choose an activity above.
+          {t("Your saved place could not be read. You can still choose an activity above.")}
         </StudyAlert>
       ) : recent ? (
         <section className="mt-8" aria-labelledby="hub-resume-title">
           <h2 id="hub-resume-title" className="text-(length:--type-section)">
-            Pick up where you left off
+            {t("Pick up where you left off")}
           </h2>
           <p>{recent.label}</p>
           <Button asChild>
             <Link href={resumeStudyHref(recent.href)}>
-              Continue {kind === "learn" ? "learning" : "handwriting"}
+              {kind === "learn" ? t("Continue learning") : t("Continue handwriting")}
               <Icon name="arrow" />
             </Link>
           </Button>

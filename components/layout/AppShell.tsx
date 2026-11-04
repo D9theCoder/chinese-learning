@@ -6,6 +6,7 @@ import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
   desktopDestinations,
@@ -27,6 +28,7 @@ const settings: Destination = {
 };
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const t = useT();
   const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
     <>
@@ -34,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="fixed top-2 left-3 z-[100] bg-surface p-3 -translate-y-[150%] focus:translate-y-0"
         href="#main"
       >
-        Skip to content
+        {t("Skip to content")}
       </a>
       <header className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
         <Link href="/" className={headerBarClass}>
@@ -44,55 +46,55 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             习
           </span>
-          <span>Chinese learning</span>
+          <span>{t("Chinese learning")}</span>
         </Link>
         <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />
           <HeaderSettingsLink
             href={settings.href}
-            aria-label="Settings"
+            aria-label={t("Settings")}
             aria-current={current(settings)}
           >
             <Icon name={settings.icon} />
-            <span className="max-xs:hidden">Settings</span>
+            <span className="max-xs:hidden">{t("Settings")}</span>
           </HeaderSettingsLink>
         </div>
       </header>
       <div className="app-layout m-auto flex max-w-[1320px]">
-        <SlidingGroup as="nav" className="desktop-nav" aria-label="Main navigation">
+        <SlidingGroup as="nav" className="desktop-nav" aria-label={t("Main navigation")}>
           {desktopDestinations.map((item) => (
             <Link key={item.href} href={item.href} aria-current={current(item)}>
               <Icon name={item.icon} />
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
           <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
           <Link href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
             <Icon name="search" />
-            Vocabulary
+            {t("Vocabulary")}
           </Link>
           <Link
             href="/quiz"
             aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}
           >
             <Icon name="quiz" />
-            Quiz
+            {t("Quiz")}
           </Link>
           <Link href={settings.href} aria-current={current(settings)}>
             <Icon name={settings.icon} />
-            {settings.label}
+            {t(settings.label)}
           </Link>
-          <p>Your learning records stay on this device.</p>
+          <p>{t("Your learning records stay on this device.")}</p>
         </SlidingGroup>
         <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>
       </div>
-      <SlidingGroup as="nav" className="bottom-nav" aria-label="Mobile navigation">
+      <SlidingGroup as="nav" className="bottom-nav" aria-label={t("Mobile navigation")}>
         {mobileDestinations.map((item) => (
           <Link key={item.href} href={item.href} aria-current={current(item)}>
             <Icon name={item.icon} />
-            <span>{item.label}</span>
+            <span>{t(item.label)}</span>
           </Link>
         ))}
       </SlidingGroup>

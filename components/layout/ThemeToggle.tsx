@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { currentTheme, readPreference, setPreference, subscribeTheme } from "@/lib/ui/theme";
 
 // Four-point sparkles [x, y, size] and faint dust stars [x, y, r], kept clear of the moon.
@@ -18,6 +19,7 @@ const backCloud = [[0, 28, 6], [10, 26, 6], [21, 29, 6], [32, 26, 7], [44, 29, 6
  * glides in from the other (and back). The scene's motion and colors live in
  * app/styles/theme.css, keyed on <html data-theme>. */
 export function ThemeToggle() {
+  const t = useT();
   const id = useId().replace(/:/g, "");
   const theme = useSyncExternalStore(subscribeTheme, currentTheme, () => "light" as const);
   // Clouds drift only on a real switch, not when the first paint resolves the theme.
@@ -35,8 +37,8 @@ export function ThemeToggle() {
     previous.current = theme;
   }, [ready, dark, theme]);
   return (
-    <Button type="button" variant="ghost" className="theme-toggle" aria-pressed={dark} aria-label="Dark theme"
-      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+    <Button type="button" variant="ghost" className="theme-toggle" aria-pressed={dark} aria-label={t("Dark theme")}
+      title={dark ? t("Switch to light theme") : t("Switch to dark theme")}
       onClick={() => {
         const next = dark ? "light" : "dark";
         // Choosing the device's own setting returns to following the device.

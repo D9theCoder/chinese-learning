@@ -18,9 +18,11 @@ import { summarizeReviewCards } from "@/lib/review/summary";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { BackupStatus } from "@/components/settings/BackupStatus";
 import { Bookmark, Gamepad2, History } from "lucide-react";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
+  const t = useT();
   const recent = useLiveQuery(async () => {
     try {
       return (
@@ -57,28 +59,29 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     lessons[0];
   const reviewNote =
     reviewCards === null
-      ? "Saved review cards could not be read. Open review to retry."
+      ? t("Saved review cards could not be read. Open review to retry.")
       : review
         ? review.due.length
-          ? `${review.due.length} enrolled ${review.due.length === 1 ? "card is" : "cards are"} due.`
+          ? t(review.due.length === 1 ? "{count} enrolled card is due." : "{count} enrolled cards are due.", { count: review.due.length })
           : review.enrolled
             ? review.paused === review.enrolled
-              ? `${review.enrolled} enrolled. All cards are paused.`
-              : `${review.enrolled} enrolled. All caught up for now.${review.paused ? ` ${review.paused} paused.` : ""}`
-            : "Add vocabulary to review when you want to revisit it."
-        : "Checking your review cards...";
+              ? t("{count} enrolled. All cards are paused.", { count: review.enrolled })
+              : t("{count} enrolled. All caught up for now.", { count: review.enrolled }) +
+                (review.paused ? " " + t("{count} paused.", { count: review.paused }) : "")
+            : t("Add vocabulary to review when you want to revisit it.")
+        : t("Checking your review cards...");
   if (!current)
     return (
       <StudyEmpty>
-        <h1>Your study space</h1>
-        <p>Your lessons could not be loaded. Check that the textbook files are connected, then reload.</p>
+        <h1>{t("Your study space")}</h1>
+        <p>{t("Your lessons could not be loaded. Check that the textbook files are connected, then reload.")}</p>
       </StudyEmpty>
     );
   return (
     <>
       <div className="mb-[30px]">
-        <h1>Your study space</h1>
-        <p className="text-muted-foreground">Read at your pace. Practice what you learn.</p>
+        <h1>{t("Your study space")}</h1>
+        <p className="text-muted-foreground">{t("Read at your pace. Practice what you learn.")}</p>
       </div>
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
@@ -95,13 +98,13 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           </span>
           {otherActivity ? (
             <div className="recent-study pb-6 mb-6 border-b border-(color:--border) [.night-panel_&]:border-b-[rgb(255_255_255/0.18)]">
-              <h2>{otherActivity.label}</h2>
+              <h2>{t(otherActivity.label)}</h2>
               <p className="text-(length:--type-label) text-on-night-muted">
-                Your latest study activity. Return to your saved place.
+                {t("Your latest study activity. Return to your saved place.")}
               </p>
               <Button asChild data-tone="gold" className="mt-5 w-full justify-between!">
                 <Link href={resumeStudyHref(otherActivity.href)}>
-                  Continue learning
+                  {t("Continue learning")}
                   <Icon name="arrow" />
                 </Link>
               </Button>
@@ -121,7 +124,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
             ) : null}
             <p className="m-0 text-(length:--type-title) text-on-night">{current.title.en}</p>
             <p className="mt-1 mb-0 text-(length:--type-label) text-on-night-muted">
-              Lesson {current.lesson_number}
+              {t("Lesson {number}", { number: current.lesson_number })}
             </p>
             <Button
               asChild
@@ -138,9 +141,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               >
                 {progress
                   ? otherActivity
-                    ? "Continue textbook lesson"
-                    : "Continue learning"
-                  : `Start Lesson ${current.lesson_number}`}
+                    ? t("Continue textbook lesson")
+                    : t("Continue learning")
+                  : t("Start Lesson {number}", { number: current.lesson_number })}
                 <Icon name="arrow" />
               </Link>
             </Button>
@@ -148,48 +151,48 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         </NightPanel>
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3 mt-0 mb-1.5">
-            <h2 className="m-0">Explore lessons</h2>
+            <h2 className="m-0">{t("Explore lessons")}</h2>
             <Button asChild variant="ghost">
-              <Link href="/lessons">View all</Link>
+              <Link href="/lessons">{t("View all")}</Link>
             </Button>
           </div>
           <LessonCatalog lessons={exploreWindow(lessons, lessons.indexOf(current))} />
           <Button asChild variant="ghost">
             <Link href="/vocabulary">
               <Icon name="search" />
-              Explore vocabulary
+              {t("Explore vocabulary")}
             </Link>
           </Button>
         </section>
       </div>
       {recent === "unavailable" ? (
         <StudyAlert variant="error">
-          Your latest study activity could not be read. Check browser storage.
+          {t("Your latest study activity could not be read. Check browser storage.")}
         </StudyAlert>
       ) : null}
       <div className="grid gap-3.5 mt-2 mb-7 md:grid-cols-3">
         <HubTile
           href="/review"
-          title="Review"
+          title={t("Review")}
           icon={<History aria-hidden="true" />}
           glyph={reviewMark}
           attention={Boolean(review?.due.length)}
           description={reviewNote}
-          detail={review?.due.length ? `${review.due.length} due` : undefined}
+          detail={review?.due.length ? t("{count} due", { count: review.due.length }) : undefined}
         />
         <HubTile
           href="/quiz"
-          title="Quiz"
+          title={t("Quiz")}
           icon={<Gamepad2 aria-hidden="true" />}
           glyph={quizMark}
-          description="Play a round on the chapters you choose."
+          description={t("Play a round on the chapters you choose.")}
         />
         <HubTile
           href="/express/flagged"
-          title="Flagged material"
+          title={t("Flagged material")}
           icon={<Bookmark aria-hidden="true" />}
           glyph={savedMark}
-          description="Return to what you saved for later."
+          description={t("Return to what you saved for later.")}
         />
       </div>
       <BackupStatus reminder />
