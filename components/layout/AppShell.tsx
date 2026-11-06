@@ -6,6 +6,8 @@ import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { Tutor } from "@/components/tutor/Tutor";
+import { TutorProvider } from "@/components/tutor/TutorProvider";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
@@ -31,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const t = useT();
   const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
-    <>
+    <TutorProvider>
       <a
         className="fixed top-2 left-3 z-[100] bg-surface p-3 -translate-y-[150%] focus:translate-y-0"
         href="#main"
@@ -98,6 +100,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         ))}
       </SlidingGroup>
-    </>
+      <Tutor />
+    </TutorProvider>
   );
 }

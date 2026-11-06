@@ -74,3 +74,6 @@ Desktop.ini
 
 .agents/
 next-env.d.ts
+
+# Local AI tutor vault key (generated when CHINESE_TUTOR_VAULT_KEY is unset)
+/.data/
