@@ -27,12 +27,8 @@ const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 export function SettingsPage() {
   const { t, language } = useLanguage();
   const preferences = useLiveQuery(() => db.preferences.toArray());
-  const [message, setMessageText] = useState<{ key: string; params?: Params } | null>(null);
-  const [failed, setFailed] = useState(false);
-  const setMessage = (value: string, error = true, params?: Params) => {
-    setFailed(error);
-    setMessageText({ key: value, params });
-  };
+  const [message, setMessageText] = useState<{ key: string; params?: Params; failed: boolean } | null>(null);
+  const setMessage = (value: string, error = true, params?: Params) => setMessageText({ key: value, params, failed: error });
   type BackupSelection = {
     file: string;
     name: string;
@@ -303,7 +299,7 @@ export function SettingsPage() {
         </Alert>
       ) : null}
       {message ? (
-        <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
+        <Alert variant={message.failed ? "error" : "success"} role={message.failed ? undefined : "status"}>
           {t(message.key, message.params)}
         </Alert>
       ) : null}

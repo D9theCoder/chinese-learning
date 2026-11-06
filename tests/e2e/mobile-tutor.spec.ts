@@ -18,11 +18,11 @@ async function connectProvider(page: Page) {
   await expect(page.getByText(/Encrypted credential [0-9a-f]{8}, 2 models shown/)).toBeVisible();
 }
 
-test("tutor API refuses foreign requests and never returns keys", async ({ request }) => {
+test("tutor API refuses foreign requests and never returns keys", async ({ request, baseURL }) => {
   const foreign = await request.post("/api/tutor/chat", { data: {} });
   expect(foreign.status()).toBe(403);
   const sealed = await request.post("/api/tutor/credentials", {
-    headers: { "x-tutor-client": "1", origin: "http://127.0.0.1:3000" },
+    headers: { "x-tutor-client": "1", origin: new URL(baseURL!).origin },
     data: { protocol: "anthropic", baseUrl: "https://api.anthropic.com", apiKey },
   });
   expect(sealed.status()).toBe(200);

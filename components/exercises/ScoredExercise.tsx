@@ -271,11 +271,11 @@ export function ScoredExercise({
   revision: string;
 }) {
   const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed)
+  if (session.status === "loading")
     return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved responses…</T></p>;
   return (
     <>
-      {session.failed ? (
+      {session.status === "failed" ? (
         <Alert variant="error"><T>Saved responses could not be read. Check browser storage.</T></Alert>
       ) : null}
       <ScoredForm
@@ -304,8 +304,7 @@ function ScoredForm({
   const savedScore = useMemo(() => readSavedScore(session.latest, revision), [session.latest, revision]);
   const [score, setScore] = useState<ExerciseScore | null>(() => savedScore?.score ?? null);
   const [staleScore, setStaleScore] = useState(() => savedScore?.stale ?? false);
-  const [message, setMessage] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
@@ -314,10 +313,10 @@ function ScoredForm({
     if (identity.current.submitted) return;
     try {
       await db.exerciseAttempts.put(draftAttempt(definition.id, identity.current, responsesRef.current));
-      setSaveFailed(false);
+      // A saved draft retires an earlier save error but keeps any other notice.
+      setNotice((current) => (current?.failed ? null : current));
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your response could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
   const draft = useDraftSaver(() => void persistDraft());
@@ -329,7 +328,7 @@ function ScoredForm({
     setResponses(next);
     setScore(null);
     setStaleScore(false);
-    setMessage("");
+    setNotice(null);
     draft.schedule();
   }
 
@@ -341,11 +340,9 @@ function ScoredForm({
         scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`);
+      setNotice({ text: `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`, failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your attempt could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your attempt could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -356,8 +353,7 @@ function ScoredForm({
     setResponses({});
     setScore(null);
     setStaleScore(false);
-    setMessage(t("New practice attempt. Your previous attempt is unchanged."));
-    setSaveFailed(false);
+    setNotice({ text: t("New practice attempt. Your previous attempt is unchanged."), failed: false });
   }
 
   const hasResponse = anyResponse(responses);
@@ -485,14 +481,12 @@ function ScoredForm({
           onClick={() => {
             const result = scoreExercise(definition, responsesRef.current);
             if (!result) {
-              setSaveFailed(true);
-              setMessage(t("This exercise has no supplied answer key, so it cannot be checked."));
+              setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
               return;
             }
-            setSaveFailed(false);
             setScore(result);
             setStaleScore(false);
-            setMessage("");
+            setNotice(null);
           }}
         >
           <T>Check answers</T>
@@ -502,7 +496,7 @@ function ScoredForm({
             <T>Save attempt</T>
           </Button>
         ) : null}
-        {score || message ? (
+        {score || notice ? (
           <Button type="button" variant="ghost" className="h-auto min-h-11" onClick={retake}>
             <RotateCcw aria-hidden="true" />
             <T>Practice again</T>
@@ -526,7 +520,7 @@ function ScoredForm({
         </Alert>
       ) : null}
 
-      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
+      {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
     </div>
   );
 }

@@ -59,17 +59,17 @@ export default function StrokePractice({
   const resumeQuiz = useRef<(() => void) | null>(null);
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
-  const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
-  const [feedbackKind, setFeedbackKind] = useState<FeedbackKind>("neutral");
-  const [failed, setFailed] = useState(false);
-  // Only a load that actually failed offers Retry; ordinary loading never does.
-  const [loadFailed, setLoadFailed] = useState(false);
-  function setFeedback(value: string, error = false, kind: FeedbackKind = "neutral") {
-    setFailed(error);
-    setFeedbackKind(kind);
-    setFeedbackText(value);
+  const [{ text: feedback, kind: feedbackKind }, setFeedbackState] = useState<{ text: string; kind: FeedbackKind }>({
+    text: "Loading local stroke geometry…",
+    kind: "neutral",
+  });
+  const failed = feedbackKind === "error";
+  function setFeedback(text: string, kind: FeedbackKind = "neutral") {
+    setFeedbackState({ text, kind });
   }
-  const [ready, setReady] = useState(false);
+  // Only a load that actually failed offers Retry; ordinary loading never does.
+  const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
+  const ready = load === "ready";
   // Per-stroke result pips, the running clean-stroke streak, and the finish burst.
   const [strokeTotal, setStrokeTotal] = useState(0);
   const [pips, setPips] = useState<("clean" | "retry")[]>([]);
@@ -84,8 +84,7 @@ export default function StrokePractice({
   const [loadedKey, setLoadedKey] = useState(writerKey);
   if (loadedKey !== writerKey) {
     setLoadedKey(writerKey);
-    setReady(false);
-    setLoadFailed(false);
+    setLoad("loading");
     // A failure message must not outlive its character; ordinary switches keep
     // the previous line until the next one loads, so nothing flickers.
     if (failed) setFeedback(t("Loading local stroke geometry…"));
@@ -135,7 +134,7 @@ export default function StrokePractice({
           charDataLoader: () => loaded.data,
           onLoadCharDataSuccess: () => {
             if (!abort.signal.aborted) {
-              setReady(true);
+              setLoad("ready");
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind
@@ -160,11 +159,9 @@ export default function StrokePractice({
       .catch((error) => {
         if (!abort.signal.aborted) {
           node.replaceChildren();
-          setReady(false);
-          setLoadFailed(true);
+          setLoad("failed");
           setFeedback(
             !blind && error instanceof Error ? error.message : tStable("Stroke data could not be loaded."),
-            true,
             "error",
           );
         }
@@ -192,11 +189,10 @@ export default function StrokePractice({
         added
           ? t("Added to your separate writing review.")
           : t("This character is already enrolled in writing review."),
-        false,
         "saved",
       );
     } catch {
-      setFeedback(t("Writing review could not be saved. Check browser storage."), true, "error");
+      setFeedback(t("Writing review could not be saved. Check browser storage."), "error");
     }
   }
   function practice() {
@@ -239,7 +235,7 @@ export default function StrokePractice({
           strokeMistaken = false;
           setPips((current) => [...current.slice(0, stroke.strokeNum), clean ? "clean" : "retry"]);
           setCleanRun((run) => (clean ? run + 1 : 0));
-          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, false, "correct");
+          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, "correct");
         },
         onMistake: (stroke) => {
           if (generation.current === activeGeneration && session.current === attempt) {
@@ -249,7 +245,6 @@ export default function StrokePractice({
             setCleanRun(0);
             setFeedback(
               `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
-              false,
               "retry",
             );
           }
@@ -267,7 +262,6 @@ export default function StrokePractice({
                   setBurst({ id: Date.now(), clean: record.totalMistakes === 0 });
                   setFeedback(
                     `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
-                    false,
                     record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
                   );
                 }
@@ -276,7 +270,6 @@ export default function StrokePractice({
                 if (generation.current === activeGeneration)
                   setFeedback(
                     t("Character complete, but this device could not save the attempt. Check browser storage."),
-                    true,
                     "error",
                   );
               });
@@ -378,7 +371,7 @@ export default function StrokePractice({
         >
           <T>Outline</T>
         </Button>
-        {loadFailed ? (
+        {load === "failed" ? (
           <Button
             variant="secondary"
             className="primary-practice"

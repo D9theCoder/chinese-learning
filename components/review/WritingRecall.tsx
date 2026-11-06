@@ -29,10 +29,10 @@ export default function WritingRecall({
   const t = useT();
   const tStable = useStableT();
   const [retry, setRetry] = useState(0);
-  const [resource, setResource] = useState<{
-    cue?: NonNullable<ReturnType<typeof writingCue>>;
-    error?: string;
-  } | null>(null);
+  // null while loading; then either the cue or the reason it is unavailable.
+  const [resource, setResource] = useState<
+    { cue: NonNullable<ReturnType<typeof writingCue>> } | { error: string } | null
+  >(null);
   useEffect(() => {
     const abort = new AbortController();
     fetch(`/api/corpus/items/${encodeURIComponent(card.sourceItemId)}`, {
@@ -69,7 +69,7 @@ export default function WritingRecall({
         <Skeleton />
       </div>
     );
-  if (!resource.cue)
+  if ("error" in resource)
     return (
       <StudyAlert variant="error">
         <p>{resource.error}</p>

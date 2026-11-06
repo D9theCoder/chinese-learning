@@ -8,8 +8,7 @@ export type ActiveAttempt = AttemptIdentity & { submitted: boolean };
 
 export type ExerciseAttemptSession = {
   latest: ExerciseAttempt | null;
-  loaded: boolean;
-  failed: boolean;
+  status: "loading" | "ready" | "failed";
   identity: RefObject<ActiveAttempt>;
   startDraft(): ActiveAttempt;
   markSubmitted(): void;
@@ -22,9 +21,10 @@ export type ExerciseAttemptSession = {
 export function useExerciseAttempt(
   exerciseId: string,
 ): ExerciseAttemptSession {
-  const [latest, setLatest] = useState<ExerciseAttempt | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [load, setLoad] = useState<{ status: ExerciseAttemptSession["status"]; latest: ExerciseAttempt | null }>({
+    status: "loading",
+    latest: null,
+  });
   const identity = useRef<ActiveAttempt>({
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
@@ -52,7 +52,6 @@ export function useExerciseAttempt(
       .then((attempts) => {
         if (!active) return;
         const last = attempts.at(-1) ?? null;
-        setLatest(last);
         if (last) {
           identity.current = {
             id: last.completed ? crypto.randomUUID() : last.id,
@@ -62,19 +61,17 @@ export function useExerciseAttempt(
             submitted: last.completed,
           };
         }
-        setLoaded(true);
+        setLoad({ status: "ready", latest: last });
       })
       .catch(() => {
-        if (!active) return;
-        setFailed(true);
-        setLoaded(true);
+        if (active) setLoad({ status: "failed", latest: null });
       });
     return () => {
       active = false;
     };
   }, [exerciseId]);
 
-  return { latest, loaded, failed, identity, startDraft, markSubmitted };
+  return { ...load, identity, startDraft, markSubmitted };
 }
 
 /**

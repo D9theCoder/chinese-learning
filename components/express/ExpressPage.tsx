@@ -83,12 +83,10 @@ const CollectionPractice = dynamic(() => import("./CollectionPractice"));
 const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 
 function useResource<T>(url: string | null) {
-  const [resource, setResource] = useState<{
-    url: string;
-    value?: ExpressEnvelope<T>;
-    error?: string;
-    status?: number;
-  } | null>(null);
+  // null while loading; otherwise the response for `url`, either data or a failure.
+  const [resource, setResource] = useState<
+    { url: string; value: ExpressEnvelope<T> } | { url: string; error: string; status?: number } | null
+  >(null);
   const [retry, setRetry] = useState(0);
   const refreshRequest = useRef(false);
   const { language } = useLanguage();
@@ -121,10 +119,11 @@ function useResource<T>(url: string | null) {
       });
     return () => controller.abort();
   }, [url, retry, language]);
+  const settled = resource?.url === url ? resource : null;
   return {
-    value: resource?.url === url ? resource.value : undefined,
-    error: resource?.url === url ? resource.error : undefined,
-    status: resource?.url === url ? resource.status : undefined,
+    value: settled && "value" in settled ? settled.value : undefined,
+    error: settled && "error" in settled ? settled.error : undefined,
+    status: settled && "error" in settled ? settled.status : undefined,
     retry: () => {
       refreshRequest.current = true;
       setResource(null);

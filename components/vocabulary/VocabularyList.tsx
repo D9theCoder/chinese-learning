@@ -140,14 +140,10 @@ function VocabularyRows({
     setSelected(entry);
     notify("");
   }
-  const [message, setMessage] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const { progress } = writing;
   const { marks } = study;
-  const notify = (value: string, error = false) => {
-    setFailed(error);
-    setMessage(value);
-  };
+  const notify = (value: string, error = false) => setNotice(value ? { text: value, failed: error } : null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   async function enroll() {
     if (!selected || !text(selected.id) || !text(selected.hanzi)) return;
@@ -380,9 +376,9 @@ function VocabularyRows({
                   <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
                 </p>
               )}
-              {message ? (
-                <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
-                  {message}
+              {notice ? (
+                <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
+                  {notice.text}
                 </Alert>
               ) : null}
               {selected && sourceLinks[String(selected.id)] ? (

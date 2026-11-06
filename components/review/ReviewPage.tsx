@@ -90,8 +90,7 @@ export function ReviewPage({
   const [writingMode, setWritingMode] = useState<string>(initialWritingMode);
   const [manage, setManage] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60000);
     return () => clearInterval(timer);
@@ -135,15 +134,15 @@ export function ReviewPage({
     try {
       await run();
       setNow(new Date().getTime());
-      setFailed(false);
-      setMessage(success);
+      setNotice({ text: success, failed: false });
     } catch (error) {
-      setFailed(true);
-      setMessage(
-        error instanceof Error && /changed|paused|Undo is unavailable|No rating/u.test(error.message)
-          ? error.message
-          : t("Your review change could not be saved. Check browser storage and retry."),
-      );
+      setNotice({
+        text:
+          error instanceof Error && /changed|paused|Undo is unavailable|No rating/u.test(error.message)
+            ? error.message
+            : t("Your review change could not be saved. Check browser storage and retry."),
+        failed: true,
+      });
     } finally {
       setBusy(false);
     }
@@ -154,15 +153,15 @@ export function ReviewPage({
     try {
       const at = await rateCard(current.id, rating, session, current, saved);
       setNow(at);
-      setFailed(false);
-      setMessage(t("Rating saved. The next review is scheduled on this device."));
+      setNotice({ text: t("Rating saved. The next review is scheduled on this device."), failed: false });
     } catch (error) {
-      setFailed(true);
-      setMessage(
-        error instanceof Error && /changed|paused/u.test(error.message)
-          ? error.message
-          : t("Rating could not be saved. Check browser storage and retry."),
-      );
+      setNotice({
+        text:
+          error instanceof Error && /changed|paused/u.test(error.message)
+            ? error.message
+            : t("Rating could not be saved. Check browser storage and retry."),
+        failed: true,
+      });
     } finally {
       setBusy(false);
     }
@@ -249,9 +248,9 @@ export function ReviewPage({
         </div>
       ) : null}
       <PronunciationNotice />
-      {message ? (
-        <Alert variant={failed ? "error" : "success"} role={failed ? undefined : "status"}>
-          {message}
+      {notice ? (
+        <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
+          {notice.text}
         </Alert>
       ) : null}
       {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}

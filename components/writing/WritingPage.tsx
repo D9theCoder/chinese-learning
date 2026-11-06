@@ -71,8 +71,10 @@ function WritingPractice() {
   ]);
   // The server snapshot also governs the first hydration render.
   const returnTo = useSyncExternalStore(subscribeToLocation, currentReturnPath, () => null);
-  const [message, setMessage] = useState("Loading characters from your source vocabulary…");
-  const [tone, setTone] = useState<"info" | "warning" | "error">("info");
+  const [notice, setNotice] = useState<{ text: string; tone: "info" | "warning" | "error" }>(() => ({
+    text: tStable("Loading characters from your source vocabulary…"),
+    tone: "info",
+  }));
   const destinationError = useStudyDestination(
     selected
       ? {
@@ -156,8 +158,7 @@ function WritingPractice() {
       if (abort.signal.aborted) return;
       if (!response?.ok) {
         if (active) {
-          setTone("error");
-          setMessage(tStable("Source characters need a connection. Reconnect and try again."));
+          setNotice({ text: tStable("Source characters need a connection. Reconnect and try again."), tone: "error" });
         }
         return;
       }
@@ -197,13 +198,11 @@ function WritingPractice() {
       if (active) {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
-        setTone("warning");
-        setMessage(eligible.length ? "" : tStable("No source characters are available."));
+        setNotice({ text: eligible.length ? "" : tStable("No source characters are available."), tone: "warning" });
       }
     })().catch(() => {
       if (active) {
-        setTone("error");
-        setMessage(tStable("Source characters need a connection. Reconnect and try again."));
+        setNotice({ text: tStable("Source characters need a connection. Reconnect and try again."), tone: "error" });
       }
     });
     return () => {
@@ -333,9 +332,9 @@ function WritingPractice() {
             </Button>
           </Alert>
         ) : null}
-        {message ? (
-          <Alert variant={tone} role={tone === "error" ? undefined : "status"}>
-            {message}
+        {notice.text ? (
+          <Alert variant={notice.tone} role={notice.tone === "error" ? undefined : "status"}>
+            {notice.text}
           </Alert>
         ) : null}
         {selected ? (

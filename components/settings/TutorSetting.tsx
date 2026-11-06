@@ -101,12 +101,13 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
 
 function ProviderRow({ provider }: { provider: TutorProvider }) {
   const t = useT();
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState("");
+  const [fetchState, setFetchState] = useState<{ status: "idle" | "fetching" } | { status: "failed"; problem: string }>({
+    status: "idle",
+  });
+  const busy = fetchState.status === "fetching";
   const [expanded, setExpanded] = useState(!provider.enabled.length);
   async function refresh() {
-    setBusy(true);
-    setProblem("");
+    setFetchState({ status: "fetching" });
     try {
       const result = await fetchModels(provider.credential);
       const manual = provider.models.filter((model) => provider.enabled.includes(model.id) && !result.models.some((item) => item.id === model.id));
@@ -115,10 +116,9 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
         ...(result.credential ? { credential: result.credential } : {}),
       });
       setExpanded(true);
+      setFetchState({ status: "idle" });
     } catch (error) {
-      setProblem(errorText(error, t("Models could not be fetched.")));
-    } finally {
-      setBusy(false);
+      setFetchState({ status: "failed", problem: errorText(error, t("Models could not be fetched.")) });
     }
   }
   return (
@@ -147,7 +147,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
           </Button>
         </div>
       </div>
-      {problem ? <Alert variant="error">{problem}</Alert> : null}
+      {fetchState.status === "failed" ? <Alert variant="error">{fetchState.problem}</Alert> : null}
       {expanded ? <ModelChooser provider={provider} /> : null}
     </li>
   );
@@ -159,12 +159,14 @@ function AddProvider({ onDone }: { onDone(): void }) {
   const [label, setLabel] = useState("");
   const [baseUrl, setBaseUrl] = useState(defaultEndpoints["openai-chat"]);
   const [apiKey, setApiKey] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState("");
+  // "partial" means the provider was saved but its models could not be listed.
+  const [form, setForm] = useState<{ status: "editing" | "saving" } | { status: "failed" | "partial"; problem: string }>({
+    status: "editing",
+  });
+  const busy = form.status === "saving";
   const ids = { protocol: useId(), label: useId(), url: useId(), key: useId(), urlHelp: useId() };
   async function save() {
-    setBusy(true);
-    setProblem("");
+    setForm({ status: "saving" });
     try {
       const sealed = await sealApiKey(protocol, baseUrl, apiKey);
       // The plain key leaves this form as soon as the server has sealed it.
@@ -188,15 +190,16 @@ function AddProvider({ onDone }: { onDone(): void }) {
         createdAt: new Date().toISOString(),
       });
       if (fetchProblem) {
-        setProblem(t("Saved, but models could not be listed: {reason} Add a model by name instead.", { reason: fetchProblem }));
-        setBusy(false);
+        setForm({
+          status: "partial",
+          problem: t("Saved, but models could not be listed: {reason} Add a model by name instead.", { reason: fetchProblem }),
+        });
         return;
       }
       onDone();
     } catch (error) {
-      setProblem(errorText(error, t("The provider could not be saved.")));
+      setForm({ status: "failed", problem: errorText(error, t("The provider could not be saved.")) });
     }
-    setBusy(false);
   }
   return (
     <form
@@ -256,14 +259,14 @@ function AddProvider({ onDone }: { onDone(): void }) {
       <Field label={t("Name (optional)")} htmlFor={ids.label}>
         <Input id={ids.label} value={label} placeholder={hostOf(baseUrl)} autoComplete="off" onChange={(event) => setLabel(event.target.value)} />
       </Field>
-      {problem ? <Alert variant="error">{problem}</Alert> : null}
+      {form.status === "failed" || form.status === "partial" ? <Alert variant="error">{form.problem}</Alert> : null}
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={busy || !apiKey.trim() || !baseUrl.trim()}>
           {busy ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : null}
           {t("Save and fetch models")}
         </Button>
         <Button type="button" variant="ghost" onClick={onDone}>
-          {problem && !apiKey ? t("Done") : t("Cancel")}
+          {form.status === "partial" ? t("Done") : t("Cancel")}
         </Button>
       </div>
     </form>

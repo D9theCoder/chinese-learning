@@ -12,8 +12,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
   const t = useT();
   const tStable = useStableT();
   const [answer, setAnswer] = useState("");
-  const [message, setMessage] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const draft = useRef<ExerciseAttempt | null>(null);
   const edited = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -32,10 +31,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
       })
       .catch(() => {
         if (active) {
-          setFailed(true);
-          setMessage(
-            tStable("Saved responses could not be read. Check browser storage."),
-          );
+          setNotice({ text: tStable("Saved responses could not be read. Check browser storage."), failed: true });
         }
       });
     return () => {
@@ -49,17 +45,12 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
     if (!draft.current) return;
     try {
       await db.exerciseAttempts.put({ ...draft.current, completed, updatedAt: new Date().toISOString() });
-      setFailed(false);
-      setMessage(
-        completed
-          ? t("Response saved. This exercise is ungraded.")
-          : t("Draft saved on this device."),
-      );
+      setNotice({
+        text: completed ? t("Response saved. This exercise is ungraded.") : t("Draft saved on this device."),
+        failed: false,
+      });
     } catch {
-      setFailed(true);
-      setMessage(
-        t("Your response could not be saved. Keep a copy and check browser storage."),
-      );
+      setNotice({ text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
   function change(value: string) {
@@ -113,12 +104,12 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
       >
         <T>Save response</T>
       </Button>
-      {message ? (
+      {notice ? (
         <Alert
-          variant={failed ? "error" : "success"}
-          role={failed ? undefined : "status"}
+          variant={notice.failed ? "error" : "success"}
+          role={notice.failed ? undefined : "status"}
         >
-          {message}
+          {notice.text}
         </Alert>
       ) : null}
     </div>

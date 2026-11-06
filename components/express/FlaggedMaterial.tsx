@@ -34,8 +34,10 @@ export default function FlaggedMaterial() {
   const [resource, setResource] = useState<{ key: string; entries?: FlaggedEntry[]; error?: string } | null>(
     null,
   );
-  const [busy, setBusy] = useState<string | null>(null);
-  const [actionError, setActionError] = useState("");
+  const [removal, setRemoval] = useState<{ status: "idle" | "failed" } | { status: "removing"; id: string }>({
+    status: "idle",
+  });
+  const busy = removal.status === "removing" ? removal.id : null;
   useEffect(() => {
     if (!key || key === "[]") return;
     const abort = new AbortController();
@@ -62,14 +64,12 @@ export default function FlaggedMaterial() {
   }, [key, retry, tStable]);
   const current = resource?.key === key ? resource : null;
   async function unflag(id: string) {
-    setBusy(id);
-    setActionError("");
+    setRemoval({ status: "removing", id });
     try {
       await toggleStudyMark(id, "flagged");
+      setRemoval({ status: "idle" });
     } catch {
-      setActionError("The flag could not be removed. Check browser storage and retry.");
-    } finally {
-      setBusy(null);
+      setRemoval({ status: "failed" });
     }
   }
   return (
@@ -84,7 +84,9 @@ export default function FlaggedMaterial() {
         <h1><T>Flagged material</T></h1>
         <p><T>Everything you saved for later, across your textbook and practice.</T></p>
       </div>
-      {actionError ? <StudyAlert variant="error">{actionError}</StudyAlert> : null}
+      {removal.status === "failed" ? (
+        <StudyAlert variant="error">{t("The flag could not be removed. Check browser storage and retry.")}</StudyAlert>
+      ) : null}
       {marks === null || current?.error ? (
         <StudyAlert variant="error">
           <p>{current?.error ?? t("Your saved flags could not be read. Check browser storage and retry.")}</p>

@@ -15,11 +15,11 @@ import { T } from "@/components/ui/T";
 
 export function SelfRatedExercise({ definition }: { definition: ExerciseDefinition }) {
   const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed)
+  if (session.status === "loading")
     return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved practice…</T></p>;
   return (
     <>
-      {session.failed ? (
+      {session.status === "failed" ? (
         <Alert variant="error"><T>Saved practice could not be read. Check browser storage.</T></Alert>
       ) : null}
       <SelfRatedForm key={session.latest?.id ?? "new"} definition={definition} session={session} />
@@ -38,8 +38,7 @@ function SelfRatedForm({
   const { identity, startDraft, markSubmitted } = session;
   const [answer, setAnswer] = useState(session.latest?.answer ?? "");
   const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
-  const [message, setMessage] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const answerRef = useRef(answer);
   const itemId = definition.items[0]?.id ?? "response";
   const draft = useDraftSaver(() => {
@@ -55,7 +54,7 @@ function SelfRatedForm({
     if (identity.current.submitted) startDraft();
     answerRef.current = value;
     setAnswer(value);
-    setMessage("");
+    setNotice(null);
     draft.schedule();
   }
 
@@ -63,7 +62,7 @@ function SelfRatedForm({
     // Re-rating after a save records a new attempt instead of rewriting it.
     if (identity.current.submitted) startDraft();
     setRating(value);
-    setMessage("");
+    setNotice(null);
   }
 
   async function save() {
@@ -76,11 +75,9 @@ function SelfRatedForm({
         selfRatedAttempt(definition.id, identity.current, answer.trim() ? { [itemId]: answer } : {}, rating),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(t("Saved as self-rated practice. No automatic correctness score was applied."));
+      setNotice({ text: t("Saved as self-rated practice. No automatic correctness score was applied."), failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your practice could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your practice could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -119,7 +116,7 @@ function SelfRatedForm({
         </Button>
       </div>
 
-      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
+      {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
     </div>
   );
 }
