@@ -36,6 +36,8 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
   const [problem, setProblem] = useState("");
   const [voice, setVoice] = useState<Voice>({ state: "idle" });
   const [interim, setInterim] = useState("");
+  // Set when the browser's speech service cannot be reached; voice then records a clip for the provider instead.
+  const [liveUnreachable, setLiveUnreachable] = useState(false);
   const base = useRef("");
   const input = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -103,7 +105,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   const provider = activeCredential();
   const canTranscribe = !!provider && (provider.protocol === "openai-chat" || provider.protocol === "openai-responses");
-  const live = typeof window !== "undefined" && canDictateLive();
+  const live = typeof window !== "undefined" && canDictateLive() && !liveUnreachable;
   const voiceAvailable = live || (canTranscribe && typeof window !== "undefined" && canRecordAudio());
 
   async function toggleVoice() {
@@ -143,7 +145,16 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
             });
             setVoice({ state: "idle" });
           },
-          onError: (message) => setProblem(t(message)),
+          onError: (message, code) => {
+            if (code !== "network") {
+              setProblem(t(message));
+              return;
+            }
+            // "network" means the browser's speech service is unreachable, which can happen even with the mic allowed
+            // (for example, Chromium builds without a speech service key). Record a clip instead when the provider can transcribe it.
+            setLiveUnreachable(true);
+            setProblem(canTranscribe ? t("The browser's speech service is unreachable. Press the mic again to record and transcribe with your provider.") : t(message));
+          },
         });
         setVoice({ state: "live", session });
       } catch {

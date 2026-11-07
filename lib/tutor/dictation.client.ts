@@ -46,7 +46,7 @@ export type LiveDictation = { stop(): void; cancel(): void };
  * finished transcript so far and the words still being recognized. */
 export function startLiveDictation(
   language: DictationLanguage,
-  handlers: { onText(final: string, interim: string): void; onEnd(): void; onError(message: string): void },
+  handlers: { onText(final: string, interim: string): void; onEnd(): void; onError(message: string, code: string): void },
 ): LiveDictation {
   const Recognition = recognitionConstructor();
   if (!Recognition) throw new Error("unsupported");
@@ -67,7 +67,7 @@ export function startLiveDictation(
   };
   recognition.onerror = (event) => {
     if (event.error === "aborted" || event.error === "no-speech") return;
-    handlers.onError(dictationErrors[event.error] ?? "Speech recognition stopped unexpectedly.");
+    handlers.onError(dictationErrors[event.error] ?? "Speech recognition stopped unexpectedly.", event.error);
   };
   recognition.onend = () => handlers.onEnd();
   recognition.start();
