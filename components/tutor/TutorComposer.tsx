@@ -10,6 +10,7 @@ import { transcribe } from "@/lib/tutor/client";
 import {
   canDictateLive,
   canRecordAudio,
+  isBraveBrowser,
   startClipRecorder,
   startLiveDictation,
   type ClipRecorder,
@@ -105,7 +106,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   const provider = activeCredential();
   const canTranscribe = !!provider && (provider.protocol === "openai-chat" || provider.protocol === "openai-responses");
-  const live = typeof window !== "undefined" && canDictateLive() && !liveUnreachable;
+  const live = typeof window !== "undefined" && canDictateLive() && !liveUnreachable && !isBraveBrowser();
   const voiceAvailable = live || (canTranscribe && typeof window !== "undefined" && canRecordAudio());
 
   async function toggleVoice() {

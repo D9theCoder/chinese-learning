@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { startLiveDictation } from "@/lib/tutor/dictation.client";
+import { isBraveBrowser, startLiveDictation } from "@/lib/tutor/dictation.client";
 
 type FakeRecognition = {
   lang: string;
@@ -48,5 +48,21 @@ describe("startLiveDictation errors", () => {
     instances[0].onerror?.({ error: "aborted" });
     instances[0].onerror?.({ error: "no-speech" });
     expect(on.onError).not.toHaveBeenCalled();
+  });
+});
+
+describe("isBraveBrowser", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("recognizes Brave by its navigator.brave object", () => {
+    vi.stubGlobal("navigator", { brave: {} });
+    expect(isBraveBrowser()).toBe(true);
+  });
+
+  it("does not treat Chrome as Brave", () => {
+    vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 Chrome/140" });
+    expect(isBraveBrowser()).toBe(false);
   });
 });

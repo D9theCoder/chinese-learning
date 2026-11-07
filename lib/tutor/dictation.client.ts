@@ -30,6 +30,11 @@ export function canDictateLive() {
   return recognitionConstructor() !== null;
 }
 
+/** Brave exposes `navigator.brave` and cannot reach the speech service that live recognition uses, so it always fails there. */
+export function isBraveBrowser() {
+  return typeof navigator !== "undefined" && "brave" in navigator;
+}
+
 export const canRecordAudio = canCaptureAudio;
 
 const dictationErrors: Record<string, string> = {
