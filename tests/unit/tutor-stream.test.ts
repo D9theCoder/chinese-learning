@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { createThinkSplitter, readSse } from "@/lib/tutor/sse";
+import { codexClientVersion } from "@/lib/tutor/chatgpt-auth.server";
 import {
   buildAttempts,
   endpoint,
@@ -318,10 +319,21 @@ describe("listModels", () => {
     expect(new Headers(init.headers).get("x-api-key")).toBe("sk-ant");
   });
 
-  it("falls back to known Codex models when the list is unavailable", async () => {
+  it("asks the Codex models endpoint with the current client version", async () => {
+    const fetcher = vi.fn(async () => Response.json({ models: [{ slug: "gpt-6.1-sol" }] }));
+    expect(await listModels(chatgpt, fetcher as typeof fetch)).toEqual([{ id: "gpt-6.1-sol" }]);
+    const [url] = fetcher.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(`https://chatgpt.com/backend-api/codex/models?client_version=${codexClientVersion}`);
+    expect(codexClientVersion).toBe("0.167.0");
+  });
+
+  it("falls back to known Codex models when the list is unavailable, and logs why", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetcher = vi.fn(async () => new Response("", { status: 500 }));
     const models = await listModels(chatgpt, fetcher as typeof fetch);
-    expect(models.length).toBeGreaterThan(0);
+    expect(models.map((model) => model.id)).toContain("gpt-6.1-sol");
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("fallback list"));
+    warn.mockRestore();
     const listed = vi.fn(async () => Response.json({ models: [{ slug: "b", priority: 2 }, { slug: "a", display_name: "A", priority: 1 }] }));
     expect(await listModels(chatgpt, listed as typeof fetch)).toEqual([{ id: "a", label: "A" }, { id: "b", label: undefined }]);
     const levels = vi.fn(async () =>

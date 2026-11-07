@@ -430,6 +430,8 @@ const chatgpt: Adapter<ChatGptCredential> = {
     } catch (error) {
       // A rejected sign-in is the learner's to fix; any other failure falls back to known models.
       if (error instanceof ProviderError && error.status === 401) throw error;
+      // Say so in the server log: the fallback list is not what the account can use.
+      console.warn(`Codex model list unavailable, using fallback list: ${error instanceof Error ? error.message : String(error)}`);
     }
     return fallbackCodexModels.map((id) => ({ id }));
   },

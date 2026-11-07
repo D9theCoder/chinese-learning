@@ -8,7 +8,9 @@ import type { ChatGptCredential } from "./vault.server";
  */
 const chatgptIssuer = "https://auth.openai.com";
 export const chatgptClientId = "app_EMoamEEZ73f0CkXaXp7hrann";
-export const codexClientVersion = "0.99.0";
+// The Codex backend filters its model list by this version, so keep it in step
+// with the Codex CLI release this app mirrors.
+export const codexClientVersion = "0.167.0";
 
 export class ChatGptAuthError extends Error {
   constructor(message: string, readonly status = 502) {
@@ -143,5 +145,17 @@ export function codexHeaders(credential: ChatGptCredential): Record<string, stri
   };
 }
 
-/** Used when the models endpoint is unavailable; the learner can add others. */
-export const fallbackCodexModels = ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini", "gpt-5.3-codex"];
+/**
+ * Used when the models endpoint is unavailable; the learner can add others.
+ * A snapshot of the visible models in Codex CLI 0.167.0, in its priority order.
+ */
+export const fallbackCodexModels = [
+  "gpt-6.1-sol",
+  "gpt-6-astra",
+  "gpt-6.1-terra",
+  "gpt-6-sol",
+  "gpt-6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna",
+];
