@@ -1,7 +1,7 @@
 "use client";
 import { forwardRef, useId } from "react";
 import type { QuizMode } from "@/lib/quiz/types";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { T } from "@/components/ui/T";
 
 const finishBurstClass =
@@ -472,7 +472,6 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
   );
 }
 
-/** Placeholder tile art for the next game. */
 export function ComingSoonArt() {
   return (
     <svg className="block w-full h-auto [aspect-ratio:120_/_72] quiz-mode-art" data-art="soon" viewBox="0 0 120 72" aria-hidden="true">

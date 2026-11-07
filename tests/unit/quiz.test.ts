@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { answerForms, chapterScope, loadBank, loadCorpus, validateChapter } from "@/scripts/quiz-bank.mjs";
 import { buildDeck, chapterSummary, drillWords, parseQuizConfig, quizHref, type QuizSentence, type QuizSource, type QuizVocabulary } from "@/lib/quiz/deck";
 import { canSplit, createGame, currentQuestion, isBossRound, isResumable, missedWords, quizReducer, splitChoices, summarize, type QuizAction, type QuizGameState } from "@/lib/quiz/game";
-import { matchPairs } from "@/lib/quiz/deck";
 import { quizTones, toneLabel, toneSequence } from "@/lib/quiz/tones";
 import { quizModes, selectionCounts, type QuizBankChapter, type QuizConfig, type QuizDeck, type QuizMode } from "@/lib/quiz/types";
 
@@ -152,7 +151,7 @@ describe("quiz difficulty", () => {
     for (const question of puzzles) {
       if (question.kind !== "choice") continue;
       expect(sentences.has(question.choices[question.answer]), question.id).toBe(true);
-      expect(question.prompt).toContain(sentences.get(question.choices[question.answer])!.translation!.trim());
+      expect(question.prompt).toMatchObject({ params: { translation: sentences.get(question.choices[question.answer])!.translation!.trim() } });
     }
   });
   it("scores by difficulty and doubles the boss round", () => {
@@ -254,11 +253,11 @@ describe("pair lanterns", () => {
   it("builds boards of distinct words whose two columns hold the same words", () => {
     for (const difficulty of ["easy", "medium", "hard"] as const) {
       const deck = buildDeck(config({ mode: "match", difficulty, chapters: mounted, length: 30 }), source);
-      expect(deck.questions).toHaveLength(Math.ceil(30 / matchPairs[difficulty]));
+      expect(deck.questions).toHaveLength({ easy: 8, medium: 6, hard: 5 }[difficulty]);
       const seen = new Set<string>();
       for (const board of [...deck.questions, ...deck.reserve]) {
         if (board.kind !== "match") throw new Error("match questions are boards");
-        expect(board.hanzi).toHaveLength(matchPairs[difficulty]);
+        expect(board.hanzi).toHaveLength({ easy: 4, medium: 5, hard: 6 }[difficulty]);
         expect(board.meanings.map((word) => word.id).sort()).toEqual(board.hanzi.map((word) => word.id).sort());
         expect(new Set(board.meanings.map((word) => word.meaning.toLowerCase())).size).toBe(board.meanings.length);
         expect(board.showPinyin).toBe(difficulty === "easy");

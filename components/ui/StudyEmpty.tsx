@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Empty } from "@/components/ui/empty";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 /** Left-aligned, borderless empty state used across the study surfaces. */
 export function StudyEmpty({ className, ...props }: ComponentProps<typeof Empty>) {

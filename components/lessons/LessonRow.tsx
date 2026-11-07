@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { ListCard } from "@/components/ui/list-card";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 /** Card shell shared by the lesson catalog and the appendix list on /lessons. */
 export function LessonEntry({ className, ...props }: ComponentProps<typeof ListCard>) {

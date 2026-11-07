@@ -8,7 +8,7 @@ import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { StudyFilterRow } from "@/components/review/SessionHeading";
+import { StudyFilterRow } from "@/components/ui/SessionHeading";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 

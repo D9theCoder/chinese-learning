@@ -158,9 +158,9 @@ describe("scored exercise runner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
 
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    const feedback = document.querySelector(".exercise-feedback.wrong");
-    expect(feedback?.textContent).toContain("吗");
-    expect(feedback?.textContent).toContain("呢");
+    const feedback = await screen.findByText(/Accepted/);
+    expect(feedback.textContent).toContain("吗");
+    expect(feedback.textContent).toContain("呢");
   });
 
   it("restores a submitted score, responses, and per-item results", async () => {
@@ -171,7 +171,7 @@ describe("scored exercise runner", () => {
     )) as HTMLInputElement[];
     expect(inputs.map((input) => input.value)).toEqual(["呢", "吗"]);
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(document.querySelectorAll(".exercise-feedback.wrong")).toHaveLength(1);
+    expect(screen.getAllByText(/Accepted/)).toHaveLength(1);
     expect(screen.queryByRole("button", { name: "Save attempt" })).toBeNull();
     // Viewing a restored attempt must not write a new one.
     expect(await db.exerciseAttempts.count()).toBe(1);
@@ -203,13 +203,13 @@ describe("scored exercise runner", () => {
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
 
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(document.querySelectorAll(".exercise-feedback")).toHaveLength(0);
+    expect(screen.queryByText(/Accepted|blanks correct/)).toBeNull();
   });
   it("keeps the previous evaluator's score without attaching obsolete correctness", async () => {
     await seedSubmittedAttempt({ evaluatorVersion: "v1" });
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(document.querySelectorAll(".exercise-feedback")).toHaveLength(0);
+    expect(screen.queryByText(/Accepted|blanks correct/)).toBeNull();
   });
 
   it("starts a fresh draft on practice again", async () => {
@@ -236,6 +236,26 @@ describe("scored exercise runner", () => {
     await screen.findByRole("textbox", { name: /Your response/ });
     expect(document.querySelector("textarea")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
+  });
+
+  it("restores an ungraded response and saves an edit as a new attempt", async () => {
+    await db.exerciseAttempts.put({
+      id: "old-response",
+      exerciseId: ungraded.id as string,
+      answer: "八点",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      completed: true,
+      grading: "ungraded",
+    });
+    render(<ExerciseRunner exercise={ungraded} revision={REVISION} />);
+    const field = (await screen.findByRole("textbox", { name: /Your response/ })) as HTMLTextAreaElement;
+    expect(field.value).toBe("八点");
+    fireEvent.change(field, { target: { value: "八点钟" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save response" }));
+    await screen.findByText("Response saved. This exercise is ungraded.");
+    const attempts = await db.exerciseAttempts.where("exerciseId").equals(ungraded.id as string).toArray();
+    expect(attempts.find((attempt) => attempt.id === "old-response")?.answer).toBe("八点");
+    expect(attempts.find((attempt) => attempt.id !== "old-response")).toMatchObject({ answer: "八点钟", completed: true, grading: "ungraded" });
   });
 });
 

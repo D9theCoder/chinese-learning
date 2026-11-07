@@ -6,9 +6,10 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Bookmark } from "lucide-react";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
 import { db } from "@/lib/storage/db.client";
+import { readingClasses, savePreference, useReadingPreferences } from "@/lib/storage/preferences";
 import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { SectionRenderer } from "./SectionRenderer";
-import { SourceDetails } from "./SourceDetails";
+import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { SlidingGroup } from "@/components/ui/sliding-group";
@@ -21,15 +22,15 @@ import {
   DevicePronunciationProvider,
   PronunciationNotice,
   SoundButton,
-} from "@/components/express/Pronunciation";
+} from "@/components/pronunciation/Pronunciation";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 
-import { buildLearningPlan, type LearningSection } from "@/lib/learning/curation";
+import { buildLearningPlan, type LearningSection } from "@/lib/lessons/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { studyState } from "@/components/ui/study-state";
-import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
-import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { LessonSectionShell } from "@/components/source/LessonSectionShell";
+import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
@@ -83,7 +84,7 @@ function LessonReaderContent({
   const [resumeNotice, setResumeNotice] = useState("");
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
   const [navigationReady, setNavigationReady] = useState(false);
-  const preferences = useLiveQuery(() => db.preferences.toArray());
+  const preferences = useReadingPreferences();
   const progressRecords = useLiveQuery(() => db.lessonProgress.toArray());
   const progress = progressRecords?.find((record) => record.lessonId === lesson.id);
   const plan = useMemo(() => buildLearningPlan(lesson), [lesson]);
@@ -192,11 +193,10 @@ function LessonReaderContent({
     root.classList.add("reader-smooth-scroll");
     return () => root.classList.remove("reader-smooth-scroll");
   }, []);
-  const preference = (id: string) => preferences?.find((entry) => entry.id === id)?.value;
-  const pinyin = preference("pinyin") !== false;
-  const meanings = preference("meanings") !== false;
-  const savePreference = (id: string, value: boolean) =>
-    void db.preferences.put({ id, value }).catch(() => setMessage(t("Preference could not be saved.")));
+  const pinyin = preferences?.pinyin !== false;
+  const meanings = preferences?.meanings !== false;
+  const saveToggle = (id: "pinyin" | "meanings", value: boolean) =>
+    void savePreference(id, value).catch(() => setMessage(t("Preference could not be saved.")));
   const visibleSections = useMemo(
     () =>
       mode === "source"
@@ -518,14 +518,11 @@ function LessonReaderContent({
       <div className={cn(readerLayoutClass, "reader-layout")}>
         <article
           ref={reader}
-          className={[
+          className={cn(
             "max-w-225 reader",
-            mode === "learning" && !pinyin ? "hide-pinyin" : "",
-            mode === "learning" && !meanings ? "hide-meanings" : "",
-            preference("fontSize") === "large" ? "font-large" : "",
-          ]
-            .filter(Boolean)
-            .join("  ")}
+            // The original source is always shown in full; only text size applies there.
+            readingClasses(mode === "learning" ? preferences : preferences && { ...preferences, pinyin: true, meanings: true }),
+          )}
         >
           <header className={cn(readerHeaderClass, "reader-header")}>
             <Button asChild variant="link">
@@ -568,7 +565,7 @@ function LessonReaderContent({
             {mode === "learning" && hasPinyin ? (
               <CheckboxField
                 checked={pinyin}
-                onCheckedChange={(checked) => savePreference("pinyin", checked === true)}
+                onCheckedChange={(checked) => saveToggle("pinyin", checked === true)}
               >
                 <T>Pinyin</T>
               </CheckboxField>
@@ -576,7 +573,7 @@ function LessonReaderContent({
             {mode === "learning" && hasMeaning ? (
               <CheckboxField
                 checked={meanings}
-                onCheckedChange={(checked) => savePreference("meanings", checked === true)}
+                onCheckedChange={(checked) => saveToggle("meanings", checked === true)}
               >
                 <T>Meanings</T>
               </CheckboxField>

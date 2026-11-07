@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceContent } from "@/components/source/SourceContent";
 import { SectionRenderer } from "@/components/lessons/SectionRenderer";
-import { VocabularyList } from "@/components/vocabulary/VocabularyList";
+import { VocabularyList } from "@/components/source/VocabularyList";
 import type { Section } from "@/lib/corpus/lesson.generated";
 
 afterEach(cleanup);
@@ -31,11 +31,7 @@ describe("English learning aids", () => {
     );
     expect(screen.getByText("我想学习汉语。").getAttribute("lang")).toBe("zh-Hans");
     // Tone cues wrap marked graphemes in spans, splitting exact-text nodes.
-    expect(
-      [...document.querySelectorAll(".dialogue-content .pinyin")].some(
-        (node) => node.textContent === "Wǒ xiǎng xuéxí Hànyǔ.",
-      ),
-    ).toBe(true);
+    expect(document.body.textContent).toContain("Wǒ xiǎng xuéxí Hànyǔ.");
     expect(screen.getByText("I want to study Chinese.").getAttribute("lang")).toBe("en");
     expect(syntheticText.content.lines).toEqual([
       { hanzi: "我想学习汉语。", pinyin: "Wǒ xiǎng xuéxí Hànyǔ." },

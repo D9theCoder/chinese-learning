@@ -1,4 +1,5 @@
 "use client";
+import { expressUrl } from "@/lib/express/routes";
 import { useEffect, useMemo, useState } from "react";
 import { Plus, Undo2 } from "lucide-react";
 import type { ReviewCard } from "@/lib/storage/db.client";
@@ -6,9 +7,10 @@ import { enrollVocabularyBatch, withdrawUnrated } from "@/lib/review/fsrs";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonIdFor, lessonNumberOf } from "@/lib/corpus/ids";
 
 type Chapter = { bookId: string; lessonId: string; lessonNumber: number; wordCount: number; title?: { zh?: string; en?: string } };
 type Word = { id: string; hanzi: string; pinyin?: string; meaning?: string };
@@ -35,7 +37,7 @@ async function chapterWords(chapter: Chapter) {
   do {
     const params = new URLSearchParams({ book: chapter.bookId, lesson: String(chapter.lessonNumber), limit: "100" });
     if (after) params.set("after", after);
-    const page: WordsPage = await json<WordsPage>(`/api/corpus/express/words?${params}`);
+    const page: WordsPage = await json<WordsPage>(expressUrl({ kind: "words" }, params));
     revision = page.corpus_revision;
     for (const entry of page.data.entries) {
       const record = entry.record;
@@ -75,7 +77,7 @@ export function AddWords({
 
   useEffect(() => {
     let live = true;
-    json<Overview>("/api/corpus/express")
+    json<Overview>(expressUrl({ kind: "overview" }))
       .then((value) => live && setOverview(value))
       .catch(() => live && setOverview("failed"));
     return () => {
@@ -90,8 +92,8 @@ export function AddWords({
     const counts = new Map<string, number>();
     for (const card of cards) {
       if (card.kind !== "recognition") continue;
-      const lesson = /^(.+-l\d+)-/u.exec(card.sourceItemId)?.[1];
-      if (lesson) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
+      const lesson = lessonNumberOf(card.sourceItemId);
+      if (lesson) counts.set(lessonIdFor(lesson), (counts.get(lessonIdFor(lesson)) ?? 0) + 1);
     }
     return counts;
   }, [cards]);

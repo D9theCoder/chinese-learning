@@ -1,12 +1,5 @@
 import { normalizePinyin } from "@/lib/corpus/content";
-
-export type CharacterSource = {
-  id: string;
-  hanzi: string;
-  pinyin?: string;
-  english?: string;
-  lesson_number: number;
-};
+import type { CharacterSource } from "@/lib/corpus/repository";
 
 export type CharacterChoice = {
   character: string;

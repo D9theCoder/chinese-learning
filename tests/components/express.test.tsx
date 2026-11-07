@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { VocabularyList } from "@/components/vocabulary/VocabularyList";
-import { PronunciationProvider } from "@/components/express/Pronunciation";
+import { VocabularyList } from "@/components/source/VocabularyList";
+import { PronunciationProvider } from "@/components/pronunciation/Pronunciation";
 import { db } from "@/lib/storage/db.client";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

@@ -68,7 +68,7 @@ test("a learner connects a provider and gets a streamed answer with reasoning", 
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("combobox", { name: "Model" })).toContainText("GPT-5.5");
   await panel.getByRole("combobox", { name: "Reasoning effort" }).click();
-  await page.getByRole("option", { name: "High" }).click();
+  await page.getByRole("option", { name: "High", exact: true }).click();
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==", "base64");
   await panel.locator('input[type="file"]').setInputFiles({ name: "homework.png", mimeType: "image/png", buffer: png });
   await expect(panel.getByRole("img", { name: "Attached image 1" })).toBeVisible();

@@ -1,3 +1,5 @@
+import { canCaptureAudio, startCapture } from "@/lib/speech/capture";
+
 /** Voice input for the tutor composer. Browsers with speech recognition
  * transcribe live; others record a short clip for the provider to transcribe. */
 export type DictationLanguage = "zh-CN" | "en-US" | "id-ID";
@@ -28,11 +30,9 @@ export function canDictateLive() {
   return recognitionConstructor() !== null;
 }
 
-export function canRecordAudio() {
-  return typeof window !== "undefined" && typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
-}
+export const canRecordAudio = canCaptureAudio;
 
-export const dictationErrors: Record<string, string> = {
+const dictationErrors: Record<string, string> = {
   "not-allowed": "Microphone access is blocked. Allow it in the browser's site settings.",
   "service-not-allowed": "Speech recognition is turned off in this browser.",
   "audio-capture": "No microphone was found.",
@@ -78,39 +78,17 @@ export type AudioClip = { data: string; mediaType: string };
 export type ClipRecorder = { stop(): Promise<AudioClip>; cancel(): void };
 
 export async function startClipRecorder(maxMs = 60_000): Promise<ClipRecorder> {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find((candidate) => MediaRecorder.isTypeSupported?.(candidate));
-  const recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
-  const chunks: Blob[] = [];
-  recorder.ondataavailable = (event) => {
-    if (event.data.size) chunks.push(event.data);
-  };
-  const release = () => stream.getTracks().forEach((track) => track.stop());
-  const finished = new Promise<Blob>((resolve) => {
-    recorder.onstop = () => {
-      release();
-      resolve(new Blob(chunks, { type: recorder.mimeType || type || "audio/webm" }));
-    };
-  });
-  recorder.start();
-  const timer = setTimeout(() => recorder.state === "recording" && recorder.stop(), maxMs);
+  const capture = await startCapture({}, maxMs);
   return {
     async stop() {
-      clearTimeout(timer);
-      if (recorder.state === "recording") recorder.stop();
-      const blob = await finished;
+      const blob = await capture.stop();
       const buffer = new Uint8Array(await blob.arrayBuffer());
       let binary = "";
       for (let index = 0; index < buffer.length; index += 0x8000) {
         binary += String.fromCharCode(...buffer.subarray(index, index + 0x8000));
       }
-      return { data: btoa(binary), mediaType: blob.type || "audio/webm" };
+      return { data: btoa(binary), mediaType: blob.type };
     },
-    cancel() {
-      clearTimeout(timer);
-      recorder.onstop = () => release();
-      if (recorder.state === "recording") recorder.stop();
-      else release();
-    },
+    cancel: capture.cancel,
   };
 }

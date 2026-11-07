@@ -1,5 +1,5 @@
 import { translate, type Params } from "@/lib/i18n";
-import type { BankKind, QuizDifficulty, QuizMode } from "./types";
+import type { BankKind, QuizDifficulty, QuizMode, QuizText } from "./types";
 
 export const modeLabels: Record<QuizMode, string> = {
   flashcards: "Flash cards",
@@ -20,7 +20,7 @@ export const modeDescriptions: Record<QuizMode, string> = {
   tone: "Hear a word, then pick its tones. Printed pinyin shows after.",
 };
 /** Games that speak words aloud and need a local Mandarin voice. */
-export const voiceModes: readonly QuizMode[] = ["listen", "tone"];
+const voiceModes: readonly QuizMode[] = ["listen", "tone"];
 export const needsVoice = (mode: QuizMode) => voiceModes.includes(mode);
 /** What the length choice counts in each game. */
 export const lengthLabels: Record<QuizMode, string> = {
@@ -29,9 +29,9 @@ export const lengthLabels: Record<QuizMode, string> = {
 
 export const difficultyLabels: Record<QuizDifficulty, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 export const difficultyHints: Record<QuizDifficulty, string> = {
-  easy: "Friendly questions with clearly different options. 80 points a question.",
-  medium: "A balanced mix of recall and context. 100 points a question.",
-  hard: "Look-alike options, long sentences, and no English hint on blanks. 130 points a question.",
+  easy: "Friendly questions with clearly different options. {points} points a question.",
+  medium: "A balanced mix of recall and context. {points} points a question.",
+  hard: "Look-alike options, long sentences, and no English hint on blanks. {points} points a question.",
 };
 export const kindLabels: Record<BankKind, string> = {
   context: "Scenario",
@@ -66,14 +66,8 @@ export function chapterLabel(
     : t("{count} chapters", { count: chapters.length });
 }
 
-/** Translates generated question text. Authored bank text arrives already
- * translated and passes through unchanged. */
-export function quizText(t: (key: string, params?: Params) => string, text: string): string {
-  const meaning = /^Which word means “([\s\S]*)”\?$/u.exec(text);
-  if (meaning) return t("Which word means “{meaning}”?", { meaning: meaning[1] });
-  const sentence = /^Which sentence says “([\s\S]*)”\?$/u.exec(text);
-  if (sentence) return t("Which sentence says “{translation}”?", { translation: sentence[1] });
-  const pinyin = /^Printed pinyin: ([\s\S]*)$/u.exec(text);
-  if (pinyin) return t("Printed pinyin: {pinyin}", { pinyin: pinyin[1] });
-  return t(text);
+/** Translates question text. Authored bank text arrives already translated
+ * and passes through unchanged. */
+export function quizText(t: (key: string, params?: Params) => string, text: QuizText): string {
+  return typeof text === "string" ? t(text) : t(text.key, text.params);
 }

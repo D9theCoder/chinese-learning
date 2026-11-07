@@ -13,11 +13,12 @@ import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceContent } from "@/components/source/SourceContent";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SessionHeading } from "@/components/review/SessionHeading";
+import { SessionHeading } from "@/components/ui/SessionHeading";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { userMessage, UserFacingError } from "@/lib/errors";
 
 export default function CollectionPractice({
   entries,
@@ -75,7 +76,7 @@ export default function CollectionPractice({
       await db.transaction("rw", db.collectionPractice, async () => {
         const latest = await db.collectionPractice.get(route);
         if ((latest?.updatedAt ?? null) !== (session?.updatedAt ?? null))
-          throw new Error("Practice changed in another tab. Reload this collection before continuing.");
+          throw new UserFacingError("Practice changed in another tab. Reload this collection before continuing.");
         await db.collectionPractice.put({ ...next, updatedAt: new Date().toISOString() });
       });
       setSave({ status: "idle" });
@@ -83,10 +84,7 @@ export default function CollectionPractice({
     } catch (reason) {
       setSave({
         status: "failed",
-        text:
-          reason instanceof Error && reason.message.startsWith("Practice changed")
-            ? reason.message
-            : t("Practice could not be saved. Check browser storage and retry."),
+        text: t(userMessage(reason) ?? "Practice could not be saved. Check browser storage and retry."),
       });
     }
   }

@@ -54,12 +54,20 @@ async function loadKey(): Promise<Buffer> {
   try {
     const key = Buffer.from((await readFile(file, "utf8")).trim(), "base64");
     if (key.length === 32) return key;
-  } catch {
-    // Missing key file: create it below.
+    // Replacing a damaged key would make every saved credential unreadable.
+    throw new VaultError(`The tutor key file ${file} is damaged. Delete it and add your providers again.`);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
   const key = randomBytes(32);
   await mkdir(directory, { recursive: true, mode: 0o700 });
-  await writeFile(file, key.toString("base64"), { mode: 0o600, flag: "w" });
+  try {
+    // "wx" fails if another request created the key first; use that one.
+    await writeFile(file, key.toString("base64"), { mode: 0o600, flag: "wx" });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") return loadKey();
+    throw error;
+  }
   await chmod(file, 0o600).catch(() => {});
   return key;
 }

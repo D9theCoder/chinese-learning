@@ -1,11 +1,12 @@
 "use client";
+import { expressUrl, type ExpressResource } from "@/lib/express/routes";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Bookmark, ChevronRight, Languages, List, MessagesSquare, Search } from "lucide-react";
-import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
+import { readingClasses, useReadingPreferences } from "@/lib/storage/preferences";
 import { characters, object, text } from "@/lib/corpus/content";
 import {
   categoryLabels,
@@ -16,9 +17,9 @@ import {
   type GrammarCategory,
   type LearningEntry,
 } from "@/lib/express/types";
-import { VocabularyList } from "@/components/vocabulary/VocabularyList";
-import { SourceContent } from "@/components/lessons/SourceContent";
-import { SourceDetails } from "@/components/lessons/SourceDetails";
+import { VocabularyList } from "@/components/source/VocabularyList";
+import { SourceContent } from "@/components/source/SourceContent";
+import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
@@ -30,9 +31,9 @@ import { LabeledField } from "@/components/ui/labeled-field";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { PronunciationNotice, PronunciationProvider, SoundButton } from "./Pronunciation";
+import { PronunciationNotice, PronunciationProvider, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { useScrollMemory } from "./use-scroll-memory";
+import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { useWritingProgress, getWordWritingStatus } from "@/lib/progress/writing";
 import {
@@ -44,12 +45,13 @@ import {
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { cachedSource } from "@/lib/storage/source-cache";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
-import { WordListCard } from "@/components/express/WordListCard";
+import { WordListCard } from "@/components/source/WordListCard";
 import { useLanguage, useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { hasToneMarks } from "@/lib/corpus/pinyin";
 
 function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
   return <Card className={cn("data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-[420px]:data-[slot=card]:[--express-menu-inset:18px]", className)} {...props} />;
@@ -83,7 +85,6 @@ const CollectionPractice = dynamic(() => import("./CollectionPractice"));
 const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 
 function useResource<T>(url: string | null) {
-  // null while loading; otherwise the response for `url`, either data or a failure.
   const [resource, setResource] = useState<
     { url: string; value: ExpressEnvelope<T> } | { url: string; error: string; status?: number } | null
   >(null);
@@ -232,17 +233,11 @@ export function ExpressPage({ path }: { path: string[] }) {
 }
 function ExpressCatalogPage({ path }: { path: string[] }) {
   const t = useT();
-  const overview = useResource<ExpressOverview>("/api/corpus/express");
+  const overview = useResource<ExpressOverview>(expressUrl({ kind: "overview" }));
   useScrollMemory(Boolean(overview.value && path.length <= 1));
-  const preferences = useLiveQuery(() => db.preferences.toArray());
-  const classes = [
-    "express-page",
-    preferences?.find((item) => item.id === "meanings")?.value === false ? "hide-meanings" : "",
-    preferences?.find((item) => item.id === "pinyin")?.value === false ? "hide-pinyin" : "",
-    preferences?.find((item) => item.id === "fontSize")?.value === "large" ? "font-large" : "",
-  ].join(" ");
+  const preferences = useReadingPreferences();
   return (
-    <div className={classes}>
+    <div className={cn("express-page", readingClasses(preferences))}>
       {overview.error ? (
         <>
           <PageHeading title={t("Express Learn")} />
@@ -461,7 +456,7 @@ type TopicsResponse = {
 };
 function CourseTopics({ courseId }: { courseId: string }) {
   const t = useT();
-  const resource = useResource<TopicsResponse>(`/api/corpus/express/topics/${encodeURIComponent(courseId)}`);
+  const resource = useResource<TopicsResponse>(expressUrl({ kind: "courseTopics", course: courseId }));
   const value = resource.value?.data;
   useScrollMemory(Boolean(value));
   return (
@@ -558,17 +553,17 @@ function MaterialSurface({ path, overview }: { path: string[]; overview: Express
   if (search.get("q")) params.set("q", search.get("q")!);
   const scope = `${path.join("/")}?${params}`;
   if (cursor) params.set("after", cursor);
-  const endpoint =
+  const target: ExpressResource =
     branch === "words"
-      ? "words"
+      ? { kind: "words" }
       : branch === "topics"
-        ? `topics/${encodeURIComponent(path[1])}/${encodeURIComponent(path[2])}`
+        ? { kind: "topicEntries", course: path[1], topic: path[2] }
         : grammarDetail
-          ? `grammar/${category}/${encodeURIComponent(path[2])}`
-          : "grammar";
-  const resource = useResource<BrowsePage | LearningEntry>(`/api/corpus/express/${endpoint}?${params}`);
+          ? { kind: "grammarDetail", category, id: path[2] }
+          : { kind: "grammar" };
+  const resource = useResource<BrowsePage | LearningEntry>(expressUrl(target, params));
   const topicResource = useResource<TopicsResponse>(
-    branch === "topics" ? `/api/corpus/express/topics/${encodeURIComponent(path[1])}` : null,
+    branch === "topics" ? expressUrl({ kind: "courseTopics", course: path[1] }) : null,
   );
   const topic = topicResource.value?.data.topics.find((item) => item.id === path[2]);
   const detail = grammarDetail && resource.value ? (resource.value.data as LearningEntry) : null;
@@ -1184,5 +1179,5 @@ function GrammarDetail({ entry }: { entry: LearningEntry }) {
 }
 
 function isPrintedPinyin(value: string | undefined) {
-  return value !== undefined && /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD"));
+  return value !== undefined && hasToneMarks(value);
 }

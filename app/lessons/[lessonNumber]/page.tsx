@@ -4,12 +4,14 @@ import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonReader } from "@/components/lessons/LessonReader";
 import { getLessonTranslations } from "@/lib/learning/translations";
+import { parseLessonNumber } from "@/lib/corpus/ids";
 export const dynamic = "force-dynamic";
 const readLesson = cache(async (lessonNumber: string) => {
   const language = await requestLanguage();
-  if (!/^[1-9]\d?$/.test(lessonNumber)) notFound();
+  const number = parseLessonNumber(lessonNumber);
+  if (number === null) notFound();
   const repository = await getRepository();
-  const lesson = await repository.getLesson(Number(lessonNumber), language);
+  const lesson = await repository.getLesson(number, language);
   if (!lesson) notFound();
   return { repository, lesson, language };
 });

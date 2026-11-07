@@ -518,29 +518,6 @@ p {
   display: none;
 }
 
-.study-hub-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 132px;
-  padding: 24px;
-  text-decoration: none;
-  border-bottom: 1px solid var(--vocabulary-border);
-  transition: background-color var(--motion-feedback) var(--motion-ease-out);
-}
-.study-hub-row:last-child { border-bottom: 0; }
-.study-hub-row:hover { background: var(--vocabulary-hover); }
-.study-hub-row:focus-visible { outline-offset: -5px; }
-.study-hub-row > svg { flex: none; color: var(--primary); }
-
-@media (max-width: 420px) {
-  .study-hub-row { padding: 24px 18px; gap: 12px; }
-}
-@container (max-width: 18rem) {
-  .study-hub-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  
-  .study-hub-row > svg:last-child { grid-column: 2; grid-row: 1; }
-}
 .bottom-nav {
   position: fixed;
   bottom: 0;

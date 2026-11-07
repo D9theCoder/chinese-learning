@@ -15,6 +15,7 @@ export function PracticeGoal() {
     try {
       return await db.writingAttempts.toArray();
     } catch {
+      // The goal is a summary only; practice itself saves its own attempts and reports its own errors.
       return null;
     }
   }, []);

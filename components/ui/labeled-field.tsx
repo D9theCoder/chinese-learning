@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 /** Learning-form composition; the registry Field API stays intact. */
 export function LabeledField({

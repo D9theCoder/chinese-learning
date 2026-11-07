@@ -49,7 +49,6 @@ export function useInkParts() {
   const setSurface = React.useCallback((node: HTMLElement | null) => {
     parts.current.tile = node;
   }, []);
-  // The layers register each node they own through this ref callback.
   const bind = React.useCallback(
     <K extends Exclude<keyof InkCarveParts, "tile">>(key: K) =>
       (node: InkCarveParts[K]) => {

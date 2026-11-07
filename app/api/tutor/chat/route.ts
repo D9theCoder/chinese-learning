@@ -1,14 +1,13 @@
 import { ensureFresh } from "@/lib/tutor/chatgpt-auth.server";
 import { ProviderError, streamChat } from "@/lib/tutor/providers.server";
 import { chatSchema, errorResponse, readJson, rejectForeign, tutorHeaders } from "@/lib/tutor/request.server";
-import type { ChatEvent } from "@/lib/tutor/types";
+import { limits, type ChatEvent } from "@/lib/tutor/types";
 import { seal, unseal } from "@/lib/tutor/vault.server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-/** Streams one tutor reply as server-sent events of normalized ChatEvents. */
 export async function POST(request: Request) {
   const rejected = rejectForeign(request);
   if (rejected) return rejected;
@@ -16,7 +15,7 @@ export async function POST(request: Request) {
   let credential;
   let refreshed: string | undefined;
   try {
-    input = await readJson(request, chatSchema, 4_200_000);
+    input = await readJson(request, chatSchema, limits.body.chat);
     credential = await unseal(input.credential);
     if (credential.kind === "chatgpt") {
       const fresh = await ensureFresh(credential);

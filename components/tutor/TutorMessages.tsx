@@ -1,4 +1,5 @@
 "use client";
+import { textOf } from "@/lib/tutor/types";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,13 +12,6 @@ import { TutorMarkdown } from "./TutorMarkdown";
 import { useTutor } from "./TutorProvider";
 
 const toolButtonClass = "tutor-tool text-muted-foreground!";
-
-function textOf(message: TutorMessage) {
-  return message.parts
-    .filter((part) => part.type === "text")
-    .map((part) => part.text)
-    .join("\n\n");
-}
 
 function CopyButton({ text }: { text: string }) {
   const t = useT();
@@ -77,7 +71,7 @@ function AssistantMessage({ message, streaming, last }: { message: TutorMessage;
   const reasoningSeconds = message.reasoningMs !== undefined ? message.reasoningMs / 1000 : undefined;
   return (
     <li className="tutor-in flex flex-col" aria-busy={streaming || undefined}>
-      <ReasoningTrace trace={message.reasoning} thinking={thinking} seconds={reasoningSeconds} />
+      <ReasoningTrace trace={message.reasoning} thinking={thinking} seconds={reasoningSeconds} tokens={message.reasoningTokens} />
       {text ? (
         <div data-streaming={streaming || undefined} className="tutor-answer">
           <TutorMarkdown text={text} />

@@ -76,6 +76,6 @@ describe("review insights", () => {
     expect(formatInterval(90 * day)).toBe("3mo");
     const preview = intervalPreview(card("new", now), now);
     expect(Object.keys(preview).map(Number).sort()).toEqual([Rating.Again, Rating.Hard, Rating.Good, Rating.Easy]);
-    expect(preview[Rating.Easy]).toMatch(/\d/);
+    expect(Object.values(preview)).toSatisfy((labels: string[]) => labels.every((label) => /^\d+(m|h|d|w|mo)$/.test(label)));
   });
 });

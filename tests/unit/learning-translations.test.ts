@@ -3,16 +3,12 @@ import { readFile } from "node:fs/promises";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import { records, text } from "@/lib/corpus/content";
 import { getLessonTranslations } from "@/lib/learning/translations";
-import { loadLessonTranslations } from "@/lib/learning/translations-loader";
 
 describe("authored English learning coverage", () => {
-  it("loads the exact same English aids per lesson for offline study", async () => {
-    for (let number = 1; number <= 15; number++) {
-      const id = `dc2-ec1-l${String(number).padStart(2, "0")}`;
-      expect(await loadLessonTranslations(id)).toEqual(getLessonTranslations(id));
-    }
-    expect(await loadLessonTranslations("unavailable-lesson")).toEqual({});
-    expect(await loadLessonTranslations("toString")).toEqual({});
+  it("has no aids for unknown lessons, including names on Object.prototype", () => {
+    expect(getLessonTranslations("unavailable-lesson")).toEqual({});
+    expect(getLessonTranslations("toString")).toEqual({});
+    expect(getLessonTranslations("constructor", "id")).toEqual({});
   });
   it("covers every untranslated reading line and comprehension question in the actual course", async () => {
     for (let number = 1; number <= 15; number++) {

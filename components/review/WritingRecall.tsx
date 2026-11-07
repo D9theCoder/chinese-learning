@@ -1,4 +1,5 @@
 "use client";
+import { corpusUrl } from "@/lib/corpus/urls";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { ReviewCard } from "@/lib/storage/db.client";
@@ -29,13 +30,12 @@ export default function WritingRecall({
   const t = useT();
   const tStable = useStableT();
   const [retry, setRetry] = useState(0);
-  // null while loading; then either the cue or the reason it is unavailable.
   const [resource, setResource] = useState<
     { cue: NonNullable<ReturnType<typeof writingCue>> } | { error: string } | null
   >(null);
   useEffect(() => {
     const abort = new AbortController();
-    fetch(`/api/corpus/items/${encodeURIComponent(card.sourceItemId)}`, {
+    fetch(corpusUrl.item(card.sourceItemId), {
       signal: abort.signal,
       cache: "no-store",
     })

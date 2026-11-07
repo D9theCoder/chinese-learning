@@ -10,7 +10,7 @@ import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
 import { toggleStudyMark, type StudyMarkState } from "@/lib/progress/study-marks";
 import { writingHref } from "@/lib/navigation/return-context";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -67,7 +67,6 @@ export function WritingStatusKey() {
   );
 }
 
-/** Reading-list cue: icon-only when neutral, text retained when finished. */
 export function WritingCue({ status }: { status: WritingStatus }) {
   const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
   if (status === "neutral") {

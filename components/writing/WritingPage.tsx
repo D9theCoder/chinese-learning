@@ -1,12 +1,14 @@
 "use client";
+import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { object, records, text, characters, type SourceObject } from "@/lib/corpus/content";
+import { object, records, text, characters, type SourceObject, isHanzi } from "@/lib/corpus/content";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPicker } from "./CharacterPicker";
 import { PracticeGoal } from "./PracticeGoal";
-import type { CharacterChoice, CharacterSource } from "@/lib/writing/character-options";
+import type { CharacterSource } from "@/lib/corpus/repository";
+import type { CharacterChoice } from "@/lib/writing/character-options";
 import { Icon } from "@/components/layout/Icon";
 import { useRouter, useSearchParams } from "next/navigation";
 import { readReturnPath, returnLabel } from "@/lib/navigation/return-context";
@@ -17,14 +19,15 @@ import {
   DevicePronunciationProvider,
   PronunciationNotice,
   SoundButton,
-} from "@/components/express/Pronunciation";
+} from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
 import { StrokePractice } from "./StrokePracticeLazy";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { isCanonicalId } from "@/lib/corpus/ids";
 
 const practiceNavClass = "grid [grid-template-columns:44px_minmax(0,_1fr)_44px] gap-2 items-end mb-3.5";
 
@@ -95,17 +98,17 @@ function WritingPractice() {
     const character = query.get("character");
     const source = query.get("source");
     // Independent of the source item lookup below, so start it right away.
-    const charactersRequest = fetch("/api/corpus/characters", {
+    const charactersRequest = fetch(corpusUrl.characters, {
       signal: abort.signal,
     }).catch(() => null);
     void (async () => {
       const contextual: Selection[] = [];
-      if (character && /^\p{Script=Han}$/u.test(character)) {
+      if (character && isHanzi(character)) {
         let sourceRecord: SourceObject | undefined;
         let directRevision: string | undefined;
-        if (source && /^dc2-ec1-[a-z0-9-]+$/.test(source)) {
+        if (source && isCanonicalId(source)) {
           try {
-            const result = await fetch(`/api/corpus/items/${source}`, {
+            const result = await fetch(corpusUrl.item(source), {
               signal: abort.signal,
             });
             if (result.ok) {

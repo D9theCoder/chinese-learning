@@ -1,3 +1,4 @@
+import { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
 import { readFile, realpath } from "node:fs/promises";
 import { dirname, resolve, relative, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
@@ -26,7 +27,16 @@ import {
   type PinyinLexicon,
 } from "./pinyin";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
-import type { CharacterSource } from "@/lib/writing/character-options";
+import { isCanonicalId, lessonBookId, lessonNumberOf } from "./ids";
+
+/** A lesson entry that teaches a character, as Writing lists it. */
+export type CharacterSource = {
+  id: string;
+  hanzi: string;
+  pinyin?: string;
+  english?: string;
+  lesson_number: number;
+};
 
 export type LessonSummary = Pick<
   LessonCorpus,
@@ -36,11 +46,8 @@ export type LessonSummary = Pick<
   vocabularyCount: number;
   verificationStatuses: string[];
 };
-export const SEARCH_KINDS = ["vocabulary", "grammar", "sentences"] as const;
-export type IndexKind = (typeof SEARCH_KINDS)[number];
+export { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
 /** Search scopes: one index, or every index merged. */
-export type SearchScope = IndexKind | "all";
-export type SearchLanguage = "hanzi" | "pinyin" | "english" | "all";
 export type IndexEntry = Record<string, unknown> & {
   id: string;
   lesson_number: number;
@@ -250,7 +257,7 @@ function prepareEntry(
 export async function createRepository(
   rootPath: string,
   sourceRevision?: string,
-  bookId = "dc2-ec1",
+  bookId = lessonBookId,
 ) {
   const root = await realpath(rootPath);
   async function safePath(path: string) {
@@ -392,8 +399,8 @@ export async function createRepository(
   }
   /** The lesson a canonical record ID belongs to, or null for foreign IDs. */
   async function lessonForId(id: string, locale: Language = "en") {
-    const match = /^dc2-ec1-l(\d{2})-[a-z0-9]+$/.exec(id);
-    return match ? getLesson(Number(match[1]), locale) : null;
+    const number = isCanonicalId(id) ? lessonNumberOf(id) : null;
+    return number ? getLesson(number, locale) : null;
   }
   async function getSection(id: string, locale: Language = "en"): Promise<Section | null> {
     return (

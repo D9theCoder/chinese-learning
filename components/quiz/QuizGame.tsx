@@ -13,7 +13,7 @@ import {
   PronunciationNotice,
   SoundButton,
   usePronunciation,
-} from "@/components/express/Pronunciation";
+} from "@/components/pronunciation/Pronunciation";
 import { BonusFuse, ComboFlame, FinishScene, Lantern, SealStamp } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import {
@@ -25,6 +25,7 @@ import {
   isResumable,
   missedWords,
   multiplier,
+  quizResult,
   questionWords,
   quizReducer,
   rewardEvery,
@@ -34,11 +35,12 @@ import {
   type QuizGameState,
   type Reward,
 } from "@/lib/quiz/game";
+import { difficultyOf } from "@/lib/quiz/types";
 import { quizHref } from "@/lib/quiz/deck";
 import { chapterLabel, difficultyLabels, modeLabels, newSeed, quizText } from "@/lib/quiz/labels";
 import type { ChoiceQuestion, FillQuestion, MatchQuestion, QuizConfig, QuizDeck, QuizQuestion, QuizWord, ScrambleQuestion } from "@/lib/quiz/types";
-import { cn } from "@/lib/utils";
-import { AddMissedToReview } from "@/components/review/AddMissedToReview";
+import { cn } from "cn";
+import { AddMissedToReview } from "@/components/quiz/AddMissedToReview";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -132,8 +134,7 @@ const quizShieldArcClass =
 const quizStageClass =
   "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
 
-const quizStageQuizFinishClass =
-  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] items-stretch text-center pt-6 max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
+const quizStageQuizFinishClass = cn(quizStageClass, "items-stretch text-center pt-6");
 
 const quizTileColumnClass = "grid content-start gap-2.5";
 
@@ -163,29 +164,6 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-/** Publishes the real header and bottom-nav heights so the stage fits the viewport at any text size. */
-function useChromeSize() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const header = document.querySelector<HTMLElement>(".app-header");
-    const nav = document.querySelector<HTMLElement>(".bottom-nav");
-    const measure = () => {
-      root.style.setProperty("--chrome-top", `${header?.offsetHeight ?? 76}px`);
-      root.style.setProperty("--chrome-nav", `${nav?.offsetHeight ?? 0}px`);
-    };
-    measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    for (const node of [header, nav]) if (node) observer?.observe(node);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", measure);
-      root.style.removeProperty("--chrome-top");
-      root.style.removeProperty("--chrome-nav");
-    };
-  }, []);
-}
-
 type Props = {
   config: QuizConfig;
   deck: QuizDeck;
@@ -195,7 +173,6 @@ type Props = {
 };
 
 export function QuizGame(props: Props) {
-  useChromeSize();
   return (
     <DevicePronunciationProvider scope={props.href}>
       <QuizRun key={props.href} {...props} />
@@ -252,27 +229,11 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
     if (state.phase === "finished") {
       if (saved.current || !state.answers.length) return;
       saved.current = true;
-      const summary = summarize(state);
-      const missed = missedWords(state, deck).map((word) => word.id);
       void db
         .transaction("rw", db.quizResults, db.quizSessions, async () => {
-          const previous = await db.quizResults.filter((result) => result.mode === config.mode && (result.difficulty ?? "medium") === config.difficulty).toArray();
+          const previous = await db.quizResults.filter((result) => result.mode === config.mode && difficultyOf(result) === config.difficulty).toArray();
           const previousBest = previous.reduce((top, result) => Math.max(top, result.score), 0);
-          await db.quizResults.add({
-            id: `${Date.now().toString(36)}-${config.seed}`,
-            mode: config.mode,
-            difficulty: config.difficulty,
-            chapters: config.chapters,
-            length: state.order.length,
-            lives: config.lives,
-            score: state.score,
-            correct: summary.correct,
-            answered: summary.answered,
-            bestStreak: state.bestStreak,
-            outcome: summary.outcome,
-            missedWordIds: missed.slice(0, 100),
-            finishedAt: new Date().toISOString(),
-          });
+          await db.quizResults.add(quizResult(config, state, deck));
           await db.quizSessions.delete("current");
           return previousBest;
         })
@@ -349,7 +310,6 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
     setAnnouncement("");
   }
 
-  // Keys 1–4 answer, Enter continues, Space turns a flash card.
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.altKey || event.ctrlKey || event.metaKey || !question) return;
@@ -942,7 +902,7 @@ function ListenPrompt({
       data-speaking={speaking || undefined}
     >
       <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-        {question.prompt}
+        {quizText(t, question.prompt)}
       </h2>
       <Button
         className="quiz-listen-play"

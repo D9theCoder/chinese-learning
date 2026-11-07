@@ -7,14 +7,14 @@ import { db } from "@/lib/storage/db.client";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { Icon } from "@/components/layout/Icon";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import {
   DevicePronunciationProvider,
   PronunciationNotice,
   SoundButton,
-} from "@/components/express/Pronunciation";
+} from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
 import { studyState } from "@/components/ui/study-state";

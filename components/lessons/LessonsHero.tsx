@@ -18,6 +18,7 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
     try {
       return await db.lessonProgress.toArray();
     } catch {
+      // Progress is a summary only; the lesson list below stays usable without it.
       return null;
     }
   }, []);

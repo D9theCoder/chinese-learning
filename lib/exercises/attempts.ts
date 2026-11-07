@@ -10,6 +10,9 @@ import {
 
 export type AttemptIdentity = { id: string; createdAt: string };
 
+/** Longest answer a field accepts; saved answers are capped to the same length. */
+export const maxAnswerLength = 10_000;
+
 /** The per-item responses a saved attempt carries, keyed by item ID. */
 export function savedResponses(
   attempt: ExerciseAttempt | null | undefined,
@@ -74,7 +77,7 @@ function attemptPayload(
     answer: values
       .filter((value) => value.trim())
       .join("\n")
-      .slice(0, 10000),
+      .slice(0, maxAnswerLength),
     createdAt: identity.createdAt,
     updatedAt: new Date().toISOString(),
     completed: false,
@@ -93,6 +96,15 @@ export function draftAttempt(
   responses: ExerciseResponseMap,
 ): ExerciseAttempt {
   return attemptPayload(exerciseId, identity, responses);
+}
+
+/** A submitted free-text response to an exercise that has no answer key. */
+export function ungradedAttempt(
+  exerciseId: string,
+  identity: AttemptIdentity,
+  responses: ExerciseResponseMap,
+): ExerciseAttempt {
+  return attemptPayload(exerciseId, identity, responses, { completed: true });
 }
 
 export function scoredAttempt(

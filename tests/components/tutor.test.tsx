@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { TutorSetting } from "@/components/settings/TutorSetting";
 import { Tutor } from "@/components/tutor/Tutor";
 import { TutorProvider } from "@/components/tutor/TutorProvider";
 import { tutorDb } from "@/lib/tutor/store.client";
@@ -121,6 +122,25 @@ describe("tutor panel", () => {
     expect(within(panel).queryByText("Short summary")).toBeNull();
   });
 
+  it("keeps the reasoning record when the provider reasoned without sharing text", async () => {
+    await addProvider();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        sseResponse([
+          { type: "text", delta: "Answer" },
+          { type: "usage", outputTokens: 200, reasoningTokens: 120 },
+          { type: "done" },
+        ]),
+      ),
+    );
+    renderTutor();
+    fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
+    const panel = await screen.findByRole("complementary", { name: "Chinese tutor" });
+    fireEvent.click(await within(panel).findByRole("button", { name: "Correct my Chinese" }));
+    expect(await within(panel).findByText("The model reasoned for 120 tokens, but the provider did not share a summary.")).toBeTruthy();
+  });
+
   it("shows provider errors and offers a retry", async () => {
     await addProvider();
     const fetchMock = vi
@@ -149,5 +169,28 @@ describe("tutor panel", () => {
     fireEvent.change(input, { target: { value: "ni" } });
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("tutor settings", () => {
+  it("shows the signed-in ChatGPT account and signs it out", async () => {
+    await tutorDb.providers.add({
+      id: "c1",
+      label: "ChatGPT",
+      protocol: "chatgpt",
+      baseUrl: "https://chatgpt.com/backend-api/codex",
+      credential: "v1.sealed",
+      fingerprint: "abcd1234",
+      email: "learner@example.com",
+      models: [],
+      enabled: [],
+      createdAt: "2026-11-06T00:00:00Z",
+    });
+    render(<TutorSetting />);
+    expect(await screen.findByText("Signed in as learner@example.com")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Sign in with ChatGPT" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeTruthy();
+    expect(await tutorDb.providers.count()).toBe(0);
   });
 });

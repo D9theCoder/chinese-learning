@@ -4,7 +4,7 @@ import {
   LearningDatabase,
   type WritingAttempt,
 } from "@/lib/storage/db.client";
-import { exportData, importData } from "@/lib/storage/export-import";
+import { exportData, importData } from "@/lib/backup/backup";
 import {
   deriveWritingProgress,
   getCharacterWritingStatus,
@@ -157,7 +157,7 @@ describe("shared study marks", () => {
       updatedAt: "2026-10-15T00:00:00.000Z",
     });
     const roundTripped = database();
-    expect(await importData(await exportData(original), roundTripped)).toBe(1);
+    expect(await importData((await exportData(original)).text, roundTripped)).toBe(1);
     expect(await roundTripped.studyMarks.get("dc2-ec1-l04-s03")).toMatchObject({
       studied: true,
       flagged: true,

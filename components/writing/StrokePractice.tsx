@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
 import { Confetti } from "./Confetti";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { userMessage } from "@/lib/errors";
 
 const practiceFeedbackClass =
   "min-h-[3.2em] mt-0 mb-1 mx-0 text-center font-[550] flex items-center justify-center gap-1.5 [transition:color_var(--motion-feedback)_var(--motion-ease-out)] data-[feedback=correct]:text-success-text data-[feedback=complete-clean]:text-success-text data-[feedback=retry]:text-warning-text data-[feedback=complete-retry]:text-warning-text data-[feedback=saved]:text-info-text data-[feedback=neutral]:text-muted-foreground";
@@ -70,7 +71,6 @@ export default function StrokePractice({
   // Only a load that actually failed offers Retry; ordinary loading never does.
   const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
   const ready = load === "ready";
-  // Per-stroke result pips, the running clean-stroke streak, and the finish burst.
   const [strokeTotal, setStrokeTotal] = useState(0);
   const [pips, setPips] = useState<("clean" | "retry")[]>([]);
   const [cleanRun, setCleanRun] = useState(0);
@@ -161,7 +161,7 @@ export default function StrokePractice({
           node.replaceChildren();
           setLoad("failed");
           setFeedback(
-            !blind && error instanceof Error ? error.message : tStable("Stroke data could not be loaded."),
+            tStable((!blind && userMessage(error)) || "Stroke data could not be loaded."),
             "error",
           );
         }

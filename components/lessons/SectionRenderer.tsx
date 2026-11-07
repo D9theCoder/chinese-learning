@@ -2,16 +2,16 @@ import type { SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import { records, text, object } from "@/lib/corpus/content";
-import { SourceContent } from "./SourceContent";
-import { VocabularyList } from "@/components/vocabulary/VocabularyList";
+import { SourceContent } from "@/components/source/SourceContent";
+import { VocabularyList } from "@/components/source/VocabularyList";
 import { ExerciseRunner } from "@/components/exercises/ExerciseRunner";
 import { displayExercise, readExercise } from "@/lib/exercises/types";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import type { ReactNode } from "react";
 import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
-import { PhoneticPronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { PhoneticPronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -27,7 +27,7 @@ type Props = {
   /** Same-origin lesson route to return to from practice links. */
   returnTo?: string;
 };
-export function PhoneticsSection({ section, translations, learning }: Props) {
+function PhoneticsSection({ section, translations, learning }: Props) {
   return (
     <div className="phonetics-content">
       {records(section.content.notes).some(
@@ -44,7 +44,7 @@ export function PhoneticsSection({ section, translations, learning }: Props) {
     </div>
   );
 }
-export function VocabularySection({ section, revision, referenceEntries, learning, returnTo }: Props) {
+function VocabularySection({ section, revision, referenceEntries, learning, returnTo }: Props) {
   return (
     <>
       <VocabularyList
@@ -69,7 +69,7 @@ export function VocabularySection({ section, revision, referenceEntries, learnin
     </>
   );
 }
-export function TextSection({ section, translations, learning }: Props) {
+function TextSection({ section, translations, learning }: Props) {
   return (
     <>
       {records(section.content.lines).map((line, index) => {
@@ -134,7 +134,7 @@ export function TextSection({ section, translations, learning }: Props) {
     </>
   );
 }
-export function GrammarSection({ section, translations, learning }: Props) {
+function GrammarSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}
@@ -145,7 +145,7 @@ export function GrammarSection({ section, translations, learning }: Props) {
     />
   );
 }
-export function ExerciseSection({ section, translations, learning, revision }: Props) {
+function ExerciseSection({ section, translations, learning, revision }: Props) {
   const t = useT();
   return (
     <>
@@ -172,7 +172,7 @@ export function ExerciseSection({ section, translations, learning, revision }: P
     </>
   );
 }
-export function CharacterWritingSection({ section, translations, learning, returnTo }: Props) {
+function CharacterWritingSection({ section, translations, learning, returnTo }: Props) {
   return (
     <>
       <SourceContent
@@ -195,7 +195,7 @@ export function CharacterWritingSection({ section, translations, learning, retur
     </>
   );
 }
-export function ClassroomActivitySection({ section, translations, learning }: Props) {
+function ClassroomActivitySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}
@@ -206,7 +206,7 @@ export function ClassroomActivitySection({ section, translations, learning }: Pr
     />
   );
 }
-export function SummarySection({ section, translations, learning }: Props) {
+function SummarySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}
@@ -217,7 +217,7 @@ export function SummarySection({ section, translations, learning }: Props) {
     />
   );
 }
-export function OtherSection({ section, translations, learning }: Props) {
+function OtherSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}

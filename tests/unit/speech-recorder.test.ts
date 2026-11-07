@@ -154,8 +154,8 @@ describe("local voice recorder", () => {
     expect(states.at(-1)?.status).toBe("recording");
     expect(FakeRecorder.last?.stream).toBe(stream);
     adapter.stop();
+    await vi.waitFor(() => expect(states.at(-1)?.status).toBe("ready"));
     expect(track.stop).toHaveBeenCalled();
-    expect(states.at(-1)?.status).toBe("ready");
     expect(states.at(-1)?.url).toBe("blob:test");
   });
 

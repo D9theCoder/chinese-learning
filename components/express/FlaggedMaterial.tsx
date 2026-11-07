@@ -1,4 +1,5 @@
 "use client";
+import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -41,7 +42,7 @@ export default function FlaggedMaterial() {
   useEffect(() => {
     if (!key || key === "[]") return;
     const abort = new AbortController();
-    fetch("/api/corpus/flags", {
+    fetch(corpusUrl.flags, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ids: JSON.parse(key) }),

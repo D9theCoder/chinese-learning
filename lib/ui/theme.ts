@@ -28,7 +28,6 @@ function resolve(preference: ThemePreference): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Saves the preference and applies it, cross-fading the page where supported. */
 export function setPreference(preference: ThemePreference) {
   try {
     if (preference === "system") localStorage.removeItem(themeStorageKey);

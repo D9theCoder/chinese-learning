@@ -2,9 +2,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { SettingsPage } from "@/components/settings/SettingsPage";
-import { previewBackup } from "@/lib/storage/export-import";
+import { previewBackup } from "@/lib/backup/backup";
 
-vi.mock("@/lib/storage/export-import", () => ({
+vi.mock("@/lib/backup/backup", async (original) => ({
+  ...(await original<object>()),
   parseBackup: (input: string) => JSON.parse(input),
   previewBackup: vi.fn(),
   exportData: vi.fn(),

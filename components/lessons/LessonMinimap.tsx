@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check, Grid2X2, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";

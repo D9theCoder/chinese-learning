@@ -1,7 +1,7 @@
 import { kindLabels } from "./labels";
 import { quizTones, toneDistance, toneKey, toneLabel, tonePatterns, type Tone } from "./tones";
 import {
-  quizDifficulties, quizLengths, quizLives, quizModes,
+  defaultDifficulty, quizDifficulties, quizLengths, quizLives, quizModes,
   type ChoiceQuestion, type QuizDifficulty, type Tier, type FillQuestion, type FlashQuestion, type MatchQuestion, type QuizBankChapter, type QuizChapterSummary,
   type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion,
 } from "./types";
@@ -31,7 +31,7 @@ export type QuizSource = {
 const reserveSize = 3;
 
 /** Deterministic PRNG so a quiz URL rebuilds the same deck after reload. */
-export function seededRandom(seed: string) {
+function seededRandom(seed: string) {
   let hash = 2166136261;
   for (let index = 0; index < seed.length; index++) hash = Math.imul(hash ^ seed.charCodeAt(index), 16777619);
   let state = hash >>> 0;
@@ -99,7 +99,7 @@ function similarMeaning(a: string, b: string) {
   const shared = [...words(left)].some((word) => words(right).has(word));
   return left === right || shared;
 }
-export function toWord(entry: QuizVocabulary): QuizWord {
+function toWord(entry: QuizVocabulary): QuizWord {
   return { id: entry.id, hanzi: entry.hanzi, pinyin: entry.pinyin, meaning: meaningOf(entry), lessonNumber: entry.lesson_number };
 }
 
@@ -141,7 +141,7 @@ function derivedChoice(entry: QuizVocabulary, pool: readonly QuizVocabulary[], r
   const base = { kind: "choice" as const, id: `derived:${entry.id}:${variant}`, lessonNumber: entry.lesson_number, difficulty: targetTier[difficulty],
     choices, answer, explanation: null, audio: null, words: [toWord(entry)] };
   if (variant === 0) return { ...base, tag: "Word meaning", prompt: "What does this word mean?", promptZh: entry.hanzi, promptPinyin: null, choiceLang: "en" };
-  if (variant === 1) return { ...base, tag: "Word match", prompt: `Which word means “${meaningOf(entry)}”?`, promptZh: null, promptPinyin: null, choiceLang: "zh" };
+  if (variant === 1) return { ...base, tag: "Word match", prompt: { key: "Which word means “{meaning}”?", params: { meaning: meaningOf(entry) } }, promptZh: null, promptPinyin: null, choiceLang: "zh" };
   return { ...base, tag: "Pinyin match", prompt: "Which word has this printed pinyin?", promptZh: null, promptPinyin: entry.pinyin, choiceLang: "zh" };
 }
 
@@ -181,8 +181,8 @@ function sentenceChoice(entry: QuizSentence, pool: readonly QuizSentence[], rand
   if (distractors.length < 3) return null;
   const { choices, answer } = shuffleChoices([entry, ...distractors].map((item) => item.hanzi), 0, random);
   return { kind: "choice", id: `sentence:${entry.id}`, lessonNumber: entry.lesson_number, tag: kindLabels.translate,
-    difficulty: sentenceTier(entry.hanzi), prompt: `Which sentence says “${translation}”?`, promptZh: null, promptPinyin: null, audio: null,
-    choiceLang: "zh", choices, answer, explanation: entry.pinyin?.trim() ? `Printed pinyin: ${entry.pinyin.trim()}` : null, words: [] };
+    difficulty: sentenceTier(entry.hanzi), prompt: { key: "Which sentence says “{translation}”?", params: { translation } }, promptZh: null, promptPinyin: null, audio: null,
+    choiceLang: "zh", choices, answer, explanation: entry.pinyin?.trim() ? { key: "Printed pinyin: {pinyin}", params: { pinyin: entry.pinyin.trim() } } : null, words: [] };
 }
 function sentencePool(source: QuizSource, chapters: readonly number[]) {
   const selected = new Set(chapters);
@@ -411,8 +411,7 @@ export function parseQuizConfig(params: Record<string, string | string[] | undef
   const lives = quizLives.find((value) => String(value) === one("lives"));
   const seed = one("seed");
   const rawDifficulty = one("difficulty");
-  // Links made before difficulty existed carry none and play as Medium.
-  const difficulty = rawDifficulty === undefined ? "medium" : quizDifficulties.find((value) => value === rawDifficulty);
+  const difficulty = rawDifficulty === undefined ? defaultDifficulty : quizDifficulties.find((value) => value === rawDifficulty);
   const rawChapters = one("chapters");
   if (!mode || !difficulty || !length || !lives || !seed || !/^[a-z0-9]{4,16}$/.test(seed) || !rawChapters) return null;
   let chapters: number[];

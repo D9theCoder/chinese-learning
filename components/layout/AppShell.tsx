@@ -1,18 +1,20 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Tutor } from "@/components/tutor/Tutor";
 import { TutorProvider } from "@/components/tutor/TutorProvider";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
   desktopDestinations,
+  desktopToolDestinations,
   mobileDestinations,
+  settingsDestination,
   matchesDestination,
   type Destination,
 } from "@/lib/navigation/destinations";
@@ -23,14 +25,28 @@ function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>
 
 const headerBarClass =
   "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline [&>span:last-child]:min-w-0 [&>span:last-child]:[overflow-wrap:normal]";
-const settings: Destination = {
-  label: "Settings",
-  href: "/settings",
-  icon: "settings",
-};
+/** Publishes the header and bottom-nav heights as --chrome-top and --chrome-nav,
+ * so full-height views (the quiz stage, the docked tutor) line up with them at any text size. */
+function useChromeSize(header: RefObject<HTMLElement | null>, nav: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const measure = () => {
+      root.style.setProperty("--chrome-top", `${header.current?.offsetHeight ?? 0}px`);
+      root.style.setProperty("--chrome-nav", `${nav.current?.offsetHeight ?? 0}px`);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    for (const node of [header.current, nav.current]) if (node) observer?.observe(node);
+    return () => observer?.disconnect();
+  }, [header, nav]);
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const t = useT();
+  const header = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  useChromeSize(header, nav);
   const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
     <TutorProvider>
@@ -40,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {t("Skip to content")}
       </a>
-      <header className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
+      <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
         <Link href="/" className={headerBarClass}>
           <span
             className="brand-mark grid size-[34px] flex-none place-items-center border border-brand-border text-(length:--type-title-compact) font-normal"
@@ -53,11 +69,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />
           <HeaderSettingsLink
-            href={settings.href}
+            href={settingsDestination.href}
             aria-label={t("Settings")}
-            aria-current={current(settings)}
+            aria-current={current(settingsDestination)}
           >
-            <Icon name={settings.icon} />
+            <Icon name={settingsDestination.icon} />
             <span className="max-xs:hidden">{t("Settings")}</span>
           </HeaderSettingsLink>
         </div>
@@ -71,28 +87,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
           <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
-          <Link href="/vocabulary" aria-current={pathname === "/vocabulary" ? "page" : undefined}>
-            <Icon name="search" />
-            {t("Vocabulary")}
-          </Link>
-          <Link
-            href="/quiz"
-            aria-current={pathname === "/quiz" || pathname.startsWith("/quiz/") ? "page" : undefined}
-          >
-            <Icon name="quiz" />
-            {t("Quiz")}
-          </Link>
-          <Link href={settings.href} aria-current={current(settings)}>
-            <Icon name={settings.icon} />
-            {t(settings.label)}
-          </Link>
+          {desktopToolDestinations.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={current(item)}>
+              <Icon name={item.icon} />
+              {t(item.label)}
+            </Link>
+          ))}
           <p>{t("Your learning records stay on this device.")}</p>
         </SlidingGroup>
         <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>
       </div>
-      <SlidingGroup as="nav" className="bottom-nav" aria-label={t("Mobile navigation")}>
+      <SlidingGroup as="nav" ref={nav} className="bottom-nav" aria-label={t("Mobile navigation")}>
         {mobileDestinations.map((item) => (
           <Link key={item.href} href={item.href} aria-current={current(item)}>
             <Icon name={item.icon} />

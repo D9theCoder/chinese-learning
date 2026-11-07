@@ -40,16 +40,12 @@
 .source-table tbody tr:nth-child(even) td { background: var(--vocabulary-hover); }
 
 /* ---- Motion: view swaps, press feedback, lists -------------------------- */
-[data-slot="button"]:not(:disabled):active, .study-hub-row:active {
+[data-slot="button"]:not(:disabled):active {
   transform: scale(0.98);
 }
-[data-slot="button"], .study-hub-row {
+[data-slot="button"] {
   transition-property: background-color, border-color, color, opacity, transform;
   transition-duration: var(--motion-feedback);
   transition-timing-function: var(--motion-ease-out);
 }
 
-.study-hub-row > svg:last-child {
-  transition: transform var(--motion-rise) var(--motion-ease-glide);
-}
-.study-hub-row:hover > svg:last-child { transform: translateX(4px); }

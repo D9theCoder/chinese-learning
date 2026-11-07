@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { Check, TriangleAlert } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const studyAlertClass =
   "block border-0 gap-2.5 items-start py-3.5 px-4 rounded-[8px] text-(length:--type-label) my-4.5 mx-0";

@@ -12,8 +12,8 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { fetchModels, pollChatGptLogin, sealApiKey, startChatGptLogin, TutorRequestError } from "@/lib/tutor/client";
 import { defaultPrefs, readPrefs, subscribePrefs, writePrefs } from "@/lib/tutor/prefs";
-import { newId, tutorDb, type TutorProvider } from "@/lib/tutor/store.client";
-import { defaultEndpoints, protocolLabels, type KeyProtocol, type ModelInfo } from "@/lib/tutor/types";
+import { newId, shownModels, tutorDb, type TutorProvider } from "@/lib/tutor/store.client";
+import { codexBaseUrl, defaultEndpoints, protocolLabels, type KeyProtocol, type ModelInfo } from "@/lib/tutor/types";
 
 const keyProtocols: KeyProtocol[] = ["openai-chat", "openai-responses", "anthropic"];
 const sectionClass = "mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6";
@@ -31,7 +31,6 @@ function hostOf(url: string) {
   }
 }
 
-/** Picks which fetched models appear in the tutor's model menu. */
 function ModelChooser({ provider }: { provider: TutorProvider }) {
   const t = useT();
   const [filter, setFilter] = useState("");
@@ -42,9 +41,10 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
     const query = filter.trim().toLowerCase();
     return provider.models.filter((model) => !query || model.id.toLowerCase().includes(query) || model.label?.toLowerCase().includes(query));
   }, [provider.models, filter]);
+  const shown = shownModels(provider);
   const toggle = (id: string, on: boolean) =>
     tutorDb.providers.update(provider.id, {
-      enabled: on ? [...new Set([...provider.enabled, id])] : provider.enabled.filter((model) => model !== id),
+      enabled: on ? [...new Set([...shown, id])] : shown.filter((model) => model !== id),
     });
   const addManual = () => {
     const id = manual.trim();
@@ -64,7 +64,7 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
         <fieldset className="m-0 max-h-72 overflow-y-auto border-0 p-0">
           <legend className="mb-1 text-(length:--type-label) font-semibold">{t("Show in the tutor")}</legend>
           {visible.map((model) => (
-            <CheckboxField key={model.id} checked={provider.enabled.includes(model.id)} onCheckedChange={(value) => void toggle(model.id, value === true)}>
+            <CheckboxField key={model.id} checked={shown.includes(model.id)} onCheckedChange={(value) => void toggle(model.id, value === true)}>
               <span className="break-all">{model.label && model.label !== model.id ? `${model.label} (${model.id})` : model.id}</span>
             </CheckboxField>
           ))}
@@ -105,7 +105,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
     status: "idle",
   });
   const busy = fetchState.status === "fetching";
-  const [expanded, setExpanded] = useState(!provider.enabled.length);
+  const [expanded, setExpanded] = useState(false);
   async function refresh() {
     setFetchState({ status: "fetching" });
     try {
@@ -124,7 +124,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
   return (
     <li className={rowClass}>
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_14rem]">
           <h4 className="m-0 text-(length:--type-subheading) font-semibold">{provider.label}</h4>
           <p className="m-0 text-(length:--type-label) text-muted-foreground">
             {t(protocolLabels[provider.protocol])}
@@ -132,7 +132,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
           </p>
           <p className="m-0 flex items-center gap-1.5 text-(length:--type-label) text-muted-foreground">
             <KeyRound aria-hidden="true" className="size-3.5" />
-            {t("Encrypted credential {id}, {count} models shown", { id: provider.fingerprint, count: provider.enabled.length })}
+            {t("Encrypted credential {id}, {count} models shown", { id: provider.fingerprint, count: shownModels(provider).length })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -186,7 +186,7 @@ function AddProvider({ onDone }: { onDone(): void }) {
         credential: sealed.credential,
         fingerprint: sealed.fingerprint,
         models,
-        enabled: models.length <= 3 ? models.map((model) => model.id) : [],
+        enabled: [],
         createdAt: new Date().toISOString(),
       });
       if (fetchProblem) {
@@ -275,7 +275,7 @@ function AddProvider({ onDone }: { onDone(): void }) {
 
 type Login = { state: "idle" } | { state: "starting" } | { state: "waiting"; code: string; url: string } | { state: "error"; message: string };
 
-function ChatGptSignIn() {
+function ChatGptSignIn({ account }: { account: TutorProvider | undefined }) {
   const t = useT();
   const [login, setLogin] = useState<Login>({ state: "idle" });
   const abort = useRef<AbortController | null>(null);
@@ -300,17 +300,17 @@ function ChatGptSignIn() {
           } catch {
             models = [];
           }
-          await tutorDb.providers.add({
-            id: newId(),
+          await tutorDb.providers.put({
+            id: account?.id ?? newId(),
             label: "ChatGPT",
             protocol: "chatgpt",
-            baseUrl: "https://chatgpt.com/backend-api/codex",
+            baseUrl: codexBaseUrl,
             credential: result.credential,
             fingerprint: result.fingerprint,
             email: result.email,
             models,
-            enabled: models.slice(0, 3).map((model) => model.id),
-            createdAt: new Date().toISOString(),
+            enabled: [],
+            createdAt: account?.createdAt ?? new Date().toISOString(),
           });
           setLogin({ state: "idle" });
           return;
@@ -353,6 +353,15 @@ function ChatGptSignIn() {
             <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
             {t("Waiting for approval. The code expires in 15 minutes.")}
           </p>
+        </div>
+      ) : account ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="m-0 min-w-0 flex-[1_1_12rem] [overflow-wrap:anywhere]">
+            {account.email ? t("Signed in as {email}", { email: account.email }) : t("Signed in to ChatGPT")}
+          </p>
+          <Button variant="secondary" onClick={() => void tutorDb.providers.delete(account.id)}>
+            {t("Sign out")}
+          </Button>
         </div>
       ) : (
         <Button variant="secondary" disabled={login.state === "starting"} onClick={() => void begin()}>
@@ -400,7 +409,7 @@ export function TutorSetting() {
           {t("Add an API provider")}
         </Button>
       )}
-      <ChatGptSignIn />
+      <ChatGptSignIn account={providers?.find((provider) => provider.protocol === "chatgpt")} />
       <div className="mt-5 border-t border-border pt-4">
         <h3 className="mt-0">{t("Tutor preferences")}</h3>
         <CheckboxField checked={prefs.launcher} onCheckedChange={(value) => writePrefs({ launcher: value === true })}>
@@ -409,7 +418,7 @@ export function TutorSetting() {
         <CheckboxField checked={prefs.shareContext} onCheckedChange={(value) => writePrefs({ shareContext: value === true })}>
           {t("Share the current page title with the tutor")}
         </CheckboxField>
-        <p className="text-(length:--type-label) text-muted-foreground">{t("Open the tutor from anywhere with Ctrl+/ (⌘/ on Mac).")}</p>
+        <p className="text-(length:--type-label) text-muted-foreground pointer-coarse:hidden">{t("Open the tutor from anywhere with Ctrl+/ (⌘/ on Mac).")}</p>
         <Button variant="secondary" disabled={!chats} onClick={() => void tutorDb.threads.clear()}>
           {t("Delete all tutor chats ({count})", { count: chats ?? 0 })}
         </Button>

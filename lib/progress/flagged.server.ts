@@ -2,11 +2,12 @@ import type { Language } from "@/lib/i18n";
 import type { createRepository } from "@/lib/corpus/repository";
 import { findRecord, object, text } from "@/lib/corpus/content";
 import type { FlaggedEntry } from "./flagged";
+import { lessonNumberOf, lessonSourceHref } from "@/lib/corpus/ids";
 
 export async function resolveFlags(repository: Awaited<ReturnType<typeof createRepository>>, ids: readonly string[], locale: Language = "en"): Promise<FlaggedEntry[]> {
   const numbers = [...new Set(ids.flatMap((id) => {
-    const match = /^dc2-ec1-l(\d{2})-/u.exec(id);
-    return match ? [Number(match[1])] : [];
+    const number = lessonNumberOf(id);
+    return number ? [number] : [];
   }))];
   const [lessons, words, grammar, sentences, characters] = await Promise.all([
     Promise.all(numbers.map((number) => repository.getLesson(number, locale))),
@@ -34,7 +35,7 @@ export async function resolveFlags(repository: Awaited<ReturnType<typeof createR
           title: text(record.hanzi) ?? text(record.topic_zh) ?? text(object(record.title).zh) ?? text(object(record.title).en) ?? id,
           pinyin: text(record.pinyin),
           meaning: text(object(record.definitions).en) ?? text(record.translation) ?? text(record.english) ?? text(record.topic_en) ?? text(object(record.title).en),
-          href: `/lessons/${lesson.lesson_number}?view=source#${id === section.id ? section.id : `source-${id}`}`,
+          href: id === section.id ? `/lessons/${lesson.lesson_number}?view=source#${id}` : lessonSourceHref(lesson.lesson_number, id),
           lessonNumber: lesson.lesson_number,
         };
       }

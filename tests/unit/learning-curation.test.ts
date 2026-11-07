@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import { createRepository } from "@/lib/corpus/repository";
-import { buildLearningPlan } from "@/lib/learning/curation";
+import { buildLearningPlan } from "@/lib/lessons/curation";
 
 let lessons: LessonCorpus[] = [];
 beforeAll(async () => {

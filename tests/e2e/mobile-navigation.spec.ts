@@ -45,7 +45,7 @@ test("hubs reflow on narrow phones and enlarged text, with direct desktop activi
     for (const route of ["/learn", "/practice"]) {
       await page.goto(route);
       await expect(page.locator("main h1")).toBeVisible();
-      const activities = page.locator(".study-hub-row");
+      const activities = page.getByRole("navigation", { name: / activities$/ }).getByRole("link");
       for (const scale of [1, 2]) {
         if (scale === 2) await page.addStyleTag({ content: "html { font-size: 200% !important; } body { font-size: 32px !important; }" });
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

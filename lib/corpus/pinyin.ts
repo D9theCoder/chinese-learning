@@ -8,6 +8,11 @@ const SYLLABLE = new RegExp(
 const IGNORED = /[\s'’‵\-.…·,;:!?"“”()（）、，。！？]+/gu;
 
 /** Pinyin with case, marks-vs-digits and separators removed, for loose matching. */
+/** True when the text carries pinyin tone marks (first, second, third or fourth). */
+export function hasToneMarks(value: string): boolean {
+  return /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD"));
+}
+
 export function compactPinyin(value: string): string {
   return normalizePinyin(value).replace(IGNORED, "");
 }

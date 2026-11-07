@@ -1,9 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
+import { savePreference, useReadingPreferences } from "@/lib/storage/preferences";
+import { BackupError, MAX_BACKUP_BYTES, exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
 import { db } from "@/lib/storage/db.client";
-import { exportData, importData, parseBackup, previewBackup } from "@/lib/storage/export-import";
-import type { BackupPreview } from "@/lib/storage/export-import";
+import type { BackupPreview } from "@/lib/backup/backup";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
@@ -16,7 +16,7 @@ import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
 import { TutorSetting } from "./TutorSetting";
-import { recordExportInitiated } from "@/lib/storage/backup-status";
+import { recordExportInitiated } from "@/lib/backup/status";
 import { LanguageSetting } from "./LanguageSetting";
 import type { Params } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -26,7 +26,7 @@ const cellClass = "border border-border px-2 py-1.5 text-left";
 const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 export function SettingsPage() {
   const { t, language } = useLanguage();
-  const preferences = useLiveQuery(() => db.preferences.toArray());
+  const preferences = useReadingPreferences();
   const [message, setMessageText] = useState<{ key: string; params?: Params; failed: boolean } | null>(null);
   const setMessage = (value: string, error = true, params?: Params) => setMessageText({ key: value, params, failed: error });
   type BackupSelection = {
@@ -41,15 +41,15 @@ export function SettingsPage() {
   async function exportBackup() {
     setBusy(true);
     try {
-      const data = await exportData();
-      const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+      const { text, exportedAt } = await exportData();
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = `chinese-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       try {
-        await recordExportInitiated(JSON.parse(data).exportedAt);
+        await recordExportInitiated(exportedAt);
         setMessage("Export download requested. Keep the file outside browser storage.", false);
       } catch {
         setMessage("Export download requested, but its date could not be saved. Check that you received the file.",
@@ -69,7 +69,7 @@ export function SettingsPage() {
       setSelection(null);
       setMessage("Restored {count} records. Existing records with the same IDs were replaced.", false, { count });
     } catch (error) {
-      if (error instanceof Error && error.message.startsWith("The backup preview is out of date")) {
+      if (error instanceof BackupError && error.reason === "stale-preview") {
         // Local overlap changed since the preview: refresh it and require a
         // fresh confirmation before applying a changed replacement set.
         await previewSelection(selection.file, selection.name);
@@ -97,7 +97,7 @@ export function SettingsPage() {
         name,
         preview: null,
         error:
-          error instanceof Error && error.message === "Backup exceeds 50 MB"
+          error instanceof BackupError && error.reason === "too-large"
             ? "Choose a backup smaller than 50 MB."
             : "This backup could not be read. Its format or records failed validation.",
       });
@@ -116,21 +116,17 @@ export function SettingsPage() {
         <LanguageSetting />
         <div className="my-[18px] flex flex-wrap items-center gap-2.5">
           <CheckboxField
-            checked={preferences?.find((preference) => preference.id === "pinyin")?.value !== false}
+            checked={preferences?.pinyin !== false}
             onCheckedChange={(checked) =>
-              void db.preferences
-                .put({ id: "pinyin", value: checked === true })
-                .catch(() => setMessage("Preference could not be saved."))
+              void savePreference("pinyin", checked === true).catch(() => setMessage("Preference could not be saved."))
             }
           >
             {t("Show printed pinyin")}
           </CheckboxField>
           <CheckboxField
-            checked={preferences?.find((preference) => preference.id === "meanings")?.value !== false}
+            checked={preferences?.meanings !== false}
             onCheckedChange={(checked) =>
-              void db.preferences
-                .put({ id: "meanings", value: checked === true })
-                .catch(() => setMessage("Preference could not be saved."))
+              void savePreference("meanings", checked === true).catch(() => setMessage("Preference could not be saved."))
             }
           >
             {t("Show English meanings and explanations")}
@@ -138,13 +134,11 @@ export function SettingsPage() {
         </div>
         <Field label={t("Chinese text size")} htmlFor="font-size">
           <Select
-            value={String(
-              preferences?.find((preference) => preference.id === "fontSize")?.value ?? "regular",
-            )}
+            value={preferences?.fontSize ?? "regular"}
             onValueChange={(value) =>
-              void db.preferences
-                .put({ id: "fontSize", value })
-                .catch(() => setMessage("Preference could not be saved."))
+              void savePreference("fontSize", value === "large" ? "large" : "regular").catch(() =>
+                setMessage("Preference could not be saved."),
+              )
             }
           >
             <SelectTrigger id="font-size">
@@ -204,11 +198,10 @@ export function SettingsPage() {
           accept="application/json,.json"
           disabled={busy}
           onChange={(event) => {
-            // Invalidate pending file reads/previews as well as the visible selection.
             const request = ++selectionRequest.current;
             setSelection(null);
             const file = event.target.files?.[0];
-            if (file && file.size <= 50 * 1024 * 1024)
+            if (file && file.size <= MAX_BACKUP_BYTES)
               void file
                 .text()
                 .then((text) => previewSelection(text, file.name, request))

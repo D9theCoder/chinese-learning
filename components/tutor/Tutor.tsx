@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { TutorPanel } from "./TutorPanel";
 import { useTutor } from "./TutorProvider";
 

@@ -3,7 +3,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import type { Card, ReviewLog } from "ts-fsrs";
 import type { QuizGameState } from "@/lib/quiz/game";
-import type { QuizMode } from "@/lib/quiz/types";
+import type { QuizResult } from "@/lib/quiz/types";
 
 export type LessonProgress = {
   lessonId: string;
@@ -110,23 +110,6 @@ export type ReviewSession = {
   completedIds: string[];
   kind: "all" | "recognition" | "writing";
   updatedAt: string;
-};
-export type QuizResult = {
-  id: string;
-  mode: QuizMode;
-  /** Absent on runs finished before difficulty existed (played as medium). */
-  difficulty?: "easy" | "medium" | "hard";
-  chapters: number[];
-  length: number;
-  lives: number;
-  score: number;
-  correct: number;
-  answered: number;
-  bestStreak: number;
-  outcome: "cleared" | "out";
-  /** Canonical vocabulary IDs behind missed questions. */
-  missedWordIds: string[];
-  finishedAt: string;
 };
 /** The one quiz in progress; its state shape lives in lib/quiz/game.ts. */
 export type QuizSession = {

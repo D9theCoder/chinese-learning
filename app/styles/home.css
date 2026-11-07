@@ -1,5 +1,0 @@
-/* ---- Home: a hero lesson beside the catalog, then doors into practice ----
-   Placement only; the hero is a NightPanel and the doors are HubTiles. */
-
-.home-columns > section > .section-heading:first-child { margin-top: 0; }
-

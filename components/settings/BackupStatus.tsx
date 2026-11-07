@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { dismissBackupReminder, useBackupStatus } from "@/lib/storage/backup-status";
+import { dismissBackupReminder, useBackupStatus } from "@/lib/backup/status";
 
 const noticeActionsClass =
   "flex flex-col items-stretch justify-center gap-1.5 border-l border-border bg-background px-6 py-5 max-md:flex-row max-md:flex-wrap max-md:border-l-0 max-md:border-t max-md:px-[18px] max-md:py-3";

@@ -1,11 +1,14 @@
 import { z } from "zod";
-import { LearningDatabase, db } from "./db.client";
 import { isStudyPath } from "@/lib/navigation/study-destination";
 import { isStudyMarkId } from "@/lib/progress/ids";
+import { quizDifficulties, quizModes } from "@/lib/quiz/types";
+import { backupPreferenceIds } from "@/lib/storage/preferences";
+import { isCanonicalId } from "@/lib/corpus/ids";
+import { isHanzi } from "@/lib/corpus/content";
 
-const canonicalId = z.string().regex(/^dc2-ec1-[a-z0-9-]+$/);
+const canonicalId = z.string().refine(isCanonicalId);
 const timestamp = z.iso.datetime();
-const character = z.string().refine((value) => /^\p{Script=Han}$/u.test(value));
+const character = z.string().refine(isHanzi);
 const studyMarkId = z.string().refine(isStudyMarkId);
 const numeric = z.number().finite().nonnegative();
 const fsrsDate = z
@@ -163,7 +166,7 @@ const schemas = {
     .strict(),
   preferences: z
     .object({
-      id: z.enum(["pinyin", "meanings", "fontSize", "outline"]),
+      id: z.enum(backupPreferenceIds),
       value: z.union([z.string(), z.boolean(), z.number().finite()]),
     })
     .strict(),
@@ -202,8 +205,8 @@ const schemas = {
   // Finished quiz runs only; an unfinished run stays on this device.
   quizResults: z.object({
     id: z.string().min(1).max(100),
-    mode: z.enum(["flashcards", "fill", "choice", "listen", "match", "scramble", "tone"]),
-    difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+    mode: z.enum(quizModes),
+    difficulty: z.enum(quizDifficulties).optional(),
     chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
     length: z.number().int().min(1).max(100),
     lives: z.number().int().min(1).max(10),
@@ -216,160 +219,32 @@ const schemas = {
     finishedAt: timestamp,
   }).strict(),
 };
-/** Stores restored from a backup. Older backups may carry extra keys. */
-const tables = Object.keys(schemas);
-const backupSchema = z
-  .object({
-    schemaVersion: z.literal(1),
-    exportedAt: timestamp,
-    records: z
-      .object({
-        lessonProgress: z.array(schemas.lessonProgress),
-        exerciseAttempts: z.array(schemas.exerciseAttempts),
-        writingAttempts: z.array(schemas.writingAttempts),
-        reviewCards: z.array(schemas.reviewCards),
-        reviewLogs: z.array(schemas.reviewLogs),
-        preferences: z.array(schemas.preferences),
-        studyDestinations: z.array(schemas.studyDestinations).optional(),
-        collectionPractice: z.array(schemas.collectionPractice).optional(),
-        reviewSessions: z.array(schemas.reviewSessions).optional(),
-        // Older schemaVersion 1 backups predate shared study marks.
-        studyMarks: z.array(schemas.studyMarks).optional(),
-        // Backups written before the quiz have no history.
-        quizResults: z.array(schemas.quizResults).optional(),
-        // Removed with the download system; accepted and ignored so backups
-        // written before its removal still restore learner records.
-        lessonDownloads: z.array(z.unknown()).optional(),
-        assetInventory: z.array(z.unknown()).optional(),
-      })
-      .strict(),
-  })
-  .strict();
 
-export async function exportData(database: LearningDatabase = db) {
-  const entries = await database.transaction("r", tables, () =>
-    Promise.all(
-      tables.map(async (name) => [name, await database.table(name).toArray()]),
-    ),
-  );
-  return JSON.stringify(
-    {
-      schemaVersion: 1,
-      exportedAt: new Date().toISOString(),
-      records: Object.fromEntries(entries),
-    },
-    null,
-    2,
-  );
-}
-const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
-
-export type ParsedBackup = z.infer<typeof backupSchema>;
-
-export function parseBackup(input: string): ParsedBackup {
-  if (new TextEncoder().encode(input).length > MAX_BACKUP_BYTES)
-    throw new Error("Backup exceeds 50 MB");
-  return backupSchema.parse(JSON.parse(input));
-}
-
-export type BackupStorePreview = {
-  incoming: number;
-  unique: number;
-  replaced: number;
-  added: number;
-  duplicates: number;
+type Store = {
+  schema: z.ZodType;
+  /** Backups written before this store existed omit it. */
+  optional?: true;
+  /** Timestamp fields that mark a learning change, in order of preference: a
+   * row counts by the first of them it has. Stores without one never prompt a backup. */
+  changedAt?: string[];
 };
 
-export type BackupPreview = {
-  schemaVersion: number;
-  exportedAt: string;
-  stores: Record<string, BackupStorePreview>;
-  restored: number;
-  fingerprint: string;
-};
+/** Every learner store a backup carries. Device-only state (deviceState,
+ * unfinished quiz sessions) is deliberately absent. */
+export const learnerStores = {
+  lessonProgress: { schema: schemas.lessonProgress, changedAt: ["updatedAt"] },
+  // Older attempts have no updatedAt; their createdAt stands in.
+  exerciseAttempts: { schema: schemas.exerciseAttempts, changedAt: ["updatedAt", "createdAt"] },
+  writingAttempts: { schema: schemas.writingAttempts, changedAt: ["completedAt"] },
+  reviewCards: { schema: schemas.reviewCards, changedAt: ["updatedAt"] },
+  reviewLogs: { schema: schemas.reviewLogs, changedAt: ["reviewedAt"] },
+  preferences: { schema: schemas.preferences },
+  studyDestinations: { schema: schemas.studyDestinations, optional: true },
+  collectionPractice: { schema: schemas.collectionPractice, optional: true, changedAt: ["updatedAt"] },
+  reviewSessions: { schema: schemas.reviewSessions, optional: true },
+  studyMarks: { schema: schemas.studyMarks, optional: true, changedAt: ["updatedAt"] },
+  quizResults: { schema: schemas.quizResults, optional: true, changedAt: ["finishedAt"] },
+} satisfies Record<string, Store>;
 
-function keyOf(entry: unknown): string {
-  if (entry && typeof entry === "object") {
-    if ("lessonId" in entry && typeof entry.lessonId === "string") return entry.lessonId;
-    if ("id" in entry && typeof entry.id === "string") return entry.id;
-  }
-  return "";
-}
-
-/**
- * Reads the current database for overlap inside the caller's transaction.
- * Performs no writes; `previewBackup` wraps it in a read transaction.
- */
-async function inspectBackup(
-  backup: ParsedBackup,
-  database: LearningDatabase,
-): Promise<BackupPreview> {
-  const available = backup.records as Record<string, unknown[] | undefined>;
-  const stores: Record<string, BackupStorePreview> = {};
-  // The fingerprint describes the effective replacement set, to detect
-  // staleness. It includes the replaced key identities, so two different
-  // overlaps with the same counts never produce the same fingerprint.
-  const fingerprint: string[] = [];
-  let restored = 0;
-  for (const name of tables) {
-    const incoming = available[name] ?? [];
-    const existingKeys = new Set(
-      (await database.table(name).toCollection().primaryKeys()).map(String),
-    );
-    const uniqueKeys = new Set(incoming.map(keyOf));
-    const replaced = [...uniqueKeys].filter((key) => existingKeys.has(key));
-    const added = uniqueKeys.size - replaced.length;
-    stores[name] = {
-      incoming: incoming.length,
-      unique: uniqueKeys.size,
-      replaced: replaced.length,
-      added,
-      duplicates: incoming.length - uniqueKeys.size,
-    };
-    fingerprint.push(JSON.stringify([name, replaced.sort(), added]));
-    restored += uniqueKeys.size;
-  }
-  return {
-    schemaVersion: backup.schemaVersion,
-    exportedAt: backup.exportedAt,
-    stores,
-    restored,
-    fingerprint: fingerprint.join("|"),
-  };
-}
-
-/** Reads the current database for overlap. Performs no writes. */
-export async function previewBackup(
-  backup: ParsedBackup,
-  database: LearningDatabase = db,
-): Promise<BackupPreview> {
-  return database.transaction("r", tables, () => inspectBackup(backup, database));
-}
-
-export async function importData(
-  input: string,
-  database: LearningDatabase = db,
-  expectedFingerprint?: string,
-) {
-  const backup = parseBackup(input);
-  let restored = 0;
-  // Validate everything before opening a single atomic restore transaction.
-  await database.transaction("rw", tables, async () => {
-    const available = backup.records as Record<string, unknown[] | undefined>;
-    // The preview's overlap must still match; otherwise the learner confirms a
-    // stale replacement set. Checked inside the write transaction, so any
-    // abort leaves the current database untouched.
-    if (expectedFingerprint !== undefined) {
-      const preview = await inspectBackup(backup, database);
-      if (preview.fingerprint !== expectedFingerprint)
-        throw new Error("The backup preview is out of date. Review the updated preview and restore again.");
-    }
-    for (const name of tables) {
-      const values = available[name] ?? [];
-      if (!values.length) continue;
-      await database.table(name).bulkPut(values);
-      restored += new Set(values.map(keyOf)).size;
-    }
-  });
-  return restored;
-}
+export type LearnerStore = keyof typeof learnerStores;
+export const learnerStoreNames = Object.keys(learnerStores) as LearnerStore[];

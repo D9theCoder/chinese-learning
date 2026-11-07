@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { SheetContent, SheetClose, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { StudySheet as Sheet } from "@/components/ui/study-sheet";
-import { SourceDetails } from "@/components/lessons/SourceDetails";
-import { SoundButton } from "@/components/express/Pronunciation";
+import { SourceDetails } from "@/components/source/SourceDetails";
+import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import {
   CharacterPracticeLinks,
@@ -21,9 +21,10 @@ import {
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { StrokePractice } from "@/components/writing/StrokePracticeLazy";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonSourceHref } from "@/lib/corpus/ids";
 
 const sheetCloseClass =
   "absolute right-4 top-4 min-w-11 min-h-11 border-0 bg-transparent text-primary inline-flex items-center justify-center p-0";
@@ -395,7 +396,7 @@ function VocabularyRows({
                       <Button asChild variant="link" key={String(occurrence.id)}>
                         <Link
                           prefetch={false}
-                          href={`/lessons/${occurrence.lesson_number}?view=source#source-${occurrence.id}`}
+                          href={lessonSourceHref(Number(occurrence.lesson_number), String(occurrence.id))}
                         >
                           {title ? (
                             <>

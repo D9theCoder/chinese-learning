@@ -17,18 +17,19 @@ import { Rating } from "ts-fsrs";
 import { pauseCard, rateCard, undoLastRating } from "@/lib/review/fsrs";
 import { summarizeReviewCards } from "@/lib/review/summary";
 import { dueForecast, intervalPreview, memoryStages, reviewStreak, slippingCards } from "@/lib/review/insights";
-import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { ReviewHero } from "@/components/review/ReviewHero";
 import { MemoryOverview } from "@/components/review/MemoryOverview";
 import { AddWords } from "@/components/review/AddWords";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { writingHref } from "@/lib/navigation/return-context";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { SessionHeading } from "@/components/review/SessionHeading";
+import { SessionHeading } from "@/components/ui/SessionHeading";
 import { useLanguage, useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { userMessage } from "@/lib/errors";
 
 const ratingGuideClass =
   "grid gap-1 mt-0 mb-3.5 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground";
@@ -49,6 +50,8 @@ const kinds = [
   { value: "recognition", label: "Recognition" },
   { value: "writing", label: "Writing" },
 ] as const;
+
+const reviewHref = (kind: ReviewSession["kind"], mode: string) => `/review?kind=${kind}&mode=${mode}`;
 
 export function ReviewPage({
   initialKind,
@@ -75,7 +78,7 @@ export function ReviewPage({
     try {
       return await db.reviewLogs.orderBy("reviewedAt").reverse().limit(400).toArray();
     } catch {
-      return [];
+      return null;
     }
   }, [attempt]);
   const sessionRef = useRef<HTMLDivElement>(null);
@@ -115,7 +118,7 @@ export function ReviewPage({
     .map((id) => dueById.get(id))
     .find(Boolean);
   const sessionDone = session.cardIds.length > 0 && !current;
-  const reviewRoute = `/review?kind=${filter}&mode=${writingMode}`;
+  const reviewRoute = reviewHref(filter, writingMode);
   const destinationError = useStudyDestination(
     cards && current
       ? { id: "review", href: reviewRoute, label: t("Vocabulary review"), itemId: current.sourceItemId }
@@ -123,11 +126,11 @@ export function ReviewPage({
   );
   function changeFilter(value: ReviewSession["kind"]) {
     setKind(value);
-    window.history.replaceState(null, "", `/review?kind=${value}&mode=${writingMode}`);
+    window.history.replaceState(null, "", reviewHref(value, writingMode));
   }
   function changeWritingMode(value: string) {
     setWritingMode(value);
-    window.history.replaceState(null, "", `/review?kind=${filter}&mode=${value}`);
+    window.history.replaceState(null, "", reviewHref(filter, value));
   }
   async function action(run: () => Promise<unknown>, success: string) {
     setBusy(true);
@@ -137,10 +140,7 @@ export function ReviewPage({
       setNotice({ text: success, failed: false });
     } catch (error) {
       setNotice({
-        text:
-          error instanceof Error && /changed|paused|Undo is unavailable|No rating/u.test(error.message)
-            ? error.message
-            : t("Your review change could not be saved. Check browser storage and retry."),
+        text: t(userMessage(error) ?? "Your review change could not be saved. Check browser storage and retry."),
         failed: true,
       });
     } finally {
@@ -156,10 +156,7 @@ export function ReviewPage({
       setNotice({ text: t("Rating saved. The next review is scheduled on this device."), failed: false });
     } catch (error) {
       setNotice({
-        text:
-          error instanceof Error && /changed|paused/u.test(error.message)
-            ? error.message
-            : t("Rating could not be saved. Check browser storage and retry."),
+        text: t(userMessage(error) ?? "Rating could not be saved. Check browser storage and retry."),
         failed: true,
       });
     } finally {
@@ -178,8 +175,9 @@ export function ReviewPage({
         }),
       "A new review session is ready.",
     );
+  const unreadable = cards === null || logs === null || stored === "unavailable";
   const heroState =
-    cards === null || stored === "unavailable"
+    unreadable
       ? "failed"
       : cards === undefined || stored === undefined
         ? "loading"
@@ -265,7 +263,7 @@ export function ReviewPage({
           <T>Undo last rating</T>
         </Button>
       ) : null}
-      {cards === null || stored === "unavailable" ? (
+      {unreadable ? (
         <Alert variant="error">
           <T>Your saved review cards could not be read. Check browser storage and retry.</T>
           <Button variant="secondary" onClick={() => setAttempt((count) => count + 1)}>

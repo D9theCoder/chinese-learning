@@ -7,36 +7,18 @@ import {
   type Grade,
 } from "ts-fsrs";
 import { db, type ReviewCard, type ReviewSession } from "@/lib/storage/db.client";
+import { UserFacingError } from "@/lib/errors";
 
 export const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
-export async function enrollVocabulary(
-  source: { id: string; hanzi: string; pinyin?: string; meaning?: string },
-  corpusRevision: string,
-) {
-  const id = `vocab:${source.id}:recognition`;
-  return db.transaction("rw", db.reviewCards, async () => {
-    if (await db.reviewCards.get(id)) return false;
-    const card = createEmptyCard(new Date());
-    await db.reviewCards.add({
-      id,
-      sourceItemId: source.id,
-      kind: "recognition",
-      front: source.hanzi,
-      back: [source.pinyin, source.meaning].filter(Boolean).join("\n"),
-      corpusRevision,
-      card,
-      due: card.due.getTime(),
-      algorithmVersion: FSRSVersion,
-      updatedAt: new Date().toISOString(),
-    });
-    return true;
-  });
+type VocabularySource = { id: string; hanzi: string; pinyin?: string; meaning?: string };
+
+/** Enrolls one entry. Resolves false when it was already enrolled. */
+export async function enrollVocabulary(source: VocabularySource, corpusRevision: string) {
+  return (await enrollVocabularyBatch([source], corpusRevision)).length > 0;
 }
+
 /** Enrolls several entries in one explicit action; entries already enrolled are left untouched. */
-export async function enrollVocabularyBatch(
-  sources: readonly { id: string; hanzi: string; pinyin?: string; meaning?: string }[],
-  corpusRevision: string,
-) {
+export async function enrollVocabularyBatch(sources: readonly VocabularySource[], corpusRevision: string) {
   return db.transaction("rw", db.reviewCards, async () => {
     const added: string[] = [];
     const now = new Date();
@@ -83,13 +65,13 @@ export async function rateCard(id: string, rating: Grade, session?: ReviewSessio
   return db.transaction("rw", db.reviewCards, db.reviewLogs, db.reviewSessions, async () => {
     const record = await db.reviewCards.get(id);
     if (!record) throw new Error("Review card was removed");
-    if (record.suspended) throw new Error("This card is paused. Resume it before rating.");
-    if (expectedCard && cardIdentity(record) !== cardIdentity(expectedCard)) throw new Error("This card changed in another tab. Reload and retry.");
+    if (record.suspended) throw new UserFacingError("This card is paused. Resume it before rating.");
+    if (expectedCard && cardIdentity(record) !== cardIdentity(expectedCard)) throw new UserFacingError("This card changed in another tab. Reload and retry.");
     if (session) {
       const storedSession = await db.reviewSessions.get("current");
       const expected = session.updatedAt ? session : expectedSession;
       if (JSON.stringify(storedSession ?? null) !== JSON.stringify(expected ?? null))
-        throw new Error("The review session changed in another tab. Reload and retry.");
+        throw new UserFacingError("The review session changed in another tab. Reload and retry.");
     }
     const latest = await db.reviewLogs.orderBy("reviewedAt").last();
     const now = new Date(Math.max(Date.now(), latest ? Date.parse(latest.reviewedAt) + 1 : 0));
@@ -113,7 +95,7 @@ export async function rateCard(id: string, rating: Grade, session?: ReviewSessio
       nextCard,
     });
     if (session) {
-      if (!session.cardIds.includes(id) || session.completedIds.includes(id)) throw new Error("The review session changed. Reload and retry.");
+      if (!session.cardIds.includes(id) || session.completedIds.includes(id)) throw new UserFacingError("The review session changed. Reload and retry.");
       await db.reviewSessions.put({ ...session, completedIds: [...session.completedIds, id], updatedAt: now.toISOString() });
     }
     return now.getTime();
@@ -154,9 +136,9 @@ function cardIdentity(card: ReviewCard) {
 export async function undoLastRating() {
   return db.transaction("rw", db.reviewCards, db.reviewLogs, db.reviewSessions, async () => {
     const latest = await db.reviewLogs.orderBy("reviewedAt").last();
-    if (!latest?.previousCard || !latest.nextCard) throw new Error("No rating can be undone.");
+    if (!latest?.previousCard || !latest.nextCard) throw new UserFacingError("No rating can be undone.");
     const current = await db.reviewCards.get(latest.cardId);
-    if (!current || cardIdentity(current) !== cardIdentity(latest.nextCard)) throw new Error("This card changed after its rating. Undo is unavailable.");
+    if (!current || cardIdentity(current) !== cardIdentity(latest.nextCard)) throw new UserFacingError("This card changed after its rating. Undo is unavailable.");
     await db.reviewCards.put(latest.previousCard);
     await db.reviewLogs.delete(latest.id);
     const session = await db.reviewSessions.get("current");
@@ -168,7 +150,7 @@ export async function undoLastRating() {
 }
 
 export async function pauseCard(id: string, suspended: boolean) {
-  if (!await db.reviewCards.update(id, { suspended, updatedAt: new Date().toISOString() })) throw new Error("This card changed or was removed. Reload and retry.");
+  if (!await db.reviewCards.update(id, { suspended, updatedAt: new Date().toISOString() })) throw new UserFacingError("This card changed or was removed. Reload and retry.");
 }
 
 export async function removeCard(id: string) {

@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
-import { Icon, type IconName } from "@/components/layout/Icon";
+import { Icon } from "@/components/layout/Icon";
+import type { IconName } from "@/lib/ui/icon-name";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { db } from "@/lib/storage/db.client";
+import { routes } from "@/lib/navigation/routes";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
 
@@ -21,13 +23,13 @@ const hubs = {
       {
         title: "Textbook lessons",
         description: "Read each lesson, with vocabulary, grammar, and exercises in context.",
-        href: "/lessons",
+        href: routes.lessons,
         icon: "book",
       },
       {
         title: "Express Learn",
         description: "Explore word lists, grammar, and everyday topics in short sessions.",
-        href: "/express",
+        href: routes.express,
         icon: "express",
       },
     ],
@@ -39,13 +41,13 @@ const hubs = {
       {
         title: "Handwriting",
         description: "Practice Chinese characters, one stroke at a time.",
-        href: "/writing",
+        href: routes.writing,
         icon: "pen",
       },
       {
         title: "Quiz",
         description: "Play with flash cards, fill in the blanks, and multiple choice.",
-        href: "/quiz",
+        href: routes.quiz,
         icon: "quiz",
       },
     ],
@@ -64,7 +66,7 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
   const hub = hubs[kind];
   const recent = useLiveQuery(async () => {
     try {
-      const group = mobileDestinations.find((item) => item.href === `/${kind}`)!;
+      const group = mobileDestinations.find((item) => item.href === routes[kind])!;
       const saved = await db.studyDestinations.orderBy("updatedAt").reverse().toArray();
       return (
         saved.find(
@@ -121,5 +123,5 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
 }
 
 function HubRow({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("study-hub-row flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] [&>svg]:flex-none [&>svg]:text-primary [&>svg:last-child]:transition-[transform] [&>svg:last-child]:duration-(--motion-rise) [&>svg:last-child]:ease-(--motion-ease-glide) [&:hover>svg:last-child]:[transform:translateX(4px)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto] @max-[18rem]:[&>svg:last-child]:col-start-2 @max-[18rem]:[&>svg:last-child]:row-start-1", className)} {...props} />;
+  return <Link className={cn("flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] [&>svg]:flex-none [&>svg]:text-primary [&>svg:last-child]:transition-[transform] [&>svg:last-child]:duration-(--motion-rise) [&>svg:last-child]:ease-(--motion-ease-glide) [&:hover>svg:last-child]:[transform:translateX(4px)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto] @max-[18rem]:[&>svg:last-child]:col-start-2 @max-[18rem]:[&>svg:last-child]:row-start-1", className)} {...props} />;
 }
