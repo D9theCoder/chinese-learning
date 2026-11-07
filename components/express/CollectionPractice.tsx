@@ -13,11 +13,12 @@ import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceContent } from "@/components/source/SourceContent";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SessionHeading } from "@/components/review/SessionHeading";
+import { SessionHeading } from "@/components/ui/SessionHeading";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { userMessage, UserFacingError } from "@/lib/errors";
 
 export default function CollectionPractice({
   entries,
@@ -47,9 +48,8 @@ export default function CollectionPractice({
     }
   }, [route]);
   const [size, setSize] = useState("8");
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [save, setSave] = useState<{ status: "idle" | "saving" } | { status: "saved" | "failed"; text: string }>({ status: "idle" });
+  const busy = save.status === "saving";
   const session = saved && saved !== "unavailable" ? saved : null;
   const resolved = session ? resolvePractice(session, entries, revision, expressRevision) : null;
   const index = session?.answers.length ?? 0;
@@ -71,25 +71,21 @@ export default function CollectionPractice({
   }, [active, index]);
 
   async function write(next: SavedPractice, starting = false) {
-    setBusy(true);
-    setError("");
-    setMessage("");
+    setSave({ status: "saving" });
     try {
       await db.transaction("rw", db.collectionPractice, async () => {
         const latest = await db.collectionPractice.get(route);
         if ((latest?.updatedAt ?? null) !== (session?.updatedAt ?? null))
-          throw new Error("Practice changed in another tab. Reload this collection before continuing.");
+          throw new UserFacingError("Practice changed in another tab. Reload this collection before continuing.");
         await db.collectionPractice.put({ ...next, updatedAt: new Date().toISOString() });
       });
+      setSave({ status: "idle" });
       if (starting) onActiveChange(true);
     } catch (reason) {
-      setError(
-        reason instanceof Error && reason.message.startsWith("Practice changed")
-          ? reason.message
-          : t("Practice could not be saved. Check browser storage and retry."),
-      );
-    } finally {
-      setBusy(false);
+      setSave({
+        status: "failed",
+        text: t(userMessage(reason) ?? "Practice could not be saved. Check browser storage and retry."),
+      });
     }
   }
   function start(repeat = false) {
@@ -105,12 +101,12 @@ export default function CollectionPractice({
   }
   const feedback = (
     <>
-      {error || destinationError ? (
-        <StudyAlert variant="error">{error || destinationError}</StudyAlert>
+      {save.status === "failed" || destinationError ? (
+        <StudyAlert variant="error">{save.status === "failed" ? save.text : destinationError}</StudyAlert>
       ) : null}
-      {message ? (
+      {save.status === "saved" ? (
         <StudyAlert variant="success" role="status">
-          {message}
+          {save.text}
         </StudyAlert>
       ) : null}
     </>
@@ -286,8 +282,7 @@ export default function CollectionPractice({
               variant="ghost"
               disabled={busy}
               onClick={async () => {
-                setBusy(true);
-                setError("");
+                setSave({ status: "saving" });
                 try {
                   const { enrollVocabulary } = await import("@/lib/review/fsrs");
                   const added = await enrollVocabulary(
@@ -299,11 +294,15 @@ export default function CollectionPractice({
                     },
                     revision,
                   );
-                  setMessage(added ? t("Added to vocabulary review.") : t("Already in vocabulary review."));
+                  setSave({
+                    status: "saved",
+                    text: added ? t("Added to vocabulary review.") : t("Already in vocabulary review."),
+                  });
                 } catch {
-                  setError(t("Review enrollment could not be saved. Check browser storage and retry."));
-                } finally {
-                  setBusy(false);
+                  setSave({
+                    status: "failed",
+                    text: t("Review enrollment could not be saved. Check browser storage and retry."),
+                  });
                 }
               }}
             >

@@ -4,8 +4,8 @@ import { Rating } from "ts-fsrs";
 import { db, LearningDatabase, type ReviewSession } from "@/lib/storage/db.client";
 import { enrollVocabulary, enrollWriting, pauseCard, rateCard, removeCard, undoLastRating } from "@/lib/review/fsrs";
 import { summarizeReviewCards } from "@/lib/review/summary";
-import { exportData, importData, parseBackup } from "@/lib/storage/export-import";
-import { readBackupStatus, recordExportInitiated } from "@/lib/storage/backup-status";
+import { exportData, importData, parseBackup } from "@/lib/backup/backup";
+import { readBackupStatus, recordExportInitiated } from "@/lib/backup/status";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { writingCue } from "@/lib/review/writing-cue";
 
@@ -129,7 +129,7 @@ describe("navigation and compatible backups", () => {
     await rateCard(cardId, Rating.Good, { id: "current", cardIds: [cardId], completedIds: [], kind: "recognition", updatedAt: "" });
     await pauseCard(`character:${"习".codePointAt(0)?.toString(16)}:writing`, true);
     await recordExportInitiated(at);
-    const backup = await exportData();
+    const backup = (await exportData()).text;
     expect(JSON.parse(backup).records.deviceState).toBeUndefined();
     const target = new LearningDatabase(`restore-${crypto.randomUUID()}`); databases.push(target);
     await importData(backup, target);
@@ -137,7 +137,7 @@ describe("navigation and compatible backups", () => {
     expect(await target.deviceState.count()).toBe(0);
   });
   it("accepts older backups and rejects unsafe destinations before restoring anything", async () => {
-    const backup = JSON.parse(await exportData());
+    const backup = JSON.parse((await exportData()).text);
     delete backup.records.studyDestinations; delete backup.records.collectionPractice; delete backup.records.reviewSessions;
     expect(() => parseBackup(JSON.stringify(backup))).not.toThrow();
     backup.records.studyDestinations = [{ id: "express", href: "https://evil.example", label: "Bad", position: 0, updatedAt: new Date().toISOString() }];

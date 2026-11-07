@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { DevicePronunciationProvider, SoundButton } from "@/components/express/Pronunciation";
+import { DevicePronunciationProvider, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { SectionRenderer } from "@/components/lessons/SectionRenderer";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 

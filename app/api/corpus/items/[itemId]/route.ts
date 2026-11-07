@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { recordIdPatterns } from "@/lib/corpus/ids";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(
@@ -9,7 +10,7 @@ export async function GET(
   context: { params: Promise<{ itemId: string }> },
 ) {
   const { itemId } = await context.params;
-  if (!/^dc2-ec1-l\d{2}-[a-z0-9]{1,30}$/.test(itemId))
+  if (!recordIdPatterns.item.test(itemId))
     return NextResponse.json(
       { error: "Invalid canonical item ID." },
       { status: 400 },

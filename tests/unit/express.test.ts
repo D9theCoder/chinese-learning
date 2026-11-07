@@ -62,8 +62,8 @@ describe("Express canonical browsing", () => {
     expect(new Set(page.entries.map((entry) => String(entry.record.hanzi).normalize("NFKC").replace(/[\p{P}\p{Z}]/gu, ""))).size).toBe(40);
     const repository = await createRepository(process.cwd());
     for (const entry of page.entries) {
-      expect(entry.record.pinyin).toBeTruthy();
-      expect(entry.english.text).toBeTruthy();
+      expect(String(entry.record.pinyin)).toMatch(/\S/);
+      expect(entry.english.text).toMatch(/\S/);
       expect(entry.english.provenance).toBe("learning_aid");
       expect(entry.record.translation ?? null).toBeNull();
       expect(entry.record).toEqual(findRecord(await repository.getLesson(entry.locator.lessonNumber), entry.locator.itemId));

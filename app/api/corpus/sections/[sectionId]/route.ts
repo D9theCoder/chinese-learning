@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { recordIdPatterns } from "@/lib/corpus/ids";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ sectionId: string }> },
 ) {
   const { sectionId } = await context.params;
-  if (!/^dc2-ec1-l\d{2}-s\d{2}$/.test(sectionId))
+  if (!recordIdPatterns.section.test(sectionId))
     return NextResponse.json({ error: "Invalid section ID." }, { status: 400 });
   try {
     const repository = await getRepository();

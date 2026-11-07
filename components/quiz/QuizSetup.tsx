@@ -11,11 +11,15 @@ import { Icon } from "@/components/layout/Icon";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import { ComingSoonArt, ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
+import { readPreference, savePreference } from "@/lib/storage/preferences";
 import { quizHref } from "@/lib/quiz/deck";
-import { preferredVoice } from "@/lib/express/speech";
+import { createDeviceSpeech } from "@/lib/express/speech";
 import { readVoiceSettings } from "@/lib/express/voice-settings";
 import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsVoice, newSeed } from "@/lib/quiz/labels";
+import { basePointsByDifficulty } from "@/lib/quiz/game";
 import {
+  defaultDifficulty,
+  difficultyOf,
   quizDifficulties,
   quizLengths,
   quizLives,
@@ -25,7 +29,7 @@ import {
   type QuizConfig,
   type QuizMode,
 } from "@/lib/quiz/types";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
@@ -71,28 +75,18 @@ type Setup = {
   length: QuizConfig["length"];
   lives: QuizConfig["lives"];
 };
-const preferenceId = "quiz-setup";
 
-/** Whether this device has a local Mandarin voice for Listen and pick. Voices
- * can arrive late, so a missing voice is only reported after a short wait. */
+/** Whether this device has a local Mandarin voice for Listen and pick. */
 function useMandarinVoice() {
   const [status, setStatus] = useState<"checking" | "ready" | "missing">("checking");
   useEffect(() => {
-    const engine = "speechSynthesis" in window ? window.speechSynthesis : undefined;
-    if (!engine) {
-      queueMicrotask(() => setStatus("missing"));
-      return;
-    }
-    const check = () => {
-      if (preferredVoice(engine.getVoices(), readVoiceSettings())) setStatus("ready");
-    };
-    check();
-    const timer = setTimeout(() => setStatus((current) => (current === "ready" ? current : "missing")), 1500);
-    engine.addEventListener("voiceschanged", check);
-    return () => {
-      clearTimeout(timer);
-      engine.removeEventListener("voiceschanged", check);
-    };
+    const speech = createDeviceSpeech(
+      "speechSynthesis" in window ? window.speechSynthesis : undefined,
+      (value) => new SpeechSynthesisUtterance(value),
+      (state) => setStatus(state.status === "loading_voices" ? "checking" : state.available ? "ready" : "missing"),
+      readVoiceSettings,
+    );
+    return speech.dispose;
   }, []);
   return status;
 }
@@ -103,7 +97,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const mounted = useMemo(() => chapters.map((chapter) => chapter.lessonNumber), [chapters]);
   const [setup, setSetup] = useState<Setup>({
     mode: "choice",
-    difficulty: "medium",
+    difficulty: defaultDifficulty,
     scope: "chapters",
     chapters: mounted.slice(0, 1),
     length: 10,
@@ -114,11 +108,10 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
   // Restore the last setup used on this device; ignore anything stale.
   useEffect(() => {
-    db.preferences
-      .get(preferenceId)
+    readPreference("quiz-setup")
       .then((saved) => {
-        if (typeof saved?.value !== "string") return;
-        const value = JSON.parse(saved.value) as Partial<Setup>;
+        if (typeof saved !== "string") return;
+        const value = JSON.parse(saved) as Partial<Setup>;
         setSetup((current) => ({
           mode: quizModes.find((mode) => mode === value.mode) ?? current.mode,
           difficulty: quizDifficulties.find((level) => level === value.difficulty) ?? current.difficulty,
@@ -153,7 +146,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const bests = useMemo(() => {
     const top: Partial<Record<QuizMode, number>> = {};
     for (const result of results ?? [])
-      if ((result.difficulty ?? "medium") === setup.difficulty)
+      if (difficultyOf(result) === setup.difficulty)
         top[result.mode] = Math.max(top[result.mode] ?? 0, result.score);
     return top;
   }, [results, setup.difficulty]);
@@ -180,7 +173,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   function start() {
     if (!selected.length || !available || voiceless) return;
     setStarting(true);
-    void db.preferences.put({ id: preferenceId, value: JSON.stringify(setup) }).catch(() => undefined);
+    void savePreference("quiz-setup", JSON.stringify(setup)).catch(() => undefined);
     router.push(
       quizHref({
         mode: setup.mode,
@@ -291,7 +284,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             </Button>
           ))}
         </SlidingGroup>
-        <p className="mt-3 small muted">{t(difficultyHints[setup.difficulty])}</p>
+        <p className="mt-3 small muted">{t(difficultyHints[setup.difficulty], { points: basePointsByDifficulty[setup.difficulty] })}</p>
       </section>
 
       <section aria-labelledby="quiz-chapters-title">
@@ -438,7 +431,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               <li key={result.id}>
                 <div>
                   <strong>
-                    {t(modeLabels[result.mode])} · {t(difficultyLabels[result.difficulty ?? "medium"])}
+                    {t(modeLabels[result.mode])} · {t(difficultyLabels[difficultyOf(result)])}
                   </strong>
                   <span className="small muted">
                     {chapterLabel(

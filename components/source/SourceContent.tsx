@@ -1,13 +1,14 @@
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
-import { PhoneticPronunciation, SourcePronunciation } from "@/components/express/Pronunciation";
+import { PhoneticPronunciation, SourcePronunciation } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
-import { cn } from "@/lib/utils";
-import { LearningTranslation } from "@/components/lessons/LearningTranslation";
+import { cn } from "cn";
+import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { hasToneMarks } from "@/lib/corpus/pinyin";
 
 const tableScrollClass = "max-w-full overflow-x-auto [overscroll-behavior-x:contain] my-4.5 mx-0";
 
@@ -266,7 +267,7 @@ export function SourceContent({
           {pairEnglish ? (
             <p
               className={
-                /[\u0300\u0301\u0304\u030c]/u.test(pairEnglish.normalize("NFD")) ? "pinyin" : "meaning"
+                hasToneMarks(pairEnglish) ? "pinyin" : "meaning"
               }
             >
               <PinyinText>{pairEnglish}</PinyinText>

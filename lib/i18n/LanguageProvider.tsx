@@ -31,7 +31,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-type Translate = (key: string, params?: Params) => string;
+export type Translate = (key: string, params?: Params) => string;
 type Context = { language: Language; setLanguage: (language: Language) => void; t: Translate };
 
 const LanguageContext = createContext<Context>({

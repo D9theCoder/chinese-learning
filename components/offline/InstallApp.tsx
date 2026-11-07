@@ -18,14 +18,15 @@ type InstallPrompt = Event & {
   prompt: () => Promise<unknown>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
-const InstallContext = createContext<{
-  available: boolean;
-  installed: boolean;
-  busy: boolean;
-  message: string;
-  failed: boolean;
-  install: () => Promise<void>;
-} | null>(null);
+/** One install lifecycle. "waiting" means the browser has not offered a prompt;
+ * "requested", "cancelled" and "failed" are outcomes of a prompt the learner opened. */
+type InstallPhase = "waiting" | "available" | "prompting" | "requested" | "cancelled" | "failed" | "installed";
+const outcomeMessages: Partial<Record<InstallPhase, string>> = {
+  requested: "Installation requested. Follow your browser’s instructions to finish.",
+  cancelled: "Installation cancelled. You can still install later from your browser menu.",
+  failed: "The install prompt could not open. Try installing from your browser menu instead.",
+};
+const InstallContext = createContext<{ phase: InstallPhase; install: () => Promise<void> } | null>(null);
 
 function subscribeEnvironment(notify: () => void) {
   const display = window.matchMedia?.("(display-mode: standalone)");
@@ -44,25 +45,16 @@ function installEnvironment() {
 /** Capture the one-use browser prompt across client-side navigation. */
 export function InstallAppProvider({ children }: { children: ReactNode }) {
   const prompt = useRef<InstallPrompt | null>(null);
-  const [available, setAvailable] = useState(false);
-  const [installed, setInstalled] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [phase, setPhase] = useState<InstallPhase>("waiting");
   useEffect(() => {
     const beforeInstall = (event: Event) => {
       event.preventDefault();
       prompt.current = event as InstallPrompt;
-      setAvailable(true);
-      setMessage("");
-      setFailed(false);
+      setPhase((current) => (current === "installed" || current === "prompting" ? current : "available"));
     };
     const appInstalled = () => {
       prompt.current = null;
-      setAvailable(false);
-      setInstalled(true);
-      setMessage("");
-      setFailed(false);
+      setPhase("installed");
     };
     window.addEventListener("beforeinstallprompt", beforeInstall);
     window.addEventListener("appinstalled", appInstalled);
@@ -76,27 +68,19 @@ export function InstallAppProvider({ children }: { children: ReactNode }) {
     if (!request) return;
     // Consume synchronously: a browser prompt cannot be shown twice.
     prompt.current = null;
-    setAvailable(false);
-    setBusy(true);
-    setFailed(false);
-    setMessage("");
+    setPhase("prompting");
+    // An appinstalled event during the prompt wins over the prompt's outcome.
+    const settle = (outcome: InstallPhase) => setPhase((current) => (current === "prompting" ? outcome : current));
     try {
       await request.prompt();
       const choice = await request.userChoice;
-      setMessage(
-        choice.outcome === "accepted"
-          ? "Installation requested. Follow your browser’s instructions to finish."
-          : "Installation cancelled. You can still install later from your browser menu.",
-      );
+      settle(choice.outcome === "accepted" ? "requested" : "cancelled");
     } catch {
-      setFailed(true);
-      setMessage("The install prompt could not open. Try installing from your browser menu instead.");
-    } finally {
-      setBusy(false);
+      settle("failed");
     }
   }
   return (
-    <InstallContext.Provider value={{ available, installed, busy, message, failed, install }}>
+    <InstallContext.Provider value={{ phase, install }}>
       {children}
     </InstallContext.Provider>
   );
@@ -107,24 +91,26 @@ export function InstallApp() {
   const app = useContext(InstallContext);
   const environment = useSyncExternalStore(subscribeEnvironment, installEnvironment, () => "checking");
   if (!app) return null;
+  const { phase } = app;
+  const outcome = outcomeMessages[phase];
   return (
     <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5" aria-labelledby="install-app-title">
       <h2 id="install-app-title">{t("Install Chinese learning")}</h2>
       <p>{t("Open Chinese learning from your home screen or desktop in its own app window.")}</p>
-      {app.installed || environment === "standalone" ? (
+      {phase === "installed" || environment === "standalone" ? (
         <p role="status">{t("App installed. You can open it from your home screen or app launcher.")}</p>
       ) : (
         <>
-          {app.available && (
-            <Button onClick={() => void app.install()} disabled={app.busy}>
+          {phase === "available" && (
+            <Button onClick={() => void app.install()}>
               <Download aria-hidden="true" />
               {t("Install app")}
             </Button>
           )}
-          {app.busy && <p role="status">{t("Complete the installation in your browser’s prompt.")}</p>}
-          {app.message && (
-            <StudyAlert variant={app.failed ? "error" : "info"} role={app.failed ? undefined : "status"}>
-              {t(app.message)}
+          {phase === "prompting" && <p role="status">{t("Complete the installation in your browser’s prompt.")}</p>}
+          {outcome && (
+            <StudyAlert variant={phase === "failed" ? "error" : "info"} role={phase === "failed" ? undefined : "status"}>
+              {t(outcome)}
             </StudyAlert>
           )}
           {environment === "checking" ? (

@@ -7,23 +7,22 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExerciseDefinition } from "@/lib/exercises/types";
-import { draftAttempt, selfRatedAttempt } from "@/lib/exercises/attempts";
+import { selfRatedAttempt, maxAnswerLength } from "@/lib/exercises/attempts";
 import { SelfRatingSelect } from "./SelfRatingSelect";
-import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
+import { AttemptGate } from "./AttemptGate";
+import { quietDraftReport, useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 export function SelfRatedExercise({ definition }: { definition: ExerciseDefinition }) {
-  const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed)
-    return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved practice…</T></p>;
   return (
-    <>
-      {session.failed ? (
-        <Alert variant="error"><T>Saved practice could not be read. Check browser storage.</T></Alert>
-      ) : null}
-      <SelfRatedForm key={session.latest?.id ?? "new"} definition={definition} session={session} />
-    </>
+    <AttemptGate
+      exerciseId={definition.id}
+      loading={<T>Loading saved practice…</T>}
+      failed={<T>Saved practice could not be read. Check browser storage.</T>}
+    >
+      {(session) => <SelfRatedForm definition={definition} session={session} />}
+    </AttemptGate>
   );
 }
 
@@ -38,24 +37,21 @@ function SelfRatedForm({
   const { identity, startDraft, markSubmitted } = session;
   const [answer, setAnswer] = useState(session.latest?.answer ?? "");
   const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
-  const [message, setMessage] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [notice, setNotice] = useState<Notice>(null);
   const answerRef = useRef(answer);
   const itemId = definition.items[0]?.id ?? "response";
-  const draft = useDraftSaver(() => {
-    // A submitted attempt is immutable; only an open draft is saved.
-    if (identity.current.submitted) return;
-    const value = answerRef.current;
-    void db.exerciseAttempts
-      .put(draftAttempt(definition.id, identity.current, value ? { [itemId]: value } : {}))
-      .catch(() => {});
-  });
+  const draft = useAttemptDraft(
+    definition.id,
+    session,
+    () => (answerRef.current ? { [itemId]: answerRef.current } : {}),
+    quietDraftReport(setNotice, t),
+  );
 
   function change(value: string) {
     if (identity.current.submitted) startDraft();
     answerRef.current = value;
     setAnswer(value);
-    setMessage("");
+    setNotice(null);
     draft.schedule();
   }
 
@@ -63,7 +59,7 @@ function SelfRatedForm({
     // Re-rating after a save records a new attempt instead of rewriting it.
     if (identity.current.submitted) startDraft();
     setRating(value);
-    setMessage("");
+    setNotice(null);
   }
 
   async function save() {
@@ -76,11 +72,9 @@ function SelfRatedForm({
         selfRatedAttempt(definition.id, identity.current, answer.trim() ? { [itemId]: answer } : {}, rating),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(t("Saved as self-rated practice. No automatic correctness score was applied."));
+      setNotice({ text: t("Saved as self-rated practice. No automatic correctness score was applied."), failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your practice could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your practice could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -96,7 +90,7 @@ function SelfRatedForm({
         <Textarea
           id={fieldId}
           rows={5}
-          maxLength={10000}
+          maxLength={maxAnswerLength}
           value={answer}
           placeholder={t("Write your response here")}
           aria-describedby={`${fieldId}-help`}
@@ -119,7 +113,7 @@ function SelfRatedForm({
         </Button>
       </div>
 
-      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
+      {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
     </div>
   );
 }

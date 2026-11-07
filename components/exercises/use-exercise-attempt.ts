@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from "react";
+import type { Translate } from "@/lib/i18n/LanguageProvider";
 import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
-import type { AttemptIdentity } from "@/lib/exercises/attempts";
+import { draftAttempt, type AttemptIdentity } from "@/lib/exercises/attempts";
+import type { ExerciseResponseMap } from "@/lib/exercises/scoring";
 
 export type ActiveAttempt = AttemptIdentity & { submitted: boolean };
+export type Notice = { text: string; failed: boolean } | null;
 
 export type ExerciseAttemptSession = {
   latest: ExerciseAttempt | null;
-  loaded: boolean;
-  failed: boolean;
+  status: "loading" | "ready" | "failed";
   identity: RefObject<ActiveAttempt>;
   startDraft(): ActiveAttempt;
   markSubmitted(): void;
@@ -22,9 +24,10 @@ export type ExerciseAttemptSession = {
 export function useExerciseAttempt(
   exerciseId: string,
 ): ExerciseAttemptSession {
-  const [latest, setLatest] = useState<ExerciseAttempt | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [load, setLoad] = useState<{ status: ExerciseAttemptSession["status"]; latest: ExerciseAttempt | null }>({
+    status: "loading",
+    latest: null,
+  });
   const identity = useRef<ActiveAttempt>({
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
@@ -52,7 +55,6 @@ export function useExerciseAttempt(
       .then((attempts) => {
         if (!active) return;
         const last = attempts.at(-1) ?? null;
-        setLatest(last);
         if (last) {
           identity.current = {
             id: last.completed ? crypto.randomUUID() : last.id,
@@ -62,26 +64,42 @@ export function useExerciseAttempt(
             submitted: last.completed,
           };
         }
-        setLoaded(true);
+        setLoad({ status: "ready", latest: last });
       })
       .catch(() => {
-        if (!active) return;
-        setFailed(true);
-        setLoaded(true);
+        if (active) setLoad({ status: "failed", latest: null });
       });
     return () => {
       active = false;
     };
   }, [exerciseId]);
 
-  return { latest, loaded, failed, identity, startDraft, markSubmitted };
+  return { ...load, identity, startDraft, markSubmitted };
 }
 
 /**
- * Debounces draft saves. A save still pending when the form unmounts is
- * written immediately rather than left to fire after the form is gone.
+ * Debounces draft saves of the session's open attempt. A save still pending
+ * when the form unmounts is written immediately rather than dropped. A
+ * submitted attempt is immutable, so nothing is saved until the next edit
+ * starts a new draft. `report` hears whether each save reached storage.
  */
-export function useDraftSaver(save: () => void, delay = 300) {
+export function useAttemptDraft(
+  exerciseId: string,
+  session: ExerciseAttemptSession,
+  read: () => ExerciseResponseMap,
+  report: (saved: boolean) => void,
+) {
+  return useDraftSaver(() => {
+    const identity = session.identity.current;
+    if (identity.submitted) return;
+    db.exerciseAttempts.put(draftAttempt(exerciseId, identity, read())).then(
+      () => report(true),
+      () => report(false),
+    );
+  });
+}
+
+function useDraftSaver(save: () => void, delay = 300) {
   const timer = useRef<number | undefined>(undefined);
   const saveRef = useRef(save);
   useEffect(() => {
@@ -114,4 +132,15 @@ export function useDraftSaver(save: () => void, delay = 300) {
       saveRef.current();
     },
   };
+}
+
+/** Draft saves stay quiet: a saved draft clears an earlier save error and
+ * keeps any other notice; a failed one says so. */
+export function quietDraftReport(setNotice: Dispatch<SetStateAction<Notice>>, t: Translate) {
+  return (saved: boolean) =>
+    setNotice((current) =>
+      saved
+        ? current?.failed ? null : current
+        : { text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true },
+    );
 }

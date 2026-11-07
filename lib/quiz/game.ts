@@ -1,4 +1,4 @@
-import type { QuizDeck, QuizDifficulty, QuizQuestion, QuizWord } from "./types";
+import { defaultDifficulty, type QuizConfig, type QuizDeck, type QuizDifficulty, type QuizQuestion, type QuizResult, type QuizWord } from "./types";
 
 export const powerUps = ["split", "shield", "skip"] as const;
 export type PowerUp = (typeof powerUps)[number];
@@ -50,7 +50,7 @@ export type QuizAction =
   | { type: "skip" }
   | { type: "restore"; state: QuizGameState };
 
-export const startingPowerUps: Record<PowerUp, number> = { split: 1, shield: 1, skip: 1 };
+const startingPowerUps: Record<PowerUp, number> = { split: 1, shield: 1, skip: 1 };
 const rewardCycle: PowerUp[] = ["shield", "split", "skip"];
 export const rewardEvery = 5;
 
@@ -60,7 +60,7 @@ export function isBossRound(state: Pick<QuizGameState, "index" | "order">) {
   return state.order.length >= 5 && state.index === state.order.length - 1;
 }
 
-export function createGame(key: string, deck: QuizDeck, lives: number, difficulty: QuizDifficulty = "medium"): QuizGameState {
+export function createGame(key: string, deck: QuizDeck, lives: number, difficulty: QuizDifficulty = defaultDifficulty): QuizGameState {
   return {
     version: 1, key, order: deck.questions.map((question) => question.id), reserveUsed: 0, index: 0,
     lives, maxLives: lives, basePoints: basePointsByDifficulty[difficulty], score: 0, streak: 0, bestStreak: 0, rewardsEarned: 0,
@@ -74,7 +74,7 @@ export function multiplier(streak: number) {
   return streak >= 6 ? 3 : streak >= 3 ? 2 : 1;
 }
 /** Quick answers earn a bonus; slow ones never lose points. */
-export function speedBonus(elapsedMs: number | null) {
+function speedBonus(elapsedMs: number | null) {
   if (elapsedMs === null) return 0;
   return elapsedMs <= 5000 ? 50 : elapsedMs <= 10000 ? 25 : 0;
 }
@@ -210,5 +210,25 @@ export function summarize(state: QuizGameState) {
     correct, answered: state.answers.length,
     accuracy: state.answers.length ? Math.round((correct / state.answers.length) * 100) : 0,
     outcome: state.lives === 0 ? "out" as const : "cleared" as const,
+  };
+}
+
+/** The history record for a finished run. */
+export function quizResult(config: QuizConfig, state: QuizGameState, deck: QuizDeck, finishedAt = new Date()): QuizResult {
+  const summary = summarize(state);
+  return {
+    id: `${finishedAt.getTime().toString(36)}-${config.seed}`,
+    mode: config.mode,
+    difficulty: config.difficulty,
+    chapters: config.chapters,
+    length: state.order.length,
+    lives: config.lives,
+    score: state.score,
+    correct: summary.correct,
+    answered: summary.answered,
+    bestStreak: state.bestStreak,
+    outcome: summary.outcome,
+    missedWordIds: missedWords(state, deck).map((word) => word.id).slice(0, 100),
+    finishedAt: finishedAt.toISOString(),
   };
 }

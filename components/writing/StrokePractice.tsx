@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
 import { Confetti } from "./Confetti";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { userMessage } from "@/lib/errors";
 
 const practiceFeedbackClass =
   "min-h-[3.2em] mt-0 mb-1 mx-0 text-center font-[550] flex items-center justify-center gap-1.5 [transition:color_var(--motion-feedback)_var(--motion-ease-out)] data-[feedback=correct]:text-success-text data-[feedback=complete-clean]:text-success-text data-[feedback=retry]:text-warning-text data-[feedback=complete-retry]:text-warning-text data-[feedback=saved]:text-info-text data-[feedback=neutral]:text-muted-foreground";
@@ -59,18 +60,17 @@ export default function StrokePractice({
   const resumeQuiz = useRef<(() => void) | null>(null);
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
-  const [feedback, setFeedbackText] = useState("Loading local stroke geometry…");
-  const [feedbackKind, setFeedbackKind] = useState<FeedbackKind>("neutral");
-  const [failed, setFailed] = useState(false);
-  // Only a load that actually failed offers Retry; ordinary loading never does.
-  const [loadFailed, setLoadFailed] = useState(false);
-  function setFeedback(value: string, error = false, kind: FeedbackKind = "neutral") {
-    setFailed(error);
-    setFeedbackKind(kind);
-    setFeedbackText(value);
+  const [{ text: feedback, kind: feedbackKind }, setFeedbackState] = useState<{ text: string; kind: FeedbackKind }>({
+    text: "Loading local stroke geometry…",
+    kind: "neutral",
+  });
+  const failed = feedbackKind === "error";
+  function setFeedback(text: string, kind: FeedbackKind = "neutral") {
+    setFeedbackState({ text, kind });
   }
-  const [ready, setReady] = useState(false);
-  // Per-stroke result pips, the running clean-stroke streak, and the finish burst.
+  // Only a load that actually failed offers Retry; ordinary loading never does.
+  const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
+  const ready = load === "ready";
   const [strokeTotal, setStrokeTotal] = useState(0);
   const [pips, setPips] = useState<("clean" | "retry")[]>([]);
   const [cleanRun, setCleanRun] = useState(0);
@@ -84,8 +84,7 @@ export default function StrokePractice({
   const [loadedKey, setLoadedKey] = useState(writerKey);
   if (loadedKey !== writerKey) {
     setLoadedKey(writerKey);
-    setReady(false);
-    setLoadFailed(false);
+    setLoad("loading");
     // A failure message must not outlive its character; ordinary switches keep
     // the previous line until the next one loads, so nothing flickers.
     if (failed) setFeedback(t("Loading local stroke geometry…"));
@@ -135,7 +134,7 @@ export default function StrokePractice({
           charDataLoader: () => loaded.data,
           onLoadCharDataSuccess: () => {
             if (!abort.signal.aborted) {
-              setReady(true);
+              setLoad("ready");
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind
@@ -160,11 +159,9 @@ export default function StrokePractice({
       .catch((error) => {
         if (!abort.signal.aborted) {
           node.replaceChildren();
-          setReady(false);
-          setLoadFailed(true);
+          setLoad("failed");
           setFeedback(
-            !blind && error instanceof Error ? error.message : tStable("Stroke data could not be loaded."),
-            true,
+            tStable((!blind && userMessage(error)) || "Stroke data could not be loaded."),
             "error",
           );
         }
@@ -192,11 +189,10 @@ export default function StrokePractice({
         added
           ? t("Added to your separate writing review.")
           : t("This character is already enrolled in writing review."),
-        false,
         "saved",
       );
     } catch {
-      setFeedback(t("Writing review could not be saved. Check browser storage."), true, "error");
+      setFeedback(t("Writing review could not be saved. Check browser storage."), "error");
     }
   }
   function practice() {
@@ -239,7 +235,7 @@ export default function StrokePractice({
           strokeMistaken = false;
           setPips((current) => [...current.slice(0, stroke.strokeNum), clean ? "clean" : "retry"]);
           setCleanRun((run) => (clean ? run + 1 : 0));
-          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, false, "correct");
+          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, "correct");
         },
         onMistake: (stroke) => {
           if (generation.current === activeGeneration && session.current === attempt) {
@@ -249,7 +245,6 @@ export default function StrokePractice({
             setCleanRun(0);
             setFeedback(
               `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
-              false,
               "retry",
             );
           }
@@ -267,7 +262,6 @@ export default function StrokePractice({
                   setBurst({ id: Date.now(), clean: record.totalMistakes === 0 });
                   setFeedback(
                     `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
-                    false,
                     record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
                   );
                 }
@@ -276,7 +270,6 @@ export default function StrokePractice({
                 if (generation.current === activeGeneration)
                   setFeedback(
                     t("Character complete, but this device could not save the attempt. Check browser storage."),
-                    true,
                     "error",
                   );
               });
@@ -378,7 +371,7 @@ export default function StrokePractice({
         >
           <T>Outline</T>
         </Button>
-        {loadFailed ? (
+        {load === "failed" ? (
           <Button
             variant="secondary"
             className="primary-practice"

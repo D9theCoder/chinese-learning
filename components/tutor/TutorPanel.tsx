@@ -7,7 +7,7 @@ import { GripHorizontal, PanelRight, PictureInPicture2, Quote, SquarePen, X } fr
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { clampRect, writePrefs, type PanelRect } from "@/lib/tutor/prefs";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { ModelPicker } from "./ModelPicker";
 import { ThreadHistory } from "./ThreadHistory";
 import { TutorComposer } from "./TutorComposer";
@@ -119,7 +119,7 @@ function ContextChip() {
  * bottom sheet above the navigation. */
 export function TutorPanel({ onClose }: { onClose(): void }) {
   const t = useT();
-  const { prefs, providers, thread, newThread, status } = useTutor();
+  const { prefs, providers, options, thread, newThread, status } = useTutor();
   const desktop = useMedia("(min-width: 760px)");
   const wide = useMedia("(min-width: 1040px)");
   const docked = wide && prefs.mode === "dock";
@@ -197,7 +197,7 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
     forward.current?.(event.dataTransfer.files);
   };
 
-  const connected = providers === undefined ? null : providers.some((provider) => provider.enabled.length);
+  const connected = providers === undefined ? null : options.length > 0;
   const style = floating && rect ? { left: rect.x, top: rect.y, width: rect.width, height: rect.height } : undefined;
 
   return (
@@ -231,7 +231,12 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
       onDrop={onDrop}
     >
       <header
-        className={cn("tutor-head flex min-h-[60px] flex-none items-center gap-1 bg-night py-2 pr-2 pl-3.5 text-on-night", floating && "cursor-grab active:cursor-grabbing")}
+        className={cn(
+          "tutor-head flex min-h-[60px] flex-none items-center gap-1 bg-night py-2 pr-2 pl-3.5 text-on-night",
+          floating && "cursor-grab active:cursor-grabbing",
+          // The docked band continues the app header, so it takes the header's height.
+          docked && "h-[var(--chrome-top,76px)]",
+        )}
         onPointerDown={(event) => startGesture("move", event)}
         onPointerMove={moveGesture}
         onPointerUp={endGesture}

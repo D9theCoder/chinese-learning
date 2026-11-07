@@ -2,6 +2,8 @@
  * Local voice recording for speaking practice. Audio stays in the browser:
  * it is held as an object URL, never uploaded or stored in IndexedDB.
  */
+import { startCapture, type Capture, type CaptureDeps } from "@/lib/speech/capture";
+
 export type VoiceRecorderState = {
   status: "unsupported" | "idle" | "requesting" | "recording" | "ready" | "error";
   message: string;
@@ -16,9 +18,7 @@ export type VoiceRecorder = {
 
 export type MicrophonePermission = "granted" | "denied" | "prompt" | "unknown";
 
-export type VoiceRecorderDeps = {
-  getUserMedia?: (constraints: MediaStreamConstraints) => Promise<MediaStream>;
-  Recorder?: typeof MediaRecorder;
+export type VoiceRecorderDeps = CaptureDeps & {
   createUrl?: (blob: Blob) => string;
   revokeUrl?: (url: string) => void;
   /** Injected for tests; defaults to window.isSecureContext when available. */
@@ -150,20 +150,12 @@ export function createVoiceRecorder(
   const microphonePolicy = deps.microphonePolicy ?? defaultMicrophonePolicy;
   const permissionState = deps.permissionState ?? defaultPermissionState;
   let state = IDLE;
-  let recorder: MediaRecorder | null = null;
-  let stream: MediaStream | null = null;
-  let chunks: Blob[] = [];
+  let capture: Capture | null = null;
   let disposed = false;
 
   const update = (patch: Partial<VoiceRecorderState>) => {
     state = { ...state, ...patch };
     notify(state);
-  };
-  const release = () => {
-    stream?.getTracks().forEach((track) => track.stop());
-    stream = null;
-    recorder = null;
-    chunks = [];
   };
 
   async function start() {
@@ -187,41 +179,14 @@ export function createVoiceRecorder(
     }
     update({ status: "requesting", message: "Requesting microphone access…" });
     try {
-      stream = await getUserMedia({ audio: true });
+      const started = await startCapture({ getUserMedia, Recorder });
       if (disposed) {
-        release();
+        started.cancel();
         return;
       }
-      recorder = new Recorder(stream);
-      chunks = [];
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunks.push(event.data);
-      };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, {
-          type: recorder?.mimeType || "audio/webm",
-        });
-        release();
-        if (disposed) return;
-        if (state.url) revokeUrl(state.url);
-        update(
-          blob.size
-            ? {
-                status: "ready",
-                message: "Recording ready. Play it back or rate your own speaking.",
-                url: createUrl(blob),
-              }
-            : {
-                status: "error",
-                message: "Nothing was recorded. Try again.",
-                url: null,
-              },
-        );
-      };
-      recorder.start();
+      capture = started;
       update({ status: "recording", message: "Recording… press stop when finished." });
     } catch (error) {
-      release();
       if (disposed) return;
       // Querying permissions does not prompt or request the microphone.
       const message = await describeRecorderError(error, {
@@ -235,28 +200,32 @@ export function createVoiceRecorder(
   }
 
   function stop() {
-    if (recorder && recorder.state !== "inactive") {
-      try {
-        recorder.stop();
-      } catch {
-        release();
-        update({ status: "error", message: "Recording could not finish.", url: null });
-      }
-      return;
-    }
-    release();
+    const active = capture;
+    capture = null;
+    active?.stop().then(
+      (blob) => {
+        if (disposed) return;
+        if (state.url) revokeUrl(state.url);
+        update(
+          blob.size
+            ? {
+                status: "ready",
+                message: "Recording ready. Play it back or rate your own speaking.",
+                url: createUrl(blob),
+              }
+            : { status: "error", message: "Nothing was recorded. Try again.", url: null },
+        );
+      },
+      () => {
+        if (!disposed) update({ status: "error", message: "Recording could not finish.", url: null });
+      },
+    );
   }
 
   function dispose() {
     disposed = true;
-    if (recorder && recorder.state !== "inactive") {
-      try {
-        recorder.stop();
-      } catch {
-        // The recorder is already gone.
-      }
-    }
-    release();
+    capture?.cancel();
+    capture = null;
     if (state.url) revokeUrl(state.url);
     state = IDLE;
   }

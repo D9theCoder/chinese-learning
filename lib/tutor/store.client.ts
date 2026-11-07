@@ -20,6 +20,11 @@ export type TutorProvider = {
   createdAt: string;
 };
 
+/** Models the tutor's picker offers: the learner's choice, or every listed model until they choose. */
+export function shownModels(provider: TutorProvider): string[] {
+  return provider.enabled.length ? provider.enabled : provider.models.map((model) => model.id);
+}
+
 export type ReasoningTrace = { raw: string; summary: string };
 
 export type TutorMessage = {
@@ -34,6 +39,8 @@ export type TutorMessage = {
   createdAt: string;
   durationMs?: number;
   reasoningMs?: number;
+  /** Reasoning tokens the provider billed, which may exceed what it showed. */
+  reasoningTokens?: number;
   stopped?: boolean;
 };
 

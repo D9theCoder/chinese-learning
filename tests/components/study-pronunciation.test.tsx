@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/express/Pronunciation";
+import { DevicePronunciationProvider, PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { SectionRenderer } from "@/components/lessons/SectionRenderer";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceContent } from "@/components/source/SourceContent";
 import { WritingPage } from "@/components/writing/WritingPage";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import { db } from "@/lib/storage/db.client";

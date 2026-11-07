@@ -20,7 +20,7 @@ import { filterCharacterChoices, type CharacterChoice } from "@/lib/writing/char
 import type { WritingProgress } from "@/lib/progress/writing";
 import type { StudyMarks } from "@/lib/progress/study-marks";
 import { writingLabels } from "@/components/progress/StudyProgress";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";

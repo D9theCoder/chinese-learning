@@ -4,7 +4,7 @@ import { z } from "zod";
 import { ChatGptAuthError } from "./chatgpt-auth.server";
 import { ProviderError } from "./providers.server";
 import { VaultError } from "./vault.server";
-import { efforts, limits, protocols } from "./types";
+import { dictationLanguages, efforts, limits, protocols, tutorClientHeader } from "./types";
 
 export const tutorHeaders = {
   "Cache-Control": "private, no-store",
@@ -27,13 +27,13 @@ export function rejectForeign(request: Request): NextResponse | null {
             return false;
           }
         })();
-  if (!sameOrigin || request.headers.get("x-tutor-client") !== "1") {
+  if (!sameOrigin || request.headers.get(tutorClientHeader.name) !== tutorClientHeader.value) {
     return NextResponse.json({ error: "Tutor requests must come from this app." }, { status: 403, headers: tutorHeaders });
   }
   return null;
 }
 
-export async function readJson<T>(request: Request, schema: z.ZodType<T>, maxBytes = 512_000): Promise<T> {
+export async function readJson<T>(request: Request, schema: z.ZodType<T>, maxBytes: number): Promise<T> {
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > maxBytes) throw new ProviderError("The request is too large. Remove an image or start a new chat.", 413);
   const text = await request.text();
@@ -64,7 +64,7 @@ export function errorResponse(error: unknown): NextResponse {
   );
 }
 
-const sealed = z.string().min(8).max(16_000);
+const sealed = z.string().min(8).max(limits.sealedChars);
 const base64 = z.string().regex(/^[A-Za-z0-9+/]+=*$/);
 
 export const sealSchema = z.object({
@@ -80,7 +80,7 @@ const part = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("image"),
     mediaType: z.enum(["image/jpeg", "image/png", "image/webp", "image/gif"]),
-    data: base64.max(Math.ceil((limits.imageBytes * 4) / 3)),
+    data: base64.max(limits.imageChars),
   }),
 ]);
 
@@ -92,7 +92,8 @@ export const chatSchema = z.object({
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        parts: z.array(part).min(1).max(limits.imagesPerMessage + 1),
+        // The client merges consecutive turns from one role, so a turn may hold several messages' parts.
+        parts: z.array(part).min(1).max(64),
       }),
     )
     .min(1)
@@ -114,7 +115,7 @@ export const pollSchema = z.object({
 
 export const transcribeSchema = z.object({
   credential: sealed,
-  audio: base64.max(14_000_000),
+  audio: base64.max(limits.audioChars),
   mediaType: z.string().regex(/^audio\/[\w.+-]+(;.*)?$/).max(100),
-  language: z.enum(["zh", "en", "id"]),
+  language: z.enum(dictationLanguages),
 });

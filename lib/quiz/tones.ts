@@ -49,7 +49,7 @@ export function quizTones(hanzi: string, pinyin: string): Tone[] | null {
   return tones;
 }
 
-export const toneNames: Record<Tone, string> = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "neutral" };
+const toneNames: Record<Tone, string> = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "neutral" };
 export const toneKey = "Tone key: 1st high and flat · 2nd rising · 3rd dipping · 4th falling · neutral light and short.";
 export const toneLabel = (tones: readonly Tone[]) => tones.map((tone) => toneNames[tone]).join(" + ");
 

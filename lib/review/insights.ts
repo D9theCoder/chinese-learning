@@ -26,7 +26,7 @@ export type MemoryStage = "new" | "learning" | "young" | "mature";
 
 /** Where a card sits in memory: not yet seen, still in short steps, or on a
  * growing interval. "Mature" follows the common three-week stability line. */
-export function memoryStage(card: ReviewCard): MemoryStage {
+function memoryStage(card: ReviewCard): MemoryStage {
   const state = card.card.state;
   if (state === State.New || card.card.reps === 0) return "new";
   if (state === State.Learning || state === State.Relearning) return "learning";

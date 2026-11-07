@@ -1,9 +1,9 @@
 import { readSse } from "./sse";
-import type { ChatEvent, ChatRequest, KeyProtocol, ModelInfo } from "./types";
+import { tutorClientHeader, type ChatEvent, type ChatRequest, type DictationLanguage, type KeyProtocol, type ModelInfo } from "./types";
 
 /** Browser calls to the tutor API. The header marks requests from this app;
  * the server rejects requests without it. */
-const headers = { "Content-Type": "application/json", "x-tutor-client": "1" };
+const headers = { "Content-Type": "application/json", [tutorClientHeader.name]: tutorClientHeader.value };
 
 export class TutorRequestError extends Error {
   constructor(message: string, readonly status: number) {
@@ -45,7 +45,7 @@ export function pollChatGptLogin(deviceAuthId: string, userCode: string, signal?
   );
 }
 
-export function transcribe(credential: string, audio: string, mediaType: string, language: "zh" | "en" | "id") {
+export function transcribe(credential: string, audio: string, mediaType: string, language: DictationLanguage) {
   return post<{ text: string }>("/api/tutor/transcribe", { credential, audio, mediaType, language });
 }
 

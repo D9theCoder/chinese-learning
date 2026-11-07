@@ -8,15 +8,16 @@ import { defaultPrefs, readPrefs, subscribePrefs, writePrefs, type TutorPrefs } 
 import {
   newId,
   saveThread,
+  shownModels,
   threadTitle,
   tutorDb,
   type TutorMessage,
   type TutorProvider as StoredProvider,
   type TutorThread,
 } from "@/lib/tutor/store.client";
-import type { Effort, ImagePart, StudyContext, WireMessage } from "@/lib/tutor/types";
+import { effortsFor, type Effort, type ImagePart, type StudyContext, type WireMessage } from "@/lib/tutor/types";
 
-export type ModelOption = { key: string; providerId: string; model: string; label: string; providerLabel: string };
+export type ModelOption = { key: string; providerId: string; model: string; label: string; providerLabel: string; efforts: Effort[] };
 
 type Status = "idle" | "streaming";
 
@@ -29,6 +30,8 @@ type TutorContextValue = {
   options: ModelOption[];
   selected: ModelOption | null;
   selectModel(key: string): void;
+  /** The level the next message uses: the saved choice when the model offers it, otherwise auto. */
+  effort: Effort;
   setEffort(effort: Effort): void;
   thread: TutorThread | null;
   threads: TutorThread[] | undefined;
@@ -55,23 +58,27 @@ export function useTutor() {
 
 export function modelOptions(providers: StoredProvider[] | undefined): ModelOption[] {
   return (providers ?? []).flatMap((provider) =>
-    provider.enabled.map((model) => ({
-      key: `${provider.id}::${model}`,
-      providerId: provider.id,
-      model,
-      label: provider.models.find((info) => info.id === model)?.label ?? model,
-      providerLabel: provider.label,
-    })),
+    shownModels(provider).map((model) => {
+      const info = provider.models.find((item) => item.id === model);
+      return {
+        key: `${provider.id}::${model}`,
+        providerId: provider.id,
+        model,
+        label: info?.label ?? model,
+        providerLabel: provider.label,
+        efforts: effortsFor(provider.protocol, info),
+      };
+    }),
   );
 }
 
-/** Builds the wire history, dropping failed or empty assistant turns. */
+/** Builds the wire history. Providers require turns to alternate between the
+ * learner and the model, so consecutive turns from one role are merged. */
 export function toWire(messages: TutorMessage[]): WireMessage[] {
   const wire: WireMessage[] = [];
   for (const message of messages) {
     const parts = message.parts.filter((part) => part.type === "image" || part.text.trim());
     if (!parts.length) continue;
-    if (message.role === "assistant" && message.error && !parts.length) continue;
     const previous = wire[wire.length - 1];
     if (previous && previous.role === message.role) {
       previous.parts.push(...parts);
@@ -116,6 +123,7 @@ export function TutorProvider({ children }: { children: ReactNode }) {
       null,
     [options, prefs.providerId, prefs.model],
   );
+  const effort: Effort = selected?.efforts.includes(prefs.effort) ? prefs.effort : "auto";
 
   const setOpen = useCallback((next: boolean) => {
     if (next) setSelection(readSelection());
@@ -123,7 +131,6 @@ export function TutorProvider({ children }: { children: ReactNode }) {
   }, []);
   const toggle = useCallback(() => setOpen(!open), [open, setOpen]);
 
-  // A keyboard shortcut opens the tutor from anywhere: Ctrl/⌘ + /.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key === "/") {
@@ -164,6 +171,7 @@ export function TutorProvider({ children }: { children: ReactNode }) {
       let raw = "";
       let summary = "";
       let reasoningEnd: number | undefined;
+      let reasoningTokens: number | undefined;
       const notices: string[] = [];
       let error: string | undefined;
       let frame = 0;
@@ -192,11 +200,11 @@ export function TutorProvider({ children }: { children: ReactNode }) {
           : undefined;
       try {
         for await (const event of streamTutor(
-          { credential: provider.credential, model: selected.model, effort: prefs.effort, messages: toWire(history), context },
+          { credential: provider.credential, model: selected.model, effort, messages: toWire(history), context },
           abort.signal,
         )) {
           if (event.type === "text") {
-            if (reasoningEnd === undefined && (raw || summary)) reasoningEnd = performance.now();
+            reasoningEnd ??= performance.now();
             text += event.delta;
           } else if (event.type === "reasoning") {
             if (event.kind === "raw") raw += event.delta;
@@ -205,6 +213,8 @@ export function TutorProvider({ children }: { children: ReactNode }) {
             notices.push(event.message);
           } else if (event.type === "error") {
             error = event.message;
+          } else if (event.type === "usage") {
+            reasoningTokens = event.reasoningTokens ?? reasoningTokens;
           } else if (event.type === "credential") {
             await tutorDb.providers.update(provider.id, { credential: event.credential });
           }
@@ -212,23 +222,28 @@ export function TutorProvider({ children }: { children: ReactNode }) {
         }
       } finally {
         if (frame) cancelAnimationFrame(frame);
+        const reasoned = Boolean(raw || summary || reasoningTokens);
         const finished: TutorMessage = {
           ...assistant,
           parts: [{ type: "text", text }],
-          reasoning: raw || summary ? { raw, summary } : undefined,
+          reasoning: reasoned ? { raw, summary } : undefined,
+          reasoningTokens,
           notices: notices.length ? notices : undefined,
           error: !text && !error && !abort.signal.aborted ? "The model returned an empty reply. Retry or choose another model." : error,
           stopped: abort.signal.aborted || undefined,
           durationMs: performance.now() - started,
-          reasoningMs: reasoningEnd !== undefined ? reasoningEnd - started : raw || summary ? performance.now() - started : undefined,
+          reasoningMs: reasoned ? (reasoningEnd ?? performance.now()) - started : undefined,
         };
-        await saveThread({ ...base, messages: [...history, finished], updatedAt: new Date().toISOString() });
-        controller.current = null;
-        setLive(null);
-        setStatus("idle");
+        try {
+          await saveThread({ ...base, messages: [...history, finished], updatedAt: new Date().toISOString() });
+        } finally {
+          controller.current = null;
+          setLive(null);
+          setStatus("idle");
+        }
       }
     },
-    [providers, selected, prefs.effort, prefs.shareContext, pathname, selection],
+    [providers, selected, effort, prefs.shareContext, pathname, selection],
   );
 
   const send = useCallback(
@@ -288,7 +303,8 @@ export function TutorProvider({ children }: { children: ReactNode }) {
       const option = options.find((item) => item.key === key);
       if (option) writePrefs({ providerId: option.providerId, model: option.model });
     },
-    setEffort: (effort) => writePrefs({ effort }),
+    effort,
+    setEffort: (next) => writePrefs({ effort: next }),
     thread,
     threads,
     live,

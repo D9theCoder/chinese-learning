@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { recordIdPatterns } from "@/lib/corpus/ids";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ appendixId: string }> },
 ) {
   const { appendixId } = await context.params;
-  if (!/^dc2-ec1-app-[a-z0-9-]{1,60}$/.test(appendixId))
+  if (!recordIdPatterns.appendix.test(appendixId))
     return NextResponse.json(
       { error: "Invalid appendix ID." },
       { status: 400 },

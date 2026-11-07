@@ -2,14 +2,13 @@
 import { Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { T } from "@/components/ui/T";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 type Forecast = { start: number; count: number }[];
 
 
-/** Today's review at a glance: what is waiting, one action, and the week ahead. */
 export function ReviewHero({
   state,
   due,

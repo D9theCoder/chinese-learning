@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useState } from "react";
 import { db, type WritingAttempt } from "@/lib/storage/db.client";
+import { isHanzi } from "@/lib/corpus/content";
 
 export type WritingStatus = "neutral" | "practiced" | "perfect";
 export type WritingProgress = Record<string, WritingStatus>;
@@ -51,10 +52,6 @@ function statusFromAttempt(
   return attempt.totalMistakes === 0 ? "perfect" : "practiced";
 }
 
-function isHanCharacter(value: string): boolean {
-  return /^\p{Script=Han}$/u.test(value);
-}
-
 /**
  * A word is complete only when every Han character has completed practice.
  * Any neutral character keeps the word neutral; perfect requires all perfect.
@@ -63,7 +60,7 @@ export function getWordWritingStatus(
   word: string,
   progress: Readonly<Record<string, WritingStatus | undefined>>,
 ): WritingStatus {
-  const characters = [...new Set([...word].filter(isHanCharacter))];
+  const characters = [...new Set([...word].filter(isHanzi))];
   if (!characters.length) return "neutral";
   const statuses = characters.map((character) => progress[character] ?? "neutral");
   if (statuses.some((status) => status === "neutral")) return "neutral";

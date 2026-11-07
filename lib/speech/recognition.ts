@@ -247,7 +247,6 @@ export function createSpeechRecognition(
     if (disposed || !ctor) return Promise.resolve();
     const installPack = ctor.install;
     if (typeof installPack !== "function") return Promise.resolve();
-    // Return the in-flight operation instead of starting a second download.
     if (installAttempt) return installAttempt;
     const token = ++generation;
     update(snapshot(

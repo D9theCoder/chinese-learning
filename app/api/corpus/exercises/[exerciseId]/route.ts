@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
 import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { recordIdPatterns } from "@/lib/corpus/ids";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ exerciseId: string }> },
 ) {
   const { exerciseId } = await context.params;
-  if (!/^dc2-ec1-l\d{2}-(?:ex|pe)\d{2}$/.test(exerciseId))
+  if (!recordIdPatterns.exercise.test(exerciseId))
     return NextResponse.json(
       { error: "Invalid exercise ID." },
       { status: 400 },

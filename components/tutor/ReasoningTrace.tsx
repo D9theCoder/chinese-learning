@@ -6,8 +6,19 @@ import { visibleReasoning, type ReasoningTrace as Trace } from "@/lib/tutor/stor
 
 /** Shows the model's raw reasoning when the provider exposes it, otherwise
  * the provider's reasoning summary. Open while the model is still thinking;
- * folds away once the answer starts unless the learner opened it. */
-export function ReasoningTrace({ trace, thinking, seconds }: { trace?: Trace; thinking: boolean; seconds?: number }) {
+ * folds away once the answer starts unless the learner opened it. Providers
+ * may reason without sharing any text; the trace then says so. */
+export function ReasoningTrace({
+  trace,
+  thinking,
+  seconds,
+  tokens,
+}: {
+  trace?: Trace;
+  thinking: boolean;
+  seconds?: number;
+  tokens?: number;
+}) {
   const t = useT();
   const view = visibleReasoning(trace);
   const [userOpen, setUserOpen] = useState<boolean | null>(null);
@@ -16,7 +27,7 @@ export function ReasoningTrace({ trace, thinking, seconds }: { trace?: Trace; th
   useEffect(() => {
     if (open && thinking && body.current) body.current.scrollTop = body.current.scrollHeight;
   }, [open, thinking, view?.text]);
-  if (!view && !thinking) return null;
+  if (!view && !thinking && !(trace && tokens)) return null;
   const kindLabel = view?.kind === "raw" ? t("Raw reasoning") : t("Reasoning summary");
   const status = thinking
     ? t("Thinking…")
@@ -49,7 +60,10 @@ export function ReasoningTrace({ trace, thinking, seconds }: { trace?: Trace; th
         tabIndex={0}
         aria-label={kindLabel}
       >
-        {view?.text || t("Waiting for the model's reasoning…")}
+        {view?.text ||
+          (thinking
+            ? t("Waiting for the model's reasoning…")
+            : t("The model reasoned for {count} tokens, but the provider did not share a summary.", { count: tokens ?? 0 }))}
       </div>
     </details>
   );

@@ -72,5 +72,6 @@ export function getLessonTranslations(
   lessonId: string,
   language: Language = "en",
 ): LearningTranslations {
-  return (language === "id" ? indonesian : lessons)[lessonId] ?? empty;
+  const table = language === "id" ? indonesian : lessons;
+  return Object.hasOwn(table, lessonId) ? table[lessonId] : empty;
 }

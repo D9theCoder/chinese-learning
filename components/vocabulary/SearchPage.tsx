@@ -1,11 +1,22 @@
 "use client";
+import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import type { IndexKind, SearchLanguage, SearchScope } from "@/lib/corpus/repository";
+import {
+  defaultSearchLimit,
+  SEARCH_KINDS,
+  searchLanguages,
+  searchMatches,
+  searchScopes,
+  type IndexKind,
+  type SearchLanguage,
+  type SearchMatch,
+  type SearchScope,
+} from "@/lib/corpus/search-options";
 import { object, records, text, type SourceObject } from "@/lib/corpus/content";
-import { VocabularyList } from "./VocabularyList";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { VocabularyList } from "@/components/source/VocabularyList";
+import { SourceContent } from "@/components/source/SourceContent";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,14 +35,15 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useScrollMemory } from "@/components/express/use-scroll-memory";
+import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { cachedSource } from "@/lib/storage/source-cache";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { WordListCard } from "@/components/express/WordListCard";
-import { LessonSectionShell } from "@/components/lessons/LessonSectionShell";
+import { WordListCard } from "@/components/source/WordListCard";
+import { LessonSectionShell } from "@/components/source/LessonSectionShell";
 import { useLanguage, useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonSourceHref } from "@/lib/corpus/ids";
 
 const fieldSearchScopeFieldClass =
   "mt-0 mb-4.5 mx-0 data-[orientation=vertical]:gap-[7px] flex-[0_1_auto] min-w-0 max-w-full md:m-0 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1 max-md:m-0";
@@ -46,25 +58,14 @@ const searchGroupTitleClass =
   "flex items-baseline gap-2 mt-0 mb-3.5 mx-0 text-(length:--type-subheading) font-semibold";
 
 /** Result groups, in the order an all-source search presents them. */
-const RESULT_GROUPS: ReadonlyArray<{ kind: IndexKind; label: string }> = [
-  { kind: "vocabulary", label: "Vocabulary" },
-  { kind: "grammar", label: "Grammar" },
-  { kind: "sentences", label: "Sentences" },
-];
-const SCOPES: ReadonlyArray<{ value: SearchScope; label: string }> = [
-  ...RESULT_GROUPS.map(({ kind, label }) => ({ value: kind, label })),
-  { value: "all", label: "All" },
-];
-const LANGUAGES: ReadonlyArray<{ value: SearchLanguage; label: string }> = [
-  { value: "hanzi", label: "Hanzi" },
-  { value: "pinyin", label: "Pinyin" },
-  { value: "english", label: "English" },
-  { value: "all", label: "All" },
-];
-const MATCHES: ReadonlyArray<{ value: "contains" | "whole"; label: string }> = [
-  { value: "contains", label: "Contains" },
-  { value: "whole", label: "Whole word" },
-];
+const groupLabels: Record<IndexKind, string> = { vocabulary: "Vocabulary", grammar: "Grammar", sentences: "Sentences" };
+const RESULT_GROUPS = SEARCH_KINDS.map((kind) => ({ kind, label: groupLabels[kind] }));
+const scopeLabels: Record<SearchScope, string> = { ...groupLabels, all: "All" };
+const languageLabels: Record<SearchLanguage, string> = { hanzi: "Hanzi", pinyin: "Pinyin", english: "English", all: "All" };
+const matchLabels: Record<SearchMatch, string> = { contains: "Contains", whole: "Whole word" };
+const SCOPES = searchScopes.map((value) => ({ value, label: scopeLabels[value] }));
+const LANGUAGES = searchLanguages.map((value) => ({ value, label: languageLabels[value] }));
+const MATCHES = searchMatches.map((value) => ({ value, label: matchLabels[value] }));
 
 type FilterKey = "kind" | "language" | "match";
 
@@ -188,12 +189,12 @@ export function SearchPage() {
   useEffect(() => {
     if (!submitted) return;
     const controller = new AbortController();
-    const query = new URLSearchParams({ kind, language, match, q: term, limit: "30" });
+    const query = new URLSearchParams({ kind, language, match, q: term, limit: String(defaultSearchLimit) });
     async function load() {
       try {
         const refresh = refreshRequest.current;
         refreshRequest.current = false;
-        const response = await cachedSource(`/api/corpus/search?${query}`, { refresh });
+        const response = await cachedSource(corpusUrl.search(query), { refresh });
         if (!response.ok) throw new Error("Search is unavailable");
         const value = object(await response.json());
         if (controller.signal.aborted) return;
@@ -274,7 +275,7 @@ export function SearchPage() {
           )}
         />
         <Button asChild variant="secondary">
-          <Link prefetch={false} href={`/lessons/${entry.lesson_number}?view=source#source-${entry.id}`}>
+          <Link prefetch={false} href={lessonSourceHref(Number(entry.lesson_number), String(entry.id))}>
             <T>Open source section</T>
           </Link>
         </Button>

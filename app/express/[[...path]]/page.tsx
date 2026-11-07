@@ -4,6 +4,7 @@ import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
+import { isExpressPagePath } from "@/lib/express/routes";
 import { text } from "@/lib/corpus/content";
 
 export async function generateMetadata({ params, searchParams }: {
@@ -44,8 +45,6 @@ export async function generateMetadata({ params, searchParams }: {
 }
 export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
   const path = (await params).path ?? [];
-  if (path.length > 3 || (path.length && !["words", "grammar", "topics", "flagged"].includes(path[0])) ||
-    (path[0] === "flagged" && path.length !== 1) ||
-    (path[0] === "words" && path.length === 2)) notFound();
+  if (!isExpressPagePath(path)) notFound();
   return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;
 }

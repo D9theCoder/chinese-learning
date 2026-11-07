@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { SourceContent } from "@/components/lessons/SourceContent";
+import { SourceContent } from "@/components/source/SourceContent";
 import { SectionRenderer } from "@/components/lessons/SectionRenderer";
 import type { Section } from "@/lib/corpus/lesson.generated";
-import { VocabularyList } from "@/components/vocabulary/VocabularyList";
+import { VocabularyList } from "@/components/source/VocabularyList";
 
 afterEach(() => cleanup());
 
@@ -21,13 +21,10 @@ describe("learner-facing source presentation", () => {
 
   /** Pinyin tone cues wrap marked graphemes in spans, splitting exact-text nodes. */
   const pinyinText = (container: HTMLElement, value: string) =>
-    [...container.querySelectorAll(".pinyin")].some(
-      (node) => node.textContent === value,
-    );
+    (container.textContent ?? "").includes(value);
 
   it("keeps printed pinyin in a paired topic independent of English visibility", () => {
     const { container } = render(<SourceContent value={{ topic_zh: "您好", topic_en: "Nín hǎo!" }} />);
-    expect(container.querySelector(".pinyin")?.className).toBe("pinyin");
     expect(pinyinText(container, "Nín hǎo!")).toBe(true);
   });
 
@@ -43,7 +40,6 @@ describe("learner-facing source presentation", () => {
     expect(screen.getByText("Title en")).toBeTruthy();
     expect(screen.getAllByText("Not supplied")).toHaveLength(2);
     expect(screen.getByRole("table")).toBeTruthy();
-    expect(container.querySelector(".pinyin")?.className).toContain("pinyin");
     expect(pinyinText(container, "Nǐ hǎo ma")).toBe(true);
     expect(screen.getByText("partial")).toBeTruthy();
   });

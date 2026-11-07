@@ -16,7 +16,7 @@ import {
   streamChat,
 } from "@/lib/tutor/providers.server";
 import type { ApiKeyCredential, ChatGptCredential } from "@/lib/tutor/vault.server";
-import type { ChatEvent, WireMessage } from "@/lib/tutor/types";
+import { limits, type ChatEvent, type WireMessage } from "@/lib/tutor/types";
 
 function streamOf(chunks: string[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
@@ -127,10 +127,11 @@ describe("provider stream parsers", () => {
         streamOf(
           sse(
             [
-              { type: "response.reasoning_summary_part.added" },
-              { type: "response.reasoning_summary_text.delta", delta: "Plan." },
-              { type: "response.reasoning_summary_part.added" },
-              { type: "response.reasoning_summary_text.delta", delta: "Check." },
+              { type: "response.reasoning_summary_part.added", item_id: "rs_1", summary_index: 0 },
+              { type: "response.reasoning_summary_text.delta", item_id: "rs_1", summary_index: 0, delta: "Plan." },
+              { type: "response.reasoning_summary_text.done", item_id: "rs_1", summary_index: 0, text: "Plan." },
+              { type: "response.reasoning_summary_part.added", item_id: "rs_1", summary_index: 1 },
+              { type: "response.reasoning_summary_text.delta", item_id: "rs_1", summary_index: 1, delta: "Check." },
               { type: "response.reasoning_text.delta", delta: "raw step" },
               { type: "response.output_text.delta", delta: "Answer" },
               { type: "response.completed", response: { usage: { input_tokens: 4, output_tokens: 2, output_tokens_details: { reasoning_tokens: 1 } } } },
@@ -144,6 +145,25 @@ describe("provider stream parsers", () => {
     expect(reasoning(events, "raw")).toBe("raw step");
     expect(text(events)).toBe("Answer");
     expect(events.at(-1)).toEqual({ type: "done", stopReason: "completed" });
+  });
+
+  it("shows Responses reasoning that only arrives when the item finishes", async () => {
+    const item = { type: "reasoning", id: "rs_1", summary: [{ text: "Plan." }, { text: "Check." }], content: [{ text: "raw step" }] };
+    const events = await collect(
+      parseResponses(
+        streamOf(
+          sse([
+            { type: "response.reasoning_summary_text.done", item_id: "rs_1", summary_index: 0, text: "Plan." },
+            { type: "response.output_item.done", item },
+            { type: "response.output_text.delta", delta: "Answer" },
+            { type: "response.completed", response: {} },
+          ]),
+        ),
+      ),
+    );
+    expect(reasoning(events, "summary")).toBe("Plan.\n\nCheck.");
+    expect(reasoning(events, "raw")).toBe("raw step");
+    expect(text(events)).toBe("Answer");
   });
 
   it("reports a failed Responses stream as an error", async () => {
@@ -175,6 +195,8 @@ describe("request building", () => {
     expect(endpoint(openAi, "/models")).toBe("https://api.example.com/v1/models");
     expect(endpoint(anthropic, "/messages")).toBe("https://api.anthropic.com/v1/messages");
     expect(endpoint({ ...anthropic, baseUrl: "https://proxy.example/v1/" }, "/messages")).toBe("https://proxy.example/v1/messages");
+    expect(endpoint({ ...openAi, baseUrl: "https://api.openai.com" }, "/models")).toBe("https://api.openai.com/v1/models");
+    expect(endpoint({ ...openAi, baseUrl: "https://openrouter.ai/api/v1" }, "/models")).toBe("https://openrouter.ai/api/v1/models");
   });
 
   it("rejects endpoints that are not plain http(s) URLs or that embed credentials", () => {
@@ -185,7 +207,7 @@ describe("request building", () => {
   });
 
   it("maps effort per protocol and falls back to simpler reasoning settings", () => {
-    const chat = buildAttempts(openAi, "gpt-5.5", "max", question);
+    const chat = buildAttempts(openAi, "gpt-5.5", "xhigh", question);
     expect(chat.map((attempt) => attempt.body.reasoning_effort)).toEqual(["xhigh", "high", undefined]);
     expect((chat[0].body.messages as { role: string; content: string }[])[0].role).toBe("system");
 
@@ -217,14 +239,17 @@ describe("request building", () => {
 
   it("keeps only the newest images in long conversations", () => {
     const image = { type: "image" as const, mediaType: "image/png", data: "AA" };
+    const older = Array.from({ length: limits.imagesSent }, () => image);
     const messages: WireMessage[] = [
-      { role: "user", parts: [image, image] },
+      { role: "user", parts: [image, ...older.slice(1)] },
       { role: "assistant", parts: [{ type: "text", text: "ok" }] },
-      { role: "user", parts: [image] },
+      { role: "user", parts: [image, image] },
     ];
-    const pruned = pruneImages(messages, 2);
-    expect(pruned[0].parts.map((part) => part.type)).toEqual(["text", "image"]);
-    expect(pruned[2].parts[0].type).toBe("image");
+    const pruned = pruneImages(messages);
+    const kinds = pruned.flatMap((message) => message.parts.map((part) => part.type));
+    expect(kinds.filter((kind) => kind === "image")).toHaveLength(limits.imagesSent);
+    expect(pruned[0].parts[0].type).toBe("text");
+    expect(pruned[2].parts.every((part) => part.type === "image")).toBe(true);
   });
 
   it("puts the study context after the stable instructions", () => {
@@ -277,6 +302,14 @@ describe("listModels", () => {
     expect(await listModels(openAi, fetcher as typeof fetch)).toEqual([{ id: "gpt-4o" }, { id: "gpt-5.5" }]);
   });
 
+  it("reads model lists in the other shapes compatible servers return", async () => {
+    const shapes = [[{ id: "a" }], { models: [{ name: "models/a" }] }, { data: [{ model: "a" }] }];
+    for (const shape of shapes) {
+      const fetcher = vi.fn(async () => Response.json(shape));
+      expect(await listModels(openAi, fetcher as typeof fetch)).toEqual([{ id: "a" }]);
+    }
+  });
+
   it("uses Anthropic's model list with display names", async () => {
     const fetcher = vi.fn(async () => Response.json({ data: [{ id: "claude-opus-5-5", display_name: "Claude Opus 5.5" }] }));
     expect(await listModels(anthropic, fetcher as typeof fetch)).toEqual([{ id: "claude-opus-5-5", label: "Claude Opus 5.5" }]);
@@ -291,6 +324,10 @@ describe("listModels", () => {
     expect(models.length).toBeGreaterThan(0);
     const listed = vi.fn(async () => Response.json({ models: [{ slug: "b", priority: 2 }, { slug: "a", display_name: "A", priority: 1 }] }));
     expect(await listModels(chatgpt, listed as typeof fetch)).toEqual([{ id: "a", label: "A" }, { id: "b", label: undefined }]);
+    const levels = vi.fn(async () =>
+      Response.json({ models: [{ slug: "c", supported_reasoning_levels: [{ effort: "low" }, { effort: "xhigh" }, "high"] }, { slug: "hidden", visibility: "hide" }] }),
+    );
+    expect(await listModels(chatgpt, levels as typeof fetch)).toEqual([{ id: "c", efforts: ["low", "xhigh", "high"] }]);
   });
 });
 

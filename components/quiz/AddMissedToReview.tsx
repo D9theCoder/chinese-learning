@@ -1,4 +1,5 @@
 "use client";
+import { expressUrl } from "@/lib/express/routes";
 import { useState } from "react";
 import Link from "next/link";
 import { History } from "lucide-react";
@@ -16,7 +17,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
   async function add() {
     setState({ status: "busy" });
     try {
-      const response = await fetch("/api/corpus/express", { headers: { accept: "application/json" } });
+      const response = await fetch(expressUrl({ kind: "overview" }), { headers: { accept: "application/json" } });
       if (!response.ok) throw new Error(String(response.status));
       const { corpus_revision: revision } = (await response.json()) as { corpus_revision: string };
       const { enrollVocabularyBatch } = await import("@/lib/review/fsrs");

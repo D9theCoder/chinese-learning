@@ -10,7 +10,7 @@ import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
 import { toggleStudyMark, type StudyMarkState } from "@/lib/progress/study-marks";
 import { writingHref } from "@/lib/navigation/return-context";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -67,7 +67,6 @@ export function WritingStatusKey() {
   );
 }
 
-/** Reading-list cue: icon-only when neutral, text retained when finished. */
 export function WritingCue({ status }: { status: WritingStatus }) {
   const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
   if (status === "neutral") {
@@ -102,17 +101,15 @@ export function StudyActions({
   unavailable?: boolean;
 }) {
   const t = useT();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [save, setSave] = useState<"idle" | "saving" | "failed">("idle");
+  const busy = save === "saving";
   async function toggle(field: "flagged" | "studied") {
-    setBusy(true);
-    setError("");
+    setSave("saving");
     try {
       await toggleStudyMark(id, field);
+      setSave("idle");
     } catch {
-      setError(t("Could not save. Check browser storage and retry."));
-    } finally {
-      setBusy(false);
+      setSave("failed");
     }
   }
   return (
@@ -146,7 +143,7 @@ export function StudyActions({
         <Bookmark size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
         {!compact && (mark?.flagged ? t("Flagged") : t("Flag for later"))}
       </Button>
-      {error && <StudyAlert variant="error">{error}</StudyAlert>}
+      {save === "failed" && <StudyAlert variant="error">{t("Could not save. Check browser storage and retry.")}</StudyAlert>}
     </div>
   );
 }

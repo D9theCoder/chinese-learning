@@ -1,9 +1,9 @@
 "use client";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import type { MemoryStage } from "@/lib/review/insights";
-import { SoundButton } from "@/components/express/Pronunciation";
+import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
 

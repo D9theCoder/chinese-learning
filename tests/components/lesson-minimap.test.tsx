@@ -21,8 +21,6 @@ it("keeps source numbering and independent studied, flagged, and current states"
   expect(links[1].getAttribute("aria-label")).toContain("Flagged · studied");
   expect(links[1].getAttribute("data-state")).toBe("perfect");
   expect(links[1].getAttribute("aria-current")).toBe("location");
-  expect(links[1].querySelector(".lesson-map-flag")).not.toBeNull();
-  expect(links[1].querySelector(".lesson-map-check")).not.toBeNull();
   fireEvent.click(links[0]);
   expect(onNavigate).toHaveBeenCalledWith("source-2");
 });

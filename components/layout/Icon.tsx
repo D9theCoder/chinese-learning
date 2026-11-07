@@ -2,7 +2,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Check,
   Gamepad2,
   ChevronLeft,
   ChevronRight,
@@ -16,22 +15,7 @@ import {
   Zap,
   type LucideProps,
 } from "lucide-react";
-export type IconName =
-  | "home"
-  | "book"
-  | "pen"
-  | "review"
-  | "settings"
-  | "arrow"
-  | "back"
-  | "close"
-  | "search"
-  | "check"
-  | "filters"
-  | "previous"
-  | "next"
-  | "express"
-  | "quiz";
+import type { IconName } from "@/lib/ui/icon-name";
 const icons = {
   home: House,
   book: BookOpen,
@@ -43,7 +27,6 @@ const icons = {
   close: X,
   search: Search,
   filters: SlidersHorizontal,
-  check: Check,
   previous: ChevronLeft,
   next: ChevronRight,
   express: Zap,

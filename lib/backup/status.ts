@@ -1,7 +1,8 @@
 "use client";
 import type { Table } from "dexie";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type LearningDatabase } from "./db.client";
+import { db, type LearningDatabase } from "@/lib/storage/db.client";
+import { learnerStores } from "./stores";
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
@@ -27,23 +28,27 @@ function countChangedSince(
     .count();
 }
 
+/** Stores whose changes count toward the backup reminder, with their timestamp fields. */
+const counted = Object.entries(learnerStores).flatMap(([name, store]) =>
+  "changedAt" in store ? [{ name, fields: store.changedAt }] : [],
+);
+
 export async function readBackupStatus(database: LearningDatabase = db, now = Date.now()) {
-  return database.transaction("r", [database.deviceState, database.lessonProgress, database.exerciseAttempts, database.writingAttempts, database.reviewLogs, database.reviewCards, database.studyMarks, database.collectionPractice, database.quizResults], async () => {
+  return database.transaction("r", ["deviceState", ...counted.map((store) => store.name)], async () => {
     const state = await database.deviceState.get("backup");
     const since = state?.lastExportAt ? Date.parse(state.lastExportAt) : 0;
-    const table = (value: Table) => value as unknown as TimestampedTable;
-    const counts = await Promise.all([
-      countChangedSince(table(database.lessonProgress), "updatedAt", since),
-      // Older attempts have no updatedAt; their createdAt stands in.
-      countChangedSince(table(database.exerciseAttempts), "updatedAt", since),
-      countChangedSince(table(database.exerciseAttempts), "createdAt", since, (row) => !row.updatedAt),
-      countChangedSince(table(database.writingAttempts), "completedAt", since),
-      countChangedSince(table(database.reviewLogs), "reviewedAt", since),
-      countChangedSince(table(database.reviewCards), "updatedAt", since),
-      countChangedSince(table(database.studyMarks), "updatedAt", since),
-      countChangedSince(table(database.collectionPractice), "updatedAt", since),
-      countChangedSince(table(database.quizResults), "finishedAt", since),
-    ]);
+    const counts = await Promise.all(
+      counted.flatMap(({ name, fields }) =>
+        fields.map((field, index) =>
+          countChangedSince(
+            database.table(name) as TimestampedTable,
+            field,
+            since,
+            (row) => fields.slice(0, index).every((earlier) => !row[earlier]),
+          ),
+        ),
+      ),
+    );
     const changed = counts.reduce((total, count) => total + count, 0);
     return {
       lastExportAt: state?.lastExportAt,

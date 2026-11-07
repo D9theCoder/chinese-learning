@@ -8,7 +8,7 @@ import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { StudyFilterRow } from "@/components/review/SessionHeading";
+import { StudyFilterRow } from "@/components/ui/SessionHeading";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
@@ -19,9 +19,8 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
   const [status, setStatus] = useState("all");
   const [limit, setLimit] = useState(20);
   const [removing, setRemoving] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [save, setSave] = useState<{ status: "idle" | "saving" } | { status: "saved" | "failed"; text: string }>({ status: "idle" });
+  const busy = save.status === "saving";
   const filtered = cards.filter(
     (card) =>
       (kind === "all" || card.kind === kind) &&
@@ -29,17 +28,13 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       `${card.front}\n${card.back}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
   );
   async function change(action: () => Promise<unknown>, success: string) {
-    setBusy(true);
-    setError("");
-    setMessage("");
+    setSave({ status: "saving" });
     try {
       await action();
       setRemoving(null);
-      setMessage(success);
+      setSave({ status: "saved", text: success });
     } catch {
-      setError(t("The card could not be updated. Check browser storage and retry."));
-    } finally {
-      setBusy(false);
+      setSave({ status: "failed", text: t("The card could not be updated. Check browser storage and retry.") });
     }
   }
   const pausedCount = cards.filter((card) => card.suspended).length;
@@ -95,8 +90,8 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
           </Select>
         </LabeledField>
       </StudyFilterRow>
-      {error ? <StudyAlert variant="error">{error}</StudyAlert> : null}
-      {message ? <StudyAlert variant="success">{message}</StudyAlert> : null}
+      {save.status === "failed" ? <StudyAlert variant="error">{save.text}</StudyAlert> : null}
+      {save.status === "saved" ? <StudyAlert variant="success">{save.text}</StudyAlert> : null}
       <p className="small muted" role="status">
         <T params={{ count: filtered.length, paused: pausedCount }}>{filtered.length === 1 ? "{count} matching card · {paused} paused" : "{count} matching cards · {paused} paused"}</T>
       </p>

@@ -29,14 +29,13 @@ export function strings(value: unknown): string[] {
     ? value.filter((entry): entry is string => typeof entry === "string")
     : [];
 }
+/** True for exactly one Chinese character. */
+export function isHanzi(value: string): boolean {
+  return /^\p{Script=Han}$/u.test(value);
+}
+
 export function characters(word: string): string[] {
-  return [
-    ...new Set(
-      Array.from(word).filter((character) =>
-        /^\p{Script=Han}$/u.test(character),
-      ),
-    ),
-  ];
+  return [...new Set(Array.from(word).filter(isHanzi))];
 }
 export function findRecord(value: unknown, id: string): SourceObject | null {
   if (Array.isArray(value)) {

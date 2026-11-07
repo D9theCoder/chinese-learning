@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { normalizeBaseUrl } from "@/lib/tutor/providers.server";
 import { errorResponse, readJson, rejectForeign, sealSchema, tutorHeaders } from "@/lib/tutor/request.server";
 import { fingerprint, seal } from "@/lib/tutor/vault.server";
+import { limits } from "@/lib/tutor/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
   const rejected = rejectForeign(request);
   if (rejected) return rejected;
   try {
-    const input = await readJson(request, sealSchema, 16_000);
+    const input = await readJson(request, sealSchema, limits.body.credentials);
     const baseUrl = normalizeBaseUrl(input.baseUrl);
     const apiKey = input.apiKey.trim();
     const credential = await seal({ kind: "api-key", protocol: input.protocol, baseUrl, apiKey });

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 export function SessionHeading({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("flex justify-between items-center flex-wrap gap-3 max-md:items-start", "session-heading", className)} {...props} />;

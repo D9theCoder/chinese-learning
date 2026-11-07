@@ -79,6 +79,7 @@ type SlidingGroupProps<T extends React.ElementType> = {
   as?: T;
   /** Draws the shared segmented-control frame (see app/styles/ui.css). */
   segmented?: boolean;
+  ref?: React.Ref<HTMLElement>;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as">
 
 /**
@@ -91,12 +92,21 @@ function SlidingGroup<T extends React.ElementType = "div">({
   segmented,
   className,
   children,
+  ref: outerRef,
   ...props
 }: SlidingGroupProps<T>) {
   const Comp = (as ?? "div") as React.ElementType;
   const ref = useSlidingIndicator<HTMLElement>();
+  const setRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      ref.current = node;
+      if (typeof outerRef === "function") return outerRef(node);
+      if (outerRef) outerRef.current = node;
+    },
+    [ref, outerRef],
+  );
   return (
-    <Comp ref={ref} data-slide-group="" data-segmented={segmented ? "" : undefined} className={cn(className)} {...props}>
+    <Comp ref={setRef} data-slide-group="" data-segmented={segmented ? "" : undefined} className={cn(className)} {...props}>
       <SlideIndicator />
       {children}
     </Comp>

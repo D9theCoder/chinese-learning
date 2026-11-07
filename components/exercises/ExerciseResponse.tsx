@@ -1,85 +1,62 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
+import { useRef, useState } from "react";
+import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { Textarea } from "@/components/ui/textarea";
-import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
+import { ungradedAttempt, maxAnswerLength } from "@/lib/exercises/attempts";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { AttemptGate } from "./AttemptGate";
+import { useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";
 
+const itemId = "response";
+
+/** Free-text response for exercises without a supplied key; saved, never scored. */
 export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
+  return (
+    <AttemptGate
+      exerciseId={exerciseId}
+      loading={<T>Loading saved responses…</T>}
+      failed={<T>Saved responses could not be read. Check browser storage.</T>}
+    >
+      {(session) => <ResponseForm exerciseId={exerciseId} session={session} />}
+    </AttemptGate>
+  );
+}
+
+function ResponseForm({ exerciseId, session }: { exerciseId: string; session: ExerciseAttemptSession }) {
   const t = useT();
-  const tStable = useStableT();
-  const [answer, setAnswer] = useState("");
-  const [message, setMessage] = useState("");
-  const [failed, setFailed] = useState(false);
-  const draft = useRef<ExerciseAttempt | null>(null);
-  const edited = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    let active = true;
-    void db.exerciseAttempts
-      .where("exerciseId")
-      .equals(exerciseId)
-      .sortBy("createdAt")
-      .then((attempts) => {
-        const latest = attempts.at(-1);
-        if (active && !edited.current && latest) {
-          draft.current = latest;
-          setAnswer(latest.answer);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setFailed(true);
-          setMessage(
-            tStable("Saved responses could not be read. Check browser storage."),
-          );
-        }
-      });
-    return () => {
-      active = false;
-      if (timer.current) clearTimeout(timer.current);
-      if (draft.current && edited.current)
-        void db.exerciseAttempts.put(draft.current).catch(() => {});
-    };
-  }, [exerciseId, tStable]);
-  async function persist(completed: boolean) {
-    if (!draft.current) return;
-    try {
-      await db.exerciseAttempts.put({ ...draft.current, completed, updatedAt: new Date().toISOString() });
-      setFailed(false);
-      setMessage(
-        completed
-          ? t("Response saved. This exercise is ungraded.")
-          : t("Draft saved on this device."),
-      );
-    } catch {
-      setFailed(true);
-      setMessage(
-        t("Your response could not be saved. Keep a copy and check browser storage."),
-      );
-    }
-  }
+  const [answer, setAnswer] = useState(session.latest?.answer ?? "");
+  const [notice, setNotice] = useState<Notice>(null);
+  const answerRef = useRef(answer);
+  const draft = useAttemptDraft(
+    exerciseId,
+    session,
+    () => ({ [itemId]: answerRef.current }),
+    (saved) =>
+      setNotice(
+        saved
+          ? { text: t("Draft saved on this device."), failed: false }
+          : { text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true },
+      ),
+  );
   function change(value: string) {
-    edited.current = true;
+    if (session.identity.current.submitted) session.startDraft();
+    answerRef.current = value;
     setAnswer(value);
-    draft.current = {
-      id: draft.current?.completed
-        ? crypto.randomUUID()
-        : (draft.current?.id ?? crypto.randomUUID()),
-      exerciseId,
-      answer: value,
-      createdAt: draft.current?.completed
-        ? new Date().toISOString()
-        : (draft.current?.createdAt ?? new Date().toISOString()),
-      completed: false,
-      updatedAt: new Date().toISOString(),
-      grading: "ungraded",
-    };
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => void persist(false), 150);
+    draft.schedule();
+  }
+  async function save() {
+    draft.cancel();
+    try {
+      await db.exerciseAttempts.put(ungradedAttempt(exerciseId, session.identity.current, { [itemId]: answerRef.current }));
+      session.markSubmitted();
+      setNotice({ text: t("Response saved. This exercise is ungraded."), failed: false });
+    } catch {
+      setNotice({ text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true });
+    }
   }
   return (
     <div className="source-group">
@@ -94,31 +71,18 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
           aria-describedby={`response-help-${exerciseId}`}
           rows={4}
           value={answer}
-          onBlur={() => {
-            if (timer.current) clearTimeout(timer.current);
-            void persist(false);
-          }}
+          onBlur={draft.flush}
           onChange={(event) => change(event.target.value)}
-          maxLength={10000}
+          maxLength={maxAnswerLength}
           placeholder={t("Write your response here")}
         />
       </Field>
-      <Button
-        variant="secondary"
-        onClick={() => {
-          if (timer.current) clearTimeout(timer.current);
-          void persist(true);
-        }}
-        disabled={!answer.trim()}
-      >
+      <Button variant="secondary" onClick={() => void save()} disabled={!answer.trim()}>
         <T>Save response</T>
       </Button>
-      {message ? (
-        <Alert
-          variant={failed ? "error" : "success"}
-          role={failed ? undefined : "status"}
-        >
-          {message}
+      {notice ? (
+        <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
+          {notice.text}
         </Alert>
       ) : null}
     </div>

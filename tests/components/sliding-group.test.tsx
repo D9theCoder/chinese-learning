@@ -44,7 +44,7 @@ describe("Confetti", () => {
     vi.useFakeTimers();
     const done = vi.fn();
     const { container, rerender } = render(<Confetti count={12} onDone={() => done()} />);
-    expect(container.querySelectorAll(".confetti-piece")).toHaveLength(12);
+    expect((container.firstChild as HTMLElement).children).toHaveLength(12);
     expect((container.firstChild as HTMLElement).getAttribute("aria-hidden")).toBe("true");
     act(() => vi.advanceTimersByTime(1500));
     rerender(<Confetti count={12} onDone={() => done()} />);

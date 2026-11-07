@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
 import { LearningDatabase, type ExerciseAttempt } from "@/lib/storage/db.client";
-import { exportData, importData, parseBackup, previewBackup } from "@/lib/storage/export-import";
+import { exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 
 const databases: LearningDatabase[] = [];
@@ -30,12 +30,23 @@ describe("local learning storage", () => {
       due: now.getTime(),
       algorithmVersion: FSRSVersion,
     });
-    const backup = JSON.parse(await exportData(original));
+    const backup = JSON.parse((await exportData(original)).text);
     backup.records.reviewCards[0].card.due = null;
     await expect(
       importData(JSON.stringify(backup), restored),
     ).rejects.toThrow();
     expect(await restored.reviewCards.count()).toBe(0);
+  });
+  it("restores every preference the app writes, including the saved quiz setup", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.bulkPut([
+      { id: "pinyin", value: false },
+      { id: "fontSize", value: "large" },
+      { id: "quiz-setup", value: JSON.stringify({ mode: "choice", chapters: [1] }) },
+    ]);
+    expect(await importData((await exportData(original)).text, restored)).toBe(3);
+    expect(await restored.preferences.get("quiz-setup")).toEqual({ id: "quiz-setup", value: JSON.stringify({ mode: "choice", chapters: [1] }) });
   });
   it("round-trips ungraded attempts and FSRS dates without altering source data", async () => {
     const original = database();
@@ -61,7 +72,7 @@ describe("local learning storage", () => {
       due: now.getTime(),
       algorithmVersion: FSRSVersion,
     });
-    expect(await importData(await exportData(original), restored)).toBe(2);
+    expect(await importData((await exportData(original)).text, restored)).toBe(2);
     expect(await restored.exerciseAttempts.get(attempt.id)).toEqual(attempt);
     const card = await restored.reviewCards.toCollection().first();
     expect(card?.card.due).toBeInstanceOf(Date);
@@ -71,7 +82,7 @@ describe("local learning storage", () => {
     const original = database();
     const restored = database();
     await original.preferences.put({ id: "pinyin", value: false });
-    const backup = JSON.parse(await exportData(original));
+    const backup = JSON.parse((await exportData(original)).text);
     backup.records.exerciseAttempts.push({ id: "bad-id", grading: "correct" });
     await expect(
       importData(JSON.stringify(backup), restored),
@@ -90,7 +101,7 @@ describe("local learning storage", () => {
       completedSectionIds: ["dc2-ec1-l04-s01"],
       updatedAt: new Date().toISOString(),
     });
-    const backup = JSON.parse(await exportData(original));
+    const backup = JSON.parse((await exportData(original)).text);
     backup.records.lessonDownloads = [{ key: "dc2-ec1-l04@rev" }];
     backup.records.assetInventory = [{ key: "学@rev" }];
     const preview = await previewBackup(parseBackup(JSON.stringify(backup)), restored);
@@ -144,7 +155,7 @@ describe("local learning storage", () => {
     await original.preferences.put({ id: "pinyin", value: true });
     await original.preferences.put({ id: "meanings", value: false });
     await restored.preferences.put({ id: "pinyin", value: false });
-    const backup = parseBackup(await exportData(original));
+    const backup = parseBackup((await exportData(original)).text);
     const before = await restored.preferences.toArray();
     const preview = await previewBackup(backup, restored);
     expect(preview.restored).toBe(2);
@@ -157,13 +168,13 @@ describe("local learning storage", () => {
     });
     // A preview reads; it must never write.
     expect(await restored.preferences.toArray()).toEqual(before);
-    expect(await importData(await exportData(original), restored, preview.fingerprint)).toBe(2);
+    expect(await importData((await exportData(original)).text, restored, preview.fingerprint)).toBe(2);
     expect(await restored.preferences.count()).toBe(2);
   });
 
   it("counts duplicate incoming IDs once and keeps the importer's last write", async () => {
     const restored = database();
-    const backup = parseBackup(await exportData(database()));
+    const backup = parseBackup((await exportData(database())).text);
     backup.records.preferences = [
       { id: "pinyin", value: true },
       { id: "pinyin", value: false },
@@ -183,7 +194,7 @@ describe("local learning storage", () => {
   it("counts duplicate overlapping keys as one replacement", async () => {
     const restored = database();
     await restored.preferences.put({ id: "pinyin", value: true });
-    const backup = parseBackup(await exportData(database()));
+    const backup = parseBackup((await exportData(database())).text);
     backup.records.preferences = [
       { id: "pinyin", value: true },
       { id: "pinyin", value: false },
@@ -200,7 +211,7 @@ describe("local learning storage", () => {
     await original.preferences.put({ id: "pinyin", value: false });
     await original.lessonProgress.put({ lessonId: "dc2-ec1-l04", lessonNumber: 4, lastSectionId: "dc2-ec1-l04-s01", completedSectionIds: [], updatedAt: new Date().toISOString() });
     restored.preferences.hook("creating", () => { throw new Error("write failed"); });
-    await expect(importData(await exportData(original), restored)).rejects.toThrow("write failed");
+    await expect(importData((await exportData(original)).text, restored)).rejects.toThrow("write failed");
     expect(await restored.lessonProgress.count()).toBe(0);
     expect(await restored.preferences.count()).toBe(0);
   });
@@ -211,7 +222,7 @@ describe("local learning storage", () => {
     const result = { id: "run-1", mode: "fill" as const, chapters: [3, 5], length: 10, lives: 3, score: 1250, correct: 8, answered: 10,
       bestStreak: 5, outcome: "cleared" as const, missedWordIds: ["dc2-ec1-l05-v001"], finishedAt: new Date().toISOString() };
     await original.quizResults.add(result);
-    const backup = JSON.parse(await exportData(original));
+    const backup = JSON.parse((await exportData(original)).text);
     expect(backup.records.quizResults).toEqual([result]);
     expect(backup.records.quizSessions).toBeUndefined();
     await importData(JSON.stringify(backup), restored);
@@ -223,7 +234,7 @@ describe("local learning storage", () => {
   });
   it("accepts backups predating study marks", async () => {
     const restored = database();
-    const backup = JSON.parse(await exportData(database()));
+    const backup = JSON.parse((await exportData(database())).text);
     delete backup.records.studyMarks;
     backup.records.preferences = [{ id: "pinyin", value: false }];
     const preview = await previewBackup(parseBackup(JSON.stringify(backup)), restored);
@@ -233,7 +244,7 @@ describe("local learning storage", () => {
 
   it("detects a different replacement set even when counts stay the same", async () => {
     const restored = database();
-    const backup = parseBackup(await exportData(database()));
+    const backup = parseBackup((await exportData(database())).text);
     backup.records.preferences = [{ id: "pinyin", value: true }, { id: "meanings", value: true }];
     await restored.preferences.put({ id: "pinyin", value: false });
     const first = await previewBackup(backup, restored);
@@ -242,7 +253,7 @@ describe("local learning storage", () => {
     const second = await previewBackup(backup, restored);
     expect(first.stores).toEqual(second.stores);
     expect(first.fingerprint).not.toBe(second.fingerprint);
-    await expect(importData(JSON.stringify(backup), restored, first.fingerprint)).rejects.toThrow(/out of date/);
+    await expect(importData(JSON.stringify(backup), restored, first.fingerprint)).rejects.toMatchObject({ reason: "stale-preview" });
     expect(await restored.preferences.toArray()).toEqual([{ id: "meanings", value: false }]);
   });
 
@@ -256,14 +267,14 @@ describe("local learning storage", () => {
     const restored = database();
     await original.preferences.put({ id: "pinyin", value: true });
     await restored.preferences.put({ id: "fontSize", value: "large" });
-    const backup = await exportData(original);
+    const backup = (await exportData(original)).text;
     const stale = await previewBackup(parseBackup(backup), restored);
     // The local overlap changes after the preview was taken: the incoming key
     // now collides locally, flipping an addition into a replacement.
     await restored.preferences.put({ id: "pinyin", value: false });
     await expect(
       importData(backup, restored, stale.fingerprint),
-    ).rejects.toThrow(/out of date/);
+    ).rejects.toMatchObject({ reason: "stale-preview" });
     expect(await restored.preferences.get("fontSize")).toEqual({
       id: "fontSize",
       value: "large",
@@ -337,7 +348,7 @@ describe("local learning storage", () => {
       selfRating: "almost",
     };
     await original.exerciseAttempts.bulkAdd([scored, selfRated]);
-    expect(await importData(await exportData(original), restored)).toBe(2);
+    expect(await importData((await exportData(original)).text, restored)).toBe(2);
     expect(await restored.exerciseAttempts.get(scored.id)).toEqual(scored);
     expect(await restored.exerciseAttempts.get(selfRated.id)).toEqual(selfRated);
   });
@@ -345,7 +356,7 @@ describe("local learning storage", () => {
   it("rejects scored attempts whose grading does not match their fields", async () => {
     const original = database();
     const restored = database();
-    const backup = JSON.parse(await exportData(original));
+    const backup = JSON.parse((await exportData(original)).text);
     backup.records.exerciseAttempts.push({
       id: crypto.randomUUID(),
       exerciseId: "dc2-ec1-l04-ex02",

@@ -54,6 +54,29 @@ export type QuizConfig = {
   seed: string;
 };
 
+/** Links and results from before difficulty existed play and count as this. */
+export const defaultDifficulty: QuizDifficulty = "medium";
+export const difficultyOf = (result: Pick<QuizResult, "difficulty">) => result.difficulty ?? defaultDifficulty;
+
+/** A finished run, kept in quiz history. */
+export type QuizResult = {
+  id: string;
+  mode: QuizMode;
+  /** Absent on runs finished before difficulty existed; see difficultyOf. */
+  difficulty?: QuizDifficulty;
+  chapters: number[];
+  length: number;
+  lives: number;
+  score: number;
+  correct: number;
+  answered: number;
+  bestStreak: number;
+  outcome: "cleared" | "out";
+  /** Canonical vocabulary IDs behind missed questions. */
+  missedWordIds: string[];
+  finishedAt: string;
+};
+
 /** Canonical vocabulary fields shown with a question's feedback. */
 export type QuizWord = {
   id: string;
@@ -62,12 +85,14 @@ export type QuizWord = {
   meaning: string;
   lessonNumber: number;
 };
+/** Question text: authored text as written, or an app sentence the UI translates with its values. */
+export type QuizText = string | { key: string; params: Record<string, string> };
 export type FlashQuestion = { kind: "flash"; id: string; lessonNumber: number; word: QuizWord };
 export type ChoiceQuestion = {
   kind: "choice";
   id: string;
   lessonNumber: number;
-  prompt: string;
+  prompt: QuizText;
   promptZh: string | null;
   /** Printed pinyin shown as the question itself (pronunciation items). */
   promptPinyin: string | null;
@@ -79,7 +104,7 @@ export type ChoiceQuestion = {
   choiceLang: "zh" | "en";
   choices: string[];
   answer: number;
-  explanation: string | null;
+  explanation: QuizText | null;
   words: QuizWord[];
 };
 export type FillQuestion = {

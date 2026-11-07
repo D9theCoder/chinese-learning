@@ -6,7 +6,7 @@ import {
   type SourceObject,
 } from "@/lib/corpus/content";
 
-export const SCORING_MODES = [
+const SCORING_MODES = [
   "exact_items",
   "multi_blank",
   "matching",

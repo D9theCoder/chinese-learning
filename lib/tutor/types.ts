@@ -19,24 +19,60 @@ export const defaultEndpoints: Record<KeyProtocol, string> = {
   anthropic: "https://api.anthropic.com",
 };
 
-export const efforts = ["auto", "minimal", "low", "medium", "high", "max"] as const;
+/** Reasoning levels providers name, lowest to highest. */
+export const reasoningLevels = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
+export type ReasoningLevel = (typeof reasoningLevels)[number];
+/** "auto" leaves the level to the model. */
+export const efforts = ["auto", ...reasoningLevels] as const;
 export type Effort = (typeof efforts)[number];
 export const effortLabels: Record<Effort, string> = {
   auto: "Auto",
+  none: "None",
   minimal: "Minimal",
   low: "Low",
   medium: "Medium",
   high: "High",
+  xhigh: "Extra high",
   max: "Max",
 };
 
-export type ModelInfo = { id: string; label?: string };
+/** `efforts` lists the levels the provider says this model accepts, when it says. */
+export type ModelInfo = { id: string; label?: string; efforts?: ReasoningLevel[] };
+
+/** Levels offered when the provider does not list them for a model. */
+const protocolEfforts: Record<Protocol, ReasoningLevel[]> = {
+  "openai-chat": ["low", "medium", "high", "xhigh"],
+  "openai-responses": ["low", "medium", "high", "xhigh"],
+  chatgpt: ["low", "medium", "high", "xhigh"],
+  anthropic: ["low", "medium", "high", "max"],
+};
+
+export function effortsFor(protocol: Protocol, model?: ModelInfo): Effort[] {
+  return ["auto", ...(model?.efforts?.length ? model.efforts : protocolEfforts[protocol])];
+}
+
+export const dictationLanguages = ["zh", "en", "id"] as const;
+export type DictationLanguage = (typeof dictationLanguages)[number];
+
+/** Every tutor request carries this header; cross-site pages cannot send it without a CORS preflight. */
+export const tutorClientHeader = { name: "x-tutor-client", value: "1" } as const;
+
+/** Where ChatGPT-plan (Codex) requests go. Shown in Settings; used by the server. */
+export const codexBaseUrl = "https://chatgpt.com/backend-api/codex";
 
 /** One attached image, already downscaled in the browser. */
 export type ImagePart = { type: "image"; mediaType: string; data: string };
 export type TextPart = { type: "text"; text: string };
 export type MessagePart = TextPart | ImagePart;
 export type WireMessage = { role: "user" | "assistant"; parts: MessagePart[] };
+
+/** A message's text parts as one string, paragraphs apart. */
+export function textOf(message: { parts: MessagePart[] }): string {
+  return message.parts
+    .filter((part) => part.type === "text")
+    .map((part) => part.text)
+    .join("\n\n");
+}
 
 export type StudyContext = {
   path?: string;
@@ -68,6 +104,17 @@ export const limits = {
   messages: 80,
   textChars: 24_000,
   imagesPerMessage: 4,
-  imageBytes: 1_600_000,
+  /** Base64 characters per image; imagesSent of them plus text must fit body.chat. */
+  imageChars: 600_000,
   imagesSent: 6,
+  sealedChars: 16_000,
+  audioChars: 14_000_000,
+  /** Request bodies each route accepts, in bytes. */
+  body: {
+    credentials: 16_000,
+    models: 32_000,
+    poll: 4_000,
+    chat: 4_200_000,
+    transcribe: 14_100_000,
+  },
 } as const;

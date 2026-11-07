@@ -8,8 +8,8 @@
  * a crafted link cannot leave the app or build an unbounded chain of returns.
  */
 
-const EXACT_ROUTES = ["/vocabulary", "/review", "/express", "/lessons"] as const;
-const ROUTE_PREFIXES = ["/lessons/", "/express/"] as const;
+import { returnPrefixes, returnRoutes, routes } from "@/lib/navigation/routes";
+
 const MAX_LENGTH = 4096;
 
 function decodeSegment(segment: string): string | null {
@@ -35,15 +35,15 @@ export function isSafeReturnPath(value: string): boolean {
   if (segments.some((segment) => segment === null || segment === ".." || /[\\/\u0000-\u001f\u007f]/u.test(segment))) return false;
   try { decodeURIComponent(value); } catch { return false; }
   if (new URLSearchParams(query).has("return")) return false;
-  if (EXACT_ROUTES.some((route) => path === route)) return true;
-  return ROUTE_PREFIXES.some((prefix) => path.startsWith(prefix));
+  if (returnRoutes.some((route) => path === route)) return true;
+  return returnPrefixes.some((prefix) => path.startsWith(prefix));
 }
 
 /** Accessible label for the contextual Back action, derived from its origin. */
 export function returnLabel(path: string): string {
-  if (path.startsWith("/lessons")) return "Back to lesson";
-  if (path.startsWith("/express")) return "Back to Express Learn";
-  if (path.startsWith("/review")) return "Back to review";
+  if (path.startsWith(routes.lessons)) return "Back to lesson";
+  if (path.startsWith(routes.express)) return "Back to Express Learn";
+  if (path.startsWith(routes.review)) return "Back to review";
   return "Back to source search";
 }
 
@@ -57,7 +57,7 @@ export function writingHref(
   if (options.returnTo && isSafeReturnPath(options.returnTo)) {
     params.set("return", options.returnTo);
   }
-  return `/writing?${params}`;
+  return `${routes.writing}?${params}`;
 }
 
 /** Reads a return destination from search params, dropping unsafe values. */

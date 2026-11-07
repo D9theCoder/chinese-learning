@@ -13,7 +13,6 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ExerciseDefinition } from "@/lib/exercises/types";
 import { scoreExercise, type ExerciseResponseMap, type ExerciseScore } from "@/lib/exercises/scoring";
 import {
-  draftAttempt,
   hasResponse,
   readSavedScore,
   savedResponses,
@@ -26,10 +25,12 @@ import {
   type RecognitionState,
   type SpeechRecognitionAdapter,
 } from "@/lib/speech/recognition";
-import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
-import { cn } from "@/lib/utils";
+import { AttemptGate, scoreTone } from "./AttemptGate";
+import { quietDraftReport, useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";
+import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { maxAnswerLength } from "@/lib/exercises/attempts";
 
 const exerciseFeedbackClass = "block mt-1.5 mb-0 mx-0 text-(length:--type-label) leading-[1.5]";
 
@@ -42,21 +43,14 @@ export function SpeakingExercise({
   revision: string;
   scored: boolean;
 }) {
-  const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed) return <p className="small muted"><T>Loading saved practice…</T></p>;
   return (
-    <>
-      {session.failed ? (
-        <Alert variant="error"><T>Saved practice could not be read. Check browser storage.</T></Alert>
-      ) : null}
-      <SpeakingForm
-        key={session.latest?.id ?? "new"}
-        definition={definition}
-        revision={revision}
-        scored={scored}
-        session={session}
-      />
-    </>
+    <AttemptGate
+      exerciseId={definition.id}
+      loading={<T>Loading saved practice…</T>}
+      failed={<T>Saved practice could not be read. Check browser storage.</T>}
+    >
+      {(session) => <SpeakingForm definition={definition} revision={revision} scored={scored} session={session} />}
+    </AttemptGate>
   );
 }
 
@@ -78,11 +72,10 @@ function SpeakingForm({
   const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
   const initialItemId = definition.items[0]?.id ?? "response";
   const [activeItemId, setActiveItemId] = useState(initialItemId);
-  const [score, setScore] = useState<ExerciseScore | null>(
-    () => readSavedScore(session.latest, revision)?.score ?? null,
-  );
-  const [message, setMessage] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saved] = useState(() => readSavedScore(session.latest, revision));
+  const [score, setScore] = useState<ExerciseScore | null>(saved?.score ?? null);
+  const staleScore = score !== null && score === saved?.score && saved.stale;
+  const [notice, setNotice] = useState<Notice>(null);
   const [recorder, setRecorder] = useState<VoiceRecorderState>({
     status: "idle",
     message: "",
@@ -99,13 +92,12 @@ function SpeakingForm({
   const recognitionRef = useRef<SpeechRecognitionAdapter | null>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const activeItemRef = useRef(initialItemId);
-  const draft = useDraftSaver(() => {
-    // A submitted attempt is immutable; only an open draft is saved.
-    if (identity.current.submitted) return;
-    void db.exerciseAttempts
-      .put(draftAttempt(definition.id, identity.current, responsesRef.current))
-      .catch(() => {});
-  });
+  const draft = useAttemptDraft(
+    definition.id,
+    session,
+    () => responsesRef.current,
+    quietDraftReport(setNotice, t),
+  );
 
   useEffect(() => {
     const voice = createVoiceRecorder(setRecorder);
@@ -140,7 +132,7 @@ function SpeakingForm({
     responsesRef.current = next;
     setResponses(next);
     setScore(null);
-    setMessage("");
+    setNotice(null);
     draft.schedule();
   }
 
@@ -148,19 +140,17 @@ function SpeakingForm({
     // Re-rating after a save records a new attempt instead of rewriting it.
     if (identity.current.submitted) startDraft();
     setRating(value);
-    setMessage("");
+    setNotice(null);
   }
 
   function compare() {
     const result = scoreExercise(definition, responsesRef.current);
     if (!result) {
-      setSaveFailed(true);
-      setMessage(t("This exercise has no supplied answer key to compare with."));
+      setNotice({ text: t("This exercise has no supplied answer key to compare with."), failed: true });
       return;
     }
-    setSaveFailed(false);
     setScore(result);
-    setMessage("");
+    setNotice(null);
   }
 
   async function saveScored() {
@@ -171,11 +161,9 @@ function SpeakingForm({
         scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} content points.`);
+      setNotice({ text: t("Attempt saved: {earned} of {max} content points.", { earned: score.earnedPoints, max: score.maxPoints }), failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your attempt could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your attempt could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -187,11 +175,9 @@ function SpeakingForm({
         selfRatedAttempt(definition.id, identity.current, responsesRef.current, rating),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(t("Saved as self-rated speaking practice. No automatic correctness score was applied."));
+      setNotice({ text: t("Saved as self-rated speaking practice. No automatic correctness score was applied."), failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your practice could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your practice could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -202,8 +188,7 @@ function SpeakingForm({
     setResponses({});
     setScore(null);
     setRating("");
-    setMessage(t("New practice attempt. Your previous attempt is unchanged."));
-    setSaveFailed(false);
+    setNotice({ text: t("New practice attempt. Your previous attempt is unchanged."), failed: false });
   }
 
   const activeValue = activeItemId ? responses[activeItemId] : undefined;
@@ -356,7 +341,7 @@ function SpeakingForm({
         <Textarea
           id={transcriptId}
           rows={3}
-          maxLength={10000}
+          maxLength={maxAnswerLength}
           value={transcript}
           placeholder={t("Type or dictate what you said")}
           aria-describedby={`${transcriptId}-help`}
@@ -374,7 +359,7 @@ function SpeakingForm({
               <T>Save attempt</T>
             </Button>
           ) : null}
-          {score || message ? (
+          {score || notice ? (
             <Button type="button" variant="ghost" onClick={retake}>
               <RotateCcw aria-hidden="true" />
               <T>Practice again</T>
@@ -385,13 +370,18 @@ function SpeakingForm({
 
       {score ? (
         <>
-          <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
+          <Alert variant={scoreTone(score.score)}>
             <p className="mt-0 mb-1 mx-0 text-(length:--type-section) font-[650] exercise-score-value">
               <T>Content match</T> {score.score} / 100
             </p>
             <p className="small">
               <T params={{ earned: score.earnedPoints, max: score.maxPoints }}>{"{earned} of {max} content points. This compares words only; it is not a pronunciation or tone score."}</T>
             </p>
+            {staleScore ? (
+              <p className="small">
+                <T>Saved from an earlier version of this exercise. Check the current text to review per-item feedback.</T>
+              </p>
+            ) : null}
           </Alert>
           {definition.items.map((item) => {
             const result = score.results.find((entry) => entry.itemId === item.id);
@@ -435,7 +425,7 @@ function SpeakingForm({
         </Button>
       </div>
 
-      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
+      {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
     </div>
   );
 }

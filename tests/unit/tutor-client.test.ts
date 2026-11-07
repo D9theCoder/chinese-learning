@@ -74,7 +74,7 @@ describe("conversation history", () => {
 });
 
 describe("model options", () => {
-  it("lists only enabled models, grouped by provider", () => {
+  it("lists the chosen models, or every listed model before any are chosen", () => {
     const provider: TutorProvider = {
       id: "p1",
       label: "OpenAI",
@@ -86,8 +86,27 @@ describe("model options", () => {
       enabled: ["gpt-5.5"],
       createdAt: "",
     };
-    expect(modelOptions([provider])).toEqual([{ key: "p1::gpt-5.5", providerId: "p1", model: "gpt-5.5", label: "GPT-5.5", providerLabel: "OpenAI" }]);
+    expect(modelOptions([provider])).toMatchObject([{ key: "p1::gpt-5.5", providerId: "p1", model: "gpt-5.5", label: "GPT-5.5", providerLabel: "OpenAI" }]);
+    expect(modelOptions([{ ...provider, enabled: [] }]).map((option) => option.model)).toEqual(["gpt-5.5", "gpt-4o"]);
     expect(modelOptions(undefined)).toEqual([]);
+  });
+
+  it("offers the reasoning levels the provider lists for a model", () => {
+    const provider: TutorProvider = {
+      id: "c",
+      label: "ChatGPT",
+      protocol: "chatgpt",
+      baseUrl: "",
+      credential: "v1.sealed",
+      fingerprint: "abcd1234",
+      models: [{ id: "gpt-5.5", efforts: ["low", "medium", "high", "xhigh"] }, { id: "gpt-5.4-mini" }],
+      enabled: [],
+      createdAt: "",
+    };
+    const [listed, unlisted] = modelOptions([provider]);
+    expect(listed.efforts).toEqual(["auto", "low", "medium", "high", "xhigh"]);
+    expect(unlisted.efforts).toContain("xhigh");
+    expect(unlisted.efforts).not.toContain("minimal");
   });
 
   it("never stores a credential field in preferences", () => {

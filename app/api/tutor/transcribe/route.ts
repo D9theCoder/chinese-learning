@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { endpoint, ProviderError } from "@/lib/tutor/providers.server";
+import { authHeaders, endpoint, failure, ProviderError } from "@/lib/tutor/providers.server";
 import { errorResponse, readJson, rejectForeign, transcribeSchema, tutorHeaders } from "@/lib/tutor/request.server";
 import { unseal } from "@/lib/tutor/vault.server";
+import { limits } from "@/lib/tutor/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
   const rejected = rejectForeign(request);
   if (rejected) return rejected;
   try {
-    const input = await readJson(request, transcribeSchema, 14_100_000);
+    const input = await readJson(request, transcribeSchema, limits.body.transcribe);
     const credential = await unseal(input.credential);
     if (credential.kind !== "api-key" || credential.protocol === "anthropic") {
       throw new ProviderError("Voice transcription needs an OpenAI-compatible provider. Choose one in the tutor, or use a browser with speech recognition.", 400);
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
       form.append("language", input.language);
       const response = await fetch(endpoint(credential, "/audio/transcriptions"), {
         method: "POST",
-        headers: { Authorization: `Bearer ${credential.apiKey}` },
+        headers: authHeaders(credential),
         body: form,
         signal: AbortSignal.timeout(60_000),
       });
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
         const body = (await response.json()) as { text?: string };
         return NextResponse.json({ text: body.text ?? "" }, { headers: tutorHeaders });
       }
-      lastError = new ProviderError(`The provider could not transcribe the recording (status ${response.status}).`);
+      lastError = await failure(response, credential);
       if (response.status !== 400 && response.status !== 404) break;
     }
     throw lastError ?? new ProviderError("The provider could not transcribe the recording.");

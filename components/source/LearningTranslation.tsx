@@ -1,9 +1,8 @@
 import type { ComponentProps, ElementType } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type LearningTranslationProps = ComponentProps<"span"> & { as?: ElementType };
 
-/** English gloss shown beneath a learning line. */
 export function LearningTranslation({ as: Tag = "span", className, ...props }: LearningTranslationProps) {
   return (
     <Tag

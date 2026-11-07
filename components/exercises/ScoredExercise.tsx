@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
   scoreExercise,
@@ -19,15 +19,16 @@ import {
   type ExerciseScore,
 } from "@/lib/exercises/scoring";
 import {
-  draftAttempt,
   hasResponse as anyResponse,
   readSavedScore,
   savedResponses,
   scoredAttempt,
 } from "@/lib/exercises/attempts";
-import { useDraftSaver, useExerciseAttempt, type ExerciseAttemptSession } from "./use-exercise-attempt";
+import { AttemptGate, scoreTone } from "./AttemptGate";
+import { quietDraftReport, useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { maxAnswerLength } from "@/lib/exercises/attempts";
 
 /** Radix rejects empty item values; the blank answer stays empty in storage. */
 const UNSELECTED_OPTION = "__unselected__";
@@ -130,7 +131,7 @@ function SingleItem({
         <Input
           id={fieldId}
           value={value}
-          maxLength={10000}
+          maxLength={maxAnswerLength}
           aria-describedby={result ? `${fieldId}-feedback` : undefined}
           autoComplete="off"
           spellCheck={false}
@@ -179,7 +180,7 @@ function BlankItem({
             <Input
               id={fieldId}
               value={values[index] ?? ""}
-              maxLength={10000}
+              maxLength={maxAnswerLength}
               aria-describedby={result && !result.correct ? `${fieldId}-feedback` : undefined}
               autoComplete="off"
               spellCheck={false}
@@ -270,21 +271,14 @@ export function ScoredExercise({
   definition: ExerciseDefinition;
   revision: string;
 }) {
-  const session = useExerciseAttempt(definition.id);
-  if (!session.loaded && !session.failed)
-    return <p className="text-(length:--type-label) text-muted-foreground"><T>Loading saved responses…</T></p>;
   return (
-    <>
-      {session.failed ? (
-        <Alert variant="error"><T>Saved responses could not be read. Check browser storage.</T></Alert>
-      ) : null}
-      <ScoredForm
-        key={session.latest?.id ?? "new"}
-        definition={definition}
-        revision={revision}
-        session={session}
-      />
-    </>
+    <AttemptGate
+      exerciseId={definition.id}
+      loading={<T>Loading saved responses…</T>}
+      failed={<T>Saved responses could not be read. Check browser storage.</T>}
+    >
+      {(session) => <ScoredForm definition={definition} revision={revision} session={session} />}
+    </AttemptGate>
   );
 }
 
@@ -304,23 +298,17 @@ function ScoredForm({
   const savedScore = useMemo(() => readSavedScore(session.latest, revision), [session.latest, revision]);
   const [score, setScore] = useState<ExerciseScore | null>(() => savedScore?.score ?? null);
   const [staleScore, setStaleScore] = useState(() => savedScore?.stale ?? false);
-  const [message, setMessage] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [notice, setNotice] = useState<Notice>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
 
-  async function persistDraft() {
-    if (identity.current.submitted) return;
-    try {
-      await db.exerciseAttempts.put(draftAttempt(definition.id, identity.current, responsesRef.current));
-      setSaveFailed(false);
-    } catch {
-      setSaveFailed(true);
-      setMessage(t("Your response could not be saved. Keep a copy and check browser storage."));
-    }
-  }
-  const draft = useDraftSaver(() => void persistDraft());
+  const draft = useAttemptDraft(
+    definition.id,
+    session,
+    () => responsesRef.current,
+    quietDraftReport(setNotice, t),
+  );
 
   function update(itemId: string, value: string | string[]) {
     if (identity.current.submitted) startDraft();
@@ -329,7 +317,7 @@ function ScoredForm({
     setResponses(next);
     setScore(null);
     setStaleScore(false);
-    setMessage("");
+    setNotice(null);
     draft.schedule();
   }
 
@@ -341,11 +329,9 @@ function ScoredForm({
         scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
       );
       markSubmitted();
-      setSaveFailed(false);
-      setMessage(`Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`);
+      setNotice({ text: `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`, failed: false });
     } catch {
-      setSaveFailed(true);
-      setMessage(t("Your attempt could not be saved. Keep a copy and check browser storage."));
+      setNotice({ text: t("Your attempt could not be saved. Keep a copy and check browser storage."), failed: true });
     }
   }
 
@@ -356,8 +342,7 @@ function ScoredForm({
     setResponses({});
     setScore(null);
     setStaleScore(false);
-    setMessage(t("New practice attempt. Your previous attempt is unchanged."));
-    setSaveFailed(false);
+    setNotice({ text: t("New practice attempt. Your previous attempt is unchanged."), failed: false });
   }
 
   const hasResponse = anyResponse(responses);
@@ -414,7 +399,7 @@ function ScoredForm({
                               aria-label={`${column.label}, row ${row.index + 1}`}
                               aria-describedby={result ? `${key}-feedback` : undefined}
                               value={typeof responses[key] === "string" ? responses[key] : ""}
-                              maxLength={10000}
+                              maxLength={maxAnswerLength}
                               autoComplete="off"
                               spellCheck={false}
                               onChange={(event) => update(key, event.target.value)}
@@ -485,14 +470,12 @@ function ScoredForm({
           onClick={() => {
             const result = scoreExercise(definition, responsesRef.current);
             if (!result) {
-              setSaveFailed(true);
-              setMessage(t("This exercise has no supplied answer key, so it cannot be checked."));
+              setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
               return;
             }
-            setSaveFailed(false);
             setScore(result);
             setStaleScore(false);
-            setMessage("");
+            setNotice(null);
           }}
         >
           <T>Check answers</T>
@@ -502,7 +485,7 @@ function ScoredForm({
             <T>Save attempt</T>
           </Button>
         ) : null}
-        {score || message ? (
+        {score || notice ? (
           <Button type="button" variant="ghost" className="h-auto min-h-11" onClick={retake}>
             <RotateCcw aria-hidden="true" />
             <T>Practice again</T>
@@ -511,7 +494,7 @@ function ScoredForm({
       </div>
 
       {score ? (
-        <Alert variant={score.score === 100 ? "success" : score.score === 0 ? "warning" : "info"}>
+        <Alert variant={scoreTone(score.score)}>
           <p className="exercise-score-value m-0 mb-1 text-(length:--type-section) font-[650]">
             <T>Score</T> {score.score} / 100
           </p>
@@ -526,7 +509,7 @@ function ScoredForm({
         </Alert>
       ) : null}
 
-      {message ? <Alert variant={saveFailed ? "error" : "success"}>{message}</Alert> : null}
+      {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
     </div>
   );
 }

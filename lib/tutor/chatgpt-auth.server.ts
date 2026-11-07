@@ -6,9 +6,8 @@ import type { ChatGptCredential } from "./vault.server";
  * the Codex CLI uses (`codex login --device-auth`). The browser only sees the
  * one-time user code; tokens are sealed before they leave the server.
  */
-export const chatgptIssuer = "https://auth.openai.com";
+const chatgptIssuer = "https://auth.openai.com";
 export const chatgptClientId = "app_EMoamEEZ73f0CkXaXp7hrann";
-export const codexBaseUrl = "https://chatgpt.com/backend-api/codex";
 export const codexClientVersion = "0.99.0";
 
 export class ChatGptAuthError extends Error {
@@ -86,7 +85,7 @@ async function tokenRequest(body: URLSearchParams, fetcher: typeof fetch): Promi
   return (await response.json()) as TokenResponse;
 }
 
-export function decodeJwtClaims(token: string): Record<string, unknown> {
+function decodeJwtClaims(token: string): Record<string, unknown> {
   const part = token.split(".")[1];
   if (!part) return {};
   try {

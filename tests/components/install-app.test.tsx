@@ -51,6 +51,21 @@ describe("browser app installation", () => {
     expect(dismissed.prompt).toHaveBeenCalledOnce();
     expect(next.prompt).toHaveBeenCalledOnce();
   });
+  it("keeps the installed state when the prompt settles after installation", async () => {
+    view();
+    let choose: (choice: { outcome: "accepted" | "dismissed" }) => void = () => {};
+    const event = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+      prompt: vi.fn().mockResolvedValue(undefined),
+      userChoice: new Promise<{ outcome: "accepted" | "dismissed" }>((resolve) => { choose = resolve; }),
+    });
+    act(() => { window.dispatchEvent(event); });
+    fireEvent.click(screen.getByRole("button", { name: "Install app" }));
+    expect(screen.getByText(/Complete the installation/)).toBeTruthy();
+    act(() => { window.dispatchEvent(new Event("appinstalled")); });
+    await act(async () => { choose({ outcome: "dismissed" }); await event.userChoice; });
+    expect(screen.getByText(/^App installed\./)).toBeTruthy();
+    expect(screen.queryByText(/Installation cancelled/)).toBeNull();
+  });
   it("explains a failed prompt and keeps manual installation available", async () => {
     view();
     offer("accepted", true);
