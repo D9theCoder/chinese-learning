@@ -1,68 +1,88 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { isBraveBrowser, startLiveDictation } from "@/lib/tutor/dictation.client";
+const capture = vi.hoisted(() => ({
+  stop: vi.fn(),
+  cancel: vi.fn(),
+}));
 
-type FakeRecognition = {
-  lang: string;
-  onerror: ((event: { error: string }) => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
+vi.mock("@/lib/speech/pcm", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/speech/pcm")>("@/lib/speech/pcm");
+  return { ...actual, startPcmCapture: vi.fn(async () => ({ level: () => 0, stop: capture.stop, cancel: capture.cancel })) };
+});
 
-function installRecognition() {
-  const instances: FakeRecognition[] = [];
-  class Fake implements FakeRecognition {
-    lang = "";
-    onerror: ((event: { error: string }) => void) | null = null;
-    start = vi.fn();
-    stop = vi.fn();
-    abort = vi.fn();
-    constructor() {
-      instances.push(this);
-    }
+import { bytesToBase64, startDictation } from "@/lib/tutor/dictation.client";
+
+const speech = (seconds: number, amplitude = 0.2) => ({ samples: new Float32Array(Math.round(seconds * 16_000)).fill(amplitude), seconds });
+
+class FakeWorker {
+  static messages: unknown[] = [];
+  static text = "你好 hello";
+  onmessage: ((event: { data: unknown }) => void) | null = null;
+  onerror: (() => void) | null = null;
+  postMessage(request: { id: number; samples?: Float32Array }) {
+    FakeWorker.messages.push(request);
+    queueMicrotask(() => {
+      this.onmessage?.({ data: { id: request.id, type: "progress", loaded: 1, total: 2 } });
+      this.onmessage?.({ data: { id: request.id, type: "text", text: FakeWorker.text } });
+    });
   }
-  vi.stubGlobal("window", { SpeechRecognition: Fake });
-  return instances;
 }
 
-const handlers = () => ({ onText: vi.fn(), onEnd: vi.fn(), onError: vi.fn() });
-
-describe("startLiveDictation errors", () => {
+describe("startDictation", () => {
+  beforeEach(() => {
+    FakeWorker.messages = [];
+    vi.stubGlobal("Worker", FakeWorker);
+  });
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.clearAllMocks();
   });
 
-  it("passes the browser's error code with the message", () => {
-    const instances = installRecognition();
-    const on = handlers();
-    startLiveDictation("zh-CN", on);
-    instances[0].onerror?.({ error: "network" });
-    expect(on.onError).toHaveBeenCalledWith("Speech recognition needs a connection in this browser.", "network");
+  it("uses the provider's transcript when it succeeds", async () => {
+    capture.stop.mockResolvedValue(speech(2));
+    const remote = vi.fn(async () => "  这是中文  ");
+    const dictation = await startDictation(remote);
+    expect(await dictation.finish(() => {})).toBe("这是中文");
+    expect(remote).toHaveBeenCalledOnce();
+    expect(FakeWorker.messages).toHaveLength(0);
   });
 
-  it("stays silent for aborted and no-speech events", () => {
-    const instances = installRecognition();
-    const on = handlers();
-    startLiveDictation("en-US", on);
-    instances[0].onerror?.({ error: "aborted" });
-    instances[0].onerror?.({ error: "no-speech" });
-    expect(on.onError).not.toHaveBeenCalled();
+  it("falls back to the on-device model when the provider fails", async () => {
+    capture.stop.mockResolvedValue(speech(2));
+    const remote = vi.fn(async () => {
+      throw new Error("404");
+    });
+    const phases: string[] = [];
+    const dictation = await startDictation(remote);
+    expect(await dictation.finish((progress) => phases.push(progress.phase))).toBe("你好 hello");
+    expect(phases).toContain("loading");
+    expect(FakeWorker.messages).toHaveLength(1);
+  });
+
+  it("uses the on-device model without a provider", async () => {
+    capture.stop.mockResolvedValue(speech(1));
+    const dictation = await startDictation();
+    expect(await dictation.finish(() => {})).toBe("你好 hello");
+  });
+
+  it("returns nothing for silence or a tap without speaking", async () => {
+    const remote = vi.fn(async () => "ghost");
+    capture.stop.mockResolvedValueOnce(speech(2, 0));
+    expect(await (await startDictation(remote)).finish(() => {})).toBe("");
+    capture.stop.mockResolvedValueOnce(speech(0.1));
+    expect(await (await startDictation(remote)).finish(() => {})).toBe("");
+    expect(remote).not.toHaveBeenCalled();
+  });
+
+  it("cancels the capture", async () => {
+    (await startDictation(async () => "")).cancel();
+    expect(capture.cancel).toHaveBeenCalledOnce();
   });
 });
 
-describe("isBraveBrowser", () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it("recognizes Brave by its navigator.brave object", () => {
-    vi.stubGlobal("navigator", { brave: {} });
-    expect(isBraveBrowser()).toBe(true);
-  });
-
-  it("does not treat Chrome as Brave", () => {
-    vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 Chrome/140" });
-    expect(isBraveBrowser()).toBe(false);
+describe("bytesToBase64", () => {
+  it("encodes large buffers without overflowing the call stack", () => {
+    const bytes = new Uint8Array(200_000).fill(65);
+    expect(atob(bytesToBase64(bytes))).toHaveLength(200_000);
   });
 });

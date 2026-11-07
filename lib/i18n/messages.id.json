@@ -657,8 +657,6 @@
   "Source word meaning:": "Arti kata sumber:",
   "Speaking…": "Berbicara…",
   "Specialized HSK topics": "Topik HSK khusus",
-  "Speech recognition could not start in this browser.": "Pengenalan suara tidak dapat dimulai di browser ini.",
-  "The browser's speech service is unreachable. Press the mic again to record and transcribe with your provider.": "Layanan suara browser tidak dapat dijangkau. Tekan mikrofon lagi untuk merekam dan mentranskripsikan lewat penyedia Anda.",
   "Speed": "Kecepatan",
   "Speed bonus +{points}": "Bonus kecepatan +{points}",
   "Speed bonus +{points} starts when you play the word": "Bonus kecepatan +{points} dimulai saat Anda memutar kata",
@@ -799,8 +797,6 @@
   "Vocabulary review": "Ulasan kosakata",
   "Voice": "Suara",
   "Voice input": "Input suara",
-  "Voice input needs speech recognition in this browser or an OpenAI-compatible provider.": "Input suara memerlukan pengenalan suara di browser ini atau penyedia yang kompatibel dengan OpenAI.",
-  "Voice language: {language}. Change": "Bahasa suara: {language}. Ubah",
   "Voice setup": "Pengaturan suara",
   "Volume": "Volume",
   "Waiting for approval. The code expires in 15 minutes.": "Menunggu persetujuan. Kode kedaluwarsa dalam 15 menit.",
@@ -933,5 +929,9 @@
   "{today} of {goal} characters today": "{today} dari {goal} karakter hari ini",
   "{words} words · {chapters} chapters": "{words} kata · {chapters} bab",
   "· Lesson {number}": "· Pelajaran {number}",
-  "×{level} combo": "Kombo ×{level}"
+  "×{level} combo": "Kombo ×{level}",
+  "No speech was heard. Try again closer to the microphone.": "Tidak ada suara terdengar. Coba lagi lebih dekat ke mikrofon.",
+  "Downloading the speech model… {percent}%": "Mengunduh model suara… {percent}%",
+  "Transcribing…": "Mentranskripsikan…",
+  "Voice input needs microphone access, which this browser does not offer here.": "Input suara memerlukan akses mikrofon, yang tidak tersedia di browser ini."
 }

@@ -7,39 +7,29 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { transcribe } from "@/lib/tutor/client";
-import {
-  canDictateLive,
-  canRecordAudio,
-  isBraveBrowser,
-  startClipRecorder,
-  startLiveDictation,
-  type ClipRecorder,
-  type LiveDictation,
-} from "@/lib/tutor/dictation.client";
+import { bytesToBase64, canDictate, startDictation, type Dictation, type DictationProgress } from "@/lib/tutor/dictation.client";
 import { acceptedImageTypes, ImageInputError, imageSrc, prepareImage } from "@/lib/tutor/images.client";
-import { writePrefs } from "@/lib/tutor/prefs";
 import { limits, type ImagePart } from "@/lib/tutor/types";
 import { useTutor } from "./TutorProvider";
 
-const languageCycle = { "zh-CN": "en-US", "en-US": "id-ID", "id-ID": "zh-CN" } as const;
-const languageShort = { "zh-CN": "中", "en-US": "EN", "id-ID": "ID" } as const;
-const languageName = { "zh-CN": "Chinese", "en-US": "English", "id-ID": "Indonesian" } as const;
+type Voice = { state: "idle" } | { state: "recording"; session: Dictation } | { state: "processing"; progress: DictationProgress };
 
-type Voice = { state: "idle" } | { state: "live"; session: LiveDictation } | { state: "recording"; recorder: ClipRecorder } | { state: "transcribing" };
+/** Joins dictated text to what is typed, with a space only where both sides are not Chinese. */
+function joinDictated(current: string, spoken: string) {
+  if (!current || !spoken) return current + spoken;
+  const cjk = /[\u3000-\u9fff\uff00-\uffef]/;
+  return /\s$/.test(current) || cjk.test(current.at(-1)!) || cjk.test(spoken[0]) ? current + spoken : `${current} ${spoken}`;
+}
 
 /** Text, image and voice input. Enter sends; Shift+Enter adds a line; an
  * active input-method composition (pinyin typing) never sends. */
 export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFiles?: (register: (files: FileList | File[]) => void) => void }) {
   const t = useT();
-  const { send, stop, status, prefs, activeCredential, open } = useTutor();
+  const { send, stop, status, activeCredential, open } = useTutor();
   const [text, setText] = useState("");
   const [images, setImages] = useState<ImagePart[]>([]);
   const [problem, setProblem] = useState("");
   const [voice, setVoice] = useState<Voice>({ state: "idle" });
-  const [interim, setInterim] = useState("");
-  // Set when the browser's speech service cannot be reached; voice then records a clip for the provider instead.
-  const [liveUnreachable, setLiveUnreachable] = useState(false);
-  const base = useRef("");
   const input = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const streaming = status === "streaming";
@@ -79,12 +69,11 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   function submit() {
     if (disabled || streaming) return;
-    if (voice.state === "live") voice.session.stop();
-    const message = (interim ? `${text}${interim}` : text).trim();
+    if (voice.state === "recording") voice.session.cancel();
+    const message = text.trim();
     if (!message && !images.length) return;
     void send(message, images);
     setText("");
-    setInterim("");
     setImages([]);
     setProblem("");
   }
@@ -106,24 +95,19 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   const provider = activeCredential();
   const canTranscribe = !!provider && (provider.protocol === "openai-chat" || provider.protocol === "openai-responses");
-  const live = typeof window !== "undefined" && canDictateLive() && !liveUnreachable && !isBraveBrowser();
-  const voiceAvailable = live || (canTranscribe && typeof window !== "undefined" && canRecordAudio());
+  const voiceAvailable = typeof window !== "undefined" && canDictate();
 
   async function toggleVoice() {
     setProblem("");
-    if (voice.state === "live") {
-      voice.session.stop();
-      return;
-    }
     if (voice.state === "recording") {
-      setVoice({ state: "transcribing" });
+      const { session } = voice;
+      setVoice({ state: "processing", progress: { phase: "transcribing" } });
       try {
-        const clip = await voice.recorder.stop();
-        const language = prefs.dictation === "zh-CN" ? "zh" : prefs.dictation === "id-ID" ? "id" : "en";
-        const result = await transcribe(provider!.credential, clip.data, clip.mediaType, language);
-        setText((current) => `${current}${current && !current.endsWith(" ") ? " " : ""}${result.text}`);
-      } catch (error) {
-        setProblem(error instanceof Error ? error.message : t("The recording could not be transcribed."));
+        const spoken = await session.finish((progress) => setVoice({ state: "processing", progress }));
+        if (spoken) setText((current) => joinDictated(current, spoken));
+        else setProblem(t("No speech was heard. Try again closer to the microphone."));
+      } catch {
+        setProblem(t("The recording could not be transcribed."));
       } finally {
         setVoice({ state: "idle" });
         input.current?.focus();
@@ -131,40 +115,11 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
       return;
     }
     if (voice.state !== "idle") return;
-    if (live) {
-      base.current = text && !text.endsWith(" ") && prefs.dictation !== "zh-CN" ? `${text} ` : text;
-      try {
-        const session = startLiveDictation(prefs.dictation, {
-          onText: (final, pending) => {
-            setText(base.current + final);
-            setInterim(pending);
-          },
-          onEnd: () => {
-            setInterim((pending) => {
-              if (pending) setText((current) => current + pending);
-              return "";
-            });
-            setVoice({ state: "idle" });
-          },
-          onError: (message, code) => {
-            if (code !== "network") {
-              setProblem(t(message));
-              return;
-            }
-            // "network" means the browser's speech service is unreachable, which can happen even with the mic allowed
-            // (for example, Chromium builds without a speech service key). Record a clip instead when the provider can transcribe it.
-            setLiveUnreachable(true);
-            setProblem(canTranscribe ? t("The browser's speech service is unreachable. Press the mic again to record and transcribe with your provider.") : t(message));
-          },
-        });
-        setVoice({ state: "live", session });
-      } catch {
-        setProblem(t("Speech recognition could not start in this browser."));
-      }
-      return;
-    }
     try {
-      setVoice({ state: "recording", recorder: await startClipRecorder() });
+      const remote = canTranscribe
+        ? async (wav: Uint8Array) => (await transcribe(provider!.credential, bytesToBase64(wav), "audio/wav")).text
+        : undefined;
+      setVoice({ state: "recording", session: await startDictation(remote) });
     } catch {
       setProblem(t("Microphone access is blocked. Allow it in the browser's site settings."));
     }
@@ -172,14 +127,17 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   useEffect(
     () => () => {
-      if (voice.state === "live") voice.session.cancel();
-      if (voice.state === "recording") voice.recorder.cancel();
+      if (voice.state === "recording") voice.session.cancel();
     },
     [voice],
   );
 
-  const listening = voice.state === "live" || voice.state === "recording";
-  const shown = interim ? `${text}${interim}` : text;
+  const voiceStatus = (progress: DictationProgress) =>
+    progress.phase === "loading"
+      ? t("Downloading the speech model… {percent}%", { percent: Math.round(progress.fraction * 100) })
+      : t("Transcribing…");
+  const listening = voice.state === "recording";
+  const shown = text;
   return (
     <div className="border-t border-border bg-surface px-3 pt-2.5 pb-3">
       {images.length ? (
@@ -212,12 +170,11 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
           className="tutor-input"
           rows={1}
           value={shown}
-          placeholder={listening ? t("Listening…") : t("Ask about Chinese, or paste homework")}
+          placeholder={listening ? t("Listening…") : voice.state === "processing" ? voiceStatus(voice.progress) : t("Ask about Chinese, or paste homework")}
           aria-label={t("Message the tutor")}
           disabled={disabled}
           onChange={(event) => {
             setText(event.target.value);
-            setInterim("");
           }}
           onKeyDown={onKeyDown}
           onPaste={onPaste}
@@ -253,21 +210,11 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
             data-active={listening || undefined}
             aria-pressed={listening}
             aria-label={listening ? t("Stop voice input") : t("Voice input")}
-            title={voiceAvailable ? undefined : t("Voice input needs speech recognition in this browser or an OpenAI-compatible provider.")}
-            disabled={disabled || !voiceAvailable || voice.state === "transcribing"}
+            title={voiceAvailable ? undefined : t("Voice input needs microphone access, which this browser does not offer here.")}
+            disabled={disabled || !voiceAvailable || voice.state === "processing"}
             onClick={() => void toggleVoice()}
           >
-            {voice.state === "transcribing" ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <Mic aria-hidden="true" />}
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="tutor-tool tutor-lang"
-            aria-label={t("Voice language: {language}. Change", { language: t(languageName[prefs.dictation]) })}
-            disabled={disabled || listening}
-            onClick={() => writePrefs({ dictation: languageCycle[prefs.dictation] })}
-          >
-            <span lang={prefs.dictation === "zh-CN" ? "zh-Hans" : undefined}>{languageShort[prefs.dictation]}</span>
+            {voice.state === "processing" ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <Mic aria-hidden="true" />}
           </Button>
           {streaming ? (
             <Button size="icon" className="tutor-send ml-auto" aria-label={t("Stop reply")} onClick={stop}>

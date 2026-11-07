@@ -1,5 +1,5 @@
 import { readSse } from "./sse";
-import { tutorClientHeader, type ChatEvent, type ChatRequest, type DictationLanguage, type KeyProtocol, type ModelInfo } from "./types";
+import { tutorClientHeader, type ChatEvent, type ChatRequest, type KeyProtocol, type ModelInfo } from "./types";
 
 /** Browser calls to the tutor API. The header marks requests from this app;
  * the server rejects requests without it. */
@@ -45,8 +45,8 @@ export function pollChatGptLogin(deviceAuthId: string, userCode: string, signal?
   );
 }
 
-export function transcribe(credential: string, audio: string, mediaType: string, language: DictationLanguage) {
-  return post<{ text: string }>("/api/tutor/transcribe", { credential, audio, mediaType, language });
+export function transcribe(credential: string, audio: string, mediaType: string) {
+  return post<{ text: string }>("/api/tutor/transcribe", { credential, audio, mediaType });
 }
 
 export async function* streamTutor(request: ChatRequest, signal: AbortSignal): AsyncGenerator<ChatEvent> {

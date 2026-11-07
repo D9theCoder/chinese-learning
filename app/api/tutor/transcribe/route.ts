@@ -7,8 +7,8 @@ import { limits } from "@/lib/tutor/types";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Voice input for browsers without speech recognition: transcribes a short
- * recording through an OpenAI-compatible provider's transcription endpoint. */
+/** Voice input: transcribes a short recording through an OpenAI-compatible provider's
+ * transcription endpoint. The language is detected by the model, never chosen. */
 export async function POST(request: Request) {
   const rejected = rejectForeign(request);
   if (rejected) return rejected;
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const input = await readJson(request, transcribeSchema, limits.body.transcribe);
     const credential = await unseal(input.credential);
     if (credential.kind !== "api-key" || credential.protocol === "anthropic") {
-      throw new ProviderError("Voice transcription needs an OpenAI-compatible provider. Choose one in the tutor, or use a browser with speech recognition.", 400);
+      throw new ProviderError("Voice transcription needs an OpenAI-compatible provider. Choose one in the tutor, or let the on-device model transcribe.", 400);
     }
     const audio = Buffer.from(input.audio, "base64");
     const type = input.mediaType.split(";")[0];
@@ -26,7 +26,6 @@ export async function POST(request: Request) {
       const form = new FormData();
       form.append("file", new Blob([audio], { type }), `speech.${extension}`);
       form.append("model", model);
-      form.append("language", input.language);
       const response = await fetch(endpoint(credential, "/audio/transcriptions"), {
         method: "POST",
         headers: authHeaders(credential),

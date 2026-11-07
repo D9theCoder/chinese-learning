@@ -1,99 +1,99 @@
-import { canCaptureAudio, startCapture } from "@/lib/speech/capture";
+import { encodeWav, canCapturePcm, isSilent, startPcmCapture, type PcmCapture } from "@/lib/speech/pcm";
+import type { WhisperReply, WhisperRequest } from "./whisper.worker";
 
-/** Voice input for the tutor composer. Browsers with speech recognition
- * transcribe live; others record a short clip for the provider to transcribe. */
-export type DictationLanguage = "zh-CN" | "en-US" | "id-ID";
+/** Voice input for the tutor composer. One pipeline for every browser: record raw audio,
+ * then transcribe it with the provider when it offers transcription, and with Whisper
+ * running on this device otherwise. The language is detected, never chosen. */
+export type DictationProgress = { phase: "loading"; fraction: number } | { phase: "transcribing" };
 
-type RecognitionAlternative = { transcript: string };
-type RecognitionResult = { isFinal: boolean; length: number; [index: number]: RecognitionAlternative };
-type RecognitionEvent = { resultIndex: number; results: { length: number; [index: number]: RecognitionResult } };
-type BrowserRecognition = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((event: RecognitionEvent) => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  stop(): void;
-  abort(): void;
-};
-type RecognitionConstructor = new () => BrowserRecognition;
+export type Transcriber = (wav: Uint8Array) => Promise<string>;
 
-function recognitionConstructor(): RecognitionConstructor | null {
-  if (typeof window === "undefined") return null;
-  const scope = window as unknown as { SpeechRecognition?: RecognitionConstructor; webkitSpeechRecognition?: RecognitionConstructor };
-  return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
+export function canDictate() {
+  return canCapturePcm();
 }
 
-export function canDictateLive() {
-  return recognitionConstructor() !== null;
-}
+export class DictationError extends Error {}
 
-/** Brave exposes `navigator.brave` and cannot reach the speech service that live recognition uses, so it always fails there. */
-export function isBraveBrowser() {
-  return typeof navigator !== "undefined" && "brave" in navigator;
-}
+let worker: Worker | null = null;
+let nextId = 0;
+const waiting = new Map<number, { resolve(reply: WhisperReply): void; progress?(fraction: number): void }>();
 
-export const canRecordAudio = canCaptureAudio;
-
-const dictationErrors: Record<string, string> = {
-  "not-allowed": "Microphone access is blocked. Allow it in the browser's site settings.",
-  "service-not-allowed": "Speech recognition is turned off in this browser.",
-  "audio-capture": "No microphone was found.",
-  network: "Speech recognition needs a connection in this browser.",
-  "language-not-supported": "This browser cannot recognize the chosen language.",
-};
-
-export type LiveDictation = { stop(): void; cancel(): void };
-
-/** Streams recognized speech: `onText(final, interim)` receives the
- * finished transcript so far and the words still being recognized. */
-export function startLiveDictation(
-  language: DictationLanguage,
-  handlers: { onText(final: string, interim: string): void; onEnd(): void; onError(message: string, code: string): void },
-): LiveDictation {
-  const Recognition = recognitionConstructor();
-  if (!Recognition) throw new Error("unsupported");
-  const recognition = new Recognition();
-  recognition.lang = language;
-  recognition.continuous = true;
-  recognition.interimResults = true;
-  let finalText = "";
-  recognition.onresult = (event) => {
-    let interim = "";
-    for (let index = event.resultIndex; index < event.results.length; index++) {
-      const result = event.results[index];
-      const transcript = result[0]?.transcript ?? "";
-      if (result.isFinal) finalText += transcript;
-      else interim += transcript;
+function whisper() {
+  if (worker) return worker;
+  worker = new Worker(new URL("./whisper.worker.ts", import.meta.url), { type: "module" });
+  worker.onmessage = (event: MessageEvent<WhisperReply>) => {
+    const reply = event.data;
+    const entry = waiting.get(reply.id);
+    if (!entry) return;
+    if (reply.type === "progress") {
+      entry.progress?.(reply.total ? reply.loaded / reply.total : 0);
+      return;
     }
-    handlers.onText(finalText, interim);
+    waiting.delete(reply.id);
+    entry.resolve(reply);
   };
-  recognition.onerror = (event) => {
-    if (event.error === "aborted" || event.error === "no-speech") return;
-    handlers.onError(dictationErrors[event.error] ?? "Speech recognition stopped unexpectedly.", event.error);
+  worker.onerror = () => {
+    for (const entry of waiting.values()) entry.resolve({ id: -1, type: "error", message: "The speech model could not start." });
+    waiting.clear();
+    worker = null;
   };
-  recognition.onend = () => handlers.onEnd();
-  recognition.start();
-  return { stop: () => recognition.stop(), cancel: () => recognition.abort() };
+  return worker;
 }
 
-export type AudioClip = { data: string; mediaType: string };
-export type ClipRecorder = { stop(): Promise<AudioClip>; cancel(): void };
+function ask(request: Omit<WhisperRequest, "id">, progress?: (fraction: number) => void) {
+  const id = nextId++;
+  return new Promise<WhisperReply>((resolve) => {
+    waiting.set(id, { resolve, progress });
+    whisper().postMessage({ ...request, id });
+  });
+}
 
-export async function startClipRecorder(maxMs = 60_000): Promise<ClipRecorder> {
-  const capture = await startCapture({}, maxMs);
+/** Starts fetching the on-device model in the background so the first dictation is quick. */
+export function warmUpLocalModel() {
+  if (typeof Worker === "undefined") return;
+  void ask({ warm: true });
+}
+
+export async function transcribeLocally(samples: Float32Array, progress: (fraction: number) => void) {
+  const reply = await ask({ samples }, progress);
+  if (reply.type === "error") throw new DictationError(reply.message);
+  return reply.type === "text" ? reply.text : "";
+}
+
+export type Dictation = {
+  level(): number;
+  /** Ends the recording and resolves with the text, or "" when nothing was said. */
+  finish(onProgress: (progress: DictationProgress) => void): Promise<string>;
+  cancel(): void;
+};
+
+/** `remote` is tried first when given; if it fails, the on-device model takes over. */
+export async function startDictation(remote?: Transcriber): Promise<Dictation> {
+  const capture: PcmCapture = await startPcmCapture();
+  // Begin downloading the model while the learner is still speaking.
+  if (!remote) warmUpLocalModel();
   return {
-    async stop() {
-      const blob = await capture.stop();
-      const buffer = new Uint8Array(await blob.arrayBuffer());
-      let binary = "";
-      for (let index = 0; index < buffer.length; index += 0x8000) {
-        binary += String.fromCharCode(...buffer.subarray(index, index + 0x8000));
-      }
-      return { data: btoa(binary), mediaType: blob.type };
-    },
+    level: capture.level,
     cancel: capture.cancel,
+    async finish(onProgress) {
+      const clip = await capture.stop();
+      if (clip.seconds < 0.4 || isSilent(clip.samples)) return "";
+      onProgress({ phase: "transcribing" });
+      if (remote) {
+        try {
+          return (await remote(encodeWav(clip.samples))).trim();
+        } catch {
+          // The provider has no transcription endpoint, or is unreachable: use the model on this device.
+        }
+      }
+      // Progress events only arrive while the model downloads, so a cached model goes straight to transcribing.
+      return transcribeLocally(clip.samples, (fraction) => onProgress(fraction < 1 ? { phase: "loading", fraction } : { phase: "transcribing" }));
+    },
   };
+}
+
+export function bytesToBase64(bytes: Uint8Array) {
+  let binary = "";
+  for (let index = 0; index < bytes.length; index += 0x8000) binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  return btoa(binary);
 }
