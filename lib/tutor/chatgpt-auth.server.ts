@@ -146,10 +146,17 @@ export function codexHeaders(credential: ChatGptCredential): Record<string, stri
 }
 
 /**
- * Used when the models endpoint is unavailable; the learner can add others.
- * A snapshot of the visible models in Codex CLI 0.167.0, in its priority order.
+ * Used when the Codex models endpoint fails for any reason other than a
+ * rejected sign-in; the learner can still add other model names by hand.
+ *
+ * This is a static snapshot, not a live list. It holds the models Codex CLI
+ * 0.167.0 lists as visible (`visibility: "list"`) in
+ * `~/.codex/models_cache.json`, in that file's `priority` order. Hidden
+ * models and ones without API support are left out. To refresh it, copy the
+ * visible slugs from a newer cache and bump `codexClientVersion` to match.
  */
 export const fallbackCodexModels = [
+  // Cache priority order: the GPT-6 family first, then GPT-5.6.
   "gpt-6.1-sol",
   "gpt-6-astra",
   "gpt-6.1-terra",
