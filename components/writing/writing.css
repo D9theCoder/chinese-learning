@@ -1,0 +1,46 @@
+/* Styles owned by components/writing. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+.sheet-writing > .writing-canvas {
+  grid-column: 1 / -1;
+  order: 1;
+  width: 100%;
+  max-width: min(360px, max(110px, calc(85dvh - 420px)));
+  margin: 0 auto;
+}
+.sheet-writing > .stroke-pips { grid-column: 1 / -1; order: 2; }
+.sheet-writing > .practice-feedback { grid-column: 1 / -1; order: 3; min-height: 1.6em; margin: 0; }
+.sheet-writing > .practice-controls { display: contents; }
+.sheet-writing:has(.practice-controls) .practice-controls > [data-slot="button"].primary-practice { grid-column: 1 / -1; }
+.writing-page:has(.page-intro a) { --writing-return-space: 44px; }
+.writing-page .practice-nav { margin-bottom: 6px; }
+.writing-page .writing-canvas {
+  max-width: min(360px, max(210px, calc(100dvh - 700px - var(--writing-return-space, 0px))));
+  margin-block: 8px;
+}
+.writing-page .practice-feedback { min-height: 2em; font-size: var(--type-label); margin-bottom: 4px; }
+.writing-page .practice-controls { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-bottom: 0; }
+.writing-page .practice-controls [data-slot="button"] { padding-inline: 8px; }
+.writing-page .practice-controls [aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+@media (min-width: 760px) {
+.writing-page .writing-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; }
+.writing-page .writing-canvas { max-width: min(360px, max(240px, calc(100dvh - 612px - var(--writing-return-space, 0px)))); }
+}
+.character-picker-search [data-slot="input-group"] {
+  flex: 1;
+  min-width: 0;
+}
+.character-picker .character-picker-lesson {
+  margin-top: 6px;
+}
+.practice-controls .primary-practice {
+  grid-column: 1/-1;
+}
+.character-picker-option > .character-flag-icon { top: auto; right: 4px; bottom: 4px; color: var(--destructive); }
+.character-picker-trigger[data-slot="button"] {
+  width: 100%;
+  height: 44px;
+  padding-block: 0;
+  justify-content: space-between;
+  font-size: var(--type-chinese-compact);
+}

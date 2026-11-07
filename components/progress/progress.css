@@ -1,0 +1,28 @@
+/* Styles owned by components/progress. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+.sheet-practice-row .writing-character-links,
+.sheet-practice-row .chips {
+  margin: 0;
+}
+@media (min-width: 760px) {
+.writing-page .writing-summary > .writing-status { order: 1; }
+.writing-page .writing-summary > .study-actions { order: 2; }
+}
+.study-actions [role="alert"] { flex-basis: 100%; }
+.writing-summary > .study-actions { flex: 0 0 44px; order: 1; }
+.writing-summary > .writing-status { order: 2; }
+.vocabulary-entry > .study-actions { flex: 0 0 44px; }
+.express-grammar-row > .study-actions { margin-inline: var(--express-menu-inset); }
+/* Chinese-character chip: overrides the shared Button geometry and type. */
+.character-chip[data-slot="button"] {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 6px 12px;
+  font-size: var(--type-chinese);
+  font-weight: 450;
+  line-height: 1.7;
+  border-radius: 7px;
+  text-decoration: none;
+  text-align: center;
+}

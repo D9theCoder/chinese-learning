@@ -1,0 +1,5 @@
+/* Styles owned by components/home. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+/* Connected study flows extend the existing flat, bilingual surfaces. */
+.recent-study { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }

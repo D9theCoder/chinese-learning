@@ -1,0 +1,28 @@
+/* Styles owned by components/express. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+/* Express uses the existing reading surfaces and bilingual type roles. */
+.express-page {
+  max-width: 900px;
+  min-width: 0;
+}
+.express-upcoming .express-menu-title {
+  color: var(--muted-foreground);
+}
+.express-controls [data-slot="select-value"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.express-loading [data-slot="skeleton"] {
+  height: 90px;
+}
+.express-loading .express-title-skeleton {
+  height: 36px;
+  width: 65%;
+}
+.express-tools .express-controls { border: 0; padding-block: 12px; }
+.express-grammar-row .express-menu-row { border-bottom: 0; }
+@media (max-width: 759px) {
+.collection-practice-options [data-slot="select-trigger"] { width: 100%; }
+}

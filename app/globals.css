@@ -1,12 +1,25 @@
 /* Feature CSS shrinks as components move to utilities. It stays unlayered
    so overrides of the shared primitives keep precedence; bare-element resets
    in base.css sit in the `components` layer so utilities beat them.
-   Entry point. Order matters: base first, then shared primitives, then
-   feature areas, which may place primitives but never restyle them. */
+   Entry point. Order matters: base first, then the feature stylesheets that
+   live beside their components (they sit before ui.css exactly where their
+   rules sat in base.css), then shared primitives and the remaining feature
+   areas, which may place primitives but never restyle them. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
+@import "../components/lessons/lessons.css";
+@import "../components/source/source.css";
+@import "../components/express/express.css";
+@import "../components/pronunciation/pronunciation.css";
+@import "../components/layout/layout.css";
+@import "../components/vocabulary/vocabulary.css";
+@import "../components/exercises/exercises.css";
+@import "../components/writing/writing.css";
+@import "../components/progress/progress.css";
+@import "../components/review/review.css";
+@import "../components/home/home.css";
 @import "./styles/ui.css";
 @import "./styles/writing.css";
 @import "./styles/reader.css";
