@@ -47,23 +47,27 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     writeLanguage(next);
     listeners.forEach((listener) => listener());
   }, []);
-  const syncedCookie = useRef<Language | null>(null);
+  // The language the server rendered this document in, read from the cookie before anything rewrites it.
+  const renderedWith = useRef<Language | null>(null);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
-    // Server-rendered source content follows the cookie; re-render it when it lags the choice.
-    // Once per language: blocked cookies must not trigger a refresh on every render.
-    if (syncedCookie.current !== language && readLanguageCookie() !== language) {
-      syncedCookie.current = language;
+    renderedWith.current ??= readLanguageCookie();
+    // Hydration first renders the server snapshot ("en"); only the stored choice may touch the cookie,
+    // or a returning Indonesian visitor would flip it to "en" and back on every load.
+    if (language !== readLanguage()) return;
+    if (renderedWith.current !== language) {
+      renderedWith.current = language;
       try {
-        writeLanguageCookie(language);
+        if (readLanguageCookie() !== language) writeLanguageCookie(language);
+        // Blocked cookies cannot change what the server renders, so they must not trigger a refresh.
         // Passive effects (the refresh listener) subscribe after this layout effect.
-        setTimeout(() => window.dispatchEvent(new Event(languageCookieSyncedEvent)), 0);
+        if (readLanguageCookie() === language) setTimeout(() => window.dispatchEvent(new Event(languageCookieSyncedEvent)), 0);
       } catch {
         // Cookies unavailable: source content stays in English.
       }
     }
     // Reveal the page once hydration matches the stored language (see languageScript).
-    if (language === readLanguage()) document.getElementById(languagePendingId)?.remove();
+    document.getElementById(languagePendingId)?.remove();
   }, [language]);
   const value = useMemo<Context>(
     () => ({
