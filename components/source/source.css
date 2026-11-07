@@ -1,0 +1,149 @@
+/* Styles owned by components/source. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+.hide-meanings .source-field[data-source-field$="_en"],
+.hide-meanings .source-field[data-source-field="en"],
+.hide-meanings .source-field[data-source-field="translation"],
+.hide-meanings .source-field[data-source-field="english"] {
+  display: none;
+}
+.vocabulary-stacked .vocab-row {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: repeat(3, auto);
+  gap: 2px 8px;
+}
+.vocabulary-stacked .vocab-row .vocab-context {
+  grid-row: 3;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.search-vocabulary-list .vocab-row .vocab-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.vocab-measure-words [lang="zh-Hans"] {
+  font-size: var(--type-body);
+  color: var(--foreground);
+}
+.source-details {
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+}
+/* The shared Button now renders the vocabulary row. The row keeps its own
+   grid, padding and type; only the primitive defaults that would change its
+   geometry or emphasis are neutralized here. */
+.vocab-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(80px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--vocabulary-border);
+  background: transparent;
+}
+.vocab-row:hover {
+  background: var(--vocabulary-hover);
+}
+.vocab-row[data-slot="button"] {
+  height: auto;
+  justify-content: normal;
+  border-radius: 0;
+  font-size: var(--type-label);
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: normal;
+}
+.vocab-row[data-slot="button"]:hover {
+  color: inherit;
+}
+.vocab-row .vocab-context {
+  grid-column: 1/3;
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+}
+.source-label {
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+  text-transform: none;
+  margin-right: 8px;
+}
+.source-table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: var(--type-label);
+}
+.sheet-head .sheet-pinyin {
+  margin: 0;
+}
+.sheet-writing [data-slot="button"] { font-size: var(--type-label); white-space: nowrap; }
+.vocabulary-sheet:has(.sheet-writing) { padding-top: 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.vocabulary-sheet:has(.sheet-writing) .sheet-head { margin-bottom: 4px; }
+.vocabulary-sheet:has(.sheet-writing) .vocab-meta { display: none; }
+.vocabulary-sheet [data-slot="button"]:not(.sheet-close):not(.character-chip):not(.express-sound) {
+  width: 100%;
+  margin-top: 18px;
+}
+.vocabulary-sheet .source-details {
+  margin-top: 18px;
+}
+.vocabulary-entry .vocab-row { flex: 1; min-width: 0; border-bottom: 0; }
+.pronunciation-columns .vocab-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.vocabulary-occurrences [data-slot="button"] {
+  display: flex;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  text-align: left;
+}
+@media (max-width: 759px) {
+.vocabulary-entry .vocab-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px; gap: 4px 8px; }
+.vocabulary-stacked .vocab-row { grid-template-columns: minmax(0, 1fr) 20px; }
+.pronunciation-columns .vocab-row {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-rows: repeat(3, auto);
+    gap: 2px 8px;
+  }
+.pronunciation-columns .vocab-row > .vocab-context { grid-column: 1; grid-row: 3; }
+}
+@media (min-width: 1040px) {
+.reader .lesson-section {
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+.reader .vocab-row {
+    grid-template-columns: minmax(100px, 0.8fr) minmax(120px, 1fr) minmax(0, 1.6fr) 22px;
+    gap: 12px;
+    padding: 10px 0;
+    min-height: 64px;
+  }
+.reader .vocab-row .vocab-context {
+    grid-column: 3;
+    grid-row: 1;
+  }
+.phonetics-content .source-fields > .source-field {
+    margin: 6px 0;
+  }
+.phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields > .source-field {
+    margin: 0;
+  }
+.phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields > .source-field-group,
+  .phonetics-content .source-field[data-source-field="prompt_en"],
+  .phonetics-content .source-field[data-source-field="track_indicator"] {
+    flex-basis: 100%;
+  }
+}

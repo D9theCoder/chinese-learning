@@ -1,0 +1,21 @@
+/* Styles owned by components/review. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+/* Recall ratings keep equal shape and emphasis; each carries only a modest
+   text and border cue for the recalled rating. Good is not a primary CTA and
+   no rating is graded as correct. */
+.rating-buttons [data-slot="button"][data-rating] {
+  font-weight: 600;
+}
+.rating-buttons [data-rating="again"] {
+  color: var(--error-text);
+}
+.rating-buttons [data-rating="hard"] {
+  color: var(--warning-text);
+}
+.rating-buttons [data-rating="good"] {
+  color: var(--primary);
+}
+.rating-buttons [data-rating="easy"] {
+  color: var(--success-text);
+}

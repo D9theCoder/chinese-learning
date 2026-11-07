@@ -1,0 +1,90 @@
+/* Styles owned by components/vocabulary. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+.search-form [data-slot="input"] {
+  min-width: 0;
+}
+/* Desktop filters sit directly in the panel; on phones they live in a dialog. */
+/* Panels only group nested filter scopes; flatten them into their parent. */
+.search-group + .search-group {
+  margin-top: 28px;
+}
+@media (max-width: 759px) {
+/* Put each filter label on the same line as its tabs, wrapping only when needed. */
+.search-scope-field [data-slot="field-legend"] {
+    display: contents;
+    font-size: var(--type-micro);
+  }
+}
+/* Phone filters use touch-sized choices; mint makes the current selection explicit. */
+.search-filters-dialog [data-slot="dialog-header"] {
+  gap: 8px;
+  padding-right: 32px;
+  text-align: left;
+}
+.search-filters-dialog [data-slot="dialog-title"],
+.search-filters-dialog [data-slot="dialog-description"] {
+  margin: 0;
+}
+.search-filters-dialog [data-slot="dialog-description"] {
+  font-size: var(--type-label);
+  line-height: 1.5;
+}
+.search-filters-dialog .search-scope {
+  gap: 20px;
+}
+.search-filters-dialog .search-scope-field {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  padding: 0;
+  gap: 8px;
+  margin: 0;
+}
+.search-filters-dialog .search-scope-field [data-slot="field-legend"] {
+  display: block;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.search-filters-dialog .search-tabs-list {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.search-filters-dialog .search-scope-language > .search-scope-dispatch > .search-scope-field > .search-tabs-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+  font-size: var(--type-label);
+}
+.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: var(--character-selected-border);
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+.search-filters-dialog [data-slot="dialog-footer"] {
+  margin-top: 0;
+}
+@media (min-width: 420px) {
+.search-filters-dialog .search-tabs-list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+  }
+}

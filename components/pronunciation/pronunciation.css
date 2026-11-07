@@ -1,0 +1,38 @@
+/* Styles owned by components/pronunciation. Imported right after base.css (see app/globals.css),
+   before the shared primitives in ui.css, so the cascade matches the former base.css order. */
+
+.express-audio-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--primary);
+}
+.express-audio-note {
+  margin: 24px 0 14px;
+}
+.express-audio-note [data-slot="button"] {
+  padding-inline: 0;
+}
+.express-sound[data-slot="button"] {
+  flex: 0 0 44px;
+  height: 44px;
+  width: 44px;
+}
+.express-sound[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.express-sound[aria-pressed="true"]:hover {
+  background: var(--primary-hover);
+}
+.reader > .express-audio-note {
+  margin: 8px 0 16px;
+}
+.sheet-head .express-sound {
+  align-self: center;
+}
+.writing-page .express-audio-note { margin: 0 0 6px; gap: 6px; font-size: var(--type-label); align-items: center; }
+.writing-page .express-audio-setup[open] { flex-basis: 100%; }
+@media (max-width: 759px) {
+.express-audio-note { margin: 12px 0 6px; }
+}
