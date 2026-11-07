@@ -25,9 +25,14 @@ learner's own language-model provider.
   `reasoning_text`, or thinking from non-Claude Anthropic-compatible hosts),
   otherwise the provider's reasoning summary (Responses summaries, Claude
   summarized thinking). The trace is labelled **Raw reasoning** or **Reasoning summary**.
-- **Input.** Voice input uses live browser speech recognition in Chinese, English
-  or Indonesian. Browsers without it record a short clip and transcribe it through
-  an OpenAI-compatible provider. Images can be attached, pasted or dropped; they
+- **Input.** Voice input is the same in every browser: the mic records raw audio and
+  the language (Chinese, English or Indonesian) is detected, not chosen. An
+  OpenAI-compatible provider transcribes it when it offers transcription; otherwise,
+  or if that fails, Whisper runs on the device (`lib/tutor/whisper.worker.ts`,
+  `onnx-community/whisper-small` on WebGPU, `whisper-base` elsewhere, downloaded from
+  Hugging Face on first use and cached). Transformers.js does not detect language
+  itself, so the worker reads Whisper's language scores restricted to those three.
+  The browser's own speech recognition is not used. Images can be attached, pasted or dropped; they
   are downscaled to 1536px JPEG in the browser, and the newest six are sent.
 - **Fallbacks.** If a model rejects a reasoning setting, the request is retried
   with a simpler one and the reply carries a notice saying so.

@@ -8,7 +8,9 @@ import type { ChatGptCredential } from "./vault.server";
  */
 const chatgptIssuer = "https://auth.openai.com";
 export const chatgptClientId = "app_EMoamEEZ73f0CkXaXp7hrann";
-export const codexClientVersion = "0.99.0";
+// The Codex backend filters its model list by this version, so keep it in step
+// with the Codex CLI release this app mirrors.
+export const codexClientVersion = "0.167.0";
 
 export class ChatGptAuthError extends Error {
   constructor(message: string, readonly status = 502) {
@@ -143,5 +145,24 @@ export function codexHeaders(credential: ChatGptCredential): Record<string, stri
   };
 }
 
-/** Used when the models endpoint is unavailable; the learner can add others. */
-export const fallbackCodexModels = ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini", "gpt-5.3-codex"];
+/**
+ * Used when the Codex models endpoint fails for any reason other than a
+ * rejected sign-in; the learner can still add other model names by hand.
+ *
+ * This is a static snapshot, not a live list. It holds the models Codex CLI
+ * 0.167.0 lists as visible (`visibility: "list"`) in
+ * `~/.codex/models_cache.json`, in that file's `priority` order. Hidden
+ * models and ones without API support are left out. To refresh it, copy the
+ * visible slugs from a newer cache and bump `codexClientVersion` to match.
+ */
+export const fallbackCodexModels = [
+  // Cache priority order: the GPT-6 family first, then GPT-5.6.
+  "gpt-6.1-sol",
+  "gpt-6-astra",
+  "gpt-6.1-terra",
+  "gpt-6-sol",
+  "gpt-6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna",
+];

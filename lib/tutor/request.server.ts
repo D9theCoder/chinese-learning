@@ -4,7 +4,7 @@ import { z } from "zod";
 import { ChatGptAuthError } from "./chatgpt-auth.server";
 import { ProviderError } from "./providers.server";
 import { VaultError } from "./vault.server";
-import { dictationLanguages, efforts, limits, protocols, tutorClientHeader } from "./types";
+import { efforts, limits, protocols, tutorClientHeader } from "./types";
 
 export const tutorHeaders = {
   "Cache-Control": "private, no-store",
@@ -117,5 +117,4 @@ export const transcribeSchema = z.object({
   credential: sealed,
   audio: base64.max(limits.audioChars),
   mediaType: z.string().regex(/^audio\/[\w.+-]+(;.*)?$/).max(100),
-  language: z.enum(dictationLanguages),
 });

@@ -65,36 +65,41 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
           <legend className="mb-1 text-(length:--type-label) font-semibold">{t("Show in the tutor")}</legend>
           {visible.map((model) => (
             <CheckboxField key={model.id} checked={shown.includes(model.id)} onCheckedChange={(value) => void toggle(model.id, value === true)}>
-              <span className="break-all">{model.label && model.label !== model.id ? `${model.label} (${model.id})` : model.id}</span>
+              <span className="break-all">{model.label ?? model.id}</span>
             </CheckboxField>
           ))}
           {!visible.length ? <p className="my-2 text-(length:--type-label) text-muted-foreground">{t("No models match.")}</p> : null}
         </fieldset>
       ) : (
-        <p className="mt-0 mb-2 text-(length:--type-label) text-muted-foreground">{t("No models were listed. Add a model name below.")}</p>
+        <p className="mt-0 mb-2 text-(length:--type-label) text-muted-foreground">
+          {provider.protocol === "chatgpt" ? t("No models were listed.") : t("No models were listed. Add a model name below.")}
+        </p>
       )}
-      <div className="mt-3 flex items-end gap-2">
-        <Field label={t("Add a model by name")} htmlFor={manualId} className="mb-0! flex-1">
-          <Input
-            id={manualId}
-            value={manual}
-            placeholder="gpt-5.5"
-            autoComplete="off"
-            spellCheck={false}
-            onChange={(event) => setManual(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                addManual();
-              }
-            }}
-          />
-        </Field>
-        <Button variant="secondary" onClick={addManual} disabled={!manual.trim()}>
-          <Plus aria-hidden="true" />
-          {t("Add")}
-        </Button>
-      </div>
+      {/* ChatGPT sign-in only offers the models its account can use, so there is no add-by-name field. */}
+      {provider.protocol === "chatgpt" ? null : (
+        <div className="mt-3 flex items-end gap-2">
+          <Field label={t("Add a model by name")} htmlFor={manualId} className="mb-0! flex-1">
+            <Input
+              id={manualId}
+              value={manual}
+              placeholder="gpt-5.5"
+              autoComplete="off"
+              spellCheck={false}
+              onChange={(event) => setManual(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  addManual();
+                }
+              }}
+            />
+          </Field>
+          <Button variant="secondary" onClick={addManual} disabled={!manual.trim()}>
+            <Plus aria-hidden="true" />
+            {t("Add")}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

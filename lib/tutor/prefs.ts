@@ -13,7 +13,6 @@ export type TutorPrefs = {
   rect?: PanelRect;
   launcher: boolean;
   shareContext: boolean;
-  dictation: "zh-CN" | "en-US" | "id-ID";
 };
 
 export const tutorPrefsKey = "chinese-learning:tutor";
@@ -22,7 +21,6 @@ export const defaultPrefs: TutorPrefs = {
   mode: "float",
   launcher: true,
   shareContext: true,
-  dictation: "zh-CN",
 };
 
 const listeners = new Set<() => void>();
@@ -44,7 +42,6 @@ export function parsePrefs(raw: string | null): TutorPrefs {
           : undefined,
       launcher: value.launcher !== false,
       shareContext: value.shareContext !== false,
-      dictation: value.dictation === "en-US" || value.dictation === "id-ID" ? value.dictation : "zh-CN",
     };
   } catch {
     return defaultPrefs;

@@ -51,9 +51,6 @@ export function effortsFor(protocol: Protocol, model?: ModelInfo): Effort[] {
   return ["auto", ...(model?.efforts?.length ? model.efforts : protocolEfforts[protocol])];
 }
 
-export const dictationLanguages = ["zh", "en", "id"] as const;
-export type DictationLanguage = (typeof dictationLanguages)[number];
-
 /** Every tutor request carries this header; cross-site pages cannot send it without a CORS preflight. */
 export const tutorClientHeader = { name: "x-tutor-client", value: "1" } as const;
 
