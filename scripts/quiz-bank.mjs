@@ -7,8 +7,8 @@ import { join, resolve } from "node:path";
 // material the learner has not met in the mounted textbook.
 
 export const bankDirectory = "lib/quiz/bank";
-export const quizKinds = ["context", "meaning_in_context", "response", "measure_word", "grammar", "odd_one_out", "spot_the_mistake", "riddle", "translate"];
-export const difficulties = [1, 2, 3];
+const quizKinds = ["context", "meaning_in_context", "response", "measure_word", "grammar", "odd_one_out", "spot_the_mistake", "riddle", "translate"];
+const difficulties = [1, 2, 3];
 const han = /\p{Script=Han}/gu;
 const toneMarked = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/iu;
 const blank = "___";

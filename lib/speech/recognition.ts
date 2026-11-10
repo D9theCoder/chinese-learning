@@ -2,7 +2,7 @@
  * On-device speech recognition adapter. It refuses cloud-only engines: no
  * audio leaves the device, and microphone access starts only on demand.
  */
-export type RecognitionStatus =
+type RecognitionStatus =
   | "idle"
   | "unsupported"
   | "checking"
@@ -54,7 +54,7 @@ type BrowserRecognition = {
 
 type Availability = "available" | "downloadable" | "downloading" | "unavailable";
 
-export type RecognitionConstructor = {
+type RecognitionConstructor = {
   new (): BrowserRecognition;
   available?: (options: {
     langs: string[];

@@ -181,11 +181,12 @@ function VocabularyRows({
     }
   }
   const selectedMeasureWords = strings(selected?.measure_words);
+  const progressError = writing.error ?? study.error;
   return (
     <>
-      {(writing.error || study.error) && (
+      {progressError && (
         <Alert variant="error">
-          {writing.error ?? study.error}
+          {t(progressError)}
           <Button
             variant="secondary"
             onClick={() => {

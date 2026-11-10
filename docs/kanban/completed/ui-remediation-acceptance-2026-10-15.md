@@ -1,11 +1,13 @@
 # UI remediation acceptance record — 2026-10-15
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 Baseline: `d1af97d`; verification was performed on the implementation in the
 working tree before the owner authorized local commits. This record supersedes the earlier acceptance pass for
 [the eleven-finding handoff](ui-remediation-handoff-2026-10-15.md). Historical
 screenshots in the parent evidence directory describe that earlier pass; current
 first-content measurements and screenshots are in
-[evidence/verification](../../evidence/ui-remediation-2026-10-15/verification/).
+evidence/verification.
 
 ## Hydration defect — resolved
 

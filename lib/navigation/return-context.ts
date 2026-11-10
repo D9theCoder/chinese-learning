@@ -8,9 +8,8 @@
  * a crafted link cannot leave the app or build an unbounded chain of returns.
  */
 
+import { isAppPathCandidate } from "@/lib/navigation/app-path";
 import { returnPrefixes, returnRoutes, routes } from "@/lib/navigation/routes";
-
-const MAX_LENGTH = 4096;
 
 function decodeSegment(segment: string): string | null {
   try {
@@ -27,13 +26,10 @@ function splitTarget(value: string): { path: string; query: string } {
 }
 
 export function isSafeReturnPath(value: string): boolean {
-  if (value.length === 0 || value.length > MAX_LENGTH) return false;
-  if (!value.startsWith("/") || value.startsWith("//")) return false;
-  if (/[\\\u0000-\u001f\u007f]/u.test(value)) return false;
+  if (!isAppPathCandidate(value)) return false;
   const { path, query } = splitTarget(value);
   const segments = path.split("/").map(decodeSegment);
   if (segments.some((segment) => segment === null || segment === ".." || /[\\/\u0000-\u001f\u007f]/u.test(segment))) return false;
-  try { decodeURIComponent(value); } catch { return false; }
   if (new URLSearchParams(query).has("return")) return false;
   if (returnRoutes.some((route) => path === route)) return true;
   return returnPrefixes.some((prefix) => path.startsWith(prefix));

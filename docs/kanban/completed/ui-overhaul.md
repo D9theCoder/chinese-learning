@@ -1,5 +1,7 @@
 # Impeccable UI Enhancement Plan
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 ## Objective
 
 Improve the existing Next.js Chinese learning web application's visual quality, animations, and interactive experience using Impeccable.
@@ -165,7 +167,7 @@ remains outside this presentation-only change.
 ### Evidence
 
 Local production captures and measurements are in
-[`docs/../../evidence/ui-overhaul-2026-10-16/`](../../evidence/ui-overhaul-2026-10-16/):
+`docs/../../evidence/ui-overhaul-2026-10-16/`:
 `responsive.json`, `source-integrity.json`, `motion.json`, `compositor.json`,
 desktop/tablet/phone screenshots, a 200%-text tablet capture, and the
 compositor contact sheet. These are application captures, not generated artwork.

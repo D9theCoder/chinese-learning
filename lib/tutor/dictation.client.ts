@@ -12,7 +12,7 @@ export function canDictate() {
   return canCapturePcm();
 }
 
-export class DictationError extends Error {}
+class DictationError extends Error {}
 
 let worker: Worker | null = null;
 let nextId = 0;
@@ -49,12 +49,12 @@ function ask(request: Omit<WhisperRequest, "id">, progress?: (fraction: number) 
 }
 
 /** Starts fetching the on-device model in the background so the first dictation is quick. */
-export function warmUpLocalModel() {
+function warmUpLocalModel() {
   if (typeof Worker === "undefined") return;
   void ask({ warm: true });
 }
 
-export async function transcribeLocally(samples: Float32Array, progress: (fraction: number) => void) {
+async function transcribeLocally(samples: Float32Array, progress: (fraction: number) => void) {
   const reply = await ask({ samples }, progress);
   if (reply.type === "error") throw new DictationError(reply.message);
   return reply.type === "text" ? reply.text : "";

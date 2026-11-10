@@ -91,6 +91,7 @@ function WritingPractice() {
         }
       : null,
   );
+  const progressError = writing.error ?? study.error;
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
@@ -320,10 +321,10 @@ function WritingPractice() {
           </div>
         ) : null}
         <PronunciationNotice />
-        {destinationError ? <Alert variant="error">{destinationError}</Alert> : null}
-        {writing.error || study.error ? (
+        {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
+        {progressError ? (
           <Alert variant="error">
-            {writing.error ?? study.error}
+            {t(progressError)}
             <Button
               variant="secondary"
               onClick={() => {

@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 
 /**
  * Study-state colours. Callers set `data-state="neutral|perfect|practiced"`;
@@ -18,4 +18,3 @@ export const studyState = cva(
   },
 );
 
-export type StudyStateProps = VariantProps<typeof studyState>;

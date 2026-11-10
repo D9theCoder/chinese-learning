@@ -8,13 +8,8 @@ const prefix = lessonBookId;
 const canonical = new RegExp(`^${prefix}-[a-z0-9-]+$`);
 const lessonNumberPattern = new RegExp(`^${prefix}-l(\\d{2})(?:-|$)`);
 
-/** Shapes accepted by the corpus record routes. */
-export const recordIdPatterns = {
-  item: new RegExp(`^${prefix}-l\\d{2}-[a-z0-9]{1,30}$`),
-  section: new RegExp(`^${prefix}-l\\d{2}-s\\d{2}$`),
-  exercise: new RegExp(`^${prefix}-l\\d{2}-(?:ex|pe)\\d{2}$`),
-  appendix: new RegExp(`^${prefix}-app-[a-z0-9-]{1,60}$`),
-};
+/** Shape accepted by the corpus record route: a lesson, section, exercise or item ID. */
+export const itemIdPattern = new RegExp(`^${prefix}-l\\d{2}-[a-z0-9]{1,30}$`);
 
 export function isCanonicalId(value: string) {
   return canonical.test(value);

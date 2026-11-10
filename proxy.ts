@@ -36,6 +36,13 @@ export function proxy(request: NextRequest) {
 }
 export const config = {
   matcher: [
-    "/api/:path*", "/", "/lessons/:path*", "/appendices/:path*", "/express/:path*",
+    "/api/:path*",
+    "/",
+    "/lessons/:path*",
+    "/appendices/:path*",
+    "/express/:path*",
+    // The quiz pages server-render textbook content, so they stay inside the
+    // same private-hosting boundary. `:path*` also matches `/quiz` itself.
+    "/quiz/:path*",
   ],
 };

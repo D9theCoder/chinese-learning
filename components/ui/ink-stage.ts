@@ -17,7 +17,7 @@ import {
 } from "three";
 
 /** Everything one frame of the ink needs; ink-carve.ts derives it from its timeline. */
-export type InkFrame = {
+type InkFrame = {
   /** 0..1 reach of the ink front. */
   flood: number;
   /** 0..1 brush-to-seal morph of each character, in reading order; 0 is the

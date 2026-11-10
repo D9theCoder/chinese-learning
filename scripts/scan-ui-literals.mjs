@@ -1,19 +1,32 @@
 /** Prints the English UI literals that components translate at render time:
  * table labels, ternary branches, `{cond && "..."}` text and strings passed to
- * set*Message/Error/Status setters. Used by extract-i18n-keys.py so the catalog
- * check does not depend on a hand-maintained list. */
+ * setters such as setMessage/setStorageError. Used by extract-i18n-keys.py so
+ * the catalog check does not depend on a hand-maintained list. */
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-const SETTER = /^set(Message|Error|Status|Notice|Feedback|Announcement)\w*$/;
+const SETTER = /^set\w*(Message|Error|Status|Notice|Feedback|Announcement)\w*$/;
 const SKIP_ATTR = /^(className|key|id|href|src|type|role|variant|size|name|htmlFor|value|lang|data-.*|aria-(live|current|labelledby|describedby|pressed|expanded|hidden)|d|viewBox|fill|stroke|style|as|tone|side|align|position|inputMode|autoComplete|accept|target|rel|mode|kind|status|state|direction|slot)$/;
+
+/** True when the module opens with a "use client" directive; the parser skips a
+ * BOM, leading comments and either quote style, which a text prefix check misses. */
+function isClientModule(file) {
+  const sf = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, false, ts.ScriptKind.TS);
+  for (const statement of sf.statements) {
+    if (!ts.isExpressionStatement(statement) || !ts.isStringLiteral(statement.expression)) return false;
+    if (statement.expression.text === "use client") return true;
+  }
+  return false;
+}
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(file, out);
+    // Client modules (hooks such as useStudyDestination) hold UI messages too.
     else if (file.endsWith(".tsx")) out.push(file);
+    else if (file.endsWith(".ts") && isClientModule(file)) out.push(file);
   }
   return out;
 }

@@ -4,7 +4,6 @@ import { errorResponse, pollSchema, readJson, rejectForeign, tutorHeaders } from
 import { fingerprint, seal } from "@/lib/tutor/vault.server";
 import { limits } from "@/lib/tutor/types";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {

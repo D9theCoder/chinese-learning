@@ -169,7 +169,7 @@ export function CharacterPracticeLinks({
     <>
       {writing.error && (
         <StudyAlert variant="error">
-          {writing.error}
+          {t(writing.error)}
           <Button variant="secondary" onClick={writing.retry}>
             <T>Retry writing status</T>
           </Button>

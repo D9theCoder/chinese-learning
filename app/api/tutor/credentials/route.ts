@@ -4,7 +4,6 @@ import { errorResponse, readJson, rejectForeign, sealSchema, tutorHeaders } from
 import { fingerprint, seal } from "@/lib/tutor/vault.server";
 import { limits } from "@/lib/tutor/types";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /** Seals an API key with the endpoint it belongs to. The response holds only

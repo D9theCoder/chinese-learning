@@ -1,22 +1,17 @@
-import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
-import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { corpusJson, corpusRoute } from "@/lib/corpus/api.server";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
-  try {
+  return corpusRoute(async () => {
     const repository = await getRepository();
     const characters = await repository.listCharacters(await requestLanguage(request));
-    return NextResponse.json(
+    return corpusJson(
       await repository.envelope(characters, {
         scope: "vocabulary",
         returned: characters.length,
       }),
-      { headers: privateHeaders },
     );
-  } catch (error) {
-    return apiError(error);
-  }
+  });
 }

@@ -1,3 +1,4 @@
+"use client";
 import { object, text, strings, type SourceObject } from "@/lib/corpus/content";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -72,7 +73,7 @@ export function SourceDetails({
     </details>
   );
 }
-export function AudioNotice({ content }: { content: SourceObject }) {
+function AudioNotice({ content }: { content: SourceObject }) {
   const audio = object(content.audio);
   if (!content.track_indicator && !audio.track_indicator) return null;
   return (

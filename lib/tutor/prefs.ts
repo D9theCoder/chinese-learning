@@ -3,7 +3,7 @@ import { efforts, type Effort } from "./types";
 /** Per-device tutor conveniences (window placement, last model, effort).
  * Nothing here is a learner record, so localStorage is enough; every access
  * tolerates blocked storage. */
-export type PanelMode = "float" | "dock";
+type PanelMode = "float" | "dock";
 export type PanelRect = { x: number; y: number; width: number; height: number };
 export type TutorPrefs = {
   providerId?: string;

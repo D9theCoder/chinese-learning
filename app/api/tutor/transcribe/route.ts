@@ -4,7 +4,6 @@ import { errorResponse, readJson, rejectForeign, transcribeSchema, tutorHeaders 
 import { unseal } from "@/lib/tutor/vault.server";
 import { limits } from "@/lib/tutor/types";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /** Voice input: transcribes a short recording through an OpenAI-compatible provider's

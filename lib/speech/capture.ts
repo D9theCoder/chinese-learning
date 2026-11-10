@@ -13,10 +13,6 @@ export type Capture = {
 
 const preferredTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
 
-export function canCaptureAudio() {
-  return typeof MediaRecorder !== "undefined" && typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
-}
-
 /** Starts recording; stops by itself after `maxMs` when given. Rejects with the browser's
  * own error (for example NotAllowedError) when the microphone cannot start. */
 export async function startCapture(deps: CaptureDeps = {}, maxMs?: number): Promise<Capture> {

@@ -121,12 +121,7 @@ recording and self-rating; there is no cloud recognition fallback.
 | Route | Purpose |
 | --- | --- |
 | `/api/health` | Local application status |
-| `/api/corpus/lessons` | Actual compact lesson catalog |
-| `/api/corpus/lessons/4` | Complete source lesson |
-| `/api/corpus/appendices/dc2-ec1-app-lp01` | Explicitly partial appendix |
-| `/api/corpus/sections/dc2-ec1-l04-s03` | Canonical section lookup |
 | `/api/corpus/items/dc2-ec1-l04-v010` | Canonical item lookup |
-| `/api/corpus/exercises/dc2-ec1-l04-ex02` | Comprehensive or nested exercise |
 | `/api/corpus/search?kind=vocabulary&language=all&q=学习&lesson=4&limit=30` | Bounded source search |
 | `/api/corpus/characters` | Complete practice-character inventory with each first source word |
 
@@ -136,8 +131,8 @@ The search page uses tabs for source type and language: Hanzi, Pinyin, English,
 or All. Pinyin searches ignore tone marks and accept `v` for `ü`, so `xuexi` and
 `lvshi` match printed `xuéxí` and `lǜshī`.
 
-Envelopes carry schema version, coverage, a source-wide SHA-256 revision, and a
-separate payload hash. Private APIs remain `private, no-store` and are not
+Envelopes carry schema version, coverage, and a source-wide SHA-256 revision.
+Private APIs remain `private, no-store` and are not
 service-worker cached. Each server repository lazily caches its parsed indexes
 and path/schema/identity-checked lessons, including in-flight loads. Search fields,
 printed-pinyin lookup forms, vocabulary grouping keys, ordering, and canonical
@@ -207,6 +202,22 @@ backup export/restore. Chromium emulation is not physical-device acceptance.
 Set `PLAYWRIGHT_WEBKIT=1` to include the optional WebKit project; install its
 browser and required host libraries first. See
 [mobile acceptance](docs/kanban/completed/mobile-acceptance.md).
+
+## Maintenance scripts
+
+- `npm run assets:icons` regenerates `public/icons/icon.svg` and the 192/512 PNG
+  icons with origin sidecars from the attributed character geometry.
+- `npm run assets:hub-glyphs` bakes the hub-tile brush and seal marks into
+  `components/ui/hub-glyphs.generated.ts`, caching the pinned OFL font sources
+  under `node_modules/.cache/hub-glyphs`.
+- `npm run quiz:context -- <lesson>` prints the chapter vocabulary, source
+  sentences, allowed earlier words and characters, and answer spellings for quiz
+  authoring.
+- `npm run quiz:merge -- <lesson> <patch.json> [--dry]` merges authored quiz
+  items into `lib/quiz/bank/l<lesson>.json`; `--dry` validates without writing.
+- `npm run perf:measure -- [output.json]` samples pages, APIs, and IndexedDB reads
+  against a running production server (`PERF_BASE_URL`, default
+  `http://127.0.0.1:3100`) and writes a JSON report.
 
 ## Private use
 

@@ -32,7 +32,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
         <PronunciationNotice />
         {marksError ? (
           <Alert variant="error">
-            {marksError}{" "}
+            {t(marksError)}{" "}
             <Button type="button" size="sm" variant="secondary" onClick={retryStudyMarks}>
               {t("Retry saved marks")}
             </Button>

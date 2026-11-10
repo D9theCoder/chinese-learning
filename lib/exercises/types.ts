@@ -16,12 +16,12 @@ const SCORING_MODES = [
   "self_rated",
   "none",
 ] as const;
-export type ExerciseScoringMode = (typeof SCORING_MODES)[number];
+type ExerciseScoringMode = (typeof SCORING_MODES)[number];
 
 export type PinyinMode = "strict" | "toneless";
-export type AnswerProvenance = "source" | "owner_authored" | "derived";
+type AnswerProvenance = "source" | "owner_authored" | "derived";
 
-export type ExerciseScoring = {
+type ExerciseScoring = {
   mode: ExerciseScoringMode;
   pinyin?: PinyinMode;
 };
@@ -43,8 +43,8 @@ export type ExerciseItem = {
   explanationEn?: string;
 };
 
-export type TableColumn = { key: string; label: string };
-export type TableRow = {
+type TableColumn = { key: string; label: string };
+type TableRow = {
   index: number;
   values: Record<string, string | null>;
   answers: Record<string, string[]>;

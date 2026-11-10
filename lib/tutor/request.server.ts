@@ -1,15 +1,30 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ChatGptAuthError } from "./chatgpt-auth.server";
+import { privateHeaders } from "@/lib/http/private-headers";
+import { ChatGptAuthError, ensureFresh } from "./chatgpt-auth.server";
 import { ProviderError } from "./providers.server";
-import { VaultError } from "./vault.server";
+import { seal, unseal, type Credential, VaultError } from "./vault.server";
 import { efforts, limits, protocols, tutorClientHeader } from "./types";
 
-export const tutorHeaders = {
-  "Cache-Control": "private, no-store",
-  "X-Content-Type-Options": "nosniff",
-};
+/** Tutor responses share the corpus route's private cache policy. */
+export const tutorHeaders = privateHeaders;
+
+/** Unseals a stored credential and refreshes an expired ChatGPT session,
+ * re-sealing it whenever the tokens changed. */
+export async function openCredential(sealedCredential: string): Promise<{
+  credential: Credential;
+  refreshed?: string;
+}> {
+  let credential = await unseal(sealedCredential);
+  let refreshed: string | undefined;
+  if (credential.kind === "chatgpt") {
+    const fresh = await ensureFresh(credential);
+    credential = fresh.credential;
+    if (fresh.refreshed) refreshed = await seal(credential);
+  }
+  return { credential, refreshed };
+}
 
 /** Accepts only same-origin requests from the app's own client code. The
  * custom header forces a CORS preflight that other origins cannot pass. */

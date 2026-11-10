@@ -249,7 +249,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 {needsVoice(mode) && voice === "missing"
                   ? t("Needs a Mandarin voice")
                   : bests[mode]
-                    ? `Best ${bests[mode]!.toLocaleString("en")}`
+                    ? t("Best {score}", { score: bests[mode]!.toLocaleString("en") })
                     : t("No runs yet")}
               </span>
             </Button>
@@ -325,7 +325,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                   className="quiz-chapter"
                   aria-pressed={setup.chapters.includes(chapter.lessonNumber)}
                   onClick={() => toggleChapter(chapter.lessonNumber)}
-                  aria-label={`Chapter ${chapter.lessonNumber}: ${chapter.titleEn ?? chapter.titleZh}`}
+                  aria-label={`${t("Chapter {number}", { number: chapter.lessonNumber })}: ${chapter.titleEn ?? chapter.titleZh}`}
                 >
                   <span className="grid gap-px min-w-0">
                     <span className={cn(quizChapterNoQuizNumberClass, "quiz-chapter-no quiz-number")}>
@@ -450,8 +450,8 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                   <span className="tabular-nums quiz-number">{result.score.toLocaleString("en")}</span>
                   <span className="small" data-outcome={result.outcome}>
                     {result.outcome === "cleared"
-                      ? `Cleared, ${result.correct}/${result.answered}`
-                      : `Out at ${result.answered}/${result.length}`}
+                      ? t("Cleared, {correct}/{answered}", { correct: result.correct, answered: result.answered })
+                      : t("Out at {answered}/{length}", { answered: result.answered, length: result.length })}
                   </span>
                 </div>
               </li>

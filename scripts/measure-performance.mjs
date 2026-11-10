@@ -55,7 +55,7 @@ try {
     );
   }
   const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1440, height: 1000 } });
-  for (const route of ["/api/corpus/lessons", "/api/corpus/search?kind=all&q=study&language=all", "/api/corpus/characters"]) {
+  for (const route of ["/api/corpus/items/dc2-ec1-l04-v003", "/api/corpus/search?kind=all&q=study&language=all", "/api/corpus/characters"]) {
     await context.request.get(`${baseURL}${route}`);
     const times = [];
     for (let i = 0; i < 7; i++) {

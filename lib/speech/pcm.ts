@@ -2,7 +2,7 @@
  * container (webm, mp4, ogg) a browser's MediaRecorder happens to produce. */
 export const transcriptionRate = 16_000;
 
-export type PcmRecording = {
+type PcmRecording = {
   /** Mono samples at `transcriptionRate`. */
   samples: Float32Array;
   seconds: number;

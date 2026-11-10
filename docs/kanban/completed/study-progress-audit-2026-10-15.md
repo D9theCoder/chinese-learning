@@ -1,5 +1,7 @@
 # Study progress, bookmarks, and search audit
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 Date: 2026-10-15. Implementation and production-browser acceptance completed
 locally; no deployment or commit performed.
 
@@ -137,7 +139,7 @@ The status-query changes remove a verified source of repeated work; device-scale
 history growth and storage eviction were not benchmarked.
 
 Raw final observations are saved in
-[production measurements](../../evidence/study-progress-platform-audit-2026-10-15.json).
+production measurements.
 Local screenshots are in `.impeccable/review/study-progress/` and the existing
 suite's `.impeccable/review/express/`. An earlier diagnostic run intentionally
 blocked service workers and displayed the corresponding installation notice;

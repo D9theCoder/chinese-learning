@@ -1,10 +1,7 @@
-import { ensureFresh } from "@/lib/tutor/chatgpt-auth.server";
 import { ProviderError, streamChat } from "@/lib/tutor/providers.server";
-import { chatSchema, errorResponse, readJson, rejectForeign, tutorHeaders } from "@/lib/tutor/request.server";
+import { chatSchema, errorResponse, openCredential, readJson, rejectForeign, tutorHeaders } from "@/lib/tutor/request.server";
 import { limits, type ChatEvent } from "@/lib/tutor/types";
-import { seal, unseal } from "@/lib/tutor/vault.server";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
@@ -12,19 +9,14 @@ export async function POST(request: Request) {
   const rejected = rejectForeign(request);
   if (rejected) return rejected;
   let input;
-  let credential;
-  let refreshed: string | undefined;
+  let opened;
   try {
     input = await readJson(request, chatSchema, limits.body.chat);
-    credential = await unseal(input.credential);
-    if (credential.kind === "chatgpt") {
-      const fresh = await ensureFresh(credential);
-      credential = fresh.credential;
-      if (fresh.refreshed) refreshed = await seal(credential);
-    }
+    opened = await openCredential(input.credential);
   } catch (error) {
     return errorResponse(error);
   }
+  const { credential, refreshed } = opened;
   const encoder = new TextEncoder();
   const upstream = new AbortController();
   request.signal.addEventListener("abort", () => upstream.abort(), { once: true });
