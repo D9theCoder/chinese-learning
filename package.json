@@ -23,7 +23,12 @@
     "i18n:check": "python3 scripts/i18n_corpus.py check",
     "express:build": "python3 scripts/build_express_catalog.py --output generated/express-catalog.json",
     "corpus:types": "node scripts/generate-corpus-types.mjs",
-    "hanzi:prepare": "node scripts/prepare-hanzi-data.mjs"
+    "hanzi:prepare": "node scripts/prepare-hanzi-data.mjs",
+    "assets:icons": "node scripts/prepare-icons.mjs",
+    "assets:hub-glyphs": "node scripts/generate-hub-glyphs.mjs",
+    "quiz:context": "node scripts/quiz-context.mjs",
+    "quiz:merge": "node scripts/merge-quiz-bank.mjs",
+    "perf:measure": "node scripts/measure-performance.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0",
@@ -50,8 +55,6 @@
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
-    "@radix-ui/react-dialog": "1.3.1",
-    "@radix-ui/react-slot": "1.5.0",
     "@serwist/next": "9.5.13",
     "ajv": "8.20.0",
     "class-variance-authority": "0.7.1",

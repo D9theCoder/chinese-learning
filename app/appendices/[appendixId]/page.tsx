@@ -35,9 +35,11 @@ export default async function AppendixPage({ params }: { params: Promise<{ appen
       <h1 lang="zh-Hans">{appendix.title.zh}</h1>
       <p>{appendix.title.en}</p>
       <Alert variant={appendix.completeness === "partial" ? "warning" : "info"}>
-        {appendix.completeness === "partial"
-          ? "Partial appendix: the supplied source ends after this page. The remaining summary is not included."
-          : "Complete appendix as recorded in the source."}
+        {appendix.completeness === "partial" ? (
+          <T>Partial appendix: the supplied source ends after this page. The remaining summary is not included.</T>
+        ) : (
+          <T>Complete appendix as recorded in the source.</T>
+        )}
       </Alert>
       <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5">
         <SourceContent value={appendix.content} context={appendix.title.zh} />

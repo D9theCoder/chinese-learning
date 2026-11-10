@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { expectRevealed } from "./support";
 import { mkdir } from "node:fs/promises";
 
 async function inspectGrid(page: Page) {
@@ -25,6 +26,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
+  await expectRevealed(page);
   const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });
   await expect(trigger).toHaveText("习");
   const navBoxes = await page.locator(".practice-nav > button, #writing-character").evaluateAll((buttons) =>
@@ -94,6 +96,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", hasTouch: false, isMobile: false });
   await desktop.goto(`${baseURL}/writing`);
+  await expectRevealed(desktop);
   const desktopTrigger = desktop.getByRole("button", { name: "Choose a source character", exact: true });
   await desktopTrigger.click();
   await expect(desktop.getByRole("searchbox", { name: "Search characters" })).toBeFocused();

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { db, type StudyDestination } from "@/lib/storage/db.client";
 import { isStudyPath } from "./study-destination";
 
-/** Reading position is navigation state; it never changes study completion. */
+/** Reading position is navigation state; it never changes study completion.
+ * Returns an English message key (or ""), which the caller translates at render time. */
 export function useStudyDestination(destination: Omit<StudyDestination, "position" | "updatedAt"> | null) {
   const [error, setError] = useState("");
   const id = destination?.id;

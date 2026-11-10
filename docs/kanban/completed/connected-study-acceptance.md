@@ -1,5 +1,7 @@
 # Connected study acceptance
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 Date: 2026-10-17. Branch: `feat/connected-study-workflow`. This covers all six
 requests in the owner-supplied task, plus the subsequent Practice toolbar
 alignment report. See [implementation contract](connected-study-plan.md).
@@ -141,7 +143,7 @@ shared button slot and falling back to 36px sizing. Restoring the slot fixes bot
 sizing and alignment. Final recorded center differences are 0px at 390/1440px
 and 0.39px at 320px.
 
-`docs/evidence/connected-study/` retains representative screenshots, the complete
+`docs/evidence/connected-study/` held representative screenshots, the complete
 14-state visual metric report, toolbar metrics, and first-material measurements.
 Additional local captures are under `.impeccable/review/connected-study/`.
 Historical test-generated evidence files were restored after the suite; new

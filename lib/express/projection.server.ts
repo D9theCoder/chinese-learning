@@ -4,6 +4,7 @@ import { compactPinyin, compactPinyinQuery } from "@/lib/corpus/pinyin";
 import { createHash } from "node:crypto";
 import { findRecord, object, records, text, normalizePinyin } from "@/lib/corpus/content";
 import { getLessonTranslations } from "@/lib/learning/translations";
+import { memoize } from "@/lib/corpus/helpers";
 import { sourceLink } from "./source-link";
 import { categoryLabels, grammarCategories, type BrowsePage, type ExpressOverview, type LearningEntry, type Locator, type Topic } from "./types";
 import type { ExpressSource } from "./catalog.server";
@@ -46,15 +47,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
   const lessons = new Map<string, ReturnType<Awaited<ReturnType<typeof source.repository>>["getLesson"]>>();
   async function lessonFor(locator: Locator) {
     const key = `${locator.bookId}:${locator.lessonId}`;
-    let pending = lessons.get(key);
-    if (!pending) {
-      pending = source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber, language)).catch((error: unknown) => {
-        lessons.delete(key);
-        throw error;
-      });
-      lessons.set(key, pending);
-    }
-    const lesson = await pending;
+    const lesson = await memoize(lessons, key, () =>
+      source.repository(locator.bookId).then((repo) => repo.getLesson(locator.lessonNumber, language)),
+    );
     if (!lesson || lesson.id !== locator.lessonId) throw new Error("Stale Express lesson locator");
     return lesson;
   }
@@ -182,7 +177,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
   }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
-      content_sha256: createHash("sha256").update(JSON.stringify(data)).digest("hex"), data, coverage };
+      data, coverage };
   }
   return { overview, words, grammar, grammarDetail, courseTopics, topicEntries, envelope };
 }

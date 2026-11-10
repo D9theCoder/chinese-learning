@@ -6,7 +6,7 @@ import { db, type ExerciseAttempt } from "@/lib/storage/db.client";
 import { draftAttempt, type AttemptIdentity } from "@/lib/exercises/attempts";
 import type { ExerciseResponseMap } from "@/lib/exercises/scoring";
 
-export type ActiveAttempt = AttemptIdentity & { submitted: boolean };
+type ActiveAttempt = AttemptIdentity & { submitted: boolean };
 export type Notice = { text: string; failed: boolean } | null;
 
 export type ExerciseAttemptSession = {

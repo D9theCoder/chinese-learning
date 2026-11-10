@@ -1,3 +1,4 @@
+"use client";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";

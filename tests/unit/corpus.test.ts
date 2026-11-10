@@ -68,13 +68,12 @@ describe("canonical corpus integration", () => {
       lesson?.sections.filter((section) => section.type === "text"),
     ).toHaveLength(3);
   });
-  it("finds nested phonetics and complete exercises through canonical IDs", async () => {
-    const phonetics = await repository.getExercise("dc2-ec1-l04-pe01");
-    expect(phonetics?.exercise.groups).toBeDefined();
-    const exercise = await repository.getExercise("dc2-ec1-l04-ex02");
-    expect(exercise?.exercise.items).toHaveLength(8);
-    expect(await repository.getExercise("dc2-ec1-l04-v003")).toBeNull();
-    expect(await repository.getSection("../manifest.json")).toBeNull();
+  it("finds sections, nested phonetics and complete exercises through canonical IDs", async () => {
+    expect((await repository.getItem("dc2-ec1-l04-s02"))?.id).toBe("dc2-ec1-l04-s02");
+    expect((await repository.getItem("dc2-ec1-l04-pe01"))?.groups).toBeDefined();
+    expect((await repository.getItem("dc2-ec1-l04-ex02"))?.items).toHaveLength(8);
+    expect((await repository.getItem("dc2-ec1-l04-v003"))?.items).toBeUndefined();
+    expect(await repository.getItem("../manifest.json")).toBeNull();
   });
   it("returns bounded, canonical search matches", async () => {
     expect(

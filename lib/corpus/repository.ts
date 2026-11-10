@@ -1,10 +1,10 @@
 import { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
 import { readFile, realpath } from "node:fs/promises";
-import { dirname, resolve, relative, isAbsolute } from "node:path";
+import { dirname } from "node:path";
 import { createHash } from "node:crypto";
 import type { CorpusManifest } from "./manifest.generated";
 import type { BookMetadata } from "./book.generated";
-import type { LessonCorpus, Section } from "./lesson.generated";
+import type { LessonCorpus } from "./lesson.generated";
 import type { AppendixRecord } from "./appendix.generated";
 import type { Language } from "@/lib/i18n";
 import { getLessonTranslations } from "@/lib/learning/translations";
@@ -28,6 +28,7 @@ import {
 } from "./pinyin";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
 import { isCanonicalId, lessonBookId, lessonNumberOf } from "./ids";
+import { memoize, resolveInsideRoot, stableJson } from "./helpers";
 
 /** A lesson entry that teaches a character, as Writing lists it. */
 export type CharacterSource = {
@@ -46,14 +47,13 @@ export type LessonSummary = Pick<
   vocabularyCount: number;
   verificationStatuses: string[];
 };
-export { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
 /** Search scopes: one index, or every index merged. */
 export type IndexEntry = Record<string, unknown> & {
   id: string;
   lesson_number: number;
   section_id: string;
 };
-export type SourceOccurrence = Pick<
+type SourceOccurrence = Pick<
   IndexEntry,
   "id" | "lesson_number" | "section_id"
 > & {
@@ -63,18 +63,6 @@ export type SourceOccurrence = Pick<
 export type VocabularySearchEntry = IndexEntry & {
   source_occurrences: SourceOccurrence[];
 };
-
-function stableJson(value: unknown): string {
-  if (value === undefined) return "undefined";
-  if (value === null || typeof value !== "object")
-    return JSON.stringify(value) ?? String(value);
-  if (Array.isArray(value))
-    return `[${value.map((item) => stableJson(item)).join(",")}]`;
-  return `{${Object.entries(value)
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    .map(([key, item]) => `${JSON.stringify(key)}:${stableJson(item)}`)
-    .join(",")}}`;
-}
 
 /** Matches the query only when it is not part of a longer letter or digit run. */
 function wholeWordPattern(query: string) {
@@ -116,19 +104,6 @@ function freezeSource<T>(value: T): T {
     Object.freeze(value);
   }
   return value;
-}
-
-/** Caches a pending load per key, evicting failures so a repaired source can load. */
-function memoize<K, V>(cache: Map<K, Promise<V>>, key: K, load: () => Promise<V>) {
-  let pending = cache.get(key);
-  if (!pending) {
-    pending = load().catch((error: unknown) => {
-      cache.delete(key);
-      throw error;
-    });
-    cache.set(key, pending);
-  }
-  return pending;
 }
 
 function collectRecordIds(value: unknown, ids: Set<string>) {
@@ -261,12 +236,7 @@ export async function createRepository(
 ) {
   const root = await realpath(rootPath);
   async function safePath(path: string) {
-    if (isAbsolute(path)) throw new Error("Corpus paths must be relative");
-    const resolved = await realpath(resolve(root, path));
-    const rel = relative(root, resolved);
-    if (rel.startsWith("..") || isAbsolute(rel))
-      throw new Error("Corpus path is outside its root");
-    return resolved;
+    return resolveInsideRoot(root, path, "Corpus path is outside its root");
   }
   async function read(path: string): Promise<unknown> {
     return JSON.parse(await readFile(await safePath(path), "utf8"));
@@ -402,34 +372,9 @@ export async function createRepository(
     const number = isCanonicalId(id) ? lessonNumberOf(id) : null;
     return number ? getLesson(number, locale) : null;
   }
-  async function getSection(id: string, locale: Language = "en"): Promise<Section | null> {
-    return (
-      (await lessonForId(id, locale))?.sections.find(
-        (section) => section.id === id,
-      ) ?? null
-    );
-  }
   async function getItem(id: string, locale: Language = "en") {
     const lesson = await lessonForId(id, locale);
     return lesson ? findRecord(lesson, id) : null;
-  }
-  async function getExercise(id: string, locale: Language = "en") {
-    const lesson = await lessonForId(id, locale);
-    if (!lesson) return null;
-    for (const section of lesson.sections) {
-      if (section.type !== "exercise" && section.type !== "phonetics") continue;
-      const exercise = records(section.content.exercises).find(
-        (item) => item.id === id,
-      );
-      if (exercise)
-        return {
-          exercise,
-          section_id: section.id,
-          lesson_id: lesson.id,
-          lesson_number: lesson.lesson_number,
-        };
-    }
-    return null;
   }
   const rawIndexes = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
   const indexCache = new Map<string, Promise<readonly IndexEntry[]>>();
@@ -667,13 +612,12 @@ export async function createRepository(
     return [...byCharacter.values()];
   }
   async function envelope<T>(data: T, coverage: Record<string, unknown>) {
-    const contentHash = createHash("sha256")
-      .update(JSON.stringify(data))
-      .digest("hex");
     return {
       schema_version: manifest.schema_version,
-      corpus_revision: sourceRevision ?? contentHash,
-      content_sha256: contentHash,
+      // Without a source revision the payload hash stands in for it.
+      corpus_revision:
+        sourceRevision ??
+        createHash("sha256").update(JSON.stringify(data)).digest("hex"),
       data,
       coverage,
     };
@@ -683,9 +627,7 @@ export async function createRepository(
     manifest,
     getLesson,
     getAppendix,
-    getSection,
     getItem,
-    getExercise,
     listLessons,
     index,
     search,

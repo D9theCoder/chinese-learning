@@ -1,5 +1,7 @@
 # Audit remediation — 2026-10-15
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 All eight actionable findings from the [technical audit](impeccable-2026-10-15.md)
 are resolved. Applied the Impeccable harden, adapt, clarify, and polish workflows
 within the incumbent design system. This record documents the implementation
@@ -40,7 +42,7 @@ schema, and review enrollment rules are unchanged.
 
 The full suite and isolated retry cover all 29 distinct browser cases. This is
 not a claim that one full-suite invocation passed 29/29: the timeout and retry
-are preserved in [validation output](../evidence/audit-remediation-2026-10-15/checks.txt).
+are preserved in validation output.
 The five new audit cases were then confirmed together on the finished build.
 
 Widths were 320, 390, 768, and 1440 CSS pixels. The text-size check sets `html`
@@ -56,13 +58,13 @@ connected, local persistence and source fidelity checks pass, and the final
 responsive checks preserve readable labels and all five destinations. No further
 visual redesign or token changes were introduced.
 
-- [Source hashes and tool versions](../evidence/audit-remediation-2026-10-15/manifest.json)
-- [48 regular-size screen checks](../evidence/audit-remediation-2026-10-15/screens.json)
-- [32 final text-size checks](../evidence/audit-remediation-2026-10-15/text-reflow.json)
-- [Phone, 200% text](../evidence/audit-remediation-2026-10-15/home-320-200.png)
-- [Desktop, 200% text](../evidence/audit-remediation-2026-10-15/home-1440-200.png)
-- [Phone source search, 200% text](../evidence/audit-remediation-2026-10-15/search-320-200.png)
-- [Writing surface](../evidence/audit-remediation-2026-10-15/writing-320.png)
+- Source hashes and tool versions
+- 48 regular-size screen checks
+- 32 final text-size checks
+- Phone, 200% text
+- Desktop, 200% text
+- Phone source search, 200% text
+- Writing surface
 
 The expanded axe scan included WCAG 2.1 A and 2.2 A tags as well as the original
 AA and best-practice rules. Its remaining `label-content-name-mismatch` results

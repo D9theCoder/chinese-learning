@@ -1,5 +1,7 @@
 # Mobile navigation acceptance — 2026-11-03
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 ## Delivered behavior
 
 - Phones retain five fixed destinations: Home, Learn, Practice, Review, Search.
@@ -47,10 +49,10 @@ or weakening assertions as part of navigation work.
 
 Final production Chromium captures, from isolated browser test contexts:
 
-- [Learn at 320px](../../evidence/mobile-navigation-2026-11-03/learn-320.png)
-- [Practice at 390px](../../evidence/mobile-navigation-2026-11-03/practice-390.png)
-- [Original desktop navigation](../../evidence/mobile-navigation-2026-11-03/desktop-navigation.png)
-- [Quiz lock without dashed outlines](../../evidence/mobile-navigation-2026-11-03/quiz-lock.png)
+- Learn at 320px
+- Practice at 390px
+- Original desktop navigation
+- Quiz lock without dashed outlines
 
 Mobile emulation and enlarged-text checks do not establish physical-device
 acceptance. No commit, push, or deployment was performed.

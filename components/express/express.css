@@ -26,3 +26,13 @@
 @media (max-width: 759px) {
 .collection-practice-options [data-slot="select-trigger"] { width: 100%; }
 }
+
+/* ---- Express hub: three doors into the material ---------------------------
+   A featured night tile (the word list) beside two light tiles. Each carries
+   its bilingual label as a large mark, the same idea as the printed exhibition
+   labels. Marks are decorative; the link name is the English title. */
+
+@media (min-width: 760px) {
+  .express-hub-menu > [data-featured] { grid-row: 1 / span 2; }
+}
+.express-hub-menu ~ [data-slot="button"] { margin-right: 18px; }

@@ -24,16 +24,17 @@ test("a stored Indonesian preference applies on first load without English text"
 });
 
 test("source content and search follow the chosen language", async ({ page, request }) => {
-  const english = await (await request.get("/api/corpus/lessons/1")).json();
-  const indonesian = await (await request.get("/api/corpus/lessons/1?lang=id")).json();
-  expect(english.data.title.en).toBe("Hello");
-  expect(indonesian.data.title.en).not.toBe("Hello");
-  expect(indonesian.data.title.zh).toBe("你好");
+  const english = await (await request.get("/api/corpus/items/dc2-ec1-l01-v001")).json();
+  const indonesian = await (await request.get("/api/corpus/items/dc2-ec1-l01-v001?lang=id")).json();
+  expect(english.data.definitions.en).toBe("you (singular)");
+  expect(indonesian.data.definitions.en).not.toBe("you (singular)");
+  expect(indonesian.data.hanzi).toBe("你");
 
   await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
   await page.goto("/lessons/1");
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  await expect(page.getByText(indonesian.data.title.en).first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("你好");
+  await expect(page.getByText("Halo", { exact: true })).toBeVisible();
   await expect(page.getByText("Hello", { exact: true })).toHaveCount(0);
 
   const grammar = await (await request.get("/api/corpus/search?kind=all&language=pinyin&q=zheme&lang=id")).json();

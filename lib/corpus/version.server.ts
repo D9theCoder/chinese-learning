@@ -1,18 +1,16 @@
 import "server-only";
 import { readFile, realpath } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { resolve, relative, isAbsolute, dirname } from "node:path";
+import { dirname } from "node:path";
 import { object, records, text } from "./content";
+import { resolveInsideRoot } from "./helpers";
 
 export async function computeCorpusRevision(rootPath: string) {
   const root = await realpath(rootPath);
   async function bytes(path: string) {
-    if (isAbsolute(path)) throw new Error("Corpus paths must be relative");
-    const resolved = await realpath(resolve(root, path));
-    const rel = relative(root, resolved);
-    if (rel.startsWith("..") || isAbsolute(rel))
-      throw new Error("Corpus revision path is outside its root");
-    return readFile(resolved);
+    return readFile(
+      await resolveInsideRoot(root, path, "Corpus revision path is outside its root"),
+    );
   }
   const manifestBytes = await bytes("manifest.json");
   const manifest = object(JSON.parse(manifestBytes.toString()));

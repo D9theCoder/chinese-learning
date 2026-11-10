@@ -12,18 +12,18 @@ export type LessonProgress = {
   completedSectionIds: string[];
   updatedAt: string;
 };
-export type ExerciseResponseEntry = {
+type ExerciseResponseEntry = {
   itemId: string;
   value: string | string[];
 };
-export type ExerciseItemResult = {
+type ExerciseItemResult = {
   itemId: string;
   correct: boolean;
   earned: number;
   max: number;
   transcript?: string;
 };
-export type ExerciseGrading = "ungraded" | "scored" | "self_rated";
+type ExerciseGrading = "ungraded" | "scored" | "self_rated";
 export type SelfRating = "not_yet" | "almost" | "confident";
 export type ExerciseAttempt = {
   id: string;

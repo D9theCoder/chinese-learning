@@ -1,5 +1,7 @@
 # Technical interface audit — 2026-10-15
 
+> **Evidence note:** the screenshots and JSON files this document cites were removed from the repository on 2026-11-10 to reduce its size. They remain in git history at commit `d291546` under `docs/evidence/`; the descriptions below are kept as written.
+
 **Remediation:** All eight actionable findings below were addressed in the
 [remediation record](impeccable-remediation-2026-10-15.md). This report and its
 14/20 score describe the original baseline; they are retained as historical
@@ -39,7 +41,7 @@ Eight actionable findings: **P0: 0 · P1: 4 · P2: 4 · P3: 0**. Priorities coun
 
 - **0 primary findings; 18 advisories.** Three `1.125rem` notes and the `1.8rem` note correspond to the documented tertiary-heading and larger-Chinese exceptions, so they are not automatically visual defects. The other 14 notes flag sizes/radius values absent from the machine-readable ramp; retain them as documentation-review candidates rather than 14 separate defects. Do not change the incumbent type sizes simply to silence the detector, or repair design-document drift as an audit side effect.
 - **Checkbox size:** the raw checkbox is 20px, but `CheckboxField` associates it with a visible label at least 44px high. The detector's raw-element dimensions do not establish a too-small overall activation target. Inline attribution/license links are also not treated as standalone button-size failures.
-- **Open Select:** axe reported hidden focusable background content, a missing main/heading, and content outside landmarks while Radix intentionally hides the background. Four Tab presses stayed on the active option; no focus escaped into hidden content. These results are retained in `confirmation.json`, but are not promoted to four product defects. This does not establish every assistive-technology interaction as correct. See [open Select capture](../evidence/audit-2026-10-15/chapter-select.png).
+- **Open Select:** axe reported hidden focusable background content, a missing main/heading, and content outside landmarks while Radix intentionally hides the background. Four Tab presses stayed on the active option; no focus escaped into hidden content. These results are retained in `confirmation.json`, but are not promoted to four product defects. This does not establish every assistive-technology interaction as correct. See open Select capture.
 - **Vocabulary label warnings:** the full-rule lesson-map scan also flagged 29 vocabulary buttons whose names contain the primary Hanzi while pinyin/meaning/status are presented as supporting row content. Their exact label-versus-description boundary needs targeted assistive-technology review; these are not counted as 29 confirmed failures. The unambiguous navigation and flag mismatches are A01.
 - **Popup focus:** immediate post-Escape reads initially observed closing content. Waiting for closure confirmed restoration to `#writing-character` and the originating `.vocab-row`; the repository tests also passed. No focus-restoration defect is asserted.
 - **Reduced motion:** CSS removes transitions/animations while text, pressed states, and progress feedback remain; writing stroke fade explicitly becomes zero. No `0.01ms` animation workaround or autoplay issue was found in the reviewed paths.
@@ -84,7 +86,7 @@ The score is a bounded engineering assessment, not a WCAG certification, Lightho
 - Baseline axe-core scans used `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`, and `best-practice` tags. These omit WCAG 2.1 A rules such as Label in Name. Four additional full-rule scans covered the character picker, vocabulary sheet, chapter Select, and lesson map, exposing that issue. Do not interpret the baseline result as a complete WCAG 2.2 AA pass.
 - Focused checks exercised keyboard navigation and Escape restoration, open popups, synthetic 200% text, and CDP `touchCancel`. Text enlargement set `html` to `font-size: 200%` and `body` to `32px`; it models text enlargement, not browser zoom or the system accessibility setting. `configuredWidth` in the evidence distinguishes the intended viewport from `innerWidth`, which expanded on some overflowing mobile pages.
 - Production service workers were enabled for retained captures. An initial run blocked them and produced an artificial installation warning; those captures were replaced and the warning is not a finding.
-- Saved evidence: [source hashes and tool versions](../evidence/audit-2026-10-15/manifest.json), [baseline measurements](../evidence/audit-2026-10-15/screens.json), [interaction checks](../evidence/audit-2026-10-15/interactions.json), [focused confirmations](../evidence/audit-2026-10-15/confirmation.json), [detector results](../evidence/audit-2026-10-15/detector.json), and [validation output](../evidence/audit-2026-10-15/checks.txt).
+- Saved evidence: source hashes and tool versions, baseline measurements, interaction checks, focused confirmations, detector results, and validation output.
 
 Physical Android/iOS, screen readers, speech recognition, real device voices, WebKit, forced colors, production hosting, and constrained-network/CPU Core Web Vitals were not validated by this audit. The baseline Review screen had no enrolled cards; populated review behavior was covered by the existing regression suite rather than the 48-screen axe matrix.
 
@@ -119,7 +121,7 @@ Physical Android/iOS, screen readers, speech recognition, real device voices, We
 - **Standard:** [WCAG 1.4.4 — Resize Text, Level AA](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) requires enlarged text without loss of content or functionality. The demonstrated failure uses synthetic text enlargement; real browser/system scaling remains an acceptance check.
 - **Recommendation:** Give enlarged labels sufficient width or a responsive wrapping/navigation arrangement without suppressing the text-size preference. Review the related Home/Settings content overflow in the same pass; keep wide source tables inside their existing local scroll regions.
 - **Suggested command:** `$impeccable adapt`.
-- **Capture:** [200% text at 320px](../evidence/audit-2026-10-15/vocabulary-text200-320.png).
+- **Capture:** 200% text at 320px.
 
 ### A04 — [P1] Document titles do not identify the current study task
 
@@ -140,7 +142,7 @@ Physical Android/iOS, screen readers, speech recognition, real device voices, We
 - **Standard:** Interrupted-gesture robustness required by this audit playbook; no separate WCAG failure is asserted for the synthetic interruption.
 - **Recommendation:** Add an explicit cancellation path that discards the unfinished user stroke, clears active input state, and handles cancellation/blur without scoring the discarded path as an attempted stroke. Preserve AbortSignal cleanup. Verify the next valid stroke after cancellation.
 - **Suggested command:** `$impeccable harden`.
-- **Capture:** [active ink after cancellation and a button-free mouse move](../evidence/audit-2026-10-15/writing-touch-ghost.png).
+- **Capture:** active ink after cancellation and a button-free mouse move.
 
 ### A06 — [P2] Different source tables share the same region name
 

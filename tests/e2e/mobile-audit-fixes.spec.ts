@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
-const evidence = "docs/evidence/audit-remediation-2026-10-15";
+const evidence = "test-results/evidence/audit-remediation";
 
 test("visible labels, study semantics and titles remain accessible", async ({ page }) => {
   await page.goto("/writing?character=习");

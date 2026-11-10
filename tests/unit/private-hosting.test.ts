@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { proxy } from "@/proxy";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
+import { config, proxy } from "@/proxy";
 
 afterEach(() => vi.unstubAllEnvs());
 
 function request(host: string) {
-  return new NextRequest(`https://${host}/api/corpus/lessons`, {
+  return new NextRequest(`https://${host}/api/corpus/items/dc2-ec1-l04-v003`, {
     headers: { host },
   });
 }
@@ -93,5 +94,29 @@ describe("private hosting boundary", () => {
     expect(proxy(request("example.com")).status).toBe(403);
     vi.stubEnv("VERCEL", "");
     expect(proxy(request("chinese.kevinpurnomo.my.id")).status).toBe(403);
+  });
+});
+
+function gated(url: string) {
+  return unstable_doesMiddlewareMatch({ config, url });
+}
+
+describe("private hosting matcher", () => {
+  it.each([
+    "/",
+    "/api/corpus/items/dc2-ec1-l04-v003",
+    "/lessons/4",
+    "/appendices/dc2-ec1-app-lp01",
+    "/express",
+    "/express/words",
+    "/quiz",
+    "/quiz/play",
+  ])("gates %s", (path) => {
+    expect(gated(path)).toBe(true);
+  });
+
+  it("leaves unrelated pages and static assets ungated", () => {
+    expect(gated("/settings")).toBe(false);
+    expect(gated("/_next/static/chunks/app.js")).toBe(false);
   });
 });

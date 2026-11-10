@@ -1,22 +1,20 @@
-import { NextResponse } from "next/server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { getRepository } from "@/lib/corpus/repository.server";
-import { apiError, privateHeaders } from "@/lib/corpus/api.server";
+import { corpusJson, corpusRoute } from "@/lib/corpus/api.server";
 import { parseSearchParams } from "@/lib/corpus/search-params";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   let params;
   try {
     params = parseSearchParams(new URL(request.url).searchParams);
   } catch (error) {
-    return NextResponse.json(
+    return corpusJson(
       { error: error instanceof Error ? error.message : "Invalid search." },
-      { status: 400 },
+      400,
     );
   }
-  try {
+  return corpusRoute(async () => {
     const repository = await getRepository();
     const results = await repository.search(
       params.kind,
@@ -27,7 +25,7 @@ export async function GET(request: Request) {
       params.wholeWord,
       await requestLanguage(request),
     );
-    return NextResponse.json(
+    return corpusJson(
       await repository.envelope(results, {
         kind: params.kind,
         returned: results.length,
@@ -35,9 +33,6 @@ export async function GET(request: Request) {
         match: params.wholeWord ? "whole" : "contains",
         limit: params.limit,
       }),
-      { headers: privateHeaders },
     );
-  } catch (error) {
-    return apiError(error);
-  }
+  });
 }

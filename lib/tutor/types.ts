@@ -59,7 +59,7 @@ export const codexBaseUrl = "https://chatgpt.com/backend-api/codex";
 
 /** One attached image, already downscaled in the browser. */
 export type ImagePart = { type: "image"; mediaType: string; data: string };
-export type TextPart = { type: "text"; text: string };
+type TextPart = { type: "text"; text: string };
 export type MessagePart = TextPart | ImagePart;
 export type WireMessage = { role: "user" | "assistant"; parts: MessagePart[] };
 

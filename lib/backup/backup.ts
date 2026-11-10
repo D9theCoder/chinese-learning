@@ -58,7 +58,7 @@ export function parseBackup(input: string): ParsedBackup {
   return backupSchema.parse(JSON.parse(input));
 }
 
-export type BackupStorePreview = {
+type BackupStorePreview = {
   incoming: number;
   unique: number;
   replaced: number;

@@ -102,7 +102,7 @@ export default function CollectionPractice({
   const feedback = (
     <>
       {save.status === "failed" || destinationError ? (
-        <StudyAlert variant="error">{save.status === "failed" ? save.text : destinationError}</StudyAlert>
+        <StudyAlert variant="error">{save.status === "failed" ? save.text : t(destinationError)}</StudyAlert>
       ) : null}
       {save.status === "saved" ? (
         <StudyAlert variant="success" role="status">

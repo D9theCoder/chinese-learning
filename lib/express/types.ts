@@ -44,6 +44,6 @@ export type LearningEntry = {
 };
 export type BrowsePage = { entries: LearningEntry[]; next_cursor: string | null; available: number };
 export type ExpressEnvelope<T> = {
-  corpus_revision: string; express_revision: string; content_sha256: string;
+  corpus_revision: string; express_revision: string;
   data: T; coverage: Record<string, unknown>;
 };

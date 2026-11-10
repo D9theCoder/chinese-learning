@@ -83,7 +83,7 @@ test("chapter jump and configured HSK shortcuts retain complete level access", a
 
 test("whole first material fits above navigation with either speech fixture", async ({ browser, baseURL }) => {
   test.setTimeout(120000);
-  const directory = "docs/evidence/ui-remediation-2026-10-15/verification";
+  const directory = "test-results/evidence/ui-remediation";
   await mkdir(directory, { recursive: true });
   const measurements = [];
   for (const width of [320, 390]) for (const available of [false, true]) {
