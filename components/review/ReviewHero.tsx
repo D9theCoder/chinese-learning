@@ -2,6 +2,7 @@
 import { FlameIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
+import type { ReactNode } from "react";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -20,6 +21,7 @@ export function ReviewHero({
   forecast,
   onStart,
   busy,
+  deck,
 }: {
   state: "loading" | "failed" | "empty" | "due" | "caught-up";
   due: number;
@@ -30,6 +32,8 @@ export function ReviewHero({
   forecast: Forecast;
   onStart: () => void;
   busy: boolean;
+  /** The Deck button: cards, adding a chapter and flagged material live in its sheet. */
+  deck?: ReactNode;
 }) {
   const { t, language } = useLanguage();
   const dateTime = new Intl.DateTimeFormat(language, { weekday: "short", hour: "numeric", minute: "2-digit" });
@@ -43,7 +47,7 @@ export function ReviewHero({
       : state === "failed"
         ? t("Your review cards could not be read on this device.")
         : state === "empty"
-          ? t("Nothing to review yet. Add a chapter’s words below and they are ready at once.")
+          ? t("Nothing to review yet. Study a lesson, or add a chapter from Deck, and cards are ready at once.")
           : state === "due"
             ? t(due === 1
               ? (minutes === 1 ? "{count} card is ready. A round of {round} takes about {minutes} minute." : "{count} card is ready. A round of {round} takes about {minutes} minutes.")
@@ -62,6 +66,7 @@ export function ReviewHero({
               {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
             </Button>
           ) : null}
+          {deck}
           {streak ? (
             <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold text-glow">
               <FlameIcon aria-hidden="true" className="size-[18px]" />

@@ -117,7 +117,10 @@ test("Review supports undo, pause, filtered browsing and confirmed removal", asy
   await page.getByRole("button", { name: "Undo last rating" }).click();
   await expect(page.getByText("0 of 3 cards rated this session")).toBeVisible();
   await page.getByRole("button", { name: "Pause this card" }).click();
-  await page.locator(".review-manager > summary").click();
+  await expect(page.getByText("Card paused. Resume it in Deck whenever you want.")).toBeVisible();
+  await page.getByRole("button", { name: "Open Deck", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Deck" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: /^Cards · 3$/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText(/3 matching cards · 1 paused/)).toBeVisible();
   await page.getByRole("combobox", { name: "Card status" }).click();
   await page.getByRole("option", { name: "Paused", exact: true }).click();

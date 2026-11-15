@@ -1,8 +1,7 @@
 "use client";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { CircleCheckIcon } from "@/components/icons";
+import { CircleCheckIcon, DeckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField } from "@/components/ui/labeled-field";
@@ -15,17 +14,16 @@ import { T } from "@/components/ui/T";
 import { DevicePronunciationProvider, PronunciationNotice } from "@/components/pronunciation/Pronunciation";
 import { ReviewHero } from "@/components/review/ReviewHero";
 import { MemoryOverview } from "@/components/review/MemoryOverview";
-import { AddWords } from "@/components/review/AddWords";
 import { pauseCard, undoLastRating } from "@/lib/review/fsrs";
 import { dueForecast, memoryStages, reviewStreak, slippingCards } from "@/lib/review/insights";
 import type { ReviewSession } from "@/lib/storage/db.client";
 import { ReviewCardPanel } from "./ReviewCardPanel";
 import { SmartQueue } from "./SmartQueue";
+import { DeckSheet, type DeckTab } from "./DeckSheet";
 import { meaningChoices } from "@/lib/review/choices";
 import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
 import { reviewNotices, useReviewSession } from "./use-review-session";
 
-const CardBrowser = dynamic(() => import("./CardBrowser"));
 const kinds = [
   { value: "all", label: "All cards" },
   { value: "recognition", label: "Recognition" },
@@ -48,8 +46,6 @@ export function ReviewPage({
     stored,
     sessionRef,
     writingMode,
-    manage,
-    setManage,
     busy,
     notice,
     scoped,
@@ -70,6 +66,8 @@ export function ReviewPage({
     hasWriting,
   } = useReviewSession({ initialKind, initialWritingMode });
   const refresh = useCallback(() => setNow(Date.now()), [setNow]);
+  const [deck, setDeck] = useState<{ open: boolean; tab: DeckTab }>({ open: false, tab: "cards" });
+  const openDeck = (tab: DeckTab) => setDeck({ open: true, tab });
   return (
     <DevicePronunciationProvider scope="review">
     <div className="max-w-215">
@@ -83,6 +81,20 @@ export function ReviewPage({
         forecast={cards ? dueForecast(scoped, now) : []}
         busy={busy}
         onStart={startRound}
+        deck={
+          cards ? (
+            <Button
+              variant="secondary"
+              className="review-deck-button"
+              aria-haspopup="dialog"
+              aria-label={t("Deck, {count} cards", { count: cards.length })}
+              onClick={() => openDeck(cards.length ? "cards" : "add")}
+            >
+              <DeckIcon aria-hidden="true" />
+              <T params={{ count: cards.length }}>{"Deck · {count}"}</T>
+            </Button>
+          ) : null
+        }
       />
       {cards ? <SmartQueue onChange={refresh} /> : null}
       {cards?.length ? (
@@ -124,6 +136,11 @@ export function ReviewPage({
       {notice ? (
         <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
           {notice.text}
+          {notice.text === t(reviewNotices.paused) ? (
+            <Button variant="link" onClick={() => openDeck("cards")}>
+              <T>Open Deck</T>
+            </Button>
+          ) : null}
         </Alert>
       ) : null}
       {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
@@ -198,16 +215,24 @@ export function ReviewPage({
             <StudyEmpty mascot>
               <h2>{cards?.length ? t("No cards of this type") : t("No review cards yet")}</h2>
               <p>
-                <T>Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail sheet in any word list.</T>
+                <T>Review fills itself as you study. You can also add a whole chapter from Deck, or a single entry from its detail sheet in any word list.</T>
               </p>
-              <Button asChild variant="secondary">
-                <Link href="/vocabulary"><T>Explore vocabulary</T></Link>
-              </Button>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button variant="secondary" onClick={() => openDeck("add")}>
+                  <T>Add a chapter</T>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link href="/vocabulary"><T>Explore vocabulary</T></Link>
+                </Button>
+              </div>
             </StudyEmpty>
           ) : summary?.paused === scoped.length ? (
             <StudyEmpty>
               <h2><T>All cards are paused</T></h2>
-              <p><T>Open Manage cards to resume any card with its existing schedule.</T></p>
+              <p><T>Resume any card from Deck; it keeps its existing schedule.</T></p>
+              <Button variant="secondary" onClick={() => openDeck("cards")}>
+                <T>Open Deck</T>
+              </Button>
             </StudyEmpty>
           ) : !summary?.due.length ? (
             <StudyEmpty>
@@ -230,17 +255,15 @@ export function ReviewPage({
       {cards ? (
         <>
           <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
-          <AddWords cards={cards} open={!cards.length} onChange={() => setNow(new Date().getTime())} />
+          <DeckSheet
+            open={deck.open}
+            tab={deck.tab}
+            cards={cards}
+            onOpenChange={(open) => setDeck((value) => ({ ...value, open }))}
+            onTabChange={(tab) => setDeck((value) => ({ ...value, tab }))}
+            onChange={refresh}
+          />
         </>
-      ) : null}
-      {cards ? (
-        <details
-          className="mt-7 border-t border-t-border pt-4 review-manager"
-          onToggle={(event) => setManage(event.currentTarget.open)}
-        >
-          <summary><T params={{ count: cards.length }}>{"Manage cards · {count} enrolled"}</T></summary>
-          {manage ? <CardBrowser cards={cards} /> : null}
-        </details>
       ) : null}
     </div>
     </DevicePronunciationProvider>
