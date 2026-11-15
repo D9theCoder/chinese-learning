@@ -167,7 +167,8 @@ describe("Quiz Say it setup & game", () => {
 
     expect(await screen.findByText("Speaking skipped")).toBeTruthy();
     expect(screen.getByRole("img", { name: /3 of 3 lanterns lit/i })).toBeTruthy();
-  });
+    // Pitch analysis is CPU-bound; its own wait above allows 5s, so the test needs headroom on slow CI runners.
+  }, 15000);
 
   it("costs a lantern on a failed spoken attempt unless Shield is raised", async () => {
     const createRecognition = makeMockRecognition("狗");
