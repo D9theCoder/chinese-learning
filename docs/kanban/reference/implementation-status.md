@@ -20,6 +20,10 @@ section supersedes the copybook entry below where they differ.
   clue (source pinyin on Choose the meaning, Easy and Medium only, after 12 s,
   or 6 s on the last lantern and in boss rounds; score unchanged). The fun fact
   setting is now the Ge-chan switch.
+- **Icons and quiz art.** Home (swept roof, arched door) and Lessons (a leaf
+  turning across the spine) are redrawn. All eight quiz mode illustrations
+  share one 120:72 window and each plays a 3.2 second hover story (reduced
+  motion and Celebrations off leave them at rest).
 - **Topic sentences in Review.** Sentences marked studied in HSK topics queue
   as `sentence:<id>:recognition` cards (sentence in front, printed pinyin and
   English behind) through the smart queue; meaning choices draw only from other
