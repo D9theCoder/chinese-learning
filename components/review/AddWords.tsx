@@ -2,7 +2,7 @@
 import { expressUrl } from "@/lib/express/routes";
 import { chapterWords, json, type Overview, type Word } from "@/lib/review/words.client";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Undo2 } from "lucide-react";
+import { PlusIcon, UndoIcon } from "@/components/icons";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import { enrollVocabularyBatch, withdrawUnrated } from "@/lib/review/fsrs";
 import { Button } from "@/components/ui/button";
@@ -16,11 +16,9 @@ import { lessonIdFor, lessonNumberOf } from "@/lib/corpus/ids";
 /** Explicit, undoable enrollment of a whole chapter's vocabulary. */
 export function AddWords({
   cards,
-  open,
   onChange,
 }: {
   cards: ReviewCard[];
-  open: boolean;
   /** Called after cards are added or taken back, so due counts use a fresh clock. */
   onChange: () => void;
 }) {
@@ -31,8 +29,6 @@ export function AddWords({
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ids: string[]; chapter: number } | null>(null);
   const [message, setMessage] = useState<{ text: string; failed?: boolean } | null>(null);
-  // Open on arrival when the deck is empty; afterwards the learner decides.
-  const [startOpen] = useState(open);
 
   useEffect(() => {
     let live = true;
@@ -107,9 +103,8 @@ export function AddWords({
   }
 
   return (
-    <details className="mt-9 border-t border-t-border pt-4 review-add" open={startOpen || undefined}>
-      <summary className="min-h-11 cursor-pointer py-2.5 font-semibold"><T>Add words from a chapter</T></summary>
-      <p className="mt-1 mb-4 max-w-[60ch] text-muted-foreground">
+    <div className="review-add">
+      <p className="mt-0 mb-4 max-w-[60ch] text-muted-foreground">
         <T>Pick a chapter to put its vocabulary into review. Words already in review keep their schedule; proper names stay out.</T>
       </p>
       {overview === null ? (
@@ -174,14 +169,14 @@ export function AddWords({
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button disabled={busy || !fresh.length} onClick={() => void add()}>
-                  <Plus aria-hidden="true" />
+                  <PlusIcon aria-hidden="true" />
                   {fresh.length
                     ? `Add ${fresh.length} ${fresh.length === 1 ? "word" : "words"} from Chapter ${chapter.lessonNumber}`
                     : `Chapter ${chapter.lessonNumber} is already in review`}
                 </Button>
                 {result ? (
                   <Button variant="ghost" disabled={busy} onClick={() => void undo()}>
-                    <Undo2 aria-hidden="true" />
+                    <UndoIcon aria-hidden="true" />
                     <T>Undo</T>
                   </Button>
                 ) : null}
@@ -195,6 +190,6 @@ export function AddWords({
           {message.text}
         </StudyAlert>
       ) : null}
-    </details>
+    </div>
   );
 }

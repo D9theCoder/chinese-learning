@@ -13,6 +13,7 @@
 @import "../components/source/source.css";
 @import "../components/express/express.css";
 @import "../components/pronunciation/pronunciation.css";
+@import "../components/icons/icons.css";
 @import "../components/layout/layout.css";
 @import "../components/vocabulary/vocabulary.css";
 @import "../components/exercises/exercises.css";
@@ -20,6 +21,7 @@
 @import "../components/progress/progress.css";
 @import "../components/review/review.css";
 @import "../components/home/home.css";
+@import "../components/settings/settings.css";
 @import "./styles/ui.css";
 @import "./styles/reader.css";
 @import "./styles/tutor.css";

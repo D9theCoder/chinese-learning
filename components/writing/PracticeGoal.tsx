@@ -1,9 +1,10 @@
 "use client";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Check, Flame, Star } from "lucide-react";
+import { CheckIcon, FlameIcon, StarIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/storage/db.client";
+import { useAppPreferences } from "@/lib/storage/preferences";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -11,6 +12,7 @@ import { T } from "@/components/ui/T";
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
   const t = useT();
+  const preferences = useAppPreferences();
   const all = useLiveQuery(async () => {
     try {
       return await db.writingAttempts.toArray();
@@ -20,7 +22,7 @@ export function PracticeGoal() {
     }
   }, []);
   if (!all) return null;
-  const summary = summarizePractice(all);
+  const summary = summarizePractice(all, new Date(), preferences?.writingGoal);
   return (
     <NightPanel
       className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"
@@ -28,7 +30,7 @@ export function PracticeGoal() {
     >
       <div className="min-w-0 flex-[1_1_220px]">
         <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
-          {summary.goalMet ? <Check aria-hidden="true" className="size-[18px] text-gold" /> : null}
+          {summary.goalMet ? <CheckIcon aria-hidden="true" className="size-[18px] text-gold" /> : null}
           {summary.goalMet ? t("Daily goal met") : `${summary.goal - summary.today} more to reach today's goal`}
         </p>
         <Progress
@@ -45,7 +47,7 @@ export function PracticeGoal() {
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-(length:--type-label) text-on-night-muted">
         <li data-active={summary.streak > 0 || undefined} className="group flex items-center gap-1.5">
-          <Flame
+          <FlameIcon
             aria-hidden="true"
             className="size-[18px] group-data-[active]:fill-cinnabar group-data-[active]:text-cinnabar"
           />
@@ -57,7 +59,7 @@ export function PracticeGoal() {
           </span>
         </li>
         <li className="flex items-center gap-1.5">
-          <Star aria-hidden="true" className="size-[18px] text-gold" />
+          <StarIcon aria-hidden="true" className="size-[18px] text-gold" />
           <span>
             <T>Level</T>{" "}
             <strong className="text-(length:--type-section) text-on-night tabular-nums">

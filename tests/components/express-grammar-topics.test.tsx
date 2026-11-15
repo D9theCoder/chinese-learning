@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { ExpressPage } from "@/components/express/ExpressPage";
 import { db } from "@/lib/storage/db.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
@@ -300,6 +300,7 @@ beforeEach(async () => {
   await db.studyMarks.clear();
   await db.collectionPractice.clear();
   await db.studyDestinations.clear();
+  await db.preferences.clear();
 });
 
 afterEach(() => {
@@ -317,9 +318,17 @@ describe("Express Learn hub, grammar index/detail, and HSK topics", () => {
     expect(screen.getByRole("link", { name: /^Grammar/ }).getAttribute("href")).toBe("/express/grammar");
     expect(screen.getByRole("link", { name: /^Specialized HSK topics/ })).toBeTruthy();
 
-    const factBtn = screen.getByRole("button", { name: /Fun fact of the day/ });
-    fireEvent.click(factBtn);
-    expect(await screen.findByText("Study tip")).toBeTruthy();
+    // The fun fact arrives as a floating note about a second after the page settles.
+    const note = await screen.findByRole("complementary", { name: "Fun fact of the day" }, { timeout: 3000 });
+    expect(note.textContent).toContain("Study tip");
+    const toggle = note.querySelector<HTMLElement>("[aria-expanded]")!;
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(note.querySelector("#fun-fact-body")).toBeTruthy();
+    fireEvent.keyDown(toggle, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: "Fun fact of the day" })).toBeNull());
+    // Dismissed for today on this device.
+    await waitFor(async () => expect((await db.preferences.get("funFactSeen"))?.value).toBeTruthy());
   });
 
   it("renders /express/grammar as a grouped pattern index with studied counts and seal", async () => {

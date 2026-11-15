@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectRevealed } from "./support";
+import { expectRevealed, setReaderLayout } from "./support";
 
 test("late fragment resolution highlights exact words and sentences and reveals optional sections", async ({ page }) => {
   const errors: string[] = [];
@@ -20,7 +20,7 @@ test("late fragment resolution highlights exact words and sentences and reveals 
   await expectRevealed(page);
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
   expect(errors.filter((error) => /hydrat|didn't match/i.test(error))).toEqual([]);
 });
@@ -36,11 +36,11 @@ test("search submissions avoid server navigation and never refetch the previous 
     if (url.pathname === "/api/corpus/search" || (url.searchParams.has("_rsc") && !prefetch)) requests.push(url.pathname + url.search);
   });
   for (const term of ["study", "hello"]) {
-    await page.locator("#search-query").fill(term);
     const response = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/corpus/search" && new URL(response.url()).searchParams.get("q") === term);
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.locator("#search-query").fill(term);
+    await page.locator("#search-query").press("Enter");
     await response;
-    await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
+    await expect(page.locator(".search-count")).toBeVisible();
   }
   expect(requests.map((url) => new URL(url, "http://test").searchParams.get("q"))).toEqual(["study", "hello"]);
   await page.goBack();

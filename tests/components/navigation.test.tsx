@@ -6,7 +6,11 @@ import { StudyHub } from "@/components/layout/StudyHub";
 import { db } from "@/lib/storage/db.client";
 
 const route = vi.hoisted(() => ({ pathname: "/" }));
-vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => route.pathname,
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 afterEach(cleanup);
 beforeEach(async () => { await db.studyDestinations.clear(); });
 

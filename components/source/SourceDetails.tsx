@@ -2,7 +2,13 @@
 import { object, text, strings, type SourceObject } from "@/lib/corpus/content";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
-export function SourceDetails({
+import { showProvenance } from "@/lib/dev/provenance";
+/** The audit trail for one record. Development only (see lib/dev/provenance). */
+export function SourceDetails(props: Parameters<typeof SourceAudit>[0]) {
+  return showProvenance ? <SourceAudit {...props} /> : null;
+}
+
+function SourceAudit({
   source,
   verification,
   extraction,

@@ -1,6 +1,6 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import { expectRevealed, isCancelledPrefetch, sourceLesson } from "./support";
+import { expectRevealed, isCancelledPrefetch, sourceLesson, openReaderView, setReaderLayout, closeReaderView, searchFor } from "./support";
 
 async function records(page: Page, store: string) {
   return page.evaluate(async (name) => {
@@ -74,105 +74,82 @@ test("select menus and search tabs preserve preferences, character context, and 
   await mkdir(".impeccable/review", { recursive: true });
   await page.goto("/settings");
   await expectRevealed(page);
-  const size = page.getByRole("combobox", { name: "Chinese text size" });
-  await expect(size).toHaveText("Regular");
-  await size.focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("listbox")).toBeVisible();
-  await page.keyboard.press("End");
-  await expect(page.getByRole("option", { name: "Larger", exact: true })).toBeFocused();
+  // Two exclusive options are a segmented control, operable by keyboard.
+  const size = page.getByRole("group", { name: "Chinese text size" });
+  const larger = size.getByRole("button", { name: "Larger", exact: true });
+  await expect(size.getByRole("button", { name: "Regular", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await larger.focus();
   await page.keyboard.press("Enter");
-  await expect(size).toHaveText("Larger");
-  await expect(size).toBeFocused();
+  await expect(larger).toHaveAttribute("aria-pressed", "true");
+  await expect(larger).toBeFocused();
   await expect.poll(async () => (await records(page, "preferences"))
     .find((preference) => preference.id === "fontSize")?.value).toBe("large");
   await page.reload();
   await expectRevealed(page);
-  await expect(size).toHaveText("Larger");
+  await expect(larger).toHaveAttribute("aria-pressed", "true");
 
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  // Phone layouts move these scope tabs into the Filters dialog; this flow checks the inline desktop tabs.
+  // From 760px the header field is the search field and results follow typing.
   const phoneViewport = page.viewportSize()!;
   await page.setViewportSize({ width: 1280, height: 900 });
-  const kind = page.getByRole("tablist", { name: "Search in" });
-  const language = page.getByRole("tablist", { name: "Search language" });
-  await language.getByRole("tab", { name: "Pinyin", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
-  const pinyinResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=pinyin&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await pinyinResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
-  await language.getByRole("tab", { name: "Hanzi", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("学习");
-  const hanziResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=hanzi&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await hanziResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
+  const field = page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
+  const searched = (language: string, term: string) =>
+    page.waitForResponse((value) => {
+      const url = new URL(value.url());
+      return url.pathname === "/api/corpus/search" && url.searchParams.get("kind") === "all" &&
+        url.searchParams.get("language") === language && url.searchParams.get("q") === term;
+    });
+  const word = page.getByRole("button", { name: /^学习, .*open details$/ });
+  // The language is detected from the term: plain letters search pinyin and English.
+  let response = searched("all", "xuexi");
+  await field.fill("xuexi");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("hanzi", "学习");
+  await field.fill("学习");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("pinyin", "xuéxí");
+  await field.fill("xuéxí");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("all", "study");
+  await field.fill("study");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
 
-  await language.getByRole("tab", { name: "English", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("study");
-  const englishResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=english&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await englishResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
+  // The manual override lives in the filter popover.
+  await page.getByRole("button", { name: "Search filters", exact: true }).click();
+  const filters = page.getByRole("dialog", { name: "Search filters" });
+  response = searched("english", "study");
+  await filters.getByRole("tab", { name: "English", exact: true }).click();
+  expect((await response).ok()).toBe(true);
+  await filters.getByRole("tab", { name: "Auto", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(filters).toBeHidden();
 
+  // Result tabs carry counts; grammar results are cards without field labels.
+  const tabs = page.getByRole("tablist", { name: "Search in" });
+  response = searched("all", "S+V+O");
+  await field.fill("S+V+O");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^Grammar \d+$/ }).click();
+  await expect(page.locator('.search-result[data-result="grammar"]').first()).toBeVisible();
+  await expect(page.getByText("Lesson number", { exact: false })).toHaveCount(0);
+  await expect(page.getByText(/^\d+ results?$/)).toBeVisible();
 
-  await kind.getByRole("tab", { name: "Grammar", exact: true }).click();
-  await language.getByRole("tab", { name: "All", exact: true }).click();
-  const grammarResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=grammar&language=all&",
-    ),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("S+V+O");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await grammarResponse).ok()).toBe(true);
-  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
+  response = searched("all", "Class begins");
+  await field.fill("Class begins");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^Sentences \d+$/ }).click();
+  await expect(page.locator('.search-result[data-result="sentence"]').first()).toBeVisible();
 
-  await kind.getByRole("tab", { name: "Sentences", exact: true }).click();
-  await expect(page.getByText("Up to 30 matching source records.")).toHaveCount(0);
-
-  await language.getByRole("tab", { name: "English", exact: true }).click();
-  const sentenceResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=sentences&language=english&",
-    ),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("Class begins");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await sentenceResponse).ok()).toBe(true);
-  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
-  await kind.getByRole("tab", { name: "Sentences", exact: true }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(kind.getByRole("tab", { name: "All", exact: true })).toBeFocused();
-
-  // The All scope searches every index and groups the merged results.
-  await language.getByRole("tab", { name: "All", exact: true }).click();
-  const allResponse = page.waitForResponse((value) =>
-    value.url().includes("/api/corpus/search?kind=all&language=all&"),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("你");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await allResponse).ok()).toBe(true);
+  // All groups every kind of result.
+  response = searched("hanzi", "你");
+  await field.fill("你");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^All \d+$/ }).click();
   for (const group of ["Vocabulary", "Grammar", "Sentences"])
     await expect(
       page.locator(".search-group-title").filter({ hasText: group }),
@@ -198,7 +175,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.goto("/lessons/4");
   await expectRevealed(page);
   await expect(page.locator(".reader")).toHaveClass(/font-large/);
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const source = await sourceLesson(4);
   await page.getByRole("button", { name: "Open section map" }).click();
   const map = page.getByRole("dialog", { name: "Lesson sections" });
@@ -219,8 +196,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await desktop.goto(`${baseURL}/settings`);
   await expectRevealed(desktop);
-  await desktop.getByRole("combobox", { name: "Chinese text size" }).click();
-  await expect(desktop.getByRole("listbox")).toBeVisible();
+  await expect(desktop.getByRole("group", { name: "Chinese text size" })).toBeVisible();
   await desktop.screenshot({ path: ".impeccable/review/desktop-select-settings.png", animations: "disabled" });
   await desktop.close();
   expect(errors).toEqual([]);
@@ -233,7 +209,7 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/lessons/4");
   await expectRevealed(page);
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const source = await sourceLesson(4);
   await expect(page.locator(".lesson-section")).toHaveCount(
     source.sections.length,
@@ -243,18 +219,21 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
       .locator(".lesson-section")
       .evaluateAll((nodes) => nodes.map((node) => node.id)),
   ).toEqual(source.sections.map((section: { id: string }) => section.id));
-  await page.getByRole("button", { name: "Paged", exact: true }).click();
-  const pinyin = page.getByRole("switch", { name: "Pinyin", exact: true });
+  await setReaderLayout(page, "Paged");
+  let view = await openReaderView(page);
+  const pinyin = view.getByRole("switch", { name: "Pinyin", exact: true });
   await expect(pinyin).toBeChecked();
-  await page.getByText("Pinyin", { exact: true }).click();
+  await view.getByText("Pinyin", { exact: true }).click();
   await expect(pinyin).not.toBeChecked();
   await page.reload();
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  view = await openReaderView(page);
+  await expect(view.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(pinyin).not.toBeChecked();
   await pinyin.click();
   await expect(pinyin).toBeChecked();
   await expect(page.locator(".reader")).not.toHaveClass(/hide-pinyin/);
+  await closeReaderView(page);
   await page.getByRole("button", { name: "Open section map" }).click();
   await page.getByRole("dialog", { name: "Lesson sections" }).locator('.lesson-map-link[href="#dc2-ec1-l04-s03"]').click();
   const vocabulary = page.getByRole("button", {
@@ -553,8 +532,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     .toBe(1);
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await searchFor(page, "xuexi");
   await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await page.getByRole("button", { name: "Add to vocabulary review" }).click();
   await expect(page.getByRole("status")).toContainText(
@@ -706,8 +684,8 @@ test("desktop and phone capture in one inspection batch", async ({
   // Source search has its own tab; Express belongs to Learn.
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await expect(page.getByRole("link", { name: "Back to Express Learn" })).toBeVisible();
-  await page.getByRole("link", { name: "Back to Express Learn" }).click();
+  await expect(page.locator('.bottom-nav a[href="/vocabulary"][aria-current="page"]')).toBeVisible();
+  await page.locator('.bottom-nav a[href="/learn"]').click();
   await expect(page.locator('.bottom-nav a[href="/learn"][aria-current="page"]')).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
@@ -732,22 +710,24 @@ test("desktop and phone capture in one inspection batch", async ({
 test("curated learning keeps usable material, labeled English, and complete source access", async ({ page }) => {
   await page.goto("/lessons/15");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
+  await setReaderLayout(page, "Full page");
   const exerciseSection = page.locator("#dc2-ec1-l15-s10");
   await expect(exerciseSection).toBeVisible();
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content [data-learning-translation]");
   await expect(readingEnglish).toContainText("Zhu Yun");
-  const meanings = page.getByRole("switch", { name: "Meanings", exact: true });
+  const meanings = (await openReaderView(page)).getByRole("switch", { name: "Meanings", exact: true });
   await meanings.click();
   await expect(readingEnglish).toBeHidden();
   await meanings.click();
   await expect(readingEnglish).toBeVisible();
+  await closeReaderView(page);
 
   await expect(exerciseSection).toContainText("选择合适的助动词填空");
   await expect(exerciseSection).toContainText("听读辨调");
-  await expect(exerciseSection.getByRole("heading", { name: /^Exercise [1-7]$/ })).toHaveCount(7);
-  await expect(exerciseSection.getByRole("heading", { name: "Exercise 1", exact: true })).toBeVisible();
+  await expect(exerciseSection.getByRole("heading", { name: /^[1-7]\. / })).toHaveCount(7);
+  await expect(exerciseSection.getByRole("heading", { name: /^1\. / })).toBeVisible();
   await expect(exerciseSection.getByRole("link", { name: "Practise this" })).toHaveCount(7);
   // The record the server hands out stays canonical: learning aids never reach it.
   const canonical = await (await page.request.get("/api/corpus/items/dc2-ec1-l15-t001")).json();
@@ -790,11 +770,12 @@ test("curated learning keeps usable material, labeled English, and complete sour
 test("resume reveals saved reference and optional positions without losing core progress", async ({ page }) => {
   await page.goto("/lessons/15");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
   const studied = page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Mark studied", exact: true });
   await studied.click();
   await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const mapTrigger = page.getByRole("button", { name: "Open section map" });
   const map = page.getByRole("dialog", { name: "Lesson sections" });
   await mapTrigger.click();
@@ -803,7 +784,9 @@ test("resume reveals saved reference and optional positions without losing core 
     .toBe("dc2-ec1-l15-s10");
   await page.goto("/lessons/15?resume=1");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Full page", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Full page persisted: every section is on the page (checked without opening
+  // the View menu, whose closing focus would scroll back to the top).
+  await expect(page.locator("#dc2-ec1-l15-s01")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10").getByRole("button", { name: "Mark studied", exact: true })).toHaveAttribute("aria-pressed", "false");
   await mapTrigger.click();
@@ -812,14 +795,14 @@ test("resume reveals saved reference and optional positions without losing core 
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");
 
-  await page.getByRole("button", { name: "Paged", exact: true }).click();
+  await setReaderLayout(page, "Paged");
   await mapTrigger.click();
   await map.getByRole("link", { name: /^11\. Part Two Writing Chinese Characters/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe("dc2-ec1-l15-s11");
   await page.goto("/lessons/15?resume=1");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Paged persisted: only the resumed slide is shown.
   await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10")).toBeHidden();
   await mapTrigger.click();

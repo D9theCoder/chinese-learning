@@ -17,7 +17,7 @@ export const reviewNotices = {
   rating: "Rating saved. The next review is scheduled on this device.",
   started: "A new review session is ready.",
   undone: "Last rating undone. The previous schedule was restored.",
-  paused: "Card paused. Resume it in Manage cards whenever you want.",
+  paused: "Card paused. Resume it in Deck whenever you want.",
 } as const;
 
 /** Review queue, rating writes, session start/undo and the derived hero state. */
@@ -59,7 +59,6 @@ export function useReviewSession({
   }, [attempt]);
   const [kind, setKind] = useState<ReviewSession["kind"] | null>(initialKind ?? null);
   const [writingMode, setWritingMode] = useState<string>(initialWritingMode);
-  const [manage, setManage] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   useEffect(() => {
@@ -176,8 +175,6 @@ export function useReviewSession({
     stored,
     sessionRef,
     writingMode,
-    manage,
-    setManage,
     busy,
     notice,
     scoped,

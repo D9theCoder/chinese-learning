@@ -85,11 +85,12 @@ export function useResumeProgress({
   useEffect(() => {
     if (!new URLSearchParams(window.location.search).has("resume")) return;
     let cancelled = false;
-    void db.lessonProgress
-      .get(lesson.id)
-      .then((saved) => {
+    // "Open lessons where I left off" (Settings) can turn resuming off.
+    void Promise.all([db.lessonProgress.get(lesson.id), db.preferences.get("resumeLessons").catch(() => undefined)])
+      .then(([saved, resumePreference]) => {
         if (
           cancelled ||
+          resumePreference?.value === false ||
           !saved ||
           !lesson.sections.some((section) => section.id === saved.lastSectionId)
         )

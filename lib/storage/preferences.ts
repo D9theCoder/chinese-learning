@@ -18,11 +18,42 @@ type PreferenceValues = {
   fontSize: "regular" | "large";
   readerLayout: ReaderLayout;
   "quiz-setup": string;
+  /** Pinyin tone colours; on by default. */
+  toneColors: boolean;
+  /** Lesson links reopen the last section studied; on by default. */
+  resumeLessons: boolean;
+  /** Characters to finish each day. */
+  writingGoal: WritingGoal;
+  /** The daily fun fact on Home and Express Learn; on by default. */
+  funFact: boolean;
+  /** Play a word when its sheet opens; off by default. */
+  autoPlayWord: boolean;
+  /** Confetti and icon gestures; the OS reduced-motion setting always wins. */
+  celebrations: Celebrations;
+  /** The local date the floating fun fact last showed; per device, not backed up. */
+  funFactSeen: string;
 };
 export type PreferenceId = keyof PreferenceValues;
+export const writingGoals = [3, 5, 10] as const;
+export type WritingGoal = (typeof writingGoals)[number];
+export const celebrationLevels = ["full", "subtle", "off"] as const;
+export type Celebrations = (typeof celebrationLevels)[number];
 
 /** Keys a backup may carry. "outline" is a retired writing toggle that older backups still contain. */
-export const backupPreferenceIds = ["pinyin", "meanings", "fontSize", "readerLayout", "quiz-setup", "outline"] as const;
+export const backupPreferenceIds = [
+  "pinyin",
+  "meanings",
+  "fontSize",
+  "readerLayout",
+  "quiz-setup",
+  "outline",
+  "toneColors",
+  "resumeLessons",
+  "writingGoal",
+  "funFact",
+  "autoPlayWord",
+  "celebrations",
+] as const;
 
 export function savePreference<K extends PreferenceId>(id: K, value: PreferenceValues[K]) {
   return db.preferences.put({ id, value });
@@ -39,17 +70,55 @@ export type ReadingPreferences = {
   readerLayout: ReaderLayout;
 };
 
+/** Every app preference with its default applied; a stored value of the wrong
+ * shape (an old or hand-edited backup) falls back to the default. */
+export type AppPreferences = ReadingPreferences & {
+  toneColors: boolean;
+  resumeLessons: boolean;
+  writingGoal: WritingGoal;
+  funFact: boolean;
+  autoPlayWord: boolean;
+  celebrations: Celebrations;
+};
+
+export function resolvePreferences(read: (id: string) => unknown): AppPreferences {
+  const goal = read("writingGoal");
+  const celebrations = read("celebrations");
+  return {
+    pinyin: read("pinyin") !== false,
+    meanings: read("meanings") !== false,
+    fontSize: read("fontSize") === "large" ? "large" : "regular",
+    readerLayout: mapLegacyViewMode(read("readerLayout") ?? read("viewMode") ?? read("lessonView")),
+    toneColors: read("toneColors") !== false,
+    resumeLessons: read("resumeLessons") !== false,
+    writingGoal: writingGoals.find((value) => value === goal) ?? 5,
+    funFact: read("funFact") !== false,
+    autoPlayWord: read("autoPlayWord") === true,
+    celebrations: celebrationLevels.find((value) => value === celebrations) ?? "full",
+  };
+}
+
+/** All preferences with defaults; undefined while loading. */
+export function useAppPreferences(): AppPreferences | undefined {
+  const rows = useLiveQuery(async () => {
+    try {
+      return await db.preferences.toArray();
+    } catch {
+      return [];
+    }
+  });
+  if (!rows) return undefined;
+  return resolvePreferences((id) => rows.find((row) => String(row.id) === id)?.value);
+}
+
 /** Reading preferences with their defaults; undefined while loading. */
 export function useReadingPreferences(): ReadingPreferences | undefined {
   const rows = useLiveQuery(() => db.preferences.toArray());
   if (!rows) return undefined;
-  const value = (id: string) => rows.find((row) => String(row.id) === id)?.value;
-  return {
-    pinyin: value("pinyin") !== false,
-    meanings: value("meanings") !== false,
-    fontSize: value("fontSize") === "large" ? "large" : "regular",
-    readerLayout: mapLegacyViewMode(value("readerLayout") ?? value("viewMode") ?? value("lessonView")),
-  };
+  const { pinyin, meanings, fontSize, readerLayout } = resolvePreferences(
+    (id) => rows.find((row) => String(row.id) === id)?.value,
+  );
+  return { pinyin, meanings, fontSize, readerLayout };
 }
 
 /** Classes that apply reading preferences to a study surface. */

@@ -7,8 +7,10 @@ import { PracticeSession } from "@/lib/writing/practice-model";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
-import { Confetti } from "./Confetti";
+import { CheckIcon, CircleCheckIcon, FlameIcon, RestartIcon } from "@/components/icons";
+import { Confetti, type ConfettiTier } from "./Confetti";
+import { useAppPreferences } from "@/lib/storage/preferences";
+import { summarizePractice } from "@/lib/writing/practice-stats";
 import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -28,12 +30,12 @@ const writingCanvasClass =
 
 type FeedbackKind = "neutral" | "correct" | "retry" | "complete-clean" | "complete-retry" | "saved" | "error";
 
-const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof Check>> = {
-  correct: Check,
-  retry: RotateCcw,
-  "complete-clean": CircleCheck,
-  "complete-retry": CircleCheck,
-  saved: CircleCheck,
+const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof CheckIcon>> = {
+  correct: CheckIcon,
+  retry: RestartIcon,
+  "complete-clean": CircleCheckIcon,
+  "complete-retry": CircleCheckIcon,
+  saved: CircleCheckIcon,
 };
 
 export default function StrokePractice({
@@ -74,7 +76,12 @@ export default function StrokePractice({
   const [strokeTotal, setStrokeTotal] = useState(0);
   const [pips, setPips] = useState<("clean" | "retry")[]>([]);
   const [cleanRun, setCleanRun] = useState(0);
-  const [burst, setBurst] = useState<{ id: number; clean: boolean } | null>(null);
+  const [burst, setBurst] = useState<{ id: number; clean: boolean; tier: ConfettiTier } | null>(null);
+  const preferences = useAppPreferences();
+  const writingGoal = useRef(preferences?.writingGoal);
+  useEffect(() => {
+    writingGoal.current = preferences?.writingGoal;
+  }, [preferences?.writingGoal]);
   const [outline, setOutline] = useState(!blind);
   const [started, setStarted] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -257,9 +264,26 @@ export default function StrokePractice({
           if (record)
             void db.writingAttempts
               .put(record)
-              .then(() => {
+              .then(async () => {
+                // The character that meets today's goal gets the corner cannons.
+                let goalReached = false;
+                try {
+                  const all = await db.writingAttempts.toArray();
+                  const now = new Date();
+                  const before = summarizePractice(all.filter((entry) => entry.id !== record.id), now, writingGoal.current);
+                  goalReached = !before.goalMet && summarizePractice(all, now, writingGoal.current).goalMet;
+                } catch {
+                  // The celebration is optional; the attempt is already saved.
+                }
+                return goalReached;
+              })
+              .then((goalReached) => {
                 if (generation.current === activeGeneration) {
-                  setBurst({ id: Date.now(), clean: record.totalMistakes === 0 });
+                  setBurst({
+                    id: Date.now(),
+                    clean: record.totalMistakes === 0,
+                    tier: goalReached ? "cannons" : "pop",
+                  });
                   setFeedback(
                     `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
                     record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
@@ -302,7 +326,12 @@ export default function StrokePractice({
       >
         <div className="absolute inset-0 z-[1] writer-target" ref={target} />
         {burst ? (
-          <Confetti key={burst.id} count={burst.clean ? 44 : 16} onDone={() => setBurst(null)} />
+          <Confetti
+            key={burst.id}
+            tier={burst.tier}
+            count={burst.tier === "cannons" ? 90 : burst.clean ? 24 : 12}
+            onDone={() => setBurst(null)}
+          />
         ) : null}
       </div>
       {started && strokeTotal ? (
@@ -314,7 +343,7 @@ export default function StrokePractice({
           </ol>
           {cleanRun >= 3 ? (
             <span className={cn(strokeStreakClass, "stroke-streak")} key={cleanRun}>
-              <Flame />
+              <FlameIcon />
               <T params={{ count: cleanRun }}>{"{count} clean"}</T>
             </span>
           ) : null}

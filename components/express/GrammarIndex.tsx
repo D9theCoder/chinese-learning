@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HanziCells } from "@/components/ui/hanzi-cells";
@@ -66,7 +66,7 @@ export function GrammarIndex() {
                   <Button asChild variant="link" size="sm">
                     <Link href={`/express/grammar/${group.id}?book=${encodeURIComponent(value.bookId)}`}>
                       <T>Filter & browse</T>
-                      <ChevronRight size={16} aria-hidden="true" />
+                      <ChevronRightIcon size={16} aria-hidden="true" />
                     </Link>
                   </Button>
                 </div>
@@ -122,7 +122,7 @@ export function GrammarIndex() {
                             ) : null}
                           </span>
                         </span>
-                        <ChevronRight size={20} className="shrink-0 text-primary" aria-hidden="true" />
+                        <ChevronRightIcon size={20} className="shrink-0 text-primary" aria-hidden="true" />
                       </Link>
                     );
                   })}

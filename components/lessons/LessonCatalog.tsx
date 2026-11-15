@@ -1,5 +1,4 @@
 "use client";
-import { Seal } from "@/components/ui/seal";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 import { useLiveQuery } from "dexie-react-hooks";
@@ -7,8 +6,7 @@ import type { LessonSummary } from "@/lib/corpus/repository";
 import { db } from "@/lib/storage/db.client";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { Icon } from "@/components/layout/Icon";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "cn";
+import { StatusMark } from "@/components/ui/status-mark";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import {
@@ -19,7 +17,6 @@ import {
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { LessonEntry, LessonRow, lessonRowArrowClass } from "@/components/lessons/LessonRow";
-import { studyState } from "@/components/ui/study-state";
 import { T } from "@/components/ui/T";
 export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
@@ -75,36 +72,23 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                     {lesson.title.en ?? t("English title not supplied")}
                   </div>
                   {lesson.extraction.status !== "completed" ? (
-                    <Badge variant="secondary" className="status status-warning">
+                    <StatusMark state="partial" className="mt-1">
                       {t("Extraction {status}", { status: lesson.extraction.status.replaceAll("_", " ") })}
-                    </Badge>
+                    </StatusMark>
                   ) : null}
                   {!marksUnavailable ? (
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-(length:--type-label) text-muted-foreground">
                       {studiedCount ? (
-                        <>
-                          <Seal data-size="sm" />
-                          <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
-                            {t(studiedCount === 1 ? "{count} section studied" : "{count} sections studied", { count: studiedCount })}
-                          </Badge>
-                        </>
+                        <StatusMark state="done">
+                          {t(studiedCount === 1 ? "{count} section studied" : "{count} sections studied", { count: studiedCount })}
+                        </StatusMark>
                       ) : null}
                       {flaggedCount ? (
-                        <Badge
-                          variant="secondary"
-                          className={cn(studyState(), "study-state study-flagged")}
-                          data-state="practiced"
-                        >
-                          {t("{count} flagged", { count: flaggedCount })}
-                        </Badge>
+                        <StatusMark state="flagged">{t("{count} flagged", { count: flaggedCount })}</StatusMark>
                       ) : null}
-                      <Badge
-                        variant="secondary"
-                        className={cn(studyState(), "study-state")}
-                        data-state="neutral"
-                      >
+                      <span className="tabular-nums">
                         <T params={{ count: lesson.vocabularyCount }}>{"{count} words"}</T>
-                      </Badge>
+                      </span>
                     </div>
                   ) : null}
                 </div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 40" width="176" height="40" role="img" aria-labelledby="title-a-lockup-dark">
+  <title id="title-a-lockup-dark">EZ Chinese Logo Concept A — Fude-ko Horizontal Lockup (Dark)</title>
+  <rect width="176" height="40" rx="8" fill="#141311"/>
+  <g transform="translate(5 3) scale(0.53125)">
+    <path d="M20 23 C19 13, 27 8, 37 4 C35 11, 42 15, 44 23 Z" fill="#e8e5df" stroke="#e8e5df" stroke-width="5.2" stroke-linejoin="round"/>
+    <path d="M13 38 C13 26, 21 23, 32 23 C43 23, 51 26, 51 38 C51 50, 44 55, 32 55 C20 55, 13 50, 13 38 Z" fill="#e8e5df" stroke="#e8e5df" stroke-width="5.4" stroke-linejoin="round"/>
+    <path d="M26 55 L23 61 L32 58.2 L41 61 L38 55 Z" fill="#e8e5df" stroke="#e8e5df" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M51 7 L52.8 11.2 L57 13 L52.8 14.8 L51 19 L49.2 14.8 L45 13 L49.2 11.2 Z" fill="#ffd27a"/>
+    <path d="M20 23 C19 13, 27 8, 37 4 C35 11, 42 15, 44 23 Z" fill="#1f2a44" stroke="#141c2e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M23.5 20.5 C23.5 14.5, 28 10.5, 33.5 7.5 C30.5 12.5, 29 16, 29 20.5 Z" fill="#8fc0a6"/>
+    <path d="M13 38 C13 26, 21 23, 32 23 C43 23, 51 26, 51 38 C51 50, 44 55, 32 55 C20 55, 13 50, 13 38 Z" fill="#f4f4f0" stroke="#141c2e" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M18 47 C22 52.5, 42 53, 47.5 42 C48.5 48.5, 41.5 53.3, 32 53.3 C24 53.3, 19.5 50.5, 18 47 Z" fill="#cfe9da"/>
+    <path d="M17 22 Q32 18.5 47 22 L45.5 27.5 Q32 24 18.5 27.5 Z" fill="#e3b54f" stroke="#141c2e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M20 22.8 Q32 20 44 22.8" fill="none" stroke="#ffd27a" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="24" cy="38" rx="3.4" ry="4.6" fill="#1f2a44"/>
+    <circle cx="22.8" cy="36.2" r="1.4" fill="#ffffff"/>
+    <path d="M21.8 40.6 Q24 42.3 26.2 40.6 Q24 39.4 21.8 40.6 Z" fill="#8fc0a6"/>
+    <ellipse cx="40" cy="38" rx="3.4" ry="4.6" fill="#1f2a44"/>
+    <circle cx="38.8" cy="36.2" r="1.4" fill="#ffffff"/>
+    <path d="M37.8 40.6 Q40 42.3 42.2 40.6 Q40 39.4 37.8 40.6 Z" fill="#8fc0a6"/>
+    <ellipse cx="18.2" cy="43.2" rx="2.6" ry="1.4" fill="#c8423b"/>
+    <ellipse cx="45.8" cy="43.2" rx="2.6" ry="1.4" fill="#c8423b"/>
+    <path d="M29 43 Q32 46.5 35 43" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M26 55 L23 61 L32 58.2 L41 61 L38 55 Z" fill="#c8423b" stroke="#141c2e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M19 51.5 Q32 56 45 51.5 Q43 56.8 32 57.5 Q21 56.8 19 51.5 Z" fill="#c8423b" stroke="#141c2e" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <text x="47" y="27.5" font-family="system-ui, sans-serif" font-size="22" letter-spacing="-0.02em">
+    <tspan font-weight="700" fill="#e3b54f">EZ</tspan><tspan font-weight="600" dx="5" fill="#e8e5df">Chinese</tspan>
+  </text>
+</svg>

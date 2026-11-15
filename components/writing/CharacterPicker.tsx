@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type Ref,
 } from "react";
-import { Bookmark, BookOpen, Check, ChevronDown, Search, X } from "lucide-react";
+import { BookIcon, BookmarkIcon, CheckIcon, ChevronDownIcon, CloseIcon, SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -216,9 +216,9 @@ function CharacterGrid({
                     {writingLabels[progress[choice.character] ?? "neutral"]}
                     {marks[`character:${choice.character}`]?.flagged ? " · Flagged" : ""}
                   </span>
-                  {selected === choice.character ? <Check size={12} aria-hidden="true" /> : null}
+                  {selected === choice.character ? <CheckIcon size={12} aria-hidden="true" /> : null}
                   {marks[`character:${choice.character}`]?.flagged && (
-                    <Bookmark
+                    <BookmarkIcon
                       className="character-flag-icon"
                       size={12}
                       fill="currentColor"
@@ -286,7 +286,7 @@ export function CharacterPicker({
             data-state={progress[selected?.character ?? ""] ?? "neutral"}
           >
             <span lang="zh-Hans">{selected?.character ?? t("Choose a character")}</span>
-            <ChevronDown size={18} aria-hidden="true" />
+            <ChevronDownIcon size={18} aria-hidden="true" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -317,7 +317,7 @@ export function CharacterPicker({
                 setQuery("");
               }}
             >
-              <X size={18} aria-hidden="true" />
+              <CloseIcon size={18} aria-hidden="true" />
             </Button>
           </div>
           <div className="flex items-center gap-2 character-picker-search">
@@ -345,7 +345,7 @@ export function CharacterPicker({
                 aria-controls={`${id}-results`}
               />
               <InputGroupAddon>
-                <Search size={18} aria-hidden="true" />
+                <SearchIcon size={18} aria-hidden="true" />
               </InputGroupAddon>
             </InputGroup>
             <Button
@@ -358,7 +358,7 @@ export function CharacterPicker({
               disabled={marksLoading || marksError}
               onClick={() => setFlaggedOnly((value) => !value)}
             >
-              <Bookmark size={18} fill={flaggedOnly ? "currentColor" : "none"} aria-hidden="true" />
+              <BookmarkIcon size={18} fill={flaggedOnly ? "currentColor" : "none"} aria-hidden="true" />
             </Button>
             <Button
               variant={lesson !== null ? "default" : "secondary"}
@@ -369,7 +369,7 @@ export function CharacterPicker({
               title={t("Filter by lesson")}
               onClick={() => setLesson((value) => (value === null ? 1 : null))}
             >
-              <BookOpen size={18} aria-hidden="true" />
+              <BookIcon size={18} aria-hidden="true" />
             </Button>
           </div>
           {lesson !== null ? (

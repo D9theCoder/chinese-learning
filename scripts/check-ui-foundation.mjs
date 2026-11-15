@@ -22,6 +22,8 @@
  * - Tailwind child/descendant selector variants such as [&_p]: or [&_[data-slot=input]]:.
  * - Literal pixel radii in Tailwind utilities (rounded-[14px]) or inline style
  *   border*Radius properties.
+ * - Any import or re-export of lucide-react, including in components/ui/**;
+ *   interface icons come from components/icons.
  *
  * Deliberately allowed:
  * - Semantic <a>, <details>/<summary>, <fieldset>, tables, <audio>, <canvas>.
@@ -93,6 +95,11 @@ const V4_FONT_FAMILY = /(?:^|:)!?font-\([^)]*family-name/;
 const BANNED_NEGATIVE_MARGIN = /(?:^|:)!?m(?:[xytrblse])?--\d+(?:\.\d+)?$/;
 const CHILD_SELECTOR_VARIANT = /(?:^|:)\[&(?:_|>|\*)/;
 const ARBITRARY_RADIUS = /(?:^|:)!?rounded(?:-(?:tl|tr|bl|br|t|r|b|l|ss|se|es|ee))?-\[([^\]]+)\]$/;
+// `rule` green is the copybook's printed grid; only copybook artefacts draw it.
+const RULE_BORDER = /(?:^|:)!?border(?:-[xytrblse])?-rule(?:-guide)?(?:\/\d+)?$/;
+const RULE_BORDER_FILES = new Set([
+  "components/express/CourseTopics.tsx",
+]);
 const PIXEL_LITERAL = /(?:^|[\s_/])(?:\d+(?:\.\d+)?|\.\d+)px(?:$|[\s_/])/i;
 
 const HELP = `UI foundation check (static, narrow)
@@ -152,7 +159,7 @@ function sortViolations(violations) {
   );
 }
 
-async function collectFeatureFiles() {
+async function collectFeatureFiles(includePrimitives = false) {
   const files = [];
   for (const directory of FEATURE_DIRS) {
     const entries = await readdir(resolve(ROOT, directory), {
@@ -165,11 +172,17 @@ async function collectFeatureFiles() {
       if (!parent) continue;
       const path = toPosix(relative(ROOT, resolve(parent, entry.name)));
       if (!/\.(ts|tsx)$/.test(path)) continue;
-      if (path === PRIMITIVE_DIR || path.startsWith(`${PRIMITIVE_DIR}/`)) continue;
+      if (!includePrimitives && (path === PRIMITIVE_DIR || path.startsWith(`${PRIMITIVE_DIR}/`))) continue;
       files.push(path);
     }
   }
   return [...new Set(files)].sort(compareText);
+}
+
+const LUCIDE_MESSAGE = "lucide-react is removed; import the owned icons from @/components/icons.";
+
+function isLucideSpecifier(specifier) {
+  return specifier === "lucide-react" || specifier.startsWith("lucide-react/");
 }
 
 function nativeSelectSpecifier(filePath, specifier) {
@@ -278,6 +291,7 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
   for (const statement of sourceFile.statements) {
     if (ts.isImportDeclaration(statement)) {
       const specifier = ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null;
+      if (specifier && isLucideSpecifier(specifier)) add(statement.moduleSpecifier, "lucide-import", LUCIDE_MESSAGE);
       if (!specifier || !nativeSelectSpecifier(filePath, specifier)) continue;
       add(statement.moduleSpecifier, "native-select-import",
         "Do not import components/ui/native-select; use the shared Select primitive from components/ui/select.");
@@ -289,6 +303,7 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
       }
     } else if (ts.isExportDeclaration(statement) && statement.moduleSpecifier) {
       const specifier = ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null;
+      if (specifier && isLucideSpecifier(specifier)) add(statement.moduleSpecifier, "lucide-import", LUCIDE_MESSAGE);
       if (specifier && nativeSelectSpecifier(filePath, specifier)) {
         add(statement.moduleSpecifier, "native-select-import",
           "Do not re-export components/ui/native-select; use the shared Select primitive from components/ui/select.");
@@ -339,6 +354,10 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
       if (CHILD_SELECTOR_VARIANT.test(token)) {
         add(node, "child-selector-variant",
           `Child selector "${token}" is banned in feature code; pass className directly to the child element or use an owned primitive in components/ui.`);
+      }
+      if (RULE_BORDER.test(token) && !RULE_BORDER_FILES.has(filePath)) {
+        add(node, "rule-border",
+          `"${token}" draws the printed grid green around a container; containers are paper with no outline (DESIGN.md "Cards / Containers"). Use tone or a muted well instead.`);
       }
       if (literalPixelRadius(token)) {
         add(node, "literal-pixel-radius",
@@ -507,10 +526,18 @@ async function main() {
     const sourceText = await readFile(resolve(ROOT, file), "utf8");
     violations.push(...checkSource(file, sourceText, { filePath: file }));
   }
+  // Primitives are exempt from feature rules but not from the icon-set rule.
+  const primitiveFiles = (await collectFeatureFiles(true)).filter((file) => !relativeFiles.includes(file));
+  for (const file of primitiveFiles) {
+    const sourceText = await readFile(resolve(ROOT, file), "utf8");
+    violations.push(
+      ...checkSource(file, sourceText, { filePath: file }).filter((violation) => violation.code === "lucide-import"),
+    );
+  }
   const sorted = sortViolations(violations);
 
   if (!sorted.length) {
-    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, arbitrary font sizes, m--N margins, child selectors, or literal pixel radii.\n`);
+    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, arbitrary font sizes, m--N margins, child selectors, rule-green container borders, or literal pixel radii.\n`);
     return;
   }
 

@@ -2,12 +2,14 @@
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
+import { PhoneticContrasts } from "@/components/lessons/PhoneticContrasts";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { phoneticSample } from "@/lib/phonetics/samples";
 import { cn } from "cn";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
+import { showProvenance } from "@/lib/dev/provenance";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 
@@ -135,6 +137,7 @@ export function SourceContent({
     return <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>;
   if (Array.isArray(value)) {
     if (!value.length) return null;
+    if (field === "contrasts" && pronunciation && value.every((group) => group !== null && typeof group === "object")) return <PhoneticContrasts groups={value} />;
     if (
       compact &&
       value.every((item) => typeof item === "string" || typeof item === "number" || typeof item === "boolean")
@@ -249,7 +252,7 @@ export function SourceContent({
     ([key, entry]) =>
       !omitted.has(key) &&
       !(presentation === "learning" && key === "exercise_type") &&
-      !(field === undefined && key === "track_indicator") &&
+      !(key === "track_indicator" && (field === undefined || !showProvenance)) &&
       (presentation === "source" || (entry !== null && entry !== undefined)),
   );
   // Paired bilingual titles read as one heading, not two schema labels.

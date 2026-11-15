@@ -8,6 +8,7 @@ import {
 } from "ts-fsrs";
 import { db, type ReviewCard, type ReviewSession } from "@/lib/storage/db.client";
 import { UserFacingError } from "@/lib/errors";
+import { writingCardId } from "@/lib/review/auto-queue";
 
 export const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
 type VocabularySource = { id: string; hanzi: string; pinyin?: string; meaning?: string };
@@ -140,7 +141,7 @@ export async function enrollWriting(
   sourceItemId: string,
   corpusRevision: string,
 ) {
-  const id = `character:${character.codePointAt(0)?.toString(16)}:writing`;
+  const id = writingCardId(character);
   return db.transaction("rw", db.reviewCards, async () => {
     if (await db.reviewCards.get(id)) return false;
     const card = createEmptyCard(new Date());

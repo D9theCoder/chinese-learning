@@ -88,7 +88,7 @@
 .vocabulary-sheet:has(.sheet-writing) { padding-top: 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
 .vocabulary-sheet:has(.sheet-writing) .sheet-head { margin-bottom: 4px; }
 .vocabulary-sheet:has(.sheet-writing) .vocab-meta { display: none; }
-.vocabulary-sheet [data-slot="button"]:not(.sheet-close):not(.character-chip):not(.express-sound) {
+.vocabulary-sheet [data-slot="button"]:not(.sheet-close):not(.character-chip):not(.express-sound):not(.sheet-actions *):not(.vocab-example *) {
   width: 100%;
   margin-top: 18px;
 }
@@ -147,3 +147,13 @@
     flex-basis: 100%;
   }
 }
+
+/* Vocabulary sheet examples: corpus sentences containing the word. */
+.vocab-example-hanzi {
+  font-family: var(--font-hanzi-stack);
+  font-size: var(--type-chinese-compact);
+  line-height: 1.5;
+  color: var(--primary);
+}
+.vocab-pos { color: var(--muted-foreground); font-size: var(--type-label); }
+.vocabulary-sheet .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }

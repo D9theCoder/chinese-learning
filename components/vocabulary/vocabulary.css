@@ -1,90 +1,174 @@
 /* Styles owned by components/vocabulary. Imported right after base.css (see app/globals.css),
    before the shared primitives in ui.css, so the cascade matches the former base.css order. */
 
-.search-form [data-slot="input"] {
-  min-width: 0;
+/* ---- Search: the field is the page ------------------------------------- */
+/* Phones search in a field that stays under the header; from 760px the
+   header's own field is the search field and this one is not rendered. */
+.search-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: -12px -4px 0;
+  padding: 12px 4px 8px;
+  background: var(--background);
 }
-/* Desktop filters sit directly in the panel; on phones they live in a dialog. */
-/* Panels only group nested filter scopes; flatten them into their parent. */
-.search-group + .search-group {
-  margin-top: 28px;
+@media (min-width: 760px) {
+  .search-sticky { display: none; }
 }
-@media (max-width: 759px) {
-/* Put each filter label on the same line as its tabs, wrapping only when needed. */
-.search-scope-field [data-slot="field-legend"] {
-    display: contents;
-    font-size: var(--type-micro);
+
+/* Result tabs with counts, and the filter button at the end of the row. */
+.search-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.search-toolbar > [data-slot="tabs"] { flex: 1 1 auto; }
+.search-result-tabs { justify-content: flex-start; }
+.search-tab-count {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.search-filters-trigger { flex: none; }
+.search-filters-trigger[data-active] { color: var(--selected-border); background: var(--accent); }
+.search-filters[data-slot="popover-content"] {
+  display: grid;
+  gap: 18px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+}
+.search-filter-options { width: 100%; flex-wrap: wrap; height: auto; }
+
+.search-count {
+  margin: 12px 0 10px;
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+}
+
+.search-group + .search-group { margin-top: 28px; }
+.search-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: var(--type-subheading);
+  font-weight: 600;
+}
+
+/* From 1040px the list sits left (at most 640px) with the word docked right. */
+@media (min-width: 1040px) {
+  .search-layout-docked {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(320px, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .search-dock {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
   }
 }
-/* Phone filters use touch-sized choices; mint makes the current selection explicit. */
-.search-filters-dialog [data-slot="dialog-header"] {
-  gap: 8px;
-  padding-right: 32px;
-  text-align: left;
-}
-.search-filters-dialog [data-slot="dialog-title"],
-.search-filters-dialog [data-slot="dialog-description"] {
-  margin: 0;
-}
-.search-filters-dialog [data-slot="dialog-description"] {
-  font-size: var(--type-label);
-  line-height: 1.5;
-}
-.search-filters-dialog .search-scope {
-  gap: 20px;
-}
-.search-filters-dialog .search-scope-field {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  padding: 0;
-  gap: 8px;
-  margin: 0;
-}
-.search-filters-dialog .search-scope-field [data-slot="field-legend"] {
-  display: block;
-  margin: 0;
-  padding-bottom: 8px;
-  font-size: var(--type-label);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--foreground);
-}
-.search-filters-dialog .search-tabs-list {
-  display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.search-filters-dialog .search-scope-language > .search-scope-dispatch > .search-scope-field > .search-tabs-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"] {
-  width: 100%;
-  min-width: 0;
-  padding: 0 6px;
-  border-color: var(--border);
+.vocabulary-dock {
+  padding: 24px;
+  border-radius: var(--radius);
   background: var(--surface);
+}
+.search-vocabulary-list .vocabulary-entry[data-selected] { background: var(--vocabulary-hover); }
+
+/* Grammar and sentence results: paper cards, no field labels, no inner frame. */
+.search-result {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+:root[data-theme="dark"] .search-result { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+.search-result-main {
+  display: grid;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.search-result-main:hover .search-result-title { color: var(--writing-ink); }
+.search-result-title {
+  margin: 0;
+  font-family: var(--font-hanzi-stack);
+  font-size: var(--type-title);
+  font-weight: 450;
+  line-height: 1.4;
+  color: var(--primary);
+}
+.search-result-gloss { margin: 0; font-weight: 600; }
+.search-result-explanation {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   color: var(--muted-foreground);
   font-size: var(--type-label);
 }
-.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
-  border-color: var(--selected-border);
-  background: var(--accent);
+.search-result-example { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.search-result-hanzi { font-family: var(--font-hanzi-stack); }
+.search-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
+}
+.search-result-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
   color: var(--primary);
   font-weight: 600;
 }
-.search-filters-dialog [data-slot="dialog-footer"] {
-  margin-top: 0;
+mark.search-hit {
+  padding: 0 1px;
+  background: var(--accent);
+  color: inherit;
 }
-@media (min-width: 420px) {
-.search-filters-dialog .search-tabs-list {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-template-columns: none;
+
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* From 760px a word result is one line: Hanzi, pinyin, part of speech, meaning. */
+@media (min-width: 760px) {
+  .search-vocabulary-list .vocabulary-stacked .vocab-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .search-vocabulary-list .vocab-row .zh { flex: none; font-size: var(--type-chinese-compact); }
+  .search-vocabulary-list .vocab-row .pinyin { flex: none; }
+  .search-vocabulary-list .vocab-row .vocab-context {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .search-vocabulary-list .vocab-row .vocab-context .meaning {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

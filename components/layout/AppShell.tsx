@@ -1,9 +1,12 @@
 "use client";
 import Link from "next/link";
+import { BrandMark, BrandWordmark, brandName } from "@/components/brand/BrandMark";
+import { HeaderSearch, TodayStrip } from "@/components/layout/StudyBar";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
+import { Suspense, useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
+import { PreferenceAttributes } from "./PreferenceAttributes";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "cn";
 import { Tutor } from "@/components/tutor/Tutor";
@@ -21,7 +24,7 @@ import {
 } from "@/lib/navigation/destinations";
 
 function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-(--radius-control) px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden", className)} {...props} />;
+  return <Link data-icon-host="" className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-(--radius-control) px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night", className)} {...props} />;
 }
 
 const headerBarClass =
@@ -57,17 +60,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {t("Skip to content")}
       </a>
-      <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
-        <Link href="/" className={headerBarClass}>
-          <span
-            className="brand-mark grid size-[34px] flex-none place-items-center border border-brand-border text-(length:--type-title-compact) font-normal"
-            lang="zh-Hans"
-          >
-            习
-          </span>
-          <span className="min-w-0 [overflow-wrap:normal]">{t("Chinese learning")}</span>
+      <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:min-h-[64px] md:gap-5 md:py-3 md:px-[max(28px,calc((100vw_-_1280px)/2))]">
+        <Link href="/" className={headerBarClass} aria-label={t("{name}, home", { name: brandName })}>
+          <BrandMark size={36} ground="night" />
+          <BrandWordmark ground="night" />
         </Link>
+        <div className="study-bar">
+          <Suspense fallback={<div className="study-bar-search" />}>
+            <HeaderSearch />
+          </Suspense>
+          <TodayStrip />
+        </div>
         <div className="flex flex-none items-center gap-1.5">
+          <HeaderSettingsLink href="/vocabulary" aria-label={t("Search")} aria-current={pathname === "/vocabulary" ? "page" : undefined} className="header-search-link" data-icon-host="">
+            <Icon name="search" />
+          </HeaderSettingsLink>
           <ThemeToggle />
           <HeaderSettingsLink
             href={settingsDestination.href}
@@ -75,34 +82,35 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-current={current(settingsDestination)}
           >
             <Icon name={settingsDestination.icon} />
-            <span className="max-xs:hidden">{t("Settings")}</span>
+            <span className="max-xs:hidden md:sr-only">{t("Settings")}</span>
           </HeaderSettingsLink>
         </div>
       </header>
       <div className="app-layout m-auto flex max-w-[1320px]">
         <SlidingGroup as="nav" className="desktop-nav" aria-label={t("Main navigation")}>
           {desktopDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)}>
+            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
           ))}
           <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
           {desktopToolDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)}>
+            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
           ))}
           <p>{t("Your learning records stay on this device.")}</p>
         </SlidingGroup>
+        <PreferenceAttributes />
         <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>
       </div>
       <SlidingGroup as="nav" ref={nav} className="bottom-nav" aria-label={t("Mobile navigation")}>
         {mobileDestinations.map((item) => (
-          <Link key={item.href} href={item.href} aria-current={current(item)}>
+          <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
             <Icon name={item.icon} />
             <span>{t(item.label)}</span>
           </Link>

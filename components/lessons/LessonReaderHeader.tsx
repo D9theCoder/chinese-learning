@@ -2,33 +2,76 @@
 
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import Link from "next/link";
-import type { RefObject } from "react";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import type { ReaderLayout } from "@/lib/storage/preferences";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
-import { Badge } from "@/components/ui/badge";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { StatusMark } from "@/components/ui/status-mark";
 import { SwitchField } from "@/components/ui/switch";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
-import { cn } from "cn";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 import { LessonViewControls } from "./LessonViewControls";
 
-const readerHeaderClass =
-  "mb-2 grid gap-1.5 pb-2.5 border-b border-border lg:grid-cols-[minmax(0,_1fr)_minmax(180px,_240px)] lg:gap-x-6 lg:items-start";
+/** Set-once reading preferences (layout, pinyin, meanings) behind one View
+ * button: they also live in Settings and need no permanent toolbar. */
+function ReaderViewMenu({
+  layout,
+  onLayoutChange,
+  hasPinyin,
+  hasMeaning,
+  pinyin,
+  meanings,
+  onTogglePreference,
+}: {
+  layout: ReaderLayout;
+  onLayoutChange: (layout: ReaderLayout) => void;
+  hasPinyin: boolean;
+  hasMeaning: boolean;
+  pinyin: boolean;
+  meanings: boolean;
+  onTogglePreference: (id: "pinyin" | "meanings", value: boolean) => void;
+}) {
+  const t = useT();
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button type="button" variant="secondary" className="reader-view-trigger flex-none max-[479px]:w-11 max-[479px]:px-0">
+          <Icon name="filters" size={18} />
+          <span className="max-[479px]:sr-only">
+            <T>View</T>
+          </span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="reader-view-menu" aria-label={t("Reading view")}>
+        <LessonViewControls layout={layout} onChange={onLayoutChange} />
+        {hasPinyin || hasMeaning ? (
+          <div className="grid">
+            {hasPinyin ? (
+              <SwitchField checked={pinyin} onCheckedChange={(checked) => onTogglePreference("pinyin", checked)}>
+                <T>Pinyin</T>
+              </SwitchField>
+            ) : null}
+            {hasMeaning ? (
+              <SwitchField checked={meanings} onCheckedChange={(checked) => onTogglePreference("meanings", checked)}>
+                <T>Meanings</T>
+              </SwitchField>
+            ) : null}
+          </div>
+        ) : null}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
-const readerToolsToolbarClass =
-  "flex items-center justify-between gap-y-1.5 gap-x-3 flex-wrap my-1 mx-0 sticky top-0 bg-background py-1.5 px-0 border-b border-b-border z-[10]";
-
-const statusWarningClass =
-  "inline-flex bg-warning text-warning-text rounded-(--radius-control) py-0.5 px-2 text-(length:--type-micro) font-[550]";
-
+/** One header row: back, the title in practice cells with its sound, pinyin
+ * and English, and the View menu. The lesson number and partial-extraction
+ * mark sit in one small line under the title. */
 export function LessonReaderHeader({
   lesson,
-  toolsRef,
-  stickyTools,
   layout,
   onLayoutChange,
   hasPinyin,
@@ -38,8 +81,6 @@ export function LessonReaderHeader({
   onTogglePreference,
 }: {
   lesson: LessonCorpus;
-  toolsRef: RefObject<HTMLDivElement | null>;
-  stickyTools: boolean;
   layout: ReaderLayout;
   onLayoutChange: (layout: ReaderLayout) => void;
   hasPinyin: boolean;
@@ -48,91 +89,52 @@ export function LessonReaderHeader({
   meanings: boolean;
   onTogglePreference: (id: "pinyin" | "meanings", value: boolean) => void;
 }) {
+  const t = useT();
   return (
-    <>
-      <header className={cn(readerHeaderClass, "reader-header")}>
-        <div className="min-w-0 grid gap-1">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <Button asChild variant="link" className="px-0!">
-              <Link href="/lessons">
-                <Icon name="back" />
-                <T>Back to lessons</T>
-              </Link>
-            </Button>
-            <p className="small muted m-0">
-              <T params={{ number: lesson.lesson_number }}>{"Lesson {number}"}</T>
-              {lesson.extraction.status !== "completed" ? (
-                <>
-                  {" "}
-                  <Badge variant="secondary" className={cn(statusWarningClass, "status")}>
-                    <T params={{ status: lesson.extraction.status.replaceAll("_", " ") }}>
-                      {"Extraction {status}"}
-                    </T>
-                  </Badge>
-                </>
-              ) : null}
-            </p>
-          </div>
-          <div className="grid gap-0.5 min-w-0 reader-title-group">
-            <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
-              <h1 className="text-(length:--type-section) md:text-(length:--type-lesson-title) font-[450] m-0">
-                <HanziCells text={lesson.title.zh} />
-              </h1>
-              {lesson.title.zh ? (
-                <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} />
-              ) : null}
-            </div>
+    <header className="reader-header mb-4 grid gap-2">
+      <div className="flex items-start gap-2 min-w-0">
+        <Button asChild variant="ghost" size="icon" className="flex-none -ml-2.5">
+          <Link href="/lessons" aria-label={t("Back to lessons")} data-icon-host="">
+            <Icon name="back" />
+          </Link>
+        </Button>
+        <div className="min-w-0 flex-1 grid gap-0.5 reader-title-group">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pronunciation-heading">
+            <h1 className="text-(length:--type-section) font-[450] m-0">
+              <HanziCells text={lesson.title.zh} />
+            </h1>
+            {lesson.title.zh ? <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} /> : null}
             {lesson.title.pinyin || lesson.title.en ? (
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+              <p className="m-0 min-w-0 basis-full min-[760px]:basis-auto text-(length:--type-label)">
                 {lesson.title.pinyin ? (
-                  <p className="pinyin m-0 text-(length:--type-label)">
+                  <span className="pinyin mr-2">
                     <PinyinText>{lesson.title.pinyin}</PinyinText>
-                  </p>
+                  </span>
                 ) : null}
-                {lesson.title.en ? (
-                  <p className="m-0 text-(length:--type-label) md:text-(length:--type-body) text-foreground">
-                    {lesson.title.en}
-                  </p>
-                ) : null}
-              </div>
+                {lesson.title.en ? <span className="text-foreground">{lesson.title.en}</span> : null}
+              </p>
             ) : null}
           </div>
-        </div>
-        <div className="grid gap-1 lg:pt-1 min-w-0 reader-meta">
-          <SourceDetails source={lesson.source} extraction={lesson.extraction.status} id={lesson.id} />
-        </div>
-      </header>
-      <div
-        ref={toolsRef}
-        className={cn(
-          stickyTools
-            ? readerToolsToolbarClass
-            : "flex items-center justify-between gap-y-1.5 gap-x-3 flex-wrap my-1 mx-0 py-1.5 border-b border-b-border",
-          "reader-tools toolbar",
-        )}
-      >
-        <LessonViewControls layout={layout} onChange={onLayoutChange} />
-        {hasPinyin || hasMeaning ? (
-          <div className="flex items-center gap-x-4 gap-y-1 flex-wrap">
-            {hasPinyin ? (
-              <SwitchField
-                checked={pinyin}
-                onCheckedChange={(checked) => onTogglePreference("pinyin", checked)}
-              >
-                <T>Pinyin</T>
-              </SwitchField>
+          <p className="small muted m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <T params={{ number: lesson.lesson_number }}>{"Lesson {number}"}</T>
+            {lesson.extraction.status !== "completed" ? (
+              <StatusMark state="partial">
+                <T>Partial content</T>
+              </StatusMark>
             ) : null}
-            {hasMeaning ? (
-              <SwitchField
-                checked={meanings}
-                onCheckedChange={(checked) => onTogglePreference("meanings", checked)}
-              >
-                <T>Meanings</T>
-              </SwitchField>
-            ) : null}
-          </div>
-        ) : null}
+          </p>
+        </div>
+        <ReaderViewMenu
+          layout={layout}
+          onLayoutChange={onLayoutChange}
+          hasPinyin={hasPinyin}
+          hasMeaning={hasMeaning}
+          pinyin={pinyin}
+          meanings={meanings}
+          onTogglePreference={onTogglePreference}
+        />
       </div>
-    </>
+      <SourceDetails source={lesson.source} extraction={lesson.extraction.status} id={lesson.id} />
+    </header>
   );
 }

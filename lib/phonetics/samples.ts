@@ -1,3 +1,4 @@
+import { syllableClips } from "@/lib/phonetics/syllables.generated";
 /** App-added complete-syllable examples; never replacements for printed IPA. */
 const initials: Record<string, readonly [string, string]> = {
   b: ["bo1", "bō"], p: ["po1", "pō"], m: ["mo1", "mō"], f: ["fa1", "fā"],
@@ -31,4 +32,10 @@ export function phoneticSample(field: string | undefined, printed: string): Phon
   if (!sample) return;
   const [clip, pinyin] = sample;
   return { kind: field, token, clip, pinyin, src: `/phonetics/${clip}.mp3` };
+}
+
+/** Recorded whole-syllable clip for a printed contrast syllable; undefined when upstream has none. */
+export function syllableSample(printed: string): { clip: string; src: string } | undefined {
+  const clip = Object.hasOwn(syllableClips, printed) ? syllableClips[printed] : undefined;
+  return clip ? { clip, src: `/phonetics/syllables/${clip}.mp3` } : undefined;
 }

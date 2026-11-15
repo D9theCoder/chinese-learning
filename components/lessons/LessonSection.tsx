@@ -1,27 +1,23 @@
 "use client";
 
-import { Seal } from "@/components/ui/seal";
-import { Bookmark } from "lucide-react";
+import { BookmarkIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReaderLayout } from "@/lib/storage/preferences";
-import { SectionRenderer } from "./SectionRenderer";
+import { SectionRenderer, SectionVoiceButton } from "./SectionRenderer";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { cn } from "cn";
 import { studyState } from "@/components/ui/study-state";
 import { LessonSectionShell } from "@/components/source/LessonSectionShell";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { T } from "@/components/ui/T";
 
-const readerSectionHeadingClass =
-  "mt-0 mb-3.5 mx-0 py-2.5 px-3.5 rounded-(--radius-control) bg-night text-on-night md:mb-5 md:py-3.5 md:px-4.5";
+const readerSectionHeadingClass = "mt-0 mb-5 mx-0 md:mb-6";
 
-const sectionActionsClass =
-  "flex justify-between gap-3 flex-wrap mt-6 pt-4 border-t border-t-vocabulary-border";
+const sectionActionsClass = "flex justify-between gap-3 flex-wrap mt-10";
 
 export function LessonSection({
   section,
@@ -75,15 +71,17 @@ export function LessonSection({
       data-section-type={section.type}
     >
       <div className={cn(readerSectionHeadingClass, "reader-section-heading")}>
-        <div className="flex items-start flex-wrap gap-2 justify-between reader-section-title">
+        <div className="flex items-start gap-2 justify-between reader-section-title">
           <div className="min-w-0 grid gap-0.5">
-            <span className="text-(length:--type-micro) uppercase tracking-wider text-on-night-muted">
-              <T params={{ number: section.order }}>{"Section {number}"}</T>
-              {partCount > 1
-                ? ` · ${t("Part {part} of {total}", { part: partIndex + 1, total: partCount })}`
-                : ""}
-            </span>
             <h2 className="m-0">
+              {partCount > 1 ? (
+                <span className="sr-only">
+                  {t("Section {number}", { number: section.order })}
+                  {", "}
+                  {t("Part {part} of {total}", { part: partIndex + 1, total: partCount })}
+                  {": "}
+                </span>
+              ) : null}
               {section.title?.en ? (
                 section.title.en
               ) : translatedTitle ? (
@@ -92,25 +90,20 @@ export function LessonSection({
                 section.type.replaceAll("_", " ")
               )}
             </h2>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            {studied ? <Seal data-size="sm" /> : null}
+            {section.title?.zh ? (
+              <p lang="zh-Hans" className="small muted m-0">
+                {section.title.zh}
+              </p>
+            ) : null}
             {studied || flagged ? (
-              <Badge
-                variant="secondary"
-                className={`${studyState()} study-state${flagged ? " study-flagged" : ""}`}
-                data-state={flagged ? "practiced" : "perfect"}
-              >
-                {flagged && studied ? t("Flagged · studied") : flagged ? t("Flagged") : t("Studied")}
-              </Badge>
+              <div className="flex items-center gap-x-4 gap-y-1 flex-wrap mt-1 text-(length:--type-label) text-muted-foreground">
+                {studied ? <StatusMark state="done" className="study-state">{t("Studied")}</StatusMark> : null}
+                {flagged ? <StatusMark state="flagged" className="study-flagged">{t("Flagged")}</StatusMark> : null}
+              </div>
             ) : null}
           </div>
+          <SectionVoiceButton section={section} sectionAudio={sectionAudio} />
         </div>
-        {section.title?.zh ? (
-          <p lang="zh-Hans" className="small muted mt-1!">
-            {section.title.zh}
-          </p>
-        ) : null}
       </div>
       <SectionRenderer
         section={section}
@@ -141,7 +134,7 @@ export function LessonSection({
             disabled={marksLoading || marksError || pendingFlagId !== null}
             onClick={() => onToggleFlag(section.id)}
           >
-            <Bookmark aria-hidden="true" />
+            <BookmarkIcon aria-hidden="true" />
             {flagged ? t("Remove flag") : t("Flag for later")}
           </Button>
         </div>

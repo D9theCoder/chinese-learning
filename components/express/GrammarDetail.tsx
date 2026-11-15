@@ -2,21 +2,19 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, RotateCcw } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ChevronRightIcon, RestartIcon } from "@/components/icons";
+import { StatusMark } from "@/components/ui/status-mark";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChoiceTile } from "@/components/ui/choice-tile";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { ResultBand } from "@/components/ui/result-band";
-import { Seal } from "@/components/ui/seal";
 import { T } from "@/components/ui/T";
 import { SourceContent } from "@/components/source/SourceContent";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { StudyActions } from "@/components/progress/StudyProgress";
-import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { text } from "@/lib/corpus/content";
@@ -91,10 +89,9 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             <HanziCells text={pattern} />
           </div>
           {marks[entry.locator.itemId]?.studied ? (
-            <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
-              <Seal data-size="sm" />
+            <StatusMark state="done" className="study-state">
               <T>Studied</T>
-            </Badge>
+            </StatusMark>
           ) : null}
         </div>
         {topicEn ? (
@@ -132,7 +129,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             <Button asChild variant="link">
               <Link href={entry.sourceHref}>
                 <T>See in lesson</T>
-                <ChevronRight size={16} aria-hidden="true" />
+                <ChevronRightIcon size={16} aria-hidden="true" />
               </Link>
             </Button>
           )}
@@ -228,7 +225,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
                 <Button asChild variant="link" size="sm">
                   <Link href={entry.sourceHref}>
                     <T>See in lesson</T>
-                    <ChevronRight size={15} aria-hidden="true" />
+                    <ChevronRightIcon size={15} aria-hidden="true" />
                   </Link>
                 </Button>
               ) : null}
@@ -300,7 +297,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
               </Button>
               {chosenIndices.length > 0 || checkedOutcome ? (
                 <Button type="button" variant="ghost" onClick={resetSentence}>
-                  <RotateCcw aria-hidden="true" />
+                  <RestartIcon aria-hidden="true" />
                   <T>Clear</T>
                 </Button>
               ) : null}

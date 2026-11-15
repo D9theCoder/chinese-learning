@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
-import { Square, Volume2 } from "lucide-react";
+import { SpeakerIcon, StopIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { Section } from "@/lib/corpus/lesson.generated";
@@ -24,15 +24,12 @@ import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { practiseHref } from "./practise-link";
+import { ExerciseHeading } from "./ExerciseHeading";
 
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-control) bg-accent font-[650] leading-[1.7]";
 
-const listeningPanelClass =
-  "mb-5 rounded-(--radius) border border-rule bg-background/60 p-4";
-
-const exerciseCardClass =
-  "source-group mb-5 rounded-(--radius) border border-border bg-background/40 p-4 last:mb-0";
+const exerciseBlockClass = "source-group mb-10 last:mb-0";
 
 const ANSWER_KEY_FIELDS = [
   "answers",
@@ -91,81 +88,40 @@ function collectPrintedHanzi(value: unknown, seen = new Set<string>(), out: stri
   return out;
 }
 
-function ListeningAudioControl({
-  section,
-  sectionAudio,
-}: {
-  section: Section;
-  sectionAudio?: SourceObject;
-}) {
+/**
+ * One speaker button for a listening section: plays the section's printed
+ * Hanzi with the device voice. No track number and no explanation box; the
+ * device-voice attribution lives in the accessible name, the tooltip and
+ * Settings. Hidden when no Mandarin voice is available or nothing is printed.
+ */
+export function SectionVoiceButton({ section, sectionAudio }: { section: Section; sectionAudio?: SourceObject }) {
   const t = useT();
   const speech = usePronunciation();
   const controlId = useId();
   const ownAudio =
-    section.content.audio &&
-    typeof section.content.audio === "object" &&
-    !Array.isArray(section.content.audio)
+    section.content.audio && typeof section.content.audio === "object" && !Array.isArray(section.content.audio)
       ? (section.content.audio as SourceObject)
       : undefined;
-  const audio = ownAudio ?? sectionAudio;
-  if (!audio) return null;
-
-  const trackLabel =
-    text(audio.note) ??
-    (text(audio.track_indicator)
-      ? t("Audio track {track}", { track: String(audio.track_indicator) })
-      : t("Listening audio metadata"));
-  const hanziSegments = collectPrintedHanzi(section.content);
-  const combinedHanzi = hanziSegments.join(" ");
+  if (!(ownAudio ?? sectionAudio) || !speech?.state.available) return null;
+  const combinedHanzi = collectPrintedHanzi(section.content).join(" ");
+  if (!combinedHanzi) return null;
   const listenId = `listening:${section.id}:${controlId}`;
-  const active = speech?.state.active === listenId;
-  const status = speech?.state.status;
-  const unavailableReason =
-    speech && !speech.state.available && status !== "loading_voices"
-      ? speech.state.message ||
-        t("Device voice playback is hidden because no local Chinese voice is available on this device.")
-      : null;
-
+  const active = speech.state.active === listenId;
+  const label = active ? t("Stop device voice") : t("Play this section (device voice)");
   return (
-    <div className={listeningPanelClass} data-listening-audio="">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 grid gap-0.5">
-          <p className="m-0 text-(length:--type-label) font-semibold text-primary">
-            {trackLabel}
-          </p>
-          <p className="m-0 small muted">
-            <T>Textbook recording not bundled. Playback uses your device voice, not the textbook recording.</T>
-          </p>
-        </div>
-        {speech?.state.available && combinedHanzi ? (
-          <Button
-            type="button"
-            variant={active ? "default" : "secondary"}
-            size="sm"
-            aria-pressed={active}
-            onClick={() => speech.speak(listenId, combinedHanzi)}
-          >
-            {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-            {active ? t("Stop device voice") : t("Play with device voice")}
-          </Button>
-        ) : null}
-      </div>
-      {speech?.state.available && !combinedHanzi ? (
-        <p className="mt-2 mb-0 small muted">
-          <T>No printed Hanzi text appears in this listening item.</T>
-        </p>
-      ) : null}
-      {status === "loading_voices" ? (
-        <p className="mt-2 mb-0 small muted" role="status">
-          <T>Checking device pronunciation…</T>
-        </p>
-      ) : null}
-      {unavailableReason ? (
-        <p className="mt-2 mb-0 small muted" role="status">
-          {unavailableReason}
-        </p>
-      ) : null}
-    </div>
+    <Button
+      type="button"
+      variant={active ? "default" : "ghost"}
+      size="icon"
+      className="flex-none"
+      aria-pressed={active}
+      aria-label={label}
+      title={label}
+      data-section-voice=""
+      onClick={() => speech.speak(listenId, combinedHanzi)}
+    >
+      {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
+    </Button>
   );
 }
 
@@ -181,21 +137,55 @@ type Props = {
   returnTo?: string;
 };
 
-function PhoneticsSection({ section, sectionAudio, translations, learning }: Props) {
+/** Exercise fields printed as the heading (or provenance) rather than content. */
+const EXERCISE_HEADING_FIELDS = ["id", "number", "prompt_zh", "prompt_en", "track_indicator", "exercise_type", "answer_status"] as const;
+
+function exerciseBody(exercise: SourceObject): SourceObject {
+  const copy = { ...exercise };
+  for (const key of EXERCISE_HEADING_FIELDS) delete copy[key];
+  return copy;
+}
+
+function PhoneticsSection({ section, translations, learning }: Props) {
+  const context = section.title?.en ?? section.title?.zh ?? section.id;
+  const exercises = records(section.content.exercises);
+  const rest = Object.fromEntries(Object.entries(section.content).filter(([key]) => key !== "exercises"));
   return (
     <div className="phonetics-content">
-      <ListeningAudioControl section={section} sectionAudio={sectionAudio} />
       {records(section.content.notes).some(
         (note) => Array.isArray(note.initials) || Array.isArray(note.finals),
       ) && <PhoneticPronunciationNotice />}
-      <SourceContent
-        context={section.title?.en ?? section.title?.zh ?? section.id}
-        pronunciation
-        presentation={learning ? "learning" : "source"}
-        value={section.content}
-        compact
-        translations={translations}
-      />
+      {exercises.map((exercise, index) => {
+        const id = text(exercise.id) ?? `${section.id}:${index}`;
+        return (
+          <div key={id} className="phonetics-exercise mb-10 last:mb-0" id={text(exercise.id) ? `source-${exercise.id}` : undefined}>
+            <ExerciseHeading
+              id={id}
+              number={exercise.number as string | number | undefined}
+              promptZh={text(exercise.prompt_zh)}
+              promptEn={text(exercise.prompt_en)}
+            />
+            <SourceContent
+              context={context}
+              pronunciation
+              presentation={learning ? "learning" : "source"}
+              value={exerciseBody(exercise)}
+              compact
+              translations={translations}
+            />
+          </div>
+        );
+      })}
+      {Object.keys(rest).length ? (
+        <SourceContent
+          context={context}
+          pronunciation
+          presentation={learning ? "learning" : "source"}
+          value={rest}
+          compact
+          translations={translations}
+        />
+      ) : null}
     </div>
   );
 }
@@ -226,10 +216,9 @@ function VocabularySection({ section, revision, referenceEntries, learning, retu
   );
 }
 
-function TextSection({ section, sectionAudio, translations, learning }: Props) {
+function TextSection({ section, translations, learning }: Props) {
   return (
     <>
-      <ListeningAudioControl section={section} sectionAudio={sectionAudio} />
       {records(section.content.lines).map((line, index) => {
         const hasSpeaker = Boolean(text(line.speaker));
         const hanzi = text(line.hanzi);
@@ -318,28 +307,35 @@ function ExerciseSection({ section, lessonNumber, translations, learning }: Prop
             ? t("Exercise {number}", { number: String(exercise.number) })
             : t("Source exercise");
         const contextLabel = `${sectionContext} · ${exercise.number !== undefined ? heading : `${heading} ${index + 1}`}`;
+        const promptZh = text(exercise.prompt_zh);
         return (
           <div
-            className={exerciseCardClass}
+            className={exerciseBlockClass}
             key={exerciseId ?? index}
             id={exerciseId ? `source-${exerciseId}` : undefined}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="m-0!">{heading}</h3>
-              {exerciseId && resolvedLessonNumber !== null ? (
-                <Button asChild variant="secondary" size="sm">
-                  <Link href={practiseHref(resolvedLessonNumber, exerciseId)}>
-                    <T>Practise this</T>
-                    <Icon name="arrow" />
-                  </Link>
-                </Button>
-              ) : null}
-            </div>
+            <ExerciseHeading
+              id={exerciseId ?? `${section.id}:${index}`}
+              number={exercise.number as string | number | undefined}
+              promptZh={promptZh}
+              fallbackTitle={heading}
+              promptEn={text(exercise.prompt_en)}
+              action={
+                exerciseId && resolvedLessonNumber !== null ? (
+                  <Button asChild variant="secondary" size="sm">
+                    <Link href={practiseHref(resolvedLessonNumber, exerciseId)} aria-label={`${t("Practise this")}: ${heading}`}>
+                      <T>Practise this</T>
+                      <Icon name="arrow" />
+                    </Link>
+                  </Button>
+                ) : null
+              }
+            />
             <SourceContent
               context={contextLabel}
               pronunciation
               presentation={learning ? "learning" : "source"}
-              value={{ ...printedExerciseContent(exercise), id: undefined }}
+              value={exerciseBody(printedExerciseContent(exercise))}
               translations={translations}
             />
             {!exerciseId ? (

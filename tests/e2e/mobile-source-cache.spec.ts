@@ -11,11 +11,11 @@ test("cached search survives reload and clearing it preserves learner preference
   await page.reload();
   await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();
   await page.goto("/settings");
-  await page.getByRole("checkbox", { name: "Show printed pinyin" }).click();
-  await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).not.toBeChecked();
+  await page.getByRole("switch", { name: "Show pinyin", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).not.toBeChecked();
   await page.getByRole("button", { name: "Clear cached study content", exact: true }).click();
   await expect(page.getByText("Cached study content cleared. Your learning records were kept.")).toBeVisible();
-  await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).not.toBeChecked();
+  await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).not.toBeChecked();
   await page.goto("/vocabulary?kind=vocabulary&q=nimen");
   await expect(page.getByText("Search needs a connection. Reconnect and try again.")).toBeVisible();
 });

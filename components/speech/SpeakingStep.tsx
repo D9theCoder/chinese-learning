@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Check, Download, Mic, RotateCcw, SkipForward, Square, Volume2 } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, DownloadIcon, MicIcon, RestartIcon, SkipIcon, SpeakerIcon, StopIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Seal } from "@/components/ui/seal";
@@ -390,7 +390,7 @@ function SpeakingStepBody({
 
   return (
     <section
-      className={cn("grid gap-4 rounded-(--radius) border border-rule bg-card p-4 sm:p-5", className)}
+      className={cn("grid gap-4 rounded-(--radius) bg-card p-4 sm:p-5", className)}
       aria-label={t("Speaking practice")}
     >
       {showPrompt ? (
@@ -414,14 +414,14 @@ function SpeakingStepBody({
             aria-pressed={speakingPlayback}
             onClick={handleListenTap}
           >
-            {speakingPlayback ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+            {speakingPlayback ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
             <span>{speakingPlayback ? t("Stop listening") : t("Listen")}</span>
           </Button>
         </div>
       ) : null}
 
       {!locked && !privacySeen ? (
-        <StudyAlert variant="info">
+        <StudyAlert variant="helper">
           <T>Audio is processed on this device and never uploaded or stored.</T>
         </StudyAlert>
       ) : !locked ? (
@@ -441,7 +441,7 @@ function SpeakingStepBody({
                   className="min-h-11"
                   onClick={() => void adapterRef.current?.install()}
                 >
-                  <Download aria-hidden="true" />
+                  <DownloadIcon aria-hidden="true" />
                   <T>Install Mandarin voice pack</T>
                 </Button>
               </div>
@@ -453,7 +453,7 @@ function SpeakingStepBody({
                   disabled={recState.status === "checking"}
                   onClick={() => void adapterRef.current?.check()}
                 >
-                  <RotateCcw aria-hidden="true" />
+                  <RestartIcon aria-hidden="true" />
                   <T>Recheck recognition</T>
                 </Button>
               </div>
@@ -490,7 +490,7 @@ function SpeakingStepBody({
               aria-pressed={speakingPlayback}
               onClick={handleListenTap}
             >
-              {speakingPlayback ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+              {speakingPlayback ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
               <span>{speakingPlayback ? t("Stop listening") : t("Listen")}</span>
             </Button>
           ) : null}
@@ -501,7 +501,7 @@ function SpeakingStepBody({
             aria-pressed={recordingActive}
             onClick={() => void handleRecordTap()}
           >
-            {recordingActive ? <Square aria-hidden="true" /> : <Mic aria-hidden="true" />}
+            {recordingActive ? <StopIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
             <span>
               {recordingActive
                 ? t("Stop recording")
@@ -515,7 +515,7 @@ function SpeakingStepBody({
 
           {onSkip ? (
             <Button variant="ghost" className="min-h-11" onClick={onSkip}>
-              <SkipForward aria-hidden="true" />
+              <SkipIcon aria-hidden="true" />
               <span>{skipLabel ?? t("Skip speaking")}</span>
             </Button>
           ) : null}
@@ -669,7 +669,7 @@ function SpeakingStepBody({
                   aria-pressed={selfRating === "practice"}
                   onClick={() => handleSelfRate("practice")}
                 >
-                  <RotateCcw aria-hidden="true" />
+                  <RestartIcon aria-hidden="true" />
                   <T>Keep practicing</T>
                 </Button>
                 <Button
@@ -678,7 +678,7 @@ function SpeakingStepBody({
                   aria-pressed={selfRating === "knew"}
                   onClick={() => handleSelfRate("knew")}
                 >
-                  <Check aria-hidden="true" />
+                  <CheckIcon aria-hidden="true" />
                   <T>I said it well</T>
                 </Button>
               </div>
@@ -688,7 +688,7 @@ function SpeakingStepBody({
           {onContinue ? (
             <Button className="min-h-11 w-full" onClick={() => onContinue({ ...outcome, selfRating })}>
               <span>{continueLabel ?? t("Continue")}</span>
-              <ArrowRight aria-hidden="true" />
+              <ArrowRightIcon aria-hidden="true" />
             </Button>
           ) : null}
         </div>

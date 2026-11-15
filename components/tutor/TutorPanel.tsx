@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import type { DragEvent, PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GripHorizontal, PanelRight, PictureInPicture2, Quote, SquarePen, X } from "lucide-react";
+import { CloseIcon, ComposeIcon, GripIcon, PanelIcon, PipIcon, QuoteIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { clampRect, writePrefs, type PanelRect } from "@/lib/tutor/prefs";
@@ -103,12 +103,12 @@ function ContextChip() {
   if (!selection || thread?.messages.length) return null;
   return (
     <div className="flex items-start gap-2 border-b border-border bg-info px-3 py-2 text-(length:--type-label) text-info-text">
-      <Quote aria-hidden="true" className="mt-0.5 size-4 flex-none" />
+      <QuoteIcon aria-hidden="true" className="mt-0.5 size-4 flex-none" />
       <p className="m-0 line-clamp-2 min-w-0 flex-1">
         <span className="font-semibold">{t("Asking about:")}</span> {selection}
       </p>
       <Button variant="ghost" size="icon" className="tutor-tool -my-2.5 -mr-2 text-info-text!" aria-label={t("Don't include the selected text")} onClick={clearSelection}>
-        <X aria-hidden="true" />
+        <CloseIcon aria-hidden="true" />
       </Button>
     </div>
   );
@@ -253,7 +253,7 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
         </div>
         <ThreadHistory triggerClass={headerButtonClass} />
         <Button variant="ghost" size="icon" className={headerButtonClass} aria-label={t("New chat")} disabled={!thread && status === "idle"} onClick={newThread}>
-          <SquarePen aria-hidden="true" />
+          <ComposeIcon aria-hidden="true" />
         </Button>
         {wide ? (
           <Button
@@ -263,11 +263,11 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
             aria-label={docked ? t("Float the tutor window") : t("Dock the tutor beside the page")}
             onClick={() => writePrefs({ mode: docked ? "float" : "dock" })}
           >
-            {docked ? <PictureInPicture2 aria-hidden="true" /> : <PanelRight aria-hidden="true" />}
+            {docked ? <PipIcon aria-hidden="true" /> : <PanelIcon aria-hidden="true" />}
           </Button>
         ) : null}
         <Button variant="ghost" size="icon" className={headerButtonClass} aria-label={t("Close the tutor")} onClick={onClose}>
-          <X aria-hidden="true" />
+          <CloseIcon aria-hidden="true" />
         </Button>
       </header>
       {connected === false ? (
@@ -300,7 +300,7 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
             }
           }}
         >
-          <GripHorizontal aria-hidden="true" />
+          <GripIcon aria-hidden="true" />
         </Button>
       ) : null}
       {dragging ? (

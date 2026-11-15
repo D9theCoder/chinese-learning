@@ -27,7 +27,7 @@ describe("Express word actions", () => {
     expect(await db.reviewCards.count()).toBe(0);
     details.focus(); fireEvent.click(details);
     expect(screen.getByRole("dialog")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Open original source" }).getAttribute("href")).toContain("?view=source#");
+    expect(screen.getByRole("link", { name: "See in lesson" }).getAttribute("href")).toContain("?view=source#");
     fireEvent.click(screen.getByRole("button", { name: "Add to vocabulary review" }));
     await waitFor(async () => expect(await db.reviewCards.count()).toBe(1));
     expect(await db.lessonProgress.count()).toBe(0);

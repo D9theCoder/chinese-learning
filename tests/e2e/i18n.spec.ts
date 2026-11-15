@@ -7,7 +7,7 @@ test("interface switches to Indonesian and persists across pages", async ({ page
   await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/^Settings/);
-  await expect(page.locator("header .brand")).toContainText("Chinese learning");
+  await expect(page.locator("header .brand")).toContainText("EZ Chinese");
   await gotoSettled(page, "/quiz");
   await expect(page.getByRole("navigation", { name: "Navigasi utama" }).or(
     page.getByRole("navigation", { name: "Navigasi ponsel" }))).toBeVisible();
@@ -56,8 +56,9 @@ test("quiz questions, tags and feedback are Indonesian", async ({ page }) => {
 
 test("search language tab names the content language", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
-  await page.goto("/vocabulary");
+  await page.goto("/vocabulary?q=ni");
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await page.locator(".search-filters-trigger:visible").click();
   await expect(page.getByText("Inggris", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("radio", { name: "Indonesia", exact: true }).or(
     page.getByText("Indonesia", { exact: true })).first()).toBeAttached();

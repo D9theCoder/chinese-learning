@@ -123,6 +123,11 @@ function renderReader() {
   return render(<LessonReader lesson={lesson} revision={revision} translations={{}} />);
 }
 
+/** Layout and display switches live behind the reader's View button. */
+function openView() {
+  fireEvent.click(screen.getByRole("button", { name: "View" }));
+}
+
 function mapLinks() {
   return within(screen.getByRole("navigation", { name: "Section quick navigation" })).getAllByRole("link");
 }
@@ -130,6 +135,7 @@ function mapLinks() {
 describe("lesson reader canonical book & layout", () => {
   it("shows Paged (default) and Full page controls without Learning / Original source toggle", () => {
     renderReader();
+    openView();
     expect(screen.queryByRole("button", { name: "Learning" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Original source" })).toBeNull();
     expect(screen.getByRole("button", { name: "Paged" }).getAttribute("aria-pressed")).toBe("true");
@@ -142,6 +148,7 @@ describe("lesson reader canonical book & layout", () => {
   it("persists layout preference and maps legacy saved view modes", async () => {
     await db.preferences.put({ id: "readerLayout", value: "source" });
     renderReader();
+    openView();
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Full page" }).getAttribute("aria-pressed")).toBe("true"),
     );
@@ -153,7 +160,7 @@ describe("lesson reader canonical book & layout", () => {
     );
   });
 
-  it("renders listening audio with device voice when available and hides playback when unavailable", () => {
+  it("puts one device-voice button in a listening section's heading and shows nothing without a voice", () => {
     const speak = vi.fn();
     vi.stubGlobal("speechSynthesis", {
       getVoices: () => [{ lang: "zh-CN", localService: true }],
@@ -171,8 +178,8 @@ describe("lesson reader canonical book & layout", () => {
 
     const view = renderReader();
     expect(speak).not.toHaveBeenCalled();
-    expect(screen.getByText(/Playback uses your device voice, not the textbook recording/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Play with device voice" }));
+    expect(screen.queryByText(/Textbook recording not bundled/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Play this section (device voice)" }));
     expect(speak).toHaveBeenCalledOnce();
     view.unmount();
 
@@ -184,8 +191,7 @@ describe("lesson reader canonical book & layout", () => {
       removeEventListener: vi.fn(),
     });
     renderReader();
-    expect(screen.queryByRole("button", { name: "Play with device voice" })).toBeNull();
-    expect(screen.getAllByText(/Install or enable a local Mandarin voice/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: "Play this section (device voice)" })).toBeNull();
   });
 
   it("renders exercises as printed without answer inputs and links to Express Learn", () => {
@@ -195,7 +201,7 @@ describe("lesson reader canonical book & layout", () => {
     expect(within(section).getByText("Complete the dialogue.")).toBeTruthy();
     expect(within(section).queryByRole("textbox")).toBeNull();
     expect(within(section).queryByRole("button", { name: /Check/ })).toBeNull();
-    expect(within(section).getByRole("link", { name: "Practise this" }).getAttribute("href")).toBe(
+    expect(within(section).getByRole("link", { name: /^Practise this/ }).getAttribute("href")).toBe(
       "/express/lessons/1?item=dc2-ec1-l01-ex01",
     );
   });
@@ -208,6 +214,7 @@ describe("lesson reader canonical book & layout", () => {
     expect(window.location.hash).toBe("#dc2-ec1-l01-s03");
     expect(document.getElementById("dc2-ec1-l01-s03")?.hasAttribute("hidden")).toBe(false);
 
+    openView();
     fireEvent.click(screen.getByRole("button", { name: "Full page" }));
     fireEvent.click(screen.getByRole("link", { name: /10\. Not supplied/ }));
     expect(window.location.hash).toBe("#dc2-ec1-l01-s10");
@@ -222,8 +229,23 @@ describe("lesson reader canonical book & layout", () => {
       expect(target?.closest("section")?.hasAttribute("hidden")).toBe(false);
       expect(target?.hasAttribute("data-source-target")).toBe(true);
     });
-    // The reader scrolls on the next animation frame.
     await waitFor(() => expect(scrolled).toContain("source-dc2-ec1-l01-v007"));
+  });
+});
+
+describe("lesson reader layout switch", () => {
+  it("returns to Paged on the section last read in Full page", async () => {
+    renderReader();
+    openView();
+    fireEvent.click(screen.getByRole("button", { name: "Full page" }));
+    const third = document.getElementById("dc2-ec1-l01-s03")!;
+    // Marking a section studied in Full page makes it the section being read.
+    fireEvent.click(within(third).getByRole("button", { name: "Mark studied" }));
+    await waitFor(() => expect(within(third).getByRole("button", { name: /Studied/ })).toBeTruthy());
+    if (!screen.queryByRole("button", { name: "Paged" })) openView();
+    fireEvent.click(screen.getByRole("button", { name: "Paged" }));
+    await waitFor(() => expect(document.getElementById("dc2-ec1-l01-s03")?.hasAttribute("hidden")).toBe(false));
+    expect(document.getElementById("dc2-ec1-l01-s01")?.hasAttribute("hidden")).toBe(true);
   });
 });
 

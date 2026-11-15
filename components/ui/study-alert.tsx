@@ -1,28 +1,55 @@
-import type { ComponentProps } from "react";
-import { Check, TriangleAlert } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
+import { CheckIcon, InfoIcon, WarningIcon } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "cn";
 
-const studyAlertClass =
-  "block border-0 gap-2.5 items-start py-3.5 px-4 rounded-(--radius-control) text-(length:--type-label) my-4.5 mx-0";
+type Severity = "helper" | "default" | "info" | "success" | "warning" | "error" | "destructive";
 
-type Severity = "default" | "info" | "success" | "warning" | "error" | "destructive";
+const icons = { info: InfoIcon, success: CheckIcon, warning: WarningIcon, error: WarningIcon } as const;
 
-/** Study feedback composes the registry Alert with the app's severity states. */
-export function StudyAlert({ variant = "info", role, className, children, ...props }: Omit<ComponentProps<typeof Alert>, "variant"> & { variant?: Severity }) {
+/**
+ * Study notices in three levels.
+ * - `helper`: routine information, plain muted text with no box.
+ * - `info` / `success` / `warning`: a note, a borderless tinted well with a
+ *   28px icon medallion in the tone colour and an optional bold lead.
+ * - `error`: the same note with a red medallion and `role="alert"`; put the
+ *   recovery action inside it.
+ * Tone comes from the medallion and the tint, never a full-width colour bar or
+ * a side stripe.
+ */
+export function StudyAlert({
+  variant = "info",
+  role,
+  title,
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof Alert>, "variant" | "title"> & { variant?: Severity; title?: ReactNode }) {
+  if (variant === "helper") {
+    return (
+      <div role={role ?? "status"} data-slot="study-helper" className={cn("small muted my-3 study-helper", className)} {...props}>
+        {children}
+      </div>
+    );
+  }
   const error = variant === "error" || variant === "destructive";
   const severity = error ? "error" : variant === "default" ? "info" : variant;
-  // Outcome severities carry a decorative icon; routine info stays compact.
-  const Icon = severity === "success" ? Check : severity === "info" ? null : TriangleAlert;
+  const Icon = icons[severity];
   return (
     <Alert
       variant={error ? "destructive" : "default"}
       role={role ?? (error ? "alert" : "status")}
-      className={cn(cn(studyAlertClass, "study-alert"), `alert-${severity}`, Icon && "flex study-alert-iconed", className)}
+      data-tone={severity}
+      className={cn("study-alert", className)}
       {...props}
     >
-      {Icon ? <Icon aria-hidden="true" className="w-[1rem] h-[1rem] mt-0.5" /> : null}
-      <AlertDescription className="block text-inherit [font-size:inherit] study-alert-content">{children}</AlertDescription>
+      <span className="study-alert-medallion" aria-hidden="true">
+        <Icon size={16} strokeWidth={2.4} />
+      </span>
+      <AlertDescription className="study-alert-content">
+        {title ? <strong className="study-alert-title">{title}</strong> : null}
+        {children}
+      </AlertDescription>
     </Alert>
   );
 }

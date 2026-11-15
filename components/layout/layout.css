@@ -11,16 +11,8 @@
   font-size: var(--type-brand);
   font-weight: 650;
 }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--brand-border);
-  width: 34px;
-  height: 34px;
-  flex: none;
-  font-size: var(--type-title-compact);
-  font-weight: 400;
-}
+[data-slot="brand-mark"] { flex: none; }
+.brand { gap: 10px; }
 .header-settings {
   display: flex;
   align-items: center;
@@ -98,7 +90,7 @@
 .bottom-nav {
     display: none;
   }
-.header-settings {
+.header-search-link {
     display: none;
   }
 }
@@ -107,4 +99,95 @@
     padding-left: 18px;
     padding-right: 18px;
   }
+}
+
+/* EZ Chinese wordmark: live text so it scales with the learner's text size.
+   EZ is heavy in grid green (rule green on the night header, the darker
+   selected-border on paper); Chinese is quieter in the ground's ink. */
+.brand-wordmark {
+  min-width: 0;
+  overflow-wrap: normal;
+  font-size: var(--type-brand);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-wordmark-ez { font-weight: 750; color: var(--selected-border); }
+.brand-wordmark-name { font-weight: 600; color: var(--primary); }
+.brand-wordmark[data-ground="night"] .brand-wordmark-ez { color: var(--header-grid); }
+.brand-wordmark[data-ground="night"] .brand-wordmark-name { color: var(--on-night); }
+
+/* ---- Study bar: the desktop header finds, resumes and shows today ------- */
+.study-bar {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.study-bar-search {
+  flex: 1 1 520px;
+  max-width: 520px;
+  min-width: 160px;
+}
+/* On the night header the field is a darker well; focus lifts it to paper. */
+.study-bar-search [data-slot="input-group"] {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--on-night);
+}
+.study-bar-search [data-slot="input-group"] input { text-overflow: ellipsis; }
+.study-bar-search [data-slot="input-group"] input::placeholder { color: var(--on-night-muted); }
+.study-bar-search [data-slot="input-group"] [data-slot="input-group-addon"] { color: var(--on-night-muted); }
+.study-bar-search [data-slot="input-group"] .key-hint { border-color: rgb(255 255 255 / 0.28); color: var(--on-night-muted); }
+.study-bar-search [data-slot="input-group"]:focus-within {
+  border-color: var(--header-grid);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--header-grid) 40%, transparent);
+}
+.study-bar-search [data-slot="input-group"]:focus-within :is([data-slot="input-group-addon"], input::placeholder) { color: var(--muted-foreground); }
+.study-bar-search [data-slot="input-group"]:has(input:focus-visible) { outline-color: var(--glow); }
+.today-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.today-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  color: var(--on-night);
+  font-size: var(--type-label);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--motion-feedback) var(--motion-ease-out);
+}
+.today-chip:hover { background: rgb(255 255 255 / 0.1); }
+.today-chip:focus-visible { outline-color: var(--glow); }
+.today-chip svg { color: var(--header-grid); flex: none; }
+.today-count { font-variant-numeric: tabular-nums; }
+.today-label { color: var(--on-night-muted); font-weight: 500; }
+.today-continue { color: var(--on-night); font-weight: 600; }
+.today-lesson-title { font-family: var(--font-hanzi-stack); font-weight: 450; }
+.today-chip .today-goal { --cell: 16px; }
+.today-goal-count { display: none; }
+@media (min-width: 760px) {
+  .study-bar { display: flex; }
+  .brand { flex: none; }
+}
+/* Narrow desktop: counters collapse to icons with counts. */
+@media (max-width: 1099px) {
+  .today-chip .today-label,
+  .today-chip .today-goal { display: none; }
+  .today-goal-count { display: inline; }
+  .today-chip { padding: 0 8px; gap: 5px; }
 }

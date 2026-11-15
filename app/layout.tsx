@@ -10,15 +10,15 @@ import { languageScript } from "@/lib/i18n";
 import { themeScript } from "@/lib/ui/theme";
 
 export const metadata: Metadata = {
-  title: { default: "Chinese learning", template: "%s | Chinese learning" },
+  title: { default: "EZ Chinese", template: "%s | EZ Chinese" },
   description: "Private Chinese study from your textbook corpus.",
   appleWebApp: {
     capable: true,
-    title: "Chinese learning",
+    title: "EZ Chinese",
     statusBarStyle: "default",
   },
   formatDetection: { telephone: false },
-  icons: { apple: "/icons/icon-192.png" },
+  icons: { icon: "/icons/icon.svg", apple: "/icons/icon-192.png" },
 };
 export const viewport: Viewport = {
   width: "device-width",

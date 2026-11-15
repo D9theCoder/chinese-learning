@@ -3,7 +3,7 @@ import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Bookmark } from "lucide-react";
+import { BookmarkIcon } from "@/components/icons";
 import { db } from "@/lib/storage/db.client";
 import { toggleStudyMark } from "@/lib/progress/study-marks";
 import { flagGroups, type FlaggedEntry } from "@/lib/progress/flagged";
@@ -22,8 +22,10 @@ const flaggedRowClass =
   "flex items-start justify-between gap-5 py-5 max-md:flex-col max-md:gap-2.5 [&+&]:border-t [&+&]:border-border";
 const flaggedTextClass = "mt-0 mb-1.5 [overflow-wrap:anywhere]";
 
-export default function FlaggedMaterial() {
+/** The Flagged page, or (embedded) the Flagged tab of Review's Deck sheet. */
+export default function FlaggedMaterial({ embedded = false }: { embedded?: boolean } = {}) {
   const t = useT();
+  const Heading = embedded ? "h3" : "h2";
   const tStable = useStableT();
   const [retry, setRetry] = useState(0);
   const marks = useLiveQuery(async () => {
@@ -77,16 +79,20 @@ export default function FlaggedMaterial() {
   }
   return (
     <>
-      <Button asChild variant="link">
-        <Link href="/express">
-          <Icon name="back" />
-          <T>Express Learn</T>
-        </Link>
-      </Button>
-      <div className="page-intro">
-        <h1><T>Flagged material</T></h1>
-        <p><T>Everything you saved for later, across your textbook and practice.</T></p>
-      </div>
+      {embedded ? null : (
+        <>
+          <Button asChild variant="link">
+            <Link href="/express">
+              <Icon name="back" />
+              <T>Express Learn</T>
+            </Link>
+          </Button>
+          <div className="page-intro">
+            <h1><T>Flagged material</T></h1>
+            <p><T>Everything you saved for later, across your textbook and practice.</T></p>
+          </div>
+        </>
+      )}
       {removal.status === "failed" ? (
         <StudyAlert variant="error">{t("The flag could not be removed. Check browser storage and retry.")}</StudyAlert>
       ) : null}
@@ -110,14 +116,16 @@ export default function FlaggedMaterial() {
         </div>
       ) : !marks.length ? (
         <Empty className="study-empty">
-          <Bookmark size={24} aria-hidden="true" />
-          <h2><T>No flagged material yet</T></h2>
+          <BookmarkIcon size={24} aria-hidden="true" />
+          <Heading><T>No flagged material yet</T></Heading>
           <p>
             <T>Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.</T>
           </p>
-          <Button asChild>
-            <Link href="/express"><T>Explore material</T></Link>
-          </Button>
+          {embedded ? null : (
+            <Button asChild>
+              <Link href="/express"><T>Explore material</T></Link>
+            </Button>
+          )}
         </Empty>
       ) : (
         <>
@@ -128,11 +136,11 @@ export default function FlaggedMaterial() {
             const entries = current?.entries?.filter((entry) => entry.kind === group.kind) ?? [];
             if (!entries.length) return null;
             return (
-              <section className="my-7" key={group.kind}>
-                <h2>
+              <section className={embedded ? "my-5" : "my-7"} key={group.kind}>
+                <Heading>
                   {group.label} <span className="small muted">{entries.length}</span>
-                </h2>
-                <Card className="px-6 max-md:px-[18px]">
+                </Heading>
+                <Card className={embedded ? "px-4" : "px-6 max-md:px-[18px]"}>
                   {entries.map((entry) => (
                     <div className={flaggedRowClass} key={entry.id}>
                       <div className="flex-1">
@@ -169,7 +177,7 @@ export default function FlaggedMaterial() {
                         onClick={() => void unflag(entry.id)}
                         aria-label={`Remove flag: ${entry.title}`}
                       >
-                        <Bookmark size={18} fill="currentColor" aria-hidden="true" />
+                        <BookmarkIcon size={18} fill="currentColor" aria-hidden="true" />
                         {busy === entry.id ? t("Removing…") : t("Remove flag")}
                       </Button>
                     </div>

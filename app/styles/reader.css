@@ -1,29 +1,26 @@
 /* ---- Reading comfort: lessons, original source, Express ----------------
-   Section titles sit in a deep-teal band, field labels become quiet tags,
+   Section titles sit on the paper as one heading line, field labels become quiet eyebrows,
    speakers and drills get tinted grounds, and prose gets a calmer rhythm.
    Pure presentation: markup, order and source text are untouched. */
 
-.reader-section-heading h2 { color: var(--on-night); }
-.reader-section-heading p,
-.reader-section-heading .small { color: var(--on-night-muted); margin: 0; }
-.reader-section-heading :focus-visible { outline-color: var(--glow); }
+.reader-section-heading h2 { color: var(--primary); margin: 0; }
+/* Headings are separated by space, never by a rule (a divider only sits
+   between rows of a list). */
 .lesson-section h3 {
-  margin: 26px 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--accent);
+  margin: 28px 0 10px;
   color: var(--primary);
 }
+/* An unrecognised source field falls back to a quiet small-caps eyebrow, not
+   a pill; known shapes get their own layout and print no field name. */
 .source-label {
-  display: inline-block;
-  margin: 0 8px 2px 0;
-  padding: 0 8px;
-  border-radius: var(--radius-control);
-  background: var(--muted);
-  color: var(--primary);
+  display: block;
+  margin: 0 0 2px;
+  color: var(--muted-foreground);
   font-size: var(--type-micro);
   font-weight: 650;
-  line-height: 1.7;
-  vertical-align: 0.08em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.6;
 }
 .source-fields > div { margin: 12px 0; }
 .source-prose { max-width: 72ch; }

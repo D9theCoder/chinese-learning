@@ -1,7 +1,7 @@
 "use client";
 import { textOf } from "@/lib/tutor/types";
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, RotateCcw } from "lucide-react";
+import { CheckIcon, CopyIcon, RestartIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -32,7 +32,7 @@ function CopyButton({ text }: { text: string }) {
         }
       }}
     >
-      {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+      {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
     </Button>
   );
 }
@@ -98,7 +98,7 @@ function AssistantMessage({ message, streaming, last }: { message: TutorMessage;
           {text ? <CopyButton text={text} /> : null}
           {last ? (
             <Button variant="ghost" size="icon" className={toolButtonClass} aria-label={t("Retry")} disabled={status === "streaming"} onClick={() => void retry()}>
-              <RotateCcw aria-hidden="true" />
+              <RestartIcon aria-hidden="true" />
             </Button>
           ) : null}
           {message.model ? <span className="ml-1 truncate text-(length:--type-micro) text-muted-foreground">{message.model}</span> : null}

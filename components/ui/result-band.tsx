@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { TriangleAlert } from "lucide-react";
+import { WarningIcon } from "@/components/icons";
 import { cn } from "cn";
 import { Seal } from "@/components/ui/seal";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -75,7 +75,7 @@ export function ResultBand({
             {outcome === "correct" ? (
               seal ? <Seal className="result-band-seal" /> : null
             ) : (
-              <TriangleAlert aria-hidden="true" className="result-band-icon" />
+              <WarningIcon aria-hidden="true" className="result-band-icon" />
             )}
             <div className="result-band-copy">
               <p className="result-band-heading">{heading ?? defaultHeading}</p>

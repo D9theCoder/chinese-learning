@@ -56,7 +56,8 @@ describe("source section coverage", () => {
         .map((item) => item.textContent?.trim() ?? ""),
     );
     for (const expected of [
-      ["bo — po", "bu — pu", "bei — pei", "bao — pao", "ban — pan"],
+      // Contrast rows are two syllable chips (no printed dash); the dash is data only.
+      ["bopo", "bupu", "beipei", "baopao", "banpan"],
       ["nī", "ní", "nǐ", "nì"],
       ["ma", "tong", "lü", "bai", "po", "feng", "gu", "ni", "ka", "pei", "han", "ding"],
     ]) {

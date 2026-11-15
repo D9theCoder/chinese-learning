@@ -107,12 +107,30 @@
   width: fit-content;
   max-width: 100%;
   height: auto;
-  gap: 0;
-  padding: 3px;
-  border: 1px solid var(--control-border);
+  gap: 2px;
+  padding: 4px;
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--surface);
-  --slide-radius: var(--radius-control);
+  background: var(--muted);
+  /* The thumb is a paper chip with the pressable bottom edge; solid primary
+     stays reserved for the primary action. */
+  --slide-bg: var(--surface);
+  --slide-fg: var(--primary);
+  --slide-radius: var(--radius-inner);
+}
+/* A single-row segmented control that scrolls sideways instead of wrapping
+   (search result tabs on a phone). */
+[data-segmented][data-segmented-scroll]:not(.search-filters-dialog [data-segmented]) {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+[data-segmented][data-segmented-scroll]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) { flex: none; }
+[data-segmented]:not(.search-filters-dialog [data-segmented]) > .slide-indicator {
+  box-shadow: inset 0 -2px 0 var(--control-edge);
+}
+[data-segmented]:not(.search-filters-dialog [data-segmented]):not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  box-shadow: inset 0 -2px 0 var(--control-edge);
 }
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
   display: inline-flex;
@@ -120,11 +138,11 @@
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  min-height: 44px;
+  min-height: 40px;
   height: auto;
   padding: 0 16px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-inner);
   background: transparent;
   box-shadow: none;
   font-size: var(--type-button);
@@ -139,6 +157,30 @@
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
   color: var(--primary);
 }
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  font-weight: 650;
+}
+/* On a night panel the track is a darker well and idle options read in the
+   panel's muted ink; the paper thumb is unchanged. */
+.night-panel [data-segmented]:not(.search-filters-dialog [data-segmented]) { background: rgb(255 255 255 / 0.08); }
+.night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
+  color: var(--on-night-muted);
+}
+.night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+  color: var(--on-night);
+}
+/* Toolbar size: 36px visual height inside a 44px hit area. */
+[data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) { padding: 3px; }
+[data-segmented][data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
+  position: relative;
+  min-height: 30px;
+  padding: 0 12px;
+}
+[data-segmented][data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"])::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
 
 /* ---- Switch: copybook toggle (8px track & thumb, no pill circles) -------- */
 [data-slot="switch"] {
@@ -151,7 +193,7 @@
   padding: 3px;
   border: 1px solid var(--control-border);
   border-bottom: 2px solid var(--control-edge);
-  border-radius: var(--radius);
+  border-radius: var(--radius-inner);
   background: var(--surface);
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
@@ -174,7 +216,7 @@
   display: block;
   width: 16px;
   height: 16px;
-  border-radius: calc(var(--radius) - 4px);
+  border-radius: calc(var(--radius-inner) - 4px);
   background: var(--primary);
   transform: translateX(0);
   transition:
@@ -219,22 +261,23 @@
 /* ---- List card: the one navigable row-card ------------------------------
    Used by the lesson catalog; Express menu rows lean the same way. */
 [data-slot="list-card"] {
-  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--surface);
-  transition:
-    border-color var(--motion-feedback) var(--motion-ease-out),
-    background-color var(--motion-feedback) var(--motion-ease-out);
+  transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
-[data-slot="list-card"]:is(:hover, :focus-within, [data-started]) {
-  border-color: var(--selected-border);
+[data-slot="list-card"]:has(a:hover) {
+  background: var(--vocabulary-hover);
 }
+:root[data-theme="dark"] [data-slot="list-card"] { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
 [data-slot="list-card"] a > svg:last-child,
 .express-menu-row > svg:last-child {
   transition: transform var(--motion-rise) var(--motion-ease-glide);
 }
-:is([data-slot="list-card"]:hover a, a.express-menu-row:hover, a.express-menu-row:focus-visible) > svg:last-child {
-  transform: translateX(4px);
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-slot="list-card"] a:is(:hover, :focus-visible), a.express-menu-row:hover, a.express-menu-row:focus-visible) > svg:last-child {
+    transform: translateX(4px);
+    color: var(--primary);
+  }
 }
 
 /* ---- Hub tile: a door into a section ---------------------------------------
@@ -285,13 +328,10 @@
 .hub-tile:not([data-featured]) {
   min-height: 268px;
   padding-top: 172px;
-  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
 }
 .hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
-.hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
-.hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hub-tile[data-featured]:focus-visible { outline-color: var(--glow); outline-offset: -6px; }
 .hub-tile[data-featured][data-ink]:focus-visible { outline-color: var(--primary); }
@@ -317,14 +357,6 @@
   height: 100%;
   opacity: 0;
   pointer-events: none;
-}
-/* The shader draws over the whole border box, so the canvas must cover it too;
-   inset from the padding box would stretch the frame by the border width. */
-.hub-tile:not([data-featured]) > .hub-ink-gl {
-  top: -1px;
-  left: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
 }
 :is(.hub-tile, .study-hero)[data-gl] > .hub-ink-gl { opacity: 1; }
 :is(.hub-tile, .study-hero)[data-gl] > :is(.hub-flood, .hub-mark) { visibility: hidden; }
@@ -467,7 +499,8 @@
     repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
     repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
 }
-.night-panel .hanzi-cells {
+.night-panel .hanzi-cells,
+[data-slot="progress-cells"][data-tone="night"].hanzi-cells {
   --cell-rule: rgb(255 255 255 / 0.36);
   --cell-guide: rgb(255 255 255 / 0.18);
 }
@@ -498,6 +531,36 @@
   from { opacity: 0; scale: 1.4; }
 }
 
+/* ---- Status marks: state beside plain words, never a tinted pill ---------- */
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--foreground);
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+.status-mark-cell {
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--selected-border);
+  border-radius: var(--radius-cell);
+  background: linear-gradient(to top, var(--accent) 50%, transparent 50%);
+}
+.status-mark-pip {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: -2px;
+  rotate: 45deg;
+  background: var(--gold);
+}
+.status-mark-flag { flex: none; color: var(--destructive); fill: var(--destructive); }
+.status-mark[data-state="partial"] { color: var(--warning-text); }
+.status-mark-warning { flex: none; }
+
 /* ---- Result band: bottom-of-screen checked-answer feedback ---------------- */
 [data-slot="result-band"] {
   position: fixed;
@@ -505,7 +568,7 @@
   right: 0;
   bottom: var(--chrome-nav, 0px);
   z-index: 30;
-  border-top: 2px solid var(--rule);
+  border-top: 2px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
   padding: 14px 18px max(14px, env(safe-area-inset-bottom));
@@ -705,7 +768,7 @@
   z-index: 60;
   width: min(320px, calc(100vw - 24px));
   padding: 12px 14px;
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--foreground);
@@ -721,12 +784,11 @@
 .bubble-attribution {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius);
-  background: var(--muted);
-  color: var(--primary);
+  color: var(--muted-foreground);
   font-size: var(--type-micro);
   font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .bubble-close[data-slot="button"] {
   flex: none;
@@ -739,4 +801,46 @@
 }
 .bubble-body > :last-child {
   margin-bottom: 0;
+}
+
+/* ---- Settings rows: label and hint left, control right ----------------- */
+.setting-group {
+  padding: 6px 20px 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+:root[data-theme="dark"] .setting-group { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+.setting-group + .setting-group { margin-top: 16px; }
+.setting-group-title {
+  margin: 12px 0 2px;
+  font-size: var(--type-label);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: 52px;
+  padding: 10px 0;
+}
+.setting-row + .setting-row,
+.setting-rows > * + .setting-row { border-top: 1px solid var(--border); }
+.setting-row-text { display: grid; gap: 2px; flex: 1 1 240px; min-width: 0; }
+.setting-row-label { font-weight: 600; color: var(--foreground); }
+.setting-row-hint { margin: 0; font-size: var(--type-label); color: var(--muted-foreground); }
+.setting-row-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 100%; }
+@media (max-width: 759px) {
+  .setting-row-control { justify-content: flex-start; }
+}
+.setting-row-note {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--type-label);
+  color: var(--muted-foreground);
 }

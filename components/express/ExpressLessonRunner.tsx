@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Check, ChevronRight } from "lucide-react";
+import { CheckIcon, ChevronRightIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HanziCells } from "@/components/ui/hanzi-cells";
@@ -688,7 +689,7 @@ function LessonRunnerLoaded({
                   aria-pressed={currentSectionStudied}
                   onClick={() => void writeProgress(activeBlock.section.id, true)}
                 >
-                  {currentSectionStudied ? <Seal data-size="sm" /> : <Check aria-hidden="true" />}
+                  {currentSectionStudied ? <Seal data-size="sm" /> : <CheckIcon aria-hidden="true" />}
                   {currentSectionStudied ? t("Section studied") : t("Mark section studied")}
                 </Button>
                 <p className="small muted m-0">
@@ -730,7 +731,7 @@ function LessonRunnerLoaded({
                     aria-pressed={currentSectionStudied}
                     onClick={() => void writeProgress(activeBlock.section.id, true)}
                   >
-                    <Check aria-hidden="true" />
+                    <CheckIcon aria-hidden="true" />
                     {currentSectionStudied ? t("Section studied") : t("Mark section studied")}
                   </Button>
                   {activeBlockIndex + 1 < visibleBlocks.length ? (
@@ -740,7 +741,7 @@ function LessonRunnerLoaded({
                       onClick={() => selectSection(visibleBlocks[activeBlockIndex + 1].section.id)}
                     >
                       <T>Next section</T>
-                      <ChevronRight aria-hidden="true" />
+                      <ChevronRightIcon aria-hidden="true" />
                     </Button>
                   ) : null}
                 </>
@@ -774,7 +775,7 @@ function LessonRunnerLoaded({
                     <p className="m-0 meaning text-(length:--type-body)">
                       {meaning ?? t("Meaning not supplied")}
                     </p>
-                    {pos ? <Badge variant="secondary" className="w-fit">{pos}</Badge> : null}
+                    {pos ? <span className="text-(length:--type-label) text-muted-foreground">{partOfSpeechName(pos, t)}</span> : null}
                     <StudyAidBubbles
                       hanzi={hanzi}
                       pinyin={pinyin}
@@ -950,7 +951,7 @@ function LessonRunnerLoaded({
                         <Button asChild variant="secondary" size="sm">
                           <Link href={`/express/grammar/${category}/${pointId}?book=${encodeURIComponent(bookId)}`}>
                             <T>Worked examples & check</T>
-                            <ChevronRight size={16} aria-hidden="true" />
+                            <ChevronRightIcon size={16} aria-hidden="true" />
                           </Link>
                         </Button>
                       ) : null}

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import { Check, X } from "lucide-react";
+import { CheckIcon, CloseIcon } from "@/components/icons";
 import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -39,6 +39,7 @@ export function ChoiceTile({
       type={type}
       role={role}
       data-slot="choice-tile"
+      data-icon-host=""
       data-state={state}
       data-variant={variant}
       aria-pressed={resolvedPressed}
@@ -53,9 +54,9 @@ export function ChoiceTile({
       ) : null}
       <span className="choice-tile-label">{children}</span>
       {state === "correct" ? (
-        <Check aria-hidden="true" className="choice-tile-icon" />
+        <CheckIcon aria-hidden="true" className="choice-tile-icon" />
       ) : state === "incorrect" ? (
-        <X aria-hidden="true" className="choice-tile-icon" />
+        <CloseIcon aria-hidden="true" className="choice-tile-icon" />
       ) : null}
     </button>
   );

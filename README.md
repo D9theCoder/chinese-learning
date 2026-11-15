@@ -167,7 +167,10 @@ The locally served syllable recordings retain their
 [attribution](public/phonetics/ATTRIBUTION.md) and
 [Unlicense](public/phonetics/LICENSE). Study screens omit repeated provenance and
 license disclaimers; these documents and the original license files remain part
-of the application.
+of the application. The syllable clips under `public/phonetics/syllables/` (phonetic contrasts)
+are from [audio-cmn](https://github.com/hugolpz/audio-cmn) by Chen Wang, CC BY-SA; see
+their [attribution](public/phonetics/syllables/ATTRIBUTION.md) and
+[licence](public/phonetics/syllables/LICENSE).
 
 ## Checks
 

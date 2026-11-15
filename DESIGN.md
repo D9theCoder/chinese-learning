@@ -1,6 +1,6 @@
 ---
-name: Chinese learning
-description: A practice copybook for personal Chinese study.
+name: EZ Chinese
+description: A practice copybook for personal Chinese study, played like a game.
 colors:
   primary: "#1f2a44"
   primary-hover: "#2d3c5e"
@@ -41,7 +41,6 @@ colors:
   dialogue-border: "#e2e2dc"
   table-head: "#ecece7"
   skeleton: "#dadad4"
-  brand-border: "#6f7c99"
   header-muted: "#cfd6e6"
   rule: "#8fc0a6"
   rule-guide: "#c4dfd0"
@@ -97,7 +96,8 @@ typography:
     lineHeight: 1.7
 rounded:
   cell: "0px"
-  surface: "8px"
+  inner: "8px"
+  surface: "16px"
   control: "12px"
 spacing:
   "4": "4px"
@@ -217,24 +217,40 @@ components:
     backgroundColor: "{colors.primary}"
 ---
 
-# Design System: Chinese learning
+# Design System: EZ Chinese
 
 ## Overview
 
 **Creative North Star: "The copybook"** (replaces "Bilingual exhibition labels" on 2026-11-15, chosen by the owner after a critique found the earlier look too rounded and generic).
 
-The interface is a practice copybook the learner fills in. Hanzi are set in a regular-script (Kai) face, the model a learner copies, and titles sit one character per ruled practice cell with dashed centre guides. Surfaces are gently rounded paper cards (`8px`) ruled in the copybook's printed grid green, practice cells and seals stay square (`0px`), and pressable controls use `12px` corners with a 3px bottom edge. Finished work is stamped with a cinnabar seal. The world lends type, palette, density and that one signature move; layout, navigation and controls stay standard so the app remains a working tool.
+The interface is a practice copybook the learner fills in. Hanzi are set in a regular-script (Kai) face, the model a learner copies, and titles sit one character per ruled practice cell with dashed centre guides. Surfaces are rounded sheets of paper (`16px`) with no outline, the copybook's printed grid green is kept for the grid itself, practice cells and seals stay square (`0px`), and pressable controls use `12px` corners with a 3px bottom edge. Finished work is stamped with a cinnabar seal. The world lends type, palette, density and that one signature move; layout, navigation and controls stay standard so the app remains a working tool.
 
 The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a phone (desktop is the adaptation); not imposing (one small thing to do at a time, no walls of fields or pages of blanks); and fun like a game rather than a digital book on interactive surfaces. Tapping, choosing and instant feedback beat typing into boxes and scrolling long pages. The system gives the current study task one clear primary action and uses explicit text for availability and partial content.
 
 **Key Characteristics:**
 
 - Kai-script Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.
-- Three-step radius scale by role: copybook artefacts at `0px`, surfaces at `8px`, pressable controls at `12px`.
+- Three-step radius scale by role: copybook artefacts at `0px`, surfaces at `16px`, pressable controls at `12px` (shapes nested inside a control at `8px`).
 - Indigo ink (`#1f2a44`) as cover cloth and ink, printed grid green rules (`rule`), light grid-green selection (`accent`), cinnabar for seals.
 - English controls with visible source and availability labels.
-- Flat ruled panels, pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.
+- Flat paper panels without outlines, pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.
 - Brief state changes (press-down on tap, seal stamp, step slide) that respect reduced motion.
+
+## One viewport first
+
+The owner's 2026-11-15 direction (built from `docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating fun fact (see Celebrations and the fun fact), both off under reduced motion. Sheets and dialogs enter on the vertical axis only.
+
+## Brand
+
+The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun, never translated, and lives outside the i18n catalogue (`brandName` in `components/brand/BrandMark.tsx`). The repository, package and IndexedDB names keep their old names so learner records stay reachable.
+
+**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `npm run assets:icons`, inside the maskable safe circle. The source concepts live in `docs/kanban/ongoing/ez-chinese-logo/concept-b/`.
+
+**Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
+
+**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating fun fact. Never inside reading content and never more than one on a screen.
+
+**Clearance.** The mark was generated to a brief forbidding resemblance to existing characters; that is a design constraint, not a trademark clearance. Do a visual similarity check against existing language-app mascots before public hosting.
 
 ## Colors
 
@@ -268,7 +284,7 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 - **Warning Gold** (`warning-background` / `warning-text`): partial material, practiced-but-not-mastered states, and availability warnings.
 - **Error Red** (`destructive`, `danger-background`, `error-text`): errors, failures, incorrect-answer band, and flagged items.
 
-**Surface details.** `dialogue-border` separates dialogue lines, `table-head` shades source-table headings, `skeleton` fills loading placeholders, and `brand-border` and `header-muted` outline the monogram and quiet the indigo header's secondary text.
+**Surface details.** `dialogue-border` separates dialogue lines, `table-head` shades source-table headings, `skeleton` fills loading placeholders, and `header-muted` quiets the indigo header's secondary text.
 
 **Control boundaries and pressable edges.** `control-border` meets (3:1) against surfaces and the study ground and is reserved for boundaries that must stay perceivable: text inputs, textareas, selects, checkboxes, outlined buttons, choice tiles, and the character-picker search group. Pressable controls also define paired darker bottom-edge tokens (`primary-edge`, `control-edge`, `accent-edge`, `danger-edge`, `success-edge`, `on-night-edge`) for the 3px resting edge. Row boundaries, table cells, and other separators stay on the quieter `border`. Focus blue (`focus`) identifies keyboard focus. The warning, error, writing-guide, writing-outline, writing-highlight, `selected-border` (`#3f8f6b`, dark `#5fb58c`), and translucent indigo `sheet-overlay` (`#141c2e70`, dark `#0a0c14b3`) tokens retain their specialized source roles. Scrollbars use a neutral `scrollbar-thumb` so page chrome does not compete with study content.
 
@@ -300,7 +316,9 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 
 ## Layout
 
-The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 7.5rem), plus the bottom safe area, leaving room for fixed navigation and the bottom result band as text grows. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains. The brand link has a 44px minimum activation height. Its decorative monogram retains the existing 34px square and 20px glyph while the adjacent product name grows and wraps at word boundaries with enlarged text.
+The centered application frame caps at (1320px). The phone header has a minimum height of (76px), with (16px 24px) padding, and holds the brand lockup, a search icon button (to `/vocabulary`), the theme switch and Settings.
+
+**Desktop header as study bar (round two).** From 760px the header is 64px tall and does what the rail cannot: find, resume and show today (`components/layout/StudyBar.tsx`). Left to right and in keyboard order: the brand lockup; a global search field (max 520px, the 40px compact `InputGroup`, a darker well on the night ground that lifts to paper on focus) that opens `/vocabulary?q=…` or drives the search page's query in place, with `/` focusing it from anywhere outside a text field (shown as a key hint); the Today strip; the theme switch; and Settings as an icon button. The Today strip has three links, each hidden until it has something to say: reviews due (to `/review`), today's writing goal as mini practice cells (to `/writing`, shown once any character has been written), and Continue, the lesson being read as "L3 · 你叫什么名字" (to its saved place). They read existing IndexedDB records only; no streak or score is invented here. Below 1100px the counters collapse to icons with counts. The header's grid green is the fixed light `--header-grid` (`#8fc0a6`) in both themes because the header is always night. Main content uses (32px 22px 7.5rem), plus the bottom safe area, leaving room for fixed navigation and the bottom result band as text grows. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains. The brand link has a 44px minimum activation height and the accessible name "EZ Chinese, home"; its decorative mark is 36px and the live-text wordmark beside it scales with the learner's text size.
 
 At (760px), navigation becomes a left rail of (205px) that stays available while content scrolls: it is sticky at the viewport top with a (100dvh) height bound and its own overflow scroll, so every destination stays reachable at short window heights. Main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. Home's hero panel keeps compact top clearance above its title cells (`pt-28` on phones, `pt-24` on desktop) so the calligraphic mark sits cleanly beside the heading without an empty band. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
 
@@ -314,12 +332,16 @@ Phonetic scalar arrays use semantic lists without discarding source values or ne
 
 The Lessons area (`/lessons`) is **the book**: the complete canonical lesson in source order, for reading and reference, with no answer fields, no gamification, and no scoring. The former Learning / Original source view split is removed from the reader (any previously stored `learning` mode maps to **Paged** and `source` maps to **Full page**).
 
-A persisted layout toggle in `lib/storage/preferences.ts` (alongside Pinyin/Meanings visibility in the sticky reader toolbar) lets the learner choose:
+A persisted layout preference in `lib/storage/preferences.ts` lets the learner choose (it sits with Pinyin/Meanings visibility in the reader's **View** popover, since all three are set once):
 
 - **Paged (default):** splits the lesson into slides, one section per slide, and splits long sections at natural breaks (vocabulary in groups, dialogue by exchange) so a slide rarely needs scrolling on a phone. Splitting never reorders, drops, or merges source content. Previous and Next stay in thumb reach, and navigation helpers (`LessonMinimap.tsx`, `use-fragment-navigation.ts`) keep position visible, jump to any section, and resolve fragment links to the right slide.
 - **Full page (legacy):** renders the full canonical lesson on one scrolling page with the same improved typography, spacing, section separation, minimap navigation, and fragment-link resolution.
 
-**Listening and exercises in the book.** Listening sections that hold only corpus audio metadata (`audio_meta`) offer device pronunciation (`lib/express/speech.ts`) for their printed Hanzi: playback starts only on tap, is labelled as the device voice rather than a textbook recording, and stays hidden with a stated reason when no local Mandarin voice is available. Source exercises appear as printed with a **Practise this** link into Express Learn (`sourceLink` connects both directions).
+**Compact top.** The reader opens on one header row: a back icon, the lesson title in practice cells with its sound button, pinyin and English on the same line from 760px (their own line on phones), and the **View** button (icon only below 480px). The lesson number and a quiet `partial` status mark sit in one small line below. Studied counts appear once, in the section map (and in the pager below 1100px), never as a separate sentence. The first section heading sits on the paper with no rule; its English title leads in primary ink and the printed Chinese title follows muted.
+
+**Listening and exercises in the book.** The audio-track panel is gone. A section with printed Hanzi, audio metadata and an available Mandarin voice carries one ghost speaker button in its heading (`SectionVoiceButton`); its device-voice attribution lives in the button's accessible name and tooltip ("Play this section (device voice)") and in Settings, not in a sentence on the page. With no voice or no printed Hanzi the button is absent. Bare pinyin is never handed to the device voice: syllable drills play bundled recordings or stay silent. Each source exercise opens with `ExerciseHeading`: its printed number in a 28px practice cell, the printed Chinese instruction as the heading with its sound, the English instruction below, and **Practise this** at the right linking into Express Learn (`sourceLink` connects both directions).
+
+**Provenance is a developer tool.** "Source & verification", canonical IDs, page numbers, extraction method and printed audio-track numbers render only outside production or with `NEXT_PUBLIC_SHOW_PROVENANCE=true` (`lib/dev/provenance.ts`, `SourceDetails`). Availability that affects the learner (partial content, a missing voice, upcoming levels) stays visible in production.
 
 ### Express Learn interaction model (Decision 6)
 
@@ -336,7 +358,7 @@ Phone content stays in one reading column above the safe-area-aware bottom bar (
 
 ## Elevation & Depth
 
-There are no box shadows. Depth comes from white surfaces on the neutral study ground, subtle borders, and the translucent indigo vocabulary overlay (`#141c2e70`, dark `#0a0c14b3`). Layering is explicit: reader tools (z-index 10), mobile navigation (20), the bottom `ResultBand` (30) and tutor launcher (30), the tutor panel (40), overlay (50), sheet (51), `Bubble` popovers (60), the tutor's history popover (61), and the focus-revealed skip link (100). Popovers and select menus are flat like every other surface: a border, no shadow.
+There are no box shadows. Depth comes from white surfaces on the neutral study ground, subtle borders, and the translucent indigo vocabulary overlay (`#141c2e70`, dark `#0a0c14b3`). Layering is explicit: reader tools (z-index 10), mobile navigation (20), the bottom `ResultBand` (30) and tutor launcher (30), the tutor panel (40), overlay (50), sheet (51), `Bubble` popovers (60), the tutor's history popover (61), and the focus-revealed skip link (100). Popovers, select menus and `Bubble` float without a scrim and may open over a white card, so they keep a 1px neutral `border` hairline (never `rule`) and no shadow. Cards, sheets and dialogs have no outline at all. In the dark theme a surface carries a 1px inset top highlight (`inset 0 1px 0 rgb(255 255 255 / 0.04)`) so it does not melt into the `#141311` ground; it is an inset line, not a drop shadow.
 
 **Permitted motion (Decision 7).** Motion is restrained to three shared gestures: press-down on tap (collapsing a pressable control's 3px bottom edge to 1px while shifting top padding down 2px), seal stamp (`seal-press`, 240ms), and step/band slide transitions (such as `ResultBand` entering and sliding selection indicators), alongside the existing subtle transitions on buttons/overlays (110ms–180ms) and Review/Writing feedback. Reading sections do not animate on scroll; no CSS transform touches the writing drawing surface; no hover lifts are added. Reduced motion (`prefers-reduced-motion: reduce`) disables press-down collapse, seal stamps, step slides, and all CSS animations and transitions (and sets writing stroke fade to zero); meaningful labels and status icons remain. Quiz animations remain the documented expressive exception (also stopped under reduced motion).
 
@@ -349,12 +371,13 @@ The full-corpus character picker is the deliberate exception for overlays: it op
 Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0px/2px rule):
 
 - **Copybook artefacts (`--radius-cell: 0px`):** `HanziCells`, `Seal`, practice cells, writing canvas grid, and ruled lines stay strictly square.
-- **Surfaces (`--radius: 8px`):** cards, panels, source sections, night covers, dialogs, sheets, `Bubble` popovers, the quiz stage, and the tutor panel take 8px corners.
+- **Surfaces (`--radius: 16px`, round two):** cards, panels, source sections, night covers, dialogs, sheets, `Bubble` popovers, the quiz stage, and the tutor panel take 16px corners.
+- **Nested inside a control (`--radius-inner: 8px`):** the switch track, the segmented thumb and key hints, so they sit concentric with their 12px parent.
 - **Pressable controls and compact tags (`--radius-control: 12px`):** `Button`, `ChoiceTile`, inputs, selects, checkboxes, character chips, segmented options, status tags, and notices take 12px corners, never pill shapes (except existing decorative illustrations).
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
-Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The outlined brand mark stays a 34px square. Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
 
@@ -364,10 +387,10 @@ Three shapes stay round because they are pictures, not interface: the header's s
 - **`Seal`** (`components/ui/seal.tsx`): a small square (`--radius-cell: 0px`) cinnabar stamp with one Kai character (完 by default), tilted -4°, pressed in over 240ms (`prefers-reduced-motion` disables the animation). It is decorative and always sits beside the status in words. It marks studied sections, lessons with studied sections, clean finished writing, filled goal cells, and correct `ResultBand` outcomes.
 - **Pressable controls (Decision 7):** `Button` (solid, secondary, outline, destructive, and gold variants) and `ChoiceTile` carry a 3px solid bottom edge in a darker tone of their own colour (`--primary-edge`, `--control-edge`, `--accent-edge`, `--danger-edge`, `--success-edge`, `--on-night-edge`), with `--radius-control` (`12px`), no drop shadow, and no pill shape. On active press (under `prefers-reduced-motion: no-preference`), the bottom edge collapses from 3px to 1px and top padding shifts 2px so adjacent layout does not jump. State never relies on the bottom edge alone: colour, icon, pressed/selected semantics, and text cues stay present.
 - **`ChoiceTile`** (`components/ui/choice-tile.tsx`, styled in `ui.css`): pressable choice (`variant="choice"`) and word-bank tile (`variant="tile"`) primitive with `default`, `selected`, `correct`, and `incorrect` states, disabled support, optional `keyHint`, minimum 44px touch target, 3px collapsing bottom edge, and Check/X icons + `aria-description` on checked states without altering the option's accessible name.
-- **`Switch` and `SwitchField`** (`components/ui/switch.tsx`, styled in `ui.css`): the on/off control for a display preference that applies at once, such as Pinyin and Meanings in the lesson reader. The track is 42 by 24px with `--radius` (`8px`) corners and a 16px thumb with 4px corners (the track radius less its inset), never a pill or a circle; it carries a 2px bottom edge (`--control-edge`, `--primary-edge` when on). Off is a `surface` track with a `primary` thumb; on is a `primary` track with a `primary-foreground` thumb that slides 18px (no slide under `prefers-reduced-motion`). `SwitchField` wraps the switch and its visible label in one `Label` row at least 44px tall, so the whole row is the tap target. Mutually exclusive choices stay segmented controls; a switch is for one independent setting.
+- **`Switch` and `SwitchField`** (`components/ui/switch.tsx`, styled in `ui.css`): the on/off control for a display preference that applies at once, such as Pinyin and Meanings in the lesson reader. The track is 42 by 24px with `--radius-inner` (`8px`) corners and a 16px thumb with 4px corners (the track radius less its inset), never a pill or a circle; it carries a 2px bottom edge (`--control-edge`, `--primary-edge` when on). Off is a `surface` track with a `primary` thumb; on is a `primary` track with a `primary-foreground` thumb that slides 18px (no slide under `prefers-reduced-motion`). `SwitchField` wraps the switch and its visible label in one `Label` row at least 44px tall, so the whole row is the tap target. Mutually exclusive choices stay segmented controls; a switch is for one independent setting.
 - **`ResultBand`** (`components/ui/result-band.tsx`, styled in `ui.css`): bottom-of-screen feedback band for a checked answer (`correct` / `incorrect` variants). Displays the outcome heading (plus `Seal` on correct), optional message slot, and primary/secondary actions in thumb reach, announces outcome + message through a `role="status"` live region, sits flat with a 2px top border, respects `env(safe-area-inset-bottom)` and `--chrome-nav` bottom navigation clearance, and animates in with a brief slide under `prefers-reduced-motion: no-preference`.
-- **`Bubble`** (`components/ui/bubble.tsx`, styled in `ui.css`): tap-triggered popover (never hover-only) built on the shared `Popover` and `Button`. Provides a 44px trigger, explicit dismiss button (restoring focus to the trigger) plus Escape/outside-click dismissal, keyboard and screen-reader accessibility, flat `8px` surface (`box-shadow: none`), and a visible **Study tip** attribution slot (`data-slot="bubble-attribution"`) so authored learning notes stay visibly distinct from textbook source text.
-- **Night panel as cover.** `.night-panel` is a copybook cover: solid `night` (`#1f2a44`, dark `#1e2538`), `8px` surface corners, one printed frame inset 6px, no gradient glow. Its primary action (`data-tone="gold"`, name kept for compatibility) is a paper-white button with `night-deep` text; inside the quiz the same tone stays gold.
+- **`Bubble`** (`components/ui/bubble.tsx`, styled in `ui.css`): tap-triggered popover (never hover-only) built on the shared `Popover` and `Button`. Provides a 44px trigger, explicit dismiss button (restoring focus to the trigger) plus Escape/outside-click dismissal, keyboard and screen-reader accessibility, flat 16px surface with a 1px neutral `border` hairline because it floats with no scrim (`box-shadow: none`), and a visible **Study tip** attribution, set as a small uppercase eyebrow in `muted-foreground` rather than a pill, (`data-slot="bubble-attribution"`) so authored learning notes stay visibly distinct from textbook source text.
+- **Night panel as cover.** `.night-panel` is a copybook cover: solid `night` (`#1f2a44`, dark `#1e2538`), 16px surface corners, one printed frame inset 6px, no gradient glow. Its primary action (`data-tone="gold"`, name kept for compatibility) is a paper-white button with `night-deep` text; inside the quiz the same tone stays gold.
 - **`Progress cells`.** `<Progress cells>` draws a small goal as one practice cell per unit (`0px` square cells); it keeps the `progressbar` role and values. Each cell has one of three states: `pending` (empty ruled cell), `visited` (filled with grid-green `accent` and a `selected-border` rule, no seal), and `finished` (stamped with a seal). Only finished work is stamped: a step that was opened or passed is `visited`. Callers pass `cellStates` for step and question trackers, or `value` with an optional `visited` count, and a text summary that states the position and the finished count. The writing goal and step progress use it. The bar form remains for larger counts.
 - **Quiet zeros.** A lesson row shows no studied badge until a section is studied, and the Lessons cover shows its counters only once something is started.
 - **Tutor tab.** Below 760px the tutor launcher is a slim tab on the right edge (about 30px wide, 48px tall) sitting in the page margin, so it does not cover controls; from 760px it is the labelled button in the corner.
@@ -439,7 +462,7 @@ implementation.
 | Search scope filters | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Compact, mutually exclusive in-page search scopes with accessible panels |
 | Informational and failure notices | `Alert` with explicit variants | Consistent severity, recovery guidance and status announcements |
 | Vocabulary overlay | Shared `Dialog` / `Sheet` composition | Consistent overlay, title, description, close control and focus restoration |
-| Panels and informational tags | `Card`, `Badge`, `Separator` | Flat 8px surfaces, meaningful status labels and predictable spacing |
+| Panels, status and counts | `Card`, `StatusMark`, `Badge` (counts only), `Separator` | Flat 16px paper surfaces, copybook status marks beside words, and predictable spacing |
 | Loading and empty states | `Skeleton`, `Empty` | Consistent feedback and useful next actions |
 
 Use visible labels and help text for essential instructions. Placeholder text
@@ -455,35 +478,32 @@ layout and interaction work.
 
 ### Required iconography
 
-Use `lucide-react` for every interface icon. The current implementation uses a
-thin shared mapping; extend it or use Lucide components directly. This is
-an explicit owner requirement following the Review and Settings glyph critique.
+The interface uses its own SVG set in `components/icons/`; `lucide-react` is not a dependency and `scripts/check-ui-foundation.mjs` rejects any import of it. Every icon is a component built on `IconBase` (24px grid, `currentColor` 2px stroke, round caps and joins, `aria-hidden` unless labelled, `size` defaulting to 22) and is exported by meaning from `@/components/icons`. Navigation uses `Icon` in `components/layout/Icon.tsx`, which keeps the `name` keys.
 
-| Current icon key | Lucide component |
+| Icon key | Component |
 |---|---|
-| `home` | `House` |
-| `book` | `BookOpen` |
-| `pen` | `PencilLine` |
-| `review` | `History` |
-| `settings` | `Settings` |
-| `arrow` | `ArrowRight` |
-| `close` | `X` |
-| `search` | `Search` |
-| `check` | `Check` |
-| `back` | `ArrowLeft` |
-| `filters` | `SlidersHorizontal` |
-| `previous` | `ChevronLeft` |
-| `next` | `ChevronRight` |
-| `express` | `Zap` |
-| `quiz` | `Gamepad2` |
+| `home` | `HomeIcon` |
+| `book` | `BookIcon` |
+| `pen` | `PenIcon` |
+| `review` | `ReviewIcon` |
+| `settings` | `SettingsIcon` |
+| `arrow` | `ArrowRightIcon` |
+| `back` | `ArrowLeftIcon` |
+| `close` | `CloseIcon` |
+| `search` | `SearchIcon` |
+| `filters` | `FilterIcon` |
+| `previous` | `ChevronLeftIcon` |
+| `next` | `ChevronRightIcon` |
+| `express` | `BoltIcon` |
+| `quiz` | `QuizIcon` |
 
-Use 22px navigation icons, a shared 2px stroke width, inherited control colors,
-and centered alignment. Express any purposeful size changes through shared
-variants. Keep decorative icons hidden from assistive technology and label
-icon-only controls. Check actual rendered glyphs in active, inactive, disabled,
-and focus states on phone and desktop. The interface-icon rule applies to UI
-symbols; Hanzi Writer geometry and canonical textbook material retain their
-separate content and licensing requirements.
+Other glyphs are imported directly by component name (`CheckIcon`, `SpeakerIcon`, `StopIcon`, `BookmarkIcon`, `FlameIcon`, `DeckIcon`, `ViewIcon` and so on). Add a drawing to `components/icons/`, export it from `index.ts` and give it a gesture in `icons.css`; do not inline interface icon paths in feature code.
+
+**Character.** Three rules give the set one brush-and-paper hand: (1) terminals are round and slightly long, like a lifted brush; (2) every icon has exactly one filled accent shape painted with `fill="var(--icon-accent)"` and `stroke="none"`, so the set is duotone (`--icon-accent` is `currentColor` at 22%, the grid green on the active navigation item); (3) corners use one 2px radius, and enclosed shapes echo the practice cell where natural (quiz, grid, settings). Keep coordinates on the 24 grid and avoid detail below about 1.5 units so icons stay crisp at 16, 18, 22 and 28px.
+
+**Motion.** CSS only, in `components/icons/icons.css`; no JavaScript and no SMIL. A drawing marks moving pieces with `data-part`, and a control that should animate its icon carries `data-icon-host` (`Button`, `ChoiceTile`, navigation links, hub and lesson rows). The gesture plays once on host `:hover` and `:focus-visible` inside `(hover: hover)`, and once on `:active` for touch. Each gesture is 300 to 500ms with ease-out and animates only `transform`, `opacity` or `stroke-dashoffset`; nothing loops (a loader spins through the caller's own `animate-spin`). Every gesture is off under `prefers-reduced-motion: reduce` and under `:root[data-celebrations="off"]`.
+
+Use 22px navigation icons, a shared 2px stroke width, inherited control colors, and centered alignment. Express any purposeful size changes through shared variants. Keep decorative icons hidden from assistive technology and label icon-only controls. Check actual rendered glyphs in active, inactive, disabled, and focus states on phone and desktop. The interface-icon rule applies to UI symbols; Hanzi Writer geometry and canonical textbook material retain their separate content and licensing requirements.
 
 ### Buttons
 
@@ -493,19 +513,43 @@ All interactive elements share a (3px) focus-blue outline offset by (4px). Disab
 
 ### Chips
 
-Character chips are direct one-character targets, with minimum width and height (52px), `12px` control corners, and the 3px collapsing bottom edge. Selected buttons use grid-green (`accent`), `selected-border`, and `accent-edge`. Vocabulary-sheet character links retain the unselected white style. Status tags are smaller informational labels with normal or warning colors; they are not touch actions.
+Character chips are direct one-character targets, with minimum width and height (52px), `12px` control corners, and the 3px collapsing bottom edge. Selected buttons use grid-green (`accent`), `selected-border`, and `accent-edge`. Vocabulary-sheet character links retain the unselected white style.
+
+### Status marks
+
+State is a small mark beside plain words, never a tinted pill (`components/ui/status-mark.tsx`, styled in `ui.css`): nothing for not started (quiet zeros), a half-filled practice cell for in progress, the cinnabar `Seal` for done ("Studied", "Written"), the seal with a gold pip for done cleanly ("No mistakes"), a filled `destructive` bookmark for flagged, and the warning glyph in `warning-text` for partial content, stated in words. Marks are 16 to 20px; the shape and the words both differ so state never rests on colour. `Badge` remains for true counts only. Corpus field names ("Number", "Prompt", "Pair", "Explanation") are never printed as pills: known content shapes get their own layout, and an unknown field falls back to a quiet uppercase eyebrow (`.source-label`).
+
+### Notices
+
+`StudyAlert` has three levels. **Helper** (`variant="helper"`): routine information as plain `muted-foreground` small text beside what it describes, no box. **Note** (`info`, `success`, `warning`): a borderless well in the tone's tint with a 28px medallion (8px corners) in the tone colour holding the icon, an optional bold lead (`title`) and the body; never a full-width colour bar and never a coloured side stripe. **Blocking error** (`error`): the note with a red medallion, the cause, and the recovery action inside it, with `role="alert"`. Success after a checked answer is the `ResultBand`; success after a settings action is a toast.
 
 ### Cards / Containers
 
-White, flat panels (`8px` `--radius`) frame one study unit. Their shared surface radius, printed `rule` or `border`, and padding establish the main container grammar. Source sections preserve heading space and separate footer actions with a quiet divider border. Lesson catalog entries are individual bordered cards (revised 2026-11-03); their metadata explicitly labels `Extraction:`.
+**Paper, not frames (round two).** A container is a sheet of white paper (`surface`) on the study ground with 16px corners and **no outline**; tone and spacing separate it. `Card`, `ListCard`, `Sheet`, `Dialog`, the lesson minimap, hub tiles and feature panels carry no border; only what floats without a scrim (`Bubble`, popovers, select menus) keeps a 1px neutral `border` hairline. A group inside a card is a tinted `muted` well with 12px corners; a card never contains a card and a well never contains a well. Cards never take the pressable bottom edge: a card that is a link (a lesson row, a result) shows it with a `vocabulary-hover` tint, a chevron that nudges 4px and the focus ring, never an edge or a lift. `rule` and `rule-guide` are **only** the printed grid (`HanziCells`, practice cells, `Progress cells`, writing guides, topic route cells); `scripts/check-ui-foundation.mjs` rejects `border-rule` in feature code outside those files.
+
+**Dividers.** A divider line separates rows of a list and nothing else: no rule under a heading, none between blocks that spacing already separates, none around a disclosure.
 
 ### Inputs / Fields
 
-Inputs, selects, and textareas use white backgrounds, a (1px) `control-border` that meets (3:1), `12px` control corners, minimum height (44px), and (10px 12px) padding. Carets use indigo ink (`primary`). Labels stay visible above fields. Checkboxes are (20px) with the same `control-border` within touch-sized label rows. Feedback appears in nearby text or notices; no separate field-error border treatment is implemented.
+Inputs, selects, textareas and input groups are a `muted` well with a (1.5px) `control-border` that meets (3:1), `12px` control corners, minimum height (44px), and (10px 12px) padding. On focus the ground lifts to `surface`, the border turns `primary` and a grid-green halo (`0 0 0 1px primary, 0 0 0 4px accent`) surrounds it; keyboard focus keeps the focus-blue outline outside the halo. Leading icons and trailing actions (clear, key hint, submit) sit inside the field through `InputGroup`; the search size is 52px (`data-size="search"`) and the header's compact field 40px (`data-size="compact"`). Carets use indigo ink (`primary`). Labels stay visible above fields. Checkboxes are (20px) with the same `control-border` within touch-sized label rows. Feedback appears in nearby text or notices; no separate field-error border treatment is implemented.
+
+### Celebrations and the fun fact
+
+Confetti is a canvas particle system (`components/writing/Confetti.tsx`): paper slips, square cells, gold pips and a few cinnabar seal squares in `gold`, `glow`, `cinnabar`, `accent`, `selected-border` and `surface`, with gravity, drag, sway and a flutter that narrows each piece as it turns. A clean character gets a short pop from the character (about 24 pieces, under a second). The character that meets the daily goal, or a cleared quiz, fires two cannons from the lower corners (90 pieces, three waves, about 2.5 seconds) that fall past the bottom edge. The canvas is its own layer and is removed when the last piece is gone. Celebrations: Subtle keeps the pop only; Off or reduced motion draws nothing.
+
+The fun fact of the day is a paper note carried by Ge-chan (`FloatingFunFact`), shown on Home and the Express hub only, once per day per device. It drifts right to left across the lower third over about 40 seconds with a gentle bob, above the bottom navigation and the tutor launcher and below overlays, and pauses on hover or focus. Opening it settles it in the lower right corner; Escape or the close button dismisses it until tomorrow. Under reduced motion or Celebrations off it waits, still, in that corner. The session recap keeps a borderless fact card.
+
+### Review deck
+
+Review's housekeeping is one secondary "Deck · N" button in the Review hero (outlined on the night panel), never rows at the foot of the page. It opens a bottom sheet (centred, 720px wide, one fixed height from 760px so tabs never move it) with three tabs: **Cards** (the card browser: find, pause, resume, remove), **Add** (chapter chips; one line says review fills itself and links to the smart-queue setting) and **Flagged** (the flagged-material list, embedded). Messages that point at paused cards carry an "Open Deck" button that opens the sheet on Cards; the empty state's "Add a chapter" opens it on Add.
+
+### Settings rows
+
+`components/ui/setting-row.tsx`: a `SettingGroup` is a paper sheet with a small uppercase heading; each `SettingRow` puts its label and a one-line hint at the left and the control at the right (below the text on phones), at least 52px tall, with `border` hairlines between rows (a list, so dividers are allowed). Controls by kind: on/off is a `Switch`; two to four exclusive options are a small segmented control; more is a select. No checkbox pairs and no select for two options. Settings groups are Reading, Study, Sound, Appearance and Data; a chip row of section links sits under the heading, and from 1040px the groups sit in two columns so Reading and Study share the first screen. A saved preference is a passing toast (`role="status"`), a failure a toast that stays until dismissed; the backup preview opens in a dialog. Display preferences that apply app-wide are mirrored onto `<html>` (`data-celebrations`, `data-tone-colors`).
 
 ### Navigation
 
-Desktop links pair (22px) Lucide icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) owned icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
 
 At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
@@ -523,29 +567,28 @@ The owner-approved mobile grouping of 2026-11-03 replaces the earlier five-slot
 arrangement. `/lessons/*`, `/appendices/*`, and `/express/*` select **Learn**;
 `/writing` and `/quiz/*` select **Practice**. `/vocabulary` selects **Search**.
 The desktop **Express Learn** and **Vocabulary** links retain their own selection.
-Source search also remains reachable through the visible **Search source** link
-in Express. Existing study routes, Home continuation, and the Home Quiz shortcut
+Search lives in the header (the desktop field, the phone search icon) and the
+**Search** tab; Express pages carry no separate search or flagged-material links
+(flagged material is reached from Home and the Review deck). Existing study routes, Home continuation, and the Home Quiz shortcut
 remain available.
-Choose Lucide `Zap` for Express and `Volume2` / `Square` for pronunciation and
-stop, at the existing shared stroke and control sizes.
+Express uses the owned bolt icon and pronunciation the owned speaker / stop
+icons, at the shared stroke and control sizes.
 
 ### Vocabulary and Writing
 
 Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath, and open a focused sheet. Its compact heading groups Hanzi, original pinyin, and independent pronunciation, leaving room for Close. Meaning follows, then combined source metadata, individual-character practice, explicit review enrollment, and provenance. Writing groups selected-character status with the resolved source word and printed pinyin before its previous/picker/next controls and primary practice action. Both character and source-word pronunciation remain independent controls. The canvas guides are interface geometry; licensed stroke geometry remains distinct from textbook diagrams. The sidecar's writing example shows only this interface frame.
 
+**Vocabulary sheet order.** Heading row: Hanzi, printed pinyin, then the part of speech in full as quiet text ("verb", "measure word"; `lib/corpus/part-of-speech.ts`, built from the corpus inventory, an unmapped value shown as printed) with measure words on the same line, the sound button and close. Then the meaning; up to two **Examples** (corpus sentences containing the word, the word's own lesson first, shortest first, with printed pinyin, the app-authored learning translation and a sound button; nothing is written or generated, and a missing field is simply absent); **Practice one character** with the B4 writing mark; and one action row: **Add to vocabulary review** and a small **See in lesson** link with the book icon. The sheet rises 16px with a fade on the vertical axis only; on desktop it is centred with margins, never a transform.
+
 Reading-list rows carry writing status as a compact cue inside the meaning cell: an icon with hidden text when neutral, icon plus text when finished, so lists stay dense and finished work stays distinguishable without color alone. The full badge remains in the sheet, the picker, and practice summaries, and the explanatory key is a labeled disclosure (inside Find and filter on Express word lists). Character-practice links carry a validated same-origin return destination, and writing shows a contextual Back action built from it; the source search keeps its submitted term, scopes, and selected entry in the URL so Back, reload, and the practice return restore the study context.
 
-Vocabulary search results use the same stacked row composition as Express,
-independently of pronunciation availability: Hanzi, nearby printed pinyin, then
-meaning, writing cue, and source-occurrence count with explicit gaps. A flat
-white list surface uses the existing 20px inset (12px on small phones), inset
-dividers, and centered detail/flag actions. Both All and Vocabulary scopes use
-this composition; lesson desktop columns retain their own layout.
+**Search (`/vocabulary`).** The field is the page: a visually hidden heading, then on phones the 52px search field sticky under the header; from 760px the header's own field is the search field and the page renders no second one. Results follow typing after a 300ms pause from one Han character or two Latin letters; Enter commits the term to history. The language is detected from the term (Han characters search Hanzi; tone marks or tone digits search pinyin; plain letters search pinyin and English); the override and Contains/Whole word live in one filter popover at the end of the result tabs. Result tabs carry counts (All, Vocabulary, Grammar, Sentences; an empty tab is disabled, not hidden), and one line of helper text states the count, or "Showing the first 50. Add a character to narrow it." when the cap is hit; no alert box. Word rows read Hanzi, pinyin, part of speech in full and meaning on one line from 760px, with the writing mark and the bookmark as the only trailing control; the whole row opens the word. From 1040px the list sits left (at most 640px) and the word's detail docks right as a panel, first result selected, Up/Down moving the selection. Grammar and sentence results are paper cards with no field labels: the pattern, gloss, a two-line explanation and first example (grammar, linking to Express Learn) or the sentence with printed pinyin, learning translation and sound; each ends with "Lesson 8 · 今天几号" and a See in lesson link. The matched term is marked in `accent`. An empty term shows recent searches (this device, last 8, clearable) and words from the current lesson; no results shows the mascot and, when a chosen language excluded hits, a one-tap way to search all languages.
 
 ### Device pronunciation across study screens
 
 Lessons and Writing reuse the Express device-speech adapter, local Mandarin
-voice requirement, current speech rate, and visible Device pronunciation notice.
+voice requirement and current speech rate; the device-voice attribution lives in
+each control's accessible name and tooltip and in Settings rather than in a page notice.
 Lesson catalog titles, reader titles, vocabulary (including its detail sheet),
 dialogue lines, and complete Chinese source text offer separate 44px play/stop
 buttons. Lesson vocabulary retains its desktop columns and stacks Hanzi, pinyin,
@@ -570,6 +613,15 @@ audio. The 56 source entries map to 55 unmodified, locally served MP3s from the
 Unlicense pinyin-sound collection; source commit and hashes live in the audio
 manifest, with licensing under `public/phonetics/`.
 
+The Contrasts lists in Lessons 1–6 add 146 whole-syllable clips
+(`public/phonetics/syllables/`, from `hugolpz/audio-cmn`, speaker Chen Wang,
+**CC BY-SA**, unmodified, pinned commit and hashes in
+`lib/phonetics/syllable-manifest.json`). A syllable printed with a tone mark
+plays that tone; a bare one plays the first tone, and the credits say so. Each
+chip plays its syllable and a small icon plays the pair in sequence; a syllable
+without a clip is plain text, never synthesised and never device speech. The
+credit shows in Settings.
+
 Auto-fitting columns keep text and controls together at phone and desktop
 widths. Playback loads only on request, works without a local synthesis voice,
 has play/stop and recoverable failure states, and shares cancellation with
@@ -592,7 +644,7 @@ selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.
 
 Shared success, warning, and error notices pair their existing words with a
-decorative Lucide check or warning icon; routine information stays iconless.
+decorative check or warning icon; routine information stays iconless.
 Handwriting's live feedback distinguishes a correct stroke, retry, clean saved
 completion, and saved completion with mistakes, using green/gold ink and a
 small icon without moving the canvas. Saved completion appears only after the
@@ -603,7 +655,7 @@ exists, become scored when supplied keys produce deterministic 0–100 practice
 feedback, and are self-rated for personal speaking and writing; none of these
 scores are review ratings.
 
-Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
+Bookmarks use the owned `BookmarkIcon` and destructive red with a visible or accessible
 Flagged label. Lesson map tiles keep their studied background and check mark when flagged,
 with a separate red bookmark in the corner. Character picker flags use a red icon and border, preserving
 the green/yellow/neutral writing background. Every flag is a separate 44px control
@@ -615,7 +667,7 @@ The lesson minimap is a compact five-column grid of 44px numbered links, retaini
 canonical section order and numbering.
 At widths of 1100px and above it occupies a 244px sticky right sidebar beside the
 reader. Below that breakpoint it opens in a shared nonmodal Popover from a 52px
-circular Lucide grid button. On phones the button clears the bottom navigation
+circular grid-icon button. On phones the button clears the bottom navigation
 and safe area; tablets without the bottom bar use a 24px bottom offset.
 
 An indigo-ink inset outline (`primary`) identifies the current section. Green with a check
@@ -671,7 +723,7 @@ well as the stroke-data license.
   Upcoming and have no actionable empty course. Show actual collection counts.
   The title **40 essential sentences** requires 40 validated distinct selections;
   partial collections use their actual count and explicit draft status.
-- **Pronunciation:** compose `Button` with a labeled Lucide sound icon. A screen
+- **Pronunciation:** compose `Button` with a labeled sound icon. A screen
   note says **Device pronunciation** with a short availability status; the
   explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
   live in a labeled disclosure, while failures keep announcing outside it. The disclosure remains available when a voice is ready.
@@ -697,9 +749,19 @@ and device-pronunciation limits.
 ### Quiz extension
 
 Requested by the owner on 2026-11-03 as an explicitly gamified, opt-in surface.
-`/quiz` keeps the study ground, white surfaces and grid-green (`accent`) selection for setup:
-game tiles, chapter toggles, segmented length and lantern choices, an indigo start
-panel with a gold primary action, and recent runs. `/quiz/play` moves onto an
+`/quiz` setup is a **loadout** with no disclosures. From 1040px: the eight games as
+compact paper tiles (art, name, best score or nothing) in a 4 x 2 grid on the left,
+and a sticky night panel on the right holding the chosen game's name and one-line
+description, **Chapters** as number chips ("All", one per chapter with its title in
+the tooltip and accessible name, multi-select, a dice button for Surprise me),
+**Difficulty**, **Length** and **Lanterns** as small segmented rows with their label
+at the left, the status line, the gold **Start quiz**, and a `?` bubble for power-ups
+and boss rounds. On phones the games become a snapping strip with two and a half
+tiles in view, the loadout follows as one card, and a night bar above the navigation
+keeps the summary and Start on screen. Recent runs are a shelf of **score tickets**
+(paper sheets: game art, score in gold numerals with a Best star on each game's
+personal best, game and difficulty, how the run ended, the date); tapping one loads
+its game and options into the loadout. No history shows nothing. `/quiz/play` moves onto an
 indigo-ink **night stage** (`primary` / `night` with a faint lantern glow from above)
 where paper-white cards (`quiz-paper`) carry the question. The stage adds a
 small game palette, declared only on `.quiz-setup` and `.quiz-stage`: cinnabar
@@ -728,7 +790,7 @@ the card on a correct answer; a firecracker fuse burns down the 10-second speed
 bonus; a combo flame grows from ember to blaze at ×2 and ×3. Finish scenes show
 lanterns rising through fireworks or the last lantern going out. These authored
 SVGs are illustrations, not interface icons: controls (quit, power-ups, rating,
-navigation) keep Lucide icons, and every state is also stated in text and
+navigation) keep their icons, and every state is also stated in text and
 announced politely. Reduced motion stops all quiz animation; the flash-card
 back face appears without the 3D turn and the finish scene stays static.
 
@@ -749,15 +811,20 @@ Requested by the owner so the whole product shares the quiz's bold character.
   the Lessons hero, the writing goal strip, and the quiz start panel. Its primary action
   is set with `data-tone="gold"` on the shared `Button` (registry source stays
   untouched); since 2026-11-15 that tone paints paper-white outside the quiz.
-- **Selection.** Mutually exclusive choices (tabs, view toggles, segmented controls,
-  quiz modes and chapters, navigation) are marked by a filled indigo-ink (`primary`) indicator with
-  white text (charcoal ink on off-white primary in dark theme). Grid-green `accent` remains for the mobile navigation backing, text selection, character
-  chips, and search-filter tiles.
-- **One segmented frame.** Every exclusive choice (shared `TabsList`, `SlidingGroup
-  segmented`) is framed by a single `[data-segmented]` rule in `app/styles/ui.css`: white
-  ground, 1px `control-border`, `--radius-control` frame, 3px inset, 44px options at button size and
-  weight 600. Feature CSS may place a control but never restyle it. The phone filter
-  dialog keeps its own full-width tile layout.
+- **Selection.** Navigation and quiz modes and chapters mark the selected option with a
+  filled indigo-ink (`primary`) indicator and white text (charcoal ink on off-white primary
+  in dark theme). Segmented controls do not (round two): solid `primary` means the primary
+  action only. Grid-green `accent` remains for the mobile navigation backing, text
+  selection, character chips, and search-filter tiles.
+- **One segmented control.** Every exclusive choice (shared `TabsList`, `SlidingGroup
+  segmented`) is styled by a single `[data-segmented]` rule in `app/styles/ui.css`: a
+  borderless `muted` track with 12px corners and a 4px inset, and a sliding `surface` thumb
+  (`--radius-inner`) carrying the 2px pressable edge (`control-edge`); the selected label is
+  `primary` at weight 650, the others `muted-foreground`. Options are 40px inside the track
+  (44px overall); `data-size="sm"` gives a 36px toolbar control with a 44px hit area. More
+  than four options, or labels that wrap on a phone, use a select or a chip row instead.
+  Feature CSS may place a control but never restyle it. The phone filter dialog keeps its
+  own full-width tile layout.
 - **Single owner per shared pattern.** `NightPanel`, `Progress` (one 6px bar, `night` or
   `light` tone), `ListCard` (also the Express hub rows), `ResultBand`, `ChoiceTile`, and `Bubble` live in `components/ui` and are
   styled only in `app/styles/ui.css`, alongside the segmented frame. Feature stylesheets
@@ -934,10 +1001,10 @@ the previous build.
 - **Do** use indigo ink (`primary`) for the current task's primary action and grid-green (`accent`) for selection.
 - **Do** retain English controls, Chinese language attributes, and explicit availability labels.
 - **Do** preserve visible focus, 44px touch targets, and reduced motion behavior.
-- **Do** use flat ruled surfaces with `8px` corners, pressable controls with `12px` corners and a 3px darker bottom edge, and square (`0px`) copybook cells and seals.
+- **Do** use flat paper surfaces with `16px` corners and no outline, pressable controls with `12px` corners and a 3px darker bottom edge, and square (`0px`) copybook cells and seals.
 - **Do** set Hanzi titles in `HanziCells` and mark finished work with a `Seal` beside its words.
 - **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
-- **Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and Lucide for interface icons.
+- **Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and the owned icon set in `components/icons/` for interface icons.
 - **Do** keep interactive steps one small task at a time on mobile, with tap/choose controls and thumb-reach feedback (`ResultBand`).
 - **Do** style feature code with Tailwind utilities, named constants or shared components, following the Tailwind v4 implementation rules above.
 
@@ -949,10 +1016,10 @@ the previous build.
 - **Don't** present extraction status as learner progress or independent transcription verification.
 - **Don't** replace the source-backed study task with a gamified metric grid or leave interactive exercises as multi-field paper worksheets.
 - **Don't** add decorative shadows to the documented flat surface system or use pill shapes on pressable buttons or tiles.
-- **Don't** exceed the three-step radius scale (`0px` cells/seals, `8px` surfaces, `12px` controls), write a literal pixel radius, use cinnabar for errors, or add gold outside scoring and the hub marks.
+- **Don't** exceed the radius scale (`0px` cells/seals, `16px` surfaces, `12px` controls, `8px` nested inside controls), outline a container in `rule` green, write a literal pixel radius, use cinnabar for errors, or add gold outside scoring and the hub marks.
 - **Don't** put running text or pinyin in practice cells, and don't let a seal stand in for a status that is not also written in words.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
-- **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
+- **Don't** recreate standard controls per feature or draw interface icons outside `components/icons/`; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
 - **Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented above. The shared night and gold tokens are not restricted.
 - **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.
 - **Don't** write `text-(--var)` for sizes, arbitrary `text-[..]` sizes, `m--N` negative margins, `[&_x]:` child selectors in feature code, literal pixel radii, or long repeated class strings; and don't trust a utility that unlayered CSS also styles without checking the computed result.

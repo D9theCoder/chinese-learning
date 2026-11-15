@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import Link from "next/link";
-import { ChevronRight, List, Rows3 } from "lucide-react";
+import { ChevronRightIcon, ListIcon, RowsIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -81,7 +82,7 @@ export function TopicEntries({
           className="shrink-0 gap-1 px-2 has-[>svg]:px-1.5"
           onClick={() => setViewMode((prev) => (prev === "step" ? "list" : "step"))}
         >
-          {viewMode === "step" ? <List aria-hidden="true" /> : <Rows3 aria-hidden="true" />}
+          {viewMode === "step" ? <ListIcon aria-hidden="true" /> : <RowsIcon aria-hidden="true" />}
           {viewMode === "step" ? t("List view") : t("Step by step")}
         </Button>
       </div>
@@ -159,7 +160,7 @@ export function TopicEntries({
                 </div>
 
                 <p className="m-0 meaning">{meaning ?? t("Meaning not supplied")}</p>
-                {pos ? <Badge variant="secondary" className="w-fit">{pos}</Badge> : null}
+                {pos ? <span className="text-(length:--type-label) text-muted-foreground">{partOfSpeechName(pos, t)}</span> : null}
 
                 <StudyAidBubbles
                   hanzi={hanzi}
@@ -281,7 +282,7 @@ export function TopicEntries({
                     <Button asChild variant="link">
                       <Link href={entry.sourceHref}>
                         <T>See in lesson</T>
-                        <ChevronRight size={16} aria-hidden="true" />
+                        <ChevronRightIcon size={16} aria-hidden="true" />
                       </Link>
                     </Button>
                   )}

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
 import { LearningDatabase, type ExerciseAttempt } from "@/lib/storage/db.client";
 import { exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
+import { resolvePreferences } from "@/lib/storage/preferences";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 
 const databases: LearningDatabase[] = [];
@@ -47,6 +48,52 @@ describe("local learning storage", () => {
     ]);
     expect(await importData((await exportData(original)).text, restored)).toBe(3);
     expect(await restored.preferences.get("quiz-setup")).toEqual({ id: "quiz-setup", value: JSON.stringify({ mode: "choice", chapters: [1] }) });
+  });
+  it("round-trips the Settings preferences and resolves old backups to their defaults", async () => {
+    const original = database();
+    const restored = database();
+    const written = [
+      { id: "toneColors", value: false },
+      { id: "resumeLessons", value: false },
+      { id: "writingGoal", value: 10 },
+      { id: "funFact", value: false },
+      { id: "autoPlayWord", value: true },
+      { id: "celebrations", value: "subtle" },
+      { id: "readerLayout", value: "full" },
+    ];
+    await original.preferences.bulkPut(written);
+    expect(await importData((await exportData(original)).text, restored)).toBe(written.length);
+    const rows = await restored.preferences.toArray();
+    const read = (id: string) => rows.find((row) => row.id === id)?.value;
+    expect(resolvePreferences(read)).toMatchObject({
+      toneColors: false,
+      resumeLessons: false,
+      writingGoal: 10,
+      funFact: false,
+      autoPlayWord: true,
+      celebrations: "subtle",
+      readerLayout: "full",
+    });
+    // A backup from before these settings existed restores to the defaults.
+    const old = database();
+    const fresh = database();
+    await old.preferences.put({ id: "pinyin", value: false });
+    expect(await importData((await exportData(old)).text, fresh)).toBe(1);
+    const freshRows = await fresh.preferences.toArray();
+    expect(resolvePreferences((id) => freshRows.find((row) => row.id === id)?.value)).toMatchObject({
+      pinyin: false,
+      toneColors: true,
+      resumeLessons: true,
+      writingGoal: 5,
+      funFact: true,
+      autoPlayWord: false,
+      celebrations: "full",
+    });
+    // Values of the wrong shape fall back rather than break the app.
+    expect(resolvePreferences((id) => ({ writingGoal: 7, celebrations: "loud" })[id as "writingGoal"])).toMatchObject({
+      writingGoal: 5,
+      celebrations: "full",
+    });
   });
   it("round-trips ungraded attempts and FSRS dates without altering source data", async () => {
     const original = database();

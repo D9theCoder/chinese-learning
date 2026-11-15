@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ExternalLink, KeyRound, LoaderCircle, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { ExternalLinkIcon, KeyIcon, LoaderIcon, PlusIcon, RefreshIcon, TrashIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CheckboxField } from "@/components/ui/checkbox-field";
@@ -95,7 +95,7 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
             />
           </Field>
           <Button variant="secondary" onClick={addManual} disabled={!manual.trim()}>
-            <Plus aria-hidden="true" />
+            <PlusIcon aria-hidden="true" />
             {t("Add")}
           </Button>
         </div>
@@ -136,7 +136,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
             {provider.protocol === "chatgpt" ? (provider.email ? `, ${provider.email}` : "") : `, ${hostOf(provider.baseUrl)}`}
           </p>
           <p className="m-0 flex items-center gap-1.5 text-(length:--type-label) text-muted-foreground">
-            <KeyRound aria-hidden="true" className="size-3.5" />
+            <KeyIcon aria-hidden="true" className="size-3.5" />
             {t("Encrypted credential {id}, {count} models shown", { id: provider.fingerprint, count: shownModels(provider).length })}
           </p>
         </div>
@@ -145,10 +145,10 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
             {expanded ? t("Hide models") : t("Choose models")}
           </Button>
           <Button variant="secondary" size="icon" aria-label={t("Fetch models from {name}", { name: provider.label })} onClick={() => void refresh()} disabled={busy}>
-            {busy ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <RefreshCw aria-hidden="true" />}
+            {busy ? <LoaderIcon aria-hidden="true" className="animate-spin" /> : <RefreshIcon aria-hidden="true" />}
           </Button>
           <Button variant="destructive" size="icon" aria-label={t("Remove {name}", { name: provider.label })} onClick={() => void tutorDb.providers.delete(provider.id)}>
-            <Trash2 aria-hidden="true" />
+            <TrashIcon aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -267,7 +267,7 @@ function AddProvider({ onDone }: { onDone(): void }) {
       {form.status === "failed" || form.status === "partial" ? <Alert variant="error">{form.problem}</Alert> : null}
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={busy || !apiKey.trim() || !baseUrl.trim()}>
-          {busy ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : null}
+          {busy ? <LoaderIcon aria-hidden="true" className="animate-spin" /> : null}
           {t("Save and fetch models")}
         </Button>
         <Button type="button" variant="ghost" onClick={onDone}>
@@ -341,7 +341,7 @@ function ChatGptSignIn({ account }: { account: TutorProvider | undefined }) {
             <Button asChild>
               <a href={login.url} target="_blank" rel="noreferrer noopener">
                 {t("Open OpenAI sign-in")}
-                <ExternalLink aria-hidden="true" />
+                <ExternalLinkIcon aria-hidden="true" />
               </a>
             </Button>
             <Button
@@ -355,7 +355,7 @@ function ChatGptSignIn({ account }: { account: TutorProvider | undefined }) {
             </Button>
           </div>
           <p className="mt-3 mb-0 flex items-center gap-2 text-(length:--type-label) text-muted-foreground">
-            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            <LoaderIcon aria-hidden="true" className="size-4 animate-spin" />
             {t("Waiting for approval. The code expires in 15 minutes.")}
           </p>
         </div>
@@ -370,7 +370,7 @@ function ChatGptSignIn({ account }: { account: TutorProvider | undefined }) {
         </div>
       ) : (
         <Button variant="secondary" disabled={login.state === "starting"} onClick={() => void begin()}>
-          {login.state === "starting" ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : null}
+          {login.state === "starting" ? <LoaderIcon aria-hidden="true" className="animate-spin" /> : null}
           {t("Sign in with ChatGPT")}
         </Button>
       )}
@@ -410,7 +410,7 @@ export function TutorSetting() {
         <AddProvider onDone={() => setAdding(false)} />
       ) : (
         <Button variant="secondary" className="mt-2" onClick={() => setAdding(true)}>
-          <Plus aria-hidden="true" />
+          <PlusIcon aria-hidden="true" />
           {t("Add an API provider")}
         </Button>
       )}

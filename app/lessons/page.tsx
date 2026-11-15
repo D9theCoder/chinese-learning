@@ -2,7 +2,7 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { requestLanguage } from "@/lib/i18n/server";
 import { LessonCatalog } from "@/components/lessons/LessonCatalog";
 import { LessonsHero } from "@/components/lessons/LessonsHero";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
 import { T } from "@/components/ui/T";
 export const dynamic = "force-dynamic";
@@ -22,9 +22,7 @@ export default async function LessonsPage() {
           <LessonRow href={`/appendices/${appendix.id}`}>
             <div className="min-w-0 flex-1">
               <div lang="zh-Hans">{appendix.title}</div>
-              <Badge variant="secondary" className="status status-warning">
-                {appendix.completeness}
-              </Badge>
+              <StatusMark state="partial">{appendix.completeness}</StatusMark>
               <p className="text-(length:--type-label) text-muted-foreground">
                 <T>The source includes the beginning of this summary.</T>
               </p>

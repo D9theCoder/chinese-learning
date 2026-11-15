@@ -5,8 +5,8 @@ export const dynamic = "force-static";
 export function GET() {
   return Response.json({
     id: "/",
-    name: "Chinese learning",
-    short_name: "Chinese study",
+    name: "EZ Chinese",
+    short_name: "EZ Chinese",
     description: "Your private Chinese study library.",
     start_url: "/",
     scope: "/",

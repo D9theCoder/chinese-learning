@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 // Render URL-backed search from the incoming request. Matching source records
 // are fetched through the private API after the client is ready.
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Explore the source" };
+export const metadata = { title: "Search" };
 
 export default function Page() {
   return (

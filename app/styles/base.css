@@ -48,7 +48,6 @@
   --dialogue-border: #e2e2dc;
   --table-head: #ecece7;
   --skeleton: #dadad4;
-  --brand-border: #6f7c99;
   --header-muted: #cfd6e6;
   --writing-border: #807b72;
   --writing-guide: #dcdcd6;
@@ -57,14 +56,19 @@
   --writing-highlight: #3f8f6b;
   --sheet-overlay: #141c2e70;
   /* Copybook geometry rounded by role: artefacts (cells, seals, rules) stay
-     square (0px); surfaces take 8px; pressable controls take 12px. */
-  --radius: 8px;
+     square (0px); surfaces take 16px; pressable controls take 12px. Small
+     shapes nested inside a control (switch track, segment thumb, key hint)
+     take 8px so they sit concentric with their 12px parent. */
+  --radius: 16px;
   --radius-control: 12px;
+  --radius-inner: 8px;
   --radius-cell: 0px;
   /* The copybook's printed grid: surface rules and practice-cell lines. */
   --rule: #8fc0a6;
   --rule-guide: #c4dfd0;
   --focus: #326fe4;
+  /* The header is night in both themes, so its grid green stays the light rule. */
+  --header-grid: #8fc0a6;
 
   /* Night palette: indigo cover ink and lantern gold, shared so tabs,
      hero panels and primary calls to action read as one bold system. */
@@ -161,7 +165,6 @@
   --dialogue-border: #322f2a;
   --table-head: #26241f;
   --skeleton: #2d2b26;
-  --brand-border: #687391;
   --header-muted: #c9cfde;
   --writing-border: #888378;
   --writing-guide: #322f2a;
@@ -315,6 +318,10 @@ p {
 [data-tone="4"] {
   color: var(--tone-4);
 }
+/* Settings > Tone colours off: pinyin keeps its marks in plain ink. */
+:root[data-tone-colors="off"] :is([data-tone="1"], [data-tone="2"], [data-tone="3"], [data-tone="4"]) {
+  color: inherit;
+}
 .hide-pinyin .pinyin {
   display: none;
 }
@@ -401,10 +408,6 @@ p {
 .express-grammar-example .source-fields {
   margin-top: 14px;
 }
-.brand > span:last-child {
-  min-width: 0;
-  overflow-wrap: normal;
-}
 .bottom-nav a {
   flex: 1 0 4em;
   min-width: min-content;
@@ -439,13 +442,20 @@ p {
 .page-intro p {
   color: var(--muted-foreground);
 }
+/* Paper, not frames: a container is a sheet on the study ground with no
+   outline. Tone and spacing separate it; sheets and dialogs sit over a scrim.
+   On the dark ground a 1px inset top highlight keeps the sheet from melting
+   into the background (an inset line, not a drop shadow). */
 [data-slot="card"],
 [data-slot="sheet-content"],
 [data-slot="dialog-content"] {
-  border: 1px solid var(--rule);
+  border: 0;
   box-shadow: none;
   background: var(--surface);
   color: var(--foreground);
+}
+:root[data-theme="dark"] :is([data-slot="card"], [data-slot="sheet-content"], [data-slot="dialog-content"]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 .card-header {
   display: grid;
@@ -578,19 +588,50 @@ p {
 .alert-title {
   font-weight: 600;
 }
-.study-alert > :last-child {
-  margin-bottom: 0;
+/* Notes: a borderless tinted well; the tone lives in a 28px medallion and a
+   light tint, never a full-width colour bar or a side stripe. */
+.study-alert[data-slot="alert"] {
+  --note-tone: var(--info-text);
+  --note-tint: var(--info-background);
+  --note-ink: var(--info-text);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--note-tint);
+  color: var(--note-ink);
+  font-size: var(--type-label);
+  line-height: 1.55;
 }
-.study-alert > svg {
+.study-alert[data-tone="success"] { --note-tone: var(--success-text); --note-tint: var(--success-background); --note-ink: var(--success-text); }
+.study-alert[data-tone="warning"] { --note-tone: var(--warning-text); --note-tint: var(--warning-background); --note-ink: var(--warning-text); }
+.study-alert[data-tone="error"] { --note-tone: var(--destructive); --note-tint: var(--danger-background); --note-ink: var(--error-text); }
+.study-alert-medallion {
+  display: grid;
+  place-items: center;
   flex: none;
-  margin-top: 1px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-inner);
+  background: var(--note-tone);
+  color: var(--surface);
 }
-.study-alert-iconed [data-slot="badge"] {
-  flex: none;
-}
-.study-alert-iconed .study-alert-content {
+.study-alert .study-alert-content {
+  display: block;
+  flex: 1;
   min-width: 0;
+  padding-top: 3px;
+  color: inherit;
+  font-size: inherit;
 }
+.study-alert-title {
+  display: block;
+  font-weight: 650;
+}
+.study-alert-content [data-slot="button"] { margin-top: 10px; }
 /* All caught up: a quiet check in success ink beside the heading, not a
    celebration. Responsive: drops beside/above the words as space allows. */
 .alert-body {
@@ -601,23 +642,6 @@ p {
 }
 .alert-body > p {
   margin-bottom: 10px;
-}
-.alert-info {
-  background: var(--info-background);
-  color: var(--info-text);
-}
-.alert-success {
-  background: var(--success-background);
-  color: var(--success-text);
-}
-.alert-warning {
-  background: var(--warning-background);
-  color: var(--warning-text);
-}
-.alert-error {
-  background: var(--danger-background);
-  color: var(--error-text);
-  border: 1px solid var(--destructive);
 }
 .main-content > .study-empty { padding-block: 0; }
 .study-empty p {
@@ -642,13 +666,25 @@ p {
   border-top: 0;
   background: var(--border);
 }
+/* Fields are a muted well with a 1.5px boundary (3:1 kept); focus lifts the
+   ground to paper, inks the border and adds a grid-green halo. Keyboard focus
+   keeps the shared focus-blue outline outside the halo. */
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"],
+[data-slot="input-group"] {
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    box-shadow var(--motion-feedback) var(--motion-ease-out);
+}
 [data-slot="input"],
 [data-slot="textarea"],
 [data-slot="select-trigger"] {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--control-border);
-  background: var(--surface);
+  border: 1.5px solid var(--control-border);
+  background: var(--muted);
   border-radius: var(--radius-control);
   padding: 10px 12px;
   color: var(--foreground);
@@ -705,6 +741,18 @@ p {
   min-height: 32px;
   color: var(--primary);
   background: var(--surface);
+}
+[data-slot="input"]:focus,
+[data-slot="textarea"]:focus,
+[data-slot="select-trigger"]:focus,
+[data-slot="select-trigger"][data-state="open"],
+[data-slot="input-group"]:focus-within {
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), 0 0 0 4px var(--accent);
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus-visible {
+  outline-offset: 6px;
 }
 [data-slot="input"]::placeholder,
 [data-slot="textarea"]::placeholder {
@@ -784,7 +832,6 @@ p {
 .optional-practice > summary {
   min-height: 44px;
   padding: 12px 0;
-  border-top: 1px solid var(--border);
   font-weight: 600;
   cursor: pointer;
 }
@@ -792,9 +839,6 @@ p {
   margin-bottom: 16px;
 }
 .lesson-section > h2 {
-  margin-bottom: 20px;
-}
-.reader-section-heading h2 {
   margin-bottom: 20px;
 }
 .source-list {
@@ -918,6 +962,13 @@ p {
   animation: radix-in var(--motion-overlay) var(--motion-ease-out);
   box-shadow: none;
 }
+/* Popovers float without a scrim, so a neutral hairline, never rule green. */
+[data-slot="popover-content"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
+}
 [data-slot="select-content"][data-state="closed"],
 [data-slot="popover-content"][data-state="closed"] {
   animation-name: radix-out;
@@ -1037,10 +1088,28 @@ p {
 [data-slot="input-group"] {
   min-height: 44px;
   height: auto;
-  border-color: var(--control-border);
+  border: 1.5px solid var(--control-border);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--muted);
   box-shadow: none;
+}
+/* The search size: 52px on the search page, with the lens inside and the
+   clear and submit actions trailing. The header's compact field is 40px. */
+[data-slot="input-group"][data-size="search"] { min-height: 52px; padding-inline: 4px; }
+[data-slot="input-group"][data-size="search"] input[data-slot="input-group-control"] { min-height: 49px; }
+[data-slot="input-group"][data-size="compact"] { min-height: 40px; }
+[data-slot="input-group"][data-size="compact"] input[data-slot="input-group-control"] { min-height: 37px; padding-block: 6px; }
+.key-hint {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  color: var(--muted-foreground);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  line-height: 1;
 }
 [data-slot="input-group"] input[data-slot="input-group-control"] {
   min-width: 0;
@@ -1055,8 +1124,7 @@ p {
 }
 [data-slot="input-group"]:has([data-slot="input-group-control"]:focus-visible) {
   outline: 3px solid var(--focus);
-  outline-offset: 4px;
-  box-shadow: none;
+  outline-offset: 6px;
 }
 [data-slot="input-group-addon"] {
   color: var(--muted-foreground);
@@ -1207,9 +1275,12 @@ p {
 .font-large .zh {
   font-size: var(--type-chinese-large);
 }
+/* Sheets move on the vertical axis only: a 16px rise with a fade. Centred
+   sheets are centred with margins, never a transform, so the entrance cannot
+   pick up a horizontal offset. */
 @keyframes sheet-in {
   from {
-    transform: translateY(22px);
+    transform: translateY(16px);
     opacity: 0.001;
   }
   to {
@@ -1233,22 +1304,6 @@ p {
 }
 @keyframes overlay-out {
   to {
-    opacity: 0;
-  }
-}
-@keyframes sheet-in-desktop {
-  from {
-    transform: translateX(-50%) translateY(22px);
-    opacity: 0.001;
-  }
-  to {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes sheet-out-desktop {
-  to {
-    transform: translateX(-50%) translateY(16px);
     opacity: 0;
   }
 }
@@ -1307,13 +1362,8 @@ details[open] > *:not(summary) {
   }
 }
 @media (min-width: 1040px) {
-.reader-header > a {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
 .reader-title-group h1,
-  .reader-title-group p,
-  .reader-meta p {
+  .reader-title-group p {
     margin: 0;
   }
 .reader-section-heading h2 {
@@ -1349,20 +1399,9 @@ details[open] > *:not(summary) {
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 8px 16px;
   }
-.phonetics-content .source-group[data-source-field="contrasts"] {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 24px;
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] > .source-group,
-  .phonetics-content .source-group[data-source-field="contrasts"] .source-fields {
-    margin: 0;
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] .source-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] h3 {
-    margin-top: 8px;
+.phonetics-content .source-field[data-source-field="contrasts"] > h3 {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 .phonetics-content .source-group[data-source-field="tone_drills"],
   .phonetics-content .source-group[data-source-field="pairs"],
@@ -1379,9 +1418,6 @@ details[open] > *:not(summary) {
 @media (max-width: 420px) {
 .header-settings span {
     display: none;
-  }
-.reader-tools label {
-    font-size: var(--type-label);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1422,7 +1458,7 @@ details[open] > *:not(summary) {
 .practice-answer .study-inline-actions { margin-block: 20px 12px; }
 .session-heading h2 { margin: 0; }
 .writing-recall > [data-slot="button"] { margin-bottom: 12px; }
-.review-manager > summary, .collection-practice-start summary { min-height: 44px; cursor: pointer; padding-block: 10px; font-weight: 600; }
+.collection-practice-start summary { min-height: 44px; cursor: pointer; padding-block: 10px; font-weight: 600; }
 .card-browser-list > li { padding-block: 20px; border-bottom: 1px solid var(--border); }
 .remove-card-confirmation [data-slot="button"] + [data-slot="button"] { margin-left: 10px; }
 #backups { scroll-margin-top: 24px; }

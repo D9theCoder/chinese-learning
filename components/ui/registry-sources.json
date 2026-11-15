@@ -29,8 +29,9 @@
       "registryItem": "@shadcn/button",
       "registryPath": "registry/new-york-v4/ui/button.tsx",
       "registrySourceSha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
-      "installedSha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
-      "cliAliasRewrite": false
+      "installedSha256": "2cc1ad6220202565ac5fff1fe868e647072970864b8e29c46f51c46e24bad9de",
+      "cliAliasRewrite": false,
+      "localDivergence": "Local divergence: icons come from the owned set in components/icons/ instead of lucide-react (or, for Button, the element carries data-icon-host so icon gestures can play)."
     },
     {
       "name": "card",
@@ -47,8 +48,9 @@
       "registryItem": "@shadcn/checkbox",
       "registryPath": "registry/new-york-v4/ui/checkbox.tsx",
       "registrySourceSha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
-      "installedSha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
-      "cliAliasRewrite": false
+      "installedSha256": "45d7949c6cce98b353e71d9996d0d9f734fd9cf49b7db83cc15f351ac80754cc",
+      "cliAliasRewrite": false,
+      "localDivergence": "Local divergence: icons come from the owned set in components/icons/ instead of lucide-react (or, for Button, the element carries data-icon-host so icon gestures can play)."
     },
     {
       "name": "dialog",
@@ -56,8 +58,9 @@
       "registryItem": "@shadcn/dialog",
       "registryPath": "registry/new-york-v4/ui/dialog.tsx",
       "registrySourceSha256": "2ade6074e5fad0a4eb171ead44c43d3301a3c83d186d7236fb1fdbea80ee556b",
-      "installedSha256": "0d2e82ed5e7040abda714a0471aff54535e05bad6249da049cc0c3bf3ae024e5",
-      "cliAliasRewrite": true
+      "installedSha256": "59310301f6f02cba06b8edd875ac701562a1c550a26bbce6fc7b2de4595a3bbc",
+      "cliAliasRewrite": true,
+      "localDivergence": "Local divergence: icons come from the owned set in components/icons/ instead of lucide-react (or, for Button, the element carries data-icon-host so icon gestures can play)."
     },
     {
       "name": "empty",
@@ -110,8 +113,9 @@
       "registryItem": "@shadcn/sheet",
       "registryPath": "registry/new-york-v4/ui/sheet.tsx",
       "registrySourceSha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
-      "installedSha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
-      "cliAliasRewrite": false
+      "installedSha256": "56a859146eaf46aaa8a40eb2f2fa0945583fed0570d523317d2813c1198ad141",
+      "cliAliasRewrite": false,
+      "localDivergence": "Local divergence: icons come from the owned set in components/icons/ instead of lucide-react (or, for Button, the element carries data-icon-host so icon gestures can play)."
     },
     {
       "name": "skeleton",
@@ -137,9 +141,10 @@
       "registryItem": "@shadcn/select",
       "registryPath": "registry/new-york-v4/ui/select.tsx",
       "registrySourceSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
-      "installedSha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+      "installedSha256": "3214950d4b732905f44ee61eb592b4c68cc1608591cefd17a73146ea84518d9f",
       "cliAliasRewrite": false,
-      "retrievedAt": "2026-10-14T07:54:48.631039+00:00"
+      "retrievedAt": "2026-10-14T07:54:48.631039+00:00",
+      "localDivergence": "Local divergence: icons come from the owned set in components/icons/ instead of lucide-react (or, for Button, the element carries data-icon-host so icon gestures can play)."
     },
     {
       "name": "input-group",
@@ -166,6 +171,7 @@
     "components/ui/labeled-field.tsx",
     "components/ui/checkbox-field.tsx",
     "components/ui/study-alert.tsx",
-    "components/ui/study-sheet.tsx"
+    "components/ui/study-sheet.tsx",
+    "components/ui/setting-row.tsx"
   ]
 }

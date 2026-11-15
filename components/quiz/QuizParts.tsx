@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { Shield, SkipForward, Split } from "lucide-react";
+import { ShieldIcon, SkipIcon, SplitIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
@@ -33,7 +33,7 @@ export function PowerUps({
         kind="split"
         label="50/50"
         count={state.powerUps.split}
-        icon={<Split aria-hidden="true" />}
+        icon={<SplitIcon aria-hidden="true" />}
         description={t("Remove two wrong answers")}
         disabled={state.phase !== "question" || !canSplit(question) || state.hidden.length > 0}
         onUse={onUse}
@@ -42,7 +42,7 @@ export function PowerUps({
         kind="shield"
         label={t("Shield")}
         count={state.powerUps.shield}
-        icon={<Shield aria-hidden="true" />}
+        icon={<ShieldIcon aria-hidden="true" />}
         description={t("Your next miss costs no lantern")}
         active={state.shield}
         disabled={state.phase !== "question" || state.shield}
@@ -52,7 +52,7 @@ export function PowerUps({
         kind="skip"
         label={t("Skip")}
         count={state.powerUps.skip}
-        icon={<SkipForward aria-hidden="true" />}
+        icon={<SkipIcon aria-hidden="true" />}
         description={t("Swap this question for another")}
         disabled={state.phase !== "question" || state.reserveUsed >= reserveLength}
         onUse={onUse}

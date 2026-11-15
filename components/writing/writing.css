@@ -80,19 +80,17 @@
   to { opacity: 1; transform: none; }
 }
 
-.confetti-piece {
-  position: absolute;
-  left: -4px;
-  top: -3px;
-  width: 8px;
-  height: 6px;
-  border-radius: var(--radius-control);
-  opacity: 0;
-  animation: confetti-fall 1.7s var(--motion-ease-out) var(--delay, 0ms) forwards;
+/* Canvas confetti (components/writing/Confetti.tsx): one fixed, viewport-sized
+   layer at the body for both tiers, so it never widens a page or a sheet and
+   never transforms the writing surface. The pop sits above sheets (it belongs
+   to the character just written); the cannons stay below overlays. */
+.confetti-anchor { position: absolute; inset: 0; pointer-events: none; }
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
 }
-.confetti-piece[data-wide] { width: 11px; height: 5px; }
-@keyframes confetti-fall {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-  45% { opacity: 1; transform: translate(calc(var(--dx) * 0.85), var(--dy)) rotate(calc(var(--rot) * 0.5)); }
-  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 240px)) rotate(var(--rot)); }
-}
+.confetti-canvas[data-tier="pop"] { z-index: 60; }

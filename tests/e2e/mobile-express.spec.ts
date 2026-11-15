@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isCancelledPrefetch } from "./support";
+import { isCancelledPrefetch, openReaderView, closeReaderView } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -61,11 +61,12 @@ test("Express navigation, chapter controls, source details and curated topics wo
   expect(await source.getAttribute("href")).toContain("view=source#");
   await source.click();
   await expect(page).toHaveURL(/\/lessons\/4\?view=source#source-dc2-ec1-l04-g01/);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
   await expect(page.locator("[data-source-target]")).toBeVisible();
   await page.goto("/settings");
-  await page.getByRole("checkbox", { name: "Show English meanings and explanations" }).click();
-  await expect(page.getByRole("checkbox", { name: "Show English meanings and explanations" })).not.toBeChecked();
+  await page.getByRole("switch", { name: "Show meanings", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Show meanings", exact: true })).not.toBeChecked();
   await page.goto("/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1");
   await expect(page.getByRole("heading", { name: "动词谓语句的一般语序", exact: true })).toHaveAttribute("lang", "zh-Hans");
   await expect(page.getByText("The word order of a sentence with a verbal predicate is mostly S+V+O.", { exact: true })).toBeHidden();
@@ -85,8 +86,10 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await page.getByRole("button", { name: "List view", exact: true }).click();
   await expect(page.locator(".express-sentence")).toHaveCount(40);
   await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
-  await page.getByRole("link", { name: "Search source", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Explore the source" })).toBeVisible();
+  // Search is reached from the header, not from Express pages.
+  await expect(page.getByRole("link", { name: "Search source", exact: true })).toHaveCount(0);
+  await page.locator(".bottom-nav").getByRole("link", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Search the textbook" })).toBeAttached();
   expect(errors).toEqual([]);
 });
 

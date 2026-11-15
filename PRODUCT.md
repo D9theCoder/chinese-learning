@@ -1,4 +1,4 @@
-# Product
+# Product: EZ Chinese
 
 <!-- impeccable:product-schema 1 -->
 
@@ -36,6 +36,8 @@ uses English labels. Canonical Chinese content and printed pinyin remain in
 their original languages. Confirmed by the owner on 2026-10-14.
 
 ## Product Purpose
+
+The product is **EZ Chinese** (renamed from "Chinese learning" on 2026-11-15; the mark is the Ge-chan character described in `DESIGN.md` "Brand").
 
 Make the supplied textbook corpus usable for canonical reading and lookup alongside mobile-first, interactive practice across vocabulary, grammar, dialogue, handwriting, and exercises. Success means returning to a lesson or activity and continuing study with source content and personal progress intact.
 
@@ -292,6 +294,8 @@ for older exports. The design and implementation contract is documented in
 
 ## Mobile navigation
 
+On desktop (from 760px) the header is a study bar: global search, a Today strip (reviews due, today's writing goal, continue the lesson being read) and Settings, beside the brand. Navigation stays in the rail. Each Today counter reads existing records and stays hidden until it has something to say.
+
 Owner-authorized on 2026-11-03. The five phone tabs are Home, Learn, Practice,
 Review, and Search. Learn groups Textbook lessons and Express Learn; Practice
 groups Handwriting and Quiz. Search opens the existing source vocabulary lookup.
@@ -355,15 +359,26 @@ Shield, and Skip power-ups.
 - Quiz results never mark lessons studied, enroll review cards, change
   handwriting status, or count toward the backup reminder.
 
+Settings (2026-11-16) also carries: lesson layout, tone colours in pinyin,
+"Open lessons where I left off" (gates `?resume`), the daily writing goal (3, 5
+or 10 characters), quiz defaults (the saved quiz setup's difficulty, length and
+lanterns), the daily fun fact, playing a word when its sheet opens, and
+Celebrations (Full, Subtle, Off; the device's reduced-motion setting always
+wins). Each is a backed-up preference with a default; older backups restore to
+the defaults.
+
 ## Product Principles
 
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks
 from Settings, Lessons, Express, Writing, and installation. Attribution and
 source limitations remain in documentation and shipped license files, not
-repeated throughout study. Preserve source metadata, concise provenance labels,
+repeated throughout study. Source metadata and provenance (canonical IDs, pages,
+extraction method, audio-track numbers) are a developer tool shown only outside
+production; preserve them in the corpus and keep partial-content marks,
 ungraded-practice status, missing-content states, and actionable connection,
 playback, storage, backup, and destructive-action guidance. Device pronunciation
-keeps its availability status; Voice setup and Recheck appear only when
+keeps its availability status and names the device voice in each control's
+label and tooltip rather than in a sentence on the page; Voice setup and Recheck appear only when
 unavailable or failed. Recording notices render only for playback errors.
 
 - Source truth governs content and availability.

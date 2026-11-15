@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SearchPage } from "@/components/vocabulary/SearchPage";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
@@ -58,22 +58,60 @@ afterEach(async () => {
 });
 
 describe("URL-backed source search", () => {
-  it("does not request results while the learner is only typing", () => {
+  it("waits for a pause and a searchable term before searching as you type", () => {
+    vi.useFakeTimers();
     nav.params = new URLSearchParams();
+    window.history.replaceState(null, "", "/vocabulary");
+    const replaceState = vi.spyOn(window.history, "replaceState");
     const calls = stubSearch();
     render(<SearchPage />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search term" }), {
-      target: { value: "你" },
-    });
+    const field = screen.getByRole("searchbox", { name: "Search term" });
+    fireEvent.change(field, { target: { value: "n" } });
+    act(() => vi.advanceTimersByTime(400));
+    expect(replaceState).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: "你" } });
+    act(() => vi.advanceTimersByTime(299));
+    expect(replaceState).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(replaceState).toHaveBeenCalledWith(null, "", "/vocabulary?q=%E4%BD%A0");
     expect(calls).toHaveLength(0);
+    replaceState.mockRestore();
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("detects the search language and requests every result kind", async () => {
+    nav.params = new URLSearchParams("q=学习");
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      urls.push(url);
+      return ok([]);
+    }));
+    render(<SearchPage />);
+    await waitFor(() => expect(urls.length).toBeGreaterThan(0));
+    const query = new URL(urls[0], "http://app.test").searchParams;
+    expect(query.get("kind")).toBe("all");
+    expect(query.get("language")).toBe("hanzi");
+    expect(await screen.findByText("No matches")).toBeTruthy();
+  });
+
+  it("shows grammar results as cards without field labels and counts them in tabs", async () => {
+    nav.params = new URLSearchParams("q=marker");
+    vi.stubGlobal("fetch", vi.fn(async () => ok([grammarEntry("marker one")])));
+    render(<SearchPage />);
+    expect(await screen.findByText("1 result")).toBeTruthy();
+    expect(screen.getByRole("tab", { name: "Grammar 1" })).toBeTruthy();
+    expect((screen.getByRole("tab", { name: "Vocabulary 0" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByText(/Lesson number/u)).toBeNull();
+    expect(screen.getAllByText("marker").some((node) => node.tagName === "MARK")).toBe(true);
   });
 
   it("drops a stale response once the submitted search changes", async () => {
-    nav.params = new URLSearchParams("q=ni&kind=grammar");
+    nav.params = new URLSearchParams("q=ni");
     const calls = stubSearch();
     const { rerender } = render(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(1));
-    nav.params = new URLSearchParams("q=hao&kind=grammar");
+    nav.params = new URLSearchParams("q=hao");
     rerender(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(2));
     calls[1].resolve(ok([grammarEntry("fresh-marker")]));
@@ -84,7 +122,7 @@ describe("URL-backed source search", () => {
   });
 
   it("keeps the submitted term after a failed request and retries the same query", async () => {
-    nav.params = new URLSearchParams("q=ni&kind=grammar");
+    nav.params = new URLSearchParams("q=ni");
     const calls = stubSearch();
     render(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(1));
@@ -92,7 +130,7 @@ describe("URL-backed source search", () => {
     expect(
       await screen.findByText("Search needs a connection. Reconnect and try again."),
     ).toBeTruthy();
-    expect((screen.getByRole("textbox", { name: "Search term" }) as HTMLInputElement).value).toBe("ni");
+    expect((screen.getByRole("searchbox", { name: "Search term" }) as HTMLInputElement).value).toBe("ni");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(calls).toHaveLength(2));
     expect(calls[1].q).toBe("ni");

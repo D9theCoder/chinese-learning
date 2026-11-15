@@ -18,7 +18,6 @@ import { Icon } from "@/components/layout/Icon";
 import { Progress } from "@/components/ui/progress";
 import {
   DevicePronunciationProvider,
-  PronunciationNotice,
 } from "@/components/pronunciation/Pronunciation";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -44,13 +43,12 @@ import {
   useReaderSmoothScroll,
 } from "./use-fragment-navigation";
 import { useActiveSection } from "./use-active-section";
-import { useStickyToolbarHeight } from "./use-sticky-toolbar";
 
 const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
 const readerPagerClass =
-  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) border border-rule bg-card p-4 max-[1099px]:pr-18";
+  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) bg-card p-4 max-[1099px]:pr-18";
 
 function containsTranslation(
   value: unknown,
@@ -131,7 +129,6 @@ function LessonReaderContent({
   });
 
   const reader = useRef<HTMLElement>(null);
-  const tools = useRef<HTMLDivElement>(null);
 
   useFragmentNavigation({
     lessonId: lesson.id,
@@ -152,6 +149,12 @@ function LessonReaderContent({
     );
 
   const handleLayoutChange = (nextLayout: ReaderLayout) => {
+    // Full page tracks the section being read without moving the slide; back
+    // in Paged, open the slide of that section rather than a stale one.
+    if (nextLayout === "paged" && slides.find((slide) => slide.id === activeSlideId)?.sectionId !== activeSectionId) {
+      const slide = findSlideForSection(slides, activeSectionId);
+      if (slide) setActiveSlideId(slide.id);
+    }
     setLayoutOverride(nextLayout);
     void savePreference("readerLayout", nextLayout).catch(() =>
       setMessage(t("Preference could not be saved.")),
@@ -174,8 +177,6 @@ function LessonReaderContent({
   );
   const hasMeaning =
     hasAddedTranslations || sectionJson.some((json) => MEANING_FIELD.test(json));
-  const stickyTools = hasPinyin || hasMeaning || lesson.sections.length > 0;
-  useStickyToolbarHeight({ reader, tools, stickyTools });
 
   const currentSlideIndex = Math.max(
     0,
@@ -267,7 +268,7 @@ function LessonReaderContent({
       ? {
           id: "lesson",
           href: `/lessons/${lesson.lesson_number}${layout === "full" ? "?view=source" : ""}`,
-          label: `Lesson ${lesson.lesson_number}`,
+          label: lesson.title.zh ? `Lesson ${lesson.lesson_number} · ${lesson.title.zh}` : `Lesson ${lesson.lesson_number}`,
           itemId: selectedSectionId || undefined,
         }
       : null,
@@ -367,8 +368,6 @@ function LessonReaderContent({
         >
           <LessonReaderHeader
             lesson={lesson}
-            toolsRef={tools}
-            stickyTools={stickyTools}
             layout={layout}
             onLayoutChange={handleLayoutChange}
             hasPinyin={hasPinyin}
@@ -377,14 +376,6 @@ function LessonReaderContent({
             meanings={meanings}
             onTogglePreference={saveToggle}
           />
-          <PronunciationNotice />
-          {lesson.sections.length ? (
-            <p className="small muted mb-2" aria-live="polite">
-              <T params={{ done: studiedCount, total: lesson.sections.length }}>
-                {"{done} of {total} sections studied"}
-              </T>
-            </p>
-          ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
           {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
           {marksError ? (
@@ -431,6 +422,11 @@ function LessonReaderContent({
                 <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
                   {"Slide {current} of {total}"}
                 </T>
+                {/* The minimap states progress on wide screens; phones read it here. */}
+                <span className="min-[1100px]:hidden">
+                  {" · "}
+                  <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
+                </span>
               </p>
               {lastSlide ? (
                 <Button asChild variant="secondary">

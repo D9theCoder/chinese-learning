@@ -2,11 +2,9 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ChevronRightIcon } from "@/components/icons";
 import { Bubble } from "@/components/ui/bubble";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -69,7 +67,7 @@ export function StudyAidBubbles({
               <Button asChild variant="link" size="sm">
                 <Link href={aid.href}>
                   <T>Open grammar point</T>
-                  <ChevronRight size={16} aria-hidden="true" />
+                  <ChevronRightIcon size={16} aria-hidden="true" />
                 </Link>
               </Button>
             </div>
@@ -80,34 +78,6 @@ export function StudyAidBubbles({
   );
 }
 
-/** Date-stable fun fact popover for the Express Learn hub. */
-export function DailyFunFactBubble() {
-  const t = useT();
-  const fact = useMemo(() => getDailyFunFact(), []);
-  if (!fact) return null;
-
-  return (
-    <Bubble
-      attribution={t("Study tip")}
-      label={t("Fun fact of the day: {title}", { title: fact.title })}
-      triggerLabel={t("Fun fact of the day")}
-    >
-      <p className="m-0 mb-1.5 font-semibold text-primary">{fact.title}</p>
-      {fact.hanzi ? (
-        <p className="m-0 mb-1.5 zh" lang="zh-Hans">
-          {fact.hanzi}{" "}
-          {fact.pinyin ? (
-            <span className="pinyin">
-              <PinyinText>{fact.pinyin}</PinyinText>
-            </span>
-          ) : null}
-        </p>
-      ) : null}
-      <p className="m-0">{fact.body}</p>
-    </Bubble>
-  );
-}
-
 /** End-of-session fun fact card shown inside the session recap. */
 export function DailyFunFactCard() {
   const t = useT();
@@ -115,9 +85,9 @@ export function DailyFunFactCard() {
   if (!fact) return null;
 
   return (
-    <Card className="p-4 gap-2 bg-muted/40 border-rule/80">
+    <div className="fun-fact-card grid gap-2 py-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Badge variant="secondary">{t("Study tip")}</Badge>
+        <span className="bubble-attribution">{t("Study tip")}</span>
         <span className="small muted">{t("Fun fact of the day")}</span>
       </div>
       <p className="m-0 font-semibold text-primary">{fact.title}</p>
@@ -132,6 +102,6 @@ export function DailyFunFactCard() {
         </p>
       ) : null}
       <p className="m-0 text-(length:--type-label)">{fact.body}</p>
-    </Card>
+    </div>
   );
 }

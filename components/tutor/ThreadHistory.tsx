@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { History, Trash2 } from "lucide-react";
+import { ReviewIcon, TrashIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -16,7 +16,7 @@ export function ThreadHistory({ triggerClass }: { triggerClass: string }) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className={triggerClass} aria-label={t("Chat history")}>
-          <History aria-hidden="true" />
+          <ReviewIcon aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="tutor-history z-[61] w-[min(320px,calc(100vw-24px))] p-1.5">
@@ -38,7 +38,7 @@ export function ThreadHistory({ triggerClass }: { triggerClass: string }) {
                   <span className="flex-none text-(length:--type-micro) text-muted-foreground">{format.format(new Date(item.updatedAt))}</span>
                 </Button>
                 <Button variant="ghost" size="icon" className="tutor-tool text-muted-foreground!" aria-label={t("Delete chat “{title}”", { title: item.title })} onClick={() => void deleteThread(item.id)}>
-                  <Trash2 aria-hidden="true" />
+                  <TrashIcon aria-hidden="true" />
                 </Button>
               </li>
             ))}

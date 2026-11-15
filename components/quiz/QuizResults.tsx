@@ -1,6 +1,7 @@
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RotateCcw } from "lucide-react";
+import { RestartIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -11,6 +12,7 @@ import { difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck } from "@/lib/quiz/types";
 import { cn } from "cn";
 import { AddMissedToReview } from "@/components/quiz/AddMissedToReview";
+import { Confetti } from "@/components/writing/Confetti";
 import { FinishScene } from "./QuizArt";
 import { WordLine } from "./QuizParts";
 import {
@@ -42,8 +44,11 @@ export function QuizResults({
   const router = useRouter();
   const summary = summarize(state);
   const revisit = missedWords(state, deck);
+  // A cleared quiz fires the corner cannons once, when the results arrive.
+  const [celebrate, setCelebrate] = useState(summary.outcome === "cleared");
   return (
     <div className={cn(quizStageFinishClass, "quiz-stage")} data-outcome={summary.outcome}>
+      {celebrate ? <Confetti tier="cannons" onDone={() => setCelebrate(false)} /> : null}
       <FinishScene outcome={summary.outcome} />
       <div className="quiz-finish-copy">
         <h1 tabIndex={-1} ref={heading}>
@@ -115,7 +120,7 @@ export function QuizResults({
           className="quiz-primary"
           onClick={() => router.push(quizHref({ ...config, chapters, seed: newSeed() }))}
         >
-          <RotateCcw aria-hidden="true" />
+          <RestartIcon aria-hidden="true" />
           <T>Play again</T>
         </Button>
         <Button asChild variant="secondary">

@@ -4,7 +4,7 @@ import { expressUrl } from "@/lib/express/routes";
 import type { ExpressEnvelope, GrammarIndexResponse } from "@/lib/express/types";
 import { enrollGrammarBatch, enrollVocabularyBatch, enrollWriting } from "./fsrs";
 import { chapterWords, json, type Overview } from "./words.client";
-import { exerciseMissWordIds, queueAllowance, rankQueue, type ExerciseMiss, type QueueReason, type QueueWord } from "./auto-queue";
+import { exerciseMissWordIds, queueAllowance, rankQueue, writingReserve, type ExerciseMiss, type QueueReason, type QueueWord } from "./auto-queue";
 
 const settingKey = "review-auto-queue";
 /** A per-device convenience like the theme: on unless the learner turns it off. */
@@ -128,11 +128,13 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   }
 
   const enrolled = new Set(cards.map((card) => card.sourceItemId));
+  // Hold slots for writing recall so a large chapter cannot crowd it out.
+  const reserve = writingReserve(troubled, new Set(cards.map((card) => card.id)), allowance, maxWritingCards);
   const picks = rankQueue(
     candidates,
     { missed, missedExercises, flagged, mistakeCharacters, studiedLessons, studiedSections },
     enrolled,
-  ).slice(0, allowance);
+  ).slice(0, allowance - reserve);
   const vocabPicks = picks.filter((pick) => (pick.word.kind ?? "vocab") === "vocab");
   const grammarPicks = picks.filter((pick) => pick.word.kind === "grammar");
   const [addedVocab, addedGrammar] = await Promise.all([
@@ -159,7 +161,8 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   // Characters written with mistakes also come back as writing recall, a few at a time.
   let characters = 0;
   for (const attempt of troubled) {
-    if (characters >= maxWritingCards || added.length + characters >= allowance) break;
+    // `added` already holds every writing card enrolled so far.
+    if (characters >= maxWritingCards || added.length >= allowance) break;
     if (!attempt.sourceItemId) continue;
     if (await enrollWriting(attempt.character, attempt.sourceItemId, revision)) {
       added.push(`character:${attempt.character.codePointAt(0)?.toString(16)}:writing`);

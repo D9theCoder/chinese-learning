@@ -19,3 +19,83 @@
 .rating-buttons [data-rating="easy"] {
   color: var(--success-text);
 }
+
+/* Deck: Review's housekeeping sheet (cards, add a chapter, flagged). A bottom
+   sheet on phones; centred and wider from 760px so the card browser's filters
+   sit on one row. Unlayered, so it overrides the registry sheet's utilities. */
+.deck-sheet {
+  inset: auto 0 0 0;
+  display: block;
+  /* One height for every tab, so switching tabs never moves the sheet. */
+  height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 20px max(28px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border: 0;
+  box-shadow: none;
+  animation: sheet-in var(--motion-sheet-enter) var(--motion-ease-out) both;
+}
+.deck-sheet[data-state="closed"] {
+  animation: sheet-out var(--motion-sheet-exit) var(--motion-ease-in) both;
+  pointer-events: none;
+}
+.deck-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.deck-sheet-title {
+  margin: 0;
+  font-size: var(--type-section);
+}
+.deck-sheet [data-slot="button"].deck-sheet-close {
+  width: 44px;
+  min-height: 44px;
+  margin-right: -10px;
+}
+.deck-sheet [data-slot="tabs-list"] {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.deck-sheet [data-slot="tabs-trigger"] {
+  flex: 1;
+}
+.deck-sheet-panel {
+  padding-top: 16px;
+}
+.deck-sheet-note {
+  margin: 0 0 16px;
+  max-width: 60ch;
+  color: var(--muted-foreground);
+}
+.deck-sheet-note [data-slot="button"].deck-sheet-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  height: auto;
+}
+@media (min-width: 760px) {
+  .deck-sheet {
+    bottom: 30px;
+    margin-inline: auto;
+    width: min(720px, calc(100vw - 48px));
+    height: min(640px, calc(100dvh - 96px));
+    border-radius: var(--radius);
+    padding: 24px 28px 28px;
+  }
+  .deck-sheet .study-filter-row {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+}
+.night-panel [data-slot="button"].review-deck-button {
+  background: transparent;
+  color: var(--on-night);
+  border-color: color-mix(in oklab, var(--on-night-muted) 45%, transparent);
+}
+.night-panel [data-slot="button"].review-deck-button:hover {
+  background: color-mix(in oklab, var(--on-night) 10%, transparent);
+}
