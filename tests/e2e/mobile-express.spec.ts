@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -28,7 +29,7 @@ test("Express private API preserves scope, paging, availability and source prove
 
 test("Express navigation, chapter controls, source details and curated topics work on a phone", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
   await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);

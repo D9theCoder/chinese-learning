@@ -1,4 +1,5 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 async function draw(page: Page, context: BrowserContext, character: string, wrong = false) {
@@ -71,7 +72,7 @@ test("section study and flags survive reload and support quick return", async ({
 test("real strokes synchronize neutral, yellow, and green across all study surfaces", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "Uses Chromium CDP to synthesize touch strokes.");
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "neutral");

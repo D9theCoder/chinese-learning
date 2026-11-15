@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { gotoSettled, expectHydrated } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const evidence = "test-results/evidence/audit-remediation";
@@ -36,7 +37,8 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   await grammar.click();
   await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | Chinese learning`);
 
-  await page.goto("/lessons/15");
+  await gotoSettled(page, "/lessons/15");
+  await expectHydrated(page.getByRole("button", { name: "Full page", exact: true }));
   await page.getByRole("button", { name: "Full page", exact: true }).click();
   const regions = page.locator('.table-scroll[role="region"]');
   await expect(regions.first()).toBeVisible();

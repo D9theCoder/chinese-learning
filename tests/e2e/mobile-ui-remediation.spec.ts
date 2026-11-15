@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 for (const phone of [false, true]) {
@@ -10,7 +11,7 @@ for (const phone of [false, true]) {
     });
     const page = await context.newPage();
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
     page.on("console", (message) => { if (message.type() === "error" && /hydrat|#418/i.test(message.text())) errors.push(message.text()); });
     try {
       await page.goto("/vocabulary");
@@ -51,6 +52,10 @@ for (const phone of [false, true]) {
     } finally { await context.close(); }
   });
 }
+
+// Requests that pass through the service worker are not seen by page.route
+// in WebKit; these tests exercise the app's own source cache.
+test.use({ serviceWorkers: "block" });
 
 test("chapter jump and configured HSK shortcuts retain complete level access", async ({ page }) => {
   await page.goto("/express/words");

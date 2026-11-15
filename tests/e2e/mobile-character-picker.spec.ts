@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { expectRevealed } from "./support";
+import { expectRevealed, isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 async function inspectGrid(page: Page) {
@@ -22,9 +22,11 @@ async function inspectGrid(page: Page) {
 }
 
 test("four-column picker searches source words and filters all 15 lessons on phone and desktop", async ({ page, browser, baseURL }) => {
+  // Fifteen lesson filters on two viewports outlast the default timeout in WebKit.
+  test.slow();
   await mkdir(".impeccable/review/character-picker", { recursive: true });
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   await expectRevealed(page);
   const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });

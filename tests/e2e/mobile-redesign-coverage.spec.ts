@@ -1,12 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectRevealed } from "./support";
+import { expectRevealed, waitForLearnerDatabase } from "./support";
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
   await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).toBeVisible();
-  await page.waitForFunction(async () => (await indexedDB.databases()).some(
-    (database) => database.name === "chinese-learning-v1" && (database.version ?? 0) >= 5,
-  ));
+  await waitForLearnerDatabase(page);
 }
 
 async function seedCards(page: Page, recognition: number) {

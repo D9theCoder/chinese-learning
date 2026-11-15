@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+// Requests that pass through the service worker are not seen by page.route
+// in WebKit; these tests exercise the app's own source cache.
+test.use({ serviceWorkers: "block" });
+
 test("cached search survives reload and clearing it preserves learner preferences", async ({ page }) => {
   await page.goto("/vocabulary?kind=vocabulary&q=nimen");
   await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();

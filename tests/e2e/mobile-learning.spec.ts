@@ -1,6 +1,6 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import { expectRevealed, sourceLesson } from "./support";
+import { expectRevealed, isCancelledPrefetch, sourceLesson } from "./support";
 
 async function records(page: Page, store: string) {
   return page.evaluate(async (name) => {
@@ -70,7 +70,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   baseURL,
 }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await mkdir(".impeccable/review", { recursive: true });
   await page.goto("/settings");
   await expectRevealed(page);
@@ -230,7 +230,7 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
   page,
 }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/lessons/4");
   await expectRevealed(page);
   await page.getByRole("button", { name: "Full page", exact: true }).click();
@@ -292,7 +292,7 @@ test("scored responses are immutable once saved", async ({
   page,
 }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex02");
   await expectRevealed(page);
   await expect(page.getByText("Question 1 of 8", { exact: true })).toBeVisible();
@@ -441,7 +441,7 @@ test("ungraded personal responses persist across reloads", async ({
   page,
 }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex03");
   await expectRevealed(page);
   // Exercises without supplied keys keep the ungraded personal-response path.
