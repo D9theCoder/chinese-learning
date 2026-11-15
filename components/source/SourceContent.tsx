@@ -8,6 +8,7 @@ import { phoneticSample } from "@/lib/phonetics/samples";
 import { cn } from "cn";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
+import { showProvenance } from "@/lib/dev/provenance";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 
@@ -249,7 +250,7 @@ export function SourceContent({
     ([key, entry]) =>
       !omitted.has(key) &&
       !(presentation === "learning" && key === "exercise_type") &&
-      !(field === undefined && key === "track_indicator") &&
+      !(key === "track_indicator" && (field === undefined || !showProvenance)) &&
       (presentation === "source" || (entry !== null && entry !== undefined)),
   );
   // Paired bilingual titles read as one heading, not two schema labels.

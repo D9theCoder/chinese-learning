@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectRevealed, waitForLearnerDatabase } from "./support";
+import { expectRevealed, openReaderView, setReaderLayout, waitForLearnerDatabase, closeReaderView } from "./support";
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
@@ -41,10 +41,10 @@ test("paged reader supports Next/Previous, section map paging, layout persistenc
   await page.goto("/lessons/1");
   await expectRevealed(page);
 
-  const pagedBtn = page.getByRole("button", { name: "Paged", exact: true });
-  const fullBtn = page.getByRole("button", { name: "Full page", exact: true });
-  await expect(pagedBtn).toHaveAttribute("aria-pressed", "true");
-  await expect(fullBtn).toHaveAttribute("aria-pressed", "false");
+  const layoutButton = async (name: "Paged" | "Full page") => (await openReaderView(page)).getByRole("button", { name, exact: true });
+  await expect(await layoutButton("Paged")).toHaveAttribute("aria-pressed", "true");
+  await expect(await layoutButton("Full page")).toHaveAttribute("aria-pressed", "false");
+  await closeReaderView(page);
 
   const pager = page.getByRole("navigation", { name: "Slide navigation" });
   const prevBtn = pager.getByRole("button", { name: "Previous", exact: true });
@@ -76,21 +76,21 @@ test("paged reader supports Next/Previous, section map paging, layout persistenc
   await expect(page.locator("#dc2-ec1-l01-s01")).toBeHidden();
 
   // Paged / Full page toggle persists across reload.
-  await fullBtn.click();
-  await expect(fullBtn).toHaveAttribute("aria-pressed", "true");
+  await setReaderLayout(page, "Full page");
   await expect(page.locator("#dc2-ec1-l01-s01")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l01-s03")).toBeVisible();
   await page.reload();
   await expectRevealed(page);
-  await expect(fullBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(await layoutButton("Full page")).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
   await expect(page.locator("#dc2-ec1-l01-s01")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l01-s03")).toBeVisible();
 
-  await pagedBtn.click();
-  await expect(pagedBtn).toHaveAttribute("aria-pressed", "true");
+  await setReaderLayout(page, "Paged");
   await page.reload();
   await expectRevealed(page);
-  await expect(pagedBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(await layoutButton("Paged")).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
 
   // /lessons/<n>?view=source#source-<recordId> lands on and highlights the item in both layouts.
   await page.goto("/lessons/1?view=source#source-dc2-ec1-l01-v013");
@@ -100,8 +100,7 @@ test("paged reader supports Next/Previous, section map paging, layout persistenc
   await expect(target).toHaveAttribute("data-source-target", "");
   await expect(target).toBeInViewport();
 
-  await fullBtn.click();
-  await expect(fullBtn).toHaveAttribute("aria-pressed", "true");
+  await setReaderLayout(page, "Full page");
   await expect(target).toBeVisible();
   await expect(target).toHaveAttribute("data-source-target", "");
 });

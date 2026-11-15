@@ -364,10 +364,13 @@ Shield, and Skip power-ups.
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks
 from Settings, Lessons, Express, Writing, and installation. Attribution and
 source limitations remain in documentation and shipped license files, not
-repeated throughout study. Preserve source metadata, concise provenance labels,
+repeated throughout study. Source metadata and provenance (canonical IDs, pages,
+extraction method, audio-track numbers) are a developer tool shown only outside
+production; preserve them in the corpus and keep partial-content marks,
 ungraded-practice status, missing-content states, and actionable connection,
 playback, storage, backup, and destructive-action guidance. Device pronunciation
-keeps its availability status; Voice setup and Recheck appear only when
+keeps its availability status and names the device voice in each control's
+label and tooltip rather than in a sentence on the page; Voice setup and Recheck appear only when
 unavailable or failed. Recording notices render only for playback errors.
 
 - Source truth governs content and availability.

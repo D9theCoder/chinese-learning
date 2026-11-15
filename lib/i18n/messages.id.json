@@ -1153,5 +1153,9 @@
   "{count} review due": "{count} ulasan jatuh tempo",
   "{count} reviews due": "{count} ulasan jatuh tempo",
   "due": "jatuh tempo",
-  "Continue Lesson {number}": "Lanjutkan Pelajaran {number}"
+  "Continue Lesson {number}": "Lanjutkan Pelajaran {number}",
+  "Partial content": "Konten sebagian",
+  "Play this section (device voice)": "Putar bagian ini (suara perangkat)",
+  "Reading view": "Tampilan baca",
+  "View": "Tampilan"
 }

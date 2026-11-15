@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { isCancelledPrefetch } from "./support";
+import { isCancelledPrefetch, setReaderLayout } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 for (const phone of [false, true]) {
@@ -179,7 +179,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await expect(page.locator(".express-tools summary").first()).toContainText("Flagged only");
 
   await page.goto("/lessons/4?view=source");
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const row = page.locator(".vocab-row").first();
   await row.click();
   await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();

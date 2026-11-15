@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectRevealed } from "./support";
+import { expectRevealed, setReaderLayout } from "./support";
 
 test("late fragment resolution highlights exact words and sentences and reveals optional sections", async ({ page }) => {
   const errors: string[] = [];
@@ -20,7 +20,7 @@ test("late fragment resolution highlights exact words and sentences and reveals 
   await expectRevealed(page);
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
   expect(errors.filter((error) => /hydrat|didn't match/i.test(error))).toEqual([]);
 });

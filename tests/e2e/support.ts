@@ -79,3 +79,32 @@ export async function expectHydrated(target: Locator) {
     (element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")),
   ).catch(() => false), { timeout: 15000 }).toBe(true);
 }
+
+/** Opens the reader's View menu (layout and display switches) if it is closed
+ * and returns it. */
+export async function openReaderView(page: Page) {
+  const menu = page.getByRole("dialog", { name: "Reading view" });
+  const trigger = page.getByRole("button", { name: "View", exact: true });
+  await expectHydrated(trigger);
+  // A closing menu can still be visible while it animates out; the trigger's
+  // state is the reliable signal.
+  if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+  await expect(menu).toBeVisible();
+  return menu;
+}
+
+/** Closes the reader's View menu. */
+export async function closeReaderView(page: Page) {
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Reading view" })).toBeHidden();
+}
+
+/** Chooses a reader layout from the View menu and closes the menu. */
+export async function setReaderLayout(page: Page, layout: "Paged" | "Full page") {
+  const menu = await openReaderView(page);
+  const button = menu.getByRole("button", { name: layout, exact: true });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+}

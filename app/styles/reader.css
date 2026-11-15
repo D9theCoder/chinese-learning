@@ -1,12 +1,9 @@
 /* ---- Reading comfort: lessons, original source, Express ----------------
-   Section titles sit in a deep-teal band, field labels become quiet tags,
+   Section titles sit on the paper as one heading line, field labels become quiet eyebrows,
    speakers and drills get tinted grounds, and prose gets a calmer rhythm.
    Pure presentation: markup, order and source text are untouched. */
 
-.reader-section-heading h2 { color: var(--on-night); }
-.reader-section-heading p,
-.reader-section-heading .small { color: var(--on-night-muted); margin: 0; }
-.reader-section-heading :focus-visible { outline-color: var(--glow); }
+.reader-section-heading h2 { color: var(--primary); margin: 0; }
 /* Headings are separated by space, never by a rule (a divider only sits
    between rows of a list). */
 .lesson-section h3 {

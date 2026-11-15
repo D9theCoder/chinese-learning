@@ -828,7 +828,6 @@ p {
 .optional-practice > summary {
   min-height: 44px;
   padding: 12px 0;
-  border-top: 1px solid var(--border);
   font-weight: 600;
   cursor: pointer;
 }
@@ -836,9 +835,6 @@ p {
   margin-bottom: 16px;
 }
 .lesson-section > h2 {
-  margin-bottom: 20px;
-}
-.reader-section-heading h2 {
   margin-bottom: 20px;
 }
 .source-list {
@@ -961,6 +957,13 @@ p {
 [data-slot="popover-content"] {
   animation: radix-in var(--motion-overlay) var(--motion-ease-out);
   box-shadow: none;
+}
+/* Popovers float without a scrim, so a neutral hairline, never rule green. */
+[data-slot="popover-content"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
 }
 [data-slot="select-content"][data-state="closed"],
 [data-slot="popover-content"][data-state="closed"] {
@@ -1368,13 +1371,8 @@ details[open] > *:not(summary) {
   }
 }
 @media (min-width: 1040px) {
-.reader-header > a {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
 .reader-title-group h1,
-  .reader-title-group p,
-  .reader-meta p {
+  .reader-title-group p {
     margin: 0;
   }
 .reader-section-heading h2 {
@@ -1440,9 +1438,6 @@ details[open] > *:not(summary) {
 @media (max-width: 420px) {
 .header-settings span {
     display: none;
-  }
-.reader-tools label {
-    font-size: var(--type-label);
   }
 }
 @media (prefers-reduced-motion: reduce) {

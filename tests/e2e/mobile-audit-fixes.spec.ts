@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { gotoSettled, expectHydrated } from "./support";
+import { gotoSettled, setReaderLayout } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const evidence = "test-results/evidence/audit-remediation";
@@ -38,8 +38,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | EZ Chinese`);
 
   await gotoSettled(page, "/lessons/15");
-  await expectHydrated(page.getByRole("button", { name: "Full page", exact: true }));
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const regions = page.locator('.table-scroll[role="region"]');
   await expect(regions.first()).toBeVisible();
   const labels = await regions.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));
@@ -64,11 +63,9 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth,
           brandHeight: document.querySelector(".brand")!.getBoundingClientRect().height,
-          brandWordLines: [0, 8].map((start, index) => {
-            const text = document.querySelector(".brand > span:last-child")!.firstChild!;
+          brandWordLines: Array.from(document.querySelectorAll(".brand-wordmark > span")).map((word) => {
             const range = document.createRange();
-            range.setStart(text, start);
-            range.setEnd(text, index === 0 ? 7 : 16);
+            range.selectNodeContents(word);
             return range.getClientRects().length;
           }),
           navigation: Array.from(document.querySelectorAll(".bottom-nav a")).map((link) => {

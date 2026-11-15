@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isCancelledPrefetch } from "./support";
+import { isCancelledPrefetch, openReaderView, closeReaderView } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -61,7 +61,8 @@ test("Express navigation, chapter controls, source details and curated topics wo
   expect(await source.getAttribute("href")).toContain("view=source#");
   await source.click();
   await expect(page).toHaveURL(/\/lessons\/4\?view=source#source-dc2-ec1-l04-g01/);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
   await expect(page.locator("[data-source-target]")).toBeVisible();
   await page.goto("/settings");
   await page.getByRole("checkbox", { name: "Show English meanings and explanations" }).click();

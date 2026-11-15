@@ -244,10 +244,6 @@ The owner reviewed the built copybook, kept its rounded and gamified direction, 
 
 **Icons.** The interface uses its own SVG set in `components/icons/`, replacing `lucide-react`: 24px grid, 2px stroke, round caps, one filled accent shape per icon in `--icon-accent`, and a brush-like hand. Each icon has one short CSS gesture (300 to 500ms, `transform`, `opacity` or `stroke-dashoffset` only) that plays once when its host control is hovered or keyboard-focused, and once on press for touch. No gesture loops except the loader. Reduced motion and the Celebrations setting turn every gesture off.
 
-**Provenance is a developer tool.** "Source & verification", canonical IDs, page numbers, extraction method and printed audio-track numbers render only outside production (or with `NEXT_PUBLIC_SHOW_PROVENANCE=true`). Availability that affects the learner (partial content, a missing voice, upcoming levels) stays visible in production.
-
-**Device voice.** The lesson reader's audio-track panel is removed. A section with printed Hanzi and an available Mandarin voice carries one speaker button in its heading; its attribution lives in the control's accessible name and tooltip and in Settings, not in a sentence on the page. Bare pinyin is never given to the device voice: syllable drills play bundled recordings or stay silent.
-
 **Motion additions.** Two expressive moments join the permitted set, both off under reduced motion: canvas confetti (paper slips, cells, gold pips and seal squares with gravity, drag and flutter; a small pop for a clean character, two corner cannons for a finished goal or cleared quiz) and the floating daily fun fact (a note carried by Ge-chan that drifts across the lower third of the Express hub and Home once a day, pauses on hover or focus, never moves focus, and is a still note under reduced motion). Sheets and dialogs enter on the vertical axis only.
 
 ## Brand
@@ -342,12 +338,16 @@ Phonetic scalar arrays use semantic lists without discarding source values or ne
 
 The Lessons area (`/lessons`) is **the book**: the complete canonical lesson in source order, for reading and reference, with no answer fields, no gamification, and no scoring. The former Learning / Original source view split is removed from the reader (any previously stored `learning` mode maps to **Paged** and `source` maps to **Full page**).
 
-A persisted layout toggle in `lib/storage/preferences.ts` (alongside Pinyin/Meanings visibility in the sticky reader toolbar) lets the learner choose:
+A persisted layout preference in `lib/storage/preferences.ts` lets the learner choose (it sits with Pinyin/Meanings visibility in the reader's **View** popover, since all three are set once):
 
 - **Paged (default):** splits the lesson into slides, one section per slide, and splits long sections at natural breaks (vocabulary in groups, dialogue by exchange) so a slide rarely needs scrolling on a phone. Splitting never reorders, drops, or merges source content. Previous and Next stay in thumb reach, and navigation helpers (`LessonMinimap.tsx`, `use-fragment-navigation.ts`) keep position visible, jump to any section, and resolve fragment links to the right slide.
 - **Full page (legacy):** renders the full canonical lesson on one scrolling page with the same improved typography, spacing, section separation, minimap navigation, and fragment-link resolution.
 
-**Listening and exercises in the book.** Listening sections that hold only corpus audio metadata (`audio_meta`) offer device pronunciation (`lib/express/speech.ts`) for their printed Hanzi: playback starts only on tap, is labelled as the device voice rather than a textbook recording, and stays hidden with a stated reason when no local Mandarin voice is available. Source exercises appear as printed with a **Practise this** link into Express Learn (`sourceLink` connects both directions).
+**Compact top.** The reader opens on one header row: a back icon, the lesson title in practice cells with its sound button, pinyin and English on the same line from 760px (their own line on phones), and the **View** button (icon only below 480px). The lesson number and a quiet `partial` status mark sit in one small line below. Studied counts appear once, in the section map (and in the pager below 1100px), never as a separate sentence. The first section heading sits on the paper with no rule; its English title leads in primary ink and the printed Chinese title follows muted.
+
+**Listening and exercises in the book.** The audio-track panel is gone. A section with printed Hanzi, audio metadata and an available Mandarin voice carries one ghost speaker button in its heading (`SectionVoiceButton`); its device-voice attribution lives in the button's accessible name and tooltip ("Play this section (device voice)") and in Settings, not in a sentence on the page. With no voice or no printed Hanzi the button is absent. Bare pinyin is never handed to the device voice: syllable drills play bundled recordings or stay silent. Each source exercise opens with `ExerciseHeading`: its printed number in a 28px practice cell, the printed Chinese instruction as the heading with its sound, the English instruction below, and **Practise this** at the right linking into Express Learn (`sourceLink` connects both directions).
+
+**Provenance is a developer tool.** "Source & verification", canonical IDs, page numbers, extraction method and printed audio-track numbers render only outside production or with `NEXT_PUBLIC_SHOW_PROVENANCE=true` (`lib/dev/provenance.ts`, `SourceDetails`). Availability that affects the learner (partial content, a missing voice, upcoming levels) stays visible in production.
 
 ### Express Learn interaction model (Decision 6)
 
@@ -586,7 +586,8 @@ this composition; lesson desktop columns retain their own layout.
 ### Device pronunciation across study screens
 
 Lessons and Writing reuse the Express device-speech adapter, local Mandarin
-voice requirement, current speech rate, and visible Device pronunciation notice.
+voice requirement and current speech rate; the device-voice attribution lives in
+each control's accessible name and tooltip and in Settings rather than in a page notice.
 Lesson catalog titles, reader titles, vocabulary (including its detail sheet),
 dialogue lines, and complete Chinese source text offer separate 44px play/stop
 buttons. Lesson vocabulary retains its desktop columns and stacks Hanzi, pinyin,

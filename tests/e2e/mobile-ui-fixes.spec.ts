@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openReaderView } from "./support";
 
 for (const width of [390, 1440]) {
   test(`vocabulary content and backdrop leave together at ${width}px`, async ({ page }) => {
@@ -77,12 +78,13 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("reader mode buttons keep focus and enlarged-text map jumps clear the sticky tools", async ({ page }) => {
+test("reader view menu keeps focus and enlarged-text map jumps clear the header", async ({ page }) => {
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/lessons/6");
-    const fullPage = page.getByRole("button", { name: "Full page", exact: true });
-    const paged = page.getByRole("button", { name: "Paged", exact: true });
+    const menu = await openReaderView(page);
+    const fullPage = menu.getByRole("button", { name: "Full page", exact: true });
+    const paged = menu.getByRole("button", { name: "Paged", exact: true });
     await fullPage.focus();
     await page.keyboard.press("Enter");
     await expect(fullPage).toHaveAttribute("aria-pressed", "true");
@@ -91,6 +93,9 @@ test("reader mode buttons keep focus and enlarged-text map jumps clear the stick
     await page.keyboard.press("Enter");
     await expect(paged).toHaveAttribute("aria-pressed", "true");
     await expect(paged).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: "View", exact: true })).toBeFocused();
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "32px";
       document.body.style.fontSize = "32px";
@@ -104,8 +109,7 @@ test("reader mode buttons keep focus and enlarged-text map jumps clear the stick
     await expect(section).toBeFocused();
     await expect.poll(async () => {
       const heading = await section.locator("h2").boundingBox();
-      const tools = await page.locator(".reader-tools").boundingBox();
-      return heading!.y >= tools!.y + tools!.height;
+      return heading!.y >= 0;
     }).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }

@@ -1,6 +1,6 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import { expectRevealed, isCancelledPrefetch, sourceLesson } from "./support";
+import { expectRevealed, isCancelledPrefetch, sourceLesson, openReaderView, setReaderLayout, closeReaderView } from "./support";
 
 async function records(page: Page, store: string) {
   return page.evaluate(async (name) => {
@@ -198,7 +198,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.goto("/lessons/4");
   await expectRevealed(page);
   await expect(page.locator(".reader")).toHaveClass(/font-large/);
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const source = await sourceLesson(4);
   await page.getByRole("button", { name: "Open section map" }).click();
   const map = page.getByRole("dialog", { name: "Lesson sections" });
@@ -233,7 +233,7 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/lessons/4");
   await expectRevealed(page);
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const source = await sourceLesson(4);
   await expect(page.locator(".lesson-section")).toHaveCount(
     source.sections.length,
@@ -243,18 +243,21 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
       .locator(".lesson-section")
       .evaluateAll((nodes) => nodes.map((node) => node.id)),
   ).toEqual(source.sections.map((section: { id: string }) => section.id));
-  await page.getByRole("button", { name: "Paged", exact: true }).click();
-  const pinyin = page.getByRole("switch", { name: "Pinyin", exact: true });
+  await setReaderLayout(page, "Paged");
+  let view = await openReaderView(page);
+  const pinyin = view.getByRole("switch", { name: "Pinyin", exact: true });
   await expect(pinyin).toBeChecked();
-  await page.getByText("Pinyin", { exact: true }).click();
+  await view.getByText("Pinyin", { exact: true }).click();
   await expect(pinyin).not.toBeChecked();
   await page.reload();
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  view = await openReaderView(page);
+  await expect(view.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(pinyin).not.toBeChecked();
   await pinyin.click();
   await expect(pinyin).toBeChecked();
   await expect(page.locator(".reader")).not.toHaveClass(/hide-pinyin/);
+  await closeReaderView(page);
   await page.getByRole("button", { name: "Open section map" }).click();
   await page.getByRole("dialog", { name: "Lesson sections" }).locator('.lesson-map-link[href="#dc2-ec1-l04-s03"]').click();
   const vocabulary = page.getByRole("button", {
@@ -732,22 +735,24 @@ test("desktop and phone capture in one inspection batch", async ({
 test("curated learning keeps usable material, labeled English, and complete source access", async ({ page }) => {
   await page.goto("/lessons/15");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
+  await setReaderLayout(page, "Full page");
   const exerciseSection = page.locator("#dc2-ec1-l15-s10");
   await expect(exerciseSection).toBeVisible();
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content [data-learning-translation]");
   await expect(readingEnglish).toContainText("Zhu Yun");
-  const meanings = page.getByRole("switch", { name: "Meanings", exact: true });
+  const meanings = (await openReaderView(page)).getByRole("switch", { name: "Meanings", exact: true });
   await meanings.click();
   await expect(readingEnglish).toBeHidden();
   await meanings.click();
   await expect(readingEnglish).toBeVisible();
+  await closeReaderView(page);
 
   await expect(exerciseSection).toContainText("选择合适的助动词填空");
   await expect(exerciseSection).toContainText("听读辨调");
-  await expect(exerciseSection.getByRole("heading", { name: /^Exercise [1-7]$/ })).toHaveCount(7);
-  await expect(exerciseSection.getByRole("heading", { name: "Exercise 1", exact: true })).toBeVisible();
+  await expect(exerciseSection.getByRole("heading", { name: /^[1-7]\. / })).toHaveCount(7);
+  await expect(exerciseSection.getByRole("heading", { name: /^1\. / })).toBeVisible();
   await expect(exerciseSection.getByRole("link", { name: "Practise this" })).toHaveCount(7);
   // The record the server hands out stays canonical: learning aids never reach it.
   const canonical = await (await page.request.get("/api/corpus/items/dc2-ec1-l15-t001")).json();
@@ -790,11 +795,12 @@ test("curated learning keeps usable material, labeled English, and complete sour
 test("resume reveals saved reference and optional positions without losing core progress", async ({ page }) => {
   await page.goto("/lessons/15");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await closeReaderView(page);
   const studied = page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Mark studied", exact: true });
   await studied.click();
   await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Full page", exact: true }).click();
+  await setReaderLayout(page, "Full page");
   const mapTrigger = page.getByRole("button", { name: "Open section map" });
   const map = page.getByRole("dialog", { name: "Lesson sections" });
   await mapTrigger.click();
@@ -803,7 +809,9 @@ test("resume reveals saved reference and optional positions without losing core 
     .toBe("dc2-ec1-l15-s10");
   await page.goto("/lessons/15?resume=1");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Full page", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Full page persisted: every section is on the page (checked without opening
+  // the View menu, whose closing focus would scroll back to the top).
+  await expect(page.locator("#dc2-ec1-l15-s01")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10").getByRole("button", { name: "Mark studied", exact: true })).toHaveAttribute("aria-pressed", "false");
   await mapTrigger.click();
@@ -812,14 +820,14 @@ test("resume reveals saved reference and optional positions without losing core 
   expect((await records(page, "lessonProgress"))[0]?.completedSectionIds)
     .toContain("dc2-ec1-l15-s01");
 
-  await page.getByRole("button", { name: "Paged", exact: true }).click();
+  await setReaderLayout(page, "Paged");
   await mapTrigger.click();
   await map.getByRole("link", { name: /^11\. Part Two Writing Chinese Characters/ }).click();
   await expect.poll(async () => (await records(page, "lessonProgress"))[0]?.lastSectionId)
     .toBe("dc2-ec1-l15-s11");
   await page.goto("/lessons/15?resume=1");
   await expectRevealed(page);
-  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Paged persisted: only the resumed slide is shown.
   await expect(page.locator("#dc2-ec1-l15-s11")).toBeVisible();
   await expect(page.locator("#dc2-ec1-l15-s10")).toBeHidden();
   await mapTrigger.click();
