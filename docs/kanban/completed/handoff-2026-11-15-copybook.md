@@ -1,5 +1,12 @@
 # Implementation handoff: copybook redesign, remaining work and colour revamp
 
+**Status: implemented on 2026-11-15.** Parts 1 to 3 and decisions 1 to 7 are
+built on `fix/design-drift`. Typecheck, lint, unit and component tests, the
+production build and the Chromium end-to-end suite pass. Not established:
+WebKit, physical phones, and speech scoring with a real microphone. The text
+below is the specification as written and is kept for the record; see
+`docs/kanban/reference/implementation-status.md` for the current state.
+
 Date: 2026-11-15. Branch: `fix/design-drift` (based on `master` at `3bd63f4`).
 Nothing is committed or pushed. About 70 files are modified or new.
 
@@ -77,6 +84,12 @@ page, section map turns the page), the smart-queue notice and its undo, the
 meaning check, and the merged `gongzuo` row.
 
 ### 1.3 Express Learn revamp (not started)
+
+Scope change (decision 6): Express Learn is now the single interactive
+learning page and also takes over the lesson Learning view. Everything below
+still applies; add the "by lesson" path described in decision 6, and use the
+corner and control language in decision 7 where this section says "copybook
+language".
 
 Owner's brief: "go wild on how to make it even more engaging and more
 informative, especially the grammar menu and specialized HSK topics."
@@ -359,14 +372,20 @@ The same test applies beyond exercises. Known candidates:
 - **Writing practice**: the goal strip is gamified; the controls around the
   canvas are still tool-like.
 
-### W3. Original source tab: leave as is
+### W3. Lesson reader: the book, paged by default
 
-Owner decision, 2026-11-15: the **Original source** view of a lesson keeps its
-current implementation. It stays the complete canonical lesson on one page, in
-source order, with no paging, no gamification and no added aids. Nothing in W4
-or W5 applies to it. Do not "improve" it as a side effect of work on Learning.
+Superseded on 2026-11-15 by decision 6. The earlier instruction to leave the
+Original source view untouched no longer applies. The lesson page becomes the
+book: the complete canonical lesson in source order, with no gamification, and
+it may be redesigned. Decision 6 gives the full specification. W4 and W5 still
+do not apply to it; interactive steps belong in Express Learn.
 
 ### W4. Deep audit of Learning and all of Express Learn
+
+Scope change (decision 6): the lesson Learning view is removed from the lesson
+page and rebuilt as the "by lesson" path inside Express Learn. Read "Learning"
+below as that path. The audit still walks the current Learning view, because
+it is the inventory of what the new path must cover.
 
 Owner's brief: audit the implementation of the lesson **Learning** view and the
 **whole Express Learn experience**. Both should be:
@@ -469,8 +488,9 @@ this work.
 
 Requirements:
 
-- **Lessons:** a "Say it" step for dialogue lines and vocabulary in Learning
-  (not in Original source), one item per screen: listen, record, see the
+- **Lessons:** a "Say it" step for dialogue lines and vocabulary in the "by
+  lesson" path of Express Learn (not in the lesson reader; see decision 6),
+  one item per screen: listen, record, see the
   per-syllable result, retry or continue.
 - **Quiz:** a fifth game, "Say it", with the same lantern, combo and score rules
   as the other four; a miss costs a lantern. Selectable but disabled with a
@@ -514,8 +534,17 @@ shipping the quiz game.
    accuracy and records sources or rationale. Keep the authored text clearly
    located in the planned `lib/express/curation/study-aids/` files described in
    W4 so the owner can analyze it directly.
-5. **Work order: decided.** Complete the colour revamp and its acceptance
-   checks first, then redesign Express Learn.
+5. **Work order: decided, revised after decisions 6 and 7.**
+   1. Commit the current branch work (1.1).
+   2. Colour revamp (Part 2) together with the corner and control language
+      (decision 7), since both change the same token files. Run the Part 2
+      acceptance checks, then update `DESIGN.md` and the artifact once.
+   3. Express Learn as the single interactive page (1.3, W1, W4, decision 6).
+   4. Lesson reader as the book (decision 6).
+   5. Grammar cards in Review (1.4), the review pace change (decision 2),
+      speech scoring (W5) and the smaller items (1.5).
+6. **Learning and Express Learn: decided, merge.** See "Decision 6" below.
+7. **Corners: decided, rounded by role.** See "Decision 7" below.
 
 ### Review pace explained (decision 2)
 
@@ -547,28 +576,112 @@ This choice controls the supply of new material and the size of a round; it
 does not set a daily workload limit. Decision 2 is closed; the code change is
 future work.
 
-## Pain points to answer before implementation (owner, 2026-11-15)
+## Decision 6: one interactive page, one book (owner, 2026-11-15)
 
-Answer these questions and record the conclusions before implementing the
-remaining work in this handoff. This takes precedence over the colour-first
-implementation sequence. The proposed separation of Learning and Express
-Learn, and the square-corner design direction, remain subject to these answers.
+The owner raised that a gamified Learning view would duplicate the revamped
+Express Learn. Resolved: merge them. There are no open questions left in this
+section.
 
-1. **Learning and Express Learn may duplicate each other.** Revamping the
-   course menu's Learning view into gamified activities could make it very
-   similar to the revamped Express Learn. Investigate merging both into one gamified
-   learning page, while Lessons keeps the book-like material with improved
-   UI/UX. **Answer needed:** recommend whether to merge them, explain the menu
-   and the boundary between interactive learning and lesson reference, and
-   describe how source links and saved learner progress would carry across.
-   Clarify which lesson views remain and how the earlier Original source
-   constraint applies; preserve canonical content and source order.
-2. **The redesigned UI feels too boxy.** The owner finds the current square
-   copybook language too rigid, but does not want the very rounded previous
-   design restored. **Answer needed:** research which design language best
-   suits a gamified learning website, compare relevant real examples, and
-   recommend a balance of corner shapes, typography, colour, feedback and
-   motion. Show a small visual comparison on mobile, with a clear recommendation
-   for cards, buttons and learning activities. Preserve accessibility and thumb
-   reach, and identify any changes needed to `DESIGN.md` and `PRODUCT.md` after
-   the direction is resolved.
+### The boundary
+
+- **Express Learn is where the learner does things.** Anything checked,
+  stamped or scored lives here: stepped vocabulary, dialogue lines, grammar
+  points, topics, exercises (W1), tips and bubbles (W4), "Say it" (W5).
+- **Lessons is the book.** The learner reads and looks things up. It shows
+  every section of the lesson as printed, exercises included, with no scoring.
+
+### Menu and routes
+
+- The Learn hub keeps its two entries and their routes: **Textbook lessons**
+  (`/lessons`) and **Express Learn** (`/express`). Routes and names do not
+  change, so saved `studyDestinations` and existing links keep working. Update
+  the two hub descriptions in `components/layout/StudyHub.tsx` to state the
+  boundary above.
+- Express Learn gains a third way in beside grammar and topics: **by lesson**.
+  It lists the lessons in numeric order and plays one lesson's sections as
+  steps. Add its routes in `lib/express/routes.ts`. Every path uses the same
+  step components; build the activity engine once.
+
+### Lesson reader
+
+- Remove the Learning / Original source toggle
+  (`components/lessons/LessonViewControls.tsx`). The reader shows the canonical
+  lesson only: same content, same section order, printed pinyin and nulls
+  untouched.
+- Replace it with a layout toggle, saved in `lib/storage/preferences.ts`:
+  - **Paged (default):** the lesson is split into slides, one section per
+    slide, and a long section is split further at natural breaks (vocabulary in
+    groups, dialogue by exchange) so a slide rarely needs scrolling on a phone.
+    Splitting never reorders, drops or merges source content. Previous and
+    Next stay in thumb reach.
+  - **Full page (legacy):** the current single scrolling page.
+- If a saved view mode exists from the old toggle, map `learning` to paged and
+  `source` to full page.
+- Both layouts are redesigned. The owner finds the current page bare and
+  cluttered: improve typography, spacing and section separation in both, and
+  improve the existing navigation help (`LessonMinimap.tsx`,
+  `use-fragment-navigation.ts`) so the learner always sees where they are and
+  can jump to any section.
+- **Listening audio.** Listening sections currently offer no sound. The corpus
+  holds audio metadata only (`audio_meta` in `schemas/common.schema.json`), not
+  recordings, so add device pronunciation (`lib/express/speech.ts`) for the
+  printed Hanzi in those sections. Playback starts only on a tap, is labelled
+  as the device voice and not the textbook recording, and is hidden with a
+  stated reason when no Chinese voice is available.
+- Exercises appear as printed, with a "Practise this" link to the same
+  exercise in Express Learn. The reader has no answer fields.
+
+### Source links and saved progress
+
+- Every Express Learn step keeps a "See in lesson" link built by `sourceLink`
+  (`lib/express/source-link.ts`). It opens the reader at that item, on the
+  right slide when paged. The reader links back with "Practise this".
+- No learner record is discarded. `lessonProgress`, `exerciseAttempts`,
+  `studyMarks` and `collectionPractice` keep their stores and ids. The "by
+  lesson" path reads and writes `lessonProgress`, so a section studied in the
+  old Learning view still shows as studied.
+- Fragment links to lesson items must resolve in both layouts. Cover this, the
+  view-mode mapping and the progress carry-over with tests.
+
+### Documents
+
+Update `PRODUCT.md` where it describes a reader of source material with forms
+attached, and `DESIGN.md` for the reader layouts. This decision is the owner's
+instruction to change both.
+
+## Decision 7: corners rounded by role (owner, 2026-11-15)
+
+The owner finds the square copybook geometry too boxy, and the earlier design
+(one 14px radius on every box) too round and generic. Resolved: rounded, but
+less than before, and varied by role. No visual comparison is required before
+implementation; the owner declined it.
+
+| Role | Old | Current | Decided |
+| --- | --- | --- | --- |
+| Copybook artefacts: practice cells, seals, ruled lines | 14px | 0px | 0px |
+| Surfaces: cards, panels, sheets, dialogs | 14px | 0px | 8px |
+| Pressable controls: buttons, answer choices, word-bank tiles | 14px | 2px | 12px |
+
+- **Tokens.** In `app/styles/base.css` set `--radius: 8px` and
+  `--radius-control: 12px`, and add `--radius-cell: 0px`. In
+  `app/styles/tokens.css` map Tailwind's named radii onto these steps. Give
+  `HanziCells`, `Seal` and the writing grid the cell radius explicitly so they
+  stay square.
+- **Pressable controls** get a solid 3px bottom edge in a darker tone of their
+  own colour, which collapses on press. No drop shadows and no pill shapes.
+  State must not rely on the edge alone; keep the existing colour, icon and
+  text cues.
+- **Feedback.** A checked answer shows a result band at the bottom of the
+  screen with the outcome and the next action in thumb reach. A correct answer
+  also stamps the seal.
+- **Motion.** Press-down on tap, seal stamp and step slide only, all disabled
+  under `prefers-reduced-motion`.
+- **Unchanged.** Kai Hanzi, the "Ink, paper and cinnabar" palette (Part 2),
+  44px targets, and the pictures that are already round.
+- **Tuning.** Judge the result at 390x844 against the old and current builds.
+  If surfaces look too soft beside the square cells, drop `--radius` to 6px;
+  do not go above the values in the table.
+- **Documents.** Rewrite the "Square geometry" rule and the two-radii section
+  of `DESIGN.md`, add the pressable-control and result-band specifications,
+  and update the artifact (see "Updating the artifact"). This decision is the
+  owner's instruction to change `DESIGN.md`.

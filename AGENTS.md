@@ -23,6 +23,7 @@ Requires Node.js 22.22.2+, Python 3, and Python `jsonschema`.
 - `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
 - `npm run corpus:check`: validate source and reconcile indexes on a temporary copy.
 - `npm run corpus:types` / `npm run hanzi:prepare`: regenerate application types/validators and local stroke assets.
+- `python3 scripts/prepare-hanzi-font.py` (needs Python `fonttools` and `brotli`): rebuild the Kai Hanzi font subset. Run it whenever corpus or interface Hanzi change, including authored study aids; characters outside the subset fall back to the system font.
 
 ## Coding Style & Naming Conventions
 

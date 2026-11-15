@@ -1,8 +1,39 @@
 # Implementation status
 
-Updated 2026-10-18. The learning prototype is implemented. Private Vercel preview
+Updated 2026-11-15. The learning prototype is implemented. Private Vercel preview
 and Production hosting are configured; public distribution and physical mobile
 release acceptance remain outside the completed work.
+
+## Copybook redesign, 2026-11-15
+
+This section supersedes earlier entries below where they differ; those entries
+are kept as the record of what was verified at the time.
+
+- **Design.** The copybook: indigo ink, cool paper, printed grid-green rules,
+  Kai Hanzi in practice cells, a cinnabar seal. Corners by role (0px cells,
+  8px surfaces, 12px pressable controls) and a solid bottom edge on pressable
+  controls. `DESIGN.md` is the authority.
+- **Lesson reader is the book.** The Learning / Original source views are
+  gone. `/lessons/<n>` shows the canonical lesson only, in a Paged (default)
+  or Full page layout saved as a preference; older `learning` and `source`
+  settings map to them. `?view=source#source-<id>` links still resolve.
+  Listening sections offer tap-to-play device pronunciation.
+- **Express Learn is the interactive page.** A by-lesson path
+  (`/express/lessons/<n>`, optional `?item=<recordId>`) joins word lists,
+  grammar and HSK topics on one step engine. Exercises check one prompt at a
+  time and never reveal unattempted answers. App-authored study tips, tone
+  notes and fun facts live in `lib/express/curation/study-aids/`.
+- **Review.** Smart queue with a twenty-card target and round cap, a meaning
+  check before reveal, grammar cards, and exercise misses as a queue signal
+  (kept per device).
+- **Speaking.** Recognition matching and tone scoring by pitch analysis
+  (`lib/speech/`), a "Say it" step in lesson steps and a fifth quiz game.
+  Unit-tested on synthetic input only; not yet tried with a real microphone
+  or on a physical phone.
+- **Tutor** is disabled unless `NEXT_PUBLIC_TUTOR_ENABLED=true` at build time.
+- **Validation.** Typecheck, lint, unit and component tests, the production
+  build, and the Chromium end-to-end suite pass. WebKit and physical devices
+  were not run.
 
 ## Implemented
 

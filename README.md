@@ -2,8 +2,9 @@
 
 Private Next.js learning app built from
 [nextjs_chinese_learning_app_handoff.md](./docs/kanban/reference/nextjs_chinese_learning_app_handoff.md).
-The study interface uses deep teal navigation, generous Chinese text, original
-printed pinyin, and English controls. See [implementation status](docs/kanban/reference/implementation-status.md)
+The study interface is a practice copybook: indigo ink on ruled paper, Kai
+Hanzi with original printed pinyin, English controls, and step-by-step
+interactive study in Express Learn beside a paged textbook reader. See [implementation status](docs/kanban/reference/implementation-status.md)
 for completed work and remaining release checks.
 
 [PRODUCT.md](PRODUCT.md) records the confirmed product context.
