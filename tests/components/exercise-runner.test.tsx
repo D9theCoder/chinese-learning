@@ -188,7 +188,12 @@ describe("scored exercise runner", () => {
     fireEvent.click(screen.getByRole("radio", { name: "香蕉" }));
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
-    expect(await screen.findByText(/Accepted: 苹果/)).toBeTruthy();
+    expect(await screen.findByText(/Answer: 苹果/)).toBeTruthy();
+    // A wrong answer must never receive a completion seal; the cell stays visited only.
+    const progress = screen.getByRole("progressbar");
+    expect(progress.getAttribute("aria-valuetext")).toBe("Question 1 of 2, 0 finished");
+    expect(progress.querySelectorAll('[data-slot="seal"]')).toHaveLength(0);
+    expect(progress.querySelector('.hanzi-cell')?.getAttribute("data-state")).toBe("visited");
     // Prompt 2's accepted answer must NOT appear anywhere in the DOM.
     expect(container.textContent).not.toContain("秘密绿茶");
 
@@ -203,25 +208,33 @@ describe("scored exercise runner", () => {
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     await screen.findByText("Question 1 of 2");
     fireEvent.click(screen.getByRole("radio", { name: "呢" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText(/Correct/);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("Question 1 of 2, 1 finished");
+    expect(screen.getByRole("progressbar").querySelectorAll('[data-slot="seal"]')).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Next question" }));
 
     // Prompt 2: enter a wrong typed answer so it counts as attempted & missed
     fireEvent.click(screen.getByRole("button", { name: "Type answer" }));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "错" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
-    const feedback = await screen.findByText(/Accepted:/);
+    const feedback = await screen.findByText(/Answer:/);
     expect(feedback.textContent).toContain("吗");
     expect(feedback.textContent).toContain("呢");
+    // Only Q1 (correct) is sealed; Q2 (wrong) has no seal.
+    expect(screen.getByRole("progressbar").querySelectorAll('[data-slot="seal"]')).toHaveLength(1);
 
     fireEvent.click(screen.getByRole("button", { name: "See recap" }));
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("Exercise recap, 1 of 2 finished");
+    expect(screen.getByRole("progressbar").querySelectorAll('[data-slot="seal"]')).toHaveLength(1);
   });
 
   it("restores a submitted score, responses, and per-item results", async () => {
     await seedSubmittedAttempt();
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(screen.getAllByText(/Accepted:/)).toHaveLength(1);
+    expect(screen.getAllByText(/Answer:/)).toHaveLength(1);
     expect(screen.queryByRole("button", { name: "Save attempt" })).toBeNull();
     // Viewing a restored attempt must not write a new one.
     expect(await db.exerciseAttempts.count()).toBe(1);
@@ -256,14 +269,14 @@ describe("scored exercise runner", () => {
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
 
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(screen.queryByText(/Accepted:|blanks correct/)).toBeNull();
+    expect(screen.queryByText(/Answer:|blanks correct/)).toBeNull();
   });
 
   it("keeps the previous evaluator's score without attaching obsolete correctness", async () => {
     await seedSubmittedAttempt({ evaluatorVersion: "v1" });
     render(<ExerciseRunner exercise={scorable} revision={REVISION} />);
     expect(await screen.findByText("Score 50 / 100")).toBeTruthy();
-    expect(screen.queryByText(/Accepted:|blanks correct/)).toBeNull();
+    expect(screen.queryByText(/Answer:|blanks correct/)).toBeNull();
   });
 
   it("starts a fresh draft on practice again", async () => {

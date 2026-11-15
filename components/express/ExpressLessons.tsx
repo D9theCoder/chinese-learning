@@ -109,9 +109,13 @@ export function ExpressLessons() {
                         {" · "}
                       </>
                     ) : null}
-                    <T params={{ words: lesson.wordCount, exercises: lesson.exerciseCount }}>
-                      {"{words} words · {exercises} exercises"}
-                    </T>
+                    {lesson.wordCount === 1
+                      ? t("{count} word", { count: lesson.wordCount })
+                      : t("{count} words", { count: lesson.wordCount })}
+                    {" · "}
+                    {lesson.exerciseCount === 1
+                      ? t("{count} exercise", { count: lesson.exerciseCount })
+                      : t("{count} exercises", { count: lesson.exerciseCount })}
                   </span>
                 </span>
                 <ChevronRight size={20} className="shrink-0 text-primary" aria-hidden="true" />

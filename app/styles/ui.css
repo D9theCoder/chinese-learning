@@ -140,6 +140,58 @@
   color: var(--primary);
 }
 
+/* ---- Switch: copybook toggle (8px track & thumb, no pill circles) -------- */
+[data-slot="switch"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-bottom: 2px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out);
+}
+[data-slot="switch"][data-state="checked"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  border-bottom-color: var(--primary-edge);
+}
+[data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+[data-slot="switch"]:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+[data-slot="switch-thumb"] {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  transform: translateX(0);
+  transition:
+    transform var(--motion-feedback) var(--motion-ease-glide),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+[data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] {
+  background: var(--primary-foreground);
+  transform: translateX(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="switch"],
+  [data-slot="switch-thumb"] {
+    transition: none;
+  }
+}
+
 /* ---- Progress: the one bar -------------------------------------------- */
 [data-slot="progress"] {
   height: 6px;
@@ -231,13 +283,13 @@
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
-  min-height: 256px;
-  padding-top: 148px;
+  min-height: 268px;
+  padding-top: 172px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
 }
-.hub-tile[data-featured] { justify-content: flex-end; min-height: 380px; padding: 184px 28px 28px; }
+.hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
 .hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
 .hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -280,11 +332,11 @@
 
 .hub-mark {
   position: absolute;
-  top: -14px;
-  right: -22px;
+  top: 22px;
+  right: 24px;
   z-index: 1;
   width: auto;
-  height: clamp(8.5rem, 13vw, 9.75rem);
+  height: clamp(5.75rem, 8.5vw, 7rem);
   /* Set on a slant, like a scroll hung askew; both scripts share the tilt. */
   transform: rotate(-12deg);
   transform-origin: 70% 40%;
@@ -293,7 +345,7 @@
 }
 /* The featured Word list tile is tall: its two scripts fill the space above
    the copy rather than sitting in a corner of it. */
-.hub-tile[data-featured] .hub-mark { top: -4px; right: -14px; height: clamp(11rem, 18vw, 15rem); }
+.hub-tile[data-featured] .hub-mark { top: 24px; right: 28px; height: clamp(7.5rem, 10vw, 9.25rem); }
 .hub-brush {
   fill: var(--hub-brush);
   opacity: var(--brush-opacity, 1);
@@ -378,8 +430,10 @@
 .hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
 .hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
-  .hub-tile:not([data-featured]) { min-height: 216px; padding: 132px 20px 20px; }
-  .hub-tile[data-featured] { min-height: 320px; padding: 176px 20px 20px; }
+  .hub-tile:not([data-featured]) { min-height: 216px; padding: 142px 20px 20px; }
+  .hub-tile:not([data-featured]) .hub-mark { top: 18px; right: 20px; height: 5.5rem; }
+  .hub-tile[data-featured] { min-height: 320px; padding: 180px 20px 20px; }
+  .hub-tile[data-featured] .hub-mark { top: 20px; right: 22px; height: 7.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-title > .hub-chevron { transition: none; }
@@ -416,6 +470,10 @@
 .night-panel .hanzi-cells {
   --cell-rule: rgb(255 255 255 / 0.36);
   --cell-guide: rgb(255 255 255 / 0.18);
+}
+[data-slot="progress-cells"] .hanzi-cell[data-state="visited"] {
+  background-color: var(--accent);
+  border-color: var(--selected-border);
 }
 
 /* ---- Seal: finished work is stamped, in cinnabar -------------------------- */

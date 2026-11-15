@@ -9,7 +9,7 @@ import { ChoiceTile } from "@/components/ui/choice-tile";
 import { Input } from "@/components/ui/input";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { Progress } from "@/components/ui/progress";
+import { Progress, type ProgressCellState } from "@/components/ui/progress";
 import { ResultBand } from "@/components/ui/result-band";
 import { Seal } from "@/components/ui/seal";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
@@ -207,6 +207,7 @@ function ScoredForm({
   const [activeCheckPromptId, setActiveCheckPromptId] = useState<string | null>(null);
   const [typingMode, setTypingMode] = useState(() => choicePool.length < 2);
   const [activeBlankIndex, setActiveBlankIndex] = useState(0);
+  const [visitedIndices, setVisitedIndices] = useState<number[]>(() => [0]);
   const [notice, setNotice] = useState<Notice>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
 
@@ -258,6 +259,7 @@ function ScoredForm({
       if (match) updates[key] = match;
     }
     setCheckedByItem((prev) => ({ ...prev, ...updates }));
+    setVisitedIndices((prev) => (prev.includes(safeIndex) ? prev : [...prev, safeIndex]));
     setActiveCheckPromptId(currentPrompt.id);
     setNotice(null);
   }
@@ -306,13 +308,19 @@ function ScoredForm({
     setShowRecap(false);
     setStepIndex(0);
     setActiveBlankIndex(0);
+    setVisitedIndices([0]);
     setNotice({ text: t("New practice attempt. Your previous attempt is unchanged."), failed: false });
   }
 
   function moveStep(nextIndex: number) {
+    const clamped = Math.max(0, Math.min(nextIndex, Math.max(0, totalPrompts - 1)));
     setActiveCheckPromptId(null);
     setActiveBlankIndex(0);
-    setStepIndex(Math.max(0, Math.min(nextIndex, Math.max(0, totalPrompts - 1))));
+    setVisitedIndices((prev) => {
+      const withCurrent = prev.includes(safeIndex) ? prev : [...prev, safeIndex];
+      return withCurrent.includes(clamped) ? withCurrent : [...withCurrent, clamped];
+    });
+    setStepIndex(clamped);
   }
 
   if (!totalPrompts) {
@@ -340,15 +348,42 @@ function ScoredForm({
         })
       : [];
 
+    const recapStates: ProgressCellState[] = prompts.map((prompt) => {
+      if (staleScore) return "visited";
+      const correct =
+        prompt.kind === "item"
+          ? Boolean(recapScore.results.find((entry) => entry.itemId === prompt.item.id)?.correct)
+          : prompt.blankColumns.every((colKey) =>
+              Boolean(
+                recapScore.results.find(
+                  (entry) => entry.itemId === tableResponseKey(prompt.row.index, colKey),
+                )?.correct,
+              ),
+            );
+      return correct ? "finished" : "visited";
+    });
+    const recapCorrectCount = recapStates.filter((state) => state === "finished").length;
+    const recapAria = t("Exercise recap, {finished} of {total} finished", {
+      finished: recapCorrectCount,
+      total: totalPrompts,
+    });
+
     return (
       <div className="grid gap-4 mt-3.5 mb-1">
-        <Progress
-          cells={totalPrompts <= 20}
-          value={totalPrompts}
-          max={totalPrompts}
-          complete={recapScore.score === 100}
-          aria-label={t("Exercise complete")}
-        />
+        <div className="grid gap-1">
+          <div className="text-(length:--type-label) font-semibold text-muted-foreground tabular-nums">
+            {recapAria}
+          </div>
+          <Progress
+            cells={totalPrompts <= 20}
+            value={recapCorrectCount}
+            max={totalPrompts}
+            cellStates={recapStates}
+            valueText={recapAria}
+            complete={recapScore.score === 100}
+            aria-label={recapAria}
+          />
+        </div>
         <Alert variant={scoreTone(recapScore.score)}>
           <div className="flex items-center gap-3 mb-1.5">
             {recapScore.score === 100 ? <Seal /> : null}
@@ -382,7 +417,7 @@ function ScoredForm({
                     {" — "}
                     {attempted ? (
                       <span className="text-error-text">
-                        <T>Accepted:</T> {acceptedTextForPrompt(prompt, definition)}
+                        <T>Answer:</T> {acceptedTextForPrompt(prompt, definition)}
                       </span>
                     ) : (
                       <span className="muted">
@@ -449,18 +484,35 @@ function ScoredForm({
     currentPrompt.kind !== "item" ||
     (mode !== "ordering" && choicePool.length >= 2);
   const hasAnyAnswer = anyResponse(responses);
-  const completedCount = prompts.filter((prompt) => {
-    if (prompt.kind === "item") return Boolean(checkedByItem[prompt.item.id]?.correct);
-    return prompt.blankColumns.every(
-      (colKey) => checkedByItem[tableResponseKey(prompt.row.index, colKey)]?.correct,
-    );
-  }).length;
+  const activeStates: ProgressCellState[] = prompts.map((prompt, idx) => {
+    const correct =
+      prompt.kind === "item"
+        ? Boolean(checkedByItem[prompt.item.id]?.correct)
+        : prompt.blankColumns.every(
+            (colKey) => checkedByItem[tableResponseKey(prompt.row.index, colKey)]?.correct,
+          );
+    if (correct) return "finished";
+    if (idx === safeIndex || visitedIndices.includes(idx)) return "visited";
+    return "pending";
+  });
+  const completedCount = activeStates.filter((state) => state === "finished").length;
+  const progressAria = t("Question {current} of {total}, {finished} finished", {
+    current: safeIndex + 1,
+    total: totalPrompts,
+    finished: completedCount,
+  });
 
   return (
     <div className="exercise-scored grid gap-3.5 mt-3.5 mb-1">
       <div className="flex items-center justify-between gap-2 text-(length:--type-label) font-semibold text-muted-foreground tabular-nums">
         <span>
-          <T params={{ current: safeIndex + 1, total: totalPrompts }}>{"Question {current} of {total}"}</T>
+          <span>
+            <T params={{ current: safeIndex + 1, total: totalPrompts }}>{"Question {current} of {total}"}</T>
+          </span>
+          <span className="muted">
+            {" · "}
+            <T params={{ count: completedCount }}>{"{count} finished"}</T>
+          </span>
         </span>
         {canToggleInputMode ? (
           <Button
@@ -477,9 +529,11 @@ function ScoredForm({
 
       <Progress
         cells={totalPrompts <= 20}
-        value={Math.max(completedCount, safeIndex + 1)}
+        value={completedCount}
         max={totalPrompts}
-        aria-label={t("Question {current} of {total}", { current: safeIndex + 1, total: totalPrompts })}
+        cellStates={activeStates}
+        valueText={progressAria}
+        aria-label={progressAria}
       />
 
       <Card className="p-5 gap-3.5 max-xs:p-4">
@@ -805,7 +859,7 @@ function ScoredForm({
               ? currentPrompt.kind === "item" && currentPrompt.item.explanationEn
                 ? currentPrompt.item.explanationEn
                 : undefined
-              : `${t("Accepted:")} ${acceptedTextForPrompt(currentPrompt, definition)}${
+              : `${t("Answer:")} ${acceptedTextForPrompt(currentPrompt, definition)}${
                   currentPrompt.kind === "item" && currentPrompt.item.explanationEn
                     ? ` · ${currentPrompt.item.explanationEn}`
                     : ""

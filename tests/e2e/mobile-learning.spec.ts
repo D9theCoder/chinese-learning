@@ -244,7 +244,7 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
       .evaluateAll((nodes) => nodes.map((node) => node.id)),
   ).toEqual(source.sections.map((section: { id: string }) => section.id));
   await page.getByRole("button", { name: "Paged", exact: true }).click();
-  const pinyin = page.getByRole("checkbox", { name: "Pinyin", exact: true });
+  const pinyin = page.getByRole("switch", { name: "Pinyin", exact: true });
   await expect(pinyin).toBeChecked();
   await page.getByText("Pinyin", { exact: true }).click();
   await expect(pinyin).not.toBeChecked();
@@ -316,10 +316,10 @@ test("scored responses are immutable once saved", async ({
     await expect(check).toBeEnabled();
     if (checkNow) {
       await check.click();
-      await expect(ex.getByRole("status")).toContainText("Accepted: 什么 shénme");
+      await expect(ex.getByRole("status")).toContainText("Answer: 什么 shénme");
       await page.getByRole("button", { name: "Next question", exact: true }).click();
       await expect(page.getByText("Question 6 of 8", { exact: true })).toBeVisible();
-      await expect(page.getByRole("status").filter({ hasText: "Accepted:" })).toHaveCount(0);
+      await expect(page.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
     } else {
       await ex.getByRole("button", { name: "Next", exact: true }).click();
     }
@@ -384,6 +384,7 @@ test("scored responses are immutable once saved", async ({
   expect(itemResults.every((result) => result.correct)).toBe(true);
 
   // The score is practice feedback; it does not mark the section studied.
+  await page.locator("details summary").filter({ hasText: /^Section:/ }).click();
   await expect(
     page.getByRole("button", { name: "Mark section studied", exact: true }),
   ).toHaveAttribute("aria-pressed", "false");
@@ -737,7 +738,7 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(exerciseSection).toBeVisible();
   const readingEnglish = page.locator("#dc2-ec1-l15-s02 .dialogue-content [data-learning-translation]");
   await expect(readingEnglish).toContainText("Zhu Yun");
-  const meanings = page.getByRole("checkbox", { name: "Meanings", exact: true });
+  const meanings = page.getByRole("switch", { name: "Meanings", exact: true });
   await meanings.click();
   await expect(readingEnglish).toBeHidden();
   await meanings.click();
@@ -764,6 +765,7 @@ test("curated learning keeps usable material, labeled English, and complete sour
 
   await page.goto("/express/lessons/15");
   await expectRevealed(page);
+  await page.locator("summary", { hasText: /^Section:/ }).click();
   const optionalToggle = page.getByRole("button", { name: "Include optional", exact: true });
   await expect(optionalToggle).toHaveAttribute("aria-pressed", "false");
   await optionalToggle.click();

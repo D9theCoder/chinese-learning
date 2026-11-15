@@ -156,27 +156,26 @@ export function PronunciationNotice() {
   const failed = status === "error";
   return (
     <div className="express-audio-note">
-      <Volume2 size={18} aria-hidden="true" />
-      <div>
-        <p>
-          <strong><T>Device pronunciation</T></strong>
-          <span className="small muted"> · <T>{shortStatus[status]}</T></span>
-        </p>
-        {failed && <StudyAlert variant="error">{speech?.state.message}</StudyAlert>}
-        {(unavailable || failed) && (
-          <details className="express-audio-setup">
-            <summary><T>Voice setup</T></summary>
-            {!failed && (
-              <p className="small muted" role="status">
-                {speech?.state.message}
-              </p>
-            )}
-            <Button variant="link" onClick={() => speech?.recheck()}>
-              <T>Recheck voices</T>
-            </Button>
-          </details>
-        )}
-      </div>
+      <Volume2 size={16} aria-hidden="true" className="shrink-0" />
+      <p className="m-0 min-w-0 flex-1 text-(length:--type-label) leading-snug">
+        <strong><T>Device pronunciation</T></strong>
+        <span className="small muted"> · <T>{shortStatus[status]}</T></span>
+      </p>
+      {(unavailable || failed) && (
+        <details className="express-audio-setup">
+          <summary><T>Voice setup</T></summary>
+          {failed ? (
+            <StudyAlert variant="error">{speech?.state.message}</StudyAlert>
+          ) : (
+            <p className="small muted m-0" role="status">
+              {speech?.state.message}
+            </p>
+          )}
+          <Button variant="link" onClick={() => speech?.recheck()}>
+            <T>Recheck voices</T>
+          </Button>
+        </details>
+      )}
     </div>
   );
 }

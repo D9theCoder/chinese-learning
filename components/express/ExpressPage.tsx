@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { BookOpen, Bookmark, Languages, List, MessagesSquare, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HanziCells } from "@/components/ui/hanzi-cells";
 import { HubTile } from "@/components/ui/hub-tile";
 import { studyMark, vocabularyMark, grammarMark, topicsMark } from "@/components/ui/hub-glyphs.generated";
 import { LabeledField } from "@/components/ui/labeled-field";
@@ -186,27 +187,37 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           <section key={book.id} className="express-book">
             <h2>{book.title}</h2>
             <ExpressMenu>
-              {book.chapters.map((chapter) => (
-                <MenuRow
-                  key={chapter.lessonId}
-                  href={`/express/words/${book.id}/${chapter.lessonNumber}`}
-                  title={t("Chapter {number}", { number: chapter.lessonNumber })}
-                  description={
-                    <>
-                      <span className="zh" lang="zh-Hans">
-                        {text(chapter.title.zh)}
-                      </span>
-                      {text(chapter.title.pinyin) && (
-                        <span className="pinyin">
-                          <PinyinText>{text(chapter.title.pinyin)}</PinyinText>
-                        </span>
-                      )}
-                      <span className="meaning">{text(chapter.title.en)}</span>
-                    </>
-                  }
-                  detail={t("{count} words", { count: chapter.wordCount })}
-                />
-              ))}
+              {book.chapters.map((chapter) => {
+                const zhTitle = text(chapter.title.zh);
+                const pyTitle = text(chapter.title.pinyin);
+                return (
+                  <MenuRow
+                    key={chapter.lessonId}
+                    href={`/express/words/${book.id}/${chapter.lessonNumber}`}
+                    title={t("Chapter {number}", { number: chapter.lessonNumber })}
+                    description={
+                      <>
+                        {zhTitle ? (
+                          <span className="block text-(length:--type-section) mt-1">
+                            <HanziCells text={zhTitle} />
+                          </span>
+                        ) : null}
+                        {pyTitle ? (
+                          <span className="pinyin mr-2">
+                            <PinyinText>{pyTitle}</PinyinText>
+                          </span>
+                        ) : null}
+                        <span className="meaning">{text(chapter.title.en)}</span>
+                      </>
+                    }
+                    detail={
+                      chapter.wordCount === 1
+                        ? t("{count} word", { count: chapter.wordCount })
+                        : t("{count} words", { count: chapter.wordCount })
+                    }
+                  />
+                );
+              })}
             </ExpressMenu>
           </section>
         ))}

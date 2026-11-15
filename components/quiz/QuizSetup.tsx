@@ -213,7 +213,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     : null;
   return (
     <div className={cn(quizSetupClass, "quiz-setup")}>
-      <div className="mb-7.5 page-intro">
+      <div className="mb-2 page-intro">
         <h1><T>Quiz</T></h1>
         <p>
           <T>Test the words and sentences from your chapters. Each miss puts out a lantern; keep one lit to finish.</T>
@@ -245,7 +245,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </section>
       ) : null}
 
-      <section aria-labelledby="quiz-mode-title">
+      <section aria-labelledby="quiz-mode-title" className="mb-3!">
         <h2 id="quiz-mode-title"><T>Game</T></h2>
         <div className={cn(quizModesClass, "quiz-modes")} role="group" aria-label={t("Game")}>
           {quizModes.map((mode) => (
@@ -284,129 +284,165 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
         </div>
       </section>
 
-      <section aria-labelledby="quiz-difficulty-title">
-        <h2 id="quiz-difficulty-title"><T>Difficulty</T></h2>
-        <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-difficulty-title">
-          {quizDifficulties.map((level) => (
-            <Button
-              key={level}
-              variant="secondary"
-              aria-pressed={setup.difficulty === level}
-              onClick={() => update({ difficulty: level })}
-            >
-              {t(difficultyLabels[level])}
-            </Button>
-          ))}
-        </SlidingGroup>
-        <p className="mt-3 small muted">{t(difficultyHints[setup.difficulty], { points: basePointsByDifficulty[setup.difficulty] })}</p>
-      </section>
-
-      <section aria-labelledby="quiz-chapters-title">
-        <div className={cn(sectionHeadingQuizChapterHeadingClass, "section-heading quiz-chapter-heading")}>
-          <h2 id="quiz-chapters-title"><T>Chapters</T></h2>
-          <Button variant="ghost" onClick={surprise}>
-            <Dices aria-hidden="true" />
-            <T>Surprise me</T>
-          </Button>
-        </div>
-        <SlidingGroup segmented className="quiz-segmented" role="group" aria-label={t("Chapter scope")}>
-          <Button
-            variant="secondary"
-            aria-pressed={setup.scope === "chapters"}
-            onClick={() => update({ scope: "chapters" })}
-          >
-            <T>Choose chapters</T>
-          </Button>
-          <Button
-            variant="secondary"
-            aria-pressed={setup.scope === "all"}
-            onClick={() => update({ scope: "all" })}
-          >
-            <T>All, shuffled</T>
-          </Button>
-        </SlidingGroup>
-        {setup.scope === "chapters" ? (
-          <>
-            <div
-              className={cn(quizChaptersClass, "quiz-chapters")}
-              role="group"
-              aria-label={t("Chapters to include")}
-            >
-              {chapters.map((chapter) => (
+      <section aria-labelledby="quiz-chapters-title" className="mb-0!">
+        <details className="border-y border-y-border">
+          <summary className="min-h-11 py-2.5 cursor-pointer list-item font-semibold text-primary">
+            <span id="quiz-chapters-title"><T>Choose chapters</T></span>
+            <span className="muted font-normal">
+              {" · "}
+              {selected.length
+                ? chapterLabel(selected, setup.scope === "all", t)
+                : t("None selected")}
+            </span>
+          </summary>
+          <div className="pt-2 pb-4">
+            <div className={cn(sectionHeadingQuizChapterHeadingClass, "mt-0! mb-3! section-heading quiz-chapter-heading")}>
+              <SlidingGroup segmented className="quiz-segmented" role="group" aria-label={t("Chapter scope")}>
                 <Button
-                  key={chapter.lessonNumber}
                   variant="secondary"
-                  className="quiz-chapter"
-                  aria-pressed={setup.chapters.includes(chapter.lessonNumber)}
-                  onClick={() => toggleChapter(chapter.lessonNumber)}
-                  aria-label={`${t("Chapter {number}", { number: chapter.lessonNumber })}: ${chapter.titleEn ?? chapter.titleZh}`}
+                  aria-pressed={setup.scope === "chapters"}
+                  onClick={() => update({ scope: "chapters" })}
                 >
-                  <span className="grid gap-px min-w-0">
-                    <span className={cn(quizChapterNoQuizNumberClass, "quiz-chapter-no quiz-number")}>
-                      <T>Chapter</T> {chapter.lessonNumber}
-                    </span>
-                    <span className={quizChapterTitleClass} lang="zh-Hans">
-                      {chapter.titleZh}
-                    </span>
-                  </span>
-                  <Check className={cn(quizChapterCheckClass, "quiz-chapter-check")} aria-hidden="true" />
+                  <T>Choose chapters</T>
                 </Button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 mt-2 study-inline-actions">
-              <Button variant="ghost" onClick={() => update({ chapters: [...mounted] })}>
-                <T>Select all</T>
+                <Button
+                  variant="secondary"
+                  aria-pressed={setup.scope === "all"}
+                  onClick={() => update({ scope: "all" })}
+                >
+                  <T>All, shuffled</T>
+                </Button>
+              </SlidingGroup>
+              <Button variant="ghost" onClick={surprise}>
+                <Dices aria-hidden="true" />
+                <T>Surprise me</T>
               </Button>
-              <Button
-                variant="ghost"
-                onClick={() => update({ chapters: [] })}
-                disabled={!setup.chapters.length}
-              >
-                <T>Clear</T>
-              </Button>
             </div>
-          </>
-        ) : (
-          <p className="mt-3.5 text-muted-foreground">
-            <T params={{ count: mounted.length }}>{"Questions are drawn from all {count} chapters in random order."}</T>
-          </p>
-        )}
+            {setup.scope === "chapters" ? (
+              <>
+                <div
+                  className={cn(quizChaptersClass, "quiz-chapters")}
+                  role="group"
+                  aria-label={t("Chapters to include")}
+                >
+                  {chapters.map((chapter) => (
+                    <Button
+                      key={chapter.lessonNumber}
+                      variant="secondary"
+                      className="quiz-chapter"
+                      aria-pressed={setup.chapters.includes(chapter.lessonNumber)}
+                      onClick={() => toggleChapter(chapter.lessonNumber)}
+                      aria-label={`${t("Chapter {number}", { number: chapter.lessonNumber })}: ${chapter.titleEn ?? chapter.titleZh}`}
+                    >
+                      <span className="grid gap-px min-w-0">
+                        <span className={cn(quizChapterNoQuizNumberClass, "quiz-chapter-no quiz-number")}>
+                          <T>Chapter</T> {chapter.lessonNumber}
+                        </span>
+                        <span className={quizChapterTitleClass} lang="zh-Hans">
+                          {chapter.titleZh}
+                        </span>
+                      </span>
+                      <Check className={cn(quizChapterCheckClass, "quiz-chapter-check")} aria-hidden="true" />
+                    </Button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 mt-2 study-inline-actions">
+                  <Button variant="ghost" onClick={() => update({ chapters: [...mounted] })}>
+                    <T>Select all</T>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => update({ chapters: [] })}
+                    disabled={!setup.chapters.length}
+                  >
+                    <T>Clear</T>
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <p className="mt-3.5 text-muted-foreground">
+                <T params={{ count: mounted.length }}>{"Questions are drawn from all {count} chapters in random order."}</T>
+              </p>
+            )}
+          </div>
+        </details>
       </section>
 
-      <div className="flex flex-wrap gap-y-3 gap-x-10 mb-7.5">
-        <section aria-labelledby="quiz-length-title">
-          <h2 id="quiz-length-title">{t(lengthLabels[setup.mode])}</h2>
-          <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
-            {quizLengths.map((length) => (
-              <Button
-                key={length}
-                variant="secondary"
-                aria-pressed={setup.length === length}
-                onClick={() => update({ length })}
-              >
-                {length}
-              </Button>
-            ))}
-          </SlidingGroup>
-        </section>
-        <section aria-labelledby="quiz-lives-title">
-          <h2 id="quiz-lives-title"><T>Lanterns</T></h2>
-          <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
-            {quizLives.map((lives) => (
-              <Button
-                key={lives}
-                variant="secondary"
-                aria-pressed={setup.lives === lives}
-                onClick={() => update({ lives })}
-              >
-                {lives === 5 ? "5, relaxed" : "3, strict"}
-              </Button>
-            ))}
-          </SlidingGroup>
-        </section>
-      </div>
+      <section aria-labelledby="quiz-options-title" className="mb-3.5!">
+        <details className="border-b border-b-border">
+          <summary className="min-h-11 py-2.5 cursor-pointer list-item font-semibold text-primary">
+            <span id="quiz-options-title"><T>Options</T></span>
+            <span className="muted font-normal">
+              {" · "}
+              {t(difficultyLabels[setup.difficulty])}
+              {" · "}
+              {setup.length} {t(lengthLabels[setup.mode]).toLowerCase()}
+              {" · "}
+              {setup.lives === 5 ? t("5 lanterns, relaxed") : t("3 lanterns, strict")}
+            </span>
+          </summary>
+          <div className="grid gap-5 pt-2 pb-4">
+            <div>
+              <h3 id="quiz-difficulty-title" className="text-(length:--type-label) font-semibold mb-2">
+                <T>Difficulty</T>
+              </h3>
+              <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-difficulty-title">
+                {quizDifficulties.map((level) => (
+                  <Button
+                    key={level}
+                    variant="secondary"
+                    aria-pressed={setup.difficulty === level}
+                    onClick={() => update({ difficulty: level })}
+                  >
+                    {t(difficultyLabels[level])}
+                  </Button>
+                ))}
+              </SlidingGroup>
+              <p className="mt-2 mb-0 small muted">
+                {t(difficultyHints[setup.difficulty], { points: basePointsByDifficulty[setup.difficulty] })}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-y-3 gap-x-10">
+              <div>
+                <h3 id="quiz-length-title" className="text-(length:--type-label) font-semibold mb-2">
+                  {t(lengthLabels[setup.mode])}
+                </h3>
+                <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-length-title">
+                  {quizLengths.map((length) => (
+                    <Button
+                      key={length}
+                      variant="secondary"
+                      aria-pressed={setup.length === length}
+                      onClick={() => update({ length })}
+                    >
+                      {length}
+                    </Button>
+                  ))}
+                </SlidingGroup>
+              </div>
+              <div>
+                <h3 id="quiz-lives-title" className="text-(length:--type-label) font-semibold mb-2">
+                  <T>Lanterns</T>
+                </h3>
+                <SlidingGroup segmented className="quiz-segmented" role="group" aria-labelledby="quiz-lives-title">
+                  {quizLives.map((lives) => (
+                    <Button
+                      key={lives}
+                      variant="secondary"
+                      aria-pressed={setup.lives === lives}
+                      onClick={() => update({ lives })}
+                    >
+                      {lives === 5 ? t("5, relaxed") : t("3, strict")}
+                    </Button>
+                  ))}
+                </SlidingGroup>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
 
-      <NightPanel as="div" className="py-5.5 px-6 mb-7.5 quiz-start">
+      <NightPanel as="div" className="py-4 px-5 mb-6 quiz-start">
         <p className="small" role="status">
           {needsVoice(setup.mode) && voice === "checking"
             ? t("Checking for a Mandarin voice on this device…")
@@ -433,9 +469,14 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           <Play aria-hidden="true" />
           {starting ? t("Starting…") : t("Start quiz")}
         </Button>
-        <p className="small muted">
-          <T>Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern. The last question is a boss round worth double.</T>
-        </p>
+        <details className="mt-2">
+          <summary className="min-h-11 py-2.5 cursor-pointer list-item small font-semibold text-(color:--quiz-on-night)">
+            <T>How power-ups & boss rounds work</T>
+          </summary>
+          <p className="small">
+            <T>Power-ups: 50/50 removes two wrong answers or extra tiles, Shield blocks one miss, Skip swaps a question. Every 5 in a row earns another or relights a lantern. The last question is a boss round worth double.</T>
+          </p>
+        </details>
       </NightPanel>
 
       {results === null ? (

@@ -330,6 +330,9 @@ describe("StepEngine", () => {
 
     const progress = screen.getByRole("progressbar");
     expect(progress.getAttribute("data-slot")).toBe("progress-cells");
+    expect(progress.getAttribute("aria-valuetext")).toBe("Step 1 of 2, 0 finished");
+    expect(progress.querySelectorAll('[data-slot="seal"]')).toHaveLength(0);
+    expect(progress.querySelector('.hanzi-cell')?.getAttribute("data-state")).toBe("visited");
     expect(screen.getByText("First")).toBeTruthy();
     expect(screen.getByRole("link", { name: "See in lesson" }).getAttribute("href")).toBe(
       "/lessons/4?view=source#s1",
@@ -350,6 +353,7 @@ describe("StepEngine", () => {
           onCompleteChange={(next) => {
             isCompleted = next;
           }}
+          cellStates={["finished", "pending"]}
           getSourceHref={(step) => step.sourceHref}
           renderStep={(step) => <p>{step.label}</p>}
           recap={{ title: "Section complete", summary: "Finished 2 steps." }}
@@ -357,6 +361,8 @@ describe("StepEngine", () => {
       </PronunciationProvider>,
     );
 
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("Step 2 of 2, 1 finished");
+    expect(screen.getByRole("progressbar").querySelectorAll('[data-slot="seal"]')).toHaveLength(1);
     expect(screen.getByText("Second")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Finish" }));
 
@@ -372,6 +378,7 @@ describe("StepEngine", () => {
           onCompleteChange={(next) => {
             isCompleted = next;
           }}
+          cellStates={["finished", "finished"]}
           getSourceHref={(step) => step.sourceHref}
           renderStep={(step) => <p>{step.label}</p>}
           recap={{ title: "Section complete", summary: "Finished 2 steps." }}
@@ -403,6 +410,7 @@ describe("Express By lesson path", () => {
     expect(lesson4Link.getAttribute("href")).toBe("/express/lessons/4");
     expect(lesson1Link.compareDocumentPosition(lesson4Link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(await within(lesson1Link).findByText(/1 of 1 sections studied/)).toBeTruthy();
+    expect(within(lesson4Link).getByText(/1 exercise\b/)).toBeTruthy();
   });
 
   it("deep-links to ?item=<recordId>, falls back to step 0 when unknown, shows Study tip bubbles, and saves lessonProgress", async () => {
@@ -498,6 +506,6 @@ describe("Express By lesson path", () => {
 
     expect(await screen.findByText("说一说，写一写")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Showing optional" }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("button", { name: "Save self-rated practice" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Save self-rated practice" })).toBeTruthy();
   });
 });

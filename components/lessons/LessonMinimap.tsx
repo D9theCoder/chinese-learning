@@ -15,7 +15,7 @@ const lessonMapFlagClass =
   "absolute w-[11px] h-[11px] [stroke-width:2.5] top-[3px] right-[3px] text-destructive [fill:var(--danger-background)]";
 
 const lessonMapItemsClass =
-  "list-none p-1 -m-1 grid [grid-template-columns:repeat(5,_44px)] gap-1.5 max-h-[min(244px,_35dvh)] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--background)]";
+  "list-none p-1 -m-1 grid [grid-template-columns:repeat(4,_44px)] gap-2 max-h-[min(244px,_35dvh)] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--background)]";
 
 const lessonMapLegendClass =
   "grid items-center flex-wrap gap-y-1.5 gap-x-3 [grid-template-columns:1fr_1fr] text-(length:--type-micro) text-muted-foreground";

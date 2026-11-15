@@ -29,7 +29,10 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   }
   await page.goto("/express/grammar/word?book=dc2-ec1");
   const grammar = page.locator(".express-grammar-row .express-menu-row").first();
-  const sourceTitle = await grammar.locator(".express-menu-title").innerText();
+  const sourceTitle = await grammar.locator(".express-menu-title").evaluate((el) => {
+    const sr = el.querySelector(".sr-only");
+    return (sr ? sr.textContent : el.textContent)?.trim() ?? "";
+  });
   await grammar.click();
   await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | Chinese learning`);
 

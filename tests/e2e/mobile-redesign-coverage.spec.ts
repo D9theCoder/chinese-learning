@@ -207,16 +207,16 @@ test("Express by-lesson prompt checking does not reveal answers for unattempted 
   // Check Q1 with a wrong answer: reveals ONLY Q1 accepted answer ("呢 ne"), not other prompts.
   await page.getByRole("radio", { name: "谁 shéi", exact: true }).click();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
-  const band = page.getByRole("status").filter({ hasText: "Accepted:" });
+  const band = page.getByRole("status").filter({ hasText: "Answer:" });
   await expect(band).toBeVisible();
-  await expect(band).toContainText("Accepted: 呢 ne");
+  await expect(band).toContainText("Answer: 呢 ne");
   await expect(band).not.toContainText("什么 shénme");
   await expect(band).not.toContainText("哪 nǎ");
 
   // Moving to Q2 clears ResultBand and leaves Q2 unrevealed.
   await page.getByRole("button", { name: "Next question", exact: true }).click();
   await expect(page.getByText("Question 2 of 8", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Accepted:" })).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Check answer", exact: true })).toBeDisabled();
 
   // Check Q3 correctly: ResultBand confirms Q3 without leaking Q4's answer ("哪 nǎ").
@@ -225,10 +225,10 @@ test("Express by-lesson prompt checking does not reveal answers for unattempted 
   await page.getByRole("radio", { name: "谁 shéi", exact: true }).click();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: /Correct/ })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Accepted:" })).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
   await page.getByRole("button", { name: "Next question", exact: true }).click();
   await expect(page.getByText("Question 4 of 8", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: /Correct|Accepted:/ })).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: /Correct|Answer:/ })).toHaveCount(0);
 
   // See in lesson navigates back to the canonical book and highlights Exercise 2.
   const seeInLesson = page.getByRole("link", { name: "See in lesson", exact: true });

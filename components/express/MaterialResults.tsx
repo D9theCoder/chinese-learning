@@ -1,6 +1,7 @@
 "use client";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HanziCells } from "@/components/ui/hanzi-cells";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
@@ -36,7 +37,21 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
   } = material;
   if (!current) return null;
   const query = search.get("q");
-  const counts = { total: current.available, unit: branch === "words" ? t("words") : branch === "grammar" ? t("points") : t("entries") };
+  const counts = {
+    total: current.available,
+    unit:
+      branch === "words"
+        ? current.available === 1
+          ? t("word")
+          : t("words")
+        : branch === "grammar"
+          ? current.available === 1
+            ? t("point")
+            : t("points")
+          : current.available === 1
+            ? t("entry")
+            : t("entries"),
+  };
   return (
     <>
       {practiceActive ? practice : null}
@@ -85,32 +100,42 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
             <WordGroups entries={displayed} revision={current.revision} returnTo={currentRoute} />
           ) : branch === "grammar" ? (
             <ExpressMenu>
-              {displayed.map((entry) => (
-                <div
-                  className="pb-3 border-b border-b-border last:border-b-0 express-grammar-row"
-                  key={entry.locator.itemId}
-                >
-                  <MenuRow
-                    href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
-                    title={text(entry.record.topic_zh) ?? t("Grammar point")}
-                    description={
-                      <span
-                        className={isPrintedPinyin(text(entry.record.topic_en)) ? "pinyin" : "meaning"}
-                      >
-                        <PinyinText>{text(entry.record.topic_en)}</PinyinText>
-                      </span>
-                    }
-                    detail={t("Chapter {number}", { number: entry.locator.lessonNumber })}
-                  />
-                  <StudyActions
-                    id={entry.locator.itemId}
-                    label={text(entry.record.topic_zh) ?? "grammar point"}
-                    mark={study.marks[entry.locator.itemId]}
-                    unavailable={study.isLoading || Boolean(study.error)}
-                    allowStudied
-                  />
-                </div>
-              ))}
+              {displayed.map((entry) => {
+                const pattern = text(entry.record.topic_zh) ?? t("Grammar point");
+                return (
+                  <div
+                    className="pb-3 border-b border-b-border last:border-b-0 express-grammar-row"
+                    key={entry.locator.itemId}
+                  >
+                    <MenuRow
+                      href={`/express/grammar/${category}/${entry.locator.itemId}?${search}`}
+                      title={pattern}
+                      titleNode={
+                        text(entry.record.topic_zh) ? (
+                          <span className="text-(length:--type-section) font-[450]">
+                            <HanziCells text={pattern} />
+                          </span>
+                        ) : undefined
+                      }
+                      description={
+                        <span
+                          className={isPrintedPinyin(text(entry.record.topic_en)) ? "pinyin" : "meaning"}
+                        >
+                          <PinyinText>{text(entry.record.topic_en)}</PinyinText>
+                        </span>
+                      }
+                      detail={t("Chapter {number}", { number: entry.locator.lessonNumber })}
+                    />
+                    <StudyActions
+                      id={entry.locator.itemId}
+                      label={text(entry.record.topic_zh) ?? "grammar point"}
+                      mark={study.marks[entry.locator.itemId]}
+                      unavailable={study.isLoading || Boolean(study.error)}
+                      allowStudied
+                    />
+                  </div>
+                );
+              })}
             </ExpressMenu>
           ) : (
             <TopicEntries

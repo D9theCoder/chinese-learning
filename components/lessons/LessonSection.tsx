@@ -18,7 +18,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const readerSectionHeadingClass =
-  "mt-0 mb-5.5 mx-0 py-3.5 px-4.5 rounded-(--radius-control) bg-night text-on-night";
+  "mt-0 mb-3.5 mx-0 py-2.5 px-3.5 rounded-(--radius-control) bg-night text-on-night md:mb-5 md:py-3.5 md:px-4.5";
 
 const sectionActionsClass =
   "flex justify-between gap-3 flex-wrap mt-6 pt-4 border-t border-t-vocabulary-border";
@@ -68,6 +68,7 @@ export function LessonSection({
   return (
     <LessonSectionShell
       id={domId}
+      layout={layout}
       data-section-id={section.id}
       tabIndex={-1}
       hidden={hidden || undefined}

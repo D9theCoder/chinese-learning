@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import type { ProgressCellState } from "@/components/ui/progress";
 import { Seal } from "@/components/ui/seal";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -19,6 +20,7 @@ import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components
 import { PhoneticPronunciationNotice, PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { SourceContent } from "@/components/source/SourceContent";
+import { SourceDetails } from "@/components/source/SourceDetails";
 import { characters, object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 import type { Section } from "@/lib/corpus/lesson.generated";
@@ -579,24 +581,38 @@ function LessonRunnerLoaded({
     plan.optional.length > 0 ||
     plan.core.some((sec) => Boolean(sec.optionalExercises?.length || sec.referenceEntries?.length));
 
+  const stepCellStates: ProgressCellState[] = activeBlock
+    ? activeBlock.steps.map((step) => {
+        if (currentSectionStudied) return "finished";
+        if (step.kind === "writing" && getWordWritingStatus(step.practiceWord, writing.progress) === "perfect") {
+          return "finished";
+        }
+        if (step.targetRecordId && study.marks[step.targetRecordId]?.studied) return "finished";
+        return "pending";
+      })
+    : [];
+
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,_1fr)] gap-2 min-w-0">
       <PageHeading
+        compact
         title={t("Lesson {number}", { number: lesson.lesson_number })}
         description={
-          <>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
             {zhTitle ? (
-              <span className="block mb-1.5 text-(length:--type-title)">
+              <span className="text-(length:--type-section) max-w-full">
                 <HanziCells text={zhTitle} />
               </span>
             ) : null}
-            {pyTitle ? (
-              <span className="pinyin mr-2">
-                <PinyinText>{pyTitle}</PinyinText>
-              </span>
-            ) : null}
-            {enTitle ? <span className="meaning">{enTitle}</span> : null}
-          </>
+            <span className="min-w-0">
+              {pyTitle ? (
+                <span className="pinyin mr-2">
+                  <PinyinText>{pyTitle}</PinyinText>
+                </span>
+              ) : null}
+              {enTitle ? <span className="meaning">{enTitle}</span> : null}
+            </span>
+          </span>
         }
         back={{ href: "/express/lessons", label: t("By lesson") }}
       />
@@ -617,12 +633,18 @@ function LessonRunnerLoaded({
         </StudyEmpty>
       ) : activeBlock ? (
         <>
-          <div className="grid gap-3 py-3 border-y border-y-border">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div className="flex-1 min-w-[220px]">
+          <details className="border-y border-y-border">
+            <summary className="min-h-11 py-2.5 cursor-pointer list-item font-semibold text-(length:--type-label) text-primary">
+              <T params={{ title: sectionLabel(activeBlock.section, t) }}>{"Section: {title}"}</T>
+              {currentSectionStudied ? (
+                <span className="muted font-normal"> · {t("Studied")}</span>
+              ) : null}
+            </summary>
+            <div className="grid gap-3 pb-3.5 pt-1 min-w-0">
+              <div className="grid gap-1.5 min-w-0">
                 <LabeledField label={t("Section")} htmlFor="express-lesson-section">
                   <Select value={activeBlock.section.id} onValueChange={selectSection}>
-                    <SelectTrigger id="express-lesson-section">
+                    <SelectTrigger id="express-lesson-section" className="w-full min-w-0">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -638,9 +660,12 @@ function LessonRunnerLoaded({
                     </SelectContent>
                   </Select>
                 </LabeledField>
+                <p className="small muted m-0">
+                  <T>Jump to another section of this lesson.</T>
+                </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {hasOptional ? (
+              {hasOptional ? (
+                <div className="grid gap-1.5 justify-items-start">
                   <Button
                     type="button"
                     variant={includeOptional ? "default" : "secondary"}
@@ -650,7 +675,12 @@ function LessonRunnerLoaded({
                   >
                     {includeOptional ? t("Showing optional") : t("Include optional")}
                   </Button>
-                ) : null}
+                  <p className="small muted m-0">
+                    <T>Include extra vocabulary and writing prompts from the book.</T>
+                  </p>
+                </div>
+              ) : null}
+              <div className="grid gap-1.5 justify-items-start">
                 <Button
                   type="button"
                   variant={currentSectionStudied ? "secondary" : "outline"}
@@ -661,29 +691,37 @@ function LessonRunnerLoaded({
                   {currentSectionStudied ? <Seal data-size="sm" /> : <Check aria-hidden="true" />}
                   {currentSectionStudied ? t("Section studied") : t("Mark section studied")}
                 </Button>
+                <p className="small muted m-0">
+                  <T>Count every step in this section as finished on your lesson progress.</T>
+                </p>
               </div>
             </div>
-            {activeBlock.note ? (
-              <StudyAlert variant="warning">{activeBlock.note}</StudyAlert>
-            ) : null}
-          </div>
+          </details>
 
           <StepEngine
+            key={activeBlock.section.id}
             steps={activeBlock.steps}
             index={stepIndex}
             onIndexChange={setStepIndex}
             completed={sectionCompleted}
             onCompleteChange={setSectionCompleted}
+            cellStates={stepCellStates}
             unitLabel={t("Step")}
             getSourceHref={(step) =>
               sourceLinks[step.targetRecordId] ?? sourceLinks[step.sectionId] ?? null
             }
             recap={{
               title: currentSectionStudied ? t("Section studied") : t("Section complete"),
-              summary: t("Completed {count} steps in {title}.", {
-                count: activeBlock.steps.length,
-                title: sectionLabel(activeBlock.section, t),
-              }),
+              summary:
+                activeBlock.steps.length === 1
+                  ? t("Completed {count} step in {title}.", {
+                      count: activeBlock.steps.length,
+                      title: sectionLabel(activeBlock.section, t),
+                    })
+                  : t("Completed {count} steps in {title}.", {
+                      count: activeBlock.steps.length,
+                      title: sectionLabel(activeBlock.section, t),
+                    }),
               actions: (
                 <>
                   <Button
@@ -718,7 +756,7 @@ function LessonRunnerLoaded({
                 const writingStatus = getWordWritingStatus(hanzi, writing.progress);
 
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     {step.optionalReference ? (
                       <Badge variant="secondary" className="w-fit"><T>Name in source</T></Badge>
                     ) : null}
@@ -775,7 +813,7 @@ function LessonRunnerLoaded({
                 const learningAid = !supplied && hanzi ? text(translations[hanzi]) : undefined;
 
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     {speaker ? (
                       <Badge variant="secondary" className="w-fit" lang="zh-Hans">
                         {speaker}
@@ -823,7 +861,7 @@ function LessonRunnerLoaded({
 
               if (step.kind === "comprehension") {
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     <h2 className="m-0 text-(length:--type-section)"><T>Comprehension questions</T></h2>
                     <SourceContent
                       context={sectionLabel(activeBlock.section, t)}
@@ -838,12 +876,13 @@ function LessonRunnerLoaded({
 
               if (step.kind === "phonetics") {
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     {step.hasPhoneticList ? <PhoneticPronunciationNotice /> : null}
                     <SourceContent
                       context={sectionLabel(activeBlock.section, t)}
                       pronunciation
                       presentation="learning"
+                      headingLevel={2}
                       value={step.value}
                       field={step.field}
                       translations={translations}
@@ -859,6 +898,7 @@ function LessonRunnerLoaded({
                       context={sectionLabel(activeBlock.section, t)}
                       pronunciation
                       presentation="learning"
+                      headingLevel={2}
                       value={step.fallbackContent ?? {}}
                       translations={translations}
                     />
@@ -869,11 +909,11 @@ function LessonRunnerLoaded({
                 const topicEn = text(step.point.topic_en);
                 const category = grammarCategoryById.get(pointId);
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     {topicZh ? (
-                      <div className="text-(length:--type-title)">
+                      <h2 className="m-0 text-(length:--type-title)">
                         <HanziCells text={topicZh} />
-                      </div>
+                      </h2>
                     ) : null}
                     {topicEn ? (
                       <p className={hasToneMarks(topicEn) ? "pinyin m-0" : "meaning m-0 font-semibold"}>
@@ -884,6 +924,7 @@ function LessonRunnerLoaded({
                       context={topicZh || sectionLabel(activeBlock.section, t)}
                       pronunciation
                       presentation="learning"
+                      headingLevel={topicZh ? 3 : 2}
                       value={Object.fromEntries(
                         Object.entries(step.point).filter(
                           ([key]) => !["id", "topic_zh", "topic_en"].includes(key),
@@ -921,7 +962,7 @@ function LessonRunnerLoaded({
               if (step.kind === "exercise") {
                 const definition = readExercise(step.exercise);
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     <h2 className="m-0 text-(length:--type-section)">
                       {step.exercise.number !== undefined
                         ? t("Exercise {number}", { number: String(step.exercise.number) })
@@ -948,15 +989,16 @@ function LessonRunnerLoaded({
               if (step.kind === "writing") {
                 const writingStatus = getWordWritingStatus(step.practiceWord, writing.progress);
                 return (
-                  <div className="grid gap-3">
+                  <div className="grid gap-3 min-w-0">
                     <SourceContent
                       context={sectionLabel(activeBlock.section, t)}
                       pronunciation
                       presentation="learning"
+                      headingLevel={2}
                       value={step.content}
                       translations={translations}
                     />
-                    <h3 className="m-0 text-(length:--type-subheading)"><T>Practice characters</T></h3>
+                    <h2 className="m-0 text-(length:--type-subheading)"><T>Practice characters</T></h2>
                     <WritingBadge status={writingStatus} />
                     <CharacterPracticeLinks
                       word={step.practiceWord}
@@ -972,6 +1014,7 @@ function LessonRunnerLoaded({
                   context={sectionLabel(activeBlock.section, t)}
                   pronunciation
                   presentation="learning"
+                  headingLevel={2}
                   value={step.value}
                   field={step.field}
                   translations={translations}
@@ -979,6 +1022,15 @@ function LessonRunnerLoaded({
               );
             }}
           />
+
+          {activeBlock.section.source || activeBlock.note ? (
+            <SourceDetails
+              source={activeBlock.section.source ?? {}}
+              verification={activeBlock.section.verification}
+              notes={activeBlock.note ? [activeBlock.note] : undefined}
+              id={activeBlock.section.id}
+            />
+          ) : null}
         </>
       ) : null}
     </div>

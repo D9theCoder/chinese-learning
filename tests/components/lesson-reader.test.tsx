@@ -134,6 +134,9 @@ describe("lesson reader canonical book & layout", () => {
     expect(screen.queryByRole("button", { name: "Original source" })).toBeNull();
     expect(screen.getByRole("button", { name: "Paged" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: "Full page" }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByRole("switch", { name: "Pinyin" }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("switch", { name: "Meanings" }).getAttribute("aria-checked")).toBe("true");
+    expect(document.getElementById("dc2-ec1-l01-s01")?.getAttribute("data-layout")).toBe("paged");
   });
 
   it("persists layout preference and maps legacy saved view modes", async () => {

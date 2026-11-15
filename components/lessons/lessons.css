@@ -12,7 +12,7 @@ html.reader-smooth-scroll {
 .reader-tools .reader-view-controls {
   margin: 0;
 }
-.reader .lesson-section {
+.reader .lesson-section[data-layout="full"] {
   border-color: var(--rule);
 }
 .reader .lesson-section + .lesson-section {

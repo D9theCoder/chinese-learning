@@ -60,6 +60,7 @@ export function Failure({ message, retry, children }: { message: string; retry?:
 export function MenuRow({
   href,
   title,
+  titleNode,
   description,
   detail,
   icon,
@@ -67,6 +68,7 @@ export function MenuRow({
 }: {
   href: string;
   title: string;
+  titleNode?: ReactNode;
   description?: ReactNode;
   detail?: string;
   icon?: ReactNode;
@@ -83,7 +85,7 @@ export function MenuRow({
           className={cn(expressMenuTitleClass, "express-menu-title")}
           lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}
         >
-          {title}
+          {titleNode ?? title}
         </span>
         {description && <span className="block express-menu-description">{description}</span>}
         {detail && (
@@ -99,10 +101,12 @@ export function PageHeading({
   title,
   description,
   back,
+  compact = false,
 }: {
   title: string;
   description?: ReactNode;
   back?: { href: string; label: string };
+  compact?: boolean;
 }) {
   return (
     <>
@@ -122,9 +126,9 @@ export function PageHeading({
           </Button>
         </div>
       )}
-      <div className="mb-7.5 max-md:mb-3.5 page-intro express-intro">
-        <h1 lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>
-        {description && <p>{description}</p>}
+      <div className={cn(compact ? "mb-1.5" : "mb-7.5 max-md:mb-3.5", "page-intro express-intro")}>
+        <h1 className={compact ? "mb-1" : undefined} lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>
+        {description && <p className={compact ? "mb-0" : undefined}>{description}</p>}
       </div>
     </>
   );

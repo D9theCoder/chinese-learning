@@ -74,6 +74,7 @@ export function Bubble({
         align={align}
         side={side}
         sideOffset={8}
+        collisionPadding={16}
         className={cn("bubble-content", contentClassName)}
       >
         <div className="bubble-header">

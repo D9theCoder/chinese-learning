@@ -379,7 +379,7 @@ function LessonReaderContent({
           />
           <PronunciationNotice />
           {lesson.sections.length ? (
-            <p className="small muted mb-4" aria-live="polite">
+            <p className="small muted mb-2" aria-live="polite">
               <T params={{ done: studiedCount, total: lesson.sections.length }}>
                 {"{done} of {total} sections studied"}
               </T>

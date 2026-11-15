@@ -70,4 +70,32 @@ describe("ResultBand", () => {
     );
     expect(container.querySelector('[data-slot="seal"]')).toBeNull();
   });
+
+  it("reserves layout space matching the rendered band height", () => {
+    const originalGetRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.dataset?.slot === "result-band") {
+        return {
+          width: 390,
+          height: 112,
+          top: 732,
+          bottom: 844,
+          left: 0,
+          right: 390,
+          x: 0,
+          y: 732,
+          toJSON() {},
+        } as DOMRect;
+      }
+      return originalGetRect.call(this);
+    });
+
+    const { container } = render(
+      <ResultBand outcome="correct" action={<Button>Continue</Button>} />,
+    );
+    const spacer = container.querySelector<HTMLElement>('[data-slot="result-band-spacer"]');
+    expect(spacer).not.toBeNull();
+    expect(spacer?.style.height).toBe("112px");
+    vi.restoreAllMocks();
+  });
 });

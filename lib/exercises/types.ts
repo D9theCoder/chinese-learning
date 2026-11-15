@@ -299,6 +299,7 @@ export function displayExercise(
     for (const child of Object.values(target)) strip(child, scorable);
   };
   strip(copy, definition.scorable);
+  delete copy.exercise_type;
   if (definition.scorable) {
     // The runner owns these controls so prompts are not printed twice.
     for (const key of ["items", "options", "rows", "table_columns"])

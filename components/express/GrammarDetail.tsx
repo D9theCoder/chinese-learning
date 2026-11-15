@@ -105,6 +105,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
 
         <SourceContent
           context={pattern}
+          headingLevel={2}
           value={Object.fromEntries(
             Object.entries(entry.record).filter(
               ([key]) => !["id", "topic_zh", "topic_en", "examples"].includes(key),
@@ -156,6 +157,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             onIndexChange={setExampleIndex}
             completed={examplesComplete}
             onCompleteChange={setExamplesComplete}
+            cellStates={examples.map(() => (marks[entry.locator.itemId]?.studied ? "finished" : "pending"))}
             unitLabel={t("Example")}
             getSourceHref={() => entry.sourceHref}
             recap={{
@@ -311,7 +313,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
               message={
                 checkedOutcome === "correct"
                   ? challenge.targetSentence
-                  : t("Accepted: {sentence}", { sentence: challenge.targetSentence })
+                  : t("Answer: {sentence}", { sentence: challenge.targetSentence })
               }
               action={
                 checkedOutcome === "correct" ? (

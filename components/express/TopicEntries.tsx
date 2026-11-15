@@ -27,14 +27,12 @@ import { expressEntryFooterClass, expressGrammarDetailClass } from "./express-sh
 function topicGoalSummary(entries: readonly LearningEntry[], t: ReturnType<typeof useT>): string {
   const sentences = entries.filter((entry) => entry.locator.kind === "sentence").length;
   const words = entries.filter((entry) => entry.locator.kind === "word").length;
-  if (sentences > 0 && words === 0) return t("{count} sentences", { count: sentences });
-  if (words > 0 && sentences === 0) return t("{count} words", { count: words });
-  return [
-    sentences ? t("{count} sentences", { count: sentences }) : "",
-    words ? t("{count} words", { count: words }) : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const sentenceLabel =
+    sentences === 1 ? t("{count} sentence", { count: sentences }) : t("{count} sentences", { count: sentences });
+  const wordLabel = words === 1 ? t("{count} word", { count: words }) : t("{count} words", { count: words });
+  if (sentences > 0 && words === 0) return sentenceLabel;
+  if (words > 0 && sentences === 0) return wordLabel;
+  return [sentences ? sentenceLabel : "", words ? wordLabel : ""].filter(Boolean).join(" · ");
 }
 
 /** Curated topic material: stepped goal-led experience by default, with optional list toggle. */
@@ -95,6 +93,13 @@ export function TopicEntries({
           onIndexChange={setStepIndex}
           completed={completed}
           onCompleteChange={setCompleted}
+          cellStates={entries.map((entry) => {
+            if (marks[entry.locator.itemId]?.studied) return "finished";
+            if (entry.locator.kind === "word" && getWordWritingStatus(text(entry.record.hanzi) ?? "", progress) === "perfect") {
+              return "finished";
+            }
+            return "pending";
+          })}
           unitLabel={t("Entry")}
           getSourceHref={(entry) => entry.sourceHref}
           recap={{

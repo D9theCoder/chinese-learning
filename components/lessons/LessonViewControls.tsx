@@ -16,7 +16,7 @@ export function LessonViewControls({
   return (
     <SlidingGroup
       segmented
-      className="max-md:mt-2 max-md:mb-1.5 max-md:mx-0 mt-4 mb-2 mx-0 reader-view-controls"
+      className="my-0 mx-0 reader-view-controls"
       role="group"
       aria-label={t("Reading layout")}
     >

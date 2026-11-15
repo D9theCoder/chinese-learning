@@ -5,9 +5,11 @@ test("quiz setup starts a chapter run, saves progress, and records the finished 
   page.on("pageerror", (error) => errors.push(String(error)));
   await page.goto("/quiz");
   await page.getByRole("button", { name: /Fill in the blanks/ }).click();
+  await page.locator("summary", { hasText: "Choose chapters" }).click();
   await page.getByRole("button", { name: "Clear" }).click();
   await expect(page.getByRole("button", { name: "Start quiz" })).toBeDisabled();
   await page.getByRole("button", { name: /^Chapter 7:/ }).click();
+  await page.locator("summary", { hasText: "Options" }).click();
   await page.getByRole("button", { name: "3, strict" }).click();
   await page.getByRole("button", { name: "Hard", exact: true }).click();
   await page.getByRole("button", { name: "Start quiz" }).click();

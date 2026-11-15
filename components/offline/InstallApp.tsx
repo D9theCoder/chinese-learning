@@ -121,7 +121,9 @@ export function InstallApp() {
             </p>
           ) : (
             <details>
-              <summary>{t("Install from your browser menu")}</summary>
+              <summary className="min-h-11 py-2.5 cursor-pointer list-item">
+                {t("Install from your browser menu")}
+              </summary>
               <ul>
                 <li>
                   <strong>{t("Android Chrome or Brave:")}</strong>{" "}
