@@ -210,7 +210,7 @@
 .quiz-mode-art .art-chip { transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-chip circle { fill: var(--quiz-gold); }
 .quiz-mode-art .art-chip path { fill: none; stroke: var(--quiz-night); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.quiz-mode-art .art-cursor { transform-box: fill-box; transform-origin: 0 0; }
+.quiz-mode-art .art-cursor { transform-box: fill-box; transform-origin: 0 0; opacity: 0; }
 .quiz-mode-art .art-cursor path { fill: var(--on-night); stroke: var(--quiz-night); stroke-width: 1; stroke-linejoin: round; }
 .quiz-mode-art .art-bar { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-pulse { fill: none; stroke: var(--quiz-gold); stroke-width: 2; stroke-linecap: round; opacity: 0; }
@@ -234,6 +234,13 @@
 .quiz-mode-art .art-tone rect { fill: rgb(255 255 255 / 0.14); }
 .quiz-mode-art .art-tone path { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .quiz-mode-art .art-rider-glow { fill: var(--quiz-gold); opacity: 0.25; transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art .art-mic { transform-box: fill-box; transform-origin: 50% 100%; }
+.quiz-mode-art .art-grille { fill: none; stroke: var(--quiz-night); stroke-width: 1.5; stroke-linecap: round; }
+.quiz-mode-art .art-rec { fill: var(--quiz-gold); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art .art-voice { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
+.quiz-mode-art .art-slot { fill: none; stroke: var(--foreground); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.3; }
+.quiz-mode-art .art-said { transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art .art-syll { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-rule { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; }
 .quiz-mode-art .art-word { fill: var(--foreground); font-size: 8.5px; font-family: var(--font-ui); font-weight: 600; }
 .quiz-mode-art .art-slide { transform-box: fill-box; transform-origin: center; transform: rotate(var(--rot)); }
@@ -250,8 +257,6 @@
 .quiz-mode-art .art-option line { stroke: var(--quiz-on-night-muted); stroke-width: 3; stroke-linecap: round; }
 .quiz-mode-art .art-speaker { fill: var(--quiz-gold); }
 .quiz-mode-art .art-stand { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
-.quiz-mode-art .art-wave { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
-.quiz-mode-art .art-heard { transform-box: fill-box; transform-origin: center; }
 
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-front { animation: art-flip-front 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-back { animation: art-flip-back 3.2s var(--motion-ease-out) infinite; }
@@ -277,8 +282,6 @@
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-pickme { animation: art-pickme 3.2s var(--quiz-ease-spring) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-halo { animation: art-halo 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) [data-art="listen"] .art-speaker { animation: art-thump 3.2s var(--motion-ease-out) infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-wave { animation: art-wave 1.6s var(--motion-ease-out) calc(var(--wave) * 0.18s) infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-heard { animation: art-heard 1.6s var(--quiz-ease-spring) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-try { animation: art-try 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-link:not([data-on]) { animation: art-link 3.2s var(--motion-ease-out) calc(var(--step) * 0.38s) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-node:not([data-on]) { animation: art-node 3.2s var(--motion-ease-out) calc(var(--step) * 0.38s) infinite; }
@@ -338,6 +341,37 @@
 @keyframes art-tone-ink {
   0%, 44%, 88%, 100% { stroke: var(--quiz-on-night-muted); }
   50%, 78% { stroke: var(--quiz-night); }
+}
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) [data-art="speak"] .art-mic { animation: art-thump 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-rec { animation: art-rec 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-voice { animation: art-voice 3.2s var(--motion-ease-out) calc(var(--wave) * 0.07s) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-said { animation: art-said 3.2s var(--motion-ease-out) calc(var(--said) * 0.51s) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-syll[data-said="0"] { animation: art-syll-a 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-syll[data-said="1"] { animation: art-syll-b 3.2s var(--motion-ease-out) infinite; }
+@keyframes art-rec {
+  0%, 5%, 44%, 100% { opacity: 0; transform: scale(0.8); }
+  10%, 26% { opacity: 0.32; transform: scale(1.1); }
+  18%, 36% { opacity: 0.18; transform: scale(1); }
+}
+@keyframes art-voice {
+  0%, 6%, 19%, 22%, 36%, 100% { stroke: var(--quiz-on-night-muted); opacity: 0.55; }
+  11%, 27% { stroke: var(--quiz-gold); opacity: 1; }
+}
+@keyframes art-said {
+  0%, 13%, 24%, 100% { transform: translateY(0); }
+  18% { transform: translateY(-3px); }
+}
+@keyframes art-syll-a {
+  0%, 13% { transform: scale(0); opacity: 0; }
+  18% { transform: scale(1.3); opacity: 1; }
+  23%, 78% { transform: scale(1); opacity: 1; }
+  86%, 100% { transform: scale(0); opacity: 0; }
+}
+@keyframes art-syll-b {
+  0%, 29% { transform: scale(0); opacity: 0; }
+  34% { transform: scale(1.3); opacity: 1; }
+  39%, 78% { transform: scale(1); opacity: 1; }
+  86%, 100% { transform: scale(0); opacity: 0; }
 }
 @keyframes art-link {
   0%, 26% { stroke-dashoffset: 1; }
@@ -470,14 +504,16 @@
   10% { transform: rotate(10deg); }
 }
 @keyframes art-cursor {
-  0%, 6% { transform: translate(0, 0) scale(1); }
-  16%, 18% { transform: translate(52px, -32px) scale(1); }
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  6% { transform: translate(0, 0) scale(1); opacity: 1; }
+  16%, 18% { transform: translate(52px, -32px) scale(1); opacity: 1; }
   20% { transform: translate(52px, -32px) scale(0.8); }
   23%, 30% { transform: translate(52px, -32px) scale(1); }
   40%, 42% { transform: translate(52px, -13px) scale(1); }
   44% { transform: translate(52px, -13px) scale(0.8); }
   48%, 80% { transform: translate(52px, -13px) scale(1); }
-  94%, 100% { transform: translate(0, 0) scale(1); }
+  94% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0; }
 }
 @keyframes art-bar {
   0%, 6%, 44%, 100% { transform: scaleY(1); stroke: var(--quiz-on-night-muted); }
@@ -502,14 +538,6 @@
 @keyframes art-thump {
   0%, 6%, 14%, 22%, 30%, 100% { transform: scale(1); }
   9%, 25% { transform: scale(1.1); }
-}
-@keyframes art-wave {
-  0%, 100% { stroke: var(--quiz-on-night-muted); opacity: 0.45; }
-  25% { stroke: var(--quiz-gold); opacity: 1; }
-}
-@keyframes art-heard {
-  0%, 40%, 100% { transform: scale(1); }
-  55% { transform: scale(1.12) rotate(-3deg); }
 }
 
 /* ---------- Stage ---------- */

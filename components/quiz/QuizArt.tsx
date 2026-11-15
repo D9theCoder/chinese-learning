@@ -478,22 +478,52 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "speak" ? (
         <>
-          <rect x="19" y="20" width="10" height="19" rx="5" className="art-speaker" />
-          <path d="M15 33v2a9 9 0 0 0 18 0v-2M24 44v7M19 51h10" className="art-stand" />
+          <circle cx="25" cy="29" r="14" className="art-rec" />
+          <g className="art-mic">
+            <rect x="20" y="19" width="10" height="20" rx="5" className="art-speaker" />
+            <path d="M22.5 27h5M22.5 31h5" className="art-grille" />
+            <path d="M15 33v2a10 10 0 0 0 20 0v-2M25 45v7M19 52h12" className="art-stand" />
+          </g>
           {[0, 1, 2].map((wave) => (
             <path
               key={wave}
-              className="art-wave"
+              className="art-voice"
               style={{ "--wave": wave } as React.CSSProperties}
-              d={`M${40 + wave * 7} ${28 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${16 + wave * 8}`}
+              d={`M${40 + wave * 6} ${30 - wave * 3}a${8 + wave * 4} ${8 + wave * 4} 0 0 1 0 ${12 + wave * 6}`}
             />
           ))}
-          <g className="art-heard">
-            <rect x="74" y="20" width="32" height="32" rx="5" className="art-card" />
-            <text x="90" y="43" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-              说
-            </text>
+          <rect x="62" y="11" width="48" height="50" rx="7" className="art-halo" />
+          <rect x="64" y="13" width="44" height="46" rx="5" className="art-card" />
+          <path d="M86 18v22" className="art-guide" />
+          <path d="M68 54h14M90 54h14" className="art-slot" />
+          {([["你", "nǐ", 75], ["好", "hǎo", 97]] as const).map(([glyph, syllable, x], said) => (
+            <g key={glyph}>
+              <text
+                x={x}
+                y="37"
+                textAnchor="middle"
+                className="art-glyph art-glyph-small art-said"
+                lang="zh-Hans"
+                style={{ "--said": said } as React.CSSProperties}
+              >
+                {glyph}
+              </text>
+              <text x={x} y="51" textAnchor="middle" className="art-word art-syll" data-said={said}>
+                {syllable}
+              </text>
+            </g>
+          ))}
+          <g className="art-seal">
+            <circle cx="106" cy="14" r="5" />
+            <path d="M103.4 14l1.9 1.9 3.4-3.8" />
           </g>
+          {[
+            "M50 6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M116 32.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M48 58.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
     </svg>
