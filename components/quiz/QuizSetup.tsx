@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Check, Dices, Play } from "lucide-react";
+import { CheckIcon, DiceIcon, PlayIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -314,7 +314,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 </Button>
               </SlidingGroup>
               <Button variant="ghost" onClick={surprise}>
-                <Dices aria-hidden="true" />
+                <DiceIcon aria-hidden="true" />
                 <T>Surprise me</T>
               </Button>
             </div>
@@ -342,7 +342,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                           {chapter.titleZh}
                         </span>
                       </span>
-                      <Check className={cn(quizChapterCheckClass, "quiz-chapter-check")} aria-hidden="true" />
+                      <CheckIcon className={cn(quizChapterCheckClass, "quiz-chapter-check")} aria-hidden="true" />
                     </Button>
                   ))}
                 </div>
@@ -466,7 +466,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           disabled={!selected.length || !available || voiceless || speechless || starting}
           onClick={start}
         >
-          <Play aria-hidden="true" />
+          <PlayIcon aria-hidden="true" />
           {starting ? t("Starting…") : t("Start quiz")}
         </Button>
         <details className="mt-2">

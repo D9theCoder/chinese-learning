@@ -1,0 +1,346 @@
+/*
+ * Owned icon set: accent colour and CSS-only gestures.
+ *
+ * Every drawing in components/icons/ has one filled accent shape painted with
+ * --icon-accent and marks its moving pieces with data-part. A host control
+ * (anything with data-icon-host) plays one short gesture when hovered or
+ * keyboard-focused, and once on press for touch. Only transform, opacity and
+ * stroke-dashoffset animate; nothing loops. Reduced motion and the Celebrations
+ * preference (:root[data-celebrations="off"]) switch every gesture off.
+ *
+ * A part declares its gesture as the --gesture shorthand; the trigger rules at
+ * the bottom are the only place an animation is applied.
+ */
+
+:root {
+  --icon-accent: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* The active destination in a navigation list uses the grid green. */
+[data-icon-host][aria-current]:not([aria-current="false"]) {
+  --icon-accent: var(--rule);
+}
+
+[data-icon] [data-part] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Default gesture for every glyph without a bespoke one: a small press pulse. */
+[data-icon] [data-part="body"] {
+  --gesture: icon-press 0.35s ease-out;
+}
+
+/* Stroke-drawn parts rest fully drawn. */
+[data-icon] [data-part="ink"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  --gesture: icon-draw 0.45s ease-out;
+}
+
+/* Nudge in the glyph's own direction. */
+:is(
+    [data-icon="arrow-right"],
+    [data-icon="arrow-left"],
+    [data-icon="arrow-up"],
+    [data-icon="chevron-right"],
+    [data-icon="chevron-left"],
+    [data-icon="chevron-down"],
+    [data-icon="chevron-up"],
+    [data-icon="list"],
+    [data-icon="deck"]
+  )
+  [data-part="body"] {
+  --gesture: icon-nudge 0.3s ease-out;
+  --ny: 0px;
+}
+[data-icon="arrow-right"] [data-part="body"],
+[data-icon="chevron-right"] [data-part="body"],
+[data-icon="list"] [data-part="body"] {
+  --nx: 2px;
+}
+[data-icon="arrow-left"] [data-part="body"],
+[data-icon="chevron-left"] [data-part="body"] {
+  --nx: -2px;
+}
+[data-icon="arrow-up"] [data-part="body"],
+[data-icon="chevron-up"] [data-part="body"],
+[data-icon="deck"] [data-part="body"] {
+  --nx: 0px;
+  --ny: -2px;
+}
+[data-icon="chevron-down"] [data-part="body"] {
+  --nx: 0px;
+  --ny: 2px;
+}
+
+/* Bespoke gestures: the whole glyph stays still and one part moves. */
+:is(
+    [data-icon="home"],
+    [data-icon="book"],
+    [data-icon="pen"],
+    [data-icon="review"],
+    [data-icon="settings"],
+    [data-icon="close"],
+    [data-icon="filter"],
+    [data-icon="view"],
+    [data-icon="quiz"],
+    [data-icon="speaker"],
+    [data-icon="mic"],
+    [data-icon="trash"],
+    [data-icon="download"],
+    [data-icon="external-link"],
+    [data-icon="loader"],
+    [data-icon="check"],
+    [data-icon="circle-check"]
+  )
+  [data-part="body"] {
+  --gesture: none;
+}
+
+[data-icon="home"] [data-part="door"] {
+  transform-origin: left center;
+  --gesture: icon-door 0.45s ease-out;
+}
+[data-icon="book"] [data-part="page"] {
+  transform-origin: left center;
+  --gesture: icon-page 0.5s ease-out;
+}
+[data-icon="review"] [data-part="arc"] {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  --tilt: 90deg;
+  --gesture: icon-tilt 0.5s ease-out;
+}
+[data-icon="settings"] [data-part="gear"] {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  --turn: 60deg;
+  --gesture: icon-turn 0.5s ease-out;
+}
+[data-icon="close"] [data-part="stroke-a"] {
+  --sx: -2.5px;
+  --gesture: icon-cross 0.35s ease-out;
+}
+[data-icon="close"] [data-part="stroke-b"] {
+  --sx: 2.5px;
+  --gesture: icon-cross 0.35s ease-out;
+}
+[data-icon="search"] [data-part="body"] {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+  --tilt: -14deg;
+  --gesture: icon-tilt 0.4s ease-out;
+}
+[data-icon="filter"] [data-part="knob-a"] {
+  --nx: -5px;
+  --ny: 0px;
+  --gesture: icon-slide 0.4s ease-out;
+}
+[data-icon="filter"] [data-part="knob-b"] {
+  --nx: 5px;
+  --ny: 0px;
+  --gesture: icon-slide 0.4s ease-out;
+}
+[data-icon="view"] [data-part="iris"] {
+  --nx: 2.2px;
+  --ny: 0px;
+  --gesture: icon-nudge 0.45s ease-out;
+}
+[data-icon="bolt"] [data-part="body"] {
+  --gesture: icon-flick 0.4s ease-out;
+}
+[data-icon="quiz"] [data-part="btn-a"] {
+  --gesture: icon-press-in 0.3s ease-out;
+}
+[data-icon="quiz"] [data-part="btn-b"] {
+  --gesture: icon-press-in 0.3s ease-out 0.15s;
+}
+[data-icon="speaker"] [data-part="wave-1"] {
+  --gesture: icon-ripple 0.35s ease-out;
+}
+[data-icon="speaker"] [data-part="wave-2"] {
+  --gesture: icon-ripple 0.35s ease-out 0.12s;
+}
+[data-icon="mic"] [data-part="capsule"] {
+  --ny: 2px;
+  --nx: 0px;
+  --gesture: icon-nudge 0.4s ease-out;
+}
+[data-icon="mic"] [data-part="bar"] {
+  transform-origin: bottom center;
+  --gesture: icon-rise 0.4s ease-out;
+}
+[data-icon="bookmark"] [data-part="body"] {
+  --gesture: icon-drop 0.45s ease-out;
+}
+[data-icon="trash"] [data-part="lid"] {
+  transform-origin: left bottom;
+  --gesture: icon-lift 0.4s ease-out;
+}
+[data-icon="download"] [data-part="arrow"] {
+  --ny: 3px;
+  --nx: 0px;
+  --gesture: icon-nudge 0.45s ease-out;
+}
+[data-icon="external-link"] [data-part="arrow"] {
+  --nx: 1.5px;
+  --ny: -1.5px;
+  --gesture: icon-nudge 0.3s ease-out;
+}
+[data-icon="refresh"] [data-part="body"] {
+  --turn: 180deg;
+  --gesture: icon-turn 0.5s ease-out;
+}
+[data-icon="restart"] [data-part="body"] {
+  --turn: -360deg;
+  --gesture: icon-turn 0.5s ease-out;
+}
+[data-icon="undo"] [data-part="body"] {
+  --tilt: -30deg;
+  --gesture: icon-tilt 0.4s ease-out;
+}
+[data-icon="plus"] [data-part="body"] {
+  --turn: 90deg;
+  --gesture: icon-turn 0.4s ease-out;
+}
+[data-icon="dice"] [data-part="body"] {
+  --turn: 90deg;
+  --gesture: icon-turn 0.45s ease-out;
+}
+[data-icon="info"] [data-part="body"],
+[data-icon="warning"] [data-part="body"] {
+  --tilt: -10deg;
+  --gesture: icon-tilt 0.4s ease-out;
+}
+[data-icon="flame"] [data-part="body"] {
+  transform-origin: bottom center;
+  --gesture: icon-flicker 0.5s ease-out;
+}
+[data-icon="star"] [data-part="body"] {
+  --gesture: icon-pop 0.4s ease-out;
+}
+[data-icon="star"] [data-part="glint"] {
+  opacity: 0;
+  --gesture: icon-glint 0.45s ease-out;
+}
+
+@keyframes icon-nudge {
+  40% {
+    transform: translate(var(--nx, 0px), var(--ny, 0px));
+  }
+}
+@keyframes icon-slide {
+  from {
+    transform: translate(var(--nx, 0px), var(--ny, 0px));
+  }
+}
+@keyframes icon-press {
+  40% {
+    transform: scale(0.86);
+  }
+}
+@keyframes icon-press-in {
+  40% {
+    transform: scale(0.45);
+  }
+}
+@keyframes icon-pop {
+  45% {
+    transform: scale(1.22);
+  }
+}
+@keyframes icon-glint {
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes icon-tilt {
+  40% {
+    transform: rotate(var(--tilt, -10deg));
+  }
+}
+@keyframes icon-turn {
+  to {
+    transform: rotate(var(--turn, 90deg));
+  }
+}
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes icon-door {
+  40% {
+    transform: scaleX(0.5);
+  }
+}
+@keyframes icon-page {
+  45% {
+    transform: scaleX(0.15);
+  }
+}
+@keyframes icon-cross {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--sx, 0px), -2.5px);
+  }
+}
+@keyframes icon-flick {
+  35% {
+    transform: rotate(-9deg) scale(1.14);
+  }
+  70% {
+    transform: rotate(3deg) scale(1.04);
+  }
+}
+@keyframes icon-ripple {
+  from {
+    opacity: 0.1;
+    transform: translateX(-2px);
+  }
+}
+@keyframes icon-rise {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes icon-drop {
+  0% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(1px);
+  }
+}
+@keyframes icon-lift {
+  45% {
+    transform: translateY(-2px) rotate(-10deg);
+  }
+}
+@keyframes icon-flicker {
+  20% {
+    transform: scaleY(1.12) rotate(-4deg);
+  }
+  45% {
+    transform: scaleY(0.94) rotate(3deg);
+  }
+  70% {
+    transform: scaleY(1.08) rotate(-2deg);
+  }
+}
+
+/* Triggers: hover and keyboard focus with a pointer, press on touch. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) [data-icon-host]:is(:hover, :focus-visible) [data-icon] [data-part] {
+    animation: var(--gesture, none);
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) [data-icon-host]:active [data-icon] [data-part] {
+    animation: var(--gesture, none);
+  }
+}

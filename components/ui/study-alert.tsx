@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Check, TriangleAlert } from "lucide-react";
+import { CheckIcon, WarningIcon } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "cn";
 
@@ -13,7 +13,7 @@ export function StudyAlert({ variant = "info", role, className, children, ...pro
   const error = variant === "error" || variant === "destructive";
   const severity = error ? "error" : variant === "default" ? "info" : variant;
   // Outcome severities carry a decorative icon; routine info stays compact.
-  const Icon = severity === "success" ? Check : severity === "info" ? null : TriangleAlert;
+  const Icon = severity === "success" ? CheckIcon : severity === "info" ? null : WarningIcon;
   return (
     <Alert
       variant={error ? "destructive" : "default"}

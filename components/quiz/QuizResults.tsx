@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RotateCcw } from "lucide-react";
+import { RestartIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -115,7 +115,7 @@ export function QuizResults({
           className="quiz-primary"
           onClick={() => router.push(quizHref({ ...config, chapters, seed: newSeed() }))}
         >
-          <RotateCcw aria-hidden="true" />
+          <RestartIcon aria-hidden="true" />
           <T>Play again</T>
         </Button>
         <Button asChild variant="secondary">

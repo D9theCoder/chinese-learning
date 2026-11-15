@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Keyboard, ListChecks, RotateCcw } from "lucide-react";
+import { ChecklistIcon, ChevronLeftIcon, ChevronRightIcon, KeyboardIcon, RestartIcon } from "@/components/icons";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -448,7 +448,7 @@ function ScoredForm({
             <T>Review questions</T>
           </Button>
           <Button type="button" variant="ghost" onClick={retake}>
-            <RotateCcw aria-hidden="true" />
+            <RestartIcon aria-hidden="true" />
             <T>Practice again</T>
           </Button>
         </div>
@@ -521,7 +521,7 @@ function ScoredForm({
             size="sm"
             onClick={() => setTypingMode((prev) => !prev)}
           >
-            {typingMode ? <ListChecks aria-hidden="true" /> : <Keyboard aria-hidden="true" />}
+            {typingMode ? <ChecklistIcon aria-hidden="true" /> : <KeyboardIcon aria-hidden="true" />}
             {typingMode ? t("Use choices") : t("Type answer")}
           </Button>
         ) : null}
@@ -819,7 +819,7 @@ function ScoredForm({
             disabled={safeIndex === 0}
             onClick={() => moveStep(safeIndex - 1)}
           >
-            <ChevronLeft aria-hidden="true" />
+            <ChevronLeftIcon aria-hidden="true" />
             <T>Previous</T>
           </Button>
           {safeIndex + 1 < totalPrompts ? (
@@ -829,7 +829,7 @@ function ScoredForm({
               onClick={() => moveStep(safeIndex + 1)}
             >
               <T>Next</T>
-              <ChevronRight aria-hidden="true" />
+              <ChevronRightIcon aria-hidden="true" />
             </Button>
           ) : null}
         </div>
@@ -880,7 +880,7 @@ function ScoredForm({
             safeIndex + 1 < totalPrompts ? (
               <Button type="button" onClick={() => moveStep(safeIndex + 1)}>
                 <T>Next question</T>
-                <ChevronRight aria-hidden="true" />
+                <ChevronRightIcon aria-hidden="true" />
               </Button>
             ) : (
               <Button type="button" onClick={openRecap}>

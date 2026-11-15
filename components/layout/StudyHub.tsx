@@ -127,5 +127,5 @@ const hubRowArrowClass =
   "flex-none text-primary transition-[transform] duration-(--motion-rise) ease-(--motion-ease-glide) group-hover:[transform:translateX(4px)] @max-[18rem]:col-start-2 @max-[18rem]:row-start-1";
 
 function HubRow({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("group flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto]", className)} {...props} />;
+  return <Link data-icon-host="" className={cn("group flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto]", className)} {...props} />;
 }

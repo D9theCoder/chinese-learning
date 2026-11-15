@@ -2,7 +2,7 @@
 import { expressUrl } from "@/lib/express/routes";
 import { chapterWords, json, type Overview, type Word } from "@/lib/review/words.client";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Undo2 } from "lucide-react";
+import { PlusIcon, UndoIcon } from "@/components/icons";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import { enrollVocabularyBatch, withdrawUnrated } from "@/lib/review/fsrs";
 import { Button } from "@/components/ui/button";
@@ -174,14 +174,14 @@ export function AddWords({
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button disabled={busy || !fresh.length} onClick={() => void add()}>
-                  <Plus aria-hidden="true" />
+                  <PlusIcon aria-hidden="true" />
                   {fresh.length
                     ? `Add ${fresh.length} ${fresh.length === 1 ? "word" : "words"} from Chapter ${chapter.lessonNumber}`
                     : `Chapter ${chapter.lessonNumber} is already in review`}
                 </Button>
                 {result ? (
                   <Button variant="ghost" disabled={busy} onClick={() => void undo()}>
-                    <Undo2 aria-hidden="true" />
+                    <UndoIcon aria-hidden="true" />
                     <T>Undo</T>
                   </Button>
                 ) : null}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bookmark, Check, Grid2X2, Square } from "lucide-react";
+import { BookmarkIcon, CheckIcon, GridIcon, SquareIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "cn";
@@ -113,7 +113,7 @@ export function LessonMinimap({
             disabled={(loading || flagsUnavailable) && !flaggedOnly}
             onClick={() => setFlaggedOnly((value) => !value)}
           >
-            <Bookmark aria-hidden="true" />
+            <BookmarkIcon aria-hidden="true" />
             {flaggedOnly ? t("Show all sections") : t("Flagged only ({count})", { count: flaggedCount })}
           </Button>
         ) : null}
@@ -141,10 +141,10 @@ export function LessonMinimap({
                 >
                   <span className="text-(length:--type-label) tabular-nums font-[650]">{section.order}</span>
                   {!loading && section.studied ? (
-                    <Check className={cn(lessonMapCheckClass, "lesson-map-check")} aria-hidden="true" />
+                    <CheckIcon className={cn(lessonMapCheckClass, "lesson-map-check")} aria-hidden="true" />
                   ) : null}
                   {!loading && section.flagged ? (
-                    <Bookmark className={cn(lessonMapFlagClass, "lesson-map-flag")} aria-hidden="true" />
+                    <BookmarkIcon className={cn(lessonMapFlagClass, "lesson-map-flag")} aria-hidden="true" />
                   ) : null}
                 </a>
               </li>
@@ -169,16 +169,16 @@ export function LessonMinimap({
           aria-label={t("Section status key")}
         >
           <span>
-            <Square aria-hidden="true" /> <T>Current</T>
+            <SquareIcon aria-hidden="true" /> <T>Current</T>
           </span>
           <span>
-            <Check aria-hidden="true" /> <T>Studied</T>
+            <CheckIcon aria-hidden="true" /> <T>Studied</T>
           </span>
           <span>
-            <Bookmark aria-hidden="true" /> <T>Flagged</T>
+            <BookmarkIcon aria-hidden="true" /> <T>Flagged</T>
           </span>
           <span>
-            <Square aria-hidden="true" /> <T>Unfinished</T>
+            <SquareIcon aria-hidden="true" /> <T>Unfinished</T>
           </span>
         </div>
       </nav>
@@ -203,7 +203,7 @@ export function LessonMinimap({
             aria-label={t("Open section map")}
             title={current ? t("Sections · current section {order}", { order: current.order }) : t("Sections")}
           >
-            <Grid2X2 aria-hidden="true" />
+            <GridIcon aria-hidden="true" />
           </Button>
         </PopoverTrigger>
         <PopoverContent

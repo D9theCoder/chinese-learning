@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { CheckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -84,7 +84,7 @@ export function MatchBoard({
         ) : (
           <span className="min-w-0 [overflow-wrap:anywhere] quiz-choice-text">{word.meaning}</span>
         )}
-        {matched ? <Check className="ml-auto" aria-label={t("Matched")} /> : null}
+        {matched ? <CheckIcon className="ml-auto" aria-label={t("Matched")} /> : null}
       </Button>
     );
   }

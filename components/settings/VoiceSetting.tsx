@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { RotateCcw, Square, Volume2 } from "lucide-react";
+import { RestartIcon, SpeakerIcon, StopIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -174,7 +174,7 @@ export function VoiceSetting() {
             disabled={!voices.length}
             onClick={() => speech.current?.speak("voice-test", sample)}
           >
-            {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+            {speaking ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
             {speaking ? t("Stop") : t("Play a test sentence")}
           </Button>
           <span className="zh text-(length:--type-chinese-compact)" lang="zh-Hans">
@@ -182,7 +182,7 @@ export function VoiceSetting() {
           </span>
           {changed ? (
             <Button variant="ghost" onClick={() => update({ ...defaultVoiceSettings })}>
-              <RotateCcw aria-hidden="true" />
+              <RestartIcon aria-hidden="true" />
               <T>Reset</T>
             </Button>
           ) : null}

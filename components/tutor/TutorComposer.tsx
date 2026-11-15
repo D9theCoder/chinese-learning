@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ClipboardEvent, KeyboardEvent } from "react";
-import { ArrowUp, ImagePlus, LoaderCircle, Mic, Square, X } from "lucide-react";
+import { ArrowUpIcon, CloseIcon, ImagePlusIcon, LoaderIcon, MicIcon, StopIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -153,7 +153,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
                 aria-label={t("Remove image {number}", { number: index + 1 })}
                 onClick={() => setImages((current) => current.filter((_, position) => position !== index))}
               >
-                <X aria-hidden="true" />
+                <CloseIcon aria-hidden="true" />
               </Button>
             </li>
           ))}
@@ -201,7 +201,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
             disabled={disabled || images.length >= limits.imagesPerMessage}
             onClick={() => fileInput.current?.click()}
           >
-            <ImagePlus aria-hidden="true" />
+            <ImagePlusIcon aria-hidden="true" />
           </Button>
           <Button
             variant="ghost"
@@ -214,11 +214,11 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
             disabled={disabled || !voiceAvailable || voice.state === "processing"}
             onClick={() => void toggleVoice()}
           >
-            {voice.state === "processing" ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <Mic aria-hidden="true" />}
+            {voice.state === "processing" ? <LoaderIcon aria-hidden="true" className="animate-spin" /> : <MicIcon aria-hidden="true" />}
           </Button>
           {streaming ? (
             <Button size="icon" className="tutor-send ml-auto" aria-label={t("Stop reply")} onClick={stop}>
-              <Square aria-hidden="true" className="fill-current" />
+              <StopIcon aria-hidden="true" className="fill-current" />
             </Button>
           ) : (
             <Button
@@ -228,7 +228,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
               disabled={disabled || (!shown.trim() && !images.length)}
               onClick={submit}
             >
-              <ArrowUp aria-hidden="true" />
+              <ArrowUpIcon aria-hidden="true" />
             </Button>
           )}
         </div>

@@ -1,5 +1,5 @@
 "use client";
-import { Flame } from "lucide-react";
+import { FlameIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { NightPanel } from "@/components/ui/night-panel";
 import { cn } from "cn";
@@ -64,7 +64,7 @@ export function ReviewHero({
           ) : null}
           {streak ? (
             <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold text-glow">
-              <Flame aria-hidden="true" className="size-[18px]" />
+              <FlameIcon aria-hidden="true" className="size-[18px]" />
               <T params={{ count: streak }}>{"{count}-day review streak"}</T>
             </span>
           ) : null}

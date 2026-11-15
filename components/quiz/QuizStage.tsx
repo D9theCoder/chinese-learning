@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Shield, SkipForward, X } from "lucide-react";
+import { CheckIcon, CloseIcon, ShieldIcon, SkipIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Icon } from "@/components/layout/Icon";
@@ -62,7 +62,7 @@ export function QuizHud({
       <header className={quizHudClass}>
         <Button asChild variant="ghost" size="icon" className="quiz-quit">
           <Link href="/quiz" aria-label={t("Leave quiz. Your progress is saved.")}>
-            <X aria-hidden="true" />
+            <CloseIcon aria-hidden="true" />
           </Link>
         </Button>
         <div className="quiz-progress">
@@ -166,13 +166,13 @@ export function QuizFeedback({
     >
       <h2 id="quiz-feedback-title">
         {feedback.correct ? (
-          <Check aria-hidden="true" />
+          <CheckIcon aria-hidden="true" />
         ) : feedback.skipped ? (
-          <SkipForward aria-hidden="true" />
+          <SkipIcon aria-hidden="true" />
         ) : feedback.shieldUsed ? (
-          <Shield aria-hidden="true" />
+          <ShieldIcon aria-hidden="true" />
         ) : (
-          <X aria-hidden="true" />
+          <CloseIcon aria-hidden="true" />
         )}
         {feedback.correct
           ? `${question.kind === "match" ? t("Board cleared") : t("Correct")}, +${feedback.points}`

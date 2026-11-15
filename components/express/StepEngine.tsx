@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, ExternalLink, RotateCcw } from "lucide-react";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ExternalLinkIcon, RestartIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress, type ProgressCellState } from "@/components/ui/progress";
@@ -136,7 +136,7 @@ export function StepEngine<TStep>({
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
             {recap.actions}
             <Button type="button" variant="secondary" onClick={restart}>
-              <RotateCcw aria-hidden="true" />
+              <RestartIcon aria-hidden="true" />
               <T>Study again</T>
             </Button>
           </div>
@@ -166,7 +166,7 @@ export function StepEngine<TStep>({
             <Button asChild variant="link" size="sm">
               <Link href={sourceHref}>
                 <T>See in lesson</T>
-                <ExternalLink size={15} aria-hidden="true" />
+                <ExternalLinkIcon size={15} aria-hidden="true" />
               </Link>
             </Button>
           ) : null}
@@ -189,7 +189,7 @@ export function StepEngine<TStep>({
             disabled={safeIndex === 0}
             onClick={() => goTo(safeIndex - 1)}
           >
-            <ChevronLeft aria-hidden="true" />
+            <ChevronLeftIcon aria-hidden="true" />
             <T>Previous</T>
           </Button>
           {footerExtra}
@@ -197,11 +197,11 @@ export function StepEngine<TStep>({
         {safeIndex + 1 < total ? (
           <Button type="button" onClick={() => goTo(safeIndex + 1)}>
             <T>Next</T>
-            <ChevronRight aria-hidden="true" />
+            <ChevronRightIcon aria-hidden="true" />
           </Button>
         ) : (
           <Button type="button" onClick={finish}>
-            <Check aria-hidden="true" />
+            <CheckIcon aria-hidden="true" />
             <T>Finish</T>
           </Button>
         )}

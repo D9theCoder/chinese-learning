@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
-import { Square, Volume2 } from "lucide-react";
+import { SpeakerIcon, StopIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { Section } from "@/lib/corpus/lesson.generated";
@@ -145,7 +145,7 @@ function ListeningAudioControl({
             aria-pressed={active}
             onClick={() => speech.speak(listenId, combinedHanzi)}
           >
-            {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+            {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
             {active ? t("Stop device voice") : t("Play with device voice")}
           </Button>
         ) : null}

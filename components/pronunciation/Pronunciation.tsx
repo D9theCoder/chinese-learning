@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Volume2, Square } from "lucide-react";
+import { SpeakerIcon, StopIcon } from "@/components/icons";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -114,7 +114,7 @@ export function PhoneticPronunciation({ printed, sample }: { printed: string; sa
         aria-label={`${active ? t("Stop") : t("Play")} recorded example: ${label}`}
         onClick={() => speech?.playRecording(id, sample.src)}
       >
-        {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+        {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
       </Button>
     </span>
   );
@@ -156,7 +156,7 @@ export function PronunciationNotice() {
   const failed = status === "error";
   return (
     <div className="express-audio-note">
-      <Volume2 size={16} aria-hidden="true" className="shrink-0" />
+      <SpeakerIcon size={16} aria-hidden="true" className="shrink-0" />
       <p className="m-0 min-w-0 flex-1 text-(length:--type-label) leading-snug">
         <strong><T>Device pronunciation</T></strong>
         <span className="small muted"> · <T>{shortStatus[status]}</T></span>
@@ -194,7 +194,7 @@ export function SoundButton({ id, hanzi }: { id: string; hanzi: string }) {
       aria-pressed={active}
       title={speech?.state.available ? t("Device pronunciation") : t("Pronunciation unavailable")}
     >
-      {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
     </Button>
   );
 }

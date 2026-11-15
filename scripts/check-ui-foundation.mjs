@@ -22,6 +22,8 @@
  * - Tailwind child/descendant selector variants such as [&_p]: or [&_[data-slot=input]]:.
  * - Literal pixel radii in Tailwind utilities (rounded-[14px]) or inline style
  *   border*Radius properties.
+ * - Any import or re-export of lucide-react, including in components/ui/**;
+ *   interface icons come from components/icons.
  *
  * Deliberately allowed:
  * - Semantic <a>, <details>/<summary>, <fieldset>, tables, <audio>, <canvas>.
@@ -152,7 +154,7 @@ function sortViolations(violations) {
   );
 }
 
-async function collectFeatureFiles() {
+async function collectFeatureFiles(includePrimitives = false) {
   const files = [];
   for (const directory of FEATURE_DIRS) {
     const entries = await readdir(resolve(ROOT, directory), {
@@ -165,11 +167,17 @@ async function collectFeatureFiles() {
       if (!parent) continue;
       const path = toPosix(relative(ROOT, resolve(parent, entry.name)));
       if (!/\.(ts|tsx)$/.test(path)) continue;
-      if (path === PRIMITIVE_DIR || path.startsWith(`${PRIMITIVE_DIR}/`)) continue;
+      if (!includePrimitives && (path === PRIMITIVE_DIR || path.startsWith(`${PRIMITIVE_DIR}/`))) continue;
       files.push(path);
     }
   }
   return [...new Set(files)].sort(compareText);
+}
+
+const LUCIDE_MESSAGE = "lucide-react is removed; import the owned icons from @/components/icons.";
+
+function isLucideSpecifier(specifier) {
+  return specifier === "lucide-react" || specifier.startsWith("lucide-react/");
 }
 
 function nativeSelectSpecifier(filePath, specifier) {
@@ -278,6 +286,7 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
   for (const statement of sourceFile.statements) {
     if (ts.isImportDeclaration(statement)) {
       const specifier = ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null;
+      if (specifier && isLucideSpecifier(specifier)) add(statement.moduleSpecifier, "lucide-import", LUCIDE_MESSAGE);
       if (!specifier || !nativeSelectSpecifier(filePath, specifier)) continue;
       add(statement.moduleSpecifier, "native-select-import",
         "Do not import components/ui/native-select; use the shared Select primitive from components/ui/select.");
@@ -289,6 +298,7 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
       }
     } else if (ts.isExportDeclaration(statement) && statement.moduleSpecifier) {
       const specifier = ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null;
+      if (specifier && isLucideSpecifier(specifier)) add(statement.moduleSpecifier, "lucide-import", LUCIDE_MESSAGE);
       if (specifier && nativeSelectSpecifier(filePath, specifier)) {
         add(statement.moduleSpecifier, "native-select-import",
           "Do not re-export components/ui/native-select; use the shared Select primitive from components/ui/select.");
@@ -506,6 +516,14 @@ async function main() {
   for (const file of relativeFiles) {
     const sourceText = await readFile(resolve(ROOT, file), "utf8");
     violations.push(...checkSource(file, sourceText, { filePath: file }));
+  }
+  // Primitives are exempt from feature rules but not from the icon-set rule.
+  const primitiveFiles = (await collectFeatureFiles(true)).filter((file) => !relativeFiles.includes(file));
+  for (const file of primitiveFiles) {
+    const sourceText = await readFile(resolve(ROOT, file), "utf8");
+    violations.push(
+      ...checkSource(file, sourceText, { filePath: file }).filter((violation) => violation.code === "lucide-import"),
+    );
   }
   const sorted = sortViolations(violations);
 

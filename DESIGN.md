@@ -256,8 +256,6 @@ The owner reviewed the built copybook, kept its rounded and gamified direction, 
 
 **Notices.** Three levels. Helper text: routine information as plain `muted-foreground` text beside the thing it describes, with no box. Note: a borderless well with a 28px icon medallion in the tone colour and a 10% tint, never a full-width colour bar and never a coloured side stripe. Blocking error: the note with its action inside and `role="alert"`. Success after a settings action is a toast; success after an answer is the `ResultBand`.
 
-**Icons.** The interface uses its own SVG set in `components/icons/`, replacing `lucide-react`: 24px grid, 2px stroke, round caps, one filled accent shape per icon in `--icon-accent`, and a brush-like hand. Each icon has one short CSS gesture (300 to 500ms, `transform`, `opacity` or `stroke-dashoffset` only) that plays once when its host control is hovered or keyboard-focused, and once on press for touch. No gesture loops except the loader. Reduced motion and the Celebrations setting turn every gesture off.
-
 **Provenance is a developer tool.** "Source & verification", canonical IDs, page numbers, extraction method and printed audio-track numbers render only outside production (or with `NEXT_PUBLIC_SHOW_PROVENANCE=true`). Availability that affects the learner (partial content, a missing voice, upcoming levels) stays visible in production.
 
 **Device voice.** The lesson reader's audio-track panel is removed. A section with printed Hanzi and an available Mandarin voice carries one speaker button in its heading; its attribution lives in the control's accessible name and tooltip and in Settings, not in a sentence on the page. Bare pinyin is never given to the device voice: syllable drills play bundled recordings or stay silent.
@@ -485,37 +483,32 @@ layout and interaction work.
 
 ### Required iconography
 
-**Superseded by "Round two": the interface moves to its own animated SVG set in `components/icons/` and `lucide-react` is removed. The text and table below describe the code until that package lands; the icon keys stay the same.**
+The interface uses its own SVG set in `components/icons/`; `lucide-react` is not a dependency and `scripts/check-ui-foundation.mjs` rejects any import of it. Every icon is a component built on `IconBase` (24px grid, `currentColor` 2px stroke, round caps and joins, `aria-hidden` unless labelled, `size` defaulting to 22) and is exported by meaning from `@/components/icons`. Navigation uses `Icon` in `components/layout/Icon.tsx`, which keeps the `name` keys.
 
-Use `lucide-react` for every interface icon. The current implementation uses a
-thin shared mapping; extend it or use Lucide components directly. This is
-an explicit owner requirement following the Review and Settings glyph critique.
-
-| Current icon key | Lucide component |
+| Icon key | Component |
 |---|---|
-| `home` | `House` |
-| `book` | `BookOpen` |
-| `pen` | `PencilLine` |
-| `review` | `History` |
-| `settings` | `Settings` |
-| `arrow` | `ArrowRight` |
-| `close` | `X` |
-| `search` | `Search` |
-| `check` | `Check` |
-| `back` | `ArrowLeft` |
-| `filters` | `SlidersHorizontal` |
-| `previous` | `ChevronLeft` |
-| `next` | `ChevronRight` |
-| `express` | `Zap` |
-| `quiz` | `Gamepad2` |
+| `home` | `HomeIcon` |
+| `book` | `BookIcon` |
+| `pen` | `PenIcon` |
+| `review` | `ReviewIcon` |
+| `settings` | `SettingsIcon` |
+| `arrow` | `ArrowRightIcon` |
+| `back` | `ArrowLeftIcon` |
+| `close` | `CloseIcon` |
+| `search` | `SearchIcon` |
+| `filters` | `FilterIcon` |
+| `previous` | `ChevronLeftIcon` |
+| `next` | `ChevronRightIcon` |
+| `express` | `BoltIcon` |
+| `quiz` | `QuizIcon` |
 
-Use 22px navigation icons, a shared 2px stroke width, inherited control colors,
-and centered alignment. Express any purposeful size changes through shared
-variants. Keep decorative icons hidden from assistive technology and label
-icon-only controls. Check actual rendered glyphs in active, inactive, disabled,
-and focus states on phone and desktop. The interface-icon rule applies to UI
-symbols; Hanzi Writer geometry and canonical textbook material retain their
-separate content and licensing requirements.
+Other glyphs are imported directly by component name (`CheckIcon`, `SpeakerIcon`, `StopIcon`, `BookmarkIcon`, `FlameIcon`, `DeckIcon`, `ViewIcon` and so on). Add a drawing to `components/icons/`, export it from `index.ts` and give it a gesture in `icons.css`; do not inline interface icon paths in feature code.
+
+**Character.** Three rules give the set one brush-and-paper hand: (1) terminals are round and slightly long, like a lifted brush; (2) every icon has exactly one filled accent shape painted with `fill="var(--icon-accent)"` and `stroke="none"`, so the set is duotone (`--icon-accent` is `currentColor` at 22%, the grid green on the active navigation item); (3) corners use one 2px radius, and enclosed shapes echo the practice cell where natural (quiz, grid, settings). Keep coordinates on the 24 grid and avoid detail below about 1.5 units so icons stay crisp at 16, 18, 22 and 28px.
+
+**Motion.** CSS only, in `components/icons/icons.css`; no JavaScript and no SMIL. A drawing marks moving pieces with `data-part`, and a control that should animate its icon carries `data-icon-host` (`Button`, `ChoiceTile`, navigation links, hub and lesson rows). The gesture plays once on host `:hover` and `:focus-visible` inside `(hover: hover)`, and once on `:active` for touch. Each gesture is 300 to 500ms with ease-out and animates only `transform`, `opacity` or `stroke-dashoffset`; nothing loops (a loader spins through the caller's own `animate-spin`). Every gesture is off under `prefers-reduced-motion: reduce` and under `:root[data-celebrations="off"]`.
+
+Use 22px navigation icons, a shared 2px stroke width, inherited control colors, and centered alignment. Express any purposeful size changes through shared variants. Keep decorative icons hidden from assistive technology and label icon-only controls. Check actual rendered glyphs in active, inactive, disabled, and focus states on phone and desktop. The interface-icon rule applies to UI symbols; Hanzi Writer geometry and canonical textbook material retain their separate content and licensing requirements.
 
 ### Buttons
 
@@ -969,7 +962,7 @@ the previous build.
 - **Do** use flat ruled surfaces with `8px` corners, pressable controls with `12px` corners and a 3px darker bottom edge, and square (`0px`) copybook cells and seals.
 - **Do** set Hanzi titles in `HanziCells` and mark finished work with a `Seal` beside its words.
 - **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
-- **Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and Lucide for interface icons.
+- **Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and the owned icon set in `components/icons/` for interface icons.
 - **Do** keep interactive steps one small task at a time on mobile, with tap/choose controls and thumb-reach feedback (`ResultBand`).
 - **Do** style feature code with Tailwind utilities, named constants or shared components, following the Tailwind v4 implementation rules above.
 
@@ -984,7 +977,7 @@ the previous build.
 - **Don't** exceed the three-step radius scale (`0px` cells/seals, `8px` surfaces, `12px` controls), write a literal pixel radius, use cinnabar for errors, or add gold outside scoring and the hub marks.
 - **Don't** put running text or pinyin in practice cells, and don't let a seal stand in for a status that is not also written in words.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
-- **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
+- **Don't** recreate standard controls per feature or draw interface icons outside `components/icons/`; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
 - **Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented above. The shared night and gold tokens are not restricted.
 - **Don't** mark a component migration complete while its layout and interaction findings remain unresolved.
 - **Don't** write `text-(--var)` for sizes, arbitrary `text-[..]` sizes, `m--N` negative margins, `[&_x]:` child selectors in feature code, literal pixel radii, or long repeated class strings; and don't trust a utility that unlayered CSS also styles without checking the computed result.

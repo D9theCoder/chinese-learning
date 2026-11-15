@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ChevronRight, Search } from "lucide-react";
+import { ChevronRightIcon, SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
@@ -92,7 +92,7 @@ export function MenuRow({
           <span className="text-muted-foreground text-(length:--type-label) mt-[5px]">{detail}</span>
         )}
       </span>
-      <ChevronRight size={20} aria-hidden="true" />
+      <ChevronRightIcon size={20} aria-hidden="true" />
     </Link>
   );
 }
@@ -120,7 +120,7 @@ export function PageHeading({
           </Button>
           <Button asChild variant="link">
             <Link href="/vocabulary">
-              <Search size={17} aria-hidden="true" />
+              <SearchIcon size={17} aria-hidden="true" />
               <T>Search source</T>
             </Link>
           </Button>

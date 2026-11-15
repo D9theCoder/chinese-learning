@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Sparkles, Undo2 } from "lucide-react";
+import { SparklesIcon, UndoIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { withdrawUnrated } from "@/lib/review/fsrs";
@@ -75,13 +75,13 @@ export function SmartQueue({ onChange }: { onChange: () => void }) {
             {reasons.join(" · ")}
           </p>
           <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => void undo()}>
-            <Undo2 aria-hidden="true" />
+            <UndoIcon aria-hidden="true" />
             {t("Take these back")}
           </Button>
         </StudyAlert>
       ) : null}
       <p className="m-0 flex flex-wrap items-center gap-x-2 text-(length:--type-label) text-muted-foreground">
-        <Sparkles aria-hidden="true" className="size-[16px]" />
+        <SparklesIcon aria-hidden="true" className="size-[16px]" />
         {enabled
           ? t("Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study.")
           : t("Automatic cards are off. Only cards you add yourself are reviewed.")}

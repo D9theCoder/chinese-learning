@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@/components/icons";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Badge } from "@/components/ui/badge";
 import { Seal } from "@/components/ui/seal";
@@ -127,7 +127,7 @@ export function CourseTopics({ courseId }: { courseId: string }) {
                         </span>
                       ) : null}
                     </span>
-                    <ChevronRight size={20} className="shrink-0 text-primary" aria-hidden="true" />
+                    <ChevronRightIcon size={20} className="shrink-0 text-primary" aria-hidden="true" />
                   </Link>
                 );
               })}

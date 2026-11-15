@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, RotateCcw, Square } from "lucide-react";
+import { MicIcon, RestartIcon, StopIcon } from "@/components/icons";
 import { db, type SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { SelfRatingSelect } from "./SelfRatingSelect";
@@ -207,7 +207,7 @@ function SpeakingForm({
         <div className="flex flex-wrap gap-2.5 my-3.5 mx-0 exercise-actions">
           {recorder.status === "recording" ? (
             <Button type="button" onClick={() => recorderRef.current?.stop()}>
-              <Square aria-hidden="true" />
+              <StopIcon aria-hidden="true" />
               <T>Stop recording</T>
             </Button>
           ) : (
@@ -217,7 +217,7 @@ function SpeakingForm({
               disabled={recorder.status === "requesting" || recorder.status === "unsupported"}
               onClick={() => void recorderRef.current?.start()}
             >
-              <Mic aria-hidden="true" />
+              <MicIcon aria-hidden="true" />
               {recorder.status === "requesting" ? t("Requesting access…") : t("Record yourself")}
             </Button>
           )}
@@ -281,13 +281,13 @@ function SpeakingForm({
           ) : null}
           {recognition.status === "recording" ? (
             <Button type="button" onClick={() => recognitionRef.current?.stop()}>
-              <Square aria-hidden="true" />
+              <StopIcon aria-hidden="true" />
               <T>Stop listening</T>
             </Button>
           ) : null}
           {recognition.status === "ready" || recognition.status === "result" ? (
             <Button type="button" variant="secondary" onClick={() => recognitionRef.current?.start()}>
-              <Mic aria-hidden="true" />
+              <MicIcon aria-hidden="true" />
               <T>Start listening</T>
             </Button>
           ) : null}
@@ -361,7 +361,7 @@ function SpeakingForm({
           ) : null}
           {score || notice ? (
             <Button type="button" variant="ghost" onClick={retake}>
-              <RotateCcw aria-hidden="true" />
+              <RestartIcon aria-hidden="true" />
               <T>Practice again</T>
             </Button>
           ) : null}
