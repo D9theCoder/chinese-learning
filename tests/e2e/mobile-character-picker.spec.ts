@@ -104,7 +104,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await expect(desktop.getByRole("searchbox", { name: "Search characters" })).toBeFocused();
   await inspectGrid(desktop);
   await desktop.screenshot({ path: ".impeccable/review/character-picker/desktop.png" });
-  await desktop.getByRole("searchbox").press("ArrowDown");
+  await desktop.getByRole("searchbox", { name: "Search characters" }).press("ArrowDown");
   await expect(desktop.getByRole("option").nth(0)).toBeFocused();
   await desktop.keyboard.press("ArrowRight");
   await expect(desktop.getByRole("option").nth(1)).toBeFocused();

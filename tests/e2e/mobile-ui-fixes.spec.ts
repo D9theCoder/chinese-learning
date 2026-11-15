@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { openReaderView } from "./support";
 
-for (const width of [390, 1440]) {
+// From 1040px search docks the detail beside the results instead of a sheet.
+for (const width of [390, 900]) {
   test(`vocabulary content and backdrop leave together at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
