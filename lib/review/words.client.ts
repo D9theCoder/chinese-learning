@@ -1,9 +1,10 @@
 "use client";
 import { expressUrl } from "@/lib/express/routes";
+import type { ExpressOverview } from "@/lib/express/types";
 
 export type Chapter = { bookId: string; lessonId: string; lessonNumber: number; wordCount: number; title?: { zh?: string; en?: string } };
 export type Word = { id: string; hanzi: string; pinyin?: string; meaning?: string };
-export type Overview = { corpus_revision: string; data: { books: { id: string; chapters: Chapter[] }[] } };
+export type Overview = { corpus_revision: string; data: { books: { id: string; chapters: Chapter[] }[]; courses?: ExpressOverview["courses"] } };
 type WordsPage = {
   corpus_revision: string;
   data: {

@@ -4,6 +4,10 @@ export function isGrammarCard(card: Pick<ReviewCard, "id">) {
   return card.id.startsWith("grammar:");
 }
 
+export function isSentenceCard(card: Pick<ReviewCard, "id">) {
+  return card.id.startsWith("sentence:");
+}
+
 /** The meaning line of a recognition card's back (pinyin, when printed, comes first for vocabulary). */
 export function cardMeaning(card: Pick<ReviewCard, "back"> & Partial<Pick<ReviewCard, "id">>) {
   const lines = card.back.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -18,19 +22,20 @@ function hash(text: string) {
 }
 
 /** Four meanings to choose from before the answer is shown: the card's own and
- * three taken from other enrolled cards of the same kind (vocab vs grammar).
+ * three taken from other enrolled cards of the same kind (vocab, grammar or sentence).
  * The order depends only on the card and how often it has been reviewed, so a
  * card reshuffles between reviews but not while it is on screen. Null when the
  * deck cannot supply three other meanings of the same kind. */
 export function meaningChoices(card: ReviewCard, cards: readonly ReviewCard[]) {
   const answer = card.kind === "recognition" ? cardMeaning(card) : null;
   if (!answer) return null;
-  const grammar = isGrammarCard(card);
+  const group = (other: Pick<ReviewCard, "id">) => (isGrammarCard(other) ? "grammar" : isSentenceCard(other) ? "sentence" : "vocab");
+  const kindOfCard = group(card);
   const seed = `${card.id}:${card.card.reps}`;
   const others = [
     ...new Set(
       cards
-        .filter((other) => other.id !== card.id && other.kind === card.kind && isGrammarCard(other) === grammar)
+        .filter((other) => other.id !== card.id && other.kind === card.kind && group(other) === kindOfCard)
         .map(cardMeaning),
     ),
   ]
