@@ -36,11 +36,11 @@ test("search submissions avoid server navigation and never refetch the previous 
     if (url.pathname === "/api/corpus/search" || (url.searchParams.has("_rsc") && !prefetch)) requests.push(url.pathname + url.search);
   });
   for (const term of ["study", "hello"]) {
-    await page.locator("#search-query").fill(term);
     const response = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/corpus/search" && new URL(response.url()).searchParams.get("q") === term);
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.locator("#search-query").fill(term);
+    await page.locator("#search-query").press("Enter");
     await response;
-    await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
+    await expect(page.locator(".search-count")).toBeVisible();
   }
   expect(requests.map((url) => new URL(url, "http://test").searchParams.get("q"))).toEqual(["study", "hello"]);
   await page.goBack();

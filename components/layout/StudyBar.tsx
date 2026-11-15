@@ -11,6 +11,8 @@ import { summarizeReviewCards } from "@/lib/review/summary";
 import { summarizePractice } from "@/lib/writing/practice-stats";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { searchableAsYouType } from "@/lib/corpus/search-language";
+import { rememberSearch } from "@/lib/storage/recent-searches";
 
 /** True when a key press lands in a place that takes typed text. */
 function typingTarget(target: EventTarget | null) {
@@ -49,15 +51,26 @@ export function HeaderSearch() {
     window.addEventListener("keydown", focus);
     return () => window.removeEventListener("keydown", focus);
   }, []);
+  function searchHref(value: string) {
+    const next = new URLSearchParams(onSearch ? window.location.search : "");
+    if (value.trim()) next.set("q", value.trim());
+    else next.delete("q");
+    next.delete("item");
+    return `/vocabulary${next.size ? `?${next}` : ""}`;
+  }
+  // On the search page the results follow as you type, after a short pause.
+  useEffect(() => {
+    if (!onSearch || term === urlTerm || (term.trim() && !searchableAsYouType(term))) return;
+    const timer = setTimeout(() => window.history.replaceState(null, "", searchHref(term)), 300);
+    return () => clearTimeout(timer);
+    // searchHref reads the live URL; the effect only needs the typed term.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onSearch, term, urlTerm]);
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = term.trim();
-    const next = new URLSearchParams(onSearch ? params.toString() : "");
-    if (value) next.set("q", value);
-    else next.delete("q");
-    const href = `/vocabulary${next.size ? `?${next}` : ""}`;
-    if (onSearch) router.replace(href, { scroll: false });
-    else router.push(href);
+    rememberSearch(term);
+    if (onSearch) window.history.pushState(null, "", searchHref(term));
+    else router.push(searchHref(term));
   }
   return (
     <form role="search" className="study-bar-search" onSubmit={submit} aria-label={t("Search the textbook")}>

@@ -1,6 +1,6 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import { expectRevealed, isCancelledPrefetch, sourceLesson, openReaderView, setReaderLayout, closeReaderView } from "./support";
+import { expectRevealed, isCancelledPrefetch, sourceLesson, openReaderView, setReaderLayout, closeReaderView, searchFor } from "./support";
 
 async function records(page: Page, store: string) {
   return page.evaluate(async (name) => {
@@ -92,87 +92,66 @@ test("select menus and search tabs preserve preferences, character context, and 
 
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  // Phone layouts move these scope tabs into the Filters dialog; this flow checks the inline desktop tabs.
+  // From 760px the header field is the search field and results follow typing.
   const phoneViewport = page.viewportSize()!;
   await page.setViewportSize({ width: 1280, height: 900 });
-  const kind = page.getByRole("tablist", { name: "Search in" });
-  const language = page.getByRole("tablist", { name: "Search language" });
-  await language.getByRole("tab", { name: "Pinyin", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
-  const pinyinResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=pinyin&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await pinyinResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
-  await language.getByRole("tab", { name: "Hanzi", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("学习");
-  const hanziResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=hanzi&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await hanziResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
+  const field = page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
+  const searched = (language: string, term: string) =>
+    page.waitForResponse((value) => {
+      const url = new URL(value.url());
+      return url.pathname === "/api/corpus/search" && url.searchParams.get("kind") === "all" &&
+        url.searchParams.get("language") === language && url.searchParams.get("q") === term;
+    });
+  const word = page.getByRole("button", { name: /^学习, .*open details$/ });
+  // The language is detected from the term: plain letters search pinyin and English.
+  let response = searched("all", "xuexi");
+  await field.fill("xuexi");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("hanzi", "学习");
+  await field.fill("学习");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("pinyin", "xuéxí");
+  await field.fill("xuéxí");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
+  response = searched("all", "study");
+  await field.fill("study");
+  expect((await response).ok()).toBe(true);
+  await expect(word).toBeVisible();
 
-  await language.getByRole("tab", { name: "English", exact: true }).click();
-  await page.getByRole("textbox", { name: "Search term" }).fill("study");
-  const englishResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=all&language=english&",
-    ),
-  );
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await englishResponse).ok()).toBe(true);
-  await expect(
-    page.getByRole("button", { name: /^学习, .*open details$/ }),
-  ).toBeVisible();
+  // The manual override lives in the filter popover.
+  await page.getByRole("button", { name: "Search filters", exact: true }).click();
+  const filters = page.getByRole("dialog", { name: "Search filters" });
+  response = searched("english", "study");
+  await filters.getByRole("tab", { name: "English", exact: true }).click();
+  expect((await response).ok()).toBe(true);
+  await filters.getByRole("tab", { name: "Auto", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(filters).toBeHidden();
 
+  // Result tabs carry counts; grammar results are cards without field labels.
+  const tabs = page.getByRole("tablist", { name: "Search in" });
+  response = searched("all", "S+V+O");
+  await field.fill("S+V+O");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^Grammar \d+$/ }).click();
+  await expect(page.locator('.search-result[data-result="grammar"]').first()).toBeVisible();
+  await expect(page.getByText("Lesson number", { exact: false })).toHaveCount(0);
+  await expect(page.getByText(/^\d+ results?$/)).toBeVisible();
 
-  await kind.getByRole("tab", { name: "Grammar", exact: true }).click();
-  await language.getByRole("tab", { name: "All", exact: true }).click();
-  const grammarResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=grammar&language=all&",
-    ),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("S+V+O");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await grammarResponse).ok()).toBe(true);
-  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
+  response = searched("all", "Class begins");
+  await field.fill("Class begins");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^Sentences \d+$/ }).click();
+  await expect(page.locator('.search-result[data-result="sentence"]').first()).toBeVisible();
 
-  await kind.getByRole("tab", { name: "Sentences", exact: true }).click();
-  await expect(page.getByText("Up to 30 matching source records.")).toHaveCount(0);
-
-  await language.getByRole("tab", { name: "English", exact: true }).click();
-  const sentenceResponse = page.waitForResponse((value) =>
-    value.url().includes(
-      "/api/corpus/search?kind=sentences&language=english&",
-    ),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("Class begins");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await sentenceResponse).ok()).toBe(true);
-  await expect(page.getByText("Up to 30 matching source records.")).toBeVisible();
-  await kind.getByRole("tab", { name: "Sentences", exact: true }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(kind.getByRole("tab", { name: "All", exact: true })).toBeFocused();
-
-  // The All scope searches every index and groups the merged results.
-  await language.getByRole("tab", { name: "All", exact: true }).click();
-  const allResponse = page.waitForResponse((value) =>
-    value.url().includes("/api/corpus/search?kind=all&language=all&"),
-  );
-  await page.getByRole("textbox", { name: "Search term" }).fill("你");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  expect((await allResponse).ok()).toBe(true);
+  // All groups every kind of result.
+  response = searched("hanzi", "你");
+  await field.fill("你");
+  expect((await response).ok()).toBe(true);
+  await tabs.getByRole("tab", { name: /^All \d+$/ }).click();
   for (const group of ["Vocabulary", "Grammar", "Sentences"])
     await expect(
       page.locator(".search-group-title").filter({ hasText: group }),
@@ -556,8 +535,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     .toBe(1);
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await page.getByRole("textbox", { name: "Search term" }).fill("xuexi");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await searchFor(page, "xuexi");
   await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await page.getByRole("button", { name: "Add to vocabulary review" }).click();
   await expect(page.getByRole("status")).toContainText(
@@ -709,8 +687,8 @@ test("desktop and phone capture in one inspection batch", async ({
   // Source search has its own tab; Express belongs to Learn.
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await expect(page.getByRole("link", { name: "Back to Express Learn" })).toBeVisible();
-  await page.getByRole("link", { name: "Back to Express Learn" }).click();
+  await expect(page.locator('.bottom-nav a[href="/vocabulary"][aria-current="page"]')).toBeVisible();
+  await page.locator('.bottom-nav a[href="/learn"]').click();
   await expect(page.locator('.bottom-nav a[href="/learn"][aria-current="page"]')).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });

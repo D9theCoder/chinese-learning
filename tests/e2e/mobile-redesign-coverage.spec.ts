@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectRevealed, openReaderView, setReaderLayout, waitForLearnerDatabase, closeReaderView } from "./support";
+import { expectRevealed, openReaderView, setReaderLayout, waitForLearnerDatabase, closeReaderView, searchFor } from "./support";
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
@@ -170,14 +170,13 @@ test("Review meaning check shows four choices before reveal, handles right/wrong
 test("Vocabulary search merges gongzuo into one row showing multiple senses and all occurrences", async ({ page }) => {
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await page.getByRole("textbox", { name: "Search term" }).fill("gongzuo");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await searchFor(page, "gongzuo");
 
   const row = page.getByRole("button", { name: /^工作, .*open details$/ });
   await expect(row).toHaveCount(1);
-  await expect(row).toContainText("n.");
+  await expect(row).toContainText("noun");
   await expect(row).toContainText("job, work, task");
-  await expect(row).toContainText("v.");
+  await expect(row).toContainText("verb");
   await expect(row).toContainText("work");
 
   await row.click();

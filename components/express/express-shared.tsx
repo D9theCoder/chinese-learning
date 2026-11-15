@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ChevronRightIcon, SearchIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
@@ -116,12 +116,6 @@ export function PageHeading({
             <Link href={back.href}>
               <Icon name="back" />
               {back.label}
-            </Link>
-          </Button>
-          <Button asChild variant="link">
-            <Link href="/vocabulary">
-              <SearchIcon size={17} aria-hidden="true" />
-              <T>Search source</T>
             </Link>
           </Button>
         </div>

@@ -21,7 +21,7 @@ html.reader-smooth-scroll {
   overflow-y: auto;
   padding: 16px;
   border-radius: var(--radius);
-  background: var(--card);
+  background: var(--surface);
 }
 }
 @media (min-width: 1040px) {

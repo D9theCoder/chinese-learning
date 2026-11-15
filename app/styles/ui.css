@@ -118,6 +118,14 @@
   --slide-fg: var(--primary);
   --slide-radius: var(--radius-inner);
 }
+/* A single-row segmented control that scrolls sideways instead of wrapping
+   (search result tabs on a phone). */
+[data-segmented][data-segmented-scroll]:not(.search-filters-dialog [data-segmented]) {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+[data-segmented][data-segmented-scroll]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) { flex: none; }
 [data-segmented]:not(.search-filters-dialog [data-segmented]) > .slide-indicator {
   box-shadow: inset 0 -2px 0 var(--control-edge);
 }

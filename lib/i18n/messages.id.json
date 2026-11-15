@@ -1181,5 +1181,17 @@
   "interjection": "kata seru",
   "Examples": "Contoh",
   "Play this example": "Putar contoh ini",
-  "Learning translation (app-authored)": "Terjemahan belajar (dibuat aplikasi)"
+  "Learning translation (app-authored)": "Terjemahan belajar (dibuat aplikasi)",
+  "All": "Semua",
+  "Auto searches Hanzi for characters, pinyin for tone marks or numbers, and pinyin and English for plain letters.": "Otomatis mencari Hanzi untuk karakter, pinyin untuk tanda nada atau angka, serta pinyin dan bahasa Inggris untuk huruf biasa.",
+  "From Lesson {number}": "Dari Pelajaran {number}",
+  "No matches": "Tidak ada hasil",
+  "Recent searches": "Pencarian terakhir",
+  "Showing the first {count}. Add a character to narrow it.": "Menampilkan {count} pertama. Tambahkan karakter untuk mempersempit.",
+  "Try another spelling, or fewer characters.": "Coba ejaan lain, atau lebih sedikit karakter.",
+  "Type a word in Hanzi, pinyin or English.": "Ketik kata dalam Hanzi, pinyin, atau bahasa Inggris.",
+  "Word details": "Detail kata",
+  "{count} matches in other languages. Search all languages": "{count} hasil dalam bahasa lain. Cari di semua bahasa",
+  "{count} result": "{count} hasil",
+  "{count} results": "{count} hasil"
 }

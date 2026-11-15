@@ -108,3 +108,12 @@ export async function setReaderLayout(page: Page, layout: "Paged" | "Full page")
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
 }
+
+/** Searches from whichever field the width shows: the page field on phones,
+ * the header field from 760px. Enter commits the term. */
+export async function searchFor(page: Page, term: string) {
+  const pageField = page.locator("#search-query");
+  const field = (await pageField.isVisible()) ? pageField : page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
+  await field.fill(term);
+  await field.press("Enter");
+}

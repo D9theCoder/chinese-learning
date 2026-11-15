@@ -56,8 +56,9 @@ test("quiz questions, tags and feedback are Indonesian", async ({ page }) => {
 
 test("search language tab names the content language", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
-  await page.goto("/vocabulary");
+  await page.goto("/vocabulary?q=ni");
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await page.locator(".search-filters-trigger:visible").click();
   await expect(page.getByText("Inggris", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("radio", { name: "Indonesia", exact: true }).or(
     page.getByText("Indonesia", { exact: true })).first()).toBeAttached();

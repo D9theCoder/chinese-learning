@@ -86,8 +86,10 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await page.getByRole("button", { name: "List view", exact: true }).click();
   await expect(page.locator(".express-sentence")).toHaveCount(40);
   await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
-  await page.getByRole("link", { name: "Search source", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Explore the source" })).toBeVisible();
+  // Search is reached from the header, not from Express pages.
+  await expect(page.getByRole("link", { name: "Search source", exact: true })).toHaveCount(0);
+  await page.locator(".bottom-nav").getByRole("link", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Search the textbook" })).toBeAttached();
   expect(errors).toEqual([]);
 });
 

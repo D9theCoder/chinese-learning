@@ -1,9 +1,7 @@
 "use client";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { BookIcon, BookmarkIcon, LanguagesIcon, ListIcon, MessagesIcon, SearchIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { BookIcon, LanguagesIcon, ListIcon, MessagesIcon } from "@/components/icons";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { HubTile } from "@/components/ui/hub-tile";
 import { studyMark, vocabularyMark, grammarMark, topicsMark } from "@/components/ui/hub-glyphs.generated";
@@ -119,18 +117,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <DailyFunFactBubble />
         </div>
-        <Button asChild variant="link">
-          <Link href="/vocabulary">
-            <SearchIcon size={18} aria-hidden="true" />
-            <T>Search source</T>
-          </Link>
-        </Button>
-        <Button asChild variant="link">
-          <Link href="/express/flagged">
-            <BookmarkIcon size={18} aria-hidden="true" />
-            <T>Flagged material</T>
-          </Link>
-        </Button>
       </>
     );
   }

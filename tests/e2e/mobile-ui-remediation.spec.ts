@@ -14,37 +14,31 @@ for (const phone of [false, true]) {
     page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
     page.on("console", (message) => { if (message.type() === "error" && /hydrat|#418/i.test(message.text())) errors.push(message.text()); });
     try {
-      await page.goto("/vocabulary");
-      // Phone layouts keep the scope tabs inside the Filters dialog.
-      if (phone) await page.getByRole("button", { name: "Filters", exact: true }).click();
-      await page.getByRole("tab", { name: "Vocabulary", exact: true }).click();
-      await page.getByRole("tab", { name: "Hanzi", exact: true }).click();
-      if (phone) await page.getByRole("button", { name: "Done", exact: true }).click();
-      await page.getByRole("textbox", { name: "Search term" }).fill("你");
-      await page.getByRole("button", { name: "Search", exact: true }).click();
+      await page.goto("/vocabulary?q=%E4%BD%A0&kind=vocabulary");
       await expect(page.locator(".vocab-row").first()).toBeVisible();
       const count = await page.locator(".vocab-row").count();
+      // Phones open the word in a sheet; wide screens dock it beside the list.
+      const detail = phone ? page.getByRole("dialog") : page.locator(".vocabulary-dock");
       await page.locator(".vocab-row").first().click();
-      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(detail).toBeVisible();
       await expect(page).toHaveURL(/item=/);
       const searchURL = page.url();
-      await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
-      // Practice opens inside the sheet: no navigation, and the writer mounts without hydration errors.
+      await detail.getByRole("button", { name: /^Practice writing/ }).first().click();
+      // Practice opens inside the detail: no navigation, and the writer mounts without hydration errors.
       await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
       await expect(page.locator(".writer-target svg")).toBeVisible();
       expect(errors).toEqual([]);
       await expect(page).toHaveURL(searchURL);
       await page.getByRole("button", { name: "Back to word" }).click();
-      await expect(page.locator("#search-query")).toHaveValue("你");
+      const field = phone ? page.locator("#search-query") : page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
+      await expect(field).toHaveValue("你");
       await expect(page.locator(".vocab-row")).toHaveCount(count);
-      // Scoped to the language tablist: the nested Match tablist also has an active tab.
-      // On phone the item sheet covers the Filters dialog here, so only desktop checks it.
-      // A CSS locator is used because the open item sheet hides the page from role queries.
-      if (!phone) await expect(page.locator('[role=tablist][aria-label="Search language"] [role=tab][data-state=active]')).toHaveText("Hanzi");
       await page.reload();
-      await expect(page.getByRole("dialog")).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(page.locator(".vocab-row").first()).toBeFocused();
+      await expect(detail).toBeVisible();
+      if (phone) {
+        await page.keyboard.press("Escape");
+        await expect(page.locator(".vocab-row").first()).toBeFocused();
+      }
       await page.goto("/writing?character=%E4%BD%A0&return=%2Flessons%2F1%3Fview%3Dsource%23dc2-ec1-l01-s01");
       await expect(page.getByRole("link", { name: "Back to lesson" })).toBeVisible();
       await expect(page.locator(".writer-target svg")).toBeVisible();
@@ -148,8 +142,9 @@ test("short desktop rail supports keyboard traversal after long scrolling", asyn
 
 test("long search restores scroll and lesson/Express practice retains context", async ({ page }) => {
   test.setTimeout(60000);
-  await page.goto("/vocabulary?q=&kind=vocabulary&language=all");
-  await expect(page.locator(".vocab-row")).toHaveCount(30);
+  // A one-letter term in the Vocabulary tab lists a long page of words.
+  await page.goto("/vocabulary?q=i&kind=vocabulary");
+  await expect(page.locator(".vocab-row").nth(20)).toBeVisible();
   await page.locator(".vocab-row").nth(20).click();
   await expect(page).toHaveURL(/item=/);
   const searchURL = page.url();

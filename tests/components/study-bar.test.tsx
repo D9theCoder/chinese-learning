@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 const push = vi.fn();
 const replace = vi.fn();
@@ -37,11 +37,35 @@ describe("HeaderSearch", () => {
   it("drives the query in place on the search page and keeps its other parameters", () => {
     pathname = "/vocabulary";
     search = "q=yue&scope=grammar";
+    window.history.replaceState(null, "", "/vocabulary?q=yue&scope=grammar");
+    const pushState = vi.spyOn(window.history, "pushState");
     render(<HeaderSearch />);
     expect(field().value).toBe("yue");
     fireEvent.change(field(), { target: { value: "ma" } });
     fireEvent.submit(field().closest("form")!);
-    expect(replace).toHaveBeenCalledWith("/vocabulary?q=ma&scope=grammar", { scroll: false });
+    expect(pushState).toHaveBeenCalledWith(null, "", "/vocabulary?q=ma&scope=grammar");
+    expect(push).not.toHaveBeenCalled();
+    pushState.mockRestore();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("searches as you type on the search page after a pause, from two letters", () => {
+    vi.useFakeTimers();
+    pathname = "/vocabulary";
+    window.history.replaceState(null, "", "/vocabulary");
+    const replaceState = vi.spyOn(window.history, "replaceState");
+    render(<HeaderSearch />);
+    fireEvent.change(field(), { target: { value: "m" } });
+    act(() => vi.advanceTimersByTime(400));
+    expect(replaceState).not.toHaveBeenCalled();
+    fireEvent.change(field(), { target: { value: "ma" } });
+    act(() => vi.advanceTimersByTime(200));
+    expect(replaceState).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(200));
+    expect(replaceState).toHaveBeenCalledWith(null, "", "/vocabulary?q=ma");
+    replaceState.mockRestore();
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
   });
 
   it("focuses on / from the page but not while typing in another field", () => {

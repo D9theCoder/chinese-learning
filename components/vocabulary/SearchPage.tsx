@@ -1,182 +1,247 @@
 "use client";
 import { mergeWordSenses } from "@/lib/corpus/word-senses";
 import { corpusUrl } from "@/lib/corpus/urls";
-import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type SubmitEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useLiveQuery } from "dexie-react-hooks";
 import {
-  defaultSearchLimit,
+  maxSearchLimit,
   SEARCH_KINDS,
   searchLanguages,
-  searchMatches,
-  searchScopes,
   type IndexKind,
   type SearchLanguage,
-  type SearchMatch,
   type SearchScope,
 } from "@/lib/corpus/search-options";
+import { detectSearchLanguage, searchableAsYouType } from "@/lib/corpus/search-language";
 import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { VocabularyList } from "@/components/source/VocabularyList";
-import { SourceContent } from "@/components/source/SourceContent";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { FieldLegend, FieldSet } from "@/components/ui/field";
-import { LabeledField as Field } from "@/components/ui/labeled-field";
-import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
+import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { cachedSource } from "@/lib/storage/source-cache";
-import { cn } from "cn";
+import { clearRecentSearches, readRecentSearches, rememberSearch } from "@/lib/storage/recent-searches";
+import { db } from "@/lib/storage/db.client";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { WordListCard } from "@/components/source/WordListCard";
-import { LessonSectionShell } from "@/components/source/LessonSectionShell";
+import { PronunciationProvider } from "@/components/pronunciation/Pronunciation";
+import { GrammarResult, SentenceResult } from "@/components/vocabulary/GrammarResult";
 import { useLanguage, useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
-import { lessonSourceHref } from "@/lib/corpus/ids";
 
-const fieldSearchScopeFieldClass =
-  "mt-0 mb-4.5 mx-0 data-[orientation=vertical]:gap-[7px] flex-[0_1_auto] min-w-0 max-w-full md:m-0 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1 max-md:m-0";
-
-const searchFiltersDialogClass =
-  "data-[slot=dialog-content]:w-[min(500px,_calc(100vw_-_24px))] data-[slot=dialog-content]:max-w-[calc(100vw_-_24px)] data-[slot=dialog-content]:max-h-[calc(100dvh_-_32px)] data-[slot=dialog-content]:pt-6 data-[slot=dialog-content]:pb-5 data-[slot=dialog-content]:px-5 data-[slot=dialog-content]:gap-6";
-
-const searchFiltersTriggerClass =
-  "hidden! max-md:inline-flex! max-md:w-[44px]! max-md:min-w-[44px]! max-md:p-0!";
-
-const searchGroupTitleClass =
-  "flex items-baseline gap-2 mt-0 mb-3.5 mx-0 text-(length:--type-subheading) font-semibold";
-
-/** Result groups, in the order an all-source search presents them. */
 const groupLabels: Record<IndexKind, string> = { vocabulary: "Vocabulary", grammar: "Grammar", sentences: "Sentences" };
-const RESULT_GROUPS = SEARCH_KINDS.map((kind) => ({ kind, label: groupLabels[kind] }));
-const scopeLabels: Record<SearchScope, string> = { ...groupLabels, all: "All" };
-const languageLabels: Record<SearchLanguage, string> = { hanzi: "Hanzi", pinyin: "Pinyin", english: "English", all: "All" };
-const matchLabels: Record<SearchMatch, string> = { contains: "Contains", whole: "Whole word" };
-const SCOPES = searchScopes.map((value) => ({ value, label: scopeLabels[value] }));
-const LANGUAGES = searchLanguages.map((value) => ({ value, label: languageLabels[value] }));
-const MATCHES = searchMatches.map((value) => ({ value, label: matchLabels[value] }));
+const languageLabels: Record<SearchLanguage | "auto", string> = {
+  auto: "Auto",
+  hanzi: "Hanzi",
+  pinyin: "Pinyin",
+  english: "English",
+  all: "All",
+};
+const LANGUAGE_CHOICES = (["auto", ...searchLanguages] as const).map((value) => ({ value, label: languageLabels[value] }));
+const TABS: readonly SearchScope[] = ["all", ...SEARCH_KINDS];
+const typingDelay = 300;
 
-type FilterKey = "kind" | "language" | "match";
-
-/** The three filter groups; unchanged between the inline and dialog layouts. */
+/** Language and match: set rarely, so they live behind one filter button. */
 function SearchFilters({
-  kind,
   language,
   match,
   onChoose,
 }: {
-  kind: SearchScope;
-  language: SearchLanguage;
+  language: SearchLanguage | "auto";
   match: "contains" | "whole";
-  onChoose: (key: FilterKey, value: string) => void;
+  onChoose: (key: "language" | "match", value: string) => void;
 }) {
   const t = useT();
   return (
-    <Tabs
-      value={kind}
-      onValueChange={(value) => onChoose("kind", value)}
-      className="md:contents max-md:gap-1 search-scope"
-    >
-      <TabsContent value={kind} className="contents search-scope-dispatch">
-        <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
-          <FieldLegend variant="label" className="mb-0">
-            <T>Search in</T>
-          </FieldLegend>
-          <TabsList aria-label={t("Search in")} className="search-tabs-list">
-            {SCOPES.map((scope) => (
-              <TabsTrigger key={scope.value} value={scope.value}>
-                <T>{scope.label}</T>
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button type="button" variant="ghost" size="icon" aria-label={t("Search filters")} className="search-filters-trigger" data-active={language !== "auto" || match !== "contains" ? "" : undefined}>
+          <Icon name="filters" size={20} />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="search-filters" aria-label={t("Search filters")}>
+        <div className="grid gap-2">
+          <p className="m-0 text-(length:--type-label) font-semibold" id="search-language-label">
+            <T>Search language</T>
+          </p>
+          <Tabs value={language} onValueChange={(value) => onChoose("language", value)}>
+            <TabsList aria-labelledby="search-language-label" className="search-filter-options">
+              {LANGUAGE_CHOICES.map((item) => (
+                <TabsTrigger key={item.value} value={item.value}>
+                  <T>{item.label}</T>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <p className="m-0 small muted">
+            <T>Auto searches Hanzi for characters, pinyin for tone marks or numbers, and pinyin and English for plain letters.</T>
+          </p>
+        </div>
+        <div className="grid gap-2">
+          <p className="m-0 text-(length:--type-label) font-semibold" id="search-match-label">
+            <T>Match</T>
+          </p>
+          <Tabs value={match} onValueChange={(value) => onChoose("match", value)}>
+            <TabsList aria-labelledby="search-match-label" className="search-filter-options">
+              <TabsTrigger value="contains">
+                <T>Contains</T>
               </TabsTrigger>
-            ))}
-          </TabsList>
-        </FieldSet>
-        <Tabs
-          value={language}
-          onValueChange={(value) => onChoose("language", value)}
-          className="md:contents max-md:gap-1 search-scope search-scope-language"
-        >
-          <TabsContent value={language} className="contents search-scope-dispatch">
-            <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
-              <FieldLegend variant="label" className="mb-0">
-                <T>Search language</T>
-              </FieldLegend>
-              <TabsList aria-label={t("Search language")} className="search-tabs-list">
-                {LANGUAGES.map((item) => (
-                  <TabsTrigger key={item.value} value={item.value}>
-                    <T>{item.label}</T>
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </FieldSet>
-            <Tabs
-              value={match}
-              onValueChange={(value) => onChoose("match", value)}
-              className="md:contents max-md:gap-1 search-scope search-scope-match"
-            >
-              <FieldSet className={cn(fieldSearchScopeFieldClass, "field search-scope-field")}>
-                <FieldLegend variant="label" className="mb-0">
-                  <T>Match</T>
-                </FieldLegend>
-                <TabsList aria-label={t("Match")} className="search-tabs-list">
-                  {MATCHES.map((item) => (
-                    <TabsTrigger key={item.value} value={item.value}>
-                      <T>{item.label}</T>
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </FieldSet>
-              <TabsContent value={match} className="contents search-scope-dispatch" />
-            </Tabs>
-          </TabsContent>
-        </Tabs>
-      </TabsContent>
-    </Tabs>
+              <TabsTrigger value="whole">
+                <T>Whole word</T>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
+/** Lesson number of the lesson being read, from the saved study place. */
+function useCurrentLessonNumber() {
+  return useLiveQuery(async () => {
+    try {
+      const place = await db.studyDestinations.get("lesson");
+      const number = place ? /^\/lessons\/(\d+)/u.exec(place.href)?.[1] : undefined;
+      return number ? Number(number) : null;
+    } catch {
+      return null;
+    }
+  }, []);
+}
+
+/** Empty term: recent searches on this device and a few words from the current lesson. */
+function SearchStart({ onPick }: { onPick: (term: string) => void }) {
+  const t = useT();
+  const [recent, setRecent] = useState<string[]>([]);
+  useEffect(() => {
+    // Browser storage is read after mount so server and first client render match.
+    const timer = setTimeout(() => setRecent(readRecentSearches()), 0);
+    return () => clearTimeout(timer);
+  }, []);
+  const lesson = useCurrentLessonNumber();
+  const [suggestions, setSuggestions] = useState<{ lesson: number; words: string[] } | null>(null);
+  useEffect(() => {
+    if (!lesson) return;
+    const controller = new AbortController();
+    const query = new URLSearchParams({ kind: "vocabulary", language: "all", match: "contains", q: "", lesson: String(lesson), limit: "6" });
+    cachedSource(corpusUrl.search(query))
+      .then(async (response) => {
+        if (!response.ok) return;
+        const words = records(object(await response.json()).data).flatMap((entry) => (text(entry.hanzi) ? [String(entry.hanzi)] : []));
+        if (!controller.signal.aborted) setSuggestions({ lesson, words: [...new Set(words)].slice(0, 6) });
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [lesson]);
+  const words = suggestions && suggestions.lesson === lesson ? suggestions.words : [];
+  if (!recent.length && !words.length) {
+    return (
+      <p className="small muted mt-4">
+        <T>Type a word in Hanzi, pinyin or English.</T>
+      </p>
+    );
+  }
+  return (
+    <div className="search-start grid gap-6 mt-4">
+      {recent.length ? (
+        <section aria-labelledby="recent-searches-heading">
+          <div className="flex items-center justify-between gap-3 mb-2">
+            <h2 id="recent-searches-heading" className="m-0 text-(length:--type-label) font-semibold">
+              <T>Recent searches</T>
+            </h2>
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              onClick={() => {
+                clearRecentSearches();
+                setRecent([]);
+              }}
+            >
+              <T>Clear</T>
+            </Button>
+          </div>
+          <ul className="search-chips">
+            {recent.map((term) => (
+              <li key={term}>
+                <Button type="button" variant="secondary" size="sm" onClick={() => onPick(term)}>
+                  {term}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {words.length && lesson ? (
+        <section aria-labelledby="suggested-searches-heading">
+          <h2 id="suggested-searches-heading" className="m-0 mb-2 text-(length:--type-label) font-semibold">
+            {t("From Lesson {number}", { number: lesson })}
+          </h2>
+          <ul className="search-chips">
+            {words.map((word) => (
+              <li key={word}>
+                <Button type="button" variant="secondary" size="sm" lang="zh-Hans" onClick={() => onPick(word)}>
+                  {word}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+type Settled = {
+  key: string;
+  results: SourceObject[];
+  revision: string;
+  failed: boolean;
+  /** Results in every language when a chosen language found nothing. */
+  alternative: number;
+};
+
 export function SearchPage() {
+  return (
+    <PronunciationProvider>
+      <SearchSurface />
+    </PronunciationProvider>
+  );
+}
+
+function SearchSurface() {
   const t = useT();
   const tStable = useStableT();
   const { language: uiLanguage } = useLanguage();
   const pathname = usePathname();
   const params = useSearchParams();
-  // The submitted term, scope, language, and selected entry live in the URL, so
-  // reload, Back/Forward, and the return from writing restore the same search.
-  const submitted = params.has("q");
+  const wide = useMediaQuery("(min-width: 1040px)");
+  // The term, tab, filters and selected entry live in the URL, so reload,
+  // Back/Forward and the return from writing restore the same search.
   const term = params.get("q") ?? "";
-  const kind = SCOPES.find((scope) => scope.value === params.get("kind"))?.value ?? "all";
-  const language = LANGUAGES.find((option) => option.value === params.get("language"))?.value ?? "all";
+  const submitted = term.trim().length > 0;
+  const tab = TABS.find((value) => value === params.get("kind")) ?? "all";
+  const languageOverride = searchLanguages.find((value) => value === params.get("language"));
+  const language = languageOverride ?? detectSearchLanguage(term);
   const match = params.get("match") === "whole" ? "whole" : "contains";
   const selectedId = params.get("item");
   const currentRoute = params.toString() ? `${pathname}?${params}` : pathname;
   const [draft, setDraft] = useState(term);
   const [draftSource, setDraftSource] = useState(term);
   const [attempt, setAttempt] = useState(0);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const refreshRequest = useRef(false);
-  // Each response is stored under the request that produced it. Loading and
-  // visible results are derived from whether that key is the current request,
-  // so a stale or aborted response never appears for a different search.
-  const requestKey = submitted ? `${kind}|${language}|${match}|${term}|${attempt}` : "";
-  const [settled, setSettled] = useState<{
-    key: string;
-    results: SourceObject[];
-    revision: string;
-    message: string;
-    tone: "info" | "warning" | "error";
-  } | null>(null);
+  const committed = useRef(term);
+  // Each response is stored under the request that produced it, so a stale
+  // or aborted response never appears for a different search.
+  const requestKey = submitted ? `${language}|${match}|${term}|${attempt}` : "";
+  const [settled, setSettled] = useState<Settled | null>(null);
+  const [dock, setDock] = useState<HTMLElement | null>(null);
   if (draftSource !== term) {
     setDraftSource(term);
     setDraft(term);
@@ -185,53 +250,120 @@ export function SearchPage() {
   const busy = submitted && current === null;
   const results = current?.results ?? [];
   const revision = current?.revision ?? "";
-  const message = current?.message ?? "";
-  const tone = current?.tone ?? "info";
+
+  function navigate(next: URLSearchParams, push = false) {
+    const href = next.size ? `${pathname}?${next}` : pathname;
+    if (push) window.history.pushState(null, "", href);
+    else window.history.replaceState(null, "", href);
+  }
+  function setTerm(value: string, push = false) {
+    const next = new URLSearchParams(params);
+    if (value.trim()) next.set("q", value);
+    else next.delete("q");
+    next.delete("item");
+    navigate(next, push);
+  }
+
+  // Search as you type: a short pause, then the URL (and so the request) follows.
+  useEffect(() => {
+    if (draft === term || (draft.trim() && !searchableAsYouType(draft))) return;
+    const timer = setTimeout(() => {
+      const next = new URLSearchParams(window.location.search);
+      if (draft.trim()) next.set("q", draft);
+      else next.delete("q");
+      next.delete("item");
+      window.history.replaceState(null, "", next.size ? `${pathname}?${next}` : pathname);
+    }, typingDelay);
+    return () => clearTimeout(timer);
+  }, [draft, term, pathname]);
+
   useEffect(() => {
     if (!submitted) return;
     const controller = new AbortController();
-    const query = new URLSearchParams({ kind, language, match, q: term, limit: String(defaultSearchLimit) });
+    const request = (searchLanguage: SearchLanguage) =>
+      cachedSource(
+        corpusUrl.search(new URLSearchParams({ kind: "all", language: searchLanguage, match, q: term, limit: String(maxSearchLimit) })),
+        { refresh: refreshRequest.current },
+      ).then(async (response) => {
+        if (!response.ok) throw new Error("Search is unavailable");
+        return object(await response.json());
+      });
     async function load() {
       try {
-        const refresh = refreshRequest.current;
+        const value = await request(language);
         refreshRequest.current = false;
-        const response = await cachedSource(corpusUrl.search(query), { refresh });
-        if (!response.ok) throw new Error("Search is unavailable");
-        const value = object(await response.json());
         if (controller.signal.aborted) return;
         const data = records(value.data);
-        setSettled({
-          key: requestKey,
-          results: data,
-          revision: text(value.corpus_revision) ?? "",
-          message: data.length
-            ? tStable("Up to 30 matching source records.")
-            : tStable("No source matches. Try another spelling or term."),
-          tone: "info",
-        });
+        let alternative = 0;
+        if (!data.length && languageOverride && languageOverride !== "all") {
+          alternative = records((await request("all")).data).length;
+          if (controller.signal.aborted) return;
+        }
+        setSettled({ key: requestKey, results: data, revision: text(value.corpus_revision) ?? "", failed: false, alternative });
       } catch {
         if (controller.signal.aborted) return;
-        setSettled({
-          key: requestKey,
-          results: [],
-          revision: "",
-          message: tStable("Search needs a connection. Reconnect and try again."),
-          tone: "error",
-        });
+        setSettled({ key: requestKey, results: [], revision: "", failed: true, alternative: 0 });
       }
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, kind, language, match, term, tStable, uiLanguage]);
-  // Restores list position once the matching results are ready. The key
-  // includes the search, so a new search starts at its own results.
-  useScrollMemory(submitted && !busy && (results.length > 0 || message !== ""));
-  function navigate(next: URLSearchParams) {
-    window.history.replaceState(null, "", `${pathname}?${next}`);
-  }
-  function chooseScope(key: FilterKey, value: string) {
+  }, [submitted, requestKey, language, languageOverride, match, term, tStable, uiLanguage]);
+  // The All request interleaves kinds under one cap; a chosen tab fetches its
+  // own kind so it can list up to the full limit.
+  const tabKey = submitted && tab !== "all" ? `${requestKey}|${tab}` : "";
+  const [tabList, setTabList] = useState<{ key: string; entries: SourceObject[] } | null>(null);
+  useEffect(() => {
+    if (!tabKey || tab === "all") return;
+    const controller = new AbortController();
+    cachedSource(corpusUrl.search(new URLSearchParams({ kind: tab, language, match, q: term, limit: String(maxSearchLimit) })))
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Search is unavailable");
+        const entries = records(object(await response.json()).data).map((entry) => ({ ...entry, index_type: tab }));
+        if (!controller.signal.aborted) setTabList({ key: tabKey, entries });
+      })
+      .catch(() => {
+        // The All results still show this tab's share.
+      });
+    return () => controller.abort();
+  }, [tabKey, tab, language, match, term]);
+  const tabEntries = tabList?.key === tabKey ? tabList.entries : null;
+  const busyList = submitted && current !== null && tab !== "all" && !current.failed && tabEntries === null && results.some((entry) => text(entry.index_type) === tab);
+  useScrollMemory(submitted && !busy && !busyList);
+
+  const groups = Object.fromEntries(
+    SEARCH_KINDS.map((kind) => {
+      const entries = kind === tab && tabEntries ? tabEntries : results.filter((entry) => text(entry.index_type) === kind);
+      return [kind, kind === "vocabulary" ? mergeWordSenses(entries) : entries];
+    }),
+  ) as Record<IndexKind, SourceObject[]>;
+  const counts: Record<SearchScope, number> = {
+    all: SEARCH_KINDS.reduce((sum, kind) => sum + groups[kind].length, 0),
+    vocabulary: groups.vocabulary.length,
+    grammar: groups.grammar.length,
+    sentences: groups.sentences.length,
+  };
+  // An empty tab falls back to All rather than showing nothing.
+  const shownTab = tab !== "all" && counts[tab] === 0 ? "all" : tab;
+  const vocabulary = shownTab === "all" || shownTab === "vocabulary" ? groups.vocabulary : [];
+  // Wide screens dock the word detail beside the list, with the first word selected.
+  const docked = wide && vocabulary.length > 0;
+  const dockedId = docked
+    ? vocabulary.some((entry) => String(entry.id) === selectedId)
+      ? selectedId
+      : String(vocabulary[0].id)
+    : selectedId;
+
+  function chooseFilter(key: "language" | "match", value: string) {
     const next = new URLSearchParams(params);
-    next.set(key, value);
+    if (value === "auto" || (key === "match" && value === "contains")) next.delete(key);
+    else next.set(key, value);
+    next.delete("item");
+    navigate(next);
+  }
+  function chooseTab(value: string) {
+    const next = new URLSearchParams(params);
+    if (value === "all") next.delete("kind");
+    else next.set("kind", value);
     next.delete("item");
     navigate(next);
   }
@@ -239,9 +371,8 @@ export function SearchPage() {
     const next = new URLSearchParams(params);
     if (id) {
       next.set("item", id);
-    } else {
-      next.delete("item");
-    }
+      rememberSearch(term);
+    } else next.delete("item");
     navigate(next);
   }
   /** Re-runs the current search, bypassing cached content. */
@@ -249,161 +380,169 @@ export function SearchPage() {
     refreshRequest.current = true;
     setAttempt((count) => count + 1);
   }
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = new URLSearchParams(params);
     // Read the field itself: text typed before hydration is in the DOM but
     // has not reached `draft` through a change event.
     const field = event.currentTarget.elements.namedItem("q");
     const query = field instanceof HTMLInputElement ? field.value : draft;
     if (query !== draft) setDraft(query);
-    next.set("q", query);
-    next.delete("item");
-    if (submitted && query === term) retry();
-    window.history.pushState(null, "", `${pathname}?${next}`);
+    rememberSearch(query);
+    // Enter commits the term to history once; typing only replaced the entry.
+    if (query.trim() === committed.current.trim()) return;
+    committed.current = query;
+    setTerm(query, true);
   }
-  const selectionUnavailable =
-    Boolean(selectedId) &&
-    !busy &&
-    tone !== "error" &&
-    (kind === "all" || kind === "vocabulary") &&
-    !results.some(
-      (entry) =>
-        String(entry.id) === selectedId && (kind === "vocabulary" || text(entry.index_type) === "vocabulary"),
-    );
-  const sourceResult = (entry: SourceObject) => (
-    <LessonSectionShell key={String(entry.id)}>
-      <Card className="block p-0 gap-0 bg-transparent">
-        <SourceContent
-          context={`Lesson ${entry.lesson_number} · ${text(entry.topic_zh) ?? text(entry.hanzi) ?? String(entry.id)}`}
-          value={Object.fromEntries(
-            Object.entries(entry).filter(([key]) => !["lesson_id", "section_id", "index_type"].includes(key)),
-          )}
-        />
-        <Button asChild variant="secondary">
-          <Link prefetch={false} href={lessonSourceHref(Number(entry.lesson_number), String(entry.id))}>
-            <T>Open source section</T>
-          </Link>
-        </Button>
-      </Card>
-    </LessonSectionShell>
-  );
-  const vocabularyResults = (entries: SourceObject[]) => (
-    <WordListCard className="search-vocabulary-list">
-      <VocabularyList
-        layout="stacked"
-        entries={mergeWordSenses(entries)}
-        revision={revision}
-        returnTo={currentRoute}
-        selectedId={selectedId}
-        onSelectedChange={selectEntry}
-      />
-    </WordListCard>
-  );
+  function pick(value: string) {
+    committed.current = value;
+    setDraft(value);
+    rememberSearch(value);
+    setTerm(value, true);
+  }
+  /** Up and Down move through the word list; the docked detail follows. */
+  function moveSelection(event: KeyboardEvent<HTMLDivElement>) {
+    if (!docked || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+    const rows = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".vocab-row"));
+    const at = rows.indexOf(document.activeElement as HTMLButtonElement);
+    if (at === -1) return;
+    event.preventDefault();
+    const target = rows[Math.min(rows.length - 1, Math.max(0, at + (event.key === "ArrowDown" ? 1 : -1)))];
+    target.focus();
+    target.click();
+  }
+
+  const failed = current?.failed ?? false;
+  const capped = shownTab === "all" ? results.length >= maxSearchLimit : (tabEntries?.length ?? 0) >= maxSearchLimit;
   return (
-    <>
-      <div className="mb-7.5 page-intro">
-        <Button asChild variant="link">
-          <Link href="/express">
-            <Icon name="back" />
-            <T>Back to Express Learn</T>
-          </Link>
-        </Button>
-        <h1><T>Explore the source</T></h1>
-        <p><T>Find vocabulary, grammar, and sentences in your lessons.</T></p>
-      </div>
-      <div className="md:flex md:flex-wrap md:items-center md:gap-x-7 md:gap-y-4.5">
-        <div className="contents max-md:hidden">
-          <SearchFilters kind={kind} language={language} match={match} onChoose={chooseScope} />
-        </div>
-        <div className="md:flex-[1_1_100%]">
-          <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
-            <form onSubmit={submit}>
-              <Field label={t("Search term")} htmlFor="search-query">
-                <div className="flex gap-2.5 search-form">
-                  <Input
-                    id="search-query"
-                    name="q"
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    maxLength={100}
-                    placeholder={t("Enter a term")}
-                  />
-                  <Button disabled={busy} type="submit">
-                    <Icon name="search" size={18} />
-                    {busy ? t("Searching...") : t("Search")}
-                  </Button>
-                  <DialogTrigger asChild data-slot="button">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      aria-label={t("Filters")}
-                      className={searchFiltersTriggerClass}
-                    >
-                      <Icon name="filters" size={18} />
-                    </Button>
-                  </DialogTrigger>
-                </div>
-              </Field>
-            </form>
-            <DialogContent className={cn(searchFiltersDialogClass, "search-filters-dialog")}>
-              <DialogHeader>
-                <DialogTitle><T>Search filters</T></DialogTitle>
-                <DialogDescription><T>Choose a section, language, and how closely to match.</T></DialogDescription>
-              </DialogHeader>
-              <SearchFilters kind={kind} language={language} match={match} onChoose={chooseScope} />
-              <DialogFooter>
-                <Button type="button" onClick={() => setFiltersOpen(false)}>
-                  <T>Done</T>
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-          {message ? (
-            <Alert variant={tone}>
-              {message}
-              {tone === "error" ? (
-                <Button variant="secondary" onClick={retry}>
-                  <T>Try again</T>
-                </Button>
-              ) : null}
-            </Alert>
-          ) : null}
-          {selectionUnavailable ? (
-            <Alert variant="warning">
-              <T>That vocabulary entry is not in these results. Search again or choose another entry.</T>
-            </Alert>
-          ) : null}
-          {busy ? (
-            <div role="status" aria-label={t("Searching the source")}>
-              <Skeleton />
-              <Skeleton />
+    <div className="search-page">
+      <h1 className="sr-only">
+        <T>Search the textbook</T>
+      </h1>
+      {/* Phones search here; from 760px the header field is the search field. */}
+      <form role="search" onSubmit={submit} className="search-sticky" aria-label={t("Search the textbook")}>
+        <InputGroup data-size="search">
+          <InputGroupAddon>
+            <Icon name="search" size={20} />
+          </InputGroupAddon>
+          <InputGroupInput
+            id="search-query"
+            name="q"
+            type="search"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={100}
+            aria-label={t("Search term")}
+            placeholder={t("Search words, grammar, sentences")}
+            autoComplete="off"
+            enterKeyHint="search"
+          />
+        </InputGroup>
+      </form>
+      {!submitted ? (
+        <SearchStart onPick={pick} />
+      ) : (
+        <>
+          <div className="search-toolbar">
+            <Tabs value={shownTab} onValueChange={chooseTab} className="min-w-0">
+              <TabsList aria-label={t("Search in")} className="search-result-tabs" data-segmented-scroll="">
+                {TABS.map((value) => (
+                  <TabsTrigger
+                    key={value}
+                    value={value}
+                    disabled={value !== "all" && counts[value] === 0}
+                    aria-label={current ? `${value === "all" ? t("All") : t(groupLabels[value])} ${counts[value]}` : undefined}
+                  >
+                    {value === "all" ? <T>All</T> : <T>{groupLabels[value]}</T>}
+                    {current ? <span className="search-tab-count" aria-hidden="true">{counts[value]}</span> : null}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+            <SearchFilters language={languageOverride ?? "auto"} match={match} onChoose={chooseFilter} />
+          </div>
+          {busy || busyList ? (
+            <div role="status" aria-label={t("Searching the source")} className="grid gap-3 mt-4">
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
             </div>
-          ) : tone !== "error" && message && results.length === 0 ? (
-            <StudyEmpty>
-              <h2><T>No matching results</T></h2>
-              <p><T>Try another term.</T></p>
+          ) : failed ? (
+            <Alert variant="error" className="mt-4">
+              <T>Search needs a connection. Reconnect and try again.</T>
+              <Button variant="secondary" onClick={retry}>
+                <T>Try again</T>
+              </Button>
+            </Alert>
+          ) : results.length === 0 ? (
+            <StudyEmpty mascot>
+              <h2>
+                <T>No matches</T>
+              </h2>
+              {current?.alternative ? (
+                <Button type="button" variant="secondary" onClick={() => chooseFilter("language", "auto")}>
+                  {t("{count} matches in other languages. Search all languages", { count: current.alternative })}
+                </Button>
+              ) : (
+                <p>
+                  <T>Try another spelling, or fewer characters.</T>
+                </p>
+              )}
             </StudyEmpty>
-          ) : null}
-          {kind === "all"
-            ? RESULT_GROUPS.map(({ kind: group, label }) => {
-                const entries = results.filter((entry) => text(entry.index_type) === group);
-                if (!entries.length) return null;
-                return (
-                  <section className="search-group" key={group}>
-                    <h2 className={cn(searchGroupTitleClass, "search-group-title")}>
-                      {label}
-                      <span className="small muted">{entries.length}</span>
-                    </h2>
-                    {group === "vocabulary" ? vocabularyResults(entries) : entries.map(sourceResult)}
-                  </section>
-                );
-              })
-            : kind === "vocabulary"
-              ? vocabularyResults(results)
-              : results.map(sourceResult)}
-        </div>
-      </div>
-    </>
+          ) : (
+            <>
+              <p className="search-count" aria-live="polite">
+                {capped
+                  ? t("Showing the first {count}. Add a character to narrow it.", { count: maxSearchLimit })
+                  : t(counts[shownTab] === 1 ? "{count} result" : "{count} results", { count: counts[shownTab] })}
+              </p>
+              <div className={docked ? "search-layout search-layout-docked" : "search-layout"}>
+              <div className="search-results">
+                {SEARCH_KINDS.map((kind) => {
+                  if (shownTab !== "all" && shownTab !== kind) return null;
+                  const entries = groups[kind];
+                  if (!entries.length) return null;
+                  return (
+                    <section className="search-group" key={kind} data-group={kind}>
+                      {shownTab === "all" ? (
+                        <h2 className="search-group-title">
+                          <T>{groupLabels[kind]}</T>
+                          <span className="small muted">{entries.length}</span>
+                        </h2>
+                      ) : null}
+                      {kind === "vocabulary" ? (
+                        <div onKeyDown={moveSelection}>
+                          <WordListCard className="search-vocabulary-list">
+                            <VocabularyList
+                              layout="stacked"
+                              entries={entries}
+                              revision={revision}
+                              returnTo={currentRoute}
+                              selectedId={dockedId}
+                              onSelectedChange={selectEntry}
+                              dockTarget={docked ? dock : null}
+                            />
+                          </WordListCard>
+                        </div>
+                      ) : (
+                        <div className="grid gap-3">
+                          {entries.map((entry) =>
+                            kind === "grammar" ? (
+                              <GrammarResult key={String(entry.id)} entry={entry} term={term} />
+                            ) : (
+                              <SentenceResult key={String(entry.id)} entry={entry} term={term} pronunciation />
+                            ),
+                          )}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+              {docked ? <div ref={setDock} className="search-dock" /> : null}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
   );
 }

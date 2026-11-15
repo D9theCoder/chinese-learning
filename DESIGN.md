@@ -557,11 +557,12 @@ The owner-approved mobile grouping of 2026-11-03 replaces the earlier five-slot
 arrangement. `/lessons/*`, `/appendices/*`, and `/express/*` select **Learn**;
 `/writing` and `/quiz/*` select **Practice**. `/vocabulary` selects **Search**.
 The desktop **Express Learn** and **Vocabulary** links retain their own selection.
-Source search also remains reachable through the visible **Search source** link
-in Express. Existing study routes, Home continuation, and the Home Quiz shortcut
+Search lives in the header (the desktop field, the phone search icon) and the
+**Search** tab; Express pages carry no separate search or flagged-material links
+(flagged material is reached from Home and the Review deck). Existing study routes, Home continuation, and the Home Quiz shortcut
 remain available.
-Choose Lucide `Zap` for Express and `Volume2` / `Square` for pronunciation and
-stop, at the existing shared stroke and control sizes.
+Express uses the owned bolt icon and pronunciation the owned speaker / stop
+icons, at the shared stroke and control sizes.
 
 ### Vocabulary and Writing
 
@@ -571,12 +572,7 @@ Vocabulary rows align Hanzi and printed pinyin, place supplied meanings beneath,
 
 Reading-list rows carry writing status as a compact cue inside the meaning cell: an icon with hidden text when neutral, icon plus text when finished, so lists stay dense and finished work stays distinguishable without color alone. The full badge remains in the sheet, the picker, and practice summaries, and the explanatory key is a labeled disclosure (inside Find and filter on Express word lists). Character-practice links carry a validated same-origin return destination, and writing shows a contextual Back action built from it; the source search keeps its submitted term, scopes, and selected entry in the URL so Back, reload, and the practice return restore the study context.
 
-Vocabulary search results use the same stacked row composition as Express,
-independently of pronunciation availability: Hanzi, nearby printed pinyin, then
-meaning, writing cue, and source-occurrence count with explicit gaps. A flat
-white list surface uses the existing 20px inset (12px on small phones), inset
-dividers, and centered detail/flag actions. Both All and Vocabulary scopes use
-this composition; lesson desktop columns retain their own layout.
+**Search (`/vocabulary`).** The field is the page: a visually hidden heading, then on phones the 52px search field sticky under the header; from 760px the header's own field is the search field and the page renders no second one. Results follow typing after a 300ms pause from one Han character or two Latin letters; Enter commits the term to history. The language is detected from the term (Han characters search Hanzi; tone marks or tone digits search pinyin; plain letters search pinyin and English); the override and Contains/Whole word live in one filter popover at the end of the result tabs. Result tabs carry counts (All, Vocabulary, Grammar, Sentences; an empty tab is disabled, not hidden), and one line of helper text states the count, or "Showing the first 50. Add a character to narrow it." when the cap is hit; no alert box. Word rows read Hanzi, pinyin, part of speech in full and meaning on one line from 760px, with the writing mark and the bookmark as the only trailing control; the whole row opens the word. From 1040px the list sits left (at most 640px) and the word's detail docks right as a panel, first result selected, Up/Down moving the selection. Grammar and sentence results are paper cards with no field labels: the pattern, gloss, a two-line explanation and first example (grammar, linking to Express Learn) or the sentence with printed pinyin, learning translation and sound; each ends with "Lesson 8 · 今天几号" and a See in lesson link. The matched term is marked in `accent`. An empty term shows recent searches (this device, last 8, clearable) and words from the current lesson; no results shows the mascot and, when a chosen language excluded hits, a one-tap way to search all languages.
 
 ### Device pronunciation across study screens
 
