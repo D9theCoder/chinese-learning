@@ -1,0 +1,12 @@
+License statement for the audio-cmn syllable recordings (64k/syllabs/), copied
+verbatim from the upstream README at commit f759a0f18f27690742957619e1248ed91e9b3f2c
+(https://github.com/hugolpz/audio-cmn). The repository has no LICENSE file; the
+README is the only licence statement.
+
+Voices table row:
+| 1707       | `cmn-zi4.mp3`   | syllabs v.2    | Chen Wang, CC-by-sa |
+
+### License
+* CC-by-sa. See table upper for authors.
+
+Share-alike applies to these audio files. It does not extend to the application code.

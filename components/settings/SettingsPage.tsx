@@ -15,6 +15,7 @@ import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
+import { AudioCredits } from "./AudioCredits";
 import { TutorSetting } from "./TutorSetting";
 import { tutorEnabled } from "@/lib/tutor/enabled";
 import { recordExportInitiated } from "@/lib/backup/status";
@@ -153,6 +154,7 @@ export function SettingsPage() {
         </Field>
       </Card>
       <VoiceSetting />
+      <AudioCredits />
       {tutorEnabled ? <TutorSetting /> : null}
       <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
         <h2>{t("Cached study content")}</h2>
