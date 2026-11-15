@@ -390,7 +390,7 @@ export function SettingsPage() {
                 <Input
                   ref={fileInput}
                   id="backup-file"
-                  className="sr-only"
+                  className="sr-only w-px! h-px!"
                   type="file"
                   accept="application/json,.json"
                   aria-label={t("Choose a backup to restore")}
