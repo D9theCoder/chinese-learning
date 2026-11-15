@@ -1,6 +1,6 @@
 ---
-name: Chinese learning
-description: A practice copybook for personal Chinese study.
+name: EZ Chinese
+description: A practice copybook for personal Chinese study, played like a game.
 colors:
   primary: "#1f2a44"
   primary-hover: "#2d3c5e"
@@ -217,7 +217,7 @@ components:
     backgroundColor: "{colors.primary}"
 ---
 
-# Design System: Chinese learning
+# Design System: EZ Chinese
 
 ## Overview
 
@@ -235,6 +235,36 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 - English controls with visible source and availability labels.
 - Flat ruled panels, pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.
 - Brief state changes (press-down on tap, seal stamp, step slide) that respect reduced motion.
+
+## Round two: EZ Chinese (owner-directed 2026-11-15, target state)
+
+The owner reviewed the built copybook, kept its rounded and gamified direction, and directed the changes below. **They are the rules to build to; the code does not follow them yet.** Where a rule here conflicts with a later section of this document, this section wins, and the later section describes what is still in the code. The buildable specification is `docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md`; fold each rule into its main section and delete it here as its package lands.
+
+**Name and mark.** The product is **EZ Chinese**. The mark is "Ge-chan", an original sprout-eared character peeking over a copybook practice cell with a brush stroke and a cinnabar seal (`docs/kanban/ongoing/ez-chinese-logo/concept-b/`). It replaces the outlined 习 monogram. The wordmark is live text: **EZ** heavy in grid green, **Chinese** quieter in the ground's ink; it is never translated. Below about 28px use the simplified mark (head and cell outline only). Ge-chan is also the mascot, used one at a time and only on empty states, results, errors and the floating fun fact, never inside reading content.
+
+**One viewport first.** A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen.
+
+**Paper, not frames.** A container is a sheet of paper on the study ground and has no outline. `Card`, `ListCard`, `Sheet`, `Dialog`, `Bubble`, the lesson minimap and feature panels lose their `rule` border and are separated by tone and spacing. What floats without a scrim (`Bubble`, popovers, select menus) may open over a white card, so it keeps a 1px neutral `border` hairline, never `rule`, and still no shadow. Surfaces take **16px** corners (`--radius`); controls stay 12px and copybook artefacts 0px. A group inside a card is a tinted `muted` well with 12px corners; a card never contains a card and a well never contains a well. Cards never take the pressable bottom edge: a card that is a link shows a hover tint, a nudging chevron and the focus ring. In the dark theme a surface carries a 1px inset top highlight (`inset 0 1px 0 rgb(255 255 255 / 0.04)`); this is not a drop shadow and the Flat Surface Rule holds. `rule` and `rule-guide` are **only** the printed grid: `HanziCells`, practice cells, `Progress cells`, writing guides and route cells.
+
+**Dividers.** A divider line separates rows of a list and nothing else. No rule under a heading, none between blocks that spacing already separates, none around a disclosure.
+
+**Fields.** A `muted` well with a 1.5px `control-border` (the 3:1 boundary stays) and 12px corners; on focus the ground lifts to `surface`, the border becomes 2px `primary` with a 3px `accent` halo, and the focus-blue keyboard outline remains. Leading icons and trailing actions sit inside the field. Labels stay visible above; hints sit below and are omitted when there is nothing to explain.
+
+**Segmented controls.** A borderless `muted` track with a sliding `surface` thumb that carries the 2px pressable edge; the selected label is `primary` at weight 650. Solid `primary` fill is reserved for the primary action and is retired from segmented controls. More than four options, or labels that wrap on a phone, use a select or a chip row instead.
+
+**Status marks, not status badges.** State is shown by a small mark beside plain text, never a tinted pill: nothing for not started (quiet zeros), a half-filled practice cell for in progress, the cinnabar `Seal` for done, the seal with a gold pip for done cleanly, a filled bookmark for flagged, the warning icon for partial content. The mark's shape and the words both differ, so state never rests on colour. `Badge` remains for counts only. Corpus field names ("Number", "Prompt", "Pair", "Explanation") are never printed as labels in the learning presentation; each known content shape gets its own layout.
+
+**Notices.** Three levels. Helper text: routine information as plain `muted-foreground` text beside the thing it describes, with no box. Note: a borderless well with a 28px icon medallion in the tone colour and a 10% tint, never a full-width colour bar and never a coloured side stripe. Blocking error: the note with its action inside and `role="alert"`. Success after a settings action is a toast; success after an answer is the `ResultBand`.
+
+**Icons.** The interface uses its own SVG set in `components/icons/`, replacing `lucide-react`: 24px grid, 2px stroke, round caps, one filled accent shape per icon in `--icon-accent`, and a brush-like hand. Each icon has one short CSS gesture (300 to 500ms, `transform`, `opacity` or `stroke-dashoffset` only) that plays once when its host control is hovered or keyboard-focused, and once on press for touch. No gesture loops except the loader. Reduced motion and the Celebrations setting turn every gesture off.
+
+**Provenance is a developer tool.** "Source & verification", canonical IDs, page numbers, extraction method and printed audio-track numbers render only outside production (or with `NEXT_PUBLIC_SHOW_PROVENANCE=true`). Availability that affects the learner (partial content, a missing voice, upcoming levels) stays visible in production.
+
+**Device voice.** The lesson reader's audio-track panel is removed. A section with printed Hanzi and an available Mandarin voice carries one speaker button in its heading; its attribution lives in the control's accessible name and tooltip and in Settings, not in a sentence on the page. Bare pinyin is never given to the device voice: syllable drills play bundled recordings or stay silent.
+
+**Motion additions.** Two expressive moments join the permitted set, both off under reduced motion: canvas confetti (paper slips, cells, gold pips and seal squares with gravity, drag and flutter; a small pop for a clean character, two corner cannons for a finished goal or cleared quiz) and the floating daily fun fact (a note carried by Ge-chan that drifts across the lower third of the Express hub and Home once a day, pauses on hover or focus, never moves focus, and is a still note under reduced motion). Sheets and dialogs enter on the vertical axis only.
+
+**Desktop header as study bar.** From 760px the header holds the brand lockup, a global search field (`/` focuses it), a Today strip (reviews due, writing goal, continue the lesson; each hidden until it has something to say), the theme switch and Settings, at 64px tall. The rail keeps navigation.
 
 ## Colors
 
@@ -454,6 +484,8 @@ consistency findings recorded in the critique. Apply the same care to future
 layout and interaction work.
 
 ### Required iconography
+
+**Superseded by "Round two": the interface moves to its own animated SVG set in `components/icons/` and `lucide-react` is removed. The text and table below describe the code until that package lands; the icon keys stay the same.**
 
 Use `lucide-react` for every interface icon. The current implementation uses a
 thin shared mapping; extend it or use Lucide components directly. This is
