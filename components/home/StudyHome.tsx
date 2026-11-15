@@ -9,6 +9,7 @@ import { HubTile, InkLayers, useInkParts } from "@/components/ui/hub-tile";
 import { useInkCarve } from "@/components/ui/ink-carve";
 import { reviewMark, quizMark, savedMark, studyMark } from "@/components/ui/hub-glyphs.generated";
 import { NightPanel } from "@/components/ui/night-panel";
+import { HanziCells } from "@/components/ui/hanzi-cells";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
@@ -86,7 +87,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
           ref={setHeroSurface}
-          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-44 mb-7 lg:mb-0 lg:p-9 lg:pt-48"
+          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-36 mb-7 lg:mb-0 lg:p-9 lg:pt-48"
           {...heroHandlers}
         >
           <InkLayers glyph={studyMark} bind={heroBind} />
@@ -112,10 +113,9 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           ) : null}
           <div className="grid gap-1.5">
             <h2
-              className="m-0 text-[clamp(3.25rem,11vw,6rem)] font-medium leading-[1.1] tracking-[0.03em] text-glow"
-              lang="zh-Hans"
+              className="m-0 mb-2 text-[clamp(2.5rem,9vw,4.25rem)] font-medium text-on-night"
             >
-              {current.title.zh}
+              <HanziCells text={current.title.zh} />
             </h2>
             {current.title.pinyin ? (
               <p className="pinyin m-0 text-(length:--type-title-compact)!">

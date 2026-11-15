@@ -68,6 +68,16 @@
   --color-glow: var(--glow);
   --color-cinnabar: var(--cinnabar);
   --radius-card: var(--radius);
+  /* Tailwind's named radii collapse onto the two copybook steps, so registry
+     primitives (rounded-md, rounded-lg, rounded-xl) come out square. */
+  --radius-xs: var(--radius-control);
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --color-rule: var(--rule);
+  --color-rule-guide: var(--rule-guide);
+  --font-hanzi: var(--font-hanzi-stack);
   /* The app's responsive steps: `xs:` 420px, `md:` 760px, `lg:` 1040px. */
   --breakpoint-xs: 420px;
   --breakpoint-md: 760px;

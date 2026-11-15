@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const confettiPieceClass =
-  "confetti-piece absolute -top-[3px] -left-1 h-1.5 w-2 rounded-[3px] opacity-0 animate-[confetti-fall_1.7s_var(--motion-ease-out)_var(--delay,0ms)_forwards] data-[wide]:h-[5px] data-[wide]:w-[11px]";
+  "confetti-piece absolute -top-[3px] -left-1 h-1.5 w-2 rounded-(--radius-control) opacity-0 animate-[confetti-fall_1.7s_var(--motion-ease-out)_var(--delay,0ms)_forwards] data-[wide]:h-[5px] data-[wide]:w-[11px]";
 
 const palette = ["var(--gold)", "var(--glow)", "var(--cinnabar)", "var(--accent)", "var(--writing-ink)"];
 

@@ -32,3 +32,16 @@ html.reader-smooth-scroll {
     align-items: baseline;
   }
 }
+
+/* Lesson catalog rows. `.zh` is styled by unlayered base.css, so utilities on it
+   lose; the row's compact Hanzi lives here instead. :where() keeps the
+   specificity of `.zh`, so the large-text preference still wins. */
+:where([data-lesson-row]) .zh {
+  margin: 0;
+  font-size: var(--type-chinese-compact);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  :where([data-lesson-row]):hover .zh { color: var(--writing-ink); }
+}

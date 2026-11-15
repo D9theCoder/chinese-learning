@@ -16,7 +16,7 @@ import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 const speakerClass =
-  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-[6px] bg-accent font-[650] leading-[1.7]";
+  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-control) bg-accent font-[650] leading-[1.7]";
 
 type Props = {
   section: Section;
@@ -80,7 +80,7 @@ function TextSection({ section, translations, learning }: Props) {
           !suppliedTranslation && learning && hanzi ? text(translations?.[hanzi]) : undefined;
         return (
           <div
-            className={`py-3.5 px-3 border-b-0 rounded-[8px] dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
+            className={`py-3.5 px-3 border-b-0 rounded-(--radius-control) dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
             key={text(line.id) ?? index}
             id={text(line.id) ? `source-${line.id}` : undefined}
           >

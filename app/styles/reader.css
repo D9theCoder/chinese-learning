@@ -17,7 +17,7 @@
   display: inline-block;
   margin: 0 8px 2px 0;
   padding: 0 8px;
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   background: var(--muted);
   color: var(--primary);
   font-size: var(--type-micro);
@@ -33,7 +33,7 @@
 .dialogue-line:nth-child(odd) { background: var(--vocabulary-hover); }
 .phonetics-content .source-list > li {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--vocabulary-hover);
 }
 .source-table th { background: var(--table-head); color: var(--primary); }

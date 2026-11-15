@@ -351,7 +351,7 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
   if (outcome === "out")
     return (
       <svg
-        className="w-[min(100%,_420px)] mt-0 mb--2 mx-auto overflow-visible"
+        className="w-[min(100%,_420px)] mt-0 -mb-2 mx-auto overflow-visible"
         data-outcome="out"
         viewBox="0 0 320 150"
         aria-hidden="true"
@@ -400,7 +400,7 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
     );
   return (
     <svg
-      className="w-[min(100%,_420px)] mt-0 mb--2 mx-auto overflow-visible"
+      className="w-[min(100%,_420px)] mt-0 -mb-2 mx-auto overflow-visible"
       data-outcome="cleared"
       viewBox="0 0 320 150"
       aria-hidden="true"

@@ -26,7 +26,7 @@ const lessonMapPopoverClass =
 const lessonMapPreviewClass = "min-h-19 mt-3.5 mb-2.5 mx-0 text-(length:--type-label) leading-[1.5]";
 
 const lessonMapToggleClass =
-  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-[50%] data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
+  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
 
 export type MinimapSection = {
   id: string;
@@ -106,7 +106,7 @@ export function LessonMinimap({
             {visible.map((section) => (
               <li key={section.id}>
                 <a
-                  className={`relative grid place-items-center w-11 h-11 border border-border rounded-[6px] bg-card text-muted-foreground no-underline data-[state=perfect]:bg-success data-[state=perfect]:text-success-text hover:border-primary aria-[current]:[outline:2px_solid_var(--primary)] aria-[current]:[outline-offset:-2px] aria-[current]:text-primary focus-visible:[outline:3px_solid_var(--focus)] focus-visible:[outline-offset:1px] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform] lesson-map-link${section.flagged ? " study-flagged" : ""}`}
+                  className={`relative grid place-items-center w-11 h-11 border border-border rounded-(--radius-control) bg-card text-muted-foreground no-underline data-[state=perfect]:bg-success data-[state=perfect]:text-success-text hover:border-primary aria-[current]:[outline:2px_solid_var(--primary)] aria-[current]:[outline-offset:-2px] aria-[current]:text-primary focus-visible:[outline:3px_solid_var(--focus)] focus-visible:[outline-offset:1px] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform] lesson-map-link${section.flagged ? " study-flagged" : ""}`}
                   data-state={loading ? "loading" : section.studied ? "perfect" : "neutral"}
                   aria-current={selectedId === section.id ? "location" : undefined}
                   aria-label={`${section.order}. ${section.title} · ${status(section)}`}

@@ -7,6 +7,9 @@ import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LessonMinimap } from "./LessonMinimap";
+import Link from "next/link";
+import { Icon } from "@/components/layout/Icon";
+import { Progress } from "@/components/ui/progress";
 import {
   DevicePronunciationProvider,
   PronunciationNotice,
@@ -41,6 +44,9 @@ function containsTranslation(value: unknown, translations: LearningTranslations)
 }
 const PINYIN_FIELD = /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u;
 const MEANING_FIELD = /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u;
+const readerPagerClass =
+  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 border-t border-rule pt-5 max-[1099px]:pr-16";
+
 function LessonReaderContent({
   lesson,
   revision,
@@ -108,6 +114,20 @@ function LessonReaderContent({
     [lesson.sections, mode, optionalOpen, plan],
   );
   const learningSections = useMemo(() => [...plan.core, ...plan.optional], [plan]);
+  // Step reading: Learning shows one core section at a time, so the page holds a
+  // single task. The other sections stay in the document, hidden, and every
+  // existing way of choosing a section (resume, links, the section map) turns
+  // the page because they all set `active`.
+  const [stepView, setStepView] = useState(true);
+  const coreIds = useMemo(() => plan.core.map((item) => item.section.id), [plan]);
+  const paged = mode === "learning" && stepView && coreIds.length > 1;
+  const pageId = coreIds.includes(active)
+    ? active
+    : plan.optional.some((item) => item.section.id === active)
+      ? coreIds[coreIds.length - 1]
+      : coreIds[0];
+  const pageIndex = coreIds.indexOf(pageId);
+  const lastPage = pageIndex === coreIds.length - 1;
   const learningSectionById = useMemo(
     () => new Map(learningSections.map((item) => [item.section.id, item] as const)),
     [learningSections],
@@ -134,6 +154,16 @@ function LessonReaderContent({
   const hasMeaning = hasAddedTranslations || learningJson.some((json) => MEANING_FIELD.test(json));
   const stickyTools = mode === "learning" && (hasPinyin || hasMeaning);
   useStickyToolbarHeight({ reader, tools, stickyTools });
+  /** Turns the page: selects the section, then brings its heading to the top. */
+  function turnTo(id: string) {
+    selectedSection.current = id;
+    void saveSection(id);
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+    });
+  }
   async function saveSection(id: string, complete = false) {
     setActive(id);
     try {
@@ -217,6 +247,7 @@ function LessonReaderContent({
       translatedTitle={translatedTitle(section)}
       learningEntry={learningEntry}
       core={core}
+      hidden={paged && core && section.id !== pageId}
       studied={sectionIsStudied(section.id)}
       flagged={sectionIsFlagged(section.id)}
       marksLoading={marksLoading}
@@ -258,6 +289,13 @@ function LessonReaderContent({
               <T params={{ done: completedCore, total: plan.core.length }}>{"{done} of {total} core sections studied"}</T>
             </p>
           ) : null}
+          {mode === "learning" && coreIds.length > 1 ? (
+            <p className="m-0">
+              <Button type="button" variant="link" aria-pressed={!stepView} onClick={() => setStepView((step) => !step)}>
+                {stepView ? t("Show all sections on one page") : t("Show one section at a time")}
+              </Button>
+            </p>
+          ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
           {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
           {marksError ? (
@@ -288,7 +326,42 @@ function LessonReaderContent({
             onOptionalToggle={setOptionalOpen}
             onOpenSource={() => setMode("source")}
             renderSection={renderSection}
+            showExtras={!paged || lastPage}
           />
+          {paged ? (
+            <nav className={readerPagerClass} aria-label={t("Section steps")}>
+              <Progress
+                className="basis-full"
+                aria-label={t("Position in this lesson")}
+                value={pageIndex + 1}
+                max={coreIds.length}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={pageIndex <= 0}
+                onClick={() => turnTo(coreIds[pageIndex - 1])}
+              >
+                <Icon name="previous" />
+                <T>Previous</T>
+              </Button>
+              <p className="m-0 text-(length:--type-label) text-muted-foreground" aria-live="polite">
+                <T params={{ current: pageIndex + 1, total: coreIds.length }}>{"Section {current} of {total}"}</T>
+              </p>
+              {lastPage ? (
+                <Button asChild variant="secondary">
+                  <Link href="/lessons">
+                    <T>Back to lessons</T>
+                  </Link>
+                </Button>
+              ) : (
+                <Button type="button" onClick={() => turnTo(coreIds[pageIndex + 1])}>
+                  <T>Next section</T>
+                  <Icon name="next" />
+                </Button>
+              )}
+            </nav>
+          ) : null}
         </article>
         <LessonMinimap
           sections={visibleSections.map((section) => {

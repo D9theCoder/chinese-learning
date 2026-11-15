@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+
 ## Project Structure & Module Organization
 
 - `app/`: Next.js App Router pages, corpus API routes, and service worker.

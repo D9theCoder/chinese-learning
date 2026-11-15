@@ -30,6 +30,7 @@ import {
   type QuizMode,
 } from "@/lib/quiz/types";
 import { cn } from "cn";
+import { quizTokensClass } from "./quiz-classes";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
@@ -56,13 +57,12 @@ const quizModeCopyClass = "font-normal text-(length:--type-label) text-muted-for
 const quizModeMetaClass =
   "mt-1.5 px-1 text-(length:--type-micro) font-semibold text-muted-foreground tabular-nums";
 
-const quizModeWindowClass = "block w-full mb-1.5 rounded-[8px] bg-(color:--quiz-night) overflow-hidden";
+const quizModeWindowClass = "block w-full mb-1.5 rounded-(--radius-control) bg-(color:--quiz-night) overflow-hidden";
 
 const quizModesClass =
   "grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-3 min-[640px]:[grid-template-columns:repeat(4,_minmax(0,_1fr))]";
 
-const quizSetupClass =
-  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] max-w-225";
+const quizSetupClass = cn(quizTokensClass, "max-w-225");
 
 const sectionHeadingQuizChapterHeadingClass =
   "flex flex-wrap justify-between items-center gap-3 mt-7.5 mb-1.5 mx-0 mb-2";

@@ -24,7 +24,7 @@ const strokeStreakClass =
   "inline-flex items-center gap-1 text-(length:--type-label) font-[650] text-cinnabar [animation:streak-in_360ms_cubic-bezier(0.34,_1.56,_0.64,_1)]";
 
 const writingCanvasClass =
-  "w-full max-w-[min(360px,_calc(100dvh_-_180px))] [aspect-ratio:1] mt-4 mb-3 mx-auto [scroll-margin-top:12px] border border-writing-border bg-card relative [touch-action:none] rounded-[3px] [&:before]:[content:''] [&:before]:absolute [&:before]:pointer-events-none [&:before]:bg-writing-guide [&:after]:[content:''] [&:after]:absolute [&:after]:pointer-events-none [&:after]:bg-writing-guide [&:before]:h-px [&:before]:w-full [&:before]:top-[50%] [&:after]:w-px [&:after]:h-full [&:after]:left-[50%]";
+  "w-full max-w-[min(360px,_calc(100dvh_-_180px))] [aspect-ratio:1] mt-4 mb-3 mx-auto [scroll-margin-top:12px] border border-writing-border bg-card relative [touch-action:none] rounded-(--radius-control) [&:before]:[content:''] [&:before]:absolute [&:before]:pointer-events-none [&:before]:bg-writing-guide [&:after]:[content:''] [&:after]:absolute [&:after]:pointer-events-none [&:after]:bg-writing-guide [&:before]:h-px [&:before]:w-full [&:before]:top-[50%] [&:after]:w-px [&:after]:h-full [&:after]:left-[50%]";
 
 type FeedbackKind = "neutral" | "correct" | "retry" | "complete-clean" | "complete-retry" | "saved" | "error";
 

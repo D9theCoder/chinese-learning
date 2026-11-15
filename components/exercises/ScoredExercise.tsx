@@ -238,7 +238,7 @@ function OrderingItem({
         ))}
       </div>
       <div
-        className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-11 mb-2.5 px-3 py-2.5 border border-dashed border-control-border rounded-[7px]"
+        className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-11 mb-2.5 px-3 py-2.5 border border-dashed border-control-border rounded-(--radius-control)"
         aria-label={t("Chosen order")}
       >
         {order.length ? (
@@ -374,7 +374,7 @@ function ScoredForm({
             </thead>
             <tbody>
               {definition.rows.map((row) => (
-                <tr key={row.index} className="even:[&>td]:bg-vocabulary-hover">
+                <tr key={row.index} className="group/row">
                   <th
                     scope="row"
                     className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
@@ -389,7 +389,7 @@ function ScoredForm({
                     return (
                       <td
                         key={column.key}
-                        className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px]"
+                        className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] group-even/row:bg-vocabulary-hover"
                       >
                         {blank ? (
                           <>

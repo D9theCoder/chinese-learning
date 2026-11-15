@@ -1,4 +1,5 @@
 "use client";
+import { useCallback } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { CircleCheck } from "lucide-react";
@@ -19,6 +20,8 @@ import { pauseCard, undoLastRating } from "@/lib/review/fsrs";
 import { dueForecast, memoryStages, reviewStreak, slippingCards } from "@/lib/review/insights";
 import type { ReviewSession } from "@/lib/storage/db.client";
 import { ReviewCardPanel } from "./ReviewCardPanel";
+import { SmartQueue } from "./SmartQueue";
+import { meaningChoices } from "@/lib/review/choices";
 import { reviewNotices, useReviewSession } from "./use-review-session";
 
 const CardBrowser = dynamic(() => import("./CardBrowser"));
@@ -65,6 +68,7 @@ export function ReviewPage({
     heroState,
     hasWriting,
   } = useReviewSession({ initialKind, initialWritingMode });
+  const refresh = useCallback(() => setNow(Date.now()), [setNow]);
   return (
     <DevicePronunciationProvider scope="review">
     <div className="max-w-215">
@@ -79,6 +83,7 @@ export function ReviewPage({
         busy={busy}
         onStart={startRound}
       />
+      {cards ? <SmartQueue onChange={refresh} /> : null}
       {cards?.length ? (
         <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
           <div className="grid gap-2">
@@ -162,6 +167,7 @@ export function ReviewPage({
             due={summary?.due.length ?? 0}
             enrolled={scoped.length}
             writingMode={writingMode}
+            choices={cards ? meaningChoices(current, cards) : null}
             busy={busy}
             onRate={rate}
             onPause={() =>

@@ -7,10 +7,10 @@ export const quizBestBadgeClass =
   "flex items-center gap-2.5 mt-0 mb-3.5 mx-0 font-[650] text-(color:--quiz-cinnabar-deep)";
 
 export const quizBestMarkClass =
-  "grid place-items-center w-9 h-9 rounded-[6px] bg-(color:--quiz-cinnabar) text-(color:--quiz-paper) font-bold [transform:rotate(-8deg)] [animation:seal-stamp_520ms_var(--motion-ease-out)_400ms_backwards]";
+  "grid place-items-center w-9 h-9 rounded-(--radius-control) bg-(color:--quiz-cinnabar) text-(color:--quiz-paper) font-bold [transform:rotate(-8deg)] [animation:seal-stamp_520ms_var(--motion-ease-out)_400ms_backwards]";
 
 export const quizBlankClass =
-  "inline-flex items-baseline justify-center gap-1.5 min-w-[2.6em] mx-1 py-0 px-2 border-b-3 border-b-(color:--quiz-gold-deep) rounded-[5px_5px_0_0] [vertical-align:baseline] data-[state=open]:bg-[rgb(227_181_79_/_0.16)] data-[state=open]:[animation:blank-breathe_2.4s_ease-in-out_infinite] data-[state=correct]:bg-accent data-[state=correct]:border-(color:--quiz-correct-border) data-[state=wrong]:bg-(color:--quiz-wrong-bg) data-[state=wrong]:border-(color:--quiz-cinnabar)";
+  "inline-flex items-baseline justify-center gap-1.5 min-w-[2.6em] mx-1 py-0 px-2 border-b-3 border-b-(color:--quiz-gold-deep) rounded-none [vertical-align:baseline] data-[state=open]:bg-[rgb(227_181_79_/_0.16)] data-[state=open]:[animation:blank-breathe_2.4s_ease-in-out_infinite] data-[state=correct]:bg-accent data-[state=correct]:border-(color:--quiz-correct-border) data-[state=wrong]:bg-(color:--quiz-wrong-bg) data-[state=wrong]:border-(color:--quiz-cinnabar)";
 
 export const quizCardMetaClass =
   "absolute top-3 left-5 m-0 text-(length:--type-micro) font-semibold text-muted-foreground";
@@ -19,7 +19,7 @@ export const quizCardPaperClass =
   "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-5.5 pb-6 px-5 flex-[1_1_auto] min-h-37.5 flex flex-col justify-center [animation:card-enter_360ms_var(--motion-ease-out)] data-[result=wrong]:[animation:card-shake_420ms_ease-in-out] md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:py-3.5";
 
 export const quizChoiceKeyClass =
-  "grid place-items-center flex-none w-7 h-7 rounded-[7px] bg-muted text-muted-foreground text-(length:--type-label) font-bold tabular-nums";
+  "grid place-items-center flex-none w-7 h-7 rounded-(--radius-control) bg-muted text-muted-foreground text-(length:--type-label) font-bold tabular-nums";
 
 export const quizChoicesClass =
   "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
@@ -61,7 +61,7 @@ export const quizPointsPopClass =
   "absolute right-0 top-full text-(length:--type-label) font-bold text-(color:--quiz-glow) pointer-events-none [animation:points-pop_1100ms_var(--motion-ease-out)_forwards]";
 
 export const quizPowerCountClass =
-  "tabular-nums absolute top-1.5 right-2 min-w-5 h-5 px-[5px] rounded-[8px] bg-(color:--quiz-gold) text-(color:--quiz-night-deep) text-(length:--type-micro) font-bold leading-[20px]";
+  "tabular-nums absolute top-1.5 right-2 min-w-5 h-5 px-[5px] rounded-(--radius-control) bg-(color:--quiz-gold) text-(color:--quiz-night-deep) text-(length:--type-micro) font-bold leading-[20px]";
 
 export const quizPowerupsClass = "grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] gap-2 mt-auto";
 
@@ -78,7 +78,7 @@ export const quizRewardBurstClass =
   "w-3.5 h-3.5 flex-none rounded-[50%] bg-(color:--quiz-gold) [box-shadow:0_0_0_0_rgb(227_181_79_/_0.6)] [animation:reward-burst_1.2s_var(--motion-ease-out)_2]";
 
 export const quizRewardClass =
-  "relative flex items-center gap-2.5 mt-0 mb-2.5 mx-0 py-2 px-3 rounded-[8px] bg-warning text-warning-text font-semibold";
+  "relative flex items-center gap-2.5 mt-0 mb-2.5 mx-0 py-2 px-3 rounded-(--radius-control) bg-warning text-warning-text font-semibold";
 
 export const quizScoreClass =
   "relative m-0 min-w-[4.5ch] text-right text-(length:--type-title) font-[650] text-(color:--quiz-gold) leading-[1.2]";
@@ -89,8 +89,14 @@ export const quizSentenceClass =
 export const quizShieldArcClass =
   "absolute [inset:-10px_-6px_auto] w-[calc(100%_+_12px)] h-6.5 overflow-visible pointer-events-none";
 
-export const quizStageClass =
-  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] relative flex flex-col gap-3 mx--5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] max-[420px]:mx--4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-[18px] md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3";
+/** The quiz-only palette and spring, declared once for the setup page and the stage. */
+export const quizTokensClass =
+  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)]";
+
+export const quizStageClass = cn(
+  quizTokensClass,
+  "relative flex flex-col gap-3 -mx-5.5 pt-3.5 pb-4.5 px-4.5 h-[calc(100dvh_-_var(--chrome-top,_76px)_-_var(--chrome-nav,_5rem))] overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgb(255_255_255_/_0.3)_transparent] [background:radial-gradient(120%_60%_at_50%_-10%,_rgb(255_210_122_/_0.16),_transparent_60%),_var(--quiz-night)] text-(color:--quiz-on-night) [isolation:isolate] max-[420px]:-mx-4.5 max-[420px]:px-3.5 md:max-w-180 md:my-0 md:mx-auto md:pt-5 md:pb-5.5 md:px-7 md:rounded-(--radius) md:h-[min(880px,_calc(100dvh_-_var(--chrome-top,_76px)_-_44px))] [@media_(max-height:_760px)]:gap-2 [@media_(max-height:_760px)]:pt-2.5 [@media_(max-height:_760px)]:pb-3",
+);
 
 export const quizStageFinishClass = cn(quizStageClass, "items-stretch text-center pt-6");
 

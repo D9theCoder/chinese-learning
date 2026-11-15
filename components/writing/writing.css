@@ -51,7 +51,7 @@
 .stroke-pips li {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   transform: rotate(45deg);
   border: 1.5px solid var(--control-border);
   background: transparent;
@@ -84,7 +84,7 @@
   top: -3px;
   width: 8px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   opacity: 0;
   animation: confetti-fall 1.7s var(--motion-ease-out) var(--delay, 0ms) forwards;
 }

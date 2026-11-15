@@ -51,13 +51,13 @@ function UserMessage({ message }: { message: TutorMessage }) {
               key={index}
               src={imageSrc(image)}
               alt={t("Attached image {number}", { number: index + 1 })}
-              className="size-24 rounded-[8px] border border-border object-cover"
+              className="size-24 rounded-(--radius-control) border border-border object-cover"
             />
           ))}
         </div>
       ) : null}
       {text ? (
-        <div className="max-w-full rounded-[14px] rounded-br-[5px] bg-night px-3.5 py-2.5 whitespace-pre-wrap text-on-night">{text}</div>
+        <div className="max-w-full rounded-(--radius) rounded-br-(--radius-control) bg-night px-3.5 py-2.5 whitespace-pre-wrap text-on-night">{text}</div>
       ) : null}
     </li>
   );

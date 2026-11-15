@@ -44,7 +44,7 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
           <T>Your lessons</T>
         </h1>
         <p className="m-0 text-on-night-muted"><T>Developing Chinese · Elementary Comprehensive Course 1</T></p>
-        {progress ? (
+        {progress && (started.length > 0 || sections > 0) ? (
           <ul
             className="mt-4 mb-0 flex list-none flex-wrap gap-x-[22px] gap-y-1 p-0 text-(length:--type-label) text-on-night-muted"
             aria-label={t("Saved progress")}

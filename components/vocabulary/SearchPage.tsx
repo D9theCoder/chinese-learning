@@ -1,4 +1,5 @@
 "use client";
+import { mergeWordSenses } from "@/lib/corpus/word-senses";
 import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -286,7 +287,7 @@ export function SearchPage() {
     <WordListCard className="search-vocabulary-list">
       <VocabularyList
         layout="stacked"
-        entries={entries}
+        entries={mergeWordSenses(entries)}
         revision={revision}
         returnTo={currentRoute}
         selectedId={selectedId}

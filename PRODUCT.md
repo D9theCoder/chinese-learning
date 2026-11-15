@@ -361,6 +361,18 @@ unavailable or failed. Recording notices render only for playback errors.
 - Keep personal learning records local and separate from source content.
 - Say what needs a connection instead of implying study that is not available.
 
+## Owner-directed changes, 2026-11-15
+
+- Review enrolls automatically from the learner's own records (quiz misses,
+  flags, handwriting mistakes, studied lessons), with a visible explanation, an
+  undo and an off switch. Manual enrollment and flags remain. This supersedes
+  earlier statements that review enrollment is only ever explicit.
+- Lessons are read one core section at a time by default, to keep attention on a
+  single task; the full-page view remains one tap away.
+- The AI tutor is disabled by default behind `NEXT_PUBLIC_TUTOR_ENABLED`.
+- Visual direction changed from "Bilingual exhibition labels" to "The copybook";
+  see DESIGN.md.
+
 ## Accessibility & Inclusion
 
 Use readable Chinese-capable typography, preserve tone marks and ü, label Chinese

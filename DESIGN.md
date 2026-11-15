@@ -1,6 +1,6 @@
 ---
 name: Chinese learning
-description: Bilingual exhibition labels for personal Chinese study.
+description: A practice copybook for personal Chinese study.
 colors:
   primary: "#123f44"
   primary-hover: "#1d555b"
@@ -43,6 +43,8 @@ colors:
   skeleton: "#d8d9d7"
   brand-border: "#84aba9"
   header-muted: "#d2e5df"
+  rule: "#a3c2b8"
+  rule-guide: "#c9dbd5"
   quiz-night-deep: "#0c3034"
   quiz-on-night: "#eef6f3"
   quiz-on-night-muted: "#a9c6c1"
@@ -78,13 +80,13 @@ typography:
     fontWeight: 600
     lineHeight: 1.6
   chinese:
-    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontFamily: '"Hanzi Kai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "1.5rem"
     fontWeight: 450
     lineHeight: 1.7
     letterSpacing: "0.025em"
   lesson-title:
-    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontFamily: '"Hanzi Kai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "2rem"
     fontWeight: 450
     lineHeight: 1.5
@@ -94,15 +96,8 @@ typography:
     fontSize: "0.95rem"
     lineHeight: 1.7
 rounded:
-  writing: "3px"
-  status: "5px"
-  mobile-selection: "6px"
-  field: "7px"
-  control: "8px"
-  surface: "14px"
-  sheet-desktop: "16px"
-  sheet-mobile: "18px"
-  quiz-stage: "18px"
+  surface: "0px"
+  control: "2px"
 spacing:
   "4": "4px"
   "6": "6px"
@@ -149,7 +144,7 @@ components:
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.foreground}"
-    rounded: "{rounded.field}"
+    rounded: "{rounded.control}"
     padding: "10px 12px"
     width: "100%"
   panel:
@@ -169,7 +164,7 @@ components:
     textColor: "{colors.primary-foreground}"
   character-chip:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.field}"
+    rounded: "{rounded.control}"
     padding: "6px 12px"
     size: "1.5rem"
   character-chip-selected:
@@ -180,12 +175,12 @@ components:
     width: "100%"
   writing-canvas:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.writing}"
+    rounded: "{rounded.control}"
     width: "100%"
   quiz-stage:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.quiz-on-night}"
-    rounded: "{rounded.quiz-stage}"
+    rounded: "{rounded.surface}"
     padding: "22px 28px 28px"
   quiz-card:
     backgroundColor: "{colors.quiz-paper}"
@@ -217,18 +212,19 @@ components:
 
 ## Overview
 
-**Creative North Star: "Bilingual exhibition labels"**
+**Creative North Star: "The copybook"** (replaces "Bilingual exhibition labels" on 2026-11-15, chosen by the owner after a critique found the earlier look too rounded and generic).
 
-The interface frames Chinese study like clear exhibition labels: generous Hanzi, nearby original printed pinyin, restrained English controls, and enough open space to read each source record. A deep teal shell establishes identity while warm neutral study surfaces keep attention on the material.
+The interface is a practice copybook the learner fills in. Hanzi are set in a regular-script (Kai) face, the model a learner copies, and titles sit one character per ruled practice cell with dashed centre guides. Surfaces are square boxes ruled in the copybook's printed green-teal. Finished work is stamped with a cinnabar seal. The world lends type, palette, density and that one signature move; layout, navigation and controls stay standard so the app remains a working tool.
 
 The system supports brief personal sessions on a phone. Buttons, lists, and navigation use familiar forms; mint identifies selection. Reading, vocabulary exploration, and one-character writing share the same typography and color vocabulary. The selected direction gives the current study task one clear primary action and uses explicit text for availability and partial content.
 
 **Key Characteristics:**
 
-- Generous Chinese with aligned, source-supplied pinyin.
-- Deep teal identity, warm neutral study surfaces, and mint selection.
+- Kai-script Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.
+- Square geometry: ruled surfaces at 0px, controls at 2px.
+- Deep teal as cover cloth and ink, green-teal printed rules, mint selection, cinnabar for seals.
 - English controls with visible source and availability labels.
-- Flat panels, compact lesson rows, and touch-sized actions.
+- Flat ruled panels, compact lesson rows, and touch-sized actions.
 - Brief state changes that respect reduced motion.
 
 ## Colors
@@ -267,13 +263,19 @@ The palette combines quiet neutral greys with a deep teal anchor. The frontmatte
 
 **Control boundaries.** `control-border` meets (3:1) against white surfaces and the study ground and is reserved for boundaries that must stay perceivable: text inputs, textareas, selects, checkboxes, outlined buttons, and the character-picker search group. Row boundaries, table cells, and other separators stay on the quieter `border`. Focus blue identifies keyboard focus. The warning, error, writing-guide, writing-outline, writing-highlight, selected-chip border, and translucent sheet-overlay tokens retain their specialized source roles. Scrollbars use a neutral `scrollbar-thumb` so page chrome does not compete with study content.
 
+**Printed rules.** `rule` (`#a3c2b8`, dark `#2f5a55`) outlines cards, list cards, sheets, dialogs and practice cells; `rule-guide` (`#c9dbd5`, dark `#244643`) draws the dashed centre guides inside a cell. They are the copybook's printed grid and are decorative boundaries: anything that must meet 3:1 still uses `control-border`.
+
+**Cinnabar.** `cinnabar` is the seal and nothing else in the study UI: it marks finished work and never an error. Gold is reserved for scoring: the quiz, the level star, clean stroke pips, and the brush marks on hub tiles.
+
 **The Selection Rule.** Use mint for selection and deep teal for the task's primary action; retain text labels for status and availability.
 
 ## Typography
 
-**Display and Body Font:** the system sans stack in frontmatter, with installed Chinese-capable fallbacks. No web font asset is loaded.
+**Interface font:** the system sans stack in frontmatter, for English, pinyin, digits and controls.
 
-**Character:** English headings are compact and firm; Chinese content is larger and lighter. Pinyin uses the same stack in its own pinyin ink, preserving tone marks and ü.
+**Hanzi font:** `Hanzi Kai`, a subset of LXGW WenKai GB Medium (SIL OFL 1.1; `public/fonts/`, built by `scripts/prepare-hanzi-font.py`). It covers every Han character in the corpus and the application source plus CJK punctuation, about 176 KB. Its `unicode-range` is CJK only, so Latin and pinyin never use it; a character outside the subset (for example free text in the tutor) falls back to the system stack. It applies to `.zh` and every `lang="zh-Hans"` element through `--font-hanzi-stack`. Regenerate it whenever corpus or interface Hanzi change.
+
+**Character:** English headings are compact and firm; Chinese is brush-derived regular script, larger and lighter. Pinyin uses the interface stack in its own pinyin ink, preserving tone marks and ü.
 
 ### Hierarchy
 
@@ -353,7 +355,7 @@ and app-authored English retain distinct, plainly visible attribution.
 
 ## Elevation & Depth
 
-There are no box shadows. Depth comes from white surfaces on the neutral study ground, grey borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), overlay (50), sheet (51), and the focus-revealed skip link (100).
+There are no box shadows. Depth comes from white surfaces on the neutral study ground, grey borders, and the translucent teal vocabulary overlay. Layering is explicit: reader tools (z-index 10), mobile navigation (20), the tutor launcher (30), the tutor panel (40), overlay (50), sheet (51), the tutor's history popover (61), and the focus-revealed skip link (100). Popovers and select menus are flat like every other surface: a border, no shadow.
 
 Shared motion uses fast (110ms), feedback (130ms), overlay (160ms), and reveal (180ms) tokens, with `cubic-bezier(0.16, 1, 0.3, 1)` for arrivals and a shorter ease-in exit. Vocabulary sheets use their own calmer pair: 240ms entrance and 180ms exit, with the backdrop fading on the same schedule so panel and overlay leave together. Newly mounted page content has a (140ms) opacity-only appearance; reading sections do not animate on scroll. Controls, navigation, tabs, and selected characters use color and border transitions rather than hover lifts. Vocabulary sheets enter with (22px) travel on phone and desktop; the desktop animation retains horizontal centering. Overlays, popovers, and disclosure content have brief opacity feedback without height tweening. Review's explicit answer reveal unfolds by (8deg) around its top over (180ms), keeping the Hanzi front stationary. Writing stroke fade remains (200ms); no CSS transform touches the drawing surface. Reduced motion removes CSS animations and transitions and sets writing stroke fade to zero; meaningful labels and status icons remain.
 
@@ -365,15 +367,56 @@ the complete result), and assistive technology, while only the mounted rows
 pay layout and paint cost. Dense setup must not hide the picker behind a
 nearly transparent animation frame.
 
-**The Flat Surface Rule.** Separate reading surfaces with tone, spacing, and existing borders; retain the implementation's absence of shadows.
+**The Flat Surface Rule.** Separate reading surfaces with tone, spacing, and printed rules; retain the implementation's absence of shadows.
 
 ## Shapes
 
-Primary panels and source sections use the shared surface radius. Buttons and notices are more compact; fields and character chips use the field radius. The writing surface is nearly square, with its own minimal corner treatment and centered horizontal and vertical guides.
+Square. Two radii exist: `--radius` (0px) for every ruled surface (cards, panels, source sections, night panels, dialogs, sheets, the quiz stage, the tutor panel) and `--radius-control` (2px) for everything a finger presses or reads as a tag (buttons, fields, chips, segmented options, status tags, notices, seals, the handwriting canvas). Tailwind's named radii (`rounded-xs` to `rounded-xl`) are remapped onto these two in `app/styles/tokens.css`, so registry primitives come out square without edits. Write `rounded-(--radius)` or `rounded-(--radius-control)`; a literal pixel radius is drift.
 
-Observed exceptions are part of the implementation: the outlined brand mark is square (34px); status tags use the smaller status radius; the active mobile icon background uses the mobile-selection radius. Vocabulary sheets use rounded top corners on mobile and complete rounded corners on desktop. The sheet is capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes are deliberately round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The outlined brand mark stays a 34px square. Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
+
+### Copybook primitives (2026-11-15)
+
+- **`HanziCells`** (`components/ui/hanzi-cells.tsx`, styled in `ui.css`): sets a string one character per ruled square with dashed centre guides. Cells share their rules, wrap as rows, and size from the font size of their container (`--cell`, 1.5em). Assistive technology reads the unbroken text once; the cells are `aria-hidden`. Used for the Home current-lesson title, lesson catalog titles and the reader title. Use it for titles and single words, never for running text.
+- **`Seal`** (`components/ui/seal.tsx`): a small cinnabar square with one Kai character (完 by default), tilted -4°, pressed in over 240ms. It is decorative and always sits beside the status in words. It marks studied sections, lessons with studied sections, clean finished writing, and filled goal cells.
+- **Night panel as cover.** `.night-panel` is a copybook cover: solid `night`, one printed frame inset 6px, no gradient glow. Its primary action (`data-tone="gold"`, name kept for compatibility) is a paper-white button with `night-deep` text; inside the quiz the same tone stays gold.
+- **`Progress cells`.** `<Progress cells>` draws a small goal as one practice cell per unit, stamping each finished unit with a seal; it keeps the `progressbar` role and values. The writing goal uses it. The bar form remains for larger counts.
+- **Quiet zeros.** A lesson row shows no studied badge until a section is studied, and the Lessons cover shows its counters only once something is started.
+- **Tutor tab.** Below 760px the tutor launcher is a slim tab on the right edge (about 30px wide, 48px tall) sitting in the page margin, so it does not cover controls; from 760px it is the labelled button in the corner.
+
+### Study flow changes (2026-11-15)
+
+Requested by the owner.
+
+- **One section at a time.** Learning shows a single core section per page, with
+  a pager beneath it (position bar, Previous, "Section N of M", Next section).
+  The other sections stay in the document, hidden, so anchors, resume, saved
+  positions and the section map still work: each of them turns the page. Optional
+  practice and the unavailable-material disclosure appear on the last page. A
+  link switches to all sections on one page for that visit. Original source is
+  always the full page.
+- **Review fills itself.** On opening Review, the smart queue tops the pile of
+  never-rated cards up to ten from the learner's own records: quiz misses first,
+  then flags, then words containing a character written with mistakes, then
+  words from lessons with a studied section; up to three characters written with
+  mistakes also return as writing recall. It says what it added and why, every
+  addition can be taken back, and one control turns it off (a per-device
+  setting). Manual adding and flags are unchanged. This replaces the earlier
+  explicit-enrollment-only rule; quizzes and playback still never enroll
+  anything directly.
+- **Meaning check.** A recognition card first asks "Which meaning is it?" with
+  four meanings drawn from the deck (keys 1 to 4), or "Reveal without choosing".
+  The result is stated in words and suggests a rating; the four ratings keep
+  equal emphasis and the learner still chooses. Decks with fewer than four
+  meanings fall back to the plain reveal.
+- **One row per word in search.** When the source lists a word twice with
+  different senses, search shows one row with each sense and its part of speech,
+  and every source occurrence.
+- **Tutor disabled.** The AI tutor is off unless a build sets
+  `NEXT_PUBLIC_TUTOR_ENABLED=true`: no launcher, no Settings section, and
+  `/api/tutor/*` answers 404. The AI tutor section below describes it when enabled.
 
 ### Required component foundation
 
@@ -716,17 +759,17 @@ Requested by the owner so the whole product shares the quiz's bold character.
 
 - **Shared night palette.** `night`, `night-deep`, `on-night`, `on-night-muted`, `gold`,
   `gold-deep`, `glow`, and `cinnabar` live in `:root`. `.night-panel` is the shared
-  hero surface (deep teal with a faint lantern glow) used by Home's current lesson,
+  hero surface (a deep-teal copybook cover with one inset printed frame; see Copybook primitives) used by Home's current lesson,
   the Lessons hero, the writing goal strip, and the quiz start panel. Its primary action
-  is gold, set with `data-tone="gold"` on the shared `Button` (registry source stays
-  untouched).
+  is set with `data-tone="gold"` on the shared `Button` (registry source stays
+  untouched); since 2026-11-15 that tone paints paper-white outside the quiz.
 - **Selection.** Mutually exclusive choices (tabs, view toggles, segmented controls,
   quiz modes and chapters, navigation) are marked by a filled deep-teal indicator with
   white text. Mint remains for the mobile navigation backing, text selection, character
   chips, and search-filter tiles.
 - **One segmented frame.** Every exclusive choice (shared `TabsList`, `SlidingGroup
   segmented`) is framed by a single `[data-segmented]` rule in `app/styles/ui.css`: white
-  ground, 1px `control-border`, 8px frame, 3px inset, 44px options at button size and
+  ground, 1px `control-border`, `--radius-control` frame, 3px inset, 44px options at button size and
   weight 600. Feature CSS may place a control but never restyle it. The phone filter
   dialog keeps its own full-width tile layout.
 - **Single owner per shared pattern.** `NightPanel`, `Progress` (one 6px bar, `night` or
@@ -806,6 +849,40 @@ Requested by the owner.
   answering it shrinks to a 56px replay beside the prompt so the solution fits.
   Playback is always a tap or Space, never automatic.
 
+### AI tutor (documented 2026-11-15)
+
+Recorded from the shipped implementation in `components/tutor/` and
+`app/styles/tutor.css`, the tutor's single style owner.
+
+- **Launcher.** A fixed night-toned `Button` (z-index 30) carries a gold-outlined
+  seal and a text label: a corner button from 760px, a slim right-edge tab below. The seal fills gold while the panel is open and breathes while a reply
+  streams with the panel closed. On phones it clears the bottom navigation and
+  safe area and stacks above the lesson section-map button; it is hidden while
+  the panel is docked.
+- **Panel.** A nonmodal `aside` labeled **Chinese tutor** (z-index 40) that never
+  blocks the page behind it. Below 760px it is a bottom sheet,
+  `min(88dvh, 760px)` tall with square corners. From 760px it is a
+  floating window with square corners that can be dragged by its header
+  and resized, including with arrow keys. From 1040px it can dock as a 400px
+  right column that narrows the page instead of covering it. Escape closes it.
+  The conversation lives in the app shell, so it survives navigation.
+- **Chrome.** A 60px `night` header band holds the seal, New chat, the history
+  popover, dock/float, and Close as labeled ghost icon buttons. The panel
+  separates from the page with `control-border` and the night band; it has no
+  shadow.
+- **Conversation.** The message list is the panel's only scrolling region.
+  Replies offer Copy and Retry; waiting is a text status announced to assistive
+  technology, and the reasoning trace stays readable as text.
+- **Composer.** One labeled message field with Attach images, Voice input, and a
+  Send action that becomes Stop reply while streaming. Attachment and request
+  errors appear in error text beside the field. Model and reasoning effort use
+  the shared `Select`.
+- **Motion.** Entrances reuse the shared tokens: `--motion-reveal` for the
+  floating window, `--motion-sheet-enter` for the sheet, and `--motion-glide`
+  for the dock. Reduced motion removes them with every other animation.
+- **Tokens.** Existing night, gold, surface, mint, and semantic tokens only; the
+  tutor adds no colors, radii, or shadows.
+
 ### Tailwind v4 implementation rules (2026-11-03)
 
 Feature code is styled with Tailwind utilities. Requested by the owner after the
@@ -874,7 +951,8 @@ the previous build.
 - **Do** use deep teal for the current task's primary action and mint for selection.
 - **Do** retain English controls, Chinese language attributes, and explicit availability labels.
 - **Do** preserve visible focus, touch-sized controls, and reduced motion behavior.
-- **Do** use flat white reading surfaces, shared panel corners, and the observed divider rhythm.
+- **Do** use flat ruled surfaces with square corners, and the observed divider rhythm.
+- **Do** set Hanzi titles in `HanziCells` and mark finished work with a `Seal` beside its words.
 - **Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.
 - **Do** use themed shadcn primitives for shared UI and Lucide for interface icons.
 - **Do** address the full current critique alongside the shared-component migration.
@@ -888,6 +966,8 @@ the previous build.
 - **Don't** present extraction status as learner progress or independent transcription verification.
 - **Don't** replace the source-backed study task with a gamified metric grid.
 - **Don't** add decorative shadows to the documented flat surface system.
+- **Don't** round a study surface, write a literal pixel radius, use cinnabar for errors, or add gold outside scoring and the hub marks.
+- **Don't** put running text or pinyin in practice cells, and don't let a seal stand in for a status that is not also written in words.
 - **Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.
 - **Don't** recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.
 - **Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented below. The shared night and gold tokens are not restricted.

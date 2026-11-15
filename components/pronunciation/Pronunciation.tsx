@@ -134,8 +134,8 @@ export function SourcePronunciation({ hanzi, children }: { hanzi: string; childr
   const id = useId();
   if (children === undefined) return <SoundButton id={`source:${id}`} hanzi={hanzi} />;
   return (
-    <span className="inline-flex max-w-full align-middle items-center gap-2 min-w-0 [&>:first-child]:min-w-0 [&>:first-child]:[overflow-wrap:anywhere]">
-      <span>{children}</span>
+    <span className="inline-flex max-w-full align-middle items-center gap-2 min-w-0">
+      <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
       <SoundButton id={`source:${id}`} hanzi={hanzi} />
     </span>
   );

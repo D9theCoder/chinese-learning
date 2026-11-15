@@ -1,5 +1,6 @@
 "use client";
 
+import { Seal } from "@/components/ui/seal";
 import { Bookmark } from "lucide-react";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import type { LearningSection } from "@/lib/lessons/curation";
@@ -15,7 +16,7 @@ import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
-const readerSectionHeadingClass = "mt-0 mb-5.5 mx-0 py-3.5 px-4.5 rounded-[8px] bg-night text-on-night";
+const readerSectionHeadingClass = "mt-0 mb-5.5 mx-0 py-3.5 px-4.5 rounded-(--radius-control) bg-night text-on-night";
 
 const sectionActionsClass =
   "flex justify-between gap-3 flex-wrap mt-6 pt-4 border-t border-t-border border-t-vocabulary-border";
@@ -29,6 +30,7 @@ export function LessonSection({
   translatedTitle,
   learningEntry,
   core = false,
+  hidden = false,
   studied,
   flagged,
   marksLoading,
@@ -43,6 +45,8 @@ export function LessonSection({
   revision: string;
   translations: LearningTranslations;
   translatedTitle?: string;
+  /** One-section-at-a-time reading keeps the others in the document, hidden. */
+  hidden?: boolean;
   learningEntry?: LearningSection;
   core?: boolean;
   studied: boolean;
@@ -59,6 +63,7 @@ export function LessonSection({
     <LessonSectionShell
       id={section.id}
       tabIndex={-1}
+      hidden={hidden || undefined}
       data-section-type={section.type}
     >
       <div className={cn(readerSectionHeadingClass, "reader-section-heading")}>
@@ -76,6 +81,7 @@ export function LessonSection({
               section.type.replaceAll("_", " ")
             )}
           </h2>
+          {studied ? <Seal data-size="sm" /> : null}
           {studied || flagged ? (
             <Badge
               variant="secondary"

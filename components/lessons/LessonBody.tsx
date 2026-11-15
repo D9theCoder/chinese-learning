@@ -19,6 +19,7 @@ export function LessonBody({
   onOptionalToggle,
   onOpenSource,
   renderSection,
+  showExtras = true,
 }: {
   lesson: LessonCorpus;
   plan: LessonLearningPlan;
@@ -29,6 +30,8 @@ export function LessonBody({
   onOptionalToggle: (open: boolean) => void;
   onOpenSource: () => void;
   renderSection: (section: Section, learningEntry?: LearningSection, core?: boolean) => ReactNode;
+  /** False while stepping through core sections before the last one. */
+  showExtras?: boolean;
 }) {
   if (mode === "source") {
     return lesson.sections.length ? (
@@ -44,7 +47,7 @@ export function LessonBody({
       {plan.core.map((item) =>
         renderSection(item.section, learningSectionById.get(item.section.id), true),
       )}
-      {plan.unavailable.length > 0 || plan.excludedItems > 0 ? (
+      {showExtras && (plan.unavailable.length > 0 || plan.excludedItems > 0) ? (
         <details className={cn(availabilityClass, "learning-availability")}>
           <summary>
             <T params={{ unavailable: plan.unavailable.length, items: plan.excludedItems }}>{"Source material outside Learning ({unavailable} unavailable, {items} items outside core study)"}</T>
@@ -72,7 +75,7 @@ export function LessonBody({
       !plan.excludedItems ? (
         <Alert variant="info"><T>No core or optional material is available in Learning.</T></Alert>
       ) : null}
-      {plan.optional.length ? (
+      {showExtras && plan.optional.length ? (
         <details
           className="my-6 mx-0 optional-practice"
           ref={optionalDetails}

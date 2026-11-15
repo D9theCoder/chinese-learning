@@ -1,3 +1,15 @@
+/* Hanzi are set in a regular-script (Kai) face, the model a learner copies.
+   The file is a subset of LXGW WenKai GB covering the corpus and the app's own
+   characters (scripts/prepare-hanzi-font.py); the unicode-range keeps Latin,
+   pinyin and digits on the UI stack. Anything outside the subset falls back. */
+@font-face {
+  font-family: "Hanzi Kai";
+  src: url("/fonts/hanzi-kai.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
+}
 :root {
   --background: #f5f5f2;
   --foreground: #293b3d;
@@ -39,7 +51,13 @@
   --writing-outline: #d2d4d2;
   --writing-highlight: #397e66;
   --sheet-overlay: #092e3670;
-  --radius: 14px;
+  /* Copybook geometry: ruled surfaces are square; controls keep a 2px ink
+     softening. Nothing in the study UI is rounder than this. */
+  --radius: 0px;
+  --radius-control: 2px;
+  /* The copybook's printed grid: surface rules and practice-cell lines. */
+  --rule: #a3c2b8;
+  --rule-guide: #c9dbd5;
   --focus: #326fe4;
 
   /* Night palette: the quiz's deep teal and lantern gold, shared so tabs,
@@ -58,6 +76,7 @@
      font-large preference keep working. */
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-hanzi-stack: "Hanzi Kai", var(--font-ui);
   --type-headline: 1.875rem;
   --type-title: 1.375rem;
   --type-title-compact: 1.25rem;
@@ -139,6 +158,8 @@
   --writing-highlight: #6cc3a2;
   --sheet-overlay: #020c0eb3;
   --focus: #7aa5ff;
+  --rule: #2f5a55;
+  --rule-guide: #244643;
   --night: #16484d;
   --night-edge: rgb(255 255 255 / 0.08);
   --cinnabar: #e2665e;
@@ -249,6 +270,10 @@ p {
 }
 .small {
   font-size: var(--type-label);
+}
+.zh,
+[lang="zh-Hans"] {
+  font-family: var(--font-hanzi-stack);
 }
 .zh {
   font-size: var(--type-chinese);
@@ -401,7 +426,7 @@ p {
 [data-slot="card"],
 [data-slot="sheet-content"],
 [data-slot="dialog-content"] {
-  border: 0;
+  border: 1px solid var(--rule);
   box-shadow: none;
   background: var(--surface);
   color: var(--foreground);
@@ -440,7 +465,7 @@ p {
   box-shadow: none;
   padding: 11px 18px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-size: var(--type-button);
   font-weight: 600;
   line-height: 1.4;
@@ -509,7 +534,7 @@ p {
   margin-bottom: 0;
 }
 [data-slot="badge"] {
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   box-shadow: none;
   max-width: 100%;
   white-space: normal;
@@ -588,7 +613,7 @@ p {
   min-height: 44px;
   border: 1px solid var(--control-border);
   background: var(--surface);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   padding: 10px 12px;
   color: var(--foreground);
   caret-color: var(--primary);
@@ -622,7 +647,7 @@ p {
   max-width: calc(100vw - 24px);
   max-height: min(320px, var(--radix-select-content-available-height));
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--foreground);
   box-shadow: none;
@@ -672,7 +697,7 @@ p {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--control-border);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   padding: 0;
   background: var(--surface);
   color: var(--primary-foreground);
@@ -770,7 +795,11 @@ p {
   width: auto;
   height: auto;
 }
-.vocab-row .zh {
+.vocab-row .zh,
+[lang="zh-Hans"] {
+  font-family: var(--font-hanzi-stack);
+}
+.zh {
   font-size: var(--type-chinese);
 }
 .vocab-row > svg {
@@ -851,6 +880,7 @@ p {
 [data-slot="select-content"],
 [data-slot="popover-content"] {
   animation: radix-in var(--motion-overlay) var(--motion-ease-out);
+  box-shadow: none;
 }
 [data-slot="select-content"][data-state="closed"],
 [data-slot="popover-content"][data-state="closed"] {
@@ -972,7 +1002,7 @@ p {
   min-height: 44px;
   height: auto;
   border-color: var(--control-border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   box-shadow: none;
 }
@@ -1132,7 +1162,7 @@ p {
 [data-slot="skeleton"] {
   height: 22px;
   background: var(--skeleton);
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   margin: 12px 0;
 }
 .font-large .zh {
@@ -1217,7 +1247,7 @@ details[open] > *:not(summary) {
     padding: 13px 14px;
     text-decoration: none;
     font-size: var(--type-label);
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
     overflow-wrap: anywhere;
   }
@@ -1364,7 +1394,7 @@ details[open] > *:not(summary) {
   display: inline-flex;
   background: var(--muted);
   color: var(--primary);
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   padding: 2px 8px;
   font-size: var(--type-micro);
   font-weight: 550;

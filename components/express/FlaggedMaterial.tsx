@@ -15,10 +15,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
+import { cn } from "cn";
 import { T } from "@/components/ui/T";
 
 const flaggedRowClass =
-  "flex items-start justify-between gap-5 py-5 max-md:flex-col max-md:gap-2.5 [&+&]:border-t [&+&]:border-border [&_p]:mt-0 [&_p]:mb-1.5 [&_p]:[overflow-wrap:anywhere] [&>div]:flex-1 [&>[data-slot=button]]:shrink-0";
+  "flex items-start justify-between gap-5 py-5 max-md:flex-col max-md:gap-2.5 [&+&]:border-t [&+&]:border-border";
+const flaggedTextClass = "mt-0 mb-1.5 [overflow-wrap:anywhere]";
 
 export default function FlaggedMaterial() {
   const t = useT();
@@ -133,17 +135,17 @@ export default function FlaggedMaterial() {
                 <Card className="px-6 max-md:px-[18px]">
                   {entries.map((entry) => (
                     <div className={flaggedRowClass} key={entry.id}>
-                      <div>
-                        <p lang={/\p{Script=Han}/u.test(entry.title) ? "zh-Hans" : undefined} className="zh">
+                      <div className="flex-1">
+                        <p lang={/\p{Script=Han}/u.test(entry.title) ? "zh-Hans" : undefined} className={cn("zh", flaggedTextClass)}>
                           {entry.title}
                         </p>
                         {entry.pinyin ? (
-                          <p className="pinyin">
+                          <p className={cn("pinyin", flaggedTextClass)}>
                             <PinyinText>{entry.pinyin}</PinyinText>
                           </p>
                         ) : null}
-                        {entry.meaning ? <p>{entry.meaning}</p> : null}
-                        <p className="small muted">
+                        {entry.meaning ? <p className={flaggedTextClass}>{entry.meaning}</p> : null}
+                        <p className={cn("small muted", flaggedTextClass)}>
                           {entry.lessonNumber
                             ? `Lesson ${entry.lessonNumber}`
                             : entry.kind === "unavailable"
@@ -162,6 +164,7 @@ export default function FlaggedMaterial() {
                       </div>
                       <Button
                         variant="ghost"
+                        className="shrink-0"
                         disabled={busy !== null}
                         onClick={() => void unflag(entry.id)}
                         aria-label={`Remove flag: ${entry.title}`}

@@ -90,12 +90,12 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
         <nav aria-label={t("{title} activities", { title: t(hub.title) })}>
           {hub.entries.map((entry) => (
             <HubRow href={entry.href} key={entry.href}>
-              <Icon name={entry.icon} size={26} />
+              <Icon name={entry.icon} size={26} className="flex-none text-primary" />
               <span className="grid flex-1 min-w-0 gap-1.5 [overflow-wrap:anywhere] @max-[18rem]:col-span-full @max-[18rem]:row-start-2">
                 <span className="text-(length:--type-title) font-[650] text-primary">{t(entry.title)}</span>
                 <span>{t(entry.description)}</span>
               </span>
-              <Icon name="next" size={20} />
+              <Icon name="next" size={20} className={hubRowArrowClass} />
             </HubRow>
           ))}
         </nav>
@@ -122,6 +122,10 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
   );
 }
 
+/** The forward chevron leans 4px while its row is hovered; on narrow containers it sits beside the icon. */
+const hubRowArrowClass =
+  "flex-none text-primary transition-[transform] duration-(--motion-rise) ease-(--motion-ease-glide) group-hover:[transform:translateX(4px)] @max-[18rem]:col-start-2 @max-[18rem]:row-start-1";
+
 function HubRow({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] [&>svg]:flex-none [&>svg]:text-primary [&>svg:last-child]:transition-[transform] [&>svg:last-child]:duration-(--motion-rise) [&>svg:last-child]:ease-(--motion-ease-glide) [&:hover>svg:last-child]:[transform:translateX(4px)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto] @max-[18rem]:[&>svg:last-child]:col-start-2 @max-[18rem]:[&>svg:last-child]:row-start-1", className)} {...props} />;
+  return <Link className={cn("group flex items-center gap-4 min-h-[132px] p-6 no-underline border-b border-(color:--vocabulary-border) transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) last:border-b-0 hover:bg-vocabulary-hover focus-visible:outline-offset-[-5px] active:[transform:scale(0.98)] max-xs:gap-3 max-xs:px-[18px] @max-[18rem]:grid @max-[18rem]:grid-cols-[minmax(0,1fr)_auto]", className)} {...props} />;
 }

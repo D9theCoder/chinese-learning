@@ -90,7 +90,7 @@ export function ReviewHero({
                   <span aria-hidden="true" className="flex h-full items-end">
                     <span
                       className={cn(
-                        "block w-full rounded-t-[3px]",
+                        "block w-full rounded-t-(--radius-control)",
                         entry.count ? (index === 0 ? "bg-gold" : "bg-on-night-muted/55") : "bg-on-night-muted/15",
                       )}
                       style={{ height: `${entry.count ? Math.max(8, (entry.count / peak) * 100) : 4}%` }}

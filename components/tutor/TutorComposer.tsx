@@ -145,7 +145,7 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
           {images.map((image, index) => (
             <li key={index} className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageSrc(image)} alt={t("Attached image {number}", { number: index + 1 })} className="size-16 rounded-[8px] border border-border object-cover" />
+              <img src={imageSrc(image)} alt={t("Attached image {number}", { number: index + 1 })} className="size-16 rounded-(--radius-control) border border-border object-cover" />
               <Button
                 variant="secondary"
                 size="icon"

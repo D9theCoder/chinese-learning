@@ -8,7 +8,7 @@
   position: relative;
   --slide-bg: var(--primary);
   --slide-fg: var(--primary-foreground);
-  --slide-radius: 7px;
+  --slide-radius: var(--radius-control);
 }
 [data-slide-group] { isolation: isolate; }
 .slide-indicator {
@@ -51,12 +51,19 @@
     position: relative;
     isolation: isolate;
     border-radius: var(--radius);
-    background:
-      radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
-      var(--night);
+    background: var(--night);
     color: var(--on-night);
     padding: 24px 26px;
   }
+}
+/* A copybook cover: solid cloth colour with one printed frame set in from the
+   edge. The frame is paint only and never takes a pointer event. */
+.night-panel::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  pointer-events: none;
 }
 /* On the dark ground a night panel is close in value; a hairline keeps its edge. */
 :root[data-theme="dark"] .night-panel { border: 1px solid var(--night-edge); }
@@ -65,12 +72,15 @@
 .night-panel :focus-visible { outline-color: var(--glow); }
 /* Gold call to action on night panels: a tone, not a registry variant. */
 [data-slot="button"][data-tone="gold"] {
-  background: var(--gold);
+  background: var(--on-night);
   color: var(--night-deep);
 }
 [data-slot="button"][data-tone="gold"]:hover {
-  background: var(--glow);
+  background: #ffffff;
 }
+/* Gold stays where it scores: the quiz. */
+:is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"] { background: var(--gold); }
+:is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"]:hover { background: var(--glow); }
 
 /* Home's current lesson uses the shared night panel. Tone colors in printed
    pinyin are tuned for light grounds, so on night they inherit muted ink. */
@@ -96,9 +106,9 @@
   gap: 0;
   padding: 3px;
   border: 1px solid var(--control-border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--surface);
-  --slide-radius: 6px;
+  --slide-radius: var(--radius-control);
 }
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
   display: inline-flex;
@@ -110,7 +120,7 @@
   height: auto;
   padding: 0 16px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: transparent;
   box-shadow: none;
   font-size: var(--type-button);
@@ -129,7 +139,7 @@
 /* ---- Progress: the one bar -------------------------------------------- */
 [data-slot="progress"] {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   background: var(--muted);
   overflow: hidden;
 }
@@ -153,7 +163,7 @@
 /* ---- List card: the one navigable row-card ------------------------------
    Used by the lesson catalog; Express menu rows lean the same way. */
 [data-slot="list-card"] {
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--surface);
   transition:
@@ -369,4 +379,58 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-title > .hub-chevron { transition: none; }
+}
+
+/* ---- Hanzi cells: the copybook's practice grid ---------------------------
+   One character per ruled square with dashed centre guides. Cells share their
+   rules (negative margins), so a word reads as one printed strip. Size follows
+   the font size of whatever holds it. */
+.hanzi-cells {
+  --cell: 1.5em;
+  --cell-rule: var(--rule);
+  --cell-guide: var(--rule-guide);
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 1px 1px 0;
+  font-family: var(--font-hanzi-stack);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.hanzi-cell {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--cell-rule);
+  background:
+    repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
+}
+.night-panel .hanzi-cells {
+  --cell-rule: rgb(255 255 255 / 0.36);
+  --cell-guide: rgb(255 255 255 / 0.18);
+}
+
+/* ---- Seal: finished work is stamped, in cinnabar -------------------------- */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: var(--radius-control);
+  background: var(--cinnabar);
+  color: var(--primary-foreground);
+  font-family: var(--font-hanzi-stack);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1;
+  rotate: -4deg;
+  animation: seal-press 240ms var(--motion-ease-out);
+}
+.seal[data-size="sm"] { font-size: var(--type-micro); }
+@keyframes seal-press {
+  from { opacity: 0; scale: 1.4; }
 }

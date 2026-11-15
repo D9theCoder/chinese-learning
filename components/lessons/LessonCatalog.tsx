@@ -1,4 +1,5 @@
 "use client";
+import { Seal } from "@/components/ui/seal";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 import { useLiveQuery } from "dexie-react-hooks";
@@ -16,7 +17,8 @@ import {
   SoundButton,
 } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { LessonEntry, LessonRow } from "@/components/lessons/LessonRow";
+import { HanziCells } from "@/components/ui/hanzi-cells";
+import { LessonEntry, LessonRow, lessonRowArrowClass } from "@/components/lessons/LessonRow";
 import { studyState } from "@/components/ui/study-state";
 import { T } from "@/components/ui/T";
 export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
@@ -58,8 +60,8 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
             >
               <LessonRow href={`/lessons/${lesson.lesson_number}`}>
                 <div className="min-w-0 flex-1">
-                  <div className="zh font-medium!" lang="zh-Hans">
-                    {lesson.title.zh}
+                  <div className="zh mb-1.5!">
+                    <HanziCells text={lesson.title.zh} />
                   </div>
                   {lesson.title.pinyin ? (
                     <div className="pinyin">
@@ -79,15 +81,14 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                   ) : null}
                   {!marksUnavailable ? (
                     <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant="secondary"
-                        className={cn(studyState(), "study-state")}
-                        data-state={studiedCount ? "perfect" : "neutral"}
-                      >
-                        {studiedCount
-                          ? t(studiedCount === 1 ? "{count} section studied" : "{count} sections studied", { count: studiedCount })
-                          : t("No sections studied")}
-                      </Badge>
+                      {studiedCount ? (
+                        <>
+                          <Seal data-size="sm" />
+                          <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
+                            {t(studiedCount === 1 ? "{count} section studied" : "{count} sections studied", { count: studiedCount })}
+                          </Badge>
+                        </>
+                      ) : null}
                       {flaggedCount ? (
                         <Badge
                           variant="secondary"
@@ -107,7 +108,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
                     </div>
                   ) : null}
                 </div>
-                <Icon name="arrow" />
+                <Icon name="arrow" className={lessonRowArrowClass} />
               </LessonRow>
               {lesson.title.zh && <SoundButton id={`catalog-title:${lesson.id}`} hanzi={lesson.title.zh} />}
             </LessonEntry>

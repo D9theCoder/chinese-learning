@@ -54,7 +54,7 @@ function ModelChooser({ provider }: { provider: TutorProvider }) {
     setManual("");
   };
   return (
-    <div className="mt-3 rounded-[8px] border border-border bg-background p-3">
+    <div className="mt-3 rounded-(--radius-control) border border-border bg-background p-3">
       {provider.models.length > 8 ? (
         <Field label={t("Filter models")} htmlFor={filterId} className="mb-2!">
           <Input id={filterId} value={filter} onChange={(event) => setFilter(event.target.value)} autoComplete="off" />
@@ -208,7 +208,7 @@ function AddProvider({ onDone }: { onDone(): void }) {
   }
   return (
     <form
-      className="mt-4 rounded-[8px] border border-border bg-background p-4"
+      className="mt-4 rounded-(--radius-control) border border-border bg-background p-4"
       onSubmit={(event) => {
         event.preventDefault();
         void save();
@@ -334,7 +334,7 @@ function ChatGptSignIn({ account }: { account: TutorProvider | undefined }) {
         {t("Use the Codex models included with a ChatGPT plan, through OpenAI's device sign-in. This connection is not a public API and may change or stop working.")}
       </p>
       {login.state === "waiting" ? (
-        <div className="rounded-[8px] border border-border bg-background p-4" role="status">
+        <div className="rounded-(--radius-control) border border-border bg-background p-4" role="status">
           <p className="mt-0 mb-2">{t("Open the OpenAI page, sign in, and enter this code:")}</p>
           <p className="my-2 font-[650] tracking-[0.18em] text-(length:--type-title) text-primary">{login.code}</p>
           <div className="flex flex-wrap items-center gap-2">

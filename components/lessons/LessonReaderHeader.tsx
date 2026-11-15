@@ -1,5 +1,6 @@
 "use client";
 
+import { HanziCells } from "@/components/ui/hanzi-cells";
 import Link from "next/link";
 import type { RefObject } from "react";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
@@ -21,7 +22,7 @@ const readerToolsToolbarClass =
   "flex items-center gap-y-2 gap-x-4.5 flex-wrap my-2 mx-0 sticky top-0 bg-background py-2 px-0 border-b border-b-border z-[10] max-[420px]:gap-[7px]";
 
 const statusStatusWarningClass =
-  "inline-flex bg-warning text-warning-text rounded-[5px] py-0.5 px-2 text-(length:--type-micro) font-[550]";
+  "inline-flex bg-warning text-warning-text rounded-(--radius-control) py-0.5 px-2 text-(length:--type-micro) font-[550]";
 
 export function LessonReaderHeader({
   lesson,
@@ -57,8 +58,8 @@ export function LessonReaderHeader({
         </Button>
         <div className="lg:grid lg:gap-1 lg:min-w-0 reader-title-group">
           <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
-            <h1 className="text-(length:--type-lesson-title) leading-[1.5] font-[450]" lang="zh-Hans">
-              {lesson.title.zh}
+            <h1 className="text-(length:--type-lesson-title) font-[450]">
+              <HanziCells text={lesson.title.zh} />
             </h1>
             {lesson.title.zh && <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} />}
           </div>
