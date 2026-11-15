@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { Seal } from "@/components/ui/seal";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { T } from "@/components/ui/T";
@@ -117,7 +117,7 @@ export function CourseTopics({ courseId }: { courseId: string }) {
                           {stopNumber}. {topic.title}
                         </span>
                         {isStamped ? (
-                          <Badge variant="secondary"><T>Completed</T></Badge>
+                          <StatusMark state="done"><T>Completed</T></StatusMark>
                         ) : null}
                       </span>
                       <span className="block express-menu-description">{topic.description}</span>
@@ -147,7 +147,7 @@ export function UpcomingCourseRow({ level }: { level: number }) {
         <span className={cn(expressMenuTitleClass, "express-menu-title")}><T>HSK</T> {level}</span>
         <span className="block express-menu-description"><T>Material has not been curated yet.</T></span>
       </span>
-      <Badge variant="secondary"><T>Upcoming</T></Badge>
+      <span className="small muted"><T>Upcoming</T></span>
     </div>
   );
 }

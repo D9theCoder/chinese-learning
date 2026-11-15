@@ -14,6 +14,19 @@ describe("check-ui-foundation", () => {
     expect(codes(violations)).toEqual(["negative-margin-syntax", "negative-margin-syntax"]);
   });
 
+  it("rejects rule-green container borders outside copybook artefacts", () => {
+    const bad = checkSource(
+      "components/example.tsx",
+      `export function Ex() { return <div className="border border-rule md:border-t-rule-guide border-rule/80" />; }`,
+    );
+    expect(codes(bad)).toEqual(["rule-border", "rule-border", "rule-border"]);
+    const cells = checkSource(
+      "components/express/CourseTopics.tsx",
+      `export function Ex() { return <div className="border border-rule" />; }`,
+    );
+    expect(cells).toEqual([]);
+  });
+
   it("allows valid -m-N negative margin utilities", () => {
     const violations = checkSource(
       "components/example.tsx",

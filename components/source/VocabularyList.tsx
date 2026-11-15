@@ -16,7 +16,6 @@ import {
   StudyActions,
   WritingBadge,
   WritingCue,
-  WritingStatusKey,
 } from "@/components/progress/StudyProgress";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { useStudyMarks } from "@/lib/progress/study-marks";
@@ -198,7 +197,6 @@ function VocabularyRows({
           </Button>
         </Alert>
       )}
-      {!pronunciation && entries.length > 0 && <WritingStatusKey />}
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);

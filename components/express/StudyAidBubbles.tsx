@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Bubble } from "@/components/ui/bubble";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -115,9 +114,9 @@ export function DailyFunFactCard() {
   if (!fact) return null;
 
   return (
-    <Card className="p-4 gap-2 bg-muted/40 border-rule/80">
+    <Card className="p-4 gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Badge variant="secondary">{t("Study tip")}</Badge>
+        <span className="bubble-attribution">{t("Study tip")}</span>
         <span className="small muted">{t("Fun fact of the day")}</span>
       </div>
       <p className="m-0 font-semibold text-primary">{fact.title}</p>

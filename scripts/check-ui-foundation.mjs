@@ -93,6 +93,11 @@ const V4_FONT_FAMILY = /(?:^|:)!?font-\([^)]*family-name/;
 const BANNED_NEGATIVE_MARGIN = /(?:^|:)!?m(?:[xytrblse])?--\d+(?:\.\d+)?$/;
 const CHILD_SELECTOR_VARIANT = /(?:^|:)\[&(?:_|>|\*)/;
 const ARBITRARY_RADIUS = /(?:^|:)!?rounded(?:-(?:tl|tr|bl|br|t|r|b|l|ss|se|es|ee))?-\[([^\]]+)\]$/;
+// `rule` green is the copybook's printed grid; only copybook artefacts draw it.
+const RULE_BORDER = /(?:^|:)!?border(?:-[xytrblse])?-rule(?:-guide)?(?:\/\d+)?$/;
+const RULE_BORDER_FILES = new Set([
+  "components/express/CourseTopics.tsx",
+]);
 const PIXEL_LITERAL = /(?:^|[\s_/])(?:\d+(?:\.\d+)?|\.\d+)px(?:$|[\s_/])/i;
 
 const HELP = `UI foundation check (static, narrow)
@@ -340,6 +345,10 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
         add(node, "child-selector-variant",
           `Child selector "${token}" is banned in feature code; pass className directly to the child element or use an owned primitive in components/ui.`);
       }
+      if (RULE_BORDER.test(token) && !RULE_BORDER_FILES.has(filePath)) {
+        add(node, "rule-border",
+          `"${token}" draws the printed grid green around a container; containers are paper with no outline (DESIGN.md "Cards / Containers"). Use tone or a muted well instead.`);
+      }
       if (literalPixelRadius(token)) {
         add(node, "literal-pixel-radius",
           `Literal pixel radius "${token}" bypasses DESIGN.md radius roles; use rounded-(--radius), rounded-(--radius-control), rounded-(--radius-cell), or a named Tailwind radius token.`);
@@ -510,7 +519,7 @@ async function main() {
   const sorted = sortViolations(violations);
 
   if (!sorted.length) {
-    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, arbitrary font sizes, m--N margins, child selectors, or literal pixel radii.\n`);
+    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, arbitrary font sizes, m--N margins, child selectors, rule-green container borders, or literal pixel radii.\n`);
     return;
   }
 

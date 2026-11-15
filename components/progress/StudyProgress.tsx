@@ -1,11 +1,10 @@
 "use client";
-import { Seal } from "@/components/ui/seal";
 import Link from "next/link";
 
 import { useId, useState } from "react";
-import { Bookmark, Check, Circle, CircleCheck, CircleDashed } from "lucide-react";
+import { Bookmark, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusGlyph, StatusMark, type StatusMarkState } from "@/components/ui/status-mark";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { characters } from "@/lib/corpus/content";
 import { useWritingProgress, type WritingStatus } from "@/lib/progress/writing";
@@ -19,11 +18,7 @@ import { T } from "@/components/ui/T";
 const characterChipStudyStateClass =
   "border border-border bg-(color:--state-background) aria-[pressed=true]:bg-accent aria-[pressed=true]:border-selected-border [--state-background:var(--muted)] [--state-foreground:var(--muted-foreground)] text-(color:--state-foreground) data-[state=perfect]:[--state-background:var(--success-background)] data-[state=perfect]:[--state-foreground:var(--success-text)] data-[state=practiced]:[--state-background:var(--warning-background)] data-[state=practiced]:[--state-foreground:var(--warning-text)] data-[state=neutral]:bg-card hover:bg-(color:--state-background) [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform]";
 
-const writingCueClass =
-  "inline-flex items-center gap-1 text-(length:--type-label) font-semibold whitespace-nowrap";
 
-const writingStatusClass =
-  "inline-flex items-center gap-1.5 w-fit py-1 px-2 rounded-(--radius-control) text-(length:--type-micro) leading-[1.5] font-semibold";
 
 export const writingLabels: Record<WritingStatus, string> = {
   neutral: "Writing not finished",
@@ -31,61 +26,30 @@ export const writingLabels: Record<WritingStatus, string> = {
   perfect: "Written · no mistakes",
 };
 
+const writingMarks: Record<Exclude<WritingStatus, "neutral">, StatusMarkState> = {
+  practiced: "done",
+  perfect: "clean",
+};
+
+/** The saved writing state as a copybook mark beside its words. Nothing written
+ * shows nothing (quiet zeros). */
 export function WritingBadge({ status }: { status: WritingStatus }) {
-  const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
+  if (status === "neutral") return null;
   return (
-    <Badge
-      variant="secondary"
-      className={cn(studyState(), writingStatusClass, "writing-status study-state")}
-      data-state={status}
-      style={{ borderWidth: 0, whiteSpace: "normal" }}
-    >
-      {status === "perfect" ? (
-        <Seal data-size="sm" />
-      ) : (
-        <StatusIcon size={15} style={{ width: 15, height: 15 }} aria-hidden="true" />
-      )}
+    <StatusMark state={writingMarks[status]} className="writing-status" data-writing={status}>
       <T>{writingLabels[status]}</T>
-    </Badge>
-  );
-}
-/** Shared explanation of the same saved writing states used by every word list. */
-export function WritingStatusKey() {
-  return (
-    <details className="writing-status-key">
-      <summary><T>Writing status key</T></summary>
-      <ul className="mt-2 mb-3.5 mx-0 source-list">
-        <li>
-          <WritingBadge status="neutral" />
-        </li>
-        <li>
-          <WritingBadge status="practiced" />
-        </li>
-        <li>
-          <WritingBadge status="perfect" />
-        </li>
-      </ul>
-      <p className="small muted">
-        <T>The latest completed attempt sets each character’s status. A word is finished when every distinct character is finished.</T>
-      </p>
-    </details>
+    </StatusMark>
   );
 }
 
+/** Compact row cue: the mark alone with its words for assistive technology. */
 export function WritingCue({ status }: { status: WritingStatus }) {
-  const StatusIcon = status === "perfect" ? CircleCheck : status === "practiced" ? CircleDashed : Circle;
-  if (status === "neutral") {
-    return (
-      <span className={cn(studyState({ surface: "bare" }), writingCueClass, "writing-cue study-state")} data-state={status}>
-        <StatusIcon size={15} aria-hidden="true" />
-        <span className="sr-only">{writingLabels.neutral}</span>
-      </span>
-    );
-  }
+  const t = useT();
+  if (status === "neutral") return null;
   return (
-    <span className={cn(studyState({ surface: "bare" }), writingCueClass, "writing-cue study-state")} data-state={status}>
-      <StatusIcon size={15} aria-hidden="true" />
-      <T>{writingLabels[status]}</T>
+    <span className="writing-cue inline-flex items-center" data-writing={status} title={t(writingLabels[status])}>
+      <StatusGlyph state={writingMarks[status]} />
+      <span className="sr-only">{t(writingLabels[status])}</span>
     </span>
   );
 }

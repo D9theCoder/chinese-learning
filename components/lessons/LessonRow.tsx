@@ -8,7 +8,7 @@ export function LessonEntry({ className, ...props }: ComponentProps<typeof ListC
   return (
     <ListCard
       className={cn(
-        "relative mb-3 flex items-center gap-2 border-b border-border pr-2",
+        "relative mb-3 flex items-center gap-2 pr-2",
         className,
       )}
       {...props}

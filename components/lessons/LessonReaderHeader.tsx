@@ -8,7 +8,7 @@ import type { ReaderLayout } from "@/lib/storage/preferences";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { SwitchField } from "@/components/ui/switch";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
@@ -22,8 +22,6 @@ const readerHeaderClass =
 const readerToolsToolbarClass =
   "flex items-center justify-between gap-y-1.5 gap-x-3 flex-wrap my-1 mx-0 sticky top-0 bg-background py-1.5 px-0 border-b border-b-border z-[10]";
 
-const statusWarningClass =
-  "inline-flex bg-warning text-warning-text rounded-(--radius-control) py-0.5 px-2 text-(length:--type-micro) font-[550]";
 
 export function LessonReaderHeader({
   lesson,
@@ -64,11 +62,11 @@ export function LessonReaderHeader({
               {lesson.extraction.status !== "completed" ? (
                 <>
                   {" "}
-                  <Badge variant="secondary" className={cn(statusWarningClass, "status")}>
+                  <StatusMark state="partial">
                     <T params={{ status: lesson.extraction.status.replaceAll("_", " ") }}>
                       {"Extraction {status}"}
                     </T>
-                  </Badge>
+                  </StatusMark>
                 </>
               ) : null}
             </p>

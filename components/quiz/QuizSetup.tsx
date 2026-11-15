@@ -36,7 +36,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 
 const panelQuizResumeClass =
-  "flex gap-y-3 gap-x-5 bg-card rounded-(--radius) p-6 mb-6.5 flex-wrap items-center justify-between border border-selected-border";
+  "flex gap-y-3 gap-x-5 bg-card rounded-(--radius) p-6 mb-6.5 flex-wrap items-center justify-between";
 
 const quizChapterCheckClass =
   "flex-none text-gold opacity-0 [transform:scale(0.5)_rotate(-20deg)] [transition:opacity_var(--motion-feedback)_var(--motion-ease-out),_transform_var(--motion-glide)_var(--quiz-ease-spring)]";

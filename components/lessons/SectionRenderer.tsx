@@ -29,7 +29,7 @@ const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-control) bg-accent font-[650] leading-[1.7]";
 
 const listeningPanelClass =
-  "mb-5 rounded-(--radius) border border-rule bg-background/60 p-4";
+  "mb-5 rounded-(--radius-control) bg-muted p-4";
 
 const exerciseCardClass =
   "source-group mb-5 rounded-(--radius) border border-border bg-background/40 p-4 last:mb-0";

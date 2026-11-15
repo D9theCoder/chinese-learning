@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { T } from "@/components/ui/T";
-import { WritingStatusKey } from "@/components/progress/StudyProgress";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { text } from "@/lib/corpus/content";
 import type { ExpressOverview } from "@/lib/express/types";
@@ -143,7 +142,6 @@ export function MaterialToolbar({
           >
             <T>Flagged only</T>
           </CheckboxField>
-          {branch === "words" && <WritingStatusKey />}
         </div>
       </details>
       {children}

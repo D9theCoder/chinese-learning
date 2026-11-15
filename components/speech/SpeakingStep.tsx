@@ -390,7 +390,7 @@ function SpeakingStepBody({
 
   return (
     <section
-      className={cn("grid gap-4 rounded-(--radius) border border-rule bg-card p-4 sm:p-5", className)}
+      className={cn("grid gap-4 rounded-(--radius) bg-card p-4 sm:p-5", className)}
       aria-label={t("Speaking practice")}
     >
       {showPrompt ? (
@@ -421,7 +421,7 @@ function SpeakingStepBody({
       ) : null}
 
       {!locked && !privacySeen ? (
-        <StudyAlert variant="info">
+        <StudyAlert variant="helper">
           <T>Audio is processed on this device and never uploaded or stored.</T>
         </StudyAlert>
       ) : !locked ? (

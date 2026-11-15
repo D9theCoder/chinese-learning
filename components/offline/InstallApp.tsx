@@ -109,7 +109,7 @@ export function InstallApp() {
           )}
           {phase === "prompting" && <p role="status">{t("Complete the installation in your browser’s prompt.")}</p>}
           {outcome && (
-            <StudyAlert variant={phase === "failed" ? "error" : "info"} role={phase === "failed" ? undefined : "status"}>
+            <StudyAlert variant={phase === "failed" ? "error" : "helper"} role={phase === "failed" ? undefined : "status"}>
               {t(outcome)}
             </StudyAlert>
           )}

@@ -3,20 +3,18 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, RotateCcw } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChoiceTile } from "@/components/ui/choice-tile";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { ResultBand } from "@/components/ui/result-band";
-import { Seal } from "@/components/ui/seal";
 import { T } from "@/components/ui/T";
 import { SourceContent } from "@/components/source/SourceContent";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { StudyActions } from "@/components/progress/StudyProgress";
-import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { text } from "@/lib/corpus/content";
@@ -91,10 +89,9 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             <HanziCells text={pattern} />
           </div>
           {marks[entry.locator.itemId]?.studied ? (
-            <Badge variant="secondary" className={cn(studyState(), "study-state")} data-state="perfect">
-              <Seal data-size="sm" />
+            <StatusMark state="done" className="study-state">
               <T>Studied</T>
-            </Badge>
+            </StatusMark>
           ) : null}
         </div>
         {topicEn ? (

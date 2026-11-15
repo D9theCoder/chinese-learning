@@ -12,9 +12,6 @@ html.reader-smooth-scroll {
 .reader-tools .reader-view-controls {
   margin: 0;
 }
-.reader .lesson-section[data-layout="full"] {
-  border-color: var(--rule);
-}
 .reader .lesson-section + .lesson-section {
   margin-top: 24px;
 }
@@ -29,7 +26,6 @@ html.reader-smooth-scroll {
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
   padding: 16px;
-  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--card);
 }

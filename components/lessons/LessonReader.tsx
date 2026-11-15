@@ -50,7 +50,7 @@ const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
 const readerPagerClass =
-  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) border border-rule bg-card p-4 max-[1099px]:pr-18";
+  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) bg-card p-4 max-[1099px]:pr-18";
 
 function containsTranslation(
   value: unknown,

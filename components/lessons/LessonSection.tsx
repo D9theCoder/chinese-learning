@@ -1,6 +1,5 @@
 "use client";
 
-import { Seal } from "@/components/ui/seal";
 import { Bookmark } from "lucide-react";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
@@ -9,7 +8,7 @@ import type { ReaderLayout } from "@/lib/storage/preferences";
 import { SectionRenderer } from "./SectionRenderer";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusMark } from "@/components/ui/status-mark";
 import { cn } from "cn";
 import { studyState } from "@/components/ui/study-state";
 import { LessonSectionShell } from "@/components/source/LessonSectionShell";
@@ -94,16 +93,8 @@ export function LessonSection({
             </h2>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            {studied ? <Seal data-size="sm" /> : null}
-            {studied || flagged ? (
-              <Badge
-                variant="secondary"
-                className={`${studyState()} study-state${flagged ? " study-flagged" : ""}`}
-                data-state={flagged ? "practiced" : "perfect"}
-              >
-                {flagged && studied ? t("Flagged · studied") : flagged ? t("Flagged") : t("Studied")}
-              </Badge>
-            ) : null}
+            {studied ? <StatusMark state="done" className="study-state">{t("Studied")}</StatusMark> : null}
+            {flagged ? <StatusMark state="flagged" className="study-flagged">{t("Flagged")}</StatusMark> : null}
           </div>
         </div>
         {section.title?.zh ? (
