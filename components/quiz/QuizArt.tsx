@@ -287,37 +287,70 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "choice" ? (
         <>
+          <rect x="12" y="14" width="32" height="44" rx="5" className="art-card" />
+          <text x="28" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
+            好
+          </text>
+          <g className="art-chip">
+            <circle cx="44" cy="14" r="6" />
+            <path d="M42 12.1a2 2 0 1 1 3.2 1.6c-.8.6-1.2 1-1.2 1.9M44 17.9h.01" />
+          </g>
+          {(["miss", "correct", "rest"] as const).map((role, index) => {
+            const y = 10 + index * 19;
+            return (
+              <g key={role} className="art-option" data-role={role} data-correct={role === "correct"}>
+                <rect x="54" y={y} width="54" height="14" rx="7" />
+                <circle cx="63" cy={y + 7} r="3" />
+                {role === "correct" ? <circle cx="63" cy={y + 7} r="1.5" className="art-dot" /> : null}
+                <line x1="70" y1={y + 7} x2={70 + [26, 18, 22][index]} y2={y + 7} />
+              </g>
+            );
+          })}
+          <g className="art-seal">
+            <circle cx="106" cy="29" r="5" />
+            <path d="M103.4 29l1.9 1.9 3.4-3.8" />
+          </g>
           {[
-            [12, 10],
-            [62, 10],
-            [12, 40],
-            [62, 40],
-          ].map(([x, y], index) => (
-            <g key={index} className="art-option" data-correct={index === 2}>
-              <rect x={x} y={y} width="46" height="22" rx="6" />
-              <circle cx={x + 11} cy={y + 11} r="4" />
-              <line x1={x + 20} y1={y + 11} x2={x + 37} y2={y + 11} />
-            </g>
+            "M114 36l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M50 22.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M49 44.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
           ))}
-          <path d="M18 51l4 4 7-8" className="art-check" />
+          <g transform="translate(40 50)">
+            <g className="art-cursor">
+              <path d="M0 0v11.5l3.1-2.7 2.1 4.6 2-.9-2.1-4.5H9.2z" />
+            </g>
+          </g>
         </>
       ) : null}
       {mode === "listen" ? (
         <>
           <path d="M14 30h8l10-9v30l-10-9h-8z" className="art-speaker" />
-          {[0, 1, 2].map((wave) => (
+          {[8, 18, 26, 14, 8].map((height, bar) => (
             <path
-              key={wave}
-              className="art-wave"
-              style={{ "--wave": wave } as React.CSSProperties}
-              d={`M${40 + wave * 7} ${28 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${16 + wave * 8}`}
+              key={bar}
+              className="art-bar"
+              style={{ "--bar": bar } as React.CSSProperties}
+              d={`M${40 + bar * 6} ${36 - height / 2}v${height}`}
             />
           ))}
-          <g className="art-heard">
-            <rect x="74" y="20" width="32" height="32" rx="5" className="art-card" />
-            <text x="90" y="43" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-              听
-            </text>
+          <path d="M70 31a7 7 0 0 1 0 10" className="art-pulse" />
+          {(["说", "听", "读"] as const).map((glyph, index) => {
+            const y = 5 + index * 22;
+            return (
+              <g key={glyph} className={index === 1 ? "art-pickme" : "art-decoy"}>
+                {index === 1 ? <rect x="78" y={y - 2} width="26" height="22" rx="6" className="art-halo" /> : null}
+                <rect x="80" y={y} width="22" height="18" rx="4" className="art-card" />
+                <text x="91" y={y + 14} textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+                  {glyph}
+                </text>
+              </g>
+            );
+          })}
+          <g className="art-seal">
+            <circle cx="103" cy="26" r="5" />
+            <path d="M100.4 26l1.9 1.9 3.4-3.8" />
           </g>
         </>
       ) : null}
