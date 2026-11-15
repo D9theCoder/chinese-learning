@@ -37,7 +37,9 @@
 }
 .quiz-modes .quiz-mode[data-slot="button"] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto;
+  justify-content: stretch;
   justify-items: start;
   align-content: start;
   gap: 2px;
@@ -57,6 +59,7 @@
 .quiz-mode-window {
   display: block;
   width: 100%;
+  aspect-ratio: 120 / 72;
   margin-bottom: 4px;
   border-radius: var(--radius-control);
   background: var(--quiz-night);
@@ -183,7 +186,7 @@
 .quiz-ticket[data-slot="button"] [data-outcome="cleared"] { color: var(--success-text); }
 
 /* Mode art plays while its tile is pointed at, focused, or chosen. */
-.quiz-modes .quiz-mode[data-slot="button"] svg.quiz-mode-art { display: block; width: auto; max-width: 100%; height: 52px; margin-inline: auto; aspect-ratio: 120 / 72; }
+.quiz-modes .quiz-mode[data-slot="button"] svg.quiz-mode-art { display: block; width: 100%; height: 100%; }
 .quiz-mode-art .art-card { fill: var(--quiz-paper); }
 .quiz-mode-art .art-card-back { fill: var(--muted); }
 .quiz-mode-art .art-glyph { fill: var(--foreground); font-size: 26px; font-family: var(--font-ui); font-weight: 450; }

@@ -104,7 +104,17 @@
 }
 [data-icon="book"] [data-part="page"] {
   transform-origin: left center;
-  --gesture: icon-page 0.5s ease-out;
+  --gesture: icon-page-turn 0.9s ease-in-out;
+}
+/* The page edge the lifted leaf hides; shown only while the leaf is away. */
+[data-icon="book"] [data-part="under"] {
+  opacity: 0;
+  --gesture: icon-page-under 0.9s ease-in-out;
+}
+[data-icon="home"] [data-part="roof"] {
+  --nx: 0px;
+  --ny: -1.5px;
+  --gesture: icon-nudge 0.4s ease-out;
 }
 [data-icon="review"] [data-part="arc"] {
   transform-box: view-box;
@@ -278,10 +288,17 @@
     transform: scaleX(0.5);
   }
 }
-@keyframes icon-page {
-  45% {
-    transform: scaleX(0.15);
-  }
+@keyframes icon-page-turn {
+  0% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+  28% { transform: scaleX(0.05) skewY(-12deg); opacity: 1; }
+  56% { transform: scaleX(-1) skewY(0deg); opacity: 1; }
+  70% { transform: scaleX(-1) skewY(0deg); opacity: 0; }
+  71% { transform: scaleX(1) skewY(0deg); opacity: 0; }
+  100% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+}
+@keyframes icon-page-under {
+  0%, 100% { opacity: 0; }
+  20%, 72% { opacity: 1; }
 }
 @keyframes icon-cross {
   from {
