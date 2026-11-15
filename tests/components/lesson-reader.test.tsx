@@ -222,7 +222,8 @@ describe("lesson reader canonical book & layout", () => {
       expect(target?.closest("section")?.hasAttribute("hidden")).toBe(false);
       expect(target?.hasAttribute("data-source-target")).toBe(true);
     });
-    expect(scrolled).toContain("source-dc2-ec1-l01-v007");
+    // The reader scrolls on the next animation frame.
+    await waitFor(() => expect(scrolled).toContain("source-dc2-ec1-l01-v007"));
   });
 });
 
