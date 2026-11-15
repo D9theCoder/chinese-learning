@@ -236,13 +236,9 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 - Flat paper panels without outlines, pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.
 - Brief state changes (press-down on tap, seal stamp, step slide) that respect reduced motion.
 
-## Round two: EZ Chinese (owner-directed 2026-11-15, target state)
+## One viewport first
 
-The owner reviewed the built copybook, kept its rounded and gamified direction, and directed the changes below. **They are the rules to build to; the code does not follow them yet.** Where a rule here conflicts with a later section of this document, this section wins, and the later section describes what is still in the code. The buildable specification is `docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md`; fold each rule into its main section and delete it here as its package lands.
-
-**One viewport first.** A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen.
-
-**Motion additions.** Two expressive moments join the permitted set, both off under reduced motion: canvas confetti (paper slips, cells, gold pips and seal squares with gravity, drag and flutter; a small pop for a clean character, two corner cannons for a finished goal or cleared quiz) and the floating daily fun fact (a note carried by Ge-chan that drifts across the lower third of the Express hub and Home once a day, pauses on hover or focus, never moves focus, and is a still note under reduced motion). Sheets and dialogs enter on the vertical axis only.
+The owner's 2026-11-15 direction (built from `docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating fun fact (see Celebrations and the fun fact), both off under reduced motion. Sheets and dialogs enter on the vertical axis only.
 
 ## Brand
 
@@ -553,7 +549,7 @@ Review's housekeeping is one secondary "Deck · N" button in the Review hero (ou
 
 ### Navigation
 
-Desktop links pair (22px) Lucide icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) owned icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
 
 At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
@@ -648,7 +644,7 @@ selection, and an inset outline identifies the selected writing character
 without replacing its saved status color.
 
 Shared success, warning, and error notices pair their existing words with a
-decorative Lucide check or warning icon; routine information stays iconless.
+decorative check or warning icon; routine information stays iconless.
 Handwriting's live feedback distinguishes a correct stroke, retry, clean saved
 completion, and saved completion with mistakes, using green/gold ink and a
 small icon without moving the canvas. Saved completion appears only after the
@@ -659,7 +655,7 @@ exists, become scored when supplied keys produce deterministic 0–100 practice
 feedback, and are self-rated for personal speaking and writing; none of these
 scores are review ratings.
 
-Bookmarks use Lucide `Bookmark` and destructive red with a visible or accessible
+Bookmarks use the owned `BookmarkIcon` and destructive red with a visible or accessible
 Flagged label. Lesson map tiles keep their studied background and check mark when flagged,
 with a separate red bookmark in the corner. Character picker flags use a red icon and border, preserving
 the green/yellow/neutral writing background. Every flag is a separate 44px control
@@ -671,7 +667,7 @@ The lesson minimap is a compact five-column grid of 44px numbered links, retaini
 canonical section order and numbering.
 At widths of 1100px and above it occupies a 244px sticky right sidebar beside the
 reader. Below that breakpoint it opens in a shared nonmodal Popover from a 52px
-circular Lucide grid button. On phones the button clears the bottom navigation
+circular grid-icon button. On phones the button clears the bottom navigation
 and safe area; tablets without the bottom bar use a 24px bottom offset.
 
 An indigo-ink inset outline (`primary`) identifies the current section. Green with a check
@@ -727,7 +723,7 @@ well as the stroke-data license.
   Upcoming and have no actionable empty course. Show actual collection counts.
   The title **40 essential sentences** requires 40 validated distinct selections;
   partial collections use their actual count and explicit draft status.
-- **Pronunciation:** compose `Button` with a labeled Lucide sound icon. A screen
+- **Pronunciation:** compose `Button` with a labeled sound icon. A screen
   note says **Device pronunciation** with a short availability status; the
   explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
   live in a labeled disclosure, while failures keep announcing outside it. The disclosure remains available when a voice is ready.
@@ -794,7 +790,7 @@ the card on a correct answer; a firecracker fuse burns down the 10-second speed
 bonus; a combo flame grows from ember to blaze at ×2 and ×3. Finish scenes show
 lanterns rising through fireworks or the last lantern going out. These authored
 SVGs are illustrations, not interface icons: controls (quit, power-ups, rating,
-navigation) keep Lucide icons, and every state is also stated in text and
+navigation) keep their icons, and every state is also stated in text and
 announced politely. Reduced motion stops all quiz animation; the flash-card
 back face appears without the 3D turn and the finish scene stays static.
 

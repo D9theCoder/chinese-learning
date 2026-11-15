@@ -1,6 +1,7 @@
 # Implementation handoff: EZ Chinese, round two of the copybook redesign
 
-**Status: specified, not implemented.** Date: 2026-11-15. Branch at the time of
+**Status: implemented on `feat/ez-chinese` (2026-11-16); the two open owner
+decisions below were built as recommended and await confirmation.** Specified 2026-11-15. Branch at the time of
 writing: `fix/design-drift` at `2d881d4`, clean tree. Nothing in this document
 is built yet; no application code was changed while writing it. Revised the
 same day with the owner's decisions (below), the syllable audio source (C4)

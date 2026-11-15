@@ -1,8 +1,42 @@
 # Implementation status
 
-Updated 2026-11-15. The learning prototype is implemented. Private Vercel preview
+Updated 2026-11-16. The learning prototype is implemented. Private Vercel preview
 and Production hosting are configured; public distribution and physical mobile
 release acceptance remain outside the completed work.
+
+## EZ Chinese, round two, 2026-11-16
+
+Built on `feat/ez-chinese` from
+`docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md` (packages A to H). This
+section supersedes the copybook entry below where they differ.
+
+- **Brand and header.** The product is EZ Chinese with the Ge-chan mark; from
+  760px the header is a study bar (search, Today strip, theme, Settings).
+- **Primitives.** An owned animated icon set replaces `lucide-react`; paper
+  sheets without outlines replace framed cards; status marks replace badges;
+  surfaces take 16px corners.
+- **Lesson reader.** A compact top with a View popover; listening and exercise
+  headings carry their own controls; provenance shows in development only.
+  Phonetic contrasts play each syllable (`hugolpz/audio-cmn`, CC BY-SA).
+- **Vocabulary sheet.** Built around examples from the corpus, with part of
+  speech and measure words in the heading.
+- **Search.** The field is the page, with result tabs carrying counts, a
+  filter popover, as-you-type results, and a docked detail from 1040px.
+  Search language is detected automatically, with a manual override.
+- **Quiz setup.** A loadout panel and a trophy shelf of past runs.
+- **Settings.** Grouped rows with new backed-up preferences (tone colours,
+  resume, writing goal, quiz defaults, fun fact, play on open, celebrations).
+- **Review.** Card management, adding a chapter and flagged material live in
+  one Deck sheet behind a hero button.
+- **Motion.** Canvas confetti in two tiers and a floating daily fun fact.
+
+Validation on 2026-11-16: lint, typecheck, 751 Vitest tests, i18n, corpus
+check, Python retrieval tests, production build and the Playwright suite in
+Chromium mobile emulation (65 passed, 4 skipped; WebKit is opt-in through
+`PLAYWRIGHT_WEBKIT=1` and was not run). Not established: the syllable clips
+were not checked by ear, frame rate was not measured on a physical phone, and
+logo clearance (required before public hosting) is open. The owner still has
+two decisions to confirm: search language auto-detection and mascot scope.
 
 ## Copybook redesign, 2026-11-15
 

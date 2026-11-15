@@ -63,7 +63,7 @@
   background: var(--night);
   color: var(--on-night);
   font-size: var(--type-label);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--night) 60%, transparent);
   translate: -50% 0;
   animation: settings-toast-in var(--motion-sheet-enter) var(--motion-ease-out) both;
 }
