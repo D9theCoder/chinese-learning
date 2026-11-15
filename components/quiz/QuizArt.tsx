@@ -203,48 +203,85 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
     >
       {mode === "flashcards" ? (
         <>
-          <rect
-            x="40"
-            y="14"
-            width="44"
-            height="50"
-            rx="5"
-            className="art-card art-card-back"
-            transform="rotate(8 62 39)"
-          />
+          {[-9, 9].map((fan) => (
+            <rect
+              key={fan}
+              x="38"
+              y="12"
+              width="44"
+              height="48"
+              rx="5"
+              className="art-card art-card-back art-fan"
+              style={{ "--fan": `${fan}deg` } as React.CSSProperties}
+            />
+          ))}
           <g className="art-flip art-flip-front">
-            <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
-            <text x="56" y="44" textAnchor="middle" className="art-glyph" lang="zh-Hans">
+            <rect x="38" y="12" width="44" height="48" rx="5" className="art-card" />
+            <path d="M60 17v38M43 36h34" className="art-guide" />
+            <text x="60" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
               你
             </text>
           </g>
           <g className="art-flip art-flip-back">
-            <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
-            <text x="56" y="31" textAnchor="middle" className="art-glyph art-glyph-pinyin">
+            <rect x="38" y="12" width="44" height="48" rx="5" className="art-card" />
+            <text x="60" y="35" textAnchor="middle" className="art-glyph art-glyph-pinyin">
               nǐ
             </text>
-            <text x="56" y="48" textAnchor="middle" className="art-word">
+            <text x="60" y="50" textAnchor="middle" className="art-word">
               <T>you</T>
             </text>
+            <g className="art-seal">
+              <circle cx="75" cy="19" r="5" />
+              <path d="M72.4 19l1.9 1.9 3.4-3.8" />
+            </g>
           </g>
+          {[
+            "M19 20l1.2 2.8L23 24l-2.8 1.2L19 28l-1.2-2.8L15 24l2.8-1.2z",
+            "M101 11.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M100 45l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
       {mode === "fill" ? (
         <>
-          <rect x="14" y="38" width="26" height="26" rx="4" className="art-card" />
-          <text x="27" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-            你
-          </text>
-          <rect x="47" y="38" width="26" height="26" rx="4" className="art-gap" />
-          <rect x="80" y="38" width="26" height="26" rx="4" className="art-card" />
-          <text x="93" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-            好
-          </text>
+          <rect x="45" y="37" width="30" height="30" rx="7" className="art-ring" />
+          <path d="M12 68h96" className="art-rule" />
+          <g className="art-hop" style={{ "--hop": 0 } as React.CSSProperties}>
+            <rect x="18" y="40" width="24" height="24" rx="4" className="art-card" />
+            <text x="30" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+              你
+            </text>
+          </g>
+          <rect x="49" y="41" width="22" height="22" rx="4" className="art-gap" />
+          <g className="art-hop" style={{ "--hop": 1 } as React.CSSProperties}>
+            <rect x="78" y="40" width="24" height="24" rx="4" className="art-card" />
+            <text x="90" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+              好
+            </text>
+          </g>
+          <g className="art-ghost art-dim">
+            <rect x="78" y="8" width="20" height="20" rx="4" />
+            <text x="88" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+              呢
+            </text>
+          </g>
           <g className="art-drop">
-            <rect x="47" y="4" width="26" height="26" rx="4" className="art-tile" />
-            <text x="60" y="24" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+            <rect x="50" y="8" width="20" height="20" rx="4" className="art-tile" />
+            <text x="60" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
               很
             </text>
+          </g>
+          <g className="art-ghost art-reject">
+            <rect x="22" y="8" width="20" height="20" rx="4" />
+            <text x="32" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+              吗
+            </text>
+          </g>
+          <g className="art-badge">
+            <circle cx="72" cy="40" r="5.5" />
+            <path d="M69.4 40l1.9 1.9 3.4-3.8" />
           </g>
         </>
       ) : null}

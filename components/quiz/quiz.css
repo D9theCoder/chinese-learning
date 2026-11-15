@@ -192,6 +192,20 @@
 .quiz-mode-art .art-glyph { fill: var(--foreground); font-size: 26px; font-family: var(--font-ui); font-weight: 450; }
 .quiz-mode-art .art-glyph-small { font-size: 17px; }
 .quiz-mode-art .art-glyph-tiny { font-size: 12px; }
+.quiz-mode-art .art-glyph-pick { font-size: 14px; }
+.quiz-mode-art .art-guide { fill: none; stroke: var(--foreground); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.16; }
+.quiz-mode-art .art-fan { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--fan)); }
+.quiz-mode-art :is(.art-seal, .art-badge) { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.quiz-mode-art .art-seal circle { fill: var(--quiz-gold); }
+.quiz-mode-art .art-seal path { fill: none; stroke: var(--quiz-night); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.quiz-mode-art .art-badge circle { fill: var(--accent); }
+.quiz-mode-art .art-badge path { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.quiz-mode-art .art-spark { fill: var(--quiz-gold); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art :is(.art-drop, .art-ghost) { transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art .art-ghost rect { fill: rgb(255 255 255 / 0.14); }
+.quiz-mode-art .art-ghost .art-glyph { fill: var(--quiz-on-night-muted); }
+.quiz-mode-art .art-ring { fill: none; stroke: var(--quiz-gold); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.quiz-mode-art .art-rule { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; }
 .quiz-mode-art .art-word { fill: var(--foreground); font-size: 8.5px; font-family: var(--font-ui); font-weight: 600; }
 .quiz-mode-art .art-node { fill: var(--quiz-on-night-muted); }
 .quiz-mode-art .art-link { fill: none; stroke: var(--quiz-gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
@@ -206,7 +220,6 @@
 .quiz-mode-art .art-flip { transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-flip-back { transform: scaleX(0); }
 .quiz-mode-art .art-glyph-pinyin { font-size: 19px; fill: var(--primary); }
-.quiz-mode-art .art-drop { transform: translateY(0); }
 .quiz-mode-art .art-option rect { fill: rgb(255 255 255 / 0.14); transition: fill var(--motion-reveal) var(--motion-ease-out); }
 .quiz-mode-art .art-option circle { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; }
 .quiz-mode-art .art-option line { stroke: var(--quiz-on-night-muted); stroke-width: 3; stroke-linecap: round; }
@@ -216,9 +229,17 @@
 .quiz-mode-art .art-wave { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
 .quiz-mode-art .art-heard { transform-box: fill-box; transform-origin: center; }
 
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-front { animation: art-flip-front 2.4s var(--motion-ease-out) infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-back { animation: art-flip-back 2.4s var(--motion-ease-out) infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-drop { animation: art-drop 2.2s var(--quiz-ease-spring) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-front { animation: art-flip-front 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-flip-back { animation: art-flip-back 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-fan { animation: art-fan 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-seal { animation: art-seal 3.2s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-spark { animation: art-spark 3.2s var(--motion-ease-out) calc(var(--spark) * 0.12s) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-drop { animation: art-drop 3.6s var(--quiz-ease-spring) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-reject { animation: art-reject 3.6s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-dim { animation: art-dim 3.6s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-ring { animation: art-ring 3.6s var(--motion-ease-out) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-hop { animation: art-hop 3.6s var(--motion-ease-out) calc(var(--hop) * 0.1s) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-badge { animation: art-badge 3.6s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-option[data-correct="true"] rect { animation: art-pick 2.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-check { animation: art-check 2.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-wave { animation: art-wave 1.6s var(--motion-ease-out) calc(var(--wave) * 0.18s) infinite; }
@@ -248,19 +269,62 @@
   100% { transform: translate(0, 0) rotate(var(--rot)); }
 }
 @keyframes art-flip-front {
-  0%, 25% { transform: scaleX(1); }
-  40%, 85% { transform: scaleX(0); }
-  100% { transform: scaleX(1); }
+  0%, 20% { transform: translateY(0) scaleX(1); }
+  30%, 78% { transform: translateY(-3px) scaleX(0); }
+  88%, 100% { transform: translateY(0) scaleX(1); }
 }
 @keyframes art-flip-back {
-  0%, 35% { transform: scaleX(0); }
-  50%, 80% { transform: scaleX(1); }
-  92%, 100% { transform: scaleX(0); }
+  0%, 30% { transform: translateY(-3px) scaleX(0); }
+  40%, 68% { transform: translateY(0) scaleX(1); }
+  78%, 100% { transform: translateY(-3px) scaleX(0); }
+}
+@keyframes art-fan {
+  0%, 18%, 100% { transform: rotate(var(--fan)); }
+  40%, 78% { transform: rotate(calc(var(--fan) * 1.6)); }
+}
+@keyframes art-seal {
+  0%, 44% { transform: scale(0) rotate(-20deg); }
+  52% { transform: scale(1.3) rotate(6deg); }
+  58%, 68% { transform: scale(1) rotate(0deg); }
+  76%, 100% { transform: scale(0) rotate(0deg); }
+}
+@keyframes art-spark {
+  0%, 46%, 76%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  56% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+  66% { opacity: 0.7; transform: scale(0.9) rotate(35deg); }
 }
 @keyframes art-drop {
-  0%, 15% { transform: translateY(0); }
-  45%, 85% { transform: translateY(34px); }
-  100% { transform: translateY(0); }
+  0%, 46% { transform: translateY(0) scale(1); }
+  58%, 88% { transform: translateY(34px) scale(1.2); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes art-reject {
+  0%, 8% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  20% { transform: translate(24px, 26px) rotate(0deg); opacity: 1; }
+  25% { transform: translate(21px, 26px) rotate(-8deg); opacity: 1; }
+  30% { transform: translate(27px, 26px) rotate(8deg); opacity: 1; }
+  35% { transform: translate(24px, 26px) rotate(0deg); opacity: 1; }
+  46% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  58%, 88% { transform: translate(0, 0) rotate(0deg); opacity: 0.35; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+@keyframes art-dim {
+  0%, 46%, 100% { opacity: 1; }
+  58%, 88% { opacity: 0.35; }
+}
+@keyframes art-ring {
+  0%, 54%, 76%, 100% { opacity: 0; transform: scale(0.85); }
+  60% { opacity: 0.9; transform: scale(1); }
+  72% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes art-hop {
+  0%, 56%, 70%, 100% { transform: translateY(0); }
+  62% { transform: translateY(-3px); }
+}
+@keyframes art-badge {
+  0%, 60%, 92%, 100% { transform: scale(0); }
+  68% { transform: scale(1.25); }
+  74%, 88% { transform: scale(1); }
 }
 @keyframes art-pick {
   0%, 30% { fill: rgb(255 255 255 / 0.14); }
