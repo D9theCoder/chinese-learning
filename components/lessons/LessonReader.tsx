@@ -149,6 +149,12 @@ function LessonReaderContent({
     );
 
   const handleLayoutChange = (nextLayout: ReaderLayout) => {
+    // Full page tracks the section being read without moving the slide; back
+    // in Paged, open the slide of that section rather than a stale one.
+    if (nextLayout === "paged" && slides.find((slide) => slide.id === activeSlideId)?.sectionId !== activeSectionId) {
+      const slide = findSlideForSection(slides, activeSectionId);
+      if (slide) setActiveSlideId(slide.id);
+    }
     setLayoutOverride(nextLayout);
     void savePreference("readerLayout", nextLayout).catch(() =>
       setMessage(t("Preference could not be saved.")),

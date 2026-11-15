@@ -233,6 +233,22 @@ describe("lesson reader canonical book & layout", () => {
   });
 });
 
+describe("lesson reader layout switch", () => {
+  it("returns to Paged on the section last read in Full page", async () => {
+    renderReader();
+    openView();
+    fireEvent.click(screen.getByRole("button", { name: "Full page" }));
+    const third = document.getElementById("dc2-ec1-l01-s03")!;
+    // Marking a section studied in Full page makes it the section being read.
+    fireEvent.click(within(third).getByRole("button", { name: "Mark studied" }));
+    await waitFor(() => expect(within(third).getByRole("button", { name: /Studied/ })).toBeTruthy());
+    if (!screen.queryByRole("button", { name: "Paged" })) openView();
+    fireEvent.click(screen.getByRole("button", { name: "Paged" }));
+    await waitFor(() => expect(document.getElementById("dc2-ec1-l01-s03")?.hasAttribute("hidden")).toBe(false));
+    expect(document.getElementById("dc2-ec1-l01-s01")?.hasAttribute("hidden")).toBe(true);
+  });
+});
+
 describe("lesson reader progress & resume", () => {
   it("distinguishes loading progress from a lesson without a saved record", async () => {
     renderReader();
