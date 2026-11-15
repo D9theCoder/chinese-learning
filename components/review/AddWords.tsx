@@ -1,5 +1,6 @@
 "use client";
 import { expressUrl } from "@/lib/express/routes";
+import { chapterWords, json, type Overview, type Word } from "@/lib/review/words.client";
 import { useEffect, useMemo, useState } from "react";
 import { Plus, Undo2 } from "lucide-react";
 import type { ReviewCard } from "@/lib/storage/db.client";
@@ -11,48 +12,6 @@ import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 import { lessonIdFor, lessonNumberOf } from "@/lib/corpus/ids";
-
-type Chapter = { bookId: string; lessonId: string; lessonNumber: number; wordCount: number; title?: { zh?: string; en?: string } };
-type Word = { id: string; hanzi: string; pinyin?: string; meaning?: string };
-type Overview = { corpus_revision: string; data: { books: { id: string; chapters: Chapter[] }[] } };
-type WordsPage = {
-  corpus_revision: string;
-  data: {
-    entries: { record: { id: string; hanzi?: string; pinyin?: string | null; group?: string }; english?: { text?: string } | null }[];
-    next_cursor: string | null;
-  };
-};
-
-async function json<T>(url: string) {
-  const response = await fetch(url, { headers: { accept: "application/json" } });
-  if (!response.ok) throw new Error(String(response.status));
-  return (await response.json()) as T;
-}
-
-/** Every drillable word of one chapter, in source order. Proper names stay out. */
-async function chapterWords(chapter: Chapter) {
-  const words: Word[] = [];
-  let revision = "";
-  let after: string | null = null;
-  do {
-    const params = new URLSearchParams({ book: chapter.bookId, lesson: String(chapter.lessonNumber), limit: "100" });
-    if (after) params.set("after", after);
-    const page: WordsPage = await json<WordsPage>(expressUrl({ kind: "words" }, params));
-    revision = page.corpus_revision;
-    for (const entry of page.data.entries) {
-      const record = entry.record;
-      if (!record.hanzi || record.group === "proper_name") continue;
-      words.push({
-        id: record.id,
-        hanzi: record.hanzi,
-        pinyin: record.pinyin ?? undefined,
-        meaning: entry.english?.text ?? undefined,
-      });
-    }
-    after = page.data.next_cursor;
-  } while (after);
-  return { words, revision };
-}
 
 /** Explicit, undoable enrollment of a whole chapter's vocabulary. */
 export function AddWords({

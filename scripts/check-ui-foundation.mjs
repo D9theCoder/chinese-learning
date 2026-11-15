@@ -18,6 +18,10 @@
  * - Arbitrary Tailwind font sizes such as text-[13px] or text-[length:1rem] in
  *   literal className strings. Standard type-scale and icon-size utilities are
  *   allowed (text-sm, size-4, h-4, w-4).
+ * - Invalid negative margin typos such as m--1 or mt--2.
+ * - Tailwind child/descendant selector variants such as [&_p]: or [&_[data-slot=input]]:.
+ * - Literal pixel radii in Tailwind utilities (rounded-[14px]) or inline style
+ *   border*Radius properties.
  *
  * Deliberately allowed:
  * - Semantic <a>, <details>/<summary>, <fieldset>, tables, <audio>, <canvas>.
@@ -68,12 +72,28 @@ const FONT_PROPERTIES = new Map([
   ["fontSize", "Inline style fontSize bypasses DESIGN.md typography roles; use the headline/title/body/label/Chinese/pinyin role (existing class or primitive) instead."],
 ]);
 
+const RADIUS_PROPERTIES = new Set([
+  "borderRadius",
+  "borderTopLeftRadius",
+  "borderTopRightRadius",
+  "borderBottomLeftRadius",
+  "borderBottomRightRadius",
+  "borderStartStartRadius",
+  "borderStartEndRadius",
+  "borderEndStartRadius",
+  "borderEndEndRadius",
+]);
+
 const CSS_LENGTH = /^-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|pt|pc|in|cm|mm|q|ch|ex|vw|vh|vmin|vmax|%)$/i;
 const ARBITRARY_FONT_SIZE = /(?:^|:)!?text-\[([^\]]*)\](?:\/.*)?$/;
 const BANNED_FONT_FAMILY = /(?:^|:)!?font-(?:serif|mono)$/;
 const ARBITRARY_FONT_VALUE = /(?:^|:)!?font-\[([^\]]*)\]$/;
 const ARBITRARY_FONT_WEIGHT = /^(?:weight:)?\d+(?:\.\d+)?$/;
 const V4_FONT_FAMILY = /(?:^|:)!?font-\([^)]*family-name/;
+const BANNED_NEGATIVE_MARGIN = /(?:^|:)!?m(?:[xytrblse])?--\d+(?:\.\d+)?$/;
+const CHILD_SELECTOR_VARIANT = /(?:^|:)\[&(?:_|>|\*)/;
+const ARBITRARY_RADIUS = /(?:^|:)!?rounded(?:-(?:tl|tr|bl|br|t|r|b|l|ss|se|es|ee))?-\[([^\]]+)\]$/;
+const PIXEL_LITERAL = /(?:^|[\s_/])(?:\d+(?:\.\d+)?|\.\d+)px(?:$|[\s_/])/i;
 
 const HELP = `UI foundation check (static, narrow)
 
@@ -92,6 +112,9 @@ Banned in feature code:
   - Tailwind family drift: font-serif, font-mono, font-[Arial],
     font-[family-name:...], font-(family-name:...)
   - literal Tailwind font sizes such as text-[13px]
+  - invalid negative margin utilities such as m--1 or mt--2
+  - child selector variants in feature code such as [&_p]: or [&_[data-slot=input]]:
+  - literal pixel radii such as rounded-[14px] or style={{ borderRadius: "14px" }}
 
 Allowed:
   - semantic links, details/summary, fieldset, source tables, audio, canvas
@@ -101,6 +124,7 @@ Allowed:
   - documented typography classes (.zh, .pinyin, .small, .muted)
   - font-sans, weight utilities (font-bold, font-[650])
   - standard Tailwind type scale and icon sizing (text-sm, size-*, h-*, w-*)
+  - role-based radii: rounded-(--radius), rounded-(--radius-control), rounded-(--radius-cell)
 
 Not enforced statically (visual/manual audit):
   - namespace/dynamic import uses, createElement, JSX spreads
@@ -228,15 +252,26 @@ function bannedFontFamily(token) {
   return null;
 }
 
+function literalPixelRadius(token) {
+  const match = ARBITRARY_RADIUS.exec(token);
+  if (!match) return false;
+  return PIXEL_LITERAL.test(match[1]);
+}
+
 function isIconTag(tagName) {
   return ts.isIdentifier(tagName) && (tagName.text === "svg" || tagName.text.endsWith("Icon"));
 }
 
 function scanSourceFile(sourceFile, filePath, checker, report) {
   const aliases = new Set();
+  const seen = new Set();
 
   function add(node, code, message) {
-    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    const start = node.getStart(sourceFile);
+    const key = `${start}:${code}:${message}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(start);
     report({ file: filePath, line: line + 1, column: character + 1, code, message });
   }
 
@@ -270,23 +305,95 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
         if (message && !(iconTag && name === "fontSize")) {
           add(property.name, "inline-font", message);
         }
+        if (name && RADIUS_PROPERTIES.has(name) && ts.isPropertyAssignment(property)) {
+          const val = unwrap(property.initializer);
+          const isNumericNonZero = ts.isNumericLiteral(val) && Number(val.text) !== 0;
+          const isPxString =
+            (ts.isStringLiteral(val) || ts.isNoSubstitutionTemplateLiteral(val)) && PIXEL_LITERAL.test(val.text);
+          if (isNumericNonZero || isPxString) {
+            add(
+              property.name,
+              "inline-radius",
+              `Inline style ${name} uses a literal pixel radius; use DESIGN.md radius roles (--radius, --radius-control, --radius-cell) via CSS/Tailwind instead.`,
+            );
+          }
+        }
       }
     }
   }
 
-  function inspectClassName(expression, iconTag) {
-    const node = expression ? unwrap(expression) : null;
-    if (!node || (!ts.isStringLiteral(node) && !ts.isNoSubstitutionTemplateLiteral(node))) return;
-    for (const token of node.text.split(/\s+/)) {
+  function checkClassTokens(node, text, iconTag) {
+    for (const token of text.split(/\s+/)) {
       if (!token) continue;
       if (bannedFontFamily(token)) {
         add(node, "tailwind-font-family",
           `Tailwind font-family utility "${token}" bypasses the canonical DESIGN.md stack; use font-sans and weight utilities (font-bold, font-[650]) instead.`);
-        continue;
+      } else if (!iconTag && arbitraryFontSize(token)) {
+        add(node, "tailwind-font-size",
+          `Arbitrary Tailwind font-size "${token}" bypasses DESIGN.md typography roles; use an existing role (such as .zh, .pinyin, .small, or a heading/body class) or size-*/h-*/w-* for icons.`);
       }
-      if (iconTag || !arbitraryFontSize(token)) continue;
-      add(node, "tailwind-font-size",
-        `Arbitrary Tailwind font-size "${token}" bypasses DESIGN.md typography roles; use an existing role (such as .zh, .pinyin, .small, or a heading/body class) or size-*/h-*/w-* for icons.`);
+      if (BANNED_NEGATIVE_MARGIN.test(token)) {
+        add(node, "negative-margin-syntax",
+          `Negative margin utility "${token}" uses invalid double-hyphen syntax; use "-m-*" instead.`);
+      }
+      if (CHILD_SELECTOR_VARIANT.test(token)) {
+        add(node, "child-selector-variant",
+          `Child selector "${token}" is banned in feature code; pass className directly to the child element or use an owned primitive in components/ui.`);
+      }
+      if (literalPixelRadius(token)) {
+        add(node, "literal-pixel-radius",
+          `Literal pixel radius "${token}" bypasses DESIGN.md radius roles; use rounded-(--radius), rounded-(--radius-control), rounded-(--radius-cell), or a named Tailwind radius token.`);
+      }
+    }
+  }
+
+  function inspectClassName(expression, iconTag, visited = new Set()) {
+    if (!expression) return;
+    const node = unwrap(expression);
+    if (visited.has(node)) return;
+    visited.add(node);
+
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      checkClassTokens(node, node.text, iconTag);
+      return;
+    }
+    if (ts.isTemplateExpression(node)) {
+      checkClassTokens(node, node.head.text, iconTag);
+      for (const span of node.templateSpans) {
+        checkClassTokens(node, span.literal.text, iconTag);
+      }
+      return;
+    }
+    if (ts.isConditionalExpression(node)) {
+      inspectClassName(node.whenTrue, iconTag, visited);
+      inspectClassName(node.whenFalse, iconTag, visited);
+      return;
+    }
+    if (ts.isBinaryExpression(node)) {
+      inspectClassName(node.left, iconTag, visited);
+      inspectClassName(node.right, iconTag, visited);
+      return;
+    }
+    if (ts.isArrayLiteralExpression(node)) {
+      for (const element of node.elements) inspectClassName(element, iconTag, visited);
+      return;
+    }
+    if (ts.isCallExpression(node)) {
+      const callee = unwrap(node.expression);
+      if (ts.isIdentifier(callee) && (callee.text === "cn" || callee.text === "clsx" || callee.text === "twMerge")) {
+        for (const arg of node.arguments) inspectClassName(arg, iconTag, visited);
+      }
+      return;
+    }
+    if (ts.isIdentifier(node)) {
+      try {
+        const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
+        if (declaration && ts.isVariableDeclaration(declaration) && declaration.initializer) {
+          inspectClassName(declaration.initializer, iconTag, visited);
+        }
+      } catch {
+        // Ignore resolution errors in isolated checks.
+      }
     }
   }
 
@@ -301,7 +408,11 @@ function scanSourceFile(sourceFile, filePath, checker, report) {
   }
 
   function visit(node) {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      if (/[Cc]lass(?:es)?$/.test(node.name.text)) {
+        inspectClassName(node.initializer, false);
+      }
+    } else if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       inspectTag(node.tagName);
       const iconTag = isIconTag(node.tagName);
       for (const attribute of node.attributes.properties) {
@@ -399,7 +510,7 @@ async function main() {
   const sorted = sortViolations(violations);
 
   if (!sorted.length) {
-    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, or arbitrary Tailwind font sizes.\n`);
+    process.stdout.write(`UI foundation check passed: ${relativeFiles.length} feature files scanned; no banned controls, native-select uses, font overrides, arbitrary font sizes, m--N margins, child selectors, or literal pixel radii.\n`);
     return;
   }
 

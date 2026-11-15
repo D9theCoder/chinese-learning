@@ -5,17 +5,22 @@ test("late fragment resolution highlights exact words and sentences and reveals 
   const errors: string[] = [];
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   for (const id of ["dc2-ec1-l01-v001", "dc2-ec1-l01-t001"]) {
-    await page.goto(`/lessons/1?view=source#source-${id}`);
-    await expectRevealed(page);
-    const target = page.locator(`[id="source-${id}"]`);
-    await expect(target).toHaveAttribute("data-source-target", "");
-    await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
-    await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeLessThan(250);
-    await expect(target.locator(".zh").first()).toHaveCSS("background-color", "rgb(185, 230, 213)");
+    for (const url of [`/lessons/1?view=source#source-${id}`, `/lessons/1#source-${id}`]) {
+      await page.goto(url);
+      await expectRevealed(page);
+      const target = page.locator(`[id="source-${id}"]`);
+      await expect(target).toHaveAttribute("data-source-target", "");
+      await expect(target).toBeVisible();
+      await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+      await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeLessThan(250);
+      await expect(target.locator(".zh").first()).toHaveCSS("background-color", "rgb(207, 233, 218)");
+    }
   }
   await page.goto("/lessons/7#dc2-ec1-l07-s10");
   await expectRevealed(page);
-  await expect(page.locator("details.optional-practice").filter({ has: page.locator("#dc2-ec1-l07-s10") })).toHaveAttribute("open", "");
+  await expect(page.locator("#dc2-ec1-l07-s10")).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   await expect(page.locator("#dc2-ec1-l07-s10")).toBeInViewport();
   expect(errors.filter((error) => /hydrat|didn't match/i.test(error))).toEqual([]);
 });

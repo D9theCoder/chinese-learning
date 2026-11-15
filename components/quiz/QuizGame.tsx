@@ -1,14 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { DevicePronunciationProvider, usePronunciation } from "@/components/pronunciation/Pronunciation";
+import { SpeakingStep, type SpeakingStepDeps } from "@/components/speech/SpeakingStep";
+import { buildPinyinLexicon } from "@/lib/corpus/pinyin";
 import {
   createGame,
   isTimed,
   currentQuestion,
   multiplier,
+  questionWords,
   quizReducer,
   rewardEvery,
   splitChoices,
@@ -36,6 +39,7 @@ type Props = {
   href: string;
   chapters: number[] | "all";
   all: boolean;
+  speakingDeps?: SpeakingStepDeps;
 };
 
 export function QuizGame(props: Props) {
@@ -46,11 +50,15 @@ export function QuizGame(props: Props) {
   );
 }
 
-function QuizRun({ config, deck, href, chapters, all }: Props) {
+function QuizRun({ config, deck, href, chapters, all, speakingDeps }: Props) {
   const t = useT();
   const chapterText = chapterLabel(config.chapters, all, t);
   const speech = usePronunciation();
   const reduced = usePrefersReducedMotion();
+  const speakLexicon = useMemo(
+    () => buildPinyinLexicon([...deck.questions, ...deck.reserve].flatMap(questionWords)),
+    [deck],
+  );
   const [state, dispatch] = useReducer(
     (current: QuizGameState, action: Parameters<typeof quizReducer>[1]) => quizReducer(current, action, deck),
     undefined,
@@ -145,6 +153,9 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
       } else if (question.kind === "choice" && question.audio && !onControl && event.key === " ") {
         event.preventDefault();
         playWord();
+      } else if (question.kind === "speak" && !onControl && event.key === " ") {
+        event.preventDefault();
+        speech?.speak(`quiz-speak:${question.id}`, question.word.hanzi);
       } else if (state.phase === "feedback" && !onControl && event.key === "Enter") {
         event.preventDefault();
         next();
@@ -252,6 +263,25 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
           state={state}
           onCheck={(correct) => answer(null, correct)}
         />
+      ) : question.kind === "speak" ? (
+        <SpeakingStep
+          key={`speak:${questionKey}`}
+          targetHanzi={question.word.hanzi}
+          targetPinyin={question.word.pinyin}
+          meaning={question.word.meaning}
+          lexicon={speakLexicon}
+          showPrompt={false}
+          showSelfRating={false}
+          locked={state.phase === "feedback"}
+          className="quiz-paper"
+          deps={speakingDeps}
+          onResult={(outcome) => answer(null, outcome.passed)}
+          onSkip={() => {
+            speech?.stop();
+            dispatch({ type: "skip-speaking" });
+            setAnnouncement(t("Speaking skipped. No lantern lost."));
+          }}
+        />
       ) : (
         <ChoiceGrid
           question={question}
@@ -289,12 +319,13 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
 
 function keysHint(mode: QuizConfig["mode"]) {
   if (mode === "listen" || mode === "tone") return "Keys: 1–4 answer · Space plays the word · Enter continues";
+  if (mode === "speak") return "Tap Record to speak · Space plays the word · Enter continues";
   if (mode === "match" || mode === "scramble") return "Tab to a tile and press Enter or Space · Enter continues";
   return "Keys: 1–4 answer · Space turns a card · Enter continues";
 }
 
 function solutionText(t: ReturnType<typeof useT>, question: QuizQuestion) {
-  if (question.kind === "flash")
+  if (question.kind === "flash" || question.kind === "speak")
     return `${question.word.hanzi}: ${question.word.pinyin}, ${question.word.meaning}.`;
   if (question.kind === "fill") return t("The answer is {answer}.", { answer: question.options[question.answer] });
   if (question.kind === "match")

@@ -4,9 +4,9 @@ Visitor mode: Operate. Personal phone study; English controls and canonical Chin
 
 ## Direction contract
 
-THESIS: Reading and practicing remain one connected task. A source-backed current lesson leads; a gamified metric grid does not organize the app.
+THESIS: The copybook supplies the look and the interaction is a game: one small step at a time in Express Learn, with the lesson reader as the canonical book. A source-backed current lesson leads; a metric grid does not organize the app.
 
-OWN-WORLD: Deep teal shell, cool white reading surfaces, mint selection, bilingual sans typography, 14px primary panels, precise Hanzi/pinyin alignment. Standard buttons and bottom navigation carry every task.
+OWN-WORLD: The copybook. Indigo ink shell, cool paper surfaces ruled in printed grid green, grid-green selection, Kai Hanzi in practice cells, a cinnabar seal on finished work, corners by role (0px cells, 8px surfaces, 12px pressable controls), precise Hanzi/pinyin alignment. Standard buttons and bottom navigation carry every task.
 
 STORY: Start or resume an actual lesson, read its source-ordered sections, reveal vocabulary, practice one character, and save work locally. Availability and partial content have explicit text labels.
 
@@ -29,7 +29,7 @@ authoritative implementation contract.
   Consolidate repeated feature-level markup and manually styled action links.
 - Use Lucide React for all interface icons, following the mapping in DESIGN.md.
   Replace the current custom paths and preserve accessible control labels.
-- Keep the deep teal/mint palette, flat white surfaces, generous Hanzi, printed
+- Keep the ink, paper and cinnabar palette, flat surfaces, generous Hanzi, printed
   pinyin, touch targets, focus visibility, and reduced motion behavior.
 - Compose the product-specific reader, vocabulary rows, writing canvas, and phone
   navigation around shared primitives. Preserve canonical source order/content,

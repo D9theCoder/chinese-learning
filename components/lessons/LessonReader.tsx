@@ -1,19 +1,26 @@
 "use client";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
-import { readingClasses, savePreference, useReadingPreferences } from "@/lib/storage/preferences";
+import {
+  readingClasses,
+  savePreference,
+  useReadingPreferences,
+  type ReaderLayout,
+} from "@/lib/storage/preferences";
 import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LessonMinimap } from "./LessonMinimap";
+import { Icon } from "@/components/layout/Icon";
+import { Progress } from "@/components/ui/progress";
 import {
   DevicePronunciationProvider,
   PronunciationNotice,
 } from "@/components/pronunciation/Pronunciation";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
-
-import { buildLearningPlan, type LearningSection } from "@/lib/lessons/curation";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
@@ -21,127 +28,214 @@ import { T } from "@/components/ui/T";
 import { LessonSection } from "./LessonSection";
 import { LessonReaderHeader } from "./LessonReaderHeader";
 import { LessonBody } from "./LessonBody";
+import {
+  buildLessonSlides,
+  findSlideForSection,
+  type LessonSlide,
+} from "./lesson-slides";
 import { useLessonProgress } from "./use-lesson-progress";
-import { useResumeProgress, useResumeScroll, useResumeStudyPlace } from "./use-lesson-resume";
-import { useFragmentNavigation, useReaderSmoothScroll } from "./use-fragment-navigation";
+import {
+  useResumeProgress,
+  useResumeScroll,
+  useResumeStudyPlace,
+} from "./use-lesson-resume";
+import {
+  useFragmentNavigation,
+  useReaderSmoothScroll,
+} from "./use-fragment-navigation";
 import { useActiveSection } from "./use-active-section";
 import { useStickyToolbarHeight } from "./use-sticky-toolbar";
 
-const learningAvailabilityClass = "text-(length:--type-label) text-muted-foreground leading-[1.5]";
-
 const readerLayoutClass =
-  "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_244px] min-[1100px]:gap-7 min-[1100px]:items-start";
+  "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
-function containsTranslation(value: unknown, translations: LearningTranslations): boolean {
+const readerPagerClass =
+  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) border border-rule bg-card p-4 max-[1099px]:pr-18";
+
+function containsTranslation(
+  value: unknown,
+  translations: LearningTranslations,
+): boolean {
   if (typeof value === "string") return Boolean(translations[value]);
-  if (Array.isArray(value)) return value.some((item) => containsTranslation(item, translations));
+  if (Array.isArray(value))
+    return value.some((item) => containsTranslation(item, translations));
   if (value !== null && typeof value === "object")
-    return Object.values(value).some((item) => containsTranslation(item, translations));
+    return Object.values(value).some((item) =>
+      containsTranslation(item, translations),
+    );
   return false;
 }
+
 const PINYIN_FIELD = /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u;
 const MEANING_FIELD = /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u;
+
 function LessonReaderContent({
   lesson,
   revision,
   translations,
-  initialMode = "learning",
 }: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
-  initialMode?: "learning" | "source";
 }) {
   const t = useT();
   const tStable = useStableT();
   const [message, setMessage] = useState("");
-  const [mode, setMode] = useState<"learning" | "source">(initialMode);
-  const [optionalOpen, setOptionalOpen] = useState(false);
-  const optionalDetails = useRef<HTMLDetailsElement>(null);
+  const [layoutOverride, setLayoutOverride] = useState<ReaderLayout | null>(null);
   const routeQuery = useSearchParams().toString();
   const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
-  const [resumeNotice, setResumeNotice] = useState("");
   const preferences = useReadingPreferences();
-  const { progress, progressLoading: progressRecordLoading, writeProgress } = useLessonProgress(lesson);
-  const plan = useMemo(() => buildLearningPlan(lesson), [lesson]);
-  const sectionIds = useMemo(() => lesson.sections.map((section) => section.id), [lesson.sections]);
+  const layout: ReaderLayout = layoutOverride ?? preferences?.readerLayout ?? "paged";
+
+  const {
+    progress,
+    progressLoading: progressRecordLoading,
+    writeProgress,
+  } = useLessonProgress(lesson);
+
+  const slides = useMemo(() => buildLessonSlides(lesson.sections), [lesson.sections]);
+  const sectionIds = useMemo(
+    () => lesson.sections.map((section) => section.id),
+    [lesson.sections],
+  );
   const {
     marks,
     isLoading: marksLoading,
     error: marksError,
     retry: retryStudyMarks,
   } = useStudyMarks(sectionIds);
-  const [active, setActive] = useState(plan.core[0]?.section.id ?? lesson.sections[0]?.id ?? "");
+
+  const [activeSlideId, setActiveSlideId] = useState(slides[0]?.id ?? "");
+  const [activeSectionId, setActiveSectionId] = useState(lesson.sections[0]?.id ?? "");
   const selectedSection = useRef<string | null>(null);
+
+  const selectSlide = useCallback((slideId: string, sectionId: string) => {
+    setActiveSlideId(slideId);
+    setActiveSectionId(sectionId);
+  }, []);
+
+  const selectSection = useCallback(
+    (sectionId: string) => {
+      setActiveSectionId(sectionId);
+      const firstSlide = findSlideForSection(slides, sectionId);
+      if (firstSlide) setActiveSlideId(firstSlide.id);
+    },
+    [slides],
+  );
+
   const navigationReady = useResumeStudyPlace({
     lesson,
-    plan,
     tStable,
-    setActive,
-    setOptionalOpen,
+    onSelectSection: selectSection,
     setMessage,
   });
+
   const reader = useRef<HTMLElement>(null);
   const tools = useRef<HTMLDivElement>(null);
-  // Let the browser own disclosure attributes: fragment navigation can reveal
-  // a closed details element before React hydrates it.
-  useLayoutEffect(() => {
-    const details = optionalDetails.current;
-    if (!details) return;
-    if (optionalOpen) details.open = true;
-    else if (details.open) setOptionalOpen(true);
-  }, [optionalOpen, mode]);
-  useFragmentNavigation({ lessonId: lesson.id, mode, routeQuery, reader });
+
+  useFragmentNavigation({
+    lessonId: lesson.id,
+    layout,
+    slides,
+    activeSlideId,
+    onSelectSlide: selectSlide,
+    routeQuery,
+    reader,
+  });
   useReaderSmoothScroll();
+
   const pinyin = preferences?.pinyin !== false;
   const meanings = preferences?.meanings !== false;
   const saveToggle = (id: "pinyin" | "meanings", value: boolean) =>
-    void savePreference(id, value).catch(() => setMessage(t("Preference could not be saved.")));
-  const visibleSections = useMemo(
-    () =>
-      mode === "source"
-        ? lesson.sections
-        : [
-            ...plan.core.map((item) => item.section),
-            ...(optionalOpen ? plan.optional.map((item) => item.section) : []),
-          ],
-    [lesson.sections, mode, optionalOpen, plan],
+    void savePreference(id, value).catch(() =>
+      setMessage(t("Preference could not be saved.")),
+    );
+
+  const handleLayoutChange = (nextLayout: ReaderLayout) => {
+    setLayoutOverride(nextLayout);
+    void savePreference("readerLayout", nextLayout).catch(() =>
+      setMessage(t("Preference could not be saved.")),
+    );
+  };
+
+  const sectionJson = useMemo(
+    () => lesson.sections.map((section) => JSON.stringify(section.content)),
+    [lesson.sections],
   );
-  const learningSections = useMemo(() => [...plan.core, ...plan.optional], [plan]);
-  const learningSectionById = useMemo(
-    () => new Map(learningSections.map((item) => [item.section.id, item] as const)),
-    [learningSections],
-  );
-  const learningJson = useMemo(
-    () =>
-      learningSections.map(({ section, optionalExercises }) =>
-        JSON.stringify([section.content, optionalExercises ?? []]),
-      ),
-    [learningSections],
-  );
-  const hasPinyin = learningJson.some((json) => PINYIN_FIELD.test(json));
+  const hasPinyin = sectionJson.some((json) => PINYIN_FIELD.test(json));
   const hasAddedTranslations = useMemo(
     () =>
-      learningSections.some(
-        ({ section, referenceEntries, optionalExercises }) =>
+      lesson.sections.some(
+        (section) =>
           containsTranslation(section.content, translations) ||
-          Boolean(section.title?.zh && translations[section.title.zh]) ||
-          containsTranslation(referenceEntries ?? [], translations) ||
-          containsTranslation(optionalExercises ?? [], translations),
+          Boolean(section.title?.zh && translations[section.title.zh]),
       ),
-    [learningSections, translations],
+    [lesson.sections, translations],
   );
-  const hasMeaning = hasAddedTranslations || learningJson.some((json) => MEANING_FIELD.test(json));
-  const stickyTools = mode === "learning" && (hasPinyin || hasMeaning);
+  const hasMeaning =
+    hasAddedTranslations || sectionJson.some((json) => MEANING_FIELD.test(json));
+  const stickyTools = hasPinyin || hasMeaning || lesson.sections.length > 0;
   useStickyToolbarHeight({ reader, tools, stickyTools });
+
+  const currentSlideIndex = Math.max(
+    0,
+    slides.findIndex((slide) => slide.id === activeSlideId),
+  );
+  const currentSlide = slides[currentSlideIndex];
+  const lastSlide = currentSlideIndex >= slides.length - 1;
+
   async function saveSection(id: string, complete = false) {
-    setActive(id);
+    setActiveSectionId(id);
     try {
       await writeProgress(id, complete);
     } catch {
       setMessage(t("Progress could not be saved. Check browser storage and retry."));
     }
   }
+
+  function focusTarget(domId: string) {
+    requestAnimationFrame(() => {
+      const target = document.getElementById(domId);
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+    });
+  }
+
+  function turnToSlide(slide: LessonSlide | undefined) {
+    if (!slide) return;
+    selectedSection.current = slide.sectionId;
+    selectSlide(slide.id, slide.sectionId);
+    void saveSection(slide.sectionId);
+    if (typeof window !== "undefined" && window.location.hash) {
+      const targetHash = `#${slide.sectionId}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${window.location.search}${targetHash}`,
+        );
+      }
+    }
+    focusTarget(slide.id);
+  }
+
+  function turnToSection(sectionId: string) {
+    selectedSection.current = sectionId;
+    selectSection(sectionId);
+    void saveSection(sectionId);
+    if (typeof window !== "undefined") {
+      const targetHash = `#${sectionId}`;
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(
+          null,
+          "",
+          `${window.location.pathname}${window.location.search}${targetHash}`,
+        );
+      }
+    }
+    focusTarget(sectionId);
+  }
+
   async function toggleFlag(id: string) {
     setPendingFlagId(id);
     try {
@@ -152,71 +246,108 @@ function LessonReaderContent({
       setPendingFlagId(null);
     }
   }
+
   const resumeTarget = useResumeProgress({
     lesson,
-    plan,
     tStable,
     selectedSectionRef: selectedSection,
-    setActive,
-    setMode,
-    setOptionalOpen,
-    setResumeNotice,
+    onSelectSection: selectSection,
     setMessage,
   });
-  const selectedId = visibleSections.some((section) => section.id === active)
-    ? active
-    : (visibleSections[0]?.id ?? "");
+
+  const selectedSectionId =
+    layout === "paged"
+      ? (currentSlide?.sectionId ?? lesson.sections[0]?.id ?? "")
+      : lesson.sections.some((section) => section.id === activeSectionId)
+        ? activeSectionId
+        : (lesson.sections[0]?.id ?? "");
+
   const destinationError = useStudyDestination(
     navigationReady
       ? {
           id: "lesson",
-          href: `/lessons/${lesson.lesson_number}?view=${mode}`,
+          href: `/lessons/${lesson.lesson_number}${layout === "full" ? "?view=source" : ""}`,
           label: `Lesson ${lesson.lesson_number}`,
-          itemId: selectedId || undefined,
+          itemId: selectedSectionId || undefined,
         }
       : null,
   );
+
   useActiveSection({
-    visibleSections,
+    layout,
+    sections: lesson.sections,
     writeProgress,
     tStable,
     selectedSectionRef: selectedSection,
-    setActive,
+    setActiveSectionId,
     setMessage,
   });
-  useResumeScroll({ resumeTarget, visibleSections });
+
+  useResumeScroll({
+    resumeTarget,
+    sections: lesson.sections,
+    activeSlideId,
+    ready: preferences !== undefined,
+  });
+
   const completedIds = progress?.completedSectionIds ?? [];
   const absentProgress = completedIds.filter(
     (id) => !lesson.sections.some((section) => section.id === id),
   ).length;
   const sectionIsStudied = (id: string) => completedIds.includes(id);
-  const completedCore = plan.core.filter((item) => sectionIsStudied(item.section.id)).length;
+  const studiedCount = lesson.sections.filter((section) =>
+    sectionIsStudied(section.id),
+  ).length;
+
   const translatedTitle = (section: Section) =>
-    mode === "learning" && meanings && !section.title?.en && section.title?.zh
+    meanings && !section.title?.en && section.title?.zh
       ? translations[section.title.zh]
       : undefined;
+
   const sectionTitle = (section: Section) => {
     const translated = translatedTitle(section);
     if (section.title?.en) return { text: section.title.en, lang: "en" };
     if (translated) return { text: translated, lang: "en" };
-    if (section.title?.zh) {
-      return { text: section.title.zh, lang: "zh-Hans" };
-    }
+    if (section.title?.zh) return { text: section.title.zh, lang: "zh-Hans" };
     return { text: section.type.replaceAll("_", " "), lang: "en" };
   };
+
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
   const progressLoading = progressRecordLoading || marksLoading;
-  const renderSection = (section: Section, learningEntry?: LearningSection, core = false) => (
+
+  const renderSlide = (slide: LessonSlide, hidden: boolean) => (
     <LessonSection
-      key={`${mode}:${section.id}`}
+      key={`paged:${slide.id}`}
+      slideId={slide.id}
+      partIndex={slide.partIndex}
+      partCount={slide.partCount}
+      sectionAudio={slide.sectionAudio}
+      section={slide.section}
+      lessonNumber={lesson.lesson_number}
+      layout="paged"
+      revision={revision}
+      translations={meanings ? translations : undefined}
+      translatedTitle={translatedTitle(slide.section)}
+      hidden={hidden}
+      studied={sectionIsStudied(slide.sectionId)}
+      flagged={sectionIsFlagged(slide.sectionId)}
+      marksLoading={marksLoading}
+      marksError={Boolean(marksError)}
+      pendingFlagId={pendingFlagId}
+      onSaveSection={(id, complete) => void saveSection(id, complete)}
+      onToggleFlag={(id) => void toggleFlag(id)}
+    />
+  );
+
+  const renderFullSection = (section: Section) => (
+    <LessonSection
+      key={`full:${section.id}`}
       section={section}
       lessonNumber={lesson.lesson_number}
-      mode={mode}
+      layout="full"
       revision={revision}
-      translations={translations}
+      translations={meanings ? translations : undefined}
       translatedTitle={translatedTitle(section)}
-      learningEntry={learningEntry}
-      core={core}
       studied={sectionIsStudied(section.id)}
       flagged={sectionIsFlagged(section.id)}
       marksLoading={marksLoading}
@@ -226,26 +357,20 @@ function LessonReaderContent({
       onToggleFlag={(id) => void toggleFlag(id)}
     />
   );
+
   return (
-    <DevicePronunciationProvider scope={`${lesson.id}:${mode}`}>
+    <DevicePronunciationProvider scope={`${lesson.id}:${layout}`}>
       <div className={cn(readerLayoutClass, "reader-layout")}>
         <article
           ref={reader}
-          className={cn(
-            "max-w-225 reader",
-            // The original source is always shown in full; only text size applies there.
-            readingClasses(mode === "learning" ? preferences : preferences && { ...preferences, pinyin: true, meanings: true }),
-          )}
+          className={cn("max-w-225 reader", readingClasses(preferences))}
         >
           <LessonReaderHeader
             lesson={lesson}
             toolsRef={tools}
             stickyTools={stickyTools}
-            mode={mode}
-            onModeChange={(view) => {
-              setMode(view);
-              setResumeNotice("");
-            }}
+            layout={layout}
+            onLayoutChange={handleLayoutChange}
             hasPinyin={hasPinyin}
             hasMeaning={hasMeaning}
             pinyin={pinyin}
@@ -253,9 +378,11 @@ function LessonReaderContent({
             onTogglePreference={saveToggle}
           />
           <PronunciationNotice />
-          {mode === "learning" && plan.core.length ? (
-            <p className="small muted" aria-live="polite">
-              <T params={{ done: completedCore, total: plan.core.length }}>{"{done} of {total} core sections studied"}</T>
+          {lesson.sections.length ? (
+            <p className="small muted mb-2" aria-live="polite">
+              <T params={{ done: studiedCount, total: lesson.sections.length }}>
+                {"{done} of {total} sections studied"}
+              </T>
             </p>
           ) : null}
           {message ? <Alert variant="error">{message}</Alert> : null}
@@ -268,30 +395,60 @@ function LessonReaderContent({
               </Button>
             </Alert>
           ) : null}
-          {resumeNotice ? (
-            <Alert variant="info" className={learningAvailabilityClass}>
-              {t(resumeNotice)}
-            </Alert>
-          ) : null}
           {absentProgress ? (
             <Alert variant="warning" role="status">
-              <T params={{ count: absentProgress }}>{"Saved progress refers to {count} sections absent from this source revision. Those records are retained."}</T>
+              <T params={{ count: absentProgress }}>
+                {"Saved progress refers to {count} sections absent from this source revision. Those records are retained."}
+              </T>
             </Alert>
           ) : null}
           <LessonBody
             lesson={lesson}
-            plan={plan}
-            mode={mode}
-            learningSectionById={learningSectionById}
-            availabilityClass={learningAvailabilityClass}
-            optionalDetails={optionalDetails}
-            onOptionalToggle={setOptionalOpen}
-            onOpenSource={() => setMode("source")}
-            renderSection={renderSection}
+            layout={layout}
+            slides={slides}
+            activeSlideId={currentSlide?.id ?? ""}
+            renderSlide={renderSlide}
+            renderFullSection={renderFullSection}
           />
+          {layout === "paged" && slides.length > 0 ? (
+            <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
+              <Progress
+                className="basis-full"
+                aria-label={t("Position in this lesson")}
+                value={currentSlideIndex + 1}
+                max={slides.length}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={currentSlideIndex <= 0}
+                onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
+              >
+                <Icon name="previous" />
+                <T>Previous</T>
+              </Button>
+              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums" aria-live="polite">
+                <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
+                  {"Slide {current} of {total}"}
+                </T>
+              </p>
+              {lastSlide ? (
+                <Button asChild variant="secondary">
+                  <Link href="/lessons">
+                    <T>Back to lessons</T>
+                  </Link>
+                </Button>
+              ) : (
+                <Button type="button" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
+                  <T>Next</T>
+                  <Icon name="next" />
+                </Button>
+              )}
+            </nav>
+          ) : null}
         </article>
         <LessonMinimap
-          sections={visibleSections.map((section) => {
+          sections={lesson.sections.map((section) => {
             const title = sectionTitle(section);
             return {
               id: section.id,
@@ -302,14 +459,15 @@ function LessonReaderContent({
               flagged: sectionIsFlagged(section.id),
             };
           })}
-          selectedId={selectedId}
+          selectedId={selectedSectionId}
+          partInfo={
+            layout === "paged" && currentSlide && currentSlide.partCount > 1
+              ? { part: currentSlide.partIndex + 1, total: currentSlide.partCount }
+              : null
+          }
           loading={progressLoading}
           flagsUnavailable={Boolean(marksError)}
-          onNavigate={(id) => {
-            selectedSection.current = id;
-            document.getElementById(id)?.focus({ preventScroll: true });
-            void saveSection(id);
-          }}
+          onNavigate={turnToSection}
         />
       </div>
     </DevicePronunciationProvider>
@@ -320,7 +478,6 @@ export function LessonReader(props: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
-  initialMode?: "learning" | "source";
 }) {
-  return <LessonReaderContent key={`${props.lesson.id}:${props.initialMode ?? "learning"}`} {...props} />;
+  return <LessonReaderContent key={props.lesson.id} {...props} />;
 }

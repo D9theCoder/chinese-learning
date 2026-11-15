@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const apiKey = "sk-e2e-never-shown-123456";
 
+// The tutor ships disabled; these run only against a build that opts in.
+test.skip(process.env.NEXT_PUBLIC_TUTOR_ENABLED !== "true", "The AI tutor is disabled in this build.");
+
 function sse(events: unknown[]) {
   return events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
 }

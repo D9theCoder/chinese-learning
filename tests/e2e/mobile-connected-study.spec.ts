@@ -1,13 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForLearnerDatabase } from "./support";
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
   await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).toBeVisible();
   // SSR renders the controls before Dexie's asynchronous upgrade completes.
   // Do not let the seeder create an empty version-1 database during hydration.
-  await page.waitForFunction(async () => (await indexedDB.databases()).some(
-    (database) => database.name === "chinese-learning-v1" && (database.version ?? 0) >= 5,
-  ));
+  await waitForLearnerDatabase(page);
 }
 async function seed(page: Page, records: Record<string, unknown[]>) {
   await page.evaluate(async (values) => {
@@ -135,15 +134,15 @@ test("Review supports undo, pause, filtered browsing and confirmed removal", asy
   await expect(page.getByText(/2 matching cards/)).toBeVisible();
 });
 
-test("a review session stops after ten cards and resumes its saved position", async ({ page }) => {
-  await openStorage(page); await seedCards(page, 12);
+test("a review session stops after twenty cards and resumes its saved position", async ({ page }) => {
+  await openStorage(page); await seedCards(page, 22);
   await page.goto("/review");
-  for (let i = 0; i < 10; i++) {
-    await page.getByRole("button", { name: "Reveal source meaning" }).click();
+  for (let i = 0; i < 20; i++) {
+    await page.getByRole("button", { name: "Reveal without choosing" }).click();
     await page.getByRole("button", { name: "Good", exact: true }).click();
     if (i === 2) {
       await page.reload();
-      await expect(page.getByText("3 of 10 cards rated this session")).toBeVisible();
+      await expect(page.getByText("3 of 20 cards rated this session")).toBeVisible();
     }
   }
   await expect(page.getByRole("heading", { name: "Review session complete" })).toBeVisible();

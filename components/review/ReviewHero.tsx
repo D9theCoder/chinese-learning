@@ -5,6 +5,7 @@ import { NightPanel } from "@/components/ui/night-panel";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
 
 type Forecast = { start: number; count: number }[];
 
@@ -34,7 +35,8 @@ export function ReviewHero({
   const dateTime = new Intl.DateTimeFormat(language, { weekday: "short", hour: "numeric", minute: "2-digit" });
   const weekday = new Intl.DateTimeFormat(language, { weekday: "short" });
   const peak = Math.max(1, ...forecast.map((entry) => entry.count));
-  const minutes = Math.max(1, Math.round((Math.min(due, 10) * 9) / 60));
+  const round = Math.min(due, REVIEW_ROUND_CAP);
+  const minutes = Math.max(1, Math.round((round * 9) / 60));
   const status =
     state === "loading"
       ? t("Checking your cards…")
@@ -45,7 +47,7 @@ export function ReviewHero({
           : state === "due"
             ? t(due === 1
               ? (minutes === 1 ? "{count} card is ready. A round of {round} takes about {minutes} minute." : "{count} card is ready. A round of {round} takes about {minutes} minutes.")
-              : (minutes === 1 ? "{count} cards are ready. A round of {round} takes about {minutes} minute." : "{count} cards are ready. A round of {round} takes about {minutes} minutes."), { count: due, round: Math.min(due, 10), minutes })
+              : (minutes === 1 ? "{count} cards are ready. A round of {round} takes about {minutes} minute." : "{count} cards are ready. A round of {round} takes about {minutes} minutes."), { count: due, round, minutes })
             : nextDueAt
               ? t("All caught up. The next card returns {date}.", { date: dateTime.format(new Date(nextDueAt)) })
               : t("All caught up.");
@@ -57,7 +59,7 @@ export function ReviewHero({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           {state === "due" ? (
             <Button data-tone="gold" disabled={busy} onClick={onStart}>
-              {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${Math.min(due, 10)}`}
+              {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
             </Button>
           ) : null}
           {streak ? (
@@ -90,7 +92,7 @@ export function ReviewHero({
                   <span aria-hidden="true" className="flex h-full items-end">
                     <span
                       className={cn(
-                        "block w-full rounded-t-[3px]",
+                        "block w-full rounded-t-(--radius-control)",
                         entry.count ? (index === 0 ? "bg-gold" : "bg-on-night-muted/55") : "bg-on-night-muted/15",
                       )}
                       style={{ height: `${entry.count ? Math.max(8, (entry.count / peak) * 100) : 4}%` }}

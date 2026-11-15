@@ -37,20 +37,11 @@ their original languages. Confirmed by the owner on 2026-10-14.
 
 ## Product Purpose
 
-Make the supplied textbook corpus usable for reading, vocabulary exploration,
-individual-character handwriting practice, and personal exercise responses.
-Success means returning to a lesson and continuing study with source content and
-personal progress intact.
+Make the supplied textbook corpus usable for canonical reading and lookup alongside mobile-first, interactive practice across vocabulary, grammar, dialogue, handwriting, and exercises. Success means returning to a lesson or activity and continuing study with source content and personal progress intact.
 
-The default Learning view curates independently usable material from the book.
-Incomplete and unavailable tasks are excluded from core study; additional
-pronunciation, handwriting, enrichment, and source reference remain optional.
-Original source preserves the complete canonical lesson and its order.
+**Textbook lessons (`/lessons`) is the book:** the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-Express Learn provides an alternative entry into the same corpus for brief
-vocabulary, grammar, and everyday-topic study. It takes the former Downloads
-navigation position without restoring downloads. Its product brief and phased
-frontend/backend plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, **Grammar**, and **Specialized HSK topics**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -79,8 +70,9 @@ and independent exports remain their backup mechanism.
   through `manifest.json` and book metadata. Never add absent lessons.
 - Preserve canonical IDs, source section order, repeated section types, printed
   pinyin, null fields, extraction status, verification metadata, and recorded
-  issues in the corpus and Original source. Learning uses derived selections;
-  retained core and optional sections preserve their source-order subsequences.
+  issues across the corpus and the `/lessons` reader (Paged by default, Full page
+  via layout toggle). Interactive **by lesson** steps in Express Learn select
+  core and optional sections while preserving source-order subsequences.
 - Source content is read-only. Transcription corrections are a separate workflow.
 - Do not invent textbook pronunciations, source translations, audio, answer keys,
   illustrations, HSK levels, or claims of verified transcription. Owner-authored
@@ -92,11 +84,16 @@ and independent exports remain their backup mechanism.
   disclaimers. Supplied source English takes precedence; ambiguous wording must
   be identified rather than silently corrected. Added English does not supply
   missing exercises or answer keys.
-- Only core Learning sections contribute to required study progress. Optional
+- Only core lesson sections contribute to required study progress (`lessonProgress`),
+  read and written across the book and Express Learn's **by lesson** path. Optional
   work and unavailable source material do not; existing records and saved
   positions remain accessible without destructive migrations.
-- Save exercise responses only under existing canonical IDs. Missing answer keys
-  mean personal ungraded or self-rated practice. Supplied keys produce
+- Save exercise responses only under existing canonical IDs in Express Learn
+  (the book displays source exercises as printed with a **Practise this** link
+  and no answer fields). Interactive exercises step one prompt at a time using
+  tappable choices or word banks when a key exists (retaining a keyboard path) and
+  check one answer at a time without revealing unattempted prompts. Missing
+  answer keys mean personal ungraded or self-rated practice. Supplied keys produce
   deterministic client-side 0–100 practice feedback; scores never mark a section
   studied, enroll review cards, or change handwriting progress. Some source
   exercises lack IDs.
@@ -114,12 +111,15 @@ and independent exports remain their backup mechanism.
   standalone manifest, regular and maskable icons, and an Apple touch icon.
   Installation retains server authentication and does not synchronize learner
   records or bulk-download the corpus. Cached responses follow the policy above.
-- Review cards require explicit enrollment; recognition and writing remain distinct.
+- Review enrolls automatically from learner records when Smart Queue is active
+  (manual enrollment and flags remain, and Smart Queue can be undone or turned off);
+  recognition and writing cards remain distinct.
 - Learner bookmarks flag individual source sections, vocabulary, grammar, and
   sentences, or individual writing characters, for return visits. Flags are
   independent of study completion and live in local IndexedDB backups.
 - Lessons and Writing share Express Learn's explicit device pronunciation:
-  lesson titles, vocabulary, dialogue and complete Chinese source text can be
+  lesson titles, vocabulary, dialogue, listening-section Hanzi (labeled as device
+  voice, not textbook recordings), and complete Chinese source text can be
   spoken; writing offers the selected character and resolved source word.
   Playback uses the same local Mandarin voice and speech rate, with no autoplay
   or study-progress changes. Selecting another character or lesson view stops it.
@@ -129,9 +129,10 @@ and independent exports remain their backup mechanism.
   audio. The 55 Unlicense MP3s cover 56 source entries and load on demand from
   local static assets, independently of installed synthesis voices. Recordings
   and synthesized speech share play/stop cancellation and never autoplay.
-- Lesson core sections retain explicit **Mark studied** controls. Express
-  grammar and sentences have their own explicit studied controls under canonical
-  item IDs. Reading or flagging an item never finishes handwriting practice.
+- Core lesson sections (via Express **by lesson** and the reader) retain explicit
+  **Mark studied** controls. Express grammar and sentences have their own explicit
+  studied controls under canonical item IDs. Reading or flagging an item never
+  finishes handwriting practice.
 - Handwriting status is shared by Han character across Lessons, Express Learn,
   and Writing, regardless of the source entry used to start practice. Only an
   actually finished stroke quiz counts: zero mistakes is green; one or more
@@ -172,21 +173,28 @@ These counts describe available records, not 334 independently usable sentences.
 
 ## Express Learn
 
-Requested on 2026-10-14; implementation authorized on 2026-10-15. Routes, private
-read-only APIs, reviewed curation metadata, and local device-pronunciation controls
-are implemented. Validation and remaining device limits are recorded in
+Requested on 2026-10-14; implementation authorized on 2026-10-15; expanded on
+2026-11-15 (Decision 6) to become the single interactive learning surface across
+four entry paths while preserving canonical source boundaries. Original
+baseline validation is recorded in
 [Express acceptance](docs/kanban/completed/express-acceptance.md).
 
+- **By lesson:** lists the 15 mounted lessons in numeric order and plays a
+  lesson's sections and exercises step-by-step on a phone, reading and writing
+  `lessonProgress` under canonical section IDs (continuing any sections already
+  studied). Each step keeps a **See in lesson** link to the canonical book.
 - **Word list:** browse all mounted vocabulary by chapter, currently 1 through
   15, with Hanzi, original printed pinyin, supplied English meaning, and an
   explicit pronunciation control. Chapter discovery comes from the manifest and
   book lesson references; new mounted chapters require no frontend array change.
   Preserve main, supplementary, and proper-name groups and their source order.
-- **Grammar:** browse Word grammar, Phrase grammar, and Sentence grammar.
-  Categories are reviewed app metadata attached to canonical grammar IDs;
-  explanations, examples, and tables resolve from source records. A category
+- **Grammar:** a pattern index grouped into Word grammar, Phrase grammar, and
+  Sentence grammar, with worked detail pages and source-backed interactive
+  practice. Categories are reviewed app metadata attached to canonical grammar
+  IDs; explanations, examples, and tables resolve from source records. A category
   must not imply the textbook explicitly used that classification.
-- **Specialized HSK topics:** level-grouped, curated textbook selections. HSK 1
+- **Specialized HSK topics:** level-grouped, curated textbook selections
+  stepped sequentially with device pronunciation and a recap. HSK 1
   initially offers the requested Personal information, Social, Objects, Numbers,
   Time, Places, and Food topics, plus corpus-supported extensions described in
   the plan. A curated **40 essential sentences** collection targets 40 distinct,
@@ -210,8 +218,11 @@ are implemented. Validation and remaining device limits are recorded in
   titles, category assignments, ordering, and eligibility decisions live in
   separate app metadata containing source references, not copied learning text.
   Reuse existing English aids with documented provenance and source-English
-  precedence; add no external lessons, dictionary definitions, or generated
-  learning content as part of Express Learn.
+  precedence; add no external lessons or dictionary definitions. App-authored
+  **Study tip** bubbles (tone-sandhi notes, usage hints, and Chinese fun facts)
+  are owner-approved (2026-11-15) as separate curated data with visible
+  **Study tip** attribution distinct from textbook content; printed pinyin stays
+  as printed.
 - Pronunciation is a separate synthetic aid generated from source Hanzi, labeled
   **Device pronunciation**. Start with the browser Web Speech API behind a small
   client adapter; it requires no JS library or backend speech service. Prefer
@@ -360,6 +371,29 @@ unavailable or failed. Recording notices render only for playback errors.
 - Make missing content and ungraded outcomes understandable.
 - Keep personal learning records local and separate from source content.
 - Say what needs a connection instead of implying study that is not available.
+
+## Owner-directed changes, 2026-11-15
+
+- **Platform spirit:** mobile-first for a thumb on a phone (desktop is the
+  adaptation), one small interactive thing at a time, and fun like a gamified
+  app rather than a digital book or multi-field homework worksheet.
+- **One interactive page, one book (Decision 6):** Textbook lessons (`/lessons`)
+  is the canonical book (Paged by default, Full page via layout toggle; no
+  answer fields or scoring; exercises link out with **Practise this**; listening
+  sections offer labelled device pronunciation). Express Learn (`/express`)
+  absorbs the Learning view as its **by lesson** path and hosts all stepped,
+  checked, stamped, or scored learning alongside Word list, Grammar, and Topics,
+  linked back with **See in lesson** and preserving `lessonProgress`.
+- Review enrolls automatically from the learner's own records (quiz misses,
+  flags, handwriting mistakes, studied lessons), with a visible explanation, an
+  undo and an off switch. Manual enrollment and flags remain. This supersedes
+  earlier statements that review enrollment is only ever explicit.
+- The AI tutor is disabled by default behind `NEXT_PUBLIC_TUTOR_ENABLED`.
+- Visual direction changed from "Bilingual exhibition labels" to "The copybook"
+  with the "Ink, paper and cinnabar" palette (indigo ink `#1f2a44`, paper
+  `#f4f4f0`, grid green, cinnabar seal) and role-based corners (`0px` cells and
+  seals, `8px` surfaces, `12px` pressable controls with a collapsing 3px bottom
+  edge); see DESIGN.md.
 
 ## Accessibility & Inclusion
 

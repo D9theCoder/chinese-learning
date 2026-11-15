@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 for (const phone of [false, true]) {
@@ -10,7 +11,7 @@ for (const phone of [false, true]) {
     });
     const page = await context.newPage();
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
     page.on("console", (message) => { if (message.type() === "error" && /hydrat|#418/i.test(message.text())) errors.push(message.text()); });
     try {
       await page.goto("/vocabulary");
@@ -51,6 +52,10 @@ for (const phone of [false, true]) {
     } finally { await context.close(); }
   });
 }
+
+// Requests that pass through the service worker are not seen by page.route
+// in WebKit; these tests exercise the app's own source cache.
+test.use({ serviceWorkers: "block" });
 
 test("chapter jump and configured HSK shortcuts retain complete level access", async ({ page }) => {
   await page.goto("/express/words");
@@ -98,7 +103,7 @@ test("whole first material fits above navigation with either speech fixture", as
     try {
       for (const [name, path, selector] of [
         ["chapter15", "/express/words/dc2-ec1/15", ".express-word-row:first-child .vocab-row"],
-        ["essentials", "/express/topics/hsk-1-curated/essentials", ".express-sentence:first-child .express-utterance .zh"],
+        ["essentials", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance .zh"],
       ]) {
         await page.goto(path);
         await expect(page.locator(selector).first()).toBeVisible();
@@ -160,7 +165,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await expect(page.locator(".vocab-row").nth(20)).toBeFocused();
 
   await page.goto("/express/words/dc2-ec1/4?q=xuexi");
-  await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
+  await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Practice writing 学" }).click();
   await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -174,6 +179,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await expect(page.locator(".express-tools summary").first()).toContainText("Flagged only");
 
   await page.goto("/lessons/4?view=source");
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const row = page.locator(".vocab-row").first();
   await row.click();
   await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();

@@ -1,4 +1,5 @@
 "use client";
+import { mergeWordSenses } from "@/lib/corpus/word-senses";
 import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -251,9 +252,14 @@ export function SearchPage() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next = new URLSearchParams(params);
-    next.set("q", draft);
+    // Read the field itself: text typed before hydration is in the DOM but
+    // has not reached `draft` through a change event.
+    const field = event.currentTarget.elements.namedItem("q");
+    const query = field instanceof HTMLInputElement ? field.value : draft;
+    if (query !== draft) setDraft(query);
+    next.set("q", query);
     next.delete("item");
-    if (submitted && draft === term) retry();
+    if (submitted && query === term) retry();
     window.history.pushState(null, "", `${pathname}?${next}`);
   }
   const selectionUnavailable =
@@ -286,7 +292,7 @@ export function SearchPage() {
     <WordListCard className="search-vocabulary-list">
       <VocabularyList
         layout="stacked"
-        entries={entries}
+        entries={mergeWordSenses(entries)}
         revision={revision}
         returnTo={currentRoute}
         selectedId={selectedId}
@@ -317,6 +323,7 @@ export function SearchPage() {
                 <div className="flex gap-2.5 search-form">
                   <Input
                     id="search-query"
+                    name="q"
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     maxLength={100}

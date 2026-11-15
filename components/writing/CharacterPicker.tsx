@@ -30,7 +30,7 @@ const characterPickerClass =
   "flex flex-col z-[50] w-[min(400px,_calc(100vw_-_24px))] max-h-(--radix-popover-content-available-height) overflow-y-auto [overscroll-behavior:contain] pt-3 pb-3.5 px-4 border border-border rounded-(--radius) bg-card text-foreground [box-shadow:none] [&[data-slot='popover-content'][data-state]]:[animation:none]";
 
 const characterPickerGridClass =
-  "[--character-picker-row-height:max(52px,_calc(2.4rem_+_18px))] [--character-picker-row-gap:8px] max-h-80 min-h-[calc(var(--character-picker-row-height)_+_12px)] shrink overflow-y-auto [overscroll-behavior:contain] pt-0 pb-1.5 px-1.5 mt-1.5 mb--1.5 mx--1.5 [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--surface)]";
+  "[--character-picker-row-height:max(52px,_calc(2.4rem_+_18px))] [--character-picker-row-gap:8px] max-h-80 min-h-[calc(var(--character-picker-row-height)_+_12px)] shrink overflow-y-auto [overscroll-behavior:contain] pt-0 pb-1.5 px-1.5 mt-1.5 -mb-1.5 -mx-1.5 [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--surface)]";
 
 const characterPickerRowClass =
   "absolute [inset:0_0_auto] grid [grid-template-columns:repeat(4,_minmax(0,_1fr))] [grid-auto-rows:var(--character-picker-row-height)] gap-(--character-picker-row-gap)";

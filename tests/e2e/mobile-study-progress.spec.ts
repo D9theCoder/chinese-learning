@@ -1,4 +1,5 @@
 import { expect, test, type Page, type BrowserContext } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 async function draw(page: Page, context: BrowserContext, character: string, wrong = false) {
@@ -29,8 +30,8 @@ test("search groups repeated words and keeps their original lesson links", async
   await page.goto("/vocabulary");
   await page.getByRole("textbox", { name: "Search term" }).fill("nimen");
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Explore 你们", exact: true })).toHaveCount(1);
-  await page.getByRole("button", { name: "Explore 你们", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toHaveCount(1);
+  await page.getByRole("button", { name: /^你们, .*open details$/ }).click();
   const occurrences = page.locator(".vocabulary-occurrences a");
   await expect(occurrences).toHaveCount(2);
   for (const [index, lesson] of [1, 5].entries()) {
@@ -71,7 +72,7 @@ test("section study and flags survive reload and support quick return", async ({
 test("real strokes synchronize neutral, yellow, and green across all study surfaces", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "Uses Chromium CDP to synthesize touch strokes.");
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-state", "neutral");
@@ -81,8 +82,8 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await expect(page.getByRole("option")).toHaveCount(1);
   await page.getByRole("option", { name: "你", exact: true }).click();
   const lesson = await context.newPage();
-  await lesson.goto("/lessons/1");
-  const lessonWord = lesson.getByRole("button", { name: "Explore 你", exact: true });
+  await lesson.goto("/lessons/1#dc2-ec1-l01-s03");
+  const lessonWord = lesson.getByRole("button", { name: /^你, .*open details$/ });
   await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-state", "neutral");
   // The inline cue carries state ink only; a filled box would show behind the icon.
   await expect(lessonWord.locator(".writing-cue")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -97,7 +98,7 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   // An interrupted repeat must not erase the last finished attempt.
   await page.getByRole("button", { name: "Restart practice", exact: true }).click();
   await page.goto("/express/words/dc2-ec1/1");
-  const word = page.getByRole("button", { name: "Explore 你", exact: true });
+  const word = page.getByRole("button", { name: /^你, .*open details$/ });
   await expect(word.locator(".writing-cue")).toHaveAttribute("data-state", "perfect");
   await page.getByRole("button", { name: "Flag 你", exact: true }).click();
   await page.getByText("Find and filter").click();

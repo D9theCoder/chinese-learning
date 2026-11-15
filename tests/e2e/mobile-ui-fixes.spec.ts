@@ -5,7 +5,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/vocabulary?q=学习&kind=vocabulary&language=hanzi");
-    const trigger = page.getByRole("button", { name: "Explore 学习", exact: true });
+    const trigger = page.getByRole("button", { name: /^学习, .*open details$/ });
     await trigger.click();
     const sheet = page.locator(".vocabulary-sheet");
     await sheet.evaluate(async (node) => {
@@ -81,16 +81,16 @@ test("reader mode buttons keep focus and enlarged-text map jumps clear the stick
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/lessons/6");
-    const source = page.getByRole("button", { name: "Original source", exact: true });
-    const learning = page.getByRole("button", { name: "Learning", exact: true });
-    await source.focus();
+    const fullPage = page.getByRole("button", { name: "Full page", exact: true });
+    const paged = page.getByRole("button", { name: "Paged", exact: true });
+    await fullPage.focus();
     await page.keyboard.press("Enter");
-    await expect(source).toHaveAttribute("aria-pressed", "true");
-    await expect(source).toBeFocused();
-    await learning.focus();
+    await expect(fullPage).toHaveAttribute("aria-pressed", "true");
+    await expect(fullPage).toBeFocused();
+    await paged.focus();
     await page.keyboard.press("Enter");
-    await expect(learning).toHaveAttribute("aria-pressed", "true");
-    await expect(learning).toBeFocused();
+    await expect(paged).toHaveAttribute("aria-pressed", "true");
+    await expect(paged).toBeFocused();
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "32px";
       document.body.style.fontSize = "32px";

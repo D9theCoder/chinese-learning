@@ -80,6 +80,7 @@ export function SourceContent({
   suppressTranslation = false,
   presentation = "learning",
   pronunciation = false,
+  headingLevel = 3,
   context = "",
 }: {
   value: unknown;
@@ -89,10 +90,14 @@ export function SourceContent({
   suppressTranslation?: boolean;
   presentation?: "learning" | "source";
   pronunciation?: boolean;
+  /** Top heading level inside this content block (2 when placed directly under h1). */
+  headingLevel?: 2 | 3;
   /** Human-readable section and entry context for scrollable source tables. */
   context?: string;
 }): ReactNode {
   const t = useT();
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const nestedHeadingLevel: 2 | 3 = 3;
   if (value === null || value === undefined) return <span className="small muted"><T>Not supplied</T></span>;
   if (typeof value === "string") {
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
@@ -156,7 +161,9 @@ export function SourceContent({
       (item) => item !== null && typeof item === "object" && !Array.isArray(item),
     );
     const keys = allObjects
-      ? [...new Set(value.flatMap((item) => Object.keys(object(item))))].filter((key) => !omitted.has(key))
+      ? [...new Set(value.flatMap((item) => Object.keys(object(item))))].filter(
+          (key) => !omitted.has(key) && !(presentation === "learning" && key === "exercise_type"),
+        )
       : [];
     const tabular =
       allObjects &&
@@ -226,6 +233,7 @@ export function SourceContent({
                 .join(" · ")}
               presentation={presentation}
               pronunciation={pronunciation}
+              headingLevel={headingLevel}
               value={item}
               field={field}
               compact={compact}
@@ -240,6 +248,7 @@ export function SourceContent({
   const entries = Object.entries(object(value)).filter(
     ([key, entry]) =>
       !omitted.has(key) &&
+      !(presentation === "learning" && key === "exercise_type") &&
       !(field === undefined && key === "track_indicator") &&
       (presentation === "source" || (entry !== null && entry !== undefined)),
   );
@@ -259,11 +268,11 @@ export function SourceContent({
         <div className="source-field" data-source-field={pairKey}>
           {pronunciation && canPronounce(pairTitle) ? (
             <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
-              <h3 lang="zh-Hans">{pairTitle}</h3>
+              <Heading lang="zh-Hans">{pairTitle}</Heading>
               <SourcePronunciation hanzi={pairTitle} />
             </div>
           ) : (
-            <h3 lang="zh-Hans">{pairTitle}</h3>
+            <Heading lang="zh-Hans">{pairTitle}</Heading>
           )}
           {pairEnglish ? (
             <p
@@ -288,6 +297,7 @@ export function SourceContent({
                   context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
                   pronunciation={pronunciation}
+                  headingLevel={nestedHeadingLevel}
                   value={entry}
                   field={key}
                   compact={compact}
@@ -302,6 +312,7 @@ export function SourceContent({
                   context={[context, pairTitle].filter(Boolean).join(" · ")}
                   presentation={presentation}
                   pronunciation={pronunciation}
+                  headingLevel={nestedHeadingLevel}
                   value={entry}
                   field={key}
                   compact={compact}
@@ -325,11 +336,12 @@ export function SourceContent({
         >
           {typeof entry === "object" ? (
             <>
-              <h3>{t(label(key))}</h3>
+              <Heading>{t(label(key))}</Heading>
               <SourceContent
                 context={context}
                 presentation={presentation}
                 pronunciation={pronunciation}
+                headingLevel={nestedHeadingLevel}
                 value={entry}
                 field={key}
                 compact={compact}
@@ -344,6 +356,7 @@ export function SourceContent({
                 context={context}
                 presentation={presentation}
                 pronunciation={pronunciation}
+                headingLevel={nestedHeadingLevel}
                 value={entry}
                 field={key}
                 compact={compact}

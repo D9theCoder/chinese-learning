@@ -36,7 +36,7 @@ export function ReasoningTrace({
       : t("Reasoning");
   return (
     <details
-      className="tutor-reasoning group mb-2.5 rounded-[8px] border border-border bg-background"
+      className="tutor-reasoning group mb-2.5 rounded-(--radius-control) border border-border bg-background"
       open={open}
       data-thinking={thinking || undefined}
       onToggle={(event) => {
@@ -48,7 +48,7 @@ export function ReasoningTrace({
         <Brain aria-hidden="true" className="tutor-reasoning-icon size-4 flex-none" />
         <span>{status}</span>
         {view ? (
-          <span className="rounded-[5px] bg-muted px-1.5 py-0.5 text-(length:--type-micro) font-semibold text-muted-foreground">
+          <span className="rounded-(--radius-control) bg-muted px-1.5 py-0.5 text-(length:--type-micro) font-semibold text-muted-foreground">
             {kindLabel}
           </span>
         ) : null}

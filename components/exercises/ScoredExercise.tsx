@@ -1,15 +1,19 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Keyboard, ListChecks, RotateCcw } from "lucide-react";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ChoiceTile } from "@/components/ui/choice-tile";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
 import { PinyinText } from "@/components/ui/pinyin-text";
-import { cn } from "cn";
+import { Progress, type ProgressCellState } from "@/components/ui/progress";
+import { ResultBand } from "@/components/ui/result-band";
+import { Seal } from "@/components/ui/seal";
+import { StudyAlert as Alert } from "@/components/ui/study-alert";
+import { T } from "@/components/ui/T";
 import type { ExerciseDefinition, ExerciseItem } from "@/lib/exercises/types";
 import {
   scoreExercise,
@@ -20,18 +24,81 @@ import {
 } from "@/lib/exercises/scoring";
 import {
   hasResponse as anyResponse,
+  maxAnswerLength,
   readSavedScore,
   savedResponses,
   scoredAttempt,
 } from "@/lib/exercises/attempts";
+import { missedAnswerTexts } from "@/lib/exercises/misses";
+import { recordExerciseMisses } from "@/lib/review/auto-queue.client";
+import { useT } from "@/lib/i18n/LanguageProvider";
 import { AttemptGate, scoreTone } from "./AttemptGate";
 import { quietDraftReport, useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";
-import { useT } from "@/lib/i18n/LanguageProvider";
-import { T } from "@/components/ui/T";
-import { maxAnswerLength } from "@/lib/exercises/attempts";
 
-/** Radix rejects empty item values; the blank answer stays empty in storage. */
-const UNSELECTED_OPTION = "__unselected__";
+type PromptEntry =
+  | { kind: "item"; id: string; item: ExerciseItem }
+  | { kind: "table_row"; id: string; row: ExerciseDefinition["rows"][number]; blankColumns: string[] };
+
+function deterministicOrder(values: readonly string[], seedKey: string): string[] {
+  const copy = [...values];
+  if (copy.length <= 1) return copy;
+  let hash = 2166136261;
+  for (let i = 0; i < seedKey.length; i++) {
+    hash ^= seedKey.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  let state = hash >>> 0 || 1;
+  for (let i = copy.length - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildChoicePool(definition: ExerciseDefinition): string[] {
+  if (definition.options.length > 0) return definition.options;
+  const seen = new Set<string>();
+  const collected: string[] = [];
+  const push = (val: string | undefined) => {
+    const trimmed = val?.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    collected.push(trimmed);
+  };
+  for (const item of definition.items) {
+    if (item.answers.length) push(item.answers[0]);
+    for (const blank of item.blanks) push(blank[0]);
+  }
+  for (const row of definition.rows) {
+    for (const column of definition.columns) {
+      const cell = row.values[column.key];
+      if (cell !== null && cell !== undefined && cell.trim().length > 0) continue;
+      const accepted = row.answers[column.key];
+      if (accepted?.length) push(accepted[0]);
+    }
+  }
+  return deterministicOrder(collected, definition.id);
+}
+
+function buildPrompts(definition: ExerciseDefinition): PromptEntry[] {
+  if (definition.scoring?.mode === "table") {
+    const rows: PromptEntry[] = [];
+    for (const row of definition.rows) {
+      const blankColumns = definition.columns
+        .map((column) => column.key)
+        .filter((key) => {
+          const cell = row.values[key];
+          return (cell === null || cell === undefined || cell.trim().length === 0) && (row.answers[key]?.length ?? 0) > 0;
+        });
+      if (blankColumns.length) {
+        rows.push({ kind: "table_row", id: `row-${row.index}`, row, blankColumns });
+      }
+    }
+    return rows;
+  }
+  return definition.items.map((item) => ({ kind: "item", id: item.id, item }));
+}
 
 function ItemPrompt({ item }: { item: ExerciseItem }) {
   return (
@@ -45,7 +112,7 @@ function ItemPrompt({ item }: { item: ExerciseItem }) {
         </>
       ) : null}
       {item.promptEn ? (
-        <span className="block mt-0.5 text-(length:--type-label) font-normal text-muted-foreground">
+        <span className="block mt-1 text-(length:--type-label) font-normal text-muted-foreground">
           {item.promptEn}
         </span>
       ) : null}
@@ -53,215 +120,45 @@ function ItemPrompt({ item }: { item: ExerciseItem }) {
   );
 }
 
-function ResultNote({
-  result,
-  accepted,
-  explanation,
-}: {
-  result: ExerciseItemResult | undefined;
-  accepted: string;
-  explanation?: string;
-}) {
-  if (!result) return null;
-  return (
-    <span
-      className={cn(
-        "exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal",
-        result.correct ? "correct text-success-text" : "wrong text-error-text",
-      )}
-    >
-      {result.correct ? "Correct." : `Not yet. Accepted: ${accepted}.`}
-      {explanation ? ` ${explanation}` : ""}
-    </span>
-  );
+function promptLabelText(prompt: PromptEntry, definition: ExerciseDefinition): string {
+  if (prompt.kind === "item") {
+    const prefix = prompt.item.number !== undefined ? `${prompt.item.number}. ` : "";
+    return `${prefix}${prompt.item.promptZh ?? prompt.item.promptEn ?? prompt.item.id}`;
+  }
+  const given = definition.columns
+    .filter((col) => !prompt.blankColumns.includes(col.key))
+    .map((col) => prompt.row.values[col.key])
+    .filter(Boolean)
+    .join(" · ");
+  return given ? `Row ${prompt.row.index + 1}: ${given}` : `Row ${prompt.row.index + 1}`;
 }
 
-function SingleItem({
-  item,
-  fieldId,
-  value,
-  options,
-  result,
-  onChange,
-}: {
-  item: ExerciseItem;
-  fieldId: string;
-  value: string;
-  options: string[];
-  result: ExerciseItemResult | undefined;
-  onChange: (value: string) => void;
-}) {
-  const t = useT();
-  return (
-    <Field
-      label={<ItemPrompt item={item} />}
-      htmlFor={fieldId}
-      helpId={`${fieldId}-feedback`}
-      help={
-        result ? (
-          <span id={`${fieldId}-feedback`}>
-            <ResultNote
-              result={result}
-              accepted={item.answers.join(" / ")}
-              explanation={item.explanationEn}
-            />
-          </span>
-        ) : undefined
-      }
-    >
-      {options.length ? (
-        <Select
-          value={value || UNSELECTED_OPTION}
-          onValueChange={(next) => onChange(next === UNSELECTED_OPTION ? "" : next)}
-        >
-          <SelectTrigger id={fieldId} aria-describedby={result ? `${fieldId}-feedback` : undefined}>
-            <SelectValue placeholder={t("Choose…")} />
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            <SelectItem value={UNSELECTED_OPTION}><T>Choose…</T></SelectItem>
-            {options.map((option) => (
-              <SelectItem key={option} value={option}>
-                {option}
-              </SelectItem>
-            ))}
-            {value && !options.includes(value) ? <SelectItem value={value}>{value}</SelectItem> : null}
-          </SelectContent>
-        </Select>
-      ) : (
-        <Input
-          id={fieldId}
-          value={value}
-          maxLength={maxAnswerLength}
-          aria-describedby={result ? `${fieldId}-feedback` : undefined}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(event) => onChange(event.target.value)}
-        />
-      )}
-    </Field>
-  );
+function acceptedTextForPrompt(prompt: PromptEntry, definition: ExerciseDefinition): string {
+  if (prompt.kind === "item") {
+    const mode = definition.scoring?.mode;
+    if (mode === "multi_blank" && prompt.item.blanks.length) {
+      return prompt.item.blanks.map((blank) => blank.join(" / ")).join(" · ");
+    }
+    if (mode === "ordering" && prompt.item.answerOrders.length) {
+      return prompt.item.answerOrders.map((tokens) => tokens.join(" ")).join(" / ");
+    }
+    return prompt.item.answers.join(" / ");
+  }
+  return prompt.blankColumns
+    .map((key) => `${definition.columns.find((c) => c.key === key)?.label ?? key}: ${(prompt.row.answers[key] ?? []).join(" / ")}`)
+    .join("; ");
 }
 
-function BlankItem({
-  item,
-  values,
-  result,
-  onChange,
-}: {
-  item: ExerciseItem;
-  values: string[];
-  result: ExerciseItemResult | undefined;
-  onChange: (values: string[]) => void;
-}) {
-  return (
-    <fieldset className="m-0 mb-5 p-0 border-0 min-w-0">
-      <legend className="p-0 mb-2 text-(length:--type-label) font-semibold">
-        <ItemPrompt item={item} />
-      </legend>
-      {item.blanks.map((accepted, index) => {
-        const fieldId = `${item.id}-blank-${index + 1}`;
-        return (
-          <Field
-            key={fieldId}
-            label={`Blank ${index + 1}`}
-            htmlFor={fieldId}
-            helpId={`${fieldId}-feedback`}
-            help={
-              result && !result.correct ? (
-                <span
-                  id={`${fieldId}-feedback`}
-                  className="exercise-feedback wrong block mt-1.5 text-(length:--type-label) leading-normal text-error-text"
-                >
-                  {`Accepted: ${accepted.join(" / ")}.`}
-                </span>
-              ) : undefined
-            }
-          >
-            <Input
-              id={fieldId}
-              value={values[index] ?? ""}
-              maxLength={maxAnswerLength}
-              aria-describedby={result && !result.correct ? `${fieldId}-feedback` : undefined}
-              autoComplete="off"
-              spellCheck={false}
-              onChange={(event) => {
-                const next = item.blanks.map((_, blank) => values[blank] ?? "");
-                next[index] = event.target.value;
-                onChange(next);
-              }}
-            />
-          </Field>
-        );
-      })}
-      {result ? (
-        <p className="exercise-feedback block mt-1.5 text-(length:--type-label) leading-normal">
-          <T params={{ earned: result.earned, max: result.max }}>{"{earned} of {max} blanks correct."}</T>
-        </p>
-      ) : null}
-    </fieldset>
-  );
-}
-
-function OrderingItem({
-  item,
-  order,
-  result,
-  onChange,
-}: {
-  item: ExerciseItem;
-  order: string[];
-  result: ExerciseItemResult | undefined;
-  onChange: (order: string[]) => void;
-}) {
-  const t = useT();
-  const toggle = (index: number) => {
-    const key = String(index);
-    onChange(order.includes(key) ? order.filter((entry) => entry !== key) : [...order, key]);
-  };
-  return (
-    <fieldset className="m-0 mb-5 p-0 border-0 min-w-0">
-      <legend className="p-0 mb-2 text-(length:--type-label) font-semibold">
-        <ItemPrompt item={item} />
-      </legend>
-      <div className="flex flex-wrap gap-2 my-2.5" role="group" aria-label={t("Word tiles")}>
-        {item.tokens.map((token, index) => (
-          <Button
-            key={`${token}-${index}`}
-            type="button"
-            variant="outline"
-            className="h-auto min-h-11 px-3 whitespace-normal"
-            aria-pressed={order.includes(String(index))}
-            onClick={() => toggle(index)}
-          >
-            {token}
-          </Button>
-        ))}
-      </div>
-      <div
-        className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-11 mb-2.5 px-3 py-2.5 border border-dashed border-control-border rounded-[7px]"
-        aria-label={t("Chosen order")}
-      >
-        {order.length ? (
-          order.map((entry, position) => (
-            <span key={entry} className="text-(length:--type-body)">
-              {position + 1}. {item.tokens[Number(entry)]}
-            </span>
-          ))
-        ) : (
-          <span className="text-(length:--type-label) text-muted-foreground">
-            <T>Choose the tiles in sentence order.</T>
-          </span>
-        )}
-      </div>
-      {result ? (
-        <ResultNote
-          result={result}
-          accepted={item.answerOrders.map((tokens) => tokens.join(" ")).join(" / ")}
-          explanation={item.explanationEn}
-        />
-      ) : null}
-    </fieldset>
-  );
+function responseHasPromptValue(prompt: PromptEntry, responses: ExerciseResponseMap): boolean {
+  if (prompt.kind === "item") {
+    const val = responses[prompt.item.id];
+    if (Array.isArray(val)) return val.some((entry) => entry.trim().length > 0);
+    return typeof val === "string" && val.trim().length > 0;
+  }
+  return prompt.blankColumns.some((colKey) => {
+    const val = responses[tableResponseKey(prompt.row.index, colKey)];
+    return typeof val === "string" && val.trim().length > 0;
+  });
 }
 
 export function ScoredExercise({
@@ -294,14 +191,31 @@ function ScoredForm({
   const t = useT();
   const { identity, startDraft, markSubmitted } = session;
   const initialResponses = useMemo(() => savedResponses(session.latest), [session.latest]);
-  const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
   const savedScore = useMemo(() => readSavedScore(session.latest, revision), [session.latest, revision]);
-  const [score, setScore] = useState<ExerciseScore | null>(() => savedScore?.score ?? null);
+  const prompts = useMemo(() => buildPrompts(definition), [definition]);
+  const choicePool = useMemo(() => buildChoicePool(definition), [definition]);
+
+  const [responses, setResponses] = useState<ExerciseResponseMap>(initialResponses);
+  const [stepIndex, setStepIndex] = useState(0);
+  const [recapScore, setRecapScore] = useState<ExerciseScore | null>(() => savedScore?.score ?? null);
   const [staleScore, setStaleScore] = useState(() => savedScore?.stale ?? false);
+  const [showRecap, setShowRecap] = useState(() => Boolean(savedScore));
+  const [checkedByItem, setCheckedByItem] = useState<Record<string, ExerciseItemResult>>(() => {
+    if (!savedScore || savedScore.stale) return {};
+    return Object.fromEntries(savedScore.score.results.map((result) => [result.itemId, result]));
+  });
+  const [activeCheckPromptId, setActiveCheckPromptId] = useState<string | null>(null);
+  const [typingMode, setTypingMode] = useState(() => choicePool.length < 2);
+  const [activeBlankIndex, setActiveBlankIndex] = useState(0);
+  const [visitedIndices, setVisitedIndices] = useState<number[]>(() => [0]);
   const [notice, setNotice] = useState<Notice>(null);
   const responsesRef = useRef<ExerciseResponseMap>(initialResponses);
+
   const mode = definition.scoring?.mode;
   const submitted = identity.current.submitted;
+  const totalPrompts = prompts.length;
+  const safeIndex = totalPrompts > 0 ? Math.max(0, Math.min(stepIndex, totalPrompts - 1)) : 0;
+  const currentPrompt = prompts[safeIndex];
 
   const draft = useAttemptDraft(
     definition.id,
@@ -315,21 +229,68 @@ function ScoredForm({
     const next = { ...responsesRef.current, [itemId]: value };
     responsesRef.current = next;
     setResponses(next);
-    setScore(null);
+    setRecapScore(null);
     setStaleScore(false);
     setNotice(null);
+    setActiveCheckPromptId(null);
+    setCheckedByItem((prev) => {
+      if (!(itemId in prev)) return prev;
+      const copy = { ...prev };
+      delete copy[itemId];
+      return copy;
+    });
     draft.schedule();
   }
 
+  function checkCurrentPrompt() {
+    if (!currentPrompt) return;
+    const full = scoreExercise(definition, responsesRef.current);
+    if (!full) {
+      setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
+      return;
+    }
+    const keys =
+      currentPrompt.kind === "item"
+        ? [currentPrompt.item.id]
+        : currentPrompt.blankColumns.map((colKey) => tableResponseKey(currentPrompt.row.index, colKey));
+    const updates: Record<string, ExerciseItemResult> = {};
+    for (const key of keys) {
+      const match = full.results.find((res) => res.itemId === key);
+      if (match) updates[key] = match;
+    }
+    setCheckedByItem((prev) => ({ ...prev, ...updates }));
+    setVisitedIndices((prev) => (prev.includes(safeIndex) ? prev : [...prev, safeIndex]));
+    setActiveCheckPromptId(currentPrompt.id);
+    setNotice(null);
+  }
+
+  function openRecap() {
+    const full = scoreExercise(definition, responsesRef.current);
+    if (!full) {
+      setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
+      return;
+    }
+    setActiveCheckPromptId(null);
+    setRecapScore(full);
+    setStaleScore(false);
+    setShowRecap(true);
+    setNotice(null);
+  }
+
   async function submit() {
-    if (!score) return;
+    const targetScore = recapScore ?? scoreExercise(definition, responsesRef.current);
+    if (!targetScore) return;
     draft.cancel();
     try {
       await db.exerciseAttempts.put(
-        scoredAttempt(definition.id, identity.current, responsesRef.current, score, revision),
+        scoredAttempt(definition.id, identity.current, responsesRef.current, targetScore, revision),
       );
+      recordExerciseMisses(definition.id, missedAnswerTexts(definition, targetScore));
       markSubmitted();
-      setNotice({ text: `Attempt saved: ${score.earnedPoints} of ${score.maxPoints} points.`, failed: false });
+      setNotice({
+        text: `Attempt saved: ${targetScore.earnedPoints} of ${targetScore.maxPoints} points.`,
+        failed: false,
+      });
     } catch {
       setNotice({ text: t("Your attempt could not be saved. Keep a copy and check browser storage."), failed: true });
     }
@@ -340,176 +301,595 @@ function ScoredForm({
     responsesRef.current = {};
     draft.cancel();
     setResponses({});
-    setScore(null);
+    setCheckedByItem({});
+    setActiveCheckPromptId(null);
+    setRecapScore(null);
     setStaleScore(false);
+    setShowRecap(false);
+    setStepIndex(0);
+    setActiveBlankIndex(0);
+    setVisitedIndices([0]);
     setNotice({ text: t("New practice attempt. Your previous attempt is unchanged."), failed: false });
   }
 
-  const hasResponse = anyResponse(responses);
-  const resultByItem = new Map(score?.results.map((result) => [result.itemId, result]) ?? []);
+  function moveStep(nextIndex: number) {
+    const clamped = Math.max(0, Math.min(nextIndex, Math.max(0, totalPrompts - 1)));
+    setActiveCheckPromptId(null);
+    setActiveBlankIndex(0);
+    setVisitedIndices((prev) => {
+      const withCurrent = prev.includes(safeIndex) ? prev : [...prev, safeIndex];
+      return withCurrent.includes(clamped) ? withCurrent : [...withCurrent, clamped];
+    });
+    setStepIndex(clamped);
+  }
 
-  return (
-    <div className="mt-3.5 mb-1">
-      {mode === "table" ? (
-        <div className="table-scroll max-w-full overflow-x-auto overscroll-x-contain my-[18px]">
-          <table className="border-collapse min-w-full text-(length:--type-label)">
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                  className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
-                >
-                  #
-                </th>
-                {definition.columns.map((column) => (
-                  <th
-                    key={column.key}
-                    scope="col"
-                    className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
-                  >
-                    {column.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {definition.rows.map((row) => (
-                <tr key={row.index} className="even:[&>td]:bg-vocabulary-hover">
-                  <th
-                    scope="row"
-                    className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px] bg-table-head font-semibold text-primary"
-                  >
-                    {row.index + 1}
-                  </th>
-                  {definition.columns.map((column) => {
-                    const cell = row.values[column.key];
-                    const blank = cell === undefined || (cell ?? "").trim().length === 0;
-                    const key = tableResponseKey(row.index, column.key);
-                    const result = resultByItem.get(key);
-                    return (
-                      <td
-                        key={column.key}
-                        className="text-left p-3 border border-border align-top whitespace-pre-wrap min-w-[110px]"
-                      >
-                        {blank ? (
-                          <>
-                            <Input
-                              id={`${key}-input`}
-                              className="min-w-[130px]"
-                              aria-label={`${column.label}, row ${row.index + 1}`}
-                              aria-describedby={result ? `${key}-feedback` : undefined}
-                              value={typeof responses[key] === "string" ? responses[key] : ""}
-                              maxLength={maxAnswerLength}
-                              autoComplete="off"
-                              spellCheck={false}
-                              onChange={(event) => update(key, event.target.value)}
-                            />
-                            {result ? (
-                              <span id={`${key}-feedback`}>
-                                <ResultNote
-                                  result={result}
-                                  accepted={(row.answers[column.key] ?? []).join(" / ")}
-                                />
-                              </span>
-                            ) : null}
-                          </>
-                        ) : (
-                          cell
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        definition.items.map((item, index) => {
-          const value = responses[item.id];
-          const result = resultByItem.get(item.id);
-          if (mode === "multi_blank" && item.blanks.length)
-            return (
-              <BlankItem
-                key={item.id}
-                item={item}
-                values={Array.isArray(value) ? value : []}
-                result={result}
-                onChange={(next) => update(item.id, next)}
-              />
+  if (!totalPrompts) {
+    return (
+      <Alert variant="info">
+        <T>This exercise has no supplied answer key, so it cannot be checked.</T>
+      </Alert>
+    );
+  }
+
+  // ---- Recap View ----
+  if (showRecap && recapScore) {
+    const missedPrompts = !staleScore
+      ? prompts.filter((prompt) => {
+          if (prompt.kind === "item") {
+            const res = recapScore.results.find((entry) => entry.itemId === prompt.item.id);
+            return res && !res.correct;
+          }
+          return prompt.blankColumns.some((colKey) => {
+            const res = recapScore.results.find(
+              (entry) => entry.itemId === tableResponseKey(prompt.row.index, colKey),
             );
-          if (mode === "ordering" && item.tokens.length > 1)
-            return (
-              <OrderingItem
-                key={item.id}
-                item={item}
-                order={Array.isArray(value) ? value : []}
-                result={result}
-                onChange={(next) => update(item.id, next)}
-              />
-            );
-          return (
-            <SingleItem
-              key={item.id}
-              item={item}
-              fieldId={`${definition.id}-item-${index + 1}`}
-              value={typeof value === "string" ? value : ""}
-              options={definition.options}
-              result={result}
-              onChange={(next) => update(item.id, next)}
-            />
-          );
+            return res && !res.correct;
+          });
         })
-      )}
+      : [];
 
-      <div className="flex flex-wrap gap-2.5 my-3.5">
-        <Button
-          type="button"
-          className="h-auto min-h-11"
-          disabled={!hasResponse}
-          onClick={() => {
-            const result = scoreExercise(definition, responsesRef.current);
-            if (!result) {
-              setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
-              return;
-            }
-            setScore(result);
-            setStaleScore(false);
-            setNotice(null);
-          }}
-        >
-          <T>Check answers</T>
-        </Button>
-        {score && !submitted ? (
-          <Button type="button" variant="secondary" className="h-auto min-h-11" onClick={() => void submit()}>
-            <T>Save attempt</T>
-          </Button>
-        ) : null}
-        {score || notice ? (
-          <Button type="button" variant="ghost" className="h-auto min-h-11" onClick={retake}>
-            <RotateCcw aria-hidden="true" />
-            <T>Practice again</T>
-          </Button>
-        ) : null}
-      </div>
+    const recapStates: ProgressCellState[] = prompts.map((prompt) => {
+      if (staleScore) return "visited";
+      const correct =
+        prompt.kind === "item"
+          ? Boolean(recapScore.results.find((entry) => entry.itemId === prompt.item.id)?.correct)
+          : prompt.blankColumns.every((colKey) =>
+              Boolean(
+                recapScore.results.find(
+                  (entry) => entry.itemId === tableResponseKey(prompt.row.index, colKey),
+                )?.correct,
+              ),
+            );
+      return correct ? "finished" : "visited";
+    });
+    const recapCorrectCount = recapStates.filter((state) => state === "finished").length;
+    const recapAria = t("Exercise recap, {finished} of {total} finished", {
+      finished: recapCorrectCount,
+      total: totalPrompts,
+    });
 
-      {score ? (
-        <Alert variant={scoreTone(score.score)}>
-          <p className="exercise-score-value m-0 mb-1 text-(length:--type-section) font-[650]">
-            <T>Score</T> {score.score} / 100
-          </p>
-          <p className="text-(length:--type-label)">
-            <T params={{ earned: score.earnedPoints, max: score.maxPoints }}>{"{earned} of {max} points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied."}</T>
+    return (
+      <div className="grid gap-4 mt-3.5 mb-1">
+        <div className="grid gap-1">
+          <div className="text-(length:--type-label) font-semibold text-muted-foreground tabular-nums">
+            {recapAria}
+          </div>
+          <Progress
+            cells={totalPrompts <= 20}
+            value={recapCorrectCount}
+            max={totalPrompts}
+            cellStates={recapStates}
+            valueText={recapAria}
+            complete={recapScore.score === 100}
+            aria-label={recapAria}
+          />
+        </div>
+        <Alert variant={scoreTone(recapScore.score)}>
+          <div className="flex items-center gap-3 mb-1.5">
+            {recapScore.score === 100 ? <Seal /> : null}
+            <p className="exercise-score-value m-0 text-(length:--type-section) font-[650]">
+              <T>Score</T> {recapScore.score} / 100
+            </p>
+          </div>
+          <p className="text-(length:--type-label) m-0">
+            <T params={{ earned: recapScore.earnedPoints, max: recapScore.maxPoints }}>
+              {"{earned} of {max} points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied."}
+            </T>
           </p>
           {staleScore ? (
-            <p className="text-(length:--type-label)">
+            <p className="text-(length:--type-label) mt-2 mb-0">
               <T>Saved from an earlier version of this exercise. Check the current text to review per-item feedback.</T>
             </p>
           ) : null}
         </Alert>
-      ) : null}
+
+        {!staleScore && missedPrompts.length > 0 ? (
+          <Card className="p-4.5 gap-3">
+            <h4 className="m-0 text-(length:--type-label) font-semibold text-primary">
+              <T params={{ count: missedPrompts.length }}>{"Review missed prompts ({count})"}</T>
+            </h4>
+            <ul className="m-0 pl-4 grid gap-2 text-(length:--type-label)">
+              {missedPrompts.map((prompt) => {
+                const attempted = responseHasPromptValue(prompt, responses);
+                return (
+                  <li key={prompt.id}>
+                    <span className="font-semibold text-primary">{promptLabelText(prompt, definition)}</span>
+                    {" — "}
+                    {attempted ? (
+                      <span className="text-error-text">
+                        <T>Answer:</T> {acceptedTextForPrompt(prompt, definition)}
+                      </span>
+                    ) : (
+                      <span className="muted">
+                        <T>Not attempted</T>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
+        ) : null}
+
+        <div className="flex flex-wrap gap-2.5">
+          {!submitted && !staleScore ? (
+            <Button type="button" onClick={() => void submit()}>
+              <T>Save attempt</T>
+            </Button>
+          ) : null}
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              setShowRecap(false);
+              setStepIndex(0);
+            }}
+          >
+            <T>Review questions</T>
+          </Button>
+          <Button type="button" variant="ghost" onClick={retake}>
+            <RotateCcw aria-hidden="true" />
+            <T>Practice again</T>
+          </Button>
+        </div>
+
+        {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
+      </div>
+    );
+  }
+
+  // ---- Current Single-Prompt State ----
+  const currentResult =
+    currentPrompt.kind === "item"
+      ? checkedByItem[currentPrompt.item.id]
+      : undefined;
+  const currentRowResults =
+    currentPrompt.kind === "table_row"
+      ? currentPrompt.blankColumns
+          .map((colKey) => checkedByItem[tableResponseKey(currentPrompt.row.index, colKey)])
+          .filter((res): res is ExerciseItemResult => Boolean(res))
+      : [];
+  const isPromptChecked =
+    activeCheckPromptId === currentPrompt.id &&
+    (currentPrompt.kind === "item"
+      ? Boolean(currentResult)
+      : currentRowResults.length === currentPrompt.blankColumns.length);
+  const promptCorrect =
+    currentPrompt.kind === "item"
+      ? Boolean(currentResult?.correct)
+      : currentRowResults.length > 0 && currentRowResults.every((res) => res.correct);
+
+  const canCheckCurrent = responseHasPromptValue(currentPrompt, responses);
+  const canToggleInputMode =
+    currentPrompt.kind !== "item" ||
+    (mode !== "ordering" && choicePool.length >= 2);
+  const hasAnyAnswer = anyResponse(responses);
+  const activeStates: ProgressCellState[] = prompts.map((prompt, idx) => {
+    const correct =
+      prompt.kind === "item"
+        ? Boolean(checkedByItem[prompt.item.id]?.correct)
+        : prompt.blankColumns.every(
+            (colKey) => checkedByItem[tableResponseKey(prompt.row.index, colKey)]?.correct,
+          );
+    if (correct) return "finished";
+    if (idx === safeIndex || visitedIndices.includes(idx)) return "visited";
+    return "pending";
+  });
+  const completedCount = activeStates.filter((state) => state === "finished").length;
+  const progressAria = t("Question {current} of {total}, {finished} finished", {
+    current: safeIndex + 1,
+    total: totalPrompts,
+    finished: completedCount,
+  });
+
+  return (
+    <div className="exercise-scored grid gap-3.5 mt-3.5 mb-1">
+      <div className="flex items-center justify-between gap-2 text-(length:--type-label) font-semibold text-muted-foreground tabular-nums">
+        <span>
+          <span>
+            <T params={{ current: safeIndex + 1, total: totalPrompts }}>{"Question {current} of {total}"}</T>
+          </span>
+          <span className="muted">
+            {" · "}
+            <T params={{ count: completedCount }}>{"{count} finished"}</T>
+          </span>
+        </span>
+        {canToggleInputMode ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setTypingMode((prev) => !prev)}
+          >
+            {typingMode ? <ListChecks aria-hidden="true" /> : <Keyboard aria-hidden="true" />}
+            {typingMode ? t("Use choices") : t("Type answer")}
+          </Button>
+        ) : null}
+      </div>
+
+      <Progress
+        cells={totalPrompts <= 20}
+        value={completedCount}
+        max={totalPrompts}
+        cellStates={activeStates}
+        valueText={progressAria}
+        aria-label={progressAria}
+      />
+
+      <Card className="p-5 gap-3.5 max-xs:p-4">
+        {currentPrompt.kind === "table_row" ? (
+          <div className="grid gap-3">
+            <p className="m-0 text-(length:--type-label) font-semibold text-primary">
+              <T params={{ number: currentPrompt.row.index + 1 }}>{"Row {number}"}</T>
+            </p>
+            <div className="grid gap-2">
+              {definition.columns.map((column) => {
+                const isBlank = currentPrompt.blankColumns.includes(column.key);
+                const cellVal = currentPrompt.row.values[column.key];
+                if (!isBlank) {
+                  return (
+                    <div key={column.key} className="flex flex-wrap items-baseline justify-between gap-2 py-1.5 border-b border-b-vocabulary-border">
+                      <span className="small muted">{column.label}</span>
+                      <span className="zh" lang="zh-Hans">{cellVal}</span>
+                    </div>
+                  );
+                }
+                const key = tableResponseKey(currentPrompt.row.index, column.key);
+                const val = typeof responses[key] === "string" ? responses[key] : "";
+                return (
+                  <div key={column.key} className="grid gap-2 pt-1">
+                    {typingMode || choicePool.length < 2 ? (
+                      <Field label={column.label} htmlFor={`${key}-input`}>
+                        <Input
+                          id={`${key}-input`}
+                          value={val}
+                          maxLength={maxAnswerLength}
+                          autoComplete="off"
+                          spellCheck={false}
+                          onChange={(event) => update(key, event.target.value)}
+                        />
+                      </Field>
+                    ) : (
+                      <div className="grid gap-2">
+                        <span className="text-(length:--type-label) font-semibold text-primary">{column.label}</span>
+                        <div className="flex flex-wrap gap-2" role="group" aria-label={column.label}>
+                          {choicePool.map((option, optIdx) => {
+                            const selected = val === option;
+                            const tileState = isPromptChecked
+                              ? selected
+                                ? checkedByItem[key]?.correct
+                                  ? "correct"
+                                  : "incorrect"
+                                : "default"
+                              : selected
+                                ? "selected"
+                                : "default";
+                            return (
+                              <ChoiceTile
+                                key={option}
+                                variant="tile"
+                                state={tileState}
+                                keyHint={optIdx < 9 ? optIdx + 1 : undefined}
+                                onClick={() => update(key, selected ? "" : option)}
+                              >
+                                {option}
+                              </ChoiceTile>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : mode === "ordering" && currentPrompt.item.tokens.length > 1 ? (
+          <fieldset className="m-0 p-0 border-0 min-w-0 grid gap-3">
+            <legend className="p-0 text-(length:--type-body) font-semibold text-primary">
+              <ItemPrompt item={currentPrompt.item} />
+            </legend>
+            {(() => {
+              const rawOrder = responses[currentPrompt.item.id];
+              const order = Array.isArray(rawOrder) ? rawOrder : [];
+              const toggleToken = (tokenIndex: number) => {
+                const tokenKey = String(tokenIndex);
+                update(
+                  currentPrompt.item.id,
+                  order.includes(tokenKey)
+                    ? order.filter((entry) => entry !== tokenKey)
+                    : [...order, tokenKey],
+                );
+              };
+              return (
+                <>
+                  <div
+                    className="flex flex-wrap items-center gap-2 min-h-12 p-3 border border-dashed border-control-border rounded-(--radius-control) bg-muted/40"
+                    aria-label={t("Chosen order")}
+                  >
+                    {order.length ? (
+                      order.map((entry, position) => (
+                        <ChoiceTile
+                          key={`chosen-${entry}`}
+                          variant="tile"
+                          state={isPromptChecked ? (promptCorrect ? "correct" : "incorrect") : "selected"}
+                          onClick={() => toggleToken(Number(entry))}
+                        >
+                          {position + 1}. {currentPrompt.item.tokens[Number(entry)]}
+                        </ChoiceTile>
+                      ))
+                    ) : (
+                      <span className="text-(length:--type-label) text-muted-foreground">
+                        <T>Choose the tiles in sentence order.</T>
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={t("Word tiles")}>
+                    {currentPrompt.item.tokens.map((token, tokenIndex) => {
+                      const used = order.includes(String(tokenIndex));
+                      return (
+                        <ChoiceTile
+                          key={`${token}-${tokenIndex}`}
+                          variant="tile"
+                          state={used ? "selected" : "default"}
+                          disabled={used}
+                          onClick={() => toggleToken(tokenIndex)}
+                        >
+                          {token}
+                        </ChoiceTile>
+                      );
+                    })}
+                  </div>
+                </>
+              );
+            })()}
+          </fieldset>
+        ) : mode === "multi_blank" && currentPrompt.item.blanks.length ? (
+          <fieldset className="m-0 p-0 border-0 min-w-0 grid gap-3">
+            <legend className="p-0 text-(length:--type-body) font-semibold text-primary">
+              <ItemPrompt item={currentPrompt.item} />
+            </legend>
+            {(() => {
+              const rawValues = responses[currentPrompt.item.id];
+              const values = Array.isArray(rawValues) ? rawValues : [];
+              const safeBlank = Math.min(activeBlankIndex, currentPrompt.item.blanks.length - 1);
+              return (
+                <>
+                  {typingMode || choicePool.length < 2 ? (
+                    currentPrompt.item.blanks.map((_, blankIdx) => {
+                      const fieldId = `${currentPrompt.item.id}-blank-${blankIdx + 1}`;
+                      return (
+                        <Field key={fieldId} label={t("Blank {number}", { number: blankIdx + 1 })} htmlFor={fieldId}>
+                          <Input
+                            id={fieldId}
+                            value={values[blankIdx] ?? ""}
+                            maxLength={maxAnswerLength}
+                            autoComplete="off"
+                            spellCheck={false}
+                            onChange={(event) => {
+                              const next = currentPrompt.item.blanks.map((__, b) => values[b] ?? "");
+                              next[blankIdx] = event.target.value;
+                              update(currentPrompt.item.id, next);
+                            }}
+                          />
+                        </Field>
+                      );
+                    })
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label={t("Blanks")}>
+                        {currentPrompt.item.blanks.map((_, blankIdx) => {
+                          const filled = values[blankIdx] ?? "";
+                          const isTarget = safeBlank === blankIdx;
+                          return (
+                            <ChoiceTile
+                              key={`slot-${blankIdx}`}
+                              variant="tile"
+                              state={
+                                isPromptChecked
+                                  ? promptCorrect
+                                    ? "correct"
+                                    : "incorrect"
+                                  : isTarget
+                                    ? "selected"
+                                    : "default"
+                              }
+                              onClick={() => setActiveBlankIndex(blankIdx)}
+                            >
+                              {filled
+                                ? `${blankIdx + 1}. ${filled}`
+                                : t("Blank {number}", { number: blankIdx + 1 })}
+                            </ChoiceTile>
+                          );
+                        })}
+                      </div>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label={t("Word bank")}>
+                        {choicePool.map((option, optIdx) => {
+                          const selectedForActive = (values[safeBlank] ?? "") === option;
+                          return (
+                            <ChoiceTile
+                              key={option}
+                              variant="tile"
+                              state={selectedForActive ? "selected" : "default"}
+                              keyHint={optIdx < 9 ? optIdx + 1 : undefined}
+                              onClick={() => {
+                                const next = currentPrompt.item.blanks.map((__, b) => values[b] ?? "");
+                                next[safeBlank] = selectedForActive ? "" : option;
+                                update(currentPrompt.item.id, next);
+                                if (!selectedForActive && safeBlank + 1 < currentPrompt.item.blanks.length) {
+                                  setActiveBlankIndex(safeBlank + 1);
+                                }
+                              }}
+                            >
+                              {option}
+                            </ChoiceTile>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </>
+              );
+            })()}
+          </fieldset>
+        ) : (
+          // Exact / matching single-item prompt
+          <div className="grid gap-3">
+            {typingMode || choicePool.length < 2 ? (
+              <Field
+                label={<ItemPrompt item={currentPrompt.item} />}
+                htmlFor={`${definition.id}-item-${safeIndex + 1}`}
+              >
+                <Input
+                  id={`${definition.id}-item-${safeIndex + 1}`}
+                  value={typeof responses[currentPrompt.item.id] === "string" ? (responses[currentPrompt.item.id] as string) : ""}
+                  maxLength={maxAnswerLength}
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(event) => update(currentPrompt.item.id, event.target.value)}
+                />
+              </Field>
+            ) : (
+              <>
+                <p className="m-0 text-(length:--type-body) font-semibold text-primary">
+                  <ItemPrompt item={currentPrompt.item} />
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={promptLabelText(currentPrompt, definition)}>
+                  {choicePool.map((option, optIdx) => {
+                    const currentVal =
+                      typeof responses[currentPrompt.item.id] === "string"
+                        ? (responses[currentPrompt.item.id] as string)
+                        : "";
+                    const selected = currentVal === option;
+                    const tileState = isPromptChecked
+                      ? selected
+                        ? promptCorrect
+                          ? "correct"
+                          : "incorrect"
+                        : "default"
+                      : selected
+                        ? "selected"
+                        : "default";
+                    return (
+                      <ChoiceTile
+                        key={option}
+                        role="radio"
+                        aria-checked={selected}
+                        variant="choice"
+                        state={tileState}
+                        keyHint={optIdx < 9 ? optIdx + 1 : undefined}
+                        onClick={() => update(currentPrompt.item.id, selected ? "" : option)}
+                      >
+                        {option}
+                      </ChoiceTile>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </Card>
+
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={safeIndex === 0}
+            onClick={() => moveStep(safeIndex - 1)}
+          >
+            <ChevronLeft aria-hidden="true" />
+            <T>Previous</T>
+          </Button>
+          {safeIndex + 1 < totalPrompts ? (
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => moveStep(safeIndex + 1)}
+            >
+              <T>Next</T>
+              <ChevronRight aria-hidden="true" />
+            </Button>
+          ) : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            disabled={!canCheckCurrent}
+            onClick={checkCurrentPrompt}
+          >
+            <T>Check answer</T>
+          </Button>
+          {hasAnyAnswer && (safeIndex + 1 === totalPrompts || Object.keys(checkedByItem).length > 0) ? (
+            <Button type="button" variant="secondary" onClick={openRecap}>
+              <T>Finish</T>
+            </Button>
+          ) : null}
+        </div>
+      </div>
 
       {notice ? <Alert variant={notice.failed ? "error" : "success"}>{notice.text}</Alert> : null}
+
+      {isPromptChecked ? (
+        <ResultBand
+          outcome={promptCorrect ? "correct" : "incorrect"}
+          message={
+            promptCorrect
+              ? currentPrompt.kind === "item" && currentPrompt.item.explanationEn
+                ? currentPrompt.item.explanationEn
+                : undefined
+              : `${t("Answer:")} ${acceptedTextForPrompt(currentPrompt, definition)}${
+                  currentPrompt.kind === "item" && currentPrompt.item.explanationEn
+                    ? ` · ${currentPrompt.item.explanationEn}`
+                    : ""
+                }`
+          }
+          secondaryAction={
+            !promptCorrect ? (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setActiveCheckPromptId(null)}
+              >
+                <T>Try again</T>
+              </Button>
+            ) : undefined
+          }
+          action={
+            safeIndex + 1 < totalPrompts ? (
+              <Button type="button" onClick={() => moveStep(safeIndex + 1)}>
+                <T>Next question</T>
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            ) : (
+              <Button type="button" onClick={openRecap}>
+                <T>See recap</T>
+              </Button>
+            )
+          }
+        />
+      ) : null}
     </div>
   );
 }

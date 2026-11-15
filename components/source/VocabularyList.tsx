@@ -35,7 +35,7 @@ const vocabularyEntryClass =
   "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0 [transition:background-color_var(--motion-feedback)_var(--motion-ease-out)] hover:bg-vocabulary-hover [transition-property:background-color,_border-color,_color,_opacity,_transform]";
 
 const vocabularySheetClass =
-  "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-[18px_18px_0_0] max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:left-[50%] md:right-auto md:bottom-7.5 md:w-[min(500px,_calc(100vw_-_48px))] md:[transform:translateX(-50%)] md:rounded-[16px] md:[animation:sheet-in-desktop_var(--motion-sheet-enter)_var(--motion-ease-out)_both] md:data-[state=closed]:[animation-name:sheet-out-desktop] md:data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] md:data-[state=closed]:[animation-timing-function:var(--motion-ease-in)]";
+  "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-none max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:left-[50%] md:right-auto md:bottom-7.5 md:w-[min(500px,_calc(100vw_-_48px))] md:[transform:translateX(-50%)] md:rounded-(--radius) md:[animation:sheet-in-desktop_var(--motion-sheet-enter)_var(--motion-ease-out)_both] md:data-[state=closed]:[animation-name:sheet-out-desktop] md:data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] md:data-[state=closed]:[animation-timing-function:var(--motion-ease-in)]";
 
 const vocabularyStackedClass = "flex items-center gap-2 border-b border-b-vocabulary-border last:border-b-0";
 
@@ -202,6 +202,11 @@ function VocabularyRows({
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
+          const hanziText = text(entry.hanzi) ?? t("Word not supplied");
+          const pinyinText = text(entry.pinyin);
+          const rowLabel = pinyinText
+            ? `${hanziText}, ${pinyinText} — ${t("open details")}`
+            : `${hanziText} — ${t("open details")}`;
           return (
             <div
               key={text(entry.id) ?? index}
@@ -226,10 +231,10 @@ function VocabularyRows({
                   trigger.current = event.currentTarget;
                   openSheet(entry);
                 }}
-                aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
+                aria-label={rowLabel}
               >
                 <span lang="zh-Hans" className="zh">
-                  {text(entry.hanzi) ?? t("Word not supplied")}
+                  {hanziText}
                 </span>
                 {text(entry.pinyin) ? (
                   <span className="pinyin">

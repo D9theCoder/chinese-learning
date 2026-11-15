@@ -32,7 +32,8 @@ export function PracticeGoal() {
           {summary.goalMet ? t("Daily goal met") : `${summary.goal - summary.today} more to reach today's goal`}
         </p>
         <Progress
-          tone="night"
+          cells
+          className="[--cell:30px]"
           aria-label={t("Characters finished today")}
           value={summary.today}
           max={summary.goal}

@@ -86,7 +86,7 @@ export function BonusTimer({
     };
   }, [running]);
   return (
-    <div className="flex items-center justify-end gap-2.5 mt--1 quiz-bonus" data-tier={tier}>
+    <div className="flex items-center justify-end gap-2.5 -mt-1 quiz-bonus" data-tier={tier}>
       <BonusFuse ref={fuse} seconds={bonusSeconds} animate={animate} />
       {/* Every label shares one grid cell, so the row keeps the width of the
           longest and the fuse never shifts when the word is first played. */}

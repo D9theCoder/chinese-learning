@@ -14,13 +14,22 @@ export async function generateMetadata({ params, searchParams }: {
   const path = (await params).path ?? [];
   if (!path.length) return { title: "Express Learn" };
   if (path[0] === "flagged") return { title: "Flagged material · Express Learn" };
-  let title = path[0] === "words" ? "Word list"
+  let title = path[0] === "lessons" ? "By lesson"
+    : path[0] === "words" ? "Word list"
     : path[0] === "topics" ? "Specialized HSK topics"
     : categoryLabels[path[1] as GrammarCategory] ?? "Grammar";
   if (path.length > 1) {
     try {
       const source = await getExpressSource();
-      if (path[0] === "words") {
+      if (path[0] === "lessons") {
+        const book = source.catalog.books[0];
+        const lessonNumber = Number(path[1]);
+        const chapter = book?.chapters.find((item) => item.lessonNumber === lessonNumber);
+        if (book && chapter) {
+          const lesson = await (await source.repository(book.id)).getLesson(chapter.lessonNumber);
+          if (lesson) title = `Lesson ${chapter.lessonNumber}: ${lesson.title.zh}`;
+        }
+      } else if (path[0] === "words") {
         const book = source.catalog.books.find((book) => book.id === path[1]);
         const chapter = book?.chapters.find((chapter) => String(chapter.lessonNumber) === path[2]);
         if (book && chapter) {

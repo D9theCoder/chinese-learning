@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tone-third-sandhi",
+    "rule": "third-tone-sandhi",
+    "status": "reviewed",
+    "title": "Two 3rd tones in a row",
+    "body": "When two 3rd-tone syllables appear back-to-back, the first is spoken like a rising 2nd tone while the printed pinyin keeps both 3rd-tone marks.",
+    "example": "Nǐ hǎo sounds like ní hǎo when spoken together.",
+    "source": "Standard Mandarin phonology (3rd-tone sandhi); matches Developing Chinese 2nd Ed. Elementary 1 Lesson 1 Phonetics Notes."
+  },
+  {
+    "id": "tone-bu-sandhi",
+    "rule": "bu-tone-sandhi",
+    "status": "reviewed",
+    "title": "Tone shift on 不 (bù)",
+    "body": "不 has a base 4th tone (bù), but when it comes directly before another 4th-tone syllable it is spoken in the rising 2nd tone (bú).",
+    "example": "不客气 (bú kèqi) and 不是 (bú shì).",
+    "source": "Standard Mandarin phonology (不 tone sandhi); matches Developing Chinese 2nd Ed. Elementary 1 Lesson 4–6."
+  },
+  {
+    "id": "tone-yi-sandhi",
+    "rule": "yi-tone-sandhi",
+    "status": "reviewed",
+    "title": "Tone shift on 一 (yī)",
+    "body": "一 is 1st tone (yī) when counting or at the end of a number, shifts to 2nd tone (yí) before a 4th-tone syllable, and shifts to 4th tone (yì) before 1st, 2nd, or 3rd tones.",
+    "example": "一个 (yí gè), 一下 (yíxià), 一起 (yìqǐ).",
+    "source": "Standard Mandarin phonology (一 tone sandhi); matches Developing Chinese 2nd Ed. Elementary 1 Lesson 5–10."
+  },
+  {
+    "id": "tone-neutral",
+    "rule": "neutral-tone",
+    "status": "reviewed",
+    "title": "Light neutral tone",
+    "body": "An unmarked syllable after a toned syllable carries the neutral tone: spoken lightly and briefly, with its pitch shaped by the tone before it.",
+    "example": "谢谢 (xièxie), 名字 (míngzi), 朋友 (péngyou).",
+    "source": "Standard Mandarin phonology (轻声 neutral tone); matches Developing Chinese 2nd Ed. Elementary 1 Lesson 1–2 Phonetics Notes."
+  }
+]

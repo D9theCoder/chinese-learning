@@ -8,7 +8,7 @@
   position: relative;
   --slide-bg: var(--primary);
   --slide-fg: var(--primary-foreground);
-  --slide-radius: 7px;
+  --slide-radius: var(--radius-control);
 }
 [data-slide-group] { isolation: isolate; }
 .slide-indicator {
@@ -51,12 +51,19 @@
     position: relative;
     isolation: isolate;
     border-radius: var(--radius);
-    background:
-      radial-gradient(120% 90% at 85% -30%, rgb(255 210 122 / 0.16), transparent 60%),
-      var(--night);
+    background: var(--night);
     color: var(--on-night);
     padding: 24px 26px;
   }
+}
+/* A copybook cover: solid cloth colour with one printed frame set in from the
+   edge. The frame is paint only and never takes a pointer event. */
+.night-panel::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  pointer-events: none;
 }
 /* On the dark ground a night panel is close in value; a hairline keeps its edge. */
 :root[data-theme="dark"] .night-panel { border: 1px solid var(--night-edge); }
@@ -65,12 +72,19 @@
 .night-panel :focus-visible { outline-color: var(--glow); }
 /* Gold call to action on night panels: a tone, not a registry variant. */
 [data-slot="button"][data-tone="gold"] {
-  background: var(--gold);
+  background: var(--on-night);
+  border-color: var(--on-night-edge);
   color: var(--night-deep);
 }
 [data-slot="button"][data-tone="gold"]:hover {
-  background: var(--glow);
+  background: #ffffff;
 }
+/* Gold stays where it scores: the quiz. */
+:is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"] {
+  background: var(--gold);
+  border-color: var(--gold-deep);
+}
+:is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"]:hover { background: var(--glow); }
 
 /* Home's current lesson uses the shared night panel. Tone colors in printed
    pinyin are tuned for light grounds, so on night they inherit muted ink. */
@@ -96,9 +110,9 @@
   gap: 0;
   padding: 3px;
   border: 1px solid var(--control-border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--surface);
-  --slide-radius: 6px;
+  --slide-radius: var(--radius-control);
 }
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
   display: inline-flex;
@@ -110,7 +124,7 @@
   height: auto;
   padding: 0 16px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: transparent;
   box-shadow: none;
   font-size: var(--type-button);
@@ -126,10 +140,62 @@
   color: var(--primary);
 }
 
+/* ---- Switch: copybook toggle (8px track & thumb, no pill circles) -------- */
+[data-slot="switch"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-bottom: 2px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out);
+}
+[data-slot="switch"][data-state="checked"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  border-bottom-color: var(--primary-edge);
+}
+[data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+[data-slot="switch"]:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+[data-slot="switch-thumb"] {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--primary);
+  transform: translateX(0);
+  transition:
+    transform var(--motion-feedback) var(--motion-ease-glide),
+    background-color var(--motion-feedback) var(--motion-ease-out);
+}
+[data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] {
+  background: var(--primary-foreground);
+  transform: translateX(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="switch"],
+  [data-slot="switch-thumb"] {
+    transition: none;
+  }
+}
+
 /* ---- Progress: the one bar -------------------------------------------- */
 [data-slot="progress"] {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   background: var(--muted);
   overflow: hidden;
 }
@@ -153,7 +219,7 @@
 /* ---- List card: the one navigable row-card ------------------------------
    Used by the lesson catalog; Express menu rows lean the same way. */
 [data-slot="list-card"] {
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--surface);
   transition:
@@ -217,13 +283,13 @@
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
-  min-height: 256px;
-  padding-top: 148px;
+  min-height: 268px;
+  padding-top: 172px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--foreground);
 }
-.hub-tile[data-featured] { justify-content: flex-end; min-height: 380px; padding: 184px 28px 28px; }
+.hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
 .hub-tile:not([data-featured]):hover { border-color: var(--selected-border); }
 .hub-tile:not([data-featured])[data-ink] { border-color: var(--night); }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -266,11 +332,11 @@
 
 .hub-mark {
   position: absolute;
-  top: -14px;
-  right: -22px;
+  top: 22px;
+  right: 24px;
   z-index: 1;
   width: auto;
-  height: clamp(8.5rem, 13vw, 9.75rem);
+  height: clamp(5.75rem, 8.5vw, 7rem);
   /* Set on a slant, like a scroll hung askew; both scripts share the tilt. */
   transform: rotate(-12deg);
   transform-origin: 70% 40%;
@@ -279,7 +345,7 @@
 }
 /* The featured Word list tile is tall: its two scripts fill the space above
    the copy rather than sitting in a corner of it. */
-.hub-tile[data-featured] .hub-mark { top: -4px; right: -14px; height: clamp(11rem, 18vw, 15rem); }
+.hub-tile[data-featured] .hub-mark { top: 24px; right: 28px; height: clamp(7.5rem, 10vw, 9.25rem); }
 .hub-brush {
   fill: var(--hub-brush);
   opacity: var(--brush-opacity, 1);
@@ -294,7 +360,7 @@
   --hub-brush: var(--gold-deep);
   --hub-brush-inked: var(--gold-deep);
   --hub-flood: var(--night-deep);
-  --hub-flood-deep: #041517;
+  --hub-flood-deep: #0c111d;
   --hub-seal: var(--cinnabar);
 }
 .study-hero > :not(.hub-flood, .hub-mark, .hub-ink-gl) { position: relative; z-index: 2; }
@@ -302,7 +368,7 @@
 .study-hero > .study-hero-reading { position: absolute; top: clamp(7.75rem, 14.5vw, 10.25rem); right: 30px; }
 .hub-seal { fill: var(--hub-seal); fill-opacity: var(--seal-fill, 0); }
 
-/* Where the seal covers the tile's words, an inverted copy of them shows
+/* Where the seal covers the tile's words, an inverted copy of the text shows
    through the seal's own shape (the mask is cut from its outlines when the
    hover starts), so the text never sinks into the script. */
 .hub-ink-copy {
@@ -364,9 +430,313 @@
 .hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
 .hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
-  .hub-tile:not([data-featured]) { min-height: 216px; padding: 132px 20px 20px; }
-  .hub-tile[data-featured] { min-height: 320px; padding: 176px 20px 20px; }
+  .hub-tile:not([data-featured]) { min-height: 216px; padding: 142px 20px 20px; }
+  .hub-tile:not([data-featured]) .hub-mark { top: 18px; right: 20px; height: 5.5rem; }
+  .hub-tile[data-featured] { min-height: 320px; padding: 180px 20px 20px; }
+  .hub-tile[data-featured] .hub-mark { top: 20px; right: 22px; height: 7.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-title > .hub-chevron { transition: none; }
+}
+
+/* ---- Hanzi cells: the copybook's practice grid ---------------------------
+   One character per ruled square with dashed centre guides. Cells share their
+   rules (negative margins), so a word reads as one printed strip. Size follows
+   the font size of whatever holds it. */
+.hanzi-cells {
+  --cell: 1.5em;
+  --cell-rule: var(--rule);
+  --cell-guide: var(--rule-guide);
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 1px 1px 0;
+  font-family: var(--font-hanzi-stack);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.hanzi-cell {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--cell-rule);
+  border-radius: var(--radius-cell);
+  background:
+    repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
+}
+.night-panel .hanzi-cells {
+  --cell-rule: rgb(255 255 255 / 0.36);
+  --cell-guide: rgb(255 255 255 / 0.18);
+}
+[data-slot="progress-cells"] .hanzi-cell[data-state="visited"] {
+  background-color: var(--accent);
+  border-color: var(--selected-border);
+}
+
+/* ---- Seal: finished work is stamped, in cinnabar -------------------------- */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: var(--radius-cell);
+  background: var(--cinnabar);
+  color: var(--primary-foreground);
+  font-family: var(--font-hanzi-stack);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1;
+  rotate: -4deg;
+  animation: seal-press 240ms var(--motion-ease-out);
+}
+.seal[data-size="sm"] { font-size: var(--type-micro); }
+@keyframes seal-press {
+  from { opacity: 0; scale: 1.4; }
+}
+
+/* ---- Result band: bottom-of-screen checked-answer feedback ---------------- */
+[data-slot="result-band"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--chrome-nav, 0px);
+  z-index: 30;
+  border-top: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+  box-shadow: none;
+}
+[data-slot="result-band"][data-outcome="correct"] {
+  background: var(--success-background);
+  border-top-color: var(--selected-border);
+  color: var(--success-text);
+}
+[data-slot="result-band"][data-outcome="incorrect"] {
+  background: var(--danger-background);
+  border-top-color: var(--destructive);
+  color: var(--error-text);
+}
+.result-band-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.result-band-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.result-band-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+.result-band-copy {
+  min-width: 0;
+  flex: 1;
+}
+.result-band-heading {
+  margin: 0;
+  font-size: var(--type-subheading);
+  font-weight: 650;
+  line-height: 1.35;
+}
+.result-band-message {
+  margin-top: 4px;
+  font-size: var(--type-label);
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.result-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.result-band-actions > :last-child {
+  flex: 1 1 180px;
+}
+@media (min-width: 760px) {
+  [data-slot="result-band"] {
+    padding: 16px 36px;
+  }
+  .result-band-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .result-band-actions {
+    flex: none;
+  }
+  .result-band-actions > :last-child {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="result-band"] {
+    animation: result-band-in var(--motion-reveal) var(--motion-ease-out);
+  }
+}
+@keyframes result-band-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Choice tile: pressable answer choices and word-bank tiles ----------- */
+[data-slot="choice-tile"] {
+  --tile-pt: 10px;
+  --tile-pb: 8px;
+  --tile-px: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--tile-pt) var(--tile-px) var(--tile-pb);
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--control-edge);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: none;
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out),
+    color var(--motion-feedback) var(--motion-ease-out);
+}
+[data-slot="choice-tile"][data-variant="choice"] {
+  width: 100%;
+}
+[data-slot="choice-tile"][data-variant="tile"] {
+  --tile-px: 12px;
+  justify-content: center;
+  text-align: center;
+}
+[data-slot="choice-tile"]:not(:disabled):hover {
+  background: var(--muted);
+}
+[data-slot="choice-tile"][data-state="selected"] {
+  background: var(--accent);
+  color: var(--primary);
+  border-color: var(--selected-border);
+  border-bottom-color: var(--accent-edge);
+  font-weight: 600;
+}
+[data-slot="choice-tile"][data-state="correct"] {
+  background: var(--success-background);
+  color: var(--success-text);
+  border-color: var(--selected-border);
+  border-bottom-color: var(--success-edge);
+  font-weight: 600;
+}
+[data-slot="choice-tile"][data-state="incorrect"] {
+  background: var(--danger-background);
+  color: var(--error-text);
+  border-color: var(--destructive);
+  border-bottom-color: var(--danger-edge);
+  font-weight: 600;
+}
+[data-slot="choice-tile"]:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="choice-tile"]:not(:disabled):active {
+    border-bottom-width: 1px;
+    padding-top: calc(var(--tile-pt) + 2px);
+  }
+}
+.choice-tile-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.choice-tile-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="choice-tile"][data-variant="tile"] .choice-tile-label {
+  flex: 0 1 auto;
+}
+.choice-tile-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Bubble: tap-triggered, flat study-tip popover ---------------------- */
+.bubble-trigger {
+  min-width: 44px;
+  min-height: 44px;
+}
+.bubble-content[data-slot="popover-content"] {
+  z-index: 60;
+  width: min(320px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: none;
+}
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bubble-attribution {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--primary);
+  font-size: var(--type-micro);
+  font-weight: 650;
+}
+.bubble-close[data-slot="button"] {
+  flex: none;
+  margin: -6px -6px -6px 0;
+}
+.bubble-body {
+  font-size: var(--type-label);
+  line-height: 1.55;
+  color: var(--foreground);
+}
+.bubble-body > :last-child {
+  margin-bottom: 0;
 }

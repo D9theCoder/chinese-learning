@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -28,7 +29,7 @@ test("Express private API preserves scope, paging, availability and source prove
 
 test("Express navigation, chapter controls, source details and curated topics work on a phone", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
   await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);
@@ -36,18 +37,18 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect(page.locator(".express-menu-row")).toHaveCount(15);
   await page.getByRole("link", { name: /^Chapter 4 / }).click();
   await expect(page.getByRole("heading", { name: "Chapter 4", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^学习, .*open details$/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Device pronunciation: 学习", exact: true })).toBeVisible();
   await page.getByText("Find and filter").click();
   await page.getByRole("textbox", { name: "Find in this chapter" }).fill("no-such-source-word");
   await page.getByRole("button", { name: "Search this collection" }).click();
   await expect(page.getByRole("heading", { name: "No matching entries" })).toBeVisible();
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^学习, .*open details$/ })).toBeVisible();
+  await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Explore 学习", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: /^学习, .*open details$/ })).toBeFocused();
   // The disclosure stays open when query state changes and the sheet closes.
   await page.getByRole("textbox", { name: "Find in this chapter" }).fill("xuexi");
   await page.getByRole("button", { name: "Search this collection" }).click();
@@ -56,25 +57,32 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await page.goto("/express/grammar/sentence?book=dc2-ec1&lesson=4");
   await page.getByRole("link", { name: /动词谓语句的一般语序/ }).click();
   await expect(page.getByText("The word order of a sentence with a verbal predicate is mostly S+V+O.", { exact: true })).toBeVisible();
-  const source = page.getByRole("link", { name: "Original source", exact: true });
+  const source = page.getByRole("link", { name: "See in lesson", exact: true }).first();
   expect(await source.getAttribute("href")).toContain("view=source#");
   await source.click();
-  await expect(page.getByRole("button", { name: "Original source", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/\/lessons\/4\?view=source#source-dc2-ec1-l04-g01/);
+  await expect(page.getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-source-target]")).toBeVisible();
   await page.goto("/settings");
   await page.getByRole("checkbox", { name: "Show English meanings and explanations" }).click();
   await expect(page.getByRole("checkbox", { name: "Show English meanings and explanations" })).not.toBeChecked();
   await page.goto("/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1");
   await expect(page.getByRole("heading", { name: "动词谓语句的一般语序", exact: true })).toHaveAttribute("lang", "zh-Hans");
   await expect(page.getByText("The word order of a sentence with a verbal predicate is mostly S+V+O.", { exact: true })).toBeHidden();
-  await expect(page.getByText("Word order of a sentence with a verbal predicate (S+V+O)", { exact: true })).toBeHidden();
+  for (const node of await page.getByText("Word order of a sentence with a verbal predicate (S+V+O)", { exact: true }).all()) {
+    await expect(node).toBeHidden();
+  }
   await page.goto("/express/grammar/word/dc2-ec1-l01-g01?book=dc2-ec1");
-  await expect(page.getByText("Nín hǎo!", { exact: true })).toBeVisible();
+  await expect(page.locator(".express-grammar-detail").getByText("Nín hǎo!", { exact: true })).toBeVisible();
   await expect(page.getByText("Device pronunciation", { exact: true })).toHaveCount(0);
   await page.goto("/express/topics");
   await expect(page.getByText("Upcoming", { exact: true })).toHaveCount(2);
   await page.getByRole("link", { name: /^HSK 1 / }).click();
-  await expect(page.locator(".express-menu-row")).toHaveCount(13);
+  await expect(page.locator('main a[href^="/express/topics/hsk-1-curated/"]')).toHaveCount(13);
   await page.getByRole("link", { name: /40 Essential Sentences/ }).click();
+  await expect(page.getByText("40 sentences", { exact: true })).toBeVisible();
+  await expect(page.getByText("Entry 1 of 40", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "List view", exact: true }).click();
   await expect(page.locator(".express-sentence")).toHaveCount(40);
   await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Search source", exact: true }).click();
@@ -126,8 +134,8 @@ test("Express layouts fit phones, tablets and desktop with large text", async ({
       ["hub", "/express", ".express-hub-menu"],
       ["words", "/express/words/dc2-ec1/4", ".express-word-row"],
       ["grammar", "/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1", ".express-grammar-detail"],
-      ["topics", "/express/topics/hsk-1-curated", ".express-featured"],
-      ["sentences", "/express/topics/hsk-1-curated/essentials", ".express-sentence"],
+      ["topics", "/express/topics/hsk-1-curated", 'main a[href^="/express/topics/hsk-1-curated/"]'],
+      ["sentences", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance"],
     ]) {
       await page.goto(`${baseURL}${path}`);
       await expect(page.locator(ready).first()).toBeVisible();

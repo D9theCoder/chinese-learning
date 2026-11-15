@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Shield, X } from "lucide-react";
+import { Check, Shield, SkipForward, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Icon } from "@/components/layout/Icon";
@@ -167,6 +167,8 @@ export function QuizFeedback({
       <h2 id="quiz-feedback-title">
         {feedback.correct ? (
           <Check aria-hidden="true" />
+        ) : feedback.skipped ? (
+          <SkipForward aria-hidden="true" />
         ) : feedback.shieldUsed ? (
           <Shield aria-hidden="true" />
         ) : (
@@ -174,11 +176,13 @@ export function QuizFeedback({
         )}
         {feedback.correct
           ? `${question.kind === "match" ? t("Board cleared") : t("Correct")}, +${feedback.points}`
-          : feedback.shieldUsed
-            ? t("Missed, but your shield held")
-            : question.kind === "flash"
-              ? t("Keep practicing this one")
-              : t("Not quite")}
+          : feedback.skipped
+            ? t("Speaking skipped")
+            : feedback.shieldUsed
+              ? t("Missed, but your shield held")
+              : question.kind === "flash"
+                ? t("Keep practicing this one")
+                : t("Not quite")}
       </h2>
       {feedback.reward ? (
         <p className={quizRewardClass}>

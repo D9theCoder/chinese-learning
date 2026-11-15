@@ -18,11 +18,14 @@
 .character-chip[data-slot="button"] {
   min-width: 52px;
   min-height: 52px;
-  padding: 6px 12px;
+  --btn-pt: 6px;
+  --btn-pb: 4px;
+  --btn-px: 12px;
+  padding: var(--btn-pt) var(--btn-px) var(--btn-pb);
   font-size: var(--type-chinese);
   font-weight: 450;
   line-height: 1.7;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   text-align: center;
 }

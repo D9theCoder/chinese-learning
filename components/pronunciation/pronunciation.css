@@ -3,15 +3,33 @@
 
 .express-audio-note {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
   color: var(--primary);
-}
-.express-audio-note {
-  margin: 24px 0 14px;
+  margin: 0;
 }
 .express-audio-note [data-slot="button"] {
   padding-inline: 0;
+}
+.express-audio-setup > summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: var(--type-label);
+  font-weight: 600;
+  list-style: disclosure-closed;
+  white-space: nowrap;
+}
+.express-audio-setup[open] {
+  flex-basis: 100%;
+  display: grid;
+  gap: 6px;
+}
+.express-audio-setup[open] > summary {
+  list-style: disclosure-open;
 }
 .express-sound[data-slot="button"] {
   flex: 0 0 44px;
@@ -26,13 +44,10 @@
   background: var(--primary-hover);
 }
 .reader > .express-audio-note {
-  margin: 8px 0 16px;
+  margin: 4px 0 10px;
 }
 .sheet-head .express-sound {
   align-self: center;
 }
 .writing-page .express-audio-note { margin: 0 0 6px; gap: 6px; font-size: var(--type-label); align-items: center; }
 .writing-page .express-audio-setup[open] { flex-basis: 100%; }
-@media (max-width: 759px) {
-.express-audio-note { margin: 12px 0 6px; }
-}

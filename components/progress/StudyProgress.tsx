@@ -1,4 +1,5 @@
 "use client";
+import { Seal } from "@/components/ui/seal";
 import Link from "next/link";
 
 import { useId, useState } from "react";
@@ -22,7 +23,7 @@ const writingCueClass =
   "inline-flex items-center gap-1 text-(length:--type-label) font-semibold whitespace-nowrap";
 
 const writingStatusClass =
-  "inline-flex items-center gap-1.5 w-fit py-1 px-2 rounded-[5px] text-(length:--type-micro) leading-[1.5] font-semibold";
+  "inline-flex items-center gap-1.5 w-fit py-1 px-2 rounded-(--radius-control) text-(length:--type-micro) leading-[1.5] font-semibold";
 
 export const writingLabels: Record<WritingStatus, string> = {
   neutral: "Writing not finished",
@@ -39,7 +40,11 @@ export function WritingBadge({ status }: { status: WritingStatus }) {
       data-state={status}
       style={{ borderWidth: 0, whiteSpace: "normal" }}
     >
-      <StatusIcon size={15} style={{ width: 15, height: 15 }} aria-hidden="true" />
+      {status === "perfect" ? (
+        <Seal data-size="sm" />
+      ) : (
+        <StatusIcon size={15} style={{ width: 15, height: 15 }} aria-hidden="true" />
+      )}
       <T>{writingLabels[status]}</T>
     </Badge>
   );

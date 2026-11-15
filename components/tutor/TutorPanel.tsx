@@ -208,9 +208,9 @@ export function TutorPanel({ onClose }: { onClose(): void }) {
       aria-label={t("Chinese tutor")}
       className={cn(
         "tutor-panel fixed z-40 flex flex-col overflow-hidden border border-control-border bg-surface text-foreground",
-        floating && "rounded-[16px]",
+        floating && "rounded-(--radius)",
         docked && "top-0 right-0 bottom-0 w-[400px] border-y-0 border-r-0",
-        !desktop && "inset-x-0 bottom-0 h-[min(88dvh,760px)] rounded-t-[18px] border-x-0 border-b-0",
+        !desktop && "inset-x-0 bottom-0 h-[min(88dvh,760px)] rounded-t-(--radius) border-x-0 border-b-0",
       )}
       style={style}
       onKeyDown={(event) => {

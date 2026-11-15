@@ -1,4 +1,5 @@
 "use client";
+import { Seal } from "@/components/ui/seal";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { SessionHeading } from "@/components/ui/SessionHeading";
 import { T } from "@/components/ui/T";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
+import { isGrammarCard } from "@/lib/review/choices";
 import { intervalPreview } from "@/lib/review/insights";
 import { writingHref } from "@/lib/navigation/return-context";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -34,6 +36,7 @@ export function ReviewCardPanel({
   due,
   enrolled,
   writingMode,
+  choices = null,
   busy,
   onRate,
   onPause,
@@ -42,12 +45,19 @@ export function ReviewCardPanel({
   due: number;
   enrolled: number;
   writingMode: string;
+  /** Meanings to pick from before the answer shows; null falls back to a plain reveal. */
+  choices?: { answer: string; options: string[] } | null;
   busy: boolean;
   onRate: (rating: Rating) => Promise<void>;
   onPause: () => void;
 }) {
   const t = useT();
   const [revealed, setRevealed] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const pick = (option: string) => {
+    setPicked(option);
+    setRevealed(true);
+  };
   const back = card.back.split("\n");
   const recall = card.kind === "writing" && writingMode === "recall";
   const [opened] = useState(() => Date.now());
@@ -64,7 +74,11 @@ export function ReviewCardPanel({
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || busy) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable], [role='combobox'], [role='listbox']")) return;
-      if (!revealed && !recall && (event.key === " " || event.key === "Enter")) {
+      if (!revealed && !recall && choices && /^[1-4]$/.test(event.key) && choices.options[Number(event.key) - 1]) {
+        event.preventDefault();
+        setPicked(choices.options[Number(event.key) - 1]);
+        setRevealed(true);
+      } else if (!revealed && !recall && (event.key === " " || event.key === "Enter")) {
         if (target?.closest("button, a")) return;
         event.preventDefault();
         setRevealed(true);
@@ -75,7 +89,7 @@ export function ReviewCardPanel({
     };
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
-  }, [busy, onRate, recall, revealed]);
+  }, [busy, choices, onRate, recall, revealed]);
   return (
     <Card
       className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 review-card"
@@ -103,7 +117,7 @@ export function ReviewCardPanel({
           {revealed ? (
             <div className={reviewAnswerClass}>
               <div className="text-center whitespace-pre-wrap min-h-17.5">
-                {back.length > 1 ? (
+                {!isGrammarCard(card) && back.length > 1 ? (
                   <>
                     <div className="pinyin">
                       <PinyinText>{back[0]}</PinyinText>
@@ -111,7 +125,7 @@ export function ReviewCardPanel({
                     <div>{back.slice(1).join("\n")}</div>
                   </>
                 ) : (
-                  back[0] || t("No additional source text is supplied.")
+                  card.back || t("No additional source text is supplied.")
                 )}
               </div>
               {card.kind === "writing" ? (
@@ -122,6 +136,26 @@ export function ReviewCardPanel({
                 </Button>
               ) : null}
             </div>
+          ) : choices ? (
+            <div className="grid gap-2.5" role="group" aria-label={t("Which meaning is it?")}>
+              <p className="m-0 text-center text-(length:--type-label) text-muted-foreground">
+                <T>Which meaning is it?</T>
+              </p>
+              {choices.options.map((option, index) => (
+                <Button
+                  key={option}
+                  variant="outline"
+                  className="w-full justify-start! text-left"
+                  aria-keyshortcuts={String(index + 1)}
+                  onClick={() => pick(option)}
+                >
+                  {option}
+                </Button>
+              ))}
+              <Button variant="link" data-review-primary onClick={() => setRevealed(true)}>
+                <T>Reveal without choosing</T>
+              </Button>
+            </div>
           ) : (
             <Button className="w-full button-block" data-review-primary onClick={() => setRevealed(true)}>
               {card.kind === "writing" ? t("Show writing review actions") : t("Reveal source meaning")}
@@ -129,6 +163,20 @@ export function ReviewCardPanel({
           )}
         </>
       )}
+      {revealed && picked && choices ? (
+        <p
+          role="status"
+          className={cn(
+            "my-3 flex items-center justify-center gap-2 text-(length:--type-label) font-semibold",
+            picked === choices.answer ? "text-success-text" : "text-warning-text",
+          )}
+        >
+          {picked === choices.answer ? <Seal data-size="sm">对</Seal> : null}
+          {picked === choices.answer
+            ? t("You picked the right meaning. Good or Easy fits.")
+            : t("You picked “{choice}”. Again or Hard fits.", { choice: picked })}
+        </p>
+      ) : null}
       {revealed ? (
         <>
           <ul className={cn(ratingGuideClass, "rating-guide")} id="rating-guide">
@@ -168,7 +216,7 @@ export function ReviewCardPanel({
       ) : null}
       <p className="small muted mt-5">
         <T>Writing mistakes do not determine this rating. Recognition review is separate from writing practice.</T>
-        <span className="max-md:hidden"> <T>Keys: Space reveals, 1–4 rate.</T></span>
+        <span className="max-md:hidden"> <T>Keys: Space reveals, 1–4 choose or rate.</T></span>
       </p>
     </Card>
   );

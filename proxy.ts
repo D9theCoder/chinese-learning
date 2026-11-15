@@ -32,6 +32,10 @@ export function proxy(request: NextRequest) {
       { status: 403 },
     );
   }
+  // The AI tutor is disabled unless the build opts in (lib/tutor/enabled.ts).
+  if (request.nextUrl.pathname.startsWith("/api/tutor") && process.env.NEXT_PUBLIC_TUTOR_ENABLED !== "true") {
+    return new NextResponse("The tutor is disabled.", { status: 404 });
+  }
   return NextResponse.next();
 }
 export const config = {

@@ -154,7 +154,7 @@ describe("tutor panel", () => {
     fireEvent.click(await within(panel).findByRole("button", { name: "Help with my homework" }));
     expect(await within(panel).findByText("The provider rejected the credentials (status 401).")).toBeTruthy();
     fireEvent.click(await within(panel).findByRole("button", { name: "Retry" }));
-    expect(await within(panel).findByText("Recovered")).toBeTruthy();
+    expect((await within(panel).findAllByText("Recovered")).length).toBeGreaterThan(0);
     const retried = JSON.parse(String((fetchMock.mock.calls[1] as unknown as [string, RequestInit])[1].body));
     expect(retried.messages).toHaveLength(1);
   });

@@ -32,7 +32,6 @@ describe("i18n", () => {
     const keys = [
       "Your quiz progress cannot be saved on this device. You can still play this run.",
       "This result could not be saved to your quiz history.",
-      "Your saved position is outside Learning; Original source is open.",
       "Your place could not be saved. Check browser storage.",
       "Your saved place could not be read. Check browser storage.",
       "Score {score}",

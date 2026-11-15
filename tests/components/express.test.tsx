@@ -18,7 +18,7 @@ describe("Express word actions", () => {
       entries={[{ id: "dc2-ec1-l04-v003", hanzi: "学习", pinyin: "xuéxí", definitions: { en: "study" } }]}
       sourceLinks={{ "dc2-ec1-l04-v003": "/lessons/4?view=source#dc2-ec1-l04-s02" }} /></PronunciationProvider>);
     const sound = screen.getByRole("button", { name: "Device pronunciation: 学习" });
-    const details = screen.getByRole("button", { name: "Explore 学习" });
+    const details = screen.getByRole("button", { name: /^学习,/ });
     expect(details.contains(sound)).toBe(false);
     expect(details.parentElement).toBe(sound.parentElement);
     fireEvent.click(sound);

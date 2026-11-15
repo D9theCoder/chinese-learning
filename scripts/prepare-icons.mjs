@@ -29,7 +29,7 @@ function withOrigin(png) {
 const geometry = JSON.parse(
   await readFile("public/hanzi-data/习.json", "utf8"),
 );
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#123f44"/><g transform="translate(107 357) scale(.29 -.29)" fill="#ffffff">${geometry.strokes.map((path) => `<path d="${path}"/>`).join("")}</g></svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1f2a44"/><g transform="translate(107 357) scale(.29 -.29)" fill="#ffffff">${geometry.strokes.map((path) => `<path d="${path}"/>`).join("")}</g></svg>`;
 await mkdir("public/icons", { recursive: true });
 await writeFile("public/icons/icon.svg", svg);
 for (const size of [192, 512]) {

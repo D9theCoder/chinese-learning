@@ -9,6 +9,7 @@ export const modeLabels: Record<QuizMode, string> = {
   match: "Pair lanterns",
   scramble: "Sentence scramble",
   tone: "Tone lantern",
+  speak: "Say it",
 };
 export const modeDescriptions: Record<QuizMode, string> = {
   flashcards: "Turn each word, then say honestly whether you knew it.",
@@ -18,13 +19,16 @@ export const modeDescriptions: Record<QuizMode, string> = {
   match: "Link each word to its meaning. A wrong link puts out a lantern.",
   scramble: "Tap word tiles into the right order to rebuild a sentence.",
   tone: "Hear a word, then pick its tones. Printed pinyin shows after.",
+  speak: "Say the word aloud. Checked on this device for sounds and tones.",
 };
 /** Games that speak words aloud and need a local Mandarin voice. */
 const voiceModes: readonly QuizMode[] = ["listen", "tone"];
 export const needsVoice = (mode: QuizMode) => voiceModes.includes(mode);
+/** Games that need a microphone and on-device speech recognition. */
+export const needsSpeech = (mode: QuizMode) => mode === "speak";
 /** What the length choice counts in each game. */
 export const lengthLabels: Record<QuizMode, string> = {
-  flashcards: "Questions", fill: "Questions", choice: "Questions", listen: "Questions", scramble: "Questions", tone: "Questions", match: "Words",
+  flashcards: "Questions", fill: "Questions", choice: "Questions", listen: "Questions", scramble: "Questions", tone: "Questions", speak: "Questions", match: "Words",
 };
 
 export const difficultyLabels: Record<QuizDifficulty, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };

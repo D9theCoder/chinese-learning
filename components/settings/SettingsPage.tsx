@@ -16,6 +16,7 @@ import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
 import { TutorSetting } from "./TutorSetting";
+import { tutorEnabled } from "@/lib/tutor/enabled";
 import { recordExportInitiated } from "@/lib/backup/status";
 import { LanguageSetting } from "./LanguageSetting";
 import type { Params } from "@/lib/i18n";
@@ -152,7 +153,7 @@ export function SettingsPage() {
         </Field>
       </Card>
       <VoiceSetting />
-      <TutorSetting />
+      {tutorEnabled ? <TutorSetting /> : null}
       <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
         <h2>{t("Cached study content")}</h2>
         <p>
@@ -188,12 +189,13 @@ export function SettingsPage() {
         {t("Export backup")}
       </Button>
       <Field
-        className="my-4 [&_[data-slot=input]]:max-w-[28rem]"
+        className="my-4"
         label={t("Choose a backup to restore")}
         htmlFor="backup-file"
       >
         <Input
           id="backup-file"
+          className="max-w-[28rem]"
           type="file"
           accept="application/json,.json"
           disabled={busy}

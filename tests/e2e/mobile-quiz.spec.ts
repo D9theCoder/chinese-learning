@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 
 test("quiz setup starts a chapter run, saves progress, and records the finished result", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(String(error))) errors.push(String(error)); });
   await page.goto("/quiz");
   await page.getByRole("button", { name: /Fill in the blanks/ }).click();
+  await page.locator("summary", { hasText: "Choose chapters" }).click();
   await page.getByRole("button", { name: "Clear" }).click();
   await expect(page.getByRole("button", { name: "Start quiz" })).toBeDisabled();
   await page.getByRole("button", { name: /^Chapter 7:/ }).click();
+  await page.locator("summary", { hasText: "Options" }).click();
   await page.getByRole("button", { name: "3, strict" }).click();
   await page.getByRole("button", { name: "Hard", exact: true }).click();
   await page.getByRole("button", { name: "Start quiz" }).click();
@@ -53,7 +56,7 @@ test("an incomplete quiz link explains how to start again", async ({ page }) => 
 
 test("pair lanterns and sentence scramble start from setup and play with taps", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(String(error))) errors.push(String(error)); });
   await page.goto("/quiz");
   await expect(page.getByRole("button", { name: /Tone lantern/ })).toBeVisible();
 

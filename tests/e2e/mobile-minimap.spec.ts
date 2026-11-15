@@ -1,8 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isCancelledPrefetch } from "./support";
 
 test("mobile map stays behind a circle, clears navigation, and supports keyboard dismissal and section focus", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/lessons/1");
   const trigger = page.getByRole("button", { name: "Open section map" });
   const popup = page.getByRole("dialog", { name: "Lesson sections" });
@@ -79,6 +80,7 @@ test("section jumps animate smoothly and stay instant under reduced motion", asy
     target.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
 
   await page.goto("/lessons/1");
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const link = page.getByRole("button", { name: "Open section map" });
   await link.click();
   const popup = page.getByRole("dialog", { name: "Lesson sections" });

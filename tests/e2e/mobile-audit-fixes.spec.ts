@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { gotoSettled, expectHydrated } from "./support";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const evidence = "test-results/evidence/audit-remediation";
@@ -29,11 +30,16 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   }
   await page.goto("/express/grammar/word?book=dc2-ec1");
   const grammar = page.locator(".express-grammar-row .express-menu-row").first();
-  const sourceTitle = await grammar.locator(".express-menu-title").innerText();
+  const sourceTitle = await grammar.locator(".express-menu-title").evaluate((el) => {
+    const sr = el.querySelector(".sr-only");
+    return (sr ? sr.textContent : el.textContent)?.trim() ?? "";
+  });
   await grammar.click();
   await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | Chinese learning`);
 
-  await page.goto("/lessons/15");
+  await gotoSettled(page, "/lessons/15");
+  await expectHydrated(page.getByRole("button", { name: "Full page", exact: true }));
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const regions = page.locator('.table-scroll[role="region"]');
   await expect(regions.first()).toBeVisible();
   const labels = await regions.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));

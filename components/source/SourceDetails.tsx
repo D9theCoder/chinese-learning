@@ -7,16 +7,19 @@ export function SourceDetails({
   verification,
   extraction,
   content,
+  notes,
   id,
 }: {
   source: SourceObject;
   verification?: SourceObject;
   extraction?: string;
   content?: SourceObject;
+  notes?: readonly string[];
   id?: string;
 }) {
   const t = useT();
   const issues = strings(verification?.issues);
+  const allNotes = notes?.filter(Boolean) ?? [];
   return (
     <details className="source-details">
       <summary><T>Source & verification</T></summary>
@@ -63,6 +66,13 @@ export function SourceDetails({
         ) : null}
       </dl>
       {content ? <AudioNotice content={content} /> : null}
+      {allNotes.length ? (
+        <ul>
+          {allNotes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      ) : null}
       {issues.length ? (
         <ul>
           {issues.map((issue) => (

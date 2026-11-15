@@ -197,8 +197,8 @@ const schemas = {
   }).strict().refine((value) => value.answers.length <= value.entryIds.length && new Set(value.entryIds).size === value.entryIds.length),
   reviewSessions: z.object({
     id: z.literal("current"),
-    cardIds: z.array(z.string()).max(10),
-    completedIds: z.array(z.string()).max(10),
+    cardIds: z.array(z.string()).max(20),
+    completedIds: z.array(z.string()).max(20),
     kind: z.enum(["all", "recognition", "writing"]),
     updatedAt: timestamp,
   }).strict().refine((value) => new Set(value.cardIds).size === value.cardIds.length && new Set(value.completedIds).size === value.completedIds.length && value.completedIds.every((id) => value.cardIds.includes(id))),

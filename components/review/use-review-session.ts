@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Rating } from "ts-fsrs";
 import { db, type ReviewSession } from "@/lib/storage/db.client";
 import { rateCard } from "@/lib/review/fsrs";
+import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
 import { summarizeReviewCards } from "@/lib/review/summary";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -74,7 +75,7 @@ export function useReviewSession({
       ? saved
       : {
           id: "current",
-          cardIds: summary?.due.slice(0, 10).map((card) => card.id) ?? [],
+          cardIds: summary?.due.slice(0, REVIEW_ROUND_CAP).map((card) => card.id) ?? [],
           completedIds: [],
           kind: filter,
           updatedAt: "",
@@ -135,7 +136,7 @@ export function useReviewSession({
       () =>
         db.reviewSessions.put({
           id: "current",
-          cardIds: summary?.due.slice(0, 10).map((card) => card.id) ?? [],
+          cardIds: summary?.due.slice(0, REVIEW_ROUND_CAP).map((card) => card.id) ?? [],
           completedIds: [],
           kind: filter,
           updatedAt: new Date().toISOString(),

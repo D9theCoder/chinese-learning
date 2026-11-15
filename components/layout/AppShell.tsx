@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "cn";
 import { Tutor } from "@/components/tutor/Tutor";
 import { TutorProvider } from "@/components/tutor/TutorProvider";
+import { tutorEnabled } from "@/lib/tutor/enabled";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
@@ -20,11 +21,11 @@ import {
 } from "@/lib/navigation/destinations";
 
 function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[8px] px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden", className)} {...props} />;
+  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-(--radius-control) px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night md:hidden", className)} {...props} />;
 }
 
 const headerBarClass =
-  "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline [&>span:last-child]:min-w-0 [&>span:last-child]:[overflow-wrap:normal]";
+  "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline";
 /** Publishes the header and bottom-nav heights as --chrome-top and --chrome-nav,
  * so full-height views (the quiz stage, the docked tutor) line up with them at any text size. */
 function useChromeSize(header: RefObject<HTMLElement | null>, nav: RefObject<HTMLElement | null>) {
@@ -64,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             习
           </span>
-          <span>{t("Chinese learning")}</span>
+          <span className="min-w-0 [overflow-wrap:normal]">{t("Chinese learning")}</span>
         </Link>
         <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />
@@ -107,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         ))}
       </SlidingGroup>
-      <Tutor />
+      {tutorEnabled ? <Tutor /> : null}
     </TutorProvider>
   );
 }
