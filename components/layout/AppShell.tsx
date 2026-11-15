@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { BrandMark, BrandWordmark, brandName } from "@/components/brand/BrandMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Icon } from "./Icon";
@@ -58,14 +59,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         {t("Skip to content")}
       </a>
       <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:px-[max(28px,calc((100vw_-_1280px)/2))]">
-        <Link href="/" className={headerBarClass}>
-          <span
-            className="brand-mark grid size-[34px] flex-none place-items-center border border-brand-border text-(length:--type-title-compact) font-normal"
-            lang="zh-Hans"
-          >
-            习
-          </span>
-          <span className="min-w-0 [overflow-wrap:normal]">{t("Chinese learning")}</span>
+        <Link href="/" className={headerBarClass} aria-label={t("{name}, home", { name: brandName })}>
+          <BrandMark size={36} ground="night" />
+          <BrandWordmark ground="night" />
         </Link>
         <div className="flex flex-none items-center gap-1.5">
           <ThemeToggle />

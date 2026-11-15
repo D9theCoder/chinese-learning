@@ -41,7 +41,6 @@ colors:
   dialogue-border: "#e2e2dc"
   table-head: "#ecece7"
   skeleton: "#dadad4"
-  brand-border: "#6f7c99"
   header-muted: "#cfd6e6"
   rule: "#8fc0a6"
   rule-guide: "#c4dfd0"
@@ -241,8 +240,6 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 
 The owner reviewed the built copybook, kept its rounded and gamified direction, and directed the changes below. **They are the rules to build to; the code does not follow them yet.** Where a rule here conflicts with a later section of this document, this section wins, and the later section describes what is still in the code. The buildable specification is `docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md`; fold each rule into its main section and delete it here as its package lands.
 
-**Name and mark.** The product is **EZ Chinese**. The mark is "Ge-chan", an original sprout-eared character peeking over a copybook practice cell with a brush stroke and a cinnabar seal (`docs/kanban/ongoing/ez-chinese-logo/concept-b/`). It replaces the outlined 习 monogram. The wordmark is live text: **EZ** heavy in grid green, **Chinese** quieter in the ground's ink; it is never translated. Below about 28px use the simplified mark (head and cell outline only). Ge-chan is also the mascot, used one at a time and only on empty states, results, errors and the floating fun fact, never inside reading content.
-
 **One viewport first.** A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen.
 
 **Icons.** The interface uses its own SVG set in `components/icons/`, replacing `lucide-react`: 24px grid, 2px stroke, round caps, one filled accent shape per icon in `--icon-accent`, and a brush-like hand. Each icon has one short CSS gesture (300 to 500ms, `transform`, `opacity` or `stroke-dashoffset` only) that plays once when its host control is hovered or keyboard-focused, and once on press for touch. No gesture loops except the loader. Reduced motion and the Celebrations setting turn every gesture off.
@@ -254,6 +251,18 @@ The owner reviewed the built copybook, kept its rounded and gamified direction, 
 **Motion additions.** Two expressive moments join the permitted set, both off under reduced motion: canvas confetti (paper slips, cells, gold pips and seal squares with gravity, drag and flutter; a small pop for a clean character, two corner cannons for a finished goal or cleared quiz) and the floating daily fun fact (a note carried by Ge-chan that drifts across the lower third of the Express hub and Home once a day, pauses on hover or focus, never moves focus, and is a still note under reduced motion). Sheets and dialogs enter on the vertical axis only.
 
 **Desktop header as study bar.** From 760px the header holds the brand lockup, a global search field (`/` focuses it), a Today strip (reviews due, writing goal, continue the lesson; each hidden until it has something to say), the theme switch and Settings, at 64px tall. The rail keeps navigation.
+
+## Brand
+
+The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun, never translated, and lives outside the i18n catalogue (`brandName` in `components/brand/BrandMark.tsx`). The repository, package and IndexedDB names keep their old names so learner records stay reachable.
+
+**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `npm run assets:icons`, inside the maskable safe circle. The source concepts live in `docs/kanban/ongoing/ez-chinese-logo/concept-b/`.
+
+**Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
+
+**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating fun fact. Never inside reading content and never more than one on a screen.
+
+**Clearance.** The mark was generated to a brief forbidding resemblance to existing characters; that is a design constraint, not a trademark clearance. Do a visual similarity check against existing language-app mascots before public hosting.
 
 ## Colors
 
@@ -287,7 +296,7 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 - **Warning Gold** (`warning-background` / `warning-text`): partial material, practiced-but-not-mastered states, and availability warnings.
 - **Error Red** (`destructive`, `danger-background`, `error-text`): errors, failures, incorrect-answer band, and flagged items.
 
-**Surface details.** `dialogue-border` separates dialogue lines, `table-head` shades source-table headings, `skeleton` fills loading placeholders, and `brand-border` and `header-muted` outline the monogram and quiet the indigo header's secondary text.
+**Surface details.** `dialogue-border` separates dialogue lines, `table-head` shades source-table headings, `skeleton` fills loading placeholders, and `header-muted` quiets the indigo header's secondary text.
 
 **Control boundaries and pressable edges.** `control-border` meets (3:1) against surfaces and the study ground and is reserved for boundaries that must stay perceivable: text inputs, textareas, selects, checkboxes, outlined buttons, choice tiles, and the character-picker search group. Pressable controls also define paired darker bottom-edge tokens (`primary-edge`, `control-edge`, `accent-edge`, `danger-edge`, `success-edge`, `on-night-edge`) for the 3px resting edge. Row boundaries, table cells, and other separators stay on the quieter `border`. Focus blue (`focus`) identifies keyboard focus. The warning, error, writing-guide, writing-outline, writing-highlight, `selected-border` (`#3f8f6b`, dark `#5fb58c`), and translucent indigo `sheet-overlay` (`#141c2e70`, dark `#0a0c14b3`) tokens retain their specialized source roles. Scrollbars use a neutral `scrollbar-thumb` so page chrome does not compete with study content.
 
@@ -319,7 +328,7 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 
 ## Layout
 
-The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 7.5rem), plus the bottom safe area, leaving room for fixed navigation and the bottom result band as text grows. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains. The brand link has a 44px minimum activation height. Its decorative monogram retains the existing 34px square and 20px glyph while the adjacent product name grows and wraps at word boundaries with enlarged text.
+The centered application frame caps at (1320px). The mobile header has a minimum height of (76px), with (16px 24px) padding. Main content uses (32px 22px 7.5rem), plus the bottom safe area, leaving room for fixed navigation and the bottom result band as text grows. Below or at (420px), side padding becomes (18px) and the Settings text is hidden while its labeled icon remains. The brand link has a 44px minimum activation height and the accessible name "EZ Chinese, home"; its decorative mark is 36px and the live-text wordmark beside it scales with the learner's text size.
 
 At (760px), navigation becomes a left rail of (205px) that stays available while content scrolls: it is sticky at the viewport top with a (100dvh) height bound and its own overflow scroll, so every destination stays reachable at short window heights. Main content uses (40px 36px 60px). The home layout remains one column until (1040px), then uses two shrinkable columns with a (36px) gap and a (1.3fr / 1fr) ratio. Home's hero panel keeps compact top clearance above its title cells (`pt-28` on phones, `pt-24` on desktop) so the calligraphic mark sits cleanly beside the heading without an empty band. The reader caps at (900px); writing content caps at (580px), with a square canvas capped at (360px).
 
@@ -374,7 +383,7 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
-Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The outlined brand mark stays a 34px square. Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
 

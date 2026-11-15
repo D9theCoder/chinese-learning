@@ -1,5 +1,6 @@
 "use client";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { brandName } from "@/components/brand/BrandMark";
 import {
   createContext,
   useContext,
@@ -95,8 +96,8 @@ export function InstallApp() {
   const outcome = outcomeMessages[phase];
   return (
     <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5" aria-labelledby="install-app-title">
-      <h2 id="install-app-title">{t("Install Chinese learning")}</h2>
-      <p>{t("Open Chinese learning from your home screen or desktop in its own app window.")}</p>
+      <h2 id="install-app-title">{t("Install {name}", { name: brandName })}</h2>
+      <p>{t("Open {name} from your home screen or desktop in its own app window.", { name: brandName })}</p>
       {phase === "installed" || environment === "standalone" ? (
         <p role="status">{t("App installed. You can open it from your home screen or app launcher.")}</p>
       ) : (

@@ -195,7 +195,7 @@ export function ReviewPage({
             </div>
           ) : null}
           {!scoped.length ? (
-            <StudyEmpty>
+            <StudyEmpty mascot>
               <h2>{cards?.length ? t("No cards of this type") : t("No review cards yet")}</h2>
               <p>
                 <T>Enrollment is always your choice. Add a whole chapter below, or a single entry from its detail sheet in any word list.</T>

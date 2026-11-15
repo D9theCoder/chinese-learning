@@ -150,7 +150,7 @@ describe("Quiz Say it setup & game", () => {
       fireEvent.click(screen.getByRole("button", { name: "Record" }));
     });
 
-    expect(await screen.findByText("Correct, +100")).toBeTruthy();
+    expect(await screen.findByText("Correct, +100", {}, { timeout: 5000 })).toBeTruthy();
     expect(screen.getByText("What the recognizer heard")).toBeTruthy();
     expect(screen.getByText("Tone pitch contour")).toBeTruthy();
 

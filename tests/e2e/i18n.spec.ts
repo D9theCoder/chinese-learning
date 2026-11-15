@@ -7,7 +7,7 @@ test("interface switches to Indonesian and persists across pages", async ({ page
   await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/^Settings/);
-  await expect(page.locator("header .brand")).toContainText("Chinese learning");
+  await expect(page.locator("header .brand")).toContainText("EZ Chinese");
   await gotoSettled(page, "/quiz");
   await expect(page.getByRole("navigation", { name: "Navigasi utama" }).or(
     page.getByRole("navigation", { name: "Navigasi ponsel" }))).toBeVisible();

@@ -26,7 +26,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
     ["/express/topics/hsk-1-curated/essentials", "40 Essential Sentences · HSK 1 · Express Learn"],
   ]) {
     await page.goto(route);
-    await expect(page).toHaveTitle(route === "/" ? title : `${title} | Chinese learning`);
+    await expect(page).toHaveTitle(route === "/" ? title : `${title} | EZ Chinese`);
   }
   await page.goto("/express/grammar/word?book=dc2-ec1");
   const grammar = page.locator(".express-grammar-row .express-menu-row").first();
@@ -35,7 +35,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
     return (sr ? sr.textContent : el.textContent)?.trim() ?? "";
   });
   await grammar.click();
-  await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | Chinese learning`);
+  await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | EZ Chinese`);
 
   await gotoSettled(page, "/lessons/15");
   await expectHydrated(page.getByRole("button", { name: "Full page", exact: true }));

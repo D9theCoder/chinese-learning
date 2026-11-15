@@ -48,7 +48,6 @@
   --dialogue-border: #e2e2dc;
   --table-head: #ecece7;
   --skeleton: #dadad4;
-  --brand-border: #6f7c99;
   --header-muted: #cfd6e6;
   --writing-border: #807b72;
   --writing-guide: #dcdcd6;
@@ -164,7 +163,6 @@
   --dialogue-border: #322f2a;
   --table-head: #26241f;
   --skeleton: #2d2b26;
-  --brand-border: #687391;
   --header-muted: #c9cfde;
   --writing-border: #888378;
   --writing-guide: #322f2a;
@@ -403,10 +401,6 @@ p {
 }
 .express-grammar-example .source-fields {
   margin-top: 14px;
-}
-.brand > span:last-child {
-  min-width: 0;
-  overflow-wrap: normal;
 }
 .bottom-nav a {
   flex: 1 0 4em;

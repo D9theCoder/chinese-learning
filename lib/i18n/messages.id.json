@@ -143,7 +143,6 @@
   "Checking your review cards...": "Memeriksa kartu ulasan Anda...",
   "Checking…": "Memeriksa…",
   "Chinese": "Mandarin",
-  "Chinese learning": "Chinese learning",
   "Chinese study and homework help": "Belajar Mandarin dan bantuan PR",
   "Chinese text size": "Ukuran teks Mandarin",
   "Chinese tutor": "Tutor bahasa Mandarin",
@@ -360,7 +359,6 @@
   "Include optional": "Sertakan opsional",
   "Incoming": "Dari cadangan",
   "Indonesian": "Indonesia",
-  "Install Chinese learning": "Pasang Chinese learning",
   "Install Mandarin voice pack": "Pasang paket suara Mandarin",
   "Install app": "Pasang aplikasi",
   "Install from your browser menu": "Pasang dari menu browser Anda",
@@ -526,7 +524,6 @@
   "On-device recognition reported a network error. Check your connection and try again.": "Pengenalan di perangkat melaporkan kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
   "On-device speech recognition is not available in this browser. Record yourself and self-rate instead.": "Pengenalan ucapan di perangkat tidak tersedia di browser ini. Rekam diri Anda dan nilai secara mandiri.",
   "On-device transcript": "Transkrip di perangkat",
-  "Open Chinese learning from your home screen or desktop in its own app window.": "Buka Chinese learning dari layar utama atau desktop Anda, dalam jendela aplikasinya sendiri.",
   "Open Manage cards to resume any card with its existing schedule.": "Buka Kelola kartu untuk melanjutkan kartu apa pun dengan jadwalnya yang sudah ada.",
   "Open OpenAI sign-in": "Buka halaman masuk OpenAI",
   "Open grammar point": "Buka poin tata bahasa",
@@ -1147,5 +1144,8 @@
   "{today} of {goal} characters today": "{today} dari {goal} karakter hari ini",
   "{words} words · {chapters} chapters": "{words} kata · {chapters} bab",
   "· Lesson {number}": "· Pelajaran {number}",
-  "×{level} combo": "Kombo ×{level}"
+  "×{level} combo": "Kombo ×{level}",
+  "{name}, home": "{name}, beranda",
+  "Install {name}": "Pasang {name}",
+  "Open {name} from your home screen or desktop in its own app window.": "Buka {name} dari layar utama atau desktop Anda, dalam jendela aplikasinya sendiri."
 }

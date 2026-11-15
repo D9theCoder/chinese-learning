@@ -7,7 +7,7 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await expect(page.locator('main a[href="/quiz"]')).toBeVisible();
 
   await nav.getByRole("link", { name: "Learn", exact: true }).click();
-  await expect(page).toHaveTitle("Learn | Chinese learning");
+  await expect(page).toHaveTitle("Learn | EZ Chinese");
   await page.getByRole("navigation", { name: "Learn activities" }).getByRole("link", { name: /Textbook lessons/ }).click();
   await expect(page.getByRole("heading", { name: "Your lessons", exact: true })).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
@@ -17,7 +17,7 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
 
   await nav.getByRole("link", { name: "Practice", exact: true }).click();
-  await expect(page).toHaveTitle("Practice | Chinese learning");
+  await expect(page).toHaveTitle("Practice | EZ Chinese");
   await page.getByRole("navigation", { name: "Practice activities" }).getByRole("link", { name: /Handwriting/ }).click();
   await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Practice");

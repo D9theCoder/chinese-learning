@@ -1,4 +1,4 @@
-# Product
+# Product: EZ Chinese
 
 <!-- impeccable:product-schema 1 -->
 
@@ -36,6 +36,8 @@ uses English labels. Canonical Chinese content and printed pinyin remain in
 their original languages. Confirmed by the owner on 2026-10-14.
 
 ## Product Purpose
+
+The product is **EZ Chinese** (renamed from "Chinese learning" on 2026-11-15; the mark is the Ge-chan character described in `DESIGN.md` "Brand").
 
 Make the supplied textbook corpus usable for canonical reading and lookup alongside mobile-first, interactive practice across vocabulary, grammar, dialogue, handwriting, and exercises. Success means returning to a lesson or activity and continuing study with source content and personal progress intact.
 

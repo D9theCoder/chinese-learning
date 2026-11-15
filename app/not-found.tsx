@@ -4,7 +4,7 @@ import { T } from "@/components/ui/T";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 export default function NotFound() {
   return (
-    <StudyEmpty>
+    <StudyEmpty mascot>
       <h1><T>This content is not available</T></h1>
       <p><T>This lesson or item is not in your textbook files.</T></p>
       <Button asChild>

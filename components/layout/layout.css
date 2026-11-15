@@ -11,16 +11,8 @@
   font-size: var(--type-brand);
   font-weight: 650;
 }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--brand-border);
-  width: 34px;
-  height: 34px;
-  flex: none;
-  font-size: var(--type-title-compact);
-  font-weight: 400;
-}
+[data-slot="brand-mark"] { flex: none; }
+.brand { gap: 10px; }
 .header-settings {
   display: flex;
   align-items: center;
@@ -108,3 +100,18 @@
     padding-right: 18px;
   }
 }
+
+/* EZ Chinese wordmark: live text so it scales with the learner's text size.
+   EZ is heavy in grid green (rule green on the night header, the darker
+   selected-border on paper); Chinese is quieter in the ground's ink. */
+.brand-wordmark {
+  min-width: 0;
+  overflow-wrap: normal;
+  font-size: var(--type-brand);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-wordmark-ez { font-weight: 750; color: var(--selected-border); }
+.brand-wordmark-name { font-weight: 600; color: var(--primary); }
+.brand-wordmark[data-ground="night"] .brand-wordmark-ez { color: var(--rule); }
+.brand-wordmark[data-ground="night"] .brand-wordmark-name { color: var(--on-night); }
