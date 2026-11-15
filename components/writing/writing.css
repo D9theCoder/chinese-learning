@@ -80,24 +80,17 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Canvas confetti (components/writing/Confetti.tsx). The pop covers its
-   positioned parent; the cannons cover the viewport, below dialogs and sheets.
-   Both are separate layers: nothing transforms the writing surface. */
+/* Canvas confetti (components/writing/Confetti.tsx): one fixed, viewport-sized
+   layer at the body for both tiers, so it never widens a page or a sheet and
+   never transforms the writing surface. The pop sits above sheets (it belongs
+   to the character just written); the cannons stay below overlays. */
+.confetti-anchor { position: absolute; inset: 0; pointer-events: none; }
 .confetti-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 5;
+  z-index: 45;
   pointer-events: none;
 }
-.confetti-canvas[data-tier="cannons"] {
-  position: fixed;
-  z-index: 45;
-}
-/* The pop may fly a little past the character box. */
-.confetti-canvas[data-tier="pop"] {
-  inset: -30% -40%;
-  width: auto;
-  height: auto;
-}
+.confetti-canvas[data-tier="pop"] { z-index: 60; }

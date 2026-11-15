@@ -29,7 +29,8 @@ type Particle = {
 const colorTokens = ["--gold", "--glow", "--cinnabar", "--accent", "--selected-border", "--surface"];
 const STEP = 1 / 120;
 const GRAVITY = 980;
-const DRAG = 1.6;
+// Tuned so cannon pieces clear a 720–915px viewport in about 2.2s (90th percentile).
+const DRAG = 0.8;
 
 function readColors(element: Element) {
   const style = getComputedStyle(element);
@@ -66,9 +67,7 @@ function makeParticle(x: number, y: number, angle: number, speed: number, colors
   };
 }
 
-function popParticles(width: number, height: number, count: number, colors: string[]) {
-  const x = width / 2;
-  const y = height * 0.45;
+function popParticles(x: number, y: number, count: number, colors: string[]) {
   return Array.from({ length: count }, () =>
     makeParticle(x, y, -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, 260 + Math.random() * 300, colors, Math.random() * 0.06),
   );
@@ -99,7 +98,7 @@ function step(particle: Particle, dt: number) {
   particle.life += dt;
   const drag = Math.exp(-DRAG * dt);
   particle.vx *= drag;
-  particle.vy = particle.vy * drag + GRAVITY * dt * (particle.shape === "pip" ? 0.9 : 0.55);
+  particle.vy = particle.vy * drag + GRAVITY * dt * (particle.shape === "pip" ? 1.4 : 1.15);
   particle.swayPhase += particle.swaySpeed * dt;
   particle.x += (particle.vx + Math.sin(particle.swayPhase) * 38) * dt;
   particle.y += particle.vy * dt;
@@ -161,6 +160,7 @@ export function Confetti({
   onDone?: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(true);
   // Rendering waits for the client so a portal target exists.
   const mounted = useSyncExternalStore(noSubscription, () => true, () => false);
@@ -180,7 +180,10 @@ export function Confetti({
       });
       return;
     }
-    const box = mode === "cannons" ? { width: innerWidth, height: innerHeight } : canvas.getBoundingClientRect();
+    // Both tiers draw on one fixed, viewport-sized canvas, so nothing can widen
+    // the page or a scrolling sheet; the pop starts from its anchor's box.
+    const box = { width: innerWidth, height: innerHeight };
+    const origin = anchorRef.current?.getBoundingClientRect();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(box.width * ratio);
     canvas.height = Math.round(box.height * ratio);
@@ -189,8 +192,14 @@ export function Confetti({
     const pieces =
       mode === "cannons"
         ? cannonParticles(box.width, box.height, count ?? 90, colors)
-        : popParticles(box.width, box.height, Math.min(count ?? 24, 30), colors);
-    const limit = mode === "cannons" ? 2.6 : 1;
+        : popParticles(
+            origin ? origin.left + origin.width / 2 : box.width / 2,
+            origin ? origin.top + origin.height * 0.45 : box.height * 0.45,
+            Math.min(count ?? 24, 30),
+            colors,
+          );
+    // A safety cap only: cannons end when the last piece has fallen past the edge.
+    const limit = mode === "cannons" ? 3.5 : 1;
     let frame = 0;
     let last = performance.now();
     let carry = 0;
@@ -227,9 +236,14 @@ export function Confetti({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
   if (!active) return null;
-  const canvas = <canvas ref={canvasRef} aria-hidden="true" className="confetti-canvas" data-tier={tier} />;
-  // The cannons cover the viewport, so they render at the body: a transformed
-  // ancestor (an animated sheet) would otherwise confine a fixed canvas.
-  if (tier === "cannons") return mounted ? createPortal(canvas, document.body) : null;
-  return canvas;
+  // The canvas renders at the body: a transformed ancestor (an animated sheet)
+  // would otherwise confine a fixed canvas. The anchor marks where a pop starts.
+  return (
+    <>
+      {tier === "pop" ? <span ref={anchorRef} className="confetti-anchor" aria-hidden="true" /> : null}
+      {mounted
+        ? createPortal(<canvas ref={canvasRef} aria-hidden="true" className="confetti-canvas" data-tier={tier} />, document.body)
+        : null}
+    </>
+  );
 }

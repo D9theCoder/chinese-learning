@@ -52,13 +52,22 @@ export function FloatingFunFact() {
     return () => clearTimeout(timer);
   }, [eligible, phase]);
 
-  if (!fact || phase !== "shown") return null;
+  if (!fact) return null;
   const leave = () => {
     setPhase("gone");
     // Once per day per device: the note does not return until tomorrow.
     void savePreference("funFactSeen", today).catch(() => undefined);
   };
+  // The live region stays mounted empty so its text is announced, once, when the note arrives.
+  const announcement = (
+    <p className="sr-only" role="status">
+      {phase === "shown" ? t("Fun fact of the day: {title}", { title: fact.title }) : ""}
+    </p>
+  );
+  if (phase !== "shown") return announcement;
   return (
+    <>
+    {announcement}
     <aside
       className="fun-fact-float"
       data-still={still || undefined}
@@ -74,9 +83,6 @@ export function FloatingFunFact() {
         }
       }}
     >
-      <p className="sr-only" role="status">
-        {t("Fun fact of the day: {title}", { title: fact.title })}
-      </p>
       <div className="fun-fact-bob">
         <BrandMark size={52} className="fun-fact-mascot" />
         <div className="fun-fact-note">
@@ -114,5 +120,6 @@ export function FloatingFunFact() {
         </div>
       </div>
     </aside>
+    </>
   );
 }
