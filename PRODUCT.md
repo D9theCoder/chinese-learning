@@ -359,6 +359,14 @@ Shield, and Skip power-ups.
 - Quiz results never mark lessons studied, enroll review cards, change
   handwriting status, or count toward the backup reminder.
 
+Settings (2026-11-16) also carries: lesson layout, tone colours in pinyin,
+"Open lessons where I left off" (gates `?resume`), the daily writing goal (3, 5
+or 10 characters), quiz defaults (the saved quiz setup's difficulty, length and
+lanterns), the daily fun fact, playing a word when its sheet opens, and
+Celebrations (Full, Subtle, Off; the device's reduced-motion setting always
+wins). Each is a backed-up preference with a default; older backups restore to
+the defaults.
+
 ## Product Principles
 
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks

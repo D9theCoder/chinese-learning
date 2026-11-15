@@ -3,7 +3,7 @@ import { waitForLearnerDatabase } from "./support";
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
-  await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).toBeVisible();
   // SSR renders the controls before Dexie's asynchronous upgrade completes.
   // Do not let the seeder create an empty version-1 database during hydration.
   await waitForLearnerDatabase(page);

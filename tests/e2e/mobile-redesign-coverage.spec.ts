@@ -3,7 +3,7 @@ import { expectRevealed, openReaderView, setReaderLayout, waitForLearnerDatabase
 
 async function openStorage(page: Page) {
   await page.goto("/settings");
-  await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).toBeVisible();
   await waitForLearnerDatabase(page);
 }
 

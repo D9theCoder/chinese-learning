@@ -318,6 +318,10 @@ p {
 [data-tone="4"] {
   color: var(--tone-4);
 }
+/* Settings > Tone colours off: pinyin keeps its marks in plain ink. */
+:root[data-tone-colors="off"] :is([data-tone="1"], [data-tone="2"], [data-tone="3"], [data-tone="4"]) {
+  color: inherit;
+}
 .hide-pinyin .pinyin {
   display: none;
 }

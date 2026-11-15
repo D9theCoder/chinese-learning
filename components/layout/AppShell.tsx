@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
+import { PreferenceAttributes } from "./PreferenceAttributes";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "cn";
 import { Tutor } from "@/components/tutor/Tutor";
@@ -102,6 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
           <p>{t("Your learning records stay on this device.")}</p>
         </SlidingGroup>
+        <PreferenceAttributes />
         <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>

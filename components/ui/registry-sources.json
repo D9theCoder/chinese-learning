@@ -171,6 +171,7 @@
     "components/ui/labeled-field.tsx",
     "components/ui/checkbox-field.tsx",
     "components/ui/study-alert.tsx",
-    "components/ui/study-sheet.tsx"
+    "components/ui/study-sheet.tsx",
+    "components/ui/setting-row.tsx"
   ]
 }

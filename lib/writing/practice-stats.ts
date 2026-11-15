@@ -31,7 +31,7 @@ type Finished = Pick<WritingAttempt, "character" | "completed" | "completedAt" |
  * once per local day, keeping its best (fewest-mistakes) attempt, so repeating
  * one character neither meets the goal nor farms XP.
  */
-export function summarizePractice(attempts: Finished[], now = new Date()): PracticeSummary {
+export function summarizePractice(attempts: Finished[], now = new Date(), goal: number = dailyGoal): PracticeSummary {
   const best = new Map<string, Finished>();
   for (const attempt of attempts) {
     if (!attempt.completed || !attempt.completedAt) continue;
@@ -59,8 +59,8 @@ export function summarizePractice(attempts: Finished[], now = new Date()): Pract
     level: Math.floor(xp / xpPerLevel) + 1,
     levelXp: xp % xpPerLevel,
     today,
-    goal: dailyGoal,
-    goalMet: today >= dailyGoal,
+    goal,
+    goalMet: today >= goal,
     streak,
   };
 }

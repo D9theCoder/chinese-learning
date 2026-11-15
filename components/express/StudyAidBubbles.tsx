@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useAppPreferences } from "@/lib/storage/preferences";
 import Link from "next/link";
 import { ChevronRightIcon } from "@/components/icons";
 import { Bubble } from "@/components/ui/bubble";
@@ -82,8 +83,10 @@ export function StudyAidBubbles({
 /** Date-stable fun fact popover for the Express Learn hub. */
 export function DailyFunFactBubble() {
   const t = useT();
+  const preferences = useAppPreferences();
   const fact = useMemo(() => getDailyFunFact(), []);
-  if (!fact) return null;
+  // Settings > Fun fact of the day can turn it off.
+  if (!fact || preferences?.funFact === false) return null;
 
   return (
     <Bubble

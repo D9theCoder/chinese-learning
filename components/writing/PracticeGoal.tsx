@@ -4,6 +4,7 @@ import { CheckIcon, FlameIcon, StarIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/storage/db.client";
+import { useAppPreferences } from "@/lib/storage/preferences";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
@@ -11,6 +12,7 @@ import { T } from "@/components/ui/T";
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
   const t = useT();
+  const preferences = useAppPreferences();
   const all = useLiveQuery(async () => {
     try {
       return await db.writingAttempts.toArray();
@@ -20,7 +22,7 @@ export function PracticeGoal() {
     }
   }, []);
   if (!all) return null;
-  const summary = summarizePractice(all);
+  const summary = summarizePractice(all, new Date(), preferences?.writingGoal);
   return (
     <NightPanel
       className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"

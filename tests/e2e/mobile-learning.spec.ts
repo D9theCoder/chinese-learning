@@ -74,21 +74,19 @@ test("select menus and search tabs preserve preferences, character context, and 
   await mkdir(".impeccable/review", { recursive: true });
   await page.goto("/settings");
   await expectRevealed(page);
-  const size = page.getByRole("combobox", { name: "Chinese text size" });
-  await expect(size).toHaveText("Regular");
-  await size.focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("listbox")).toBeVisible();
-  await page.keyboard.press("End");
-  await expect(page.getByRole("option", { name: "Larger", exact: true })).toBeFocused();
+  // Two exclusive options are a segmented control, operable by keyboard.
+  const size = page.getByRole("group", { name: "Chinese text size" });
+  const larger = size.getByRole("button", { name: "Larger", exact: true });
+  await expect(size.getByRole("button", { name: "Regular", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await larger.focus();
   await page.keyboard.press("Enter");
-  await expect(size).toHaveText("Larger");
-  await expect(size).toBeFocused();
+  await expect(larger).toHaveAttribute("aria-pressed", "true");
+  await expect(larger).toBeFocused();
   await expect.poll(async () => (await records(page, "preferences"))
     .find((preference) => preference.id === "fontSize")?.value).toBe("large");
   await page.reload();
   await expectRevealed(page);
-  await expect(size).toHaveText("Larger");
+  await expect(larger).toHaveAttribute("aria-pressed", "true");
 
   await page.goto("/vocabulary");
   await expectRevealed(page);
@@ -198,8 +196,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await desktop.goto(`${baseURL}/settings`);
   await expectRevealed(desktop);
-  await desktop.getByRole("combobox", { name: "Chinese text size" }).click();
-  await expect(desktop.getByRole("listbox")).toBeVisible();
+  await expect(desktop.getByRole("group", { name: "Chinese text size" })).toBeVisible();
   await desktop.screenshot({ path: ".impeccable/review/desktop-select-settings.png", animations: "disabled" });
   await desktop.close();
   expect(errors).toEqual([]);

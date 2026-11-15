@@ -10,7 +10,8 @@ import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { SheetContent, SheetClose, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { StudySheet as Sheet } from "@/components/ui/study-sheet";
 import { SourceDetails } from "@/components/source/SourceDetails";
-import { SoundButton } from "@/components/pronunciation/Pronunciation";
+import { SoundButton, usePronunciation } from "@/components/pronunciation/Pronunciation";
+import { useAppPreferences } from "@/lib/storage/preferences";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import {
   CharacterPracticeLinks,
@@ -154,6 +155,22 @@ function VocabularyRows({
     setSelected(entry);
     notify("");
   }
+  // Settings > "Play a word when its sheet opens": speak once per opened word.
+  const speech = usePronunciation();
+  const autoPlay = useAppPreferences()?.autoPlayWord === true;
+  const spokenFor = useRef<string | null>(null);
+  useEffect(() => {
+    const id = activeEntry ? String(activeEntry.id) : null;
+    if (!id) {
+      spokenFor.current = null;
+      return;
+    }
+    if (!autoPlay || docked || spokenFor.current === id || !speech?.state.available) return;
+    const hanzi = text(activeEntry?.hanzi);
+    if (!hanzi) return;
+    spokenFor.current = id;
+    speech.speak(`vocabulary-sheet:${id}`, hanzi);
+  }, [activeEntry, autoPlay, docked, speech]);
   const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const { progress } = writing;
   const { marks } = study;

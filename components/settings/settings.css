@@ -1,0 +1,80 @@
+/* Styles owned by components/settings. */
+
+.settings-title { margin-bottom: 16px; }
+/* Phones: the section list is a chip row that scrolls to each group. */
+.settings-sections ul {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.settings-sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--muted);
+  color: var(--primary);
+  font-size: var(--type-label);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.settings-sections a:hover { background: var(--accent); }
+.settings-groups > section { scroll-margin-top: 16px; }
+.settings-groups > * + * { margin-top: 16px; }
+
+/* From 1040px the groups sit in two columns (Reading beside Study, so both
+   fit the first screen), with the section list as a chip row above them. */
+@media (min-width: 1040px) {
+  .settings-title { margin-bottom: 12px; }
+  .settings-sections ul { margin-bottom: 14px; }
+  .settings-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .settings-groups > * + * { margin-top: 0; }
+  .settings-groups > .setting-group + .setting-group { margin-top: 0; }
+  .settings-groups > :not(.setting-group) { grid-column: 1 / -1; }
+  .settings-groups .setting-row-text { flex-basis: 200px; }
+  .settings-groups .setting-row { padding: 8px 0; }
+}
+
+.settings-backup > * + * { margin-top: 0; }
+
+/* A saved preference is a passing toast at the foot of the screen. */
+.settings-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--radius-control);
+  background: var(--night);
+  color: var(--on-night);
+  font-size: var(--type-label);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  translate: -50% 0;
+  animation: settings-toast-in var(--motion-sheet-enter) var(--motion-ease-out) both;
+}
+.settings-toast[data-failed] { background: var(--destructive); color: #fff; }
+.settings-toast [data-slot="button"] { color: inherit; }
+@media (min-width: 760px) {
+  .settings-toast { bottom: 24px; }
+}
+@keyframes settings-toast-in {
+  from { opacity: 0; translate: -50% 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-toast { animation: none; }
+}

@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { SlidingGroup } from "@/components/ui/sliding-group";
+import { SettingRow } from "@/components/ui/setting-row";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { readPreference, setPreference, subscribeTheme, type ThemePreference } from "@/lib/ui/theme";
 
@@ -16,9 +17,8 @@ export function AppearanceSetting() {
   const t = useT();
   const preference = useSyncExternalStore(subscribeTheme, readPreference, () => "system" as const);
   return (
-    <section aria-labelledby="appearance-title">
-      <h3 id="appearance-title">{t("Appearance")}</h3>
-      <SlidingGroup segmented role="group" aria-labelledby="appearance-title">
+    <SettingRow label={t("Theme")} hint={t("The header's sky switch sets the same choice.")} labelId="appearance-title">
+      <SlidingGroup segmented data-size="sm" role="group" aria-labelledby="appearance-title">
         {options.map((option) => (
           <Button key={option.value} variant="secondary" aria-pressed={preference === option.value}
             onClick={() => setPreference(option.value)}>
@@ -26,6 +26,6 @@ export function AppearanceSetting() {
           </Button>
         ))}
       </SlidingGroup>
-    </section>
+    </SettingRow>
   );
 }

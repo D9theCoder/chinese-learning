@@ -1,16 +1,21 @@
 "use client";
-import { useRef, useState } from "react";
-import { savePreference, useReadingPreferences } from "@/lib/storage/preferences";
+import { useEffect, useRef, useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { celebrationLevels, readPreference, savePreference, useAppPreferences, writingGoals, type Celebrations, type PreferenceId } from "@/lib/storage/preferences";
+import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/auto-queue.client";
+import { difficultyLabels } from "@/lib/quiz/labels";
+import { quizDifficulties, quizLengths, quizLives } from "@/lib/quiz/types";
 import { BackupError, MAX_BACKUP_BYTES, exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
 import { db } from "@/lib/storage/db.client";
 import type { BackupPreview } from "@/lib/backup/backup";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Card } from "@/components/ui/card";
-import { CheckboxField } from "@/components/ui/checkbox-field";
-import { LabeledField as Field } from "@/components/ui/labeled-field";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SettingGroup, SettingRow } from "@/components/ui/setting-row";
+import { SlidingGroup } from "@/components/ui/sliding-group";
+import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Icon } from "@/components/layout/Icon";
 import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
@@ -26,11 +31,112 @@ import { clearSourceCache } from "@/lib/storage/source-cache";
 
 const cellClass = "border border-border px-2 py-1.5 text-left";
 const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
+const sections = [
+  { id: "reading", label: "Reading" },
+  { id: "study", label: "Study" },
+  { id: "sound", label: "Sound" },
+  { id: "appearance", label: "Appearance" },
+  { id: "data", label: "Data" },
+] as const;
+const celebrationLabels: Record<Celebrations, string> = { full: "Full", subtle: "Subtle", off: "Off" };
+
+/** Two to four exclusive options: a small segmented control. */
+function Segmented<V extends string | number>({
+  labelledBy,
+  value,
+  options,
+  onChange,
+}: {
+  labelledBy: string;
+  value: V;
+  options: readonly { value: V; label: string }[];
+  onChange: (value: V) => void;
+}) {
+  return (
+    <SlidingGroup segmented data-size="sm" role="group" aria-labelledby={labelledBy}>
+      {options.map((option) => (
+        <Button key={String(option.value)} variant="secondary" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>
+          {option.label}
+        </Button>
+      ))}
+    </SlidingGroup>
+  );
+}
+
+type QuizSetupValue = { difficulty?: string; length?: number; lives?: number } & Record<string, unknown>;
+
+/** The quiz setup's difficulty, length and lanterns, read from and written to the saved `quiz-setup`. */
+function QuizDefaults({ onSaved, onFailed }: { onSaved: () => void; onFailed: () => void }) {
+  const t = useLanguage().t;
+  const stored = useLiveQuery(async () => {
+    try {
+      const raw = await readPreference("quiz-setup");
+      return typeof raw === "string" ? (JSON.parse(raw) as QuizSetupValue) : {};
+    } catch {
+      return {};
+    }
+  }, []);
+  const setup: QuizSetupValue = stored ?? {};
+  async function change(patch: QuizSetupValue) {
+    try {
+      const raw = await readPreference("quiz-setup");
+      const current = typeof raw === "string" ? (JSON.parse(raw) as QuizSetupValue) : {};
+      await savePreference("quiz-setup", JSON.stringify({ ...current, ...patch }));
+      onSaved();
+    } catch {
+      onFailed();
+    }
+  }
+  return (
+    <>
+      <SettingRow label={t("Quiz difficulty")} hint={t("Where a new quiz starts.")} labelId="setting-quiz-difficulty">
+        <Segmented
+          labelledBy="setting-quiz-difficulty"
+          value={quizDifficulties.find((level) => level === setup.difficulty) ?? "medium"}
+          options={quizDifficulties.map((level) => ({ value: level, label: t(difficultyLabels[level]) }))}
+          onChange={(difficulty) => void change({ difficulty })}
+        />
+      </SettingRow>
+      <SettingRow label={t("Quiz length")} labelId="setting-quiz-length">
+        <Segmented
+          labelledBy="setting-quiz-length"
+          value={quizLengths.find((length) => length === setup.length) ?? 10}
+          options={quizLengths.map((length) => ({ value: length, label: String(length) }))}
+          onChange={(length) => void change({ length })}
+        />
+      </SettingRow>
+      <SettingRow label={t("Quiz lanterns")} labelId="setting-quiz-lives">
+        <Segmented
+          labelledBy="setting-quiz-lives"
+          value={quizLives.find((lives) => lives === setup.lives) ?? 5}
+          options={quizLives.map((lives) => ({ value: lives, label: lives === 5 ? t("5, relaxed") : t("3, strict") }))}
+          onChange={(lives) => void change({ lives })}
+        />
+      </SettingRow>
+    </>
+  );
+}
+
 export function SettingsPage() {
   const { t, language } = useLanguage();
-  const preferences = useReadingPreferences();
-  const [message, setMessageText] = useState<{ key: string; params?: Params; failed: boolean } | null>(null);
-  const setMessage = (value: string, error = true, params?: Params) => setMessageText({ key: value, params, failed: error });
+  const preferences = useAppPreferences();
+  const [message, setMessageText] = useState<{ key: string; params?: Params; failed: boolean; serial: number } | null>(null);
+  const serial = useRef(0);
+  const setMessage = (value: string, error = true, params?: Params) =>
+    setMessageText({ key: value, params, failed: error, serial: ++serial.current });
+  // A saved preference is a passing toast; failures stay until dismissed.
+  useEffect(() => {
+    if (!message || message.failed) return;
+    const timer = setTimeout(() => setMessageText((current) => (current?.serial === message.serial ? null : current)), 3200);
+    return () => clearTimeout(timer);
+  }, [message]);
+  const [autoQueue, setAutoQueue] = useState(true);
+  useEffect(() => {
+    // Read after mount: the setting lives in this browser's storage.
+    const timer = setTimeout(() => setAutoQueue(autoQueueEnabled()), 0);
+    return () => clearTimeout(timer);
+  }, []);
+  const fileInput = useRef<HTMLInputElement>(null);
   type BackupSelection = {
     file: string;
     name: string;
@@ -105,183 +211,236 @@ export function SettingsPage() {
       });
     }
   }
-  return (
-    <>
-      <div className="mb-[30px]">
-        <h1>{t("Settings & your data")}</h1>
-        <p className="text-muted-foreground">{t("Keep study preferences and independent backups on your terms.")}</p>
-      </div>
-      <InstallApp />
-      <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
-        <h2>{t("Reading preferences")}</h2>
-        <AppearanceSetting />
-        <LanguageSetting />
-        <div className="my-[18px] flex flex-wrap items-center gap-2.5">
-          <CheckboxField
-            checked={preferences?.pinyin !== false}
-            onCheckedChange={(checked) =>
-              void savePreference("pinyin", checked === true).catch(() => setMessage("Preference could not be saved."))
-            }
-          >
-            {t("Show printed pinyin")}
-          </CheckboxField>
-          <CheckboxField
-            checked={preferences?.meanings !== false}
-            onCheckedChange={(checked) =>
-              void savePreference("meanings", checked === true).catch(() => setMessage("Preference could not be saved."))
-            }
-          >
-            {t("Show English meanings and explanations")}
-          </CheckboxField>
-        </div>
-        <Field label={t("Chinese text size")} htmlFor="font-size">
-          <Select
-            value={preferences?.fontSize ?? "regular"}
-            onValueChange={(value) =>
-              void savePreference("fontSize", value === "large" ? "large" : "regular").catch(() =>
-                setMessage("Preference could not be saved."),
-              )
-            }
-          >
-            <SelectTrigger id="font-size">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent position="popper" align="start">
-              <SelectItem value="regular">{t("Regular")}</SelectItem>
-              <SelectItem value="large">{t("Larger")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </Field>
-      </Card>
-      <VoiceSetting />
-      <AudioCredits />
-      {tutorEnabled ? <TutorSetting /> : null}
-      <Card className="mb-[26px] block gap-0 rounded-(--radius) bg-surface p-6">
-        <h2>{t("Cached study content")}</h2>
-        <p>
-          {t("Search and Express keep recently loaded content on this device for faster return visits. Cached content may remain readable after sign-out.")}
-        </p>
-        <p className="text-(length:--type-label) text-muted-foreground">
-          {t("Up to 100 responses or 10 MiB, retained for seven days. Clearing this cache does not remove progress, preferences, or backups.")}
-        </p>
-        <Button
-          variant="secondary"
-          disabled={busy}
-          onClick={async () => {
-            setBusy(true);
-            try {
-              await clearSourceCache();
-              setMessage("Cached study content cleared. Your learning records were kept.", false);
-            } catch {
-              setMessage("Cached content could not be cleared. Check browser storage and retry.");
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          {t("Clear cached study content")}
-        </Button>
-      </Card>
-      <h2 id="backups">{t("Export and restore")}</h2>
-      <BackupStatus />
-      <p className="text-(length:--type-label) text-muted-foreground">
-        {t("Browser storage can be evicted. A backup includes your learning records; keep it private.")}
+  const previewTable = selection?.preview ? (
+    <div className="overflow-x-auto">
+      <p className="my-1">
+        <strong>{selection.name}</strong>
       </p>
-      <Button onClick={() => void exportBackup()} disabled={busy}>
-        {t("Export backup")}
-      </Button>
-      <Field
-        className="my-4"
-        label={t("Choose a backup to restore")}
-        htmlFor="backup-file"
-      >
-        <Input
-          id="backup-file"
-          className="max-w-[28rem]"
-          type="file"
-          accept="application/json,.json"
-          disabled={busy}
-          onChange={(event) => {
-            const request = ++selectionRequest.current;
-            setSelection(null);
-            const file = event.target.files?.[0];
-            if (file && file.size <= MAX_BACKUP_BYTES)
-              void file
-                .text()
-                .then((text) => previewSelection(text, file.name, request))
-                .catch(() => {
-                  if (request === selectionRequest.current) setMessage("This backup could not be read.");
-                });
-            else if (file) setMessage("Choose a backup smaller than 50 MB.");
-          }}
-        />
-      </Field>
-      {selection?.error ? <Alert variant="error">{t(selection.error)}</Alert> : null}
-      {selection && !selection.error ? (
-        <Alert variant="warning">
-          <p>
-            {t("Restore will merge records by ID and replace matching local records. Export your current data first if you want to retain a separate copy.")}
-          </p>
-          {selection.preview ? (
-            <div className="my-2 overflow-x-auto">
-              <p className="my-1">
-                <strong>{selection.name}</strong>
-              </p>
-              <p className="my-1 text-(length:--type-label) text-muted-foreground">
-                {t("Exported {date} · schema version {version}", {
-                  date: new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(
-                    new Date(selection.preview.exportedAt),
-                  ),
-                  version: selection.preview.schemaVersion,
-                })}
-              </p>
-              <table className="w-full border-collapse text-(length:--type-label)">
-                <thead>
-                  <tr>
-                    <th scope="col" className={headCellClass}>
-                      {t("Records")}
-                    </th>
-                    <th scope="col" className={headCellClass}>
-                      {t("Incoming")}
-                    </th>
-                    <th scope="col" className={headCellClass}>
-                      {t("Additions")}
-                    </th>
-                    <th scope="col" className={headCellClass}>
-                      {t("Replacements")}
-                    </th>
-                    <th scope="col" className={headCellClass}>
-                      {t("Duplicate IDs")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(selection.preview.stores).map(([store, counts]) => (
-                    <tr key={store}>
-                      <th scope="row" className={cellClass}>
-                        {store.replace(/([A-Z])/gu, " $1").toLowerCase()}
-                      </th>
-                      <td className={cellClass}>{counts.incoming}</td>
-                      <td className={cellClass}>{counts.added}</td>
-                      <td className={cellClass}>{counts.replaced}</td>
-                      <td className={cellClass}>{counts.duplicates}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="my-1 text-(length:--type-label) text-muted-foreground">
-                {t("{count} records will be added or replaced in total. Duplicate incoming IDs keep their last value.", { count: selection.preview.restored })}
-              </p>
+      <p className="my-1 text-(length:--type-label) text-muted-foreground">
+        {t("Exported {date} · schema version {version}", {
+          date: new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(
+            new Date(selection.preview.exportedAt),
+          ),
+          version: selection.preview.schemaVersion,
+        })}
+      </p>
+      <table className="w-full border-collapse text-(length:--type-label)">
+        <thead>
+          <tr>
+            <th scope="col" className={headCellClass}>{t("Records")}</th>
+            <th scope="col" className={headCellClass}>{t("Incoming")}</th>
+            <th scope="col" className={headCellClass}>{t("Additions")}</th>
+            <th scope="col" className={headCellClass}>{t("Replacements")}</th>
+            <th scope="col" className={headCellClass}>{t("Duplicate IDs")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(selection.preview.stores).map(([store, counts]) => (
+            <tr key={store}>
+              <th scope="row" className={cellClass}>
+                {store.replace(/([A-Z])/gu, " $1").toLowerCase()}
+              </th>
+              <td className={cellClass}>{counts.incoming}</td>
+              <td className={cellClass}>{counts.added}</td>
+              <td className={cellClass}>{counts.replaced}</td>
+              <td className={cellClass}>{counts.duplicates}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="my-1 text-(length:--type-label) text-muted-foreground">
+        {t("{count} records will be added or replaced in total. Duplicate incoming IDs keep their last value.", { count: selection.preview.restored })}
+      </p>
+    </div>
+  ) : null;
+  const save = <K extends PreferenceId>(id: K, value: Parameters<typeof savePreference<K>>[1]) =>
+    void savePreference(id, value)
+      .then(() => setMessage("Saved.", false))
+      .catch(() => setMessage("Preference could not be saved."));
+  return (
+    <div className="settings-page">
+      <h1 className="settings-title">{t("Settings & your data")}</h1>
+      <div className="settings-layout">
+        <nav className="settings-sections" aria-label={t("Settings sections")}>
+          <ul>
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{t(section.label)}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="settings-groups min-w-0">
+          <SettingGroup id="reading" title={t("Reading")}>
+            <SettingRow label={t("Lesson layout")} hint={t("Slides you page through, or the whole lesson on one page.")} labelId="setting-layout">
+              <Segmented
+                labelledBy="setting-layout"
+                value={preferences?.readerLayout ?? "paged"}
+                options={[{ value: "paged", label: t("Paged") }, { value: "full", label: t("Full page") }]}
+                onChange={(value) => save("readerLayout", value)}
+              />
+            </SettingRow>
+            <SettingRow label={t("Show pinyin")} hint={t("Printed pinyin above or beside the Chinese.")} labelId="setting-pinyin">
+              <Switch aria-labelledby="setting-pinyin" checked={preferences?.pinyin !== false} onCheckedChange={(checked) => save("pinyin", checked)} />
+            </SettingRow>
+            <SettingRow label={t("Show meanings")} hint={t("English meanings and explanations.")} labelId="setting-meanings">
+              <Switch aria-labelledby="setting-meanings" checked={preferences?.meanings !== false} onCheckedChange={(checked) => save("meanings", checked)} />
+            </SettingRow>
+            <SettingRow label={t("Chinese text size")} labelId="setting-size">
+              <Segmented
+                labelledBy="setting-size"
+                value={preferences?.fontSize ?? "regular"}
+                options={[{ value: "regular", label: t("Regular") }, { value: "large", label: t("Larger") }]}
+                onChange={(value) => save("fontSize", value)}
+              />
+            </SettingRow>
+            <SettingRow label={t("Tone colours in pinyin")} hint={t("Colour each syllable by its printed tone mark.")} labelId="setting-tones">
+              <Switch aria-labelledby="setting-tones" checked={preferences?.toneColors !== false} onCheckedChange={(checked) => save("toneColors", checked)} />
+            </SettingRow>
+            <SettingRow label={t("Open lessons where I left off")} hint={t("Continue links return to the last section you studied.")} labelId="setting-resume">
+              <Switch aria-labelledby="setting-resume" checked={preferences?.resumeLessons !== false} onCheckedChange={(checked) => save("resumeLessons", checked)} />
+            </SettingRow>
+          </SettingGroup>
+
+          <SettingGroup id="study" title={t("Study")}>
+            <SettingRow label={t("Review fills itself")} hint={t("Quiz misses, flags and writing mistakes join review.")} labelId="setting-queue">
+              <Switch
+                aria-labelledby="setting-queue"
+                checked={autoQueue}
+                onCheckedChange={(checked) => {
+                  setAutoQueueEnabled(checked);
+                  setAutoQueue(checked);
+                  setMessage("Saved.", false);
+                }}
+              />
+            </SettingRow>
+            <SettingRow label={t("Daily writing goal")} hint={t("Characters to finish each day.")} labelId="setting-goal">
+              <Segmented
+                labelledBy="setting-goal"
+                value={preferences?.writingGoal ?? 5}
+                options={writingGoals.map((goal) => ({ value: goal, label: String(goal) }))}
+                onChange={(value) => save("writingGoal", value)}
+              />
+            </SettingRow>
+            <QuizDefaults onSaved={() => setMessage("Saved.", false)} onFailed={() => setMessage("Preference could not be saved.")} />
+            <SettingRow label={t("Fun fact of the day")} hint={t("A short note on Home and Express Learn.")} labelId="setting-funfact">
+              <Switch aria-labelledby="setting-funfact" checked={preferences?.funFact !== false} onCheckedChange={(checked) => save("funFact", checked)} />
+            </SettingRow>
+          </SettingGroup>
+
+          <SettingGroup id="sound" title={t("Sound")}>
+            <VoiceSetting />
+            <SettingRow label={t("Play a word when its sheet opens")} hint={t("Uses the device voice above.")} labelId="setting-autoplay">
+              <Switch aria-labelledby="setting-autoplay" checked={preferences?.autoPlayWord === true} onCheckedChange={(checked) => save("autoPlayWord", checked)} />
+            </SettingRow>
+            <AudioCredits />
+          </SettingGroup>
+
+          <SettingGroup id="appearance" title={t("Appearance")}>
+            <AppearanceSetting />
+            <LanguageSetting />
+            <SettingRow label={t("Celebrations")} hint={t("Confetti and icon motion. Your device's reduce-motion setting always wins.")} labelId="setting-celebrations">
+              <Segmented
+                labelledBy="setting-celebrations"
+                value={preferences?.celebrations ?? "full"}
+                options={celebrationLevels.map((level) => ({ value: level, label: t(celebrationLabels[level]) }))}
+                onChange={(value) => save("celebrations", value)}
+              />
+            </SettingRow>
+          </SettingGroup>
+
+          {tutorEnabled ? <TutorSetting /> : null}
+
+          <SettingGroup id="data" title={t("Data")}>
+            <InstallApp variant="row" />
+            <SettingRow
+              label={t("Cached study content")}
+              hint={t("Up to 100 responses or 10 MiB for seven days. Clearing it keeps progress, preferences and backups.")}
+            >
+              <Button
+                variant="secondary"
+                disabled={busy}
+                aria-label={t("Clear cached study content")}
+                onClick={async () => {
+                  setBusy(true);
+                  try {
+                    await clearSourceCache();
+                    setMessage("Cached study content cleared. Your learning records were kept.", false);
+                  } catch {
+                    setMessage("Cached content could not be cleared. Check browser storage and retry.");
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                {t("Clear")}
+              </Button>
+            </SettingRow>
+            <div id="backups" className="settings-backup">
+              <SettingRow
+                label={t("Backup")}
+                hint={t("Browser storage can be evicted. A backup includes your learning records; keep it private.")}
+              >
+                <Button variant="secondary" onClick={() => void exportBackup()} disabled={busy} aria-label={t("Export backup")}>
+                  {t("Export")}
+                </Button>
+                <Button variant="secondary" onClick={() => fileInput.current?.click()} disabled={busy}>
+                  {t("Restore")}
+                </Button>
+                <Input
+                  ref={fileInput}
+                  id="backup-file"
+                  className="sr-only"
+                  type="file"
+                  accept="application/json,.json"
+                  aria-label={t("Choose a backup to restore")}
+                  tabIndex={-1}
+                  disabled={busy}
+                  onChange={(event) => {
+                    const request = ++selectionRequest.current;
+                    setSelection(null);
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (file && file.size <= MAX_BACKUP_BYTES)
+                      void file
+                        .text()
+                        .then((text) => previewSelection(text, file.name, request))
+                        .catch(() => {
+                          if (request === selectionRequest.current) setMessage("This backup could not be read.");
+                        });
+                    else if (file) setMessage("Choose a backup smaller than 50 MB.");
+                  }}
+                />
+              </SettingRow>
+              <BackupStatus />
             </div>
-          ) : (
+          </SettingGroup>
+        </div>
+      </div>
+
+      <Dialog
+        open={selection !== null}
+        onOpenChange={(open) => {
+          if (open) return;
+          selectionRequest.current++;
+          setSelection(null);
+        }}
+      >
+        <DialogContent className="settings-restore">
+          <DialogHeader>
+            <DialogTitle>{t("Restore a backup")}</DialogTitle>
+            <DialogDescription>
+              {t("Restore will merge records by ID and replace matching local records. Export your current data first if you want to retain a separate copy.")}
+            </DialogDescription>
+          </DialogHeader>
+          {selection?.error ? (
+            <Alert variant="error">{t(selection.error)}</Alert>
+          ) : previewTable ?? (
             <p className="text-(length:--type-label) text-muted-foreground" role="status">
               {t("Reading the backup preview...")}
             </p>
           )}
-          <div className="my-[18px] flex flex-wrap items-center gap-2.5">
-            <Button onClick={() => void restore()} disabled={busy || !selection.preview}>
-              {t("Restore selected backup")}
-            </Button>
+          <DialogFooter>
             <Button
               variant="secondary"
               onClick={() => {
@@ -292,14 +451,28 @@ export function SettingsPage() {
             >
               {t("Cancel restore")}
             </Button>
-          </div>
-        </Alert>
-      ) : null}
+            {selection?.error ? null : (
+              <Button onClick={() => void restore()} disabled={busy || !selection?.preview}>
+                {t("Restore selected backup")}
+              </Button>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {message ? (
-        <Alert variant={message.failed ? "error" : "success"} role={message.failed ? undefined : "status"}>
+        <div
+          key={message.serial}
+          className="settings-toast"
+          data-failed={message.failed ? "" : undefined}
+          role={message.failed ? "alert" : "status"}
+        >
           {t(message.key, message.params)}
-        </Alert>
+          <Button variant="ghost" size="icon" aria-label={t("Dismiss")} onClick={() => setMessageText(null)}>
+            <Icon name="close" size={18} />
+          </Button>
+        </div>
       ) : null}
-    </>
+    </div>
   );
 }

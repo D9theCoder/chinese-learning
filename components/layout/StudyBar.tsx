@@ -13,6 +13,7 @@ import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { searchableAsYouType } from "@/lib/corpus/search-language";
 import { rememberSearch } from "@/lib/storage/recent-searches";
+import { useAppPreferences } from "@/lib/storage/preferences";
 
 /** True when a key press lands in a place that takes typed text. */
 function typingTarget(target: EventTarget | null) {
@@ -114,6 +115,7 @@ function lessonResume(entry: { href: string; label: string } | undefined) {
  */
 export function TodayStrip() {
   const t = useT();
+  const preferences = useAppPreferences();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60000);
@@ -133,7 +135,7 @@ export function TodayStrip() {
   }, []);
   if (!records) return null;
   const due = summarizeReviewCards(records.cards, now).due.length;
-  const practice = records.attempts.length ? summarizePractice(records.attempts, new Date(now)) : null;
+  const practice = records.attempts.length ? summarizePractice(records.attempts, new Date(now), preferences?.writingGoal) : null;
   const lesson = lessonResume(records.place);
   if (!due && !practice && !lesson) return null;
   return (
