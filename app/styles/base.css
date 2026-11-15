@@ -67,6 +67,8 @@
   --rule: #8fc0a6;
   --rule-guide: #c4dfd0;
   --focus: #326fe4;
+  /* The header is night in both themes, so its grid green stays the light rule. */
+  --header-grid: #8fc0a6;
 
   /* Night palette: indigo cover ink and lantern gold, shared so tabs,
      hero panels and primary calls to action read as one bold system. */

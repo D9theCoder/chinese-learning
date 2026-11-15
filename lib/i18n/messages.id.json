@@ -1147,5 +1147,11 @@
   "×{level} combo": "Kombo ×{level}",
   "{name}, home": "{name}, beranda",
   "Install {name}": "Pasang {name}",
-  "Open {name} from your home screen or desktop in its own app window.": "Buka {name} dari layar utama atau desktop Anda, dalam jendela aplikasinya sendiri."
+  "Open {name} from your home screen or desktop in its own app window.": "Buka {name} dari layar utama atau desktop Anda, dalam jendela aplikasinya sendiri.",
+  "Search the textbook": "Cari di buku teks",
+  "Search words, grammar, sentences": "Cari kata, tata bahasa, kalimat",
+  "{count} review due": "{count} ulasan jatuh tempo",
+  "{count} reviews due": "{count} ulasan jatuh tempo",
+  "due": "jatuh tempo",
+  "Continue Lesson {number}": "Lanjutkan Pelajaran {number}"
 }

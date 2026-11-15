@@ -43,6 +43,7 @@ function Progress({
       <div
         role="progressbar"
         data-slot="progress-cells"
+        data-tone={tone}
         className={cn("hanzi-cells", className)}
         aria-valuemin={0}
         aria-valuemax={max}

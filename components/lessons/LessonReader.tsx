@@ -267,7 +267,7 @@ function LessonReaderContent({
       ? {
           id: "lesson",
           href: `/lessons/${lesson.lesson_number}${layout === "full" ? "?view=source" : ""}`,
-          label: `Lesson ${lesson.lesson_number}`,
+          label: lesson.title.zh ? `Lesson ${lesson.lesson_number} · ${lesson.title.zh}` : `Lesson ${lesson.lesson_number}`,
           itemId: selectedSectionId || undefined,
         }
       : null,

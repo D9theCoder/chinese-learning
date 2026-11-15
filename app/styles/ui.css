@@ -482,7 +482,8 @@
     repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
     repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
 }
-.night-panel .hanzi-cells {
+.night-panel .hanzi-cells,
+[data-slot="progress-cells"][data-tone="night"].hanzi-cells {
   --cell-rule: rgb(255 255 255 / 0.36);
   --cell-guide: rgb(255 255 255 / 0.18);
 }
