@@ -1,4 +1,4 @@
-import { Check, Square, Volume2, X } from "lucide-react";
+import { CheckIcon, CloseIcon, SpeakerIcon, StopIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { PronunciationNotice, SoundButton, usePronunciation } from "@/components/pronunciation/Pronunciation";
@@ -270,7 +270,7 @@ function ListenPrompt({
       >
         <span className={cn(quizListenRippleClass, "quiz-listen-ripple")} aria-hidden="true" />
         <span className={cn(quizListenRippleClass, "quiz-listen-ripple")} aria-hidden="true" />
-        {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+        {speaking ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
       </Button>
       {available ? (
         <p className="small muted">
@@ -337,8 +337,8 @@ export function ChoiceGrid({
             >
               {option}
             </span>
-            {result === "correct" ? <Check className="ml-auto" aria-label={t("Correct answer")} /> : null}
-            {result === "wrong" ? <X className="ml-auto" aria-label={t("Your answer")} /> : null}
+            {result === "correct" ? <CheckIcon className="ml-auto" aria-label={t("Correct answer")} /> : null}
+            {result === "wrong" ? <CloseIcon className="ml-auto" aria-label={t("Your answer")} /> : null}
           </Button>
         );
       })}
@@ -367,11 +367,11 @@ export function FlashActions({
   return (
     <div className="grid gap-2.5 [grid-template-columns:1fr_1fr]">
       <Button variant="secondary" className="quiz-rate" data-rate="missed" onClick={() => onRate(false)}>
-        <X aria-hidden="true" />
+        <CloseIcon aria-hidden="true" />
         <T>Still learning</T>
       </Button>
       <Button variant="secondary" className="quiz-rate" data-rate="knew" onClick={() => onRate(true)}>
-        <Check aria-hidden="true" /><T>I knew it</T>
+        <CheckIcon aria-hidden="true" /><T>I knew it</T>
       </Button>
     </div>
   );

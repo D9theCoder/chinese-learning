@@ -3,7 +3,7 @@ import { corpusUrl } from "@/lib/corpus/urls";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Bookmark } from "lucide-react";
+import { BookmarkIcon } from "@/components/icons";
 import { db } from "@/lib/storage/db.client";
 import { toggleStudyMark } from "@/lib/progress/study-marks";
 import { flagGroups, type FlaggedEntry } from "@/lib/progress/flagged";
@@ -110,7 +110,7 @@ export default function FlaggedMaterial() {
         </div>
       ) : !marks.length ? (
         <Empty className="study-empty">
-          <Bookmark size={24} aria-hidden="true" />
+          <BookmarkIcon size={24} aria-hidden="true" />
           <h2><T>No flagged material yet</T></h2>
           <p>
             <T>Use Flag for later on a word, grammar point, sentence, section, or character. It will appear here.</T>
@@ -169,7 +169,7 @@ export default function FlaggedMaterial() {
                         onClick={() => void unflag(entry.id)}
                         aria-label={`Remove flag: ${entry.title}`}
                       >
-                        <Bookmark size={18} fill="currentColor" aria-hidden="true" />
+                        <BookmarkIcon size={18} fill="currentColor" aria-hidden="true" />
                         {busy === entry.id ? t("Removing…") : t("Remove flag")}
                       </Button>
                     </div>

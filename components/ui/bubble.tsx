@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { Info, X } from "lucide-react";
+import { CloseIcon, InfoIcon } from "@/components/icons";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -66,7 +66,7 @@ export function Bubble({
           aria-label={accessibleLabel}
           className={cn("bubble-trigger", className)}
         >
-          <Info aria-hidden="true" />
+          <InfoIcon aria-hidden="true" />
           {triggerLabel ? <span>{triggerLabel}</span> : null}
         </Button>
       </PopoverTrigger>
@@ -90,7 +90,7 @@ export function Bubble({
             aria-label={t("Close study tip")}
             onClick={dismiss}
           >
-            <X aria-hidden="true" />
+            <CloseIcon aria-hidden="true" />
           </Button>
         </div>
         <div className="bubble-body">{children}</div>

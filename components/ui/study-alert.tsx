@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Check, Info, TriangleAlert } from "lucide-react";
+import { CheckIcon, InfoIcon, WarningIcon } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "cn";
 
 type Severity = "helper" | "default" | "info" | "success" | "warning" | "error" | "destructive";
 
-const icons = { info: Info, success: Check, warning: TriangleAlert, error: TriangleAlert } as const;
+const icons = { info: InfoIcon, success: CheckIcon, warning: WarningIcon, error: WarningIcon } as const;
 
 /**
  * Study notices in three levels.

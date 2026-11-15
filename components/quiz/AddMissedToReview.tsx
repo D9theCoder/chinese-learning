@@ -2,7 +2,7 @@
 import { expressUrl } from "@/lib/express/routes";
 import { useState } from "react";
 import Link from "next/link";
-import { History } from "lucide-react";
+import { ReviewIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import type { QuizWord } from "@/lib/quiz/types";
 import { T } from "@/components/ui/T";
@@ -44,7 +44,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
   return (
     <div className="mt-3 grid justify-items-center gap-1.5">
       <Button variant="secondary" disabled={state.status === "busy"} onClick={() => void add()}>
-        <History aria-hidden="true" />
+        <ReviewIcon aria-hidden="true" />
         <T params={{ count: words.length }}>{words.length === 1 ? t("Add this word to review") : t("Add these {count} words to review")}</T>
       </Button>
       {state.status === "failed" ? (

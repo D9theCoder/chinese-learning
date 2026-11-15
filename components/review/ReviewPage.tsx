@@ -2,7 +2,7 @@
 import { useCallback } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { CircleCheck } from "lucide-react";
+import { CircleCheckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField } from "@/components/ui/labeled-field";
@@ -212,7 +212,7 @@ export function ReviewPage({
           ) : !summary?.due.length ? (
             <StudyEmpty>
               <h2 className="flex items-center justify-center flex-wrap gap-2">
-                <CircleCheck
+                <CircleCheckIcon
                   aria-hidden="true"
                   className="flex-none w-[1.35rem] h-[1.35rem] text-success-text"
                 />

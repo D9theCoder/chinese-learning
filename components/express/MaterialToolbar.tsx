@@ -1,5 +1,5 @@
 "use client";
-import { Search } from "lucide-react";
+import { SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { CheckboxField } from "@/components/ui/checkbox-field";
 import { Input } from "@/components/ui/input";
@@ -115,7 +115,7 @@ export function MaterialToolbar({
                   placeholder={t("Hanzi, pinyin, or English")}
                 />
                 <Button variant="secondary" type="submit" aria-label={t("Search this collection")}>
-                  <Search size={18} aria-hidden="true" />
+                  <SearchIcon size={18} aria-hidden="true" />
                 </Button>
               </div>
             </LabeledField>

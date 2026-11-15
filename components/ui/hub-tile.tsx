@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { useInkCarve, type InkCarveParts } from "@/components/ui/ink-carve";
 
@@ -218,7 +218,7 @@ function HubTile({
       <span className="hub-title">
         <span className="hub-icon">{icon}</span>
         {title}
-        <ChevronRight className="hub-chevron" aria-hidden="true" />
+        <ChevronRightIcon className="hub-chevron" aria-hidden="true" />
       </span>
       <span className="hub-description">{description}</span>
       {detail ? <span className="hub-detail">{detail}</span> : null}

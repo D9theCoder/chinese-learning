@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Brain, ChevronDown } from "lucide-react";
+import { BrainIcon, ChevronDownIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { visibleReasoning, type ReasoningTrace as Trace } from "@/lib/tutor/store.client";
 
@@ -45,14 +45,14 @@ export function ReasoningTrace({
       }}
     >
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-(length:--type-label) font-semibold text-muted-foreground">
-        <Brain aria-hidden="true" className="tutor-reasoning-icon size-4 flex-none" />
+        <BrainIcon aria-hidden="true" className="tutor-reasoning-icon size-4 flex-none" />
         <span>{status}</span>
         {view ? (
           <span className="rounded-(--radius-control) bg-muted px-1.5 py-0.5 text-(length:--type-micro) font-semibold text-muted-foreground">
             {kindLabel}
           </span>
         ) : null}
-        <ChevronDown aria-hidden="true" className="ml-auto size-4 flex-none transition-transform duration-(--motion-feedback) group-open:rotate-180" />
+        <ChevronDownIcon aria-hidden="true" className="ml-auto size-4 flex-none transition-transform duration-(--motion-feedback) group-open:rotate-180" />
       </summary>
       <div
         ref={body}

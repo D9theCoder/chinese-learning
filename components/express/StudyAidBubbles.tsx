@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@/components/icons";
 import { Bubble } from "@/components/ui/bubble";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -68,7 +68,7 @@ export function StudyAidBubbles({
               <Button asChild variant="link" size="sm">
                 <Link href={aid.href}>
                   <T>Open grammar point</T>
-                  <ChevronRight size={16} aria-hidden="true" />
+                  <ChevronRightIcon size={16} aria-hidden="true" />
                 </Link>
               </Button>
             </div>

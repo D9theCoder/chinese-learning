@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@/components/icons";
 import { useLiveQuery } from "dexie-react-hooks";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -118,7 +118,7 @@ export function ExpressLessons() {
                       : t("{count} exercises", { count: lesson.exerciseCount })}
                   </span>
                 </span>
-                <ChevronRight size={20} className="shrink-0 text-primary" aria-hidden="true" />
+                <ChevronRightIcon size={20} className="shrink-0 text-primary" aria-hidden="true" />
               </Link>
             );
           })}

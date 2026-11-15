@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 import { useId, useState } from "react";
-import { Bookmark, Check } from "lucide-react";
+import { BookmarkIcon, CheckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StatusGlyph, StatusMark, type StatusMarkState } from "@/components/ui/status-mark";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -92,7 +92,7 @@ export function StudyActions({
           data-state={mark?.studied ? "perfect" : undefined}
           onClick={() => void toggle("studied")}
         >
-          <Check size={16} aria-hidden="true" />
+          <CheckIcon size={16} aria-hidden="true" />
           {mark?.studied ? t("Studied · undo") : t("Mark studied")}
         </Button>
       )}
@@ -109,7 +109,7 @@ export function StudyActions({
         aria-pressed={mark?.flagged ?? false}
         onClick={() => void toggle("flagged")}
       >
-        <Bookmark size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
+        <BookmarkIcon size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
         {!compact && (mark?.flagged ? t("Flagged") : t("Flag for later"))}
       </Button>
       {save === "failed" && <StudyAlert variant="error">{t("Could not save. Check browser storage and retry.")}</StudyAlert>}
@@ -163,7 +163,7 @@ export function CharacterPracticeLinks({
                 <span id={`${id}-${character}-status`} className="sr-only">
                   <T>{writingLabels[status]}</T>
                 </span>
-                {status !== "neutral" && <Check size={14} aria-hidden="true" />}
+                {status !== "neutral" && <CheckIcon size={14} aria-hidden="true" />}
               </Button>
             );
           return (
@@ -185,7 +185,7 @@ export function CharacterPracticeLinks({
                 <span id={`${id}-${character}-status`} className="sr-only">
                   <T>{writingLabels[status]}</T>
                 </span>
-                {status !== "neutral" && <Check size={14} aria-hidden="true" />}
+                {status !== "neutral" && <CheckIcon size={14} aria-hidden="true" />}
               </Link>
             </Button>
           );

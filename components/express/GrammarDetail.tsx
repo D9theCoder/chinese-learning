@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, RotateCcw } from "lucide-react";
+import { ChevronRightIcon, RestartIcon } from "@/components/icons";
 import { StatusMark } from "@/components/ui/status-mark";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -129,7 +129,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             <Button asChild variant="link">
               <Link href={entry.sourceHref}>
                 <T>See in lesson</T>
-                <ChevronRight size={16} aria-hidden="true" />
+                <ChevronRightIcon size={16} aria-hidden="true" />
               </Link>
             </Button>
           )}
@@ -225,7 +225,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
                 <Button asChild variant="link" size="sm">
                   <Link href={entry.sourceHref}>
                     <T>See in lesson</T>
-                    <ChevronRight size={15} aria-hidden="true" />
+                    <ChevronRightIcon size={15} aria-hidden="true" />
                   </Link>
                 </Button>
               ) : null}
@@ -297,7 +297,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
               </Button>
               {chosenIndices.length > 0 || checkedOutcome ? (
                 <Button type="button" variant="ghost" onClick={resetSentence}>
-                  <RotateCcw aria-hidden="true" />
+                  <RestartIcon aria-hidden="true" />
                   <T>Clear</T>
                 </Button>
               ) : null}

@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -158,7 +158,7 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
             >
               {" "}
               {resource.value ? t("Load more") : t("Loading…")}
-              <ArrowRight size={18} aria-hidden="true" />
+              <ArrowRightIcon size={18} aria-hidden="true" />
             </Button>
           )}
         </>

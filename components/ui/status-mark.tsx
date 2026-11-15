@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Bookmark, TriangleAlert } from "lucide-react";
+import { BookmarkIcon, WarningIcon } from "@/components/icons";
 import { Seal } from "@/components/ui/seal";
 import { cn } from "cn";
 
@@ -41,8 +41,8 @@ export function StatusGlyph({ state }: { state: StatusMarkState }) {
         </span>
       );
     case "flagged":
-      return <Bookmark className="status-mark-flag" size={16} aria-hidden="true" />;
+      return <BookmarkIcon className="status-mark-flag" size={16} aria-hidden="true" />;
     case "partial":
-      return <TriangleAlert className="status-mark-warning" size={16} aria-hidden="true" />;
+      return <WarningIcon className="status-mark-warning" size={16} aria-hidden="true" />;
   }
 }

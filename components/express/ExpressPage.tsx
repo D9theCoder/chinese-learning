@@ -2,7 +2,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { BookOpen, Bookmark, Languages, List, MessagesSquare, Search } from "lucide-react";
+import { BookIcon, BookmarkIcon, LanguagesIcon, ListIcon, MessagesIcon, SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { HubTile } from "@/components/ui/hub-tile";
@@ -82,7 +82,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
             featured
             href="/express/lessons"
             title={t("By lesson")}
-            icon={<BookOpen aria-hidden="true" />}
+            icon={<BookIcon aria-hidden="true" />}
             glyph={studyMark}
             description={t("Step through each lesson, section by section.")}
             detail={t("{count} lessons · Guided steps & exercises", { count: chapterCount })}
@@ -90,7 +90,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           <HubTile
             href="/express/words"
             title={t("Word list")}
-            icon={<List aria-hidden="true" />}
+            icon={<ListIcon aria-hidden="true" />}
             glyph={vocabularyMark}
             description={t("Find a word, chapter by chapter.")}
             detail={t("{words} words · {chapters} chapters", { words: overview.coverage.words, chapters: chapterCount })}
@@ -98,7 +98,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           <HubTile
             href="/express/grammar"
             title={t("Grammar")}
-            icon={<Languages aria-hidden="true" />}
+            icon={<LanguagesIcon aria-hidden="true" />}
             glyph={grammarMark}
             description={t("Understand how words fit together.")}
             detail={t("{count} points · Word, phrase & sentence", { count: overview.coverage.grammar - overview.coverage.unclassified })}
@@ -106,7 +106,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           <HubTile
             href={hskHref}
             title={t("Specialized HSK topics")}
-            icon={<MessagesSquare aria-hidden="true" />}
+            icon={<MessagesIcon aria-hidden="true" />}
             glyph={topicsMark}
             description={hskDescription}
             detail={
@@ -121,13 +121,13 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
         </div>
         <Button asChild variant="link">
           <Link href="/vocabulary">
-            <Search size={18} aria-hidden="true" />
+            <SearchIcon size={18} aria-hidden="true" />
             <T>Search source</T>
           </Link>
         </Button>
         <Button asChild variant="link">
           <Link href="/express/flagged">
-            <Bookmark size={18} aria-hidden="true" />
+            <BookmarkIcon size={18} aria-hidden="true" />
             <T>Flagged material</T>
           </Link>
         </Button>

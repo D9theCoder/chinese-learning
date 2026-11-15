@@ -7,7 +7,7 @@ import { PracticeSession } from "@/lib/writing/practice-model";
 import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
-import { Check, CircleCheck, Flame, RotateCcw } from "lucide-react";
+import { CheckIcon, CircleCheckIcon, FlameIcon, RestartIcon } from "@/components/icons";
 import { Confetti } from "./Confetti";
 import { cn } from "cn";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
@@ -28,12 +28,12 @@ const writingCanvasClass =
 
 type FeedbackKind = "neutral" | "correct" | "retry" | "complete-clean" | "complete-retry" | "saved" | "error";
 
-const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof Check>> = {
-  correct: Check,
-  retry: RotateCcw,
-  "complete-clean": CircleCheck,
-  "complete-retry": CircleCheck,
-  saved: CircleCheck,
+const FEEDBACK_ICONS: Partial<Record<FeedbackKind, typeof CheckIcon>> = {
+  correct: CheckIcon,
+  retry: RestartIcon,
+  "complete-clean": CircleCheckIcon,
+  "complete-retry": CircleCheckIcon,
+  saved: CircleCheckIcon,
 };
 
 export default function StrokePractice({
@@ -314,7 +314,7 @@ export default function StrokePractice({
           </ol>
           {cleanRun >= 3 ? (
             <span className={cn(strokeStreakClass, "stroke-streak")} key={cleanRun}>
-              <Flame />
+              <FlameIcon />
               <T params={{ count: cleanRun }}>{"{count} clean"}</T>
             </span>
           ) : null}

@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { Download } from "lucide-react";
+import { DownloadIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -104,7 +104,7 @@ export function InstallApp() {
         <>
           {phase === "available" && (
             <Button onClick={() => void app.install()}>
-              <Download aria-hidden="true" />
+              <DownloadIcon aria-hidden="true" />
               {t("Install app")}
             </Button>
           )}

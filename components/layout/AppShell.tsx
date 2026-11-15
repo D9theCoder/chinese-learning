@@ -23,7 +23,7 @@ import {
 } from "@/lib/navigation/destinations";
 
 function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-(--radius-control) px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night", className)} {...props} />;
+  return <Link data-icon-host="" className={cn("header-settings flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-(--radius-control) px-2.5 text-(length:--type-label) text-header-muted no-underline aria-[current]:bg-[rgb(255_255_255/0.12)] aria-[current]:text-on-night", className)} {...props} />;
 }
 
 const headerBarClass =
@@ -88,14 +88,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="app-layout m-auto flex max-w-[1320px]">
         <SlidingGroup as="nav" className="desktop-nav" aria-label={t("Main navigation")}>
           {desktopDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)}>
+            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
           ))}
           <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
           {desktopToolDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)}>
+            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
@@ -108,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <SlidingGroup as="nav" ref={nav} className="bottom-nav" aria-label={t("Mobile navigation")}>
         {mobileDestinations.map((item) => (
-          <Link key={item.href} href={item.href} aria-current={current(item)}>
+          <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
             <Icon name={item.icon} />
             <span>{t(item.label)}</span>
           </Link>

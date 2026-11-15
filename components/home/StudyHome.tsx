@@ -18,7 +18,7 @@ import { exploreWindow } from "@/lib/learning/explore";
 import { summarizeReviewCards } from "@/lib/review/summary";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { BackupStatus } from "@/components/settings/BackupStatus";
-import { Bookmark, Gamepad2, History } from "lucide-react";
+import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 
@@ -174,7 +174,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <HubTile
           href="/review"
           title={t("Review")}
-          icon={<History aria-hidden="true" />}
+          icon={<ReviewIcon aria-hidden="true" />}
           glyph={reviewMark}
           attention={Boolean(review?.due.length)}
           description={reviewNote}
@@ -183,14 +183,14 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <HubTile
           href="/quiz"
           title={t("Quiz")}
-          icon={<Gamepad2 aria-hidden="true" />}
+          icon={<QuizIcon aria-hidden="true" />}
           glyph={quizMark}
           description={t("Play a round on the chapters you choose.")}
         />
         <HubTile
           href="/express/flagged"
           title={t("Flagged material")}
-          icon={<Bookmark aria-hidden="true" />}
+          icon={<BookmarkIcon aria-hidden="true" />}
           glyph={savedMark}
           description={t("Return to what you saved for later.")}
         />

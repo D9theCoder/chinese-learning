@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
-import { Square, Volume2 } from "lucide-react";
+import { SpeakerIcon, StopIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { Section } from "@/lib/corpus/lesson.generated";
@@ -120,7 +120,7 @@ export function SectionVoiceButton({ section, sectionAudio }: { section: Section
       data-section-voice=""
       onClick={() => speech.speak(listenId, combinedHanzi)}
     >
-      {active ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
     </Button>
   );
 }

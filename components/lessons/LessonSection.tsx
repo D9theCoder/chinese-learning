@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark } from "lucide-react";
+import { BookmarkIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -134,7 +134,7 @@ export function LessonSection({
             disabled={marksLoading || marksError || pendingFlagId !== null}
             onClick={() => onToggleFlag(section.id)}
           >
-            <Bookmark aria-hidden="true" />
+            <BookmarkIcon aria-hidden="true" />
             {flagged ? t("Remove flag") : t("Flag for later")}
           </Button>
         </div>

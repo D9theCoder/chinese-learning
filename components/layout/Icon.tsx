@@ -1,43 +1,41 @@
 import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Gamepad2,
-  ChevronLeft,
-  ChevronRight,
-  History,
-  House,
-  PencilLine,
-  Search,
-  Settings,
-  SlidersHorizontal,
-  X,
-  Zap,
-  type LucideProps,
-} from "lucide-react";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BoltIcon,
+  BookIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  FilterIcon,
+  HomeIcon,
+  PenIcon,
+  QuizIcon,
+  ReviewIcon,
+  SearchIcon,
+  SettingsIcon,
+  type IconProps,
+} from "@/components/icons";
 import type { IconName } from "@/lib/ui/icon-name";
 const icons = {
-  home: House,
-  book: BookOpen,
-  pen: PencilLine,
-  review: History,
-  settings: Settings,
-  arrow: ArrowRight,
-  back: ArrowLeft,
-  close: X,
-  search: Search,
-  filters: SlidersHorizontal,
-  previous: ChevronLeft,
-  next: ChevronRight,
-  express: Zap,
-  quiz: Gamepad2,
+  home: HomeIcon,
+  book: BookIcon,
+  pen: PenIcon,
+  review: ReviewIcon,
+  settings: SettingsIcon,
+  arrow: ArrowRightIcon,
+  back: ArrowLeftIcon,
+  close: CloseIcon,
+  search: SearchIcon,
+  filters: FilterIcon,
+  previous: ChevronLeftIcon,
+  next: ChevronRightIcon,
+  express: BoltIcon,
+  quiz: QuizIcon,
 } satisfies Record<IconName, unknown>;
+/** The icon names this module can draw; tests assert it matches IconName. */
+export const iconNames = Object.keys(icons) as IconName[];
 /** One size and stroke policy; color is inherited from the control. */
-export function Icon({
-  name,
-  size = 22,
-  ...props
-}: Omit<LucideProps, "ref"> & { name: IconName }) {
+export function Icon({ name, size = 22, ...props }: IconProps & { name: IconName }) {
   const Glyph = icons[name];
-  return <Glyph size={size} strokeWidth={2} aria-hidden="true" {...props} />;
+  return <Glyph size={size} {...props} />;
 }
