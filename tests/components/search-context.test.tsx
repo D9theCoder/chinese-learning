@@ -107,11 +107,11 @@ describe("URL-backed source search", () => {
   });
 
   it("drops a stale response once the submitted search changes", async () => {
-    nav.params = new URLSearchParams("q=ni&kind=grammar");
+    nav.params = new URLSearchParams("q=ni");
     const calls = stubSearch();
     const { rerender } = render(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(1));
-    nav.params = new URLSearchParams("q=hao&kind=grammar");
+    nav.params = new URLSearchParams("q=hao");
     rerender(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(2));
     calls[1].resolve(ok([grammarEntry("fresh-marker")]));
@@ -122,7 +122,7 @@ describe("URL-backed source search", () => {
   });
 
   it("keeps the submitted term after a failed request and retries the same query", async () => {
-    nav.params = new URLSearchParams("q=ni&kind=grammar");
+    nav.params = new URLSearchParams("q=ni");
     const calls = stubSearch();
     render(<SearchPage />);
     await waitFor(() => expect(calls).toHaveLength(1));

@@ -160,6 +160,15 @@
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
   font-weight: 650;
 }
+/* On a night panel the track is a darker well and idle options read in the
+   panel's muted ink; the paper thumb is unchanged. */
+.night-panel [data-segmented]:not(.search-filters-dialog [data-segmented]) { background: rgb(255 255 255 / 0.08); }
+.night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
+  color: var(--on-night-muted);
+}
+.night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+  color: var(--on-night);
+}
 /* Toolbar size: 36px visual height inside a 44px hit area. */
 [data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) { padding: 3px; }
 [data-segmented][data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {

@@ -1193,5 +1193,7 @@
   "Word details": "Detail kata",
   "{count} matches in other languages. Search all languages": "{count} hasil dalam bahasa lain. Cari di semua bahasa",
   "{count} result": "{count} hasil",
-  "{count} results": "{count} hasil"
+  "{count} results": "{count} hasil",
+  "Best": "Terbaik",
+  "Play again: {mode}, {difficulty}, score {score}, {outcome}, {date}": "Main lagi: {mode}, {difficulty}, skor {score}, {outcome}, {date}"
 }

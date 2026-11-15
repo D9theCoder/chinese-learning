@@ -739,9 +739,19 @@ and device-pronunciation limits.
 ### Quiz extension
 
 Requested by the owner on 2026-11-03 as an explicitly gamified, opt-in surface.
-`/quiz` keeps the study ground, white surfaces and grid-green (`accent`) selection for setup:
-game tiles, chapter toggles, segmented length and lantern choices, an indigo start
-panel with a gold primary action, and recent runs. `/quiz/play` moves onto an
+`/quiz` setup is a **loadout** with no disclosures. From 1040px: the eight games as
+compact paper tiles (art, name, best score or nothing) in a 4 x 2 grid on the left,
+and a sticky night panel on the right holding the chosen game's name and one-line
+description, **Chapters** as number chips ("All", one per chapter with its title in
+the tooltip and accessible name, multi-select, a dice button for Surprise me),
+**Difficulty**, **Length** and **Lanterns** as small segmented rows with their label
+at the left, the status line, the gold **Start quiz**, and a `?` bubble for power-ups
+and boss rounds. On phones the games become a snapping strip with two and a half
+tiles in view, the loadout follows as one card, and a night bar above the navigation
+keeps the summary and Start on screen. Recent runs are a shelf of **score tickets**
+(paper sheets: game art, score in gold numerals with a Best star on each game's
+personal best, game and difficulty, how the run ended, the date); tapping one loads
+its game and options into the loadout. No history shows nothing. `/quiz/play` moves onto an
 indigo-ink **night stage** (`primary` / `night` with a faint lantern glow from above)
 where paper-white cards (`quiz-paper`) carry the question. The stage adds a
 small game palette, declared only on `.quiz-setup` and `.quiz-stage`: cinnabar

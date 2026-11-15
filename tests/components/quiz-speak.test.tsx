@@ -122,9 +122,10 @@ describe("Quiz Say it setup & game", () => {
     fireEvent.click(sayItTile);
 
     expect(sayItTile.getAttribute("aria-pressed")).toBe("true");
-    const startButton = screen.getByRole("button", { name: "Start quiz" }) as HTMLButtonElement;
-    expect(startButton.disabled).toBe(true);
-    expect(screen.getByText(/not available in this browser/i)).toBeTruthy();
+    // The panel's Start and the phone start bar's Start (both present without CSS).
+    const startButtons = screen.getAllByRole("button", { name: "Start quiz" }) as HTMLButtonElement[];
+    expect(startButtons.every((button) => button.disabled)).toBe(true);
+    expect(screen.getByRole("status").textContent).toMatch(/not available in this browser/i);
   });
 
   it("scores a passing spoken attempt with combo and lets Skip speaking advance without losing a lantern", async () => {
