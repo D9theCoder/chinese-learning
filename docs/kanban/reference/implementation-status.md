@@ -32,8 +32,10 @@ section supersedes the copybook entry below where they differ.
 
 Validation on 2026-11-16: lint, typecheck, 751 Vitest tests, i18n, corpus
 check, Python retrieval tests, production build and the Playwright suite in
-Chromium mobile emulation (65 passed, 4 skipped; WebKit is opt-in through
-`PLAYWRIGHT_WEBKIT=1` and was not run). Not established: the syllable clips
+Chromium mobile emulation. The final full run had 64 passed, 4 skipped and 1
+failed: the late-fragment test in `mobile-source-navigation.spec.ts` missed its
+viewport check under suite load and passed 4 of 4 when repeated alone. WebKit
+is opt-in through `PLAYWRIGHT_WEBKIT=1` and was not run. Not established: the syllable clips
 were not checked by ear, frame rate was not measured on a physical phone, and
 logo clearance (required before public hosting) is open. The owner still has
 two decisions to confirm: search language auto-detection and mascot scope.
