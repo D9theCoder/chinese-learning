@@ -1271,9 +1271,12 @@ p {
 .font-large .zh {
   font-size: var(--type-chinese-large);
 }
+/* Sheets move on the vertical axis only: a 16px rise with a fade. Centred
+   sheets are centred with margins, never a transform, so the entrance cannot
+   pick up a horizontal offset. */
 @keyframes sheet-in {
   from {
-    transform: translateY(22px);
+    transform: translateY(16px);
     opacity: 0.001;
   }
   to {
@@ -1297,22 +1300,6 @@ p {
 }
 @keyframes overlay-out {
   to {
-    opacity: 0;
-  }
-}
-@keyframes sheet-in-desktop {
-  from {
-    transform: translateX(-50%) translateY(22px);
-    opacity: 0.001;
-  }
-  to {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes sheet-out-desktop {
-  to {
-    transform: translateX(-50%) translateY(16px);
     opacity: 0;
   }
 }

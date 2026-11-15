@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { CheckIcon, ChevronRightIcon } from "@/components/icons";
@@ -774,7 +775,7 @@ function LessonRunnerLoaded({
                     <p className="m-0 meaning text-(length:--type-body)">
                       {meaning ?? t("Meaning not supplied")}
                     </p>
-                    {pos ? <Badge variant="secondary" className="w-fit">{pos}</Badge> : null}
+                    {pos ? <span className="text-(length:--type-label) text-muted-foreground">{partOfSpeechName(pos, t)}</span> : null}
                     <StudyAidBubbles
                       hanzi={hanzi}
                       pinyin={pinyin}

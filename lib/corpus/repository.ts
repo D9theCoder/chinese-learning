@@ -535,9 +535,18 @@ export async function createRepository(
     const canonicalMatches = checked.filter(
       (entry): entry is PreparedEntry => entry !== null,
     );
-    return kind === "vocabulary"
-      ? groupVocabularyOccurrences(canonicalMatches, limit)
-      : canonicalMatches.slice(0, limit).map(({ entry }) => entry);
+    if (kind === "vocabulary") return groupVocabularyOccurrences(canonicalMatches, limit);
+    const page = canonicalMatches.slice(0, limit).map(({ entry }) => entry);
+    return kind === "sentences" ? page.map((entry) => withLearningTranslation(entry, locale)) : page;
+  }
+  /** Adds the app-authored learning translation to a sentence result, under its
+   * own field so it is never presented as the source's translation. */
+  function withLearningTranslation<T extends Record<string, unknown>>(entry: T, locale: Language): T {
+    const hanzi = text(entry.hanzi);
+    if (!hanzi || typeof entry.lesson_id !== "string") return entry;
+    const aids = getLessonTranslations(entry.lesson_id, locale);
+    const aid = aids[hanzi] ?? aids[`${hanzi} ${text(entry.pinyin) ?? ""}`.trim()];
+    return typeof aid === "string" ? { ...entry, learning_translation: aid } : entry;
   }
   async function search(
     scope: SearchScope,

@@ -24,6 +24,8 @@ import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 import { lessonSourceHref } from "@/lib/corpus/ids";
+import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
+import { VocabularyExamples } from "@/components/source/VocabularyExamples";
 
 const sheetCloseClass =
   "absolute right-4 top-4 min-w-11 min-h-11 border-0 bg-transparent text-primary inline-flex items-center justify-center p-0";
@@ -34,7 +36,7 @@ const vocabularyEntryClass =
   "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0 [transition:background-color_var(--motion-feedback)_var(--motion-ease-out)] hover:bg-vocabulary-hover [transition-property:background-color,_border-color,_color,_opacity,_transform]";
 
 const vocabularySheetClass =
-  "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-none max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:left-[50%] md:right-auto md:bottom-7.5 md:w-[min(500px,_calc(100vw_-_48px))] md:[transform:translateX(-50%)] md:rounded-(--radius) md:[animation:sheet-in-desktop_var(--motion-sheet-enter)_var(--motion-ease-out)_both] md:data-[state=closed]:[animation-name:sheet-out-desktop] md:data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] md:data-[state=closed]:[animation-timing-function:var(--motion-ease-in)]";
+  "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-none max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:bottom-7.5 md:mx-auto md:w-[min(500px,_calc(100vw_-_48px))] md:rounded-(--radius)";
 
 const vocabularyStackedClass = "flex items-center gap-2 border-b border-b-vocabulary-border last:border-b-0";
 
@@ -180,6 +182,15 @@ function VocabularyRows({
     }
   }
   const selectedMeasureWords = strings(selected?.measure_words);
+  const selectedPartsOfSpeech = strings(selected?.part_of_speech).map((value) => partOfSpeechName(value, t));
+  const selectedOccurrences = records(selected?.source_occurrences);
+  const selectedLessonNumber =
+    selected?.lesson_number !== undefined ? Number(selected.lesson_number)
+    : selectedOccurrences[0] ? Number(selectedOccurrences[0].lesson_number) : undefined;
+  const selectedLessonHref = selected
+    ? (sourceLinks[String(selected.id)] ??
+      (selectedOccurrences[0] ? lessonSourceHref(Number(selectedOccurrences[0].lesson_number), String(selectedOccurrences[0].id)) : null))
+    : null;
   const progressError = writing.error ?? study.error;
   return (
     <>
@@ -327,24 +338,24 @@ function VocabularyRows({
                 "Printed pinyin not supplied"
               )}
             </SheetDescription>
+            {selectedPartsOfSpeech.length || selectedMeasureWords.length ? (
+              <span className="vocab-pos vocab-meta">
+                {selectedPartsOfSpeech.join(", ")}
+                {selectedPartsOfSpeech.length && selectedMeasureWords.length ? " · " : null}
+                {selectedMeasureWords.length ? (
+                  <>
+                    <T>Measure words:</T> <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
+                  </>
+                ) : null}
+              </span>
+            ) : null}
             {pronunciation && text(selected?.hanzi) && (
               <SoundButton id={`vocabulary-sheet:${selected?.id}`} hanzi={String(selected?.hanzi)} />
             )}
           </div>
-          <p className="meaning">
+          <p className="meaning m-0">
             {text(object(selected?.definitions).en) ?? t("Meaning not supplied in the source.")}
           </p>
-          {selectedMeasureWords.length || strings(selected?.part_of_speech).length ? (
-            <p className="small muted m-0 vocab-meta">
-              {selectedMeasureWords.length ? (
-                <>
-                  <T>Measure words:</T> <span lang="zh-Hans">{selectedMeasureWords.join(" / ")}</span>
-                </>
-              ) : null}
-              {selectedMeasureWords.length && strings(selected?.part_of_speech).length ? " · " : null}
-              {strings(selected?.part_of_speech).join(", ")}
-            </p>
-          ) : null}
           {practiceCharacter ? (
             <div className={cn(sheetWritingClass, "sheet-writing")}>
               <Button variant="ghost" autoFocus onClick={() => setPractice(null)}>
@@ -360,6 +371,13 @@ function VocabularyRows({
             </div>
           ) : (
             <>
+              {text(selected?.hanzi) ? (
+                <VocabularyExamples
+                  hanzi={String(selected?.hanzi)}
+                  lessonNumber={selectedLessonNumber}
+                  pronunciation={Boolean(pronunciation)}
+                />
+              ) : null}
               <div className="mt-6 sheet-practice">
                 <h3><T>Practice one character</T></h3>
                 <div className="flex items-center flex-wrap gap-y-2 gap-x-3 sheet-practice-row">
@@ -372,26 +390,31 @@ function VocabularyRows({
                   />
                 </div>
               </div>
-              {text(selected?.id) ? (
-                <Button variant="secondary" onClick={enroll}>
-                  <T>Add to vocabulary review</T>
-                </Button>
-              ) : (
-                <p className="small muted">
-                  <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
-                </p>
-              )}
+              <div className="sheet-actions">
+                {text(selected?.id) ? (
+                  <Button variant="secondary" onClick={enroll}>
+                    <T>Add to vocabulary review</T>
+                  </Button>
+                ) : (
+                  <p className="small muted m-0">
+                    <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
+                  </p>
+                )}
+                {selectedLessonHref ? (
+                  <Button asChild variant="link" size="sm">
+                    <Link href={selectedLessonHref} prefetch={false} data-icon-host="">
+                      <Icon name="book" size={18} />
+                      <T>See in lesson</T>
+                    </Link>
+                  </Button>
+                ) : null}
+              </div>
               {notice ? (
                 <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
                   {notice.text}
                 </Alert>
               ) : null}
-              {selected && sourceLinks[String(selected.id)] ? (
-                <Button asChild variant="link">
-                  <Link href={sourceLinks[String(selected.id)]}><T>Open original source</T></Link>
-                </Button>
-              ) : null}
-              {records(selected?.source_occurrences).length ? (
+              {records(selected?.source_occurrences).length > 1 ? (
                 <div className="vocabulary-occurrences">
                   <h3><T>In your lessons</T></h3>
                   {records(selected?.source_occurrences).map((occurrence) => {

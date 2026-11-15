@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import Link from "next/link";
 import { ChevronRightIcon, ListIcon, RowsIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
@@ -159,7 +160,7 @@ export function TopicEntries({
                 </div>
 
                 <p className="m-0 meaning">{meaning ?? t("Meaning not supplied")}</p>
-                {pos ? <Badge variant="secondary" className="w-fit">{pos}</Badge> : null}
+                {pos ? <span className="text-(length:--type-label) text-muted-foreground">{partOfSpeechName(pos, t)}</span> : null}
 
                 <StudyAidBubbles
                   hanzi={hanzi}
