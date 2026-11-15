@@ -414,19 +414,34 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "scramble" ? (
         <>
-          <rect x="7" y="38" width="106" height="28" rx="5" className="art-gap" />
+          {[10, 36, 62, 88].map((x) => (
+            <rect key={x} x={x + 1} y="43" width="20" height="20" rx="3" className="art-gap" />
+          ))}
+          <path pathLength="1" d="M12 68.5c16-1.6 32 1.2 48 0s32-1.4 48 0" className="art-underline" />
+          {([[10, "好", 52, -7, 2], [36, "你", -26, 6, 0], [62, "吗", 26, -4, 3], [88, "们", -52, 5, 1]] as const).map(
+            ([x, glyph, dx, rot, order]) => (
+              <g
+                key={glyph}
+                className="art-slide"
+                style={{ "--dx": `${dx}px`, "--rot": `${rot}deg`, "--order": order } as React.CSSProperties}
+              >
+                <rect x={x} y="7" width="22" height="22" rx="4" className="art-tile" />
+                <text x={x + 11} y="24" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+                  {glyph}
+                </text>
+              </g>
+            ),
+          )}
+          <g className="art-seal">
+            <circle cx="110" cy="42" r="5" />
+            <path d="M107.4 42l1.9 1.9 3.4-3.8" />
+          </g>
           {[
-            [10, "好", 52, -7],
-            [36, "你", -26, 6],
-            [62, "吗", 26, -4],
-            [88, "们", -52, 5],
-          ].map(([x, glyph, dx, rot]) => (
-            <g key={String(glyph)} className="art-slide" style={{ "--dx": `${dx}px`, "--rot": `${rot}deg` } as React.CSSProperties}>
-              <rect x={x as number} y="6" width="22" height="22" rx="4" className="art-tile" />
-              <text x={(x as number) + 11} y="23" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-                {glyph}
-              </text>
-            </g>
+            "M30 13l1.2 2.8L34 17l-2.8 1.2L30 21l-1.2-2.8L26 17l2.8-1.2z",
+            "M62 9.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M92 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
           ))}
         </>
       ) : null}
