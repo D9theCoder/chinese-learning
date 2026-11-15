@@ -30,6 +30,8 @@ type PreferenceValues = {
   autoPlayWord: boolean;
   /** Confetti and icon gestures; the OS reduced-motion setting always wins. */
   celebrations: Celebrations;
+  /** The local date the floating fun fact last showed; per device, not backed up. */
+  funFactSeen: string;
 };
 export type PreferenceId = keyof PreferenceValues;
 export const writingGoals = [3, 5, 10] as const;

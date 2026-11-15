@@ -1,12 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
-import { useAppPreferences } from "@/lib/storage/preferences";
 import Link from "next/link";
 import { ChevronRightIcon } from "@/components/icons";
 import { Bubble } from "@/components/ui/bubble";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -80,36 +78,6 @@ export function StudyAidBubbles({
   );
 }
 
-/** Date-stable fun fact popover for the Express Learn hub. */
-export function DailyFunFactBubble() {
-  const t = useT();
-  const preferences = useAppPreferences();
-  const fact = useMemo(() => getDailyFunFact(), []);
-  // Settings > Fun fact of the day can turn it off.
-  if (!fact || preferences?.funFact === false) return null;
-
-  return (
-    <Bubble
-      attribution={t("Study tip")}
-      label={t("Fun fact of the day: {title}", { title: fact.title })}
-      triggerLabel={t("Fun fact of the day")}
-    >
-      <p className="m-0 mb-1.5 font-semibold text-primary">{fact.title}</p>
-      {fact.hanzi ? (
-        <p className="m-0 mb-1.5 zh" lang="zh-Hans">
-          {fact.hanzi}{" "}
-          {fact.pinyin ? (
-            <span className="pinyin">
-              <PinyinText>{fact.pinyin}</PinyinText>
-            </span>
-          ) : null}
-        </p>
-      ) : null}
-      <p className="m-0">{fact.body}</p>
-    </Bubble>
-  );
-}
-
 /** End-of-session fun fact card shown inside the session recap. */
 export function DailyFunFactCard() {
   const t = useT();
@@ -117,7 +85,7 @@ export function DailyFunFactCard() {
   if (!fact) return null;
 
   return (
-    <Card className="p-4 gap-2">
+    <div className="fun-fact-card grid gap-2 py-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="bubble-attribution">{t("Study tip")}</span>
         <span className="small muted">{t("Fun fact of the day")}</span>
@@ -134,6 +102,6 @@ export function DailyFunFactCard() {
         </p>
       ) : null}
       <p className="m-0 text-(length:--type-label)">{fact.body}</p>
-    </Card>
+    </div>
   );
 }

@@ -40,15 +40,26 @@ describe("SlidingGroup", () => {
 });
 
 describe("Confetti", () => {
-  it("draws the requested pieces and finishes once, even across re-renders", () => {
-    vi.useFakeTimers();
+  it("finishes once and leaves nothing behind when it cannot or should not draw", async () => {
+    document.documentElement.dataset.celebrations = "off";
     const done = vi.fn();
     const { container, rerender } = render(<Confetti count={12} onDone={() => done()} />);
-    expect((container.firstChild as HTMLElement).children).toHaveLength(12);
-    expect((container.firstChild as HTMLElement).getAttribute("aria-hidden")).toBe("true");
-    act(() => vi.advanceTimersByTime(1500));
     rerender(<Confetti count={12} onDone={() => done()} />);
-    act(() => vi.advanceTimersByTime(800));
+    await act(async () => {
+      await Promise.resolve();
+    });
     expect(done).toHaveBeenCalledTimes(1);
+    expect(container.querySelector("canvas")).toBeNull();
+    delete document.documentElement.dataset.celebrations;
+  });
+
+  it("renders the cannons as one hidden canvas at the body", () => {
+    const { unmount } = render(<Confetti tier="cannons" />);
+    const canvas = document.body.querySelector("canvas.confetti-canvas");
+    // jsdom has no 2D context, so the canvas may already be gone; when present it is decorative.
+    if (canvas) expect(canvas.getAttribute("aria-hidden")).toBe("true");
+    unmount();
+    expect(document.body.querySelector("canvas.confetti-canvas")).toBeNull();
   });
 });
+

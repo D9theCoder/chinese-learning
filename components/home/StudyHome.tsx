@@ -21,6 +21,7 @@ import { BackupStatus } from "@/components/settings/BackupStatus";
 import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { FloatingFunFact } from "@/components/express/FloatingFunFact";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
@@ -196,6 +197,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         />
       </div>
       <BackupStatus reminder />
+      <FloatingFunFact />
     </>
   );
 }

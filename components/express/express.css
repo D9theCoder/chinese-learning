@@ -34,3 +34,99 @@
 
 .express-hub-menu ~ [data-slot="button"] { margin-right: 18px; }
 
+
+/* Floating fun fact (components/express/FloatingFunFact.tsx): a paper note
+   carried by Ge-chan, drifting right to left across the lower third, above the
+   bottom navigation and the tutor launcher, below overlays. */
+.fun-fact-float {
+  position: fixed;
+  left: 0;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 150px);
+  z-index: 25;
+  width: min(300px, calc(100vw - 32px));
+  animation: fun-fact-drift 40s linear 1 both;
+}
+.fun-fact-float:is(:hover, :focus-within) { animation-play-state: paused; }
+.fun-fact-float:is(:hover, :focus-within) .fun-fact-bob { animation-play-state: paused; }
+@keyframes fun-fact-drift {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+.fun-fact-bob {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  animation: fun-fact-bob 3.6s ease-in-out infinite alternate;
+}
+@keyframes fun-fact-bob {
+  from { transform: translateY(-5px) rotate(-0.6deg); }
+  to { transform: translateY(5px) rotate(0.6deg); }
+}
+.fun-fact-mascot { flex: none; margin-bottom: -6px; }
+.fun-fact-note {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--night) 55%, transparent);
+}
+.fun-fact-note [data-slot="button"].fun-fact-toggle {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 44px 10px 12px;
+  text-align: left;
+  white-space: normal;
+  font-weight: 400;
+  color: var(--foreground);
+  border-radius: var(--radius);
+}
+.fun-fact-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-micro);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.fun-fact-eyebrow .bubble-attribution { text-transform: none; letter-spacing: 0; }
+.fun-fact-title { font-weight: 650; color: var(--primary); line-height: 1.3; }
+.fun-fact-hanzi { font-size: var(--type-label); }
+.fun-fact-body {
+  margin: 0;
+  padding: 0 12px 12px;
+  font-size: var(--type-label);
+  max-height: 40dvh;
+  overflow: auto;
+}
+.fun-fact-note [data-slot="button"].fun-fact-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  min-height: 44px;
+}
+/* Reduced motion, Celebrations off, or opened: a still note in the lower
+   right corner, so the open fact is never half off-screen. */
+.fun-fact-float:is([data-still], [data-open]) {
+  left: auto;
+  right: 16px;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 150px);
+  animation: none;
+}
+.fun-fact-float:is([data-still], [data-open]) .fun-fact-bob { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fun-fact-float { left: auto; right: 16px; animation: none; }
+  .fun-fact-bob { animation: none; }
+}
+@media (min-width: 760px) {
+  .fun-fact-float { bottom: max(22vh, 150px); }
+  .fun-fact-float:is([data-still], [data-open]) { right: 24px; }
+}

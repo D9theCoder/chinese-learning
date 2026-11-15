@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RestartIcon } from "@/components/icons";
@@ -11,6 +12,7 @@ import { difficultyLabels, modeLabels, newSeed } from "@/lib/quiz/labels";
 import type { QuizConfig, QuizDeck } from "@/lib/quiz/types";
 import { cn } from "cn";
 import { AddMissedToReview } from "@/components/quiz/AddMissedToReview";
+import { Confetti } from "@/components/writing/Confetti";
 import { FinishScene } from "./QuizArt";
 import { WordLine } from "./QuizParts";
 import {
@@ -42,8 +44,11 @@ export function QuizResults({
   const router = useRouter();
   const summary = summarize(state);
   const revisit = missedWords(state, deck);
+  // A cleared quiz fires the corner cannons once, when the results arrive.
+  const [celebrate, setCelebrate] = useState(summary.outcome === "cleared");
   return (
     <div className={cn(quizStageFinishClass, "quiz-stage")} data-outcome={summary.outcome}>
+      {celebrate ? <Confetti tier="cannons" onDone={() => setCelebrate(false)} /> : null}
       <FinishScene outcome={summary.outcome} />
       <div className="quiz-finish-copy">
         <h1 tabIndex={-1} ref={heading}>

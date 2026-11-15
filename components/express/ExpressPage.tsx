@@ -23,7 +23,7 @@ import { ExpressLessonRunner } from "./ExpressLessonRunner";
 import { ExpressLoading, ExpressMenu, Failure, MenuRow, PageHeading, expressControlsClass } from "./express-shared";
 import { GrammarIndex } from "./GrammarIndex";
 import { MaterialSurface } from "./MaterialSurface";
-import { DailyFunFactBubble } from "./StudyAidBubbles";
+import { FloatingFunFact } from "./FloatingFunFact";
 import { useResource } from "./use-resource";
 
 export { ExpressLoading };
@@ -114,9 +114,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
             }
           />
         </div>
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <DailyFunFactBubble />
-        </div>
+        <FloatingFunFact />
       </>
     );
   }
