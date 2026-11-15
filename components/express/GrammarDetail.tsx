@@ -24,6 +24,7 @@ import type { LearningEntry } from "@/lib/express/types";
 import { cn } from "cn";
 import { StepEngine } from "./StepEngine";
 import { StudyAidBubbles } from "./StudyAidBubbles";
+import { StudyAidGeChan } from "./StudyAidGeChan";
 import { Failure, expressEntryFooterClass, expressGrammarDetailClass } from "./express-shared";
 
 export function isPrintedPinyin(value: string | undefined) {
@@ -115,6 +116,13 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
         )}
 
         <StudyAidBubbles
+          hanzi={pattern}
+          pinyin={isPrintedPinyin(topicEn) ? topicEn : null}
+          grammarId={entry.locator.itemId}
+          bookId={entry.locator.bookId}
+        />
+        <StudyAidGeChan
+          noteId={`grammar:${entry.locator.itemId}`}
           hanzi={pattern}
           pinyin={isPrintedPinyin(topicEn) ? topicEn : null}
           grammarId={entry.locator.itemId}

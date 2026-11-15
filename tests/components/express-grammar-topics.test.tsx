@@ -324,7 +324,7 @@ describe("Express Learn hub, grammar index/detail, and HSK topics", () => {
     const toggle = note.querySelector<HTMLElement>("[aria-expanded]")!;
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(note.querySelector("#fun-fact-body")).toBeTruthy();
+    expect(note.querySelector(`[id="${toggle.getAttribute("aria-controls")}"]`)).toBeTruthy();
     fireEvent.keyDown(toggle, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("complementary", { name: "Fun fact of the day" })).toBeNull());
     // Dismissed for today on this device.

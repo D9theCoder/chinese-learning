@@ -30,7 +30,7 @@ type PreferenceValues = {
   autoPlayWord: boolean;
   /** Confetti and icon gestures; the OS reduced-motion setting always wins. */
   celebrations: Celebrations;
-  /** The local date the floating fun fact last showed; per device, not backed up. */
+  /** ISO time before which Ge-chan's fun fact stays away; per device, not backed up. An older local date string counts as already past. */
   funFactSeen: string;
 };
 export type PreferenceId = keyof PreferenceValues;

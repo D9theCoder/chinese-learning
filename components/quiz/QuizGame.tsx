@@ -27,6 +27,7 @@ import { T } from "@/components/ui/T";
 import { MatchBoard, ScrambleBoard } from "./QuizBoards";
 import { ChoiceGrid, FlashActions, QuestionCard, listenId } from "./QuizQuestion";
 import { PowerUps } from "./QuizParts";
+import { QuizClue } from "./QuizClue";
 import { QuizFeedback, QuizHud } from "./QuizStage";
 import { QuizResults } from "./QuizResults";
 import { useQuizSession } from "./use-quiz-session";
@@ -300,6 +301,7 @@ function QuizRun({ config, deck, href, chapters, all, speakingDeps }: Props) {
         />
       ) : null}
 
+      <QuizClue config={config} question={question} state={state} questionKey={questionKey} />
       <PowerUps
         question={question}
         state={state}

@@ -35,22 +35,27 @@
 .express-hub-menu ~ [data-slot="button"] { margin-right: 18px; }
 
 
-/* Floating fun fact (components/express/FloatingFunFact.tsx): a paper note
-   carried by Ge-chan, drifting right to left across the lower third, above the
-   bottom navigation and the tutor launcher, below overlays. */
+/* Ge-chan (components/express/GeChan.tsx): a paper note carried by the
+   mascot, docked to the bottom edge so it never crosses what is being read.
+   It rises in, waits, and leaves on its own; the close button is always
+   visible. Mobile sits above the bottom navigation and left of the tutor
+   launcher; desktop sits beside the side navigation. */
 .fun-fact-float {
   position: fixed;
-  left: 0;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 150px);
+  left: 16px;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
   z-index: 25;
-  width: min(300px, calc(100vw - 32px));
-  animation: fun-fact-drift 40s linear 1 both;
+  width: min(320px, calc(100vw - 96px));
+  animation: fun-fact-rise var(--motion-reveal, 280ms) var(--motion-ease-out, ease-out) both;
 }
-.fun-fact-float:is(:hover, :focus-within) { animation-play-state: paused; }
-.fun-fact-float:is(:hover, :focus-within) .fun-fact-bob { animation-play-state: paused; }
-@keyframes fun-fact-drift {
-  from { transform: translateX(100vw); }
-  to { transform: translateX(-100%); }
+.fun-fact-float[data-leaving] { animation: fun-fact-sink 200ms ease-in forwards; }
+@keyframes fun-fact-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fun-fact-sink {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(24px); }
 }
 .fun-fact-bob {
   display: flex;
@@ -58,9 +63,10 @@
   gap: 4px;
   animation: fun-fact-bob 3.6s ease-in-out infinite alternate;
 }
+.fun-fact-float:is(:hover, :focus-within, [data-open]) .fun-fact-bob { animation-play-state: paused; }
 @keyframes fun-fact-bob {
-  from { transform: translateY(-5px) rotate(-0.6deg); }
-  to { transform: translateY(5px) rotate(0.6deg); }
+  from { transform: translateY(-2px); }
+  to { transform: translateY(2px); }
 }
 .fun-fact-mascot { flex: none; margin-bottom: -6px; }
 .fun-fact-note {
@@ -113,20 +119,16 @@
   width: 44px;
   min-height: 44px;
 }
-/* Reduced motion, Celebrations off, or opened: a still note in the lower
-   right corner, so the open fact is never half off-screen. */
-.fun-fact-float:is([data-still], [data-open]) {
-  left: auto;
-  right: 16px;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 150px);
-  animation: none;
-}
-.fun-fact-float:is([data-still], [data-open]) .fun-fact-bob { animation: none; }
+/* Quiz clue: a quiet action under the note's title, in the quiz's own stage. */
+.fun-fact-action { padding: 0 12px 12px; }
+/* Reduced motion, or Celebrations off: the note simply appears and goes. */
 @media (prefers-reduced-motion: reduce) {
-  .fun-fact-float { left: auto; right: 16px; animation: none; }
+  .fun-fact-float, .fun-fact-float[data-leaving] { animation: none; }
   .fun-fact-bob { animation: none; }
 }
+:root[data-celebrations="off"] .fun-fact-float,
+:root[data-celebrations="off"] .fun-fact-float[data-leaving] { animation: none; }
+:root[data-celebrations="off"] .fun-fact-bob { animation: none; }
 @media (min-width: 760px) {
-  .fun-fact-float { bottom: max(22vh, 150px); }
-  .fun-fact-float:is([data-still], [data-open]) { right: 24px; }
+  .fun-fact-float { left: 236px; bottom: 20px; width: min(340px, calc(100vw - 280px)); }
 }

@@ -341,3 +341,20 @@ export function getDailyFunFact(date: Date = new Date()): FunFactEntry | null {
   }
   return reviewedFunFacts[hash % reviewedFunFacts.length] ?? reviewedFunFacts[0];
 }
+
+/** Half an hour: how long one fun fact stays current before the next takes its place. */
+export const funFactSlotMs = 30 * 60 * 1000;
+
+/**
+ * Picks the fun fact for a half-hour slot of the learner's calendar day, so the
+ * floating note can come back through the day with a different fact each time
+ * while staying stable within a slot and offline.
+ */
+export function getFunFactAt(date: Date = new Date()): FunFactEntry | null {
+  if (!reviewedFunFacts.length) return null;
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const slot = Math.floor((date.getTime() - start) / funFactSlotMs);
+  const day = getDailyFunFact(date);
+  const base = day ? reviewedFunFacts.indexOf(day) : 0;
+  return reviewedFunFacts[(base + slot) % reviewedFunFacts.length] ?? reviewedFunFacts[0];
+}
