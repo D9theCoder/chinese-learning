@@ -7,6 +7,8 @@ import {
   queueAllowance,
   rankQueue,
   withExerciseMisses,
+  writingCardId,
+  writingReserve,
   type QueueSignals,
   type QueueWord,
 } from "@/lib/review/auto-queue";
@@ -215,5 +217,23 @@ describe("exercise misses", () => {
     const result = (itemId: string, correct: boolean) => ({ itemId, correct, earned: correct ? 1 : 0, max: 1 });
     const score = { score: 33, earnedPoints: 1, maxPoints: 3, results: [result("a", false), result("b", true), result("c", false)] };
     expect(missedAnswerTexts(definition as never, score)).toEqual(["你好"]);
+  });
+});
+
+describe("writingReserve", () => {
+  const troubled = [
+    { character: "你", sourceItemId: "dc2-ec1-l01-v001" },
+    { character: "你", sourceItemId: "dc2-ec1-l01-v001" },
+    { character: "好", sourceItemId: "dc2-ec1-l01-v002" },
+    { character: "们" },
+  ];
+  it("holds one slot per distinct character with a source, up to the cap", () => {
+    expect(writingReserve(troubled, new Set(), 20, 3)).toBe(2);
+    expect(writingReserve(troubled, new Set(), 20, 1)).toBe(1);
+  });
+  it("skips characters already in review and never exceeds the allowance", () => {
+    expect(writingReserve(troubled, new Set([writingCardId("你")]), 20, 3)).toBe(1);
+    expect(writingReserve(troubled, new Set(), 1, 3)).toBe(1);
+    expect(writingReserve(troubled, new Set(), 0, 3)).toBe(0);
   });
 });

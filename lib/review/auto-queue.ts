@@ -129,3 +129,27 @@ export function queueAllowance(cards: readonly ReviewCard[], target = QUEUE_TARG
   const waiting = cards.filter((card) => !card.suspended && card.card.reps === 0).length;
   return Math.max(0, target - waiting);
 }
+
+/** Writing-recall card id for a character, as `enrollWriting` stores it. */
+export function writingCardId(character: string) {
+  return `character:${character.codePointAt(0)?.toString(16)}:writing`;
+}
+
+/**
+ * Slots to hold back for writing-recall cards before source entries fill the
+ * allowance, so characters written with mistakes are not starved by a large
+ * chapter: one per distinct, not yet enrolled character, up to `max`.
+ */
+export function writingReserve(
+  troubled: readonly { character: string; sourceItemId?: string }[],
+  enrolledIds: ReadonlySet<string>,
+  allowance: number,
+  max: number,
+) {
+  const waiting = new Set(
+    troubled
+      .filter((attempt) => attempt.sourceItemId && !enrolledIds.has(writingCardId(attempt.character)))
+      .map((attempt) => attempt.character),
+  );
+  return Math.max(0, Math.min(waiting.size, max, allowance));
+}
