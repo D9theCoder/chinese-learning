@@ -602,6 +602,15 @@ audio. The 56 source entries map to 55 unmodified, locally served MP3s from the
 Unlicense pinyin-sound collection; source commit and hashes live in the audio
 manifest, with licensing under `public/phonetics/`.
 
+The Contrasts lists in Lessons 1–6 add 146 whole-syllable clips
+(`public/phonetics/syllables/`, from `hugolpz/audio-cmn`, speaker Chen Wang,
+**CC BY-SA**, unmodified, pinned commit and hashes in
+`lib/phonetics/syllable-manifest.json`). A syllable printed with a tone mark
+plays that tone; a bare one plays the first tone, and the credits say so. Each
+chip plays its syllable and a small icon plays the pair in sequence; a syllable
+without a clip is plain text, never synthesised and never device speech. The
+credit shows in Settings.
+
 Auto-fitting columns keep text and controls together at phone and desktop
 widths. Playback loads only on request, works without a local synthesis voice,
 has play/stop and recoverable failure states, and shares cancellation with

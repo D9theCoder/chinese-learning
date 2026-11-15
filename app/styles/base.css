@@ -1349,20 +1349,9 @@ details[open] > *:not(summary) {
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 8px 16px;
   }
-.phonetics-content .source-group[data-source-field="contrasts"] {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 24px;
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] > .source-group,
-  .phonetics-content .source-group[data-source-field="contrasts"] .source-fields {
-    margin: 0;
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] .source-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-.phonetics-content .source-group[data-source-field="contrasts"] h3 {
-    margin-top: 8px;
+.phonetics-content .source-field[data-source-field="contrasts"] > h3 {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 .phonetics-content .source-group[data-source-field="tone_drills"],
   .phonetics-content .source-group[data-source-field="pairs"],

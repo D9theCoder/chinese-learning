@@ -17,7 +17,7 @@ const SpeechContext = createContext<{
   recording: RecordingState;
   speak: (id: string, value: string) => void;
   stop: () => void;
-  playRecording: (id: string, src: string) => void;
+  playRecording: (id: string, src: string | readonly string[]) => void;
   recheck: () => void;
 } | null>(null);
 /** Device speech for controls that are not a plain sound button (Listen and pick). */
