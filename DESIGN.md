@@ -207,6 +207,14 @@ components:
   quiz-choice-wrong:
     backgroundColor: "{colors.quiz-wrong-bg}"
     textColor: "{colors.quiz-wrong-text}"
+  switch:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.surface}"
+    width: "42px"
+    height: "24px"
+    padding: "3px"
+  switch-checked:
+    backgroundColor: "{colors.primary}"
 ---
 
 # Design System: Chinese learning
@@ -356,10 +364,11 @@ Three shapes stay round because they are pictures, not interface: the header's s
 - **`Seal`** (`components/ui/seal.tsx`): a small square (`--radius-cell: 0px`) cinnabar stamp with one Kai character (完 by default), tilted -4°, pressed in over 240ms (`prefers-reduced-motion` disables the animation). It is decorative and always sits beside the status in words. It marks studied sections, lessons with studied sections, clean finished writing, filled goal cells, and correct `ResultBand` outcomes.
 - **Pressable controls (Decision 7):** `Button` (solid, secondary, outline, destructive, and gold variants) and `ChoiceTile` carry a 3px solid bottom edge in a darker tone of their own colour (`--primary-edge`, `--control-edge`, `--accent-edge`, `--danger-edge`, `--success-edge`, `--on-night-edge`), with `--radius-control` (`12px`), no drop shadow, and no pill shape. On active press (under `prefers-reduced-motion: no-preference`), the bottom edge collapses from 3px to 1px and top padding shifts 2px so adjacent layout does not jump. State never relies on the bottom edge alone: colour, icon, pressed/selected semantics, and text cues stay present.
 - **`ChoiceTile`** (`components/ui/choice-tile.tsx`, styled in `ui.css`): pressable choice (`variant="choice"`) and word-bank tile (`variant="tile"`) primitive with `default`, `selected`, `correct`, and `incorrect` states, disabled support, optional `keyHint`, minimum 44px touch target, 3px collapsing bottom edge, and Check/X icons + `aria-description` on checked states without altering the option's accessible name.
+- **`Switch` and `SwitchField`** (`components/ui/switch.tsx`, styled in `ui.css`): the on/off control for a display preference that applies at once, such as Pinyin and Meanings in the lesson reader. The track is 42 by 24px with `--radius` (`8px`) corners and a 16px thumb with 4px corners (the track radius less its inset), never a pill or a circle; it carries a 2px bottom edge (`--control-edge`, `--primary-edge` when on). Off is a `surface` track with a `primary` thumb; on is a `primary` track with a `primary-foreground` thumb that slides 18px (no slide under `prefers-reduced-motion`). `SwitchField` wraps the switch and its visible label in one `Label` row at least 44px tall, so the whole row is the tap target. Mutually exclusive choices stay segmented controls; a switch is for one independent setting.
 - **`ResultBand`** (`components/ui/result-band.tsx`, styled in `ui.css`): bottom-of-screen feedback band for a checked answer (`correct` / `incorrect` variants). Displays the outcome heading (plus `Seal` on correct), optional message slot, and primary/secondary actions in thumb reach, announces outcome + message through a `role="status"` live region, sits flat with a 2px top border, respects `env(safe-area-inset-bottom)` and `--chrome-nav` bottom navigation clearance, and animates in with a brief slide under `prefers-reduced-motion: no-preference`.
 - **`Bubble`** (`components/ui/bubble.tsx`, styled in `ui.css`): tap-triggered popover (never hover-only) built on the shared `Popover` and `Button`. Provides a 44px trigger, explicit dismiss button (restoring focus to the trigger) plus Escape/outside-click dismissal, keyboard and screen-reader accessibility, flat `8px` surface (`box-shadow: none`), and a visible **Study tip** attribution slot (`data-slot="bubble-attribution"`) so authored learning notes stay visibly distinct from textbook source text.
 - **Night panel as cover.** `.night-panel` is a copybook cover: solid `night` (`#1f2a44`, dark `#1e2538`), `8px` surface corners, one printed frame inset 6px, no gradient glow. Its primary action (`data-tone="gold"`, name kept for compatibility) is a paper-white button with `night-deep` text; inside the quiz the same tone stays gold.
-- **`Progress cells`.** `<Progress cells>` draws a small goal as one practice cell per unit (`0px` square cells), stamping each finished unit with a seal; it keeps the `progressbar` role and values. The writing goal and step progress use it. The bar form remains for larger counts.
+- **`Progress cells`.** `<Progress cells>` draws a small goal as one practice cell per unit (`0px` square cells); it keeps the `progressbar` role and values. Each cell has one of three states: `pending` (empty ruled cell), `visited` (filled with grid-green `accent` and a `selected-border` rule, no seal), and `finished` (stamped with a seal). Only finished work is stamped: a step that was opened or passed is `visited`. Callers pass `cellStates` for step and question trackers, or `value` with an optional `visited` count, and a text summary that states the position and the finished count. The writing goal and step progress use it. The bar form remains for larger counts.
 - **Quiet zeros.** A lesson row shows no studied badge until a section is studied, and the Lessons cover shows its counters only once something is started.
 - **Tutor tab.** Below 760px the tutor launcher is a slim tab on the right edge (about 30px wide, 48px tall) sitting in the page margin, so it does not cover controls; from 760px it is the labelled button in the corner.
 
@@ -698,6 +707,9 @@ lanterns (`quiz-cinnabar`), gold score and actions (`quiz-gold`), warm glow
 (`quiz-glow`, also the stage's focus outline), and light text on night ink
 (`quiz-on-night`, `quiz-on-night-muted`). Correct answers use grid-green (`accent`) with
 `quiz-correct-border`; misses use `quiz-wrong-bg` with a cinnabar border.
+The flash-card front sets its Hanzi with `--quiz-type-flash-hanzi`
+(`clamp(3rem, 15vw, 4.6rem)`), a quiz-scoped size token declared with the game
+palette.
 The night, gold, glow, and cinnabar values were promoted to shared `:root` tokens on 2026-11-03 (see Bold unification); paper, correct, and wrong tokens stay quiz-only. On phones the stage bleeds to the content
 edges; from (760px) it becomes a centered (720px) panel with `quiz-stage`
 corners (`--radius`). Choice buttons stack on phones and pair into two columns for Chinese

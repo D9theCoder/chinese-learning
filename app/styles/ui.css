@@ -174,7 +174,7 @@
   display: block;
   width: 16px;
   height: 16px;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) - 4px);
   background: var(--primary);
   transform: translateX(0);
   transition:
