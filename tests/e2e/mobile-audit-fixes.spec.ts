@@ -34,6 +34,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   await expect.poll(() => page.title()).toBe(`${sourceTitle} · Word grammar · Express Learn | Chinese learning`);
 
   await page.goto("/lessons/15");
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const regions = page.locator('.table-scroll[role="region"]');
   await expect(regions.first()).toBeVisible();
   const labels = await regions.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));

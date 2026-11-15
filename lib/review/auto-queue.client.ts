@@ -1,9 +1,10 @@
 "use client";
 import { db } from "@/lib/storage/db.client";
 import { expressUrl } from "@/lib/express/routes";
-import { enrollVocabularyBatch, enrollWriting } from "./fsrs";
+import type { ExpressEnvelope, GrammarIndexResponse } from "@/lib/express/types";
+import { enrollGrammarBatch, enrollVocabularyBatch, enrollWriting } from "./fsrs";
 import { chapterWords, json, type Overview } from "./words.client";
-import { queueAllowance, rankQueue, type QueueReason, type QueueWord } from "./auto-queue";
+import { exerciseMissWordIds, queueAllowance, rankQueue, type ExerciseMiss, type QueueReason, type QueueWord } from "./auto-queue";
 
 const settingKey = "review-auto-queue";
 /** A per-device convenience like the theme: on unless the learner turns it off. */
@@ -23,14 +24,46 @@ export function setAutoQueueEnabled(enabled: boolean) {
   }
 }
 
+const missesKey = "review-exercise-misses";
+const maxStoredMisses = 60;
+
+/** Missed exercise answers waiting to feed the queue. Per device, like the
+ * queue setting: it is a hint for what to introduce, not a learner record. */
+export function readExerciseMisses(): ExerciseMiss[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(missesKey) ?? "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (entry): entry is ExerciseMiss =>
+        typeof entry?.exerciseId === "string" && Array.isArray(entry.texts) && entry.texts.every((text: unknown) => typeof text === "string"),
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** Records the latest scored attempt of one exercise: its missed Hanzi
+ * answers replace the earlier ones, and a clean attempt clears them. */
+export function recordExerciseMisses(exerciseId: string, texts: readonly string[]) {
+  try {
+    const rest = readExerciseMisses().filter((entry) => entry.exerciseId !== exerciseId);
+    const next = texts.length ? [...rest, { exerciseId, texts }] : rest;
+    localStorage.setItem(missesKey, JSON.stringify(next.slice(-maxStoredMisses)));
+  } catch {
+    // Storage is unavailable; the queue simply misses this hint.
+  }
+}
+
 export type QueueFill = { added: string[]; reasons: Partial<Record<QueueReason, number>>; characters: number };
+export type QueueFillOptions = { missedExerciseIds?: readonly string[] };
 const maxWritingCards = 3;
 
-/** Tops the waiting pile up from what the learner has done: quiz misses, flags,
- * handwriting mistakes and studied lessons. Reads saved records and the mounted
- * corpus; it never marks study or changes a rating. Resolves with nothing added
- * when the pile is full, nothing qualifies, or the corpus cannot be reached. */
-export async function fillReviewQueue(): Promise<QueueFill> {
+/** Tops the waiting pile up from what the learner has done: quiz misses,
+ * exercise misses, flags, handwriting mistakes, studied lessons and studied
+ * grammar sections. Reads saved records and the mounted corpus; it never marks
+ * study or changes a rating. Resolves with nothing added when the pile is full,
+ * nothing qualifies, or the corpus cannot be reached. */
+export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<QueueFill> {
   const empty: QueueFill = { added: [], reasons: {}, characters: 0 };
   const [cards, progress, quizzes, marks, attempts] = await Promise.all([
     db.reviewCards.toArray(),
@@ -43,31 +76,85 @@ export async function fillReviewQueue(): Promise<QueueFill> {
   if (allowance === 0) return empty;
   const missed: Record<string, number> = {};
   for (const run of quizzes) for (const id of run.missedWordIds ?? []) missed[id] = (missed[id] ?? 0) + 1;
+  const exerciseMisses = readExerciseMisses();
+  const missedExercises = [...(options.missedExerciseIds ?? [])];
   const flagged = new Set(marks.filter((mark) => mark.flagged).map((mark) => mark.id));
   const troubled = attempts.filter((attempt) => attempt.completed && attempt.totalMistakes > 0);
   const mistakeCharacters = new Set(troubled.map((attempt) => attempt.character));
   const studiedLessons = new Set(progress.filter((entry) => entry.completedSectionIds.length > 0).map((entry) => entry.lessonNumber));
-  const evidenceIds = [...Object.keys(missed), ...flagged];
-  if (!studiedLessons.size && !evidenceIds.length && !mistakeCharacters.size) return empty;
+  const studiedSections = new Set(progress.flatMap((entry) => entry.completedSectionIds));
+  const evidenceIds = [...Object.keys(missed), ...missedExercises, ...exerciseMisses.map((miss) => miss.exerciseId), ...flagged];
+  if (!studiedLessons.size && !studiedSections.size && !evidenceIds.length && !mistakeCharacters.size) return empty;
 
   const overview = await json<Overview>(expressUrl({ kind: "overview" }));
   const chapters = overview.data.books
     .flatMap((book) => book.chapters)
     .filter((chapter) => studiedLessons.has(chapter.lessonNumber) || evidenceIds.some((id) => id.startsWith(`${chapter.lessonId}-`)));
-  const words: QueueWord[] = [];
+  const candidates: QueueWord[] = [];
   let revision = overview.corpus_revision;
   for (const chapter of chapters) {
     const loaded = await chapterWords(chapter);
     revision = loaded.revision || revision;
-    words.push(...loaded.words.map((word) => ({ ...word, lessonNumber: chapter.lessonNumber })));
+    candidates.push(...loaded.words.map((word) => ({ ...word, lessonNumber: chapter.lessonNumber, kind: "vocab" as const })));
   }
+  missedExercises.push(
+    ...exerciseMissWordIds(exerciseMisses, candidates, (exerciseId) => {
+      const chapter = chapters.find((entry) => exerciseId.startsWith(`${entry.lessonId}-`));
+      return chapter ? chapter.lessonNumber : null;
+    }),
+  );
+  try {
+    const grammarIndex = await json<ExpressEnvelope<GrammarIndexResponse>>(expressUrl({ kind: "grammarIndex" }));
+    revision = grammarIndex.corpus_revision || revision;
+    for (const group of grammarIndex.data.groups) {
+      for (const point of group.points) {
+        const gloss = point.gloss
+          ? point.glossProvenance === "learning_aid"
+            ? `${point.gloss} (learning aid)`
+            : point.gloss
+          : undefined;
+        candidates.push({
+          id: point.pointId,
+          hanzi: point.pattern,
+          meaning: gloss,
+          lessonNumber: point.lessonNumber,
+          kind: "grammar",
+          sectionId: point.sectionId,
+        });
+      }
+    }
+  } catch {
+    // Vocabulary queueing continues even if the grammar index is unavailable.
+  }
+
   const enrolled = new Set(cards.map((card) => card.sourceItemId));
-  const picks = rankQueue(words, { missed, flagged, mistakeCharacters, studiedLessons }, enrolled).slice(0, allowance);
-  const added = await enrollVocabularyBatch(picks.map((pick) => pick.word), revision);
+  const picks = rankQueue(
+    candidates,
+    { missed, missedExercises, flagged, mistakeCharacters, studiedLessons, studiedSections },
+    enrolled,
+  ).slice(0, allowance);
+  const vocabPicks = picks.filter((pick) => (pick.word.kind ?? "vocab") === "vocab");
+  const grammarPicks = picks.filter((pick) => pick.word.kind === "grammar");
+  const [addedVocab, addedGrammar] = await Promise.all([
+    enrollVocabularyBatch(vocabPicks.map((pick) => pick.word), revision),
+    enrollGrammarBatch(
+      grammarPicks.map((pick) => ({
+        id: pick.word.id,
+        topicZh: pick.word.hanzi,
+        explanationEn: pick.word.meaning,
+      })),
+      revision,
+    ),
+  ]);
+  const added = [...addedVocab, ...addedGrammar];
   const addedIds = new Set(added);
   const reasons: Partial<Record<QueueReason, number>> = {};
   for (const pick of picks) {
-    if (addedIds.has(`vocab:${pick.word.id}:recognition`)) reasons[pick.reason] = (reasons[pick.reason] ?? 0) + 1;
+    const cardId =
+      pick.word.kind === "grammar"
+        ? `grammar:${pick.word.id}:recognition`
+        : `vocab:${pick.word.id}:recognition`;
+    if (addedIds.has(cardId)) reasons[pick.reason] = (reasons[pick.reason] ?? 0) + 1;
   }
   // Characters written with mistakes also come back as writing recall, a few at a time.
   let characters = 0;

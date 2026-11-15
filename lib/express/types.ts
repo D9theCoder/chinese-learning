@@ -1,4 +1,7 @@
 import type { SourceObject } from "@/lib/corpus/content";
+import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
+import type { LessonLearningPlan } from "@/lib/lessons/curation";
+import type { LearningTranslations } from "@/lib/learning/translations";
 
 export const grammarCategories = ["word", "phrase", "sentence"] as const;
 export type GrammarCategory = (typeof grammarCategories)[number];
@@ -35,6 +38,48 @@ export type ExpressOverview = {
   categories: { id: GrammarCategory; title: string; count: number }[];
   courses: (Course & { topicCount: number; entryCount: number })[];
   coverage: ExpressCatalog["coverage"];
+};
+export type ExpressLessonSummary = {
+  bookId: string;
+  lessonNumber: number;
+  lessonId: string;
+  title: SourceObject;
+  coreSectionIds: string[];
+  optionalSectionIds: string[];
+  wordCount: number;
+  exerciseCount: number;
+  grammarCount: number;
+};
+export type ExpressLessonsList = {
+  bookId: string;
+  bookTitle: string;
+  lessons: ExpressLessonSummary[];
+};
+export type ExpressLessonDetail = {
+  bookId: string;
+  lesson: LessonCorpus;
+  plan: LessonLearningPlan;
+  translations: LearningTranslations;
+  revision: string;
+  sourceLinks: Record<string, string>;
+};
+export type GrammarIndexPoint = {
+  bookId: string;
+  pointId: string;
+  category: GrammarCategory;
+  pattern: string;
+  gloss: string | null;
+  glossProvenance: "source" | "learning_aid" | "unavailable";
+  lessonNumber: number;
+  lessonId: string;
+  sectionId: string;
+  rationale: string;
+  sourceHref: string | null;
+};
+export type GrammarIndexResponse = {
+  bookId: string;
+  groups: { id: GrammarCategory; title: string; points: GrammarIndexPoint[] }[];
+  unclassified: number;
 };
 export type LearningEntry = {
   locator: Locator; record: SourceObject; group: string; source: SourceObject;

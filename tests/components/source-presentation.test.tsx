@@ -72,7 +72,7 @@ describe("learner-facing source presentation", () => {
 
   it("practices a character inside the vocabulary sheet and returns to the word", () => {
     render(<SectionRenderer learning revision={"a".repeat(64)} returnTo="/lessons/4?view=source#dc2-ec1-l04-s02" section={{ id: "dc2-ec1-l04-s02", type: "vocabulary", order: 2, source: { source_id: "fixture", pdf_page: 1 }, verification: { status: "unreviewed", source_origin: "generated" }, content: { entries: [{ id: "dc2-ec1-l04-v003", hanzi: "学" }] } } as Section} />);
-    fireEvent.click(screen.getByRole("button", { name: "Explore 学" }));
+    fireEvent.click(screen.getByRole("button", { name: /^学\b|^学 / }));
     expect(screen.queryByRole("link", { name: "Practice writing 学" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Practice writing 学" }));
     fireEvent.click(screen.getByRole("button", { name: "Back to word" }));
@@ -84,7 +84,7 @@ describe("learner-facing source presentation", () => {
     rerender(<VocabularyList revision={"a".repeat(64)} entries={[{ id: "dc2-ec1-l01-v001", hanzi: "你" }]} selectedId={null} onSelectedChange={() => {}} />);
     // Radix restores focus after its exit/presence phase.
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Explore 你" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^你 / }));
   });
 
 });

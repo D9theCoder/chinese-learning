@@ -42,7 +42,7 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
       {practiceActive ? practice : null}
       {!practiceActive ? (
         <>
-          <p className="small muted mt-5 mb-3 mx-0 tabular-nums" role="status">
+          <p className="small muted mt-2 mb-1.5 mx-0 tabular-nums" role="status">
             {flaggedOnly
               ? study.isLoading
                 ? t("Reading saved flags…")
@@ -113,7 +113,16 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
               ))}
             </ExpressMenu>
           ) : (
-            <TopicEntries entries={displayed} revision={current.revision} returnTo={currentRoute} />
+            <TopicEntries
+              entries={displayed}
+              revision={current.revision}
+              returnTo={currentRoute}
+              backToTopicsHref={
+                currentRoute.startsWith("/express/topics/")
+                  ? `/express/topics/${currentRoute.split("/")[3] ?? ""}`
+                  : undefined
+              }
+            />
           )}
           {current.next && (
             <Button

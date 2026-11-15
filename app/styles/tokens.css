@@ -67,14 +67,22 @@
   --color-gold-deep: var(--gold-deep);
   --color-glow: var(--glow);
   --color-cinnabar: var(--cinnabar);
+  --color-primary-edge: var(--primary-edge);
+  --color-control-edge: var(--control-edge);
+  --color-accent-edge: var(--accent-edge);
+  --color-danger-edge: var(--danger-edge);
+  --color-success-edge: var(--success-edge);
+  --color-on-night-edge: var(--on-night-edge);
   --radius-card: var(--radius);
-  /* Tailwind's named radii collapse onto the two copybook steps, so registry
-     primitives (rounded-md, rounded-lg, rounded-xl) come out square. */
+  /* Tailwind's named radii map onto the copybook's three role steps:
+     controls (12px), surfaces (8px), and square copybook cells (0px). */
   --radius-xs: var(--radius-control);
   --radius-sm: var(--radius-control);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-cell: 0px;
   --color-rule: var(--rule);
   --color-rule-guide: var(--rule-guide);
   --font-hanzi: var(--font-hanzi-stack);

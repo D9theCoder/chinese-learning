@@ -11,16 +11,18 @@
   unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
 }
 :root {
-  --background: #f5f5f2;
-  --foreground: #293b3d;
+  --background: #f4f4f0;
+  --foreground: #1f2a44;
   --surface: #ffffff;
-  --primary: #123f44;
-  --primary-hover: #1d555b;
+  --primary: #1f2a44;
+  --primary-hover: #2d3c5e;
+  --primary-edge: #141c2e;
   --primary-foreground: #ffffff;
-  --muted: #e9edeb;
-  --muted-foreground: #556467;
-  --border: #c6cecb;
-  --accent: #b9e6d5;
+  --muted: #eaeae5;
+  --muted-foreground: #5c5850;
+  --border: #cfcfc8;
+  --accent: #cfe9da;
+  --accent-edge: #3f8f6b;
   --pinyin-ink: #62517d;
   --tone-1: #9a3546;
   --tone-2: #315e91;
@@ -28,44 +30,49 @@
   --tone-4: #754b8b;
   --info-background: #e3ecf8;
   --info-text: #274a7c;
-  --control-border: #7d8b87;
-  --scrollbar-thumb: #a6aeab;
+  --control-border: #807b72;
+  --control-edge: #68635a;
+  --scrollbar-thumb: #aca89e;
   --destructive: #a72d33;
   --danger-background: #fff0ef;
+  --danger-edge: #c96a6e;
   --error-text: #862c31;
   --warning-background: #f9edcc;
   --warning-text: #715019;
   --success-background: #e1f2e6;
+  --success-edge: #3f8f6b;
   --success-text: #235639;
-  --selected-border: #629d87;
-  --vocabulary-hover: #eff1f0;
-  --vocabulary-border: #d9dcda;
-  --dialogue-border: #dfe1df;
-  --table-head: #ebeceb;
-  --skeleton: #d8d9d7;
-  --brand-border: #84aba9;
-  --header-muted: #d2e5df;
-  --writing-border: #7d8b87;
-  --writing-guide: #dcdedc;
-  --writing-ink: #17656a;
-  --writing-outline: #d2d4d2;
-  --writing-highlight: #397e66;
-  --sheet-overlay: #092e3670;
-  /* Copybook geometry: ruled surfaces are square; controls keep a 2px ink
-     softening. Nothing in the study UI is rounder than this. */
-  --radius: 0px;
-  --radius-control: 2px;
+  --selected-border: #3f8f6b;
+  --vocabulary-hover: #efefeb;
+  --vocabulary-border: #dcdcd6;
+  --dialogue-border: #e2e2dc;
+  --table-head: #ecece7;
+  --skeleton: #dadad4;
+  --brand-border: #6f7c99;
+  --header-muted: #cfd6e6;
+  --writing-border: #807b72;
+  --writing-guide: #dcdcd6;
+  --writing-ink: #1f2a44;
+  --writing-outline: #d2d2cc;
+  --writing-highlight: #3f8f6b;
+  --sheet-overlay: #141c2e70;
+  /* Copybook geometry rounded by role: artefacts (cells, seals, rules) stay
+     square (0px); surfaces take 8px; pressable controls take 12px. */
+  --radius: 8px;
+  --radius-control: 12px;
+  --radius-cell: 0px;
   /* The copybook's printed grid: surface rules and practice-cell lines. */
-  --rule: #a3c2b8;
-  --rule-guide: #c9dbd5;
+  --rule: #8fc0a6;
+  --rule-guide: #c4dfd0;
   --focus: #326fe4;
 
-  /* Night palette: the quiz's deep teal and lantern gold, shared so tabs,
+  /* Night palette: indigo cover ink and lantern gold, shared so tabs,
      hero panels and primary calls to action read as one bold system. */
-  --night: #123f44;
-  --night-deep: #0c3034;
-  --on-night: #eef6f3;
-  --on-night-muted: #a9c6c1;
+  --night: #1f2a44;
+  --night-deep: #141c2e;
+  --on-night: #f4f4f0;
+  --on-night-muted: #b8b4ab;
+  --on-night-edge: #b8b4ab;
   --gold: #e3b54f;
   --gold-deep: #b4872a;
   --glow: #ffd27a;
@@ -109,24 +116,26 @@
   --motion-rise: 300ms;
   --motion-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Dark theme: night study. The deep-teal shell becomes the ground, study
-   surfaces lift one step above it, and teal flips to a light mint ink so it
-   still marks primary actions and headings. Every text pair keeps the light
-   theme's contrast floor (4.5:1, tone colors included on mint selection).
+/* Dark theme: night study. Warm paper charcoal grounds, lifted study surfaces,
+   off-white ink for body text and primary actions, indigo-tinted cover cloth,
+   and dark copybook grid green. Every text pair keeps the light theme's
+   contrast floor (4.5:1, tone colors included on dark-green selection).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0d1d20;
-  --foreground: #dbe7e4;
-  --surface: #142a2e;
-  --primary: #8ccfc0;
-  --primary-hover: #a6ddcf;
-  --primary-foreground: #0a2226;
-  --muted: #1c3438;
-  --muted-foreground: #a0b6b2;
-  --border: #2b4448;
-  --accent: #1d483f;
+  --background: #141311;
+  --foreground: #e8e5df;
+  --surface: #1d1c19;
+  --primary: #e8e5df;
+  --primary-hover: #ffffff;
+  --primary-edge: #a8a399;
+  --primary-foreground: #141311;
+  --muted: #26241f;
+  --muted-foreground: #aca89e;
+  --border: #35322c;
+  --accent: #1a3d2c;
+  --accent-edge: #0e2419;
   --pinyin-ink: #c1b1dc;
   --tone-1: #f39aa8;
   --tone-2: #97bdf0;
@@ -134,34 +143,41 @@
   --tone-4: #d0a7e6;
   --info-background: #18304a;
   --info-text: #aecbf3;
-  --control-border: #6a8682;
-  --scrollbar-thumb: #3a5559;
+  --control-border: #888378;
+  --control-edge: #0a0908;
+  --scrollbar-thumb: #454139;
   --destructive: #f0868a;
   --danger-background: #3b1e21;
+  --danger-edge: #1f0e10;
   --error-text: #f6a9ac;
   --warning-background: #382f14;
   --warning-text: #ecd28d;
   --success-background: #16352a;
+  --success-edge: #0b1f18;
   --success-text: #a3dcb8;
-  --selected-border: #5fae92;
-  --vocabulary-hover: #193236;
-  --vocabulary-border: #26403f;
-  --dialogue-border: #26403f;
-  --table-head: #1c3438;
-  --skeleton: #22393d;
-  --brand-border: #4d7d79;
-  --header-muted: #a9c6c1;
-  --writing-border: #6a8682;
-  --writing-guide: #26403f;
-  --writing-ink: #8ccfc0;
-  --writing-outline: #2f4a4e;
-  --writing-highlight: #6cc3a2;
-  --sheet-overlay: #020c0eb3;
+  --selected-border: #5fb58c;
+  --vocabulary-hover: #25231f;
+  --vocabulary-border: #322f2a;
+  --dialogue-border: #322f2a;
+  --table-head: #26241f;
+  --skeleton: #2d2b26;
+  --brand-border: #687391;
+  --header-muted: #c9cfde;
+  --writing-border: #888378;
+  --writing-guide: #322f2a;
+  --writing-ink: #e8e5df;
+  --writing-outline: #3c3932;
+  --writing-highlight: #5fb58c;
+  --sheet-overlay: #0a0c14b3;
   --focus: #7aa5ff;
-  --rule: #2f5a55;
-  --rule-guide: #244643;
-  --night: #16484d;
-  --night-edge: rgb(255 255 255 / 0.08);
+  --rule: #2f5a47;
+  --rule-guide: #234536;
+  --night: #1e2538;
+  --night-deep: #101521;
+  --on-night: #f4f4f0;
+  --on-night-muted: #b8b4ab;
+  --on-night-edge: #b8b4ab;
+  --night-edge: rgb(255 255 255 / 0.1);
   --cinnabar: #e2665e;
 }
 @layer components {
@@ -454,6 +470,9 @@ p {
   margin-top: 24px;
 }
 [data-slot="button"] {
+  --btn-pt: 11px;
+  --btn-pb: 11px;
+  --btn-px: 18px;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -463,7 +482,7 @@ p {
   height: auto;
   white-space: normal;
   box-shadow: none;
-  padding: 11px 18px;
+  padding: var(--btn-pt) var(--btn-px) var(--btn-pb);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   font-size: var(--type-button);
@@ -475,8 +494,19 @@ p {
     border-color var(--motion-feedback) var(--motion-ease-out),
     color var(--motion-feedback) var(--motion-ease-out);
 }
+[data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]) {
+  --btn-pb: 9px;
+  border-bottom-width: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]):not(:disabled):active {
+    border-bottom-width: 1px;
+    padding-top: calc(var(--btn-pt) + 2px);
+  }
+}
 [data-slot="button"][data-variant="default"] {
   background: var(--primary);
+  border-color: var(--primary-edge);
   color: var(--primary-foreground);
 }
 [data-slot="button"][data-variant="default"]:hover {
@@ -485,11 +515,13 @@ p {
 [data-slot="button"][data-variant="secondary"],
 [data-slot="button"][data-variant="outline"] {
   border-color: var(--border);
+  border-bottom-color: var(--control-edge);
   background: var(--surface);
   color: var(--primary);
 }
 [data-slot="button"][data-variant="outline"] {
   border-color: var(--control-border);
+  border-bottom-color: var(--control-edge);
 }
 [data-slot="button"][data-variant="secondary"]:hover,
 [data-slot="button"][data-variant="outline"]:hover,
@@ -504,12 +536,16 @@ p {
 [data-slot="button"][data-variant="destructive"] {
   color: var(--destructive);
   background: var(--danger-background);
+  border-color: var(--danger-edge);
 }
 [data-slot="button"][data-size^="icon"] {
+  --btn-pt: 0px;
+  --btn-pb: 0px;
+  --btn-px: 0px;
   min-width: 44px;
   width: 44px;
   height: 44px;
-  padding: 0;
+  padding: var(--btn-pt) var(--btn-px) var(--btn-pb);
 }
 [data-slot="button"] svg {
   flex: none;
@@ -1060,15 +1096,18 @@ p {
   background: var(--success-background);
   color: var(--success-text);
   border-color: var(--selected-border);
+  border-bottom-color: var(--success-edge);
 }
 [data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
   border-color: var(--success-text);
+  border-bottom-color: var(--success-edge);
 }
 [data-study-action="studied"][aria-pressed="true"]:disabled {
   opacity: 1;
   color: var(--success-text);
   background: var(--success-background);
   border-color: var(--selected-border);
+  border-bottom-color: var(--success-edge);
 }
 .writing-status svg { flex: none; }
 .writing-cue svg { flex: none; }

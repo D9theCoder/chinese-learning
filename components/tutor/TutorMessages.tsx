@@ -145,7 +145,7 @@ export function TutorMessages() {
         {live ? <AssistantMessage message={live} streaming={status === "streaming"} last /> : null}
       </ol>
       <p className="sr-only" aria-live="polite">
-        {status === "streaming" ? t("The tutor is replying.") : ""}
+        {status === "streaming" ? t("The tutor is replying.") : lastAssistant ? textOf(lastAssistant) : ""}
       </p>
     </div>
   );

@@ -10,6 +10,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { SessionHeading } from "@/components/ui/SessionHeading";
 import { T } from "@/components/ui/T";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
+import { isGrammarCard } from "@/lib/review/choices";
 import { intervalPreview } from "@/lib/review/insights";
 import { writingHref } from "@/lib/navigation/return-context";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -116,7 +117,7 @@ export function ReviewCardPanel({
           {revealed ? (
             <div className={reviewAnswerClass}>
               <div className="text-center whitespace-pre-wrap min-h-17.5">
-                {back.length > 1 ? (
+                {!isGrammarCard(card) && back.length > 1 ? (
                   <>
                     <div className="pinyin">
                       <PinyinText>{back[0]}</PinyinText>
@@ -124,7 +125,7 @@ export function ReviewCardPanel({
                     <div>{back.slice(1).join("\n")}</div>
                   </>
                 ) : (
-                  back[0] || t("No additional source text is supplied.")
+                  card.back || t("No additional source text is supplied.")
                 )}
               </div>
               {card.kind === "writing" ? (

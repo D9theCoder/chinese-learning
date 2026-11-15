@@ -49,7 +49,7 @@ describe("pronunciation in Lessons and Writing", () => {
     </DevicePronunciationProvider>);
     expect(engine.speak).not.toHaveBeenCalled();
     const sound = screen.getByRole("button", { name: "Device pronunciation: 学习" });
-    expect(screen.getByRole("button", { name: "Explore 学习" }).contains(sound)).toBe(false);
+    expect(screen.getByRole("button", { name: /^学习,/ }).contains(sound)).toBe(false);
     fireEvent.click(sound);
     expect(engine.speak).toHaveBeenLastCalledWith(expect.objectContaining({ text: "学习", voice: local, rate: 0.7 }));
     expect(screen.queryByRole("dialog")).toBeNull();

@@ -37,7 +37,7 @@ export type QuizBankChapter = {
   fill_blank: BankFillBlank[];
 };
 
-export const quizModes = ["flashcards", "fill", "choice", "listen", "match", "scramble", "tone"] as const;
+export const quizModes = ["flashcards", "fill", "choice", "listen", "match", "scramble", "tone", "speak"] as const;
 export type QuizMode = (typeof quizModes)[number];
 export const quizDifficulties = ["easy", "medium", "hard"] as const;
 export type QuizDifficulty = (typeof quizDifficulties)[number];
@@ -155,7 +155,14 @@ export type ScrambleQuestion = {
   fromSource: boolean;
   words: QuizWord[];
 };
-export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion | MatchQuestion | ScrambleQuestion;
+export type SpeakQuestion = {
+  kind: "speak";
+  id: string;
+  lessonNumber: number;
+  difficulty: Tier;
+  word: QuizWord;
+};
+export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion | MatchQuestion | ScrambleQuestion | SpeakQuestion;
 
 export type QuizDeck = {
   questions: QuizQuestion[];
@@ -187,5 +194,6 @@ export function selectionCounts(chapters: readonly QuizChapterSummary[]): Record
     match: words,
     scramble: new Set(chapters.flatMap((chapter) => chapter.scrambleSentences)).size,
     tone: new Set(chapters.flatMap((chapter) => chapter.toneWords)).size,
+    speak: words,
   };
 }

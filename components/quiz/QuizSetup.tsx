@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Check, Dices, Play } from "lucide-react";
 import { NightPanel } from "@/components/ui/night-panel";
@@ -9,13 +9,14 @@ import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Icon } from "@/components/layout/Icon";
 import { SlidingGroup } from "@/components/ui/sliding-group";
-import { ComingSoonArt, ModeArt } from "./QuizArt";
+import { ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
 import { readPreference, savePreference } from "@/lib/storage/preferences";
 import { quizHref } from "@/lib/quiz/deck";
 import { createDeviceSpeech } from "@/lib/express/speech";
 import { readVoiceSettings } from "@/lib/express/voice-settings";
-import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsVoice, newSeed } from "@/lib/quiz/labels";
+import { checkSpeechCapability } from "@/lib/speech/availability";
+import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsSpeech, needsVoice, newSeed } from "@/lib/quiz/labels";
 import { basePointsByDifficulty } from "@/lib/quiz/game";
 import {
   defaultDifficulty,
@@ -91,6 +92,24 @@ function useMandarinVoice() {
   return status;
 }
 
+const emptySubscribe = () => () => {};
+
+function readSpeechSnapshot(): string {
+  const cap = checkSpeechCapability();
+  return cap.available ? "ready:" : `missing:${cap.reason ?? ""}`;
+}
+
+/** Passive capability check for Say it (microphone + on-device speech recognition). */
+function useSpeechSupport() {
+  const snapshot = useSyncExternalStore(emptySubscribe, readSpeechSnapshot, () => "checking:");
+  return useMemo(() => {
+    const colon = snapshot.indexOf(":");
+    const status = snapshot.slice(0, colon) as "checking" | "ready" | "missing";
+    const rawReason = snapshot.slice(colon + 1);
+    return { status, reason: rawReason || null };
+  }, [snapshot]);
+}
+
 export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const { t, language } = useLanguage();
   const router = useRouter();
@@ -105,6 +124,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   });
   const [starting, setStarting] = useState(false);
   const voice = useMandarinVoice();
+  const speechSupport = useSpeechSupport();
 
   // Restore the last setup used on this device; ignore anything stale.
   useEffect(() => {
@@ -155,6 +175,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
   const available = counts[setup.mode];
   const voiceless = needsVoice(setup.mode) && voice !== "ready";
+  const speechless = needsSpeech(setup.mode) && speechSupport.status !== "ready";
   const update = (patch: Partial<Setup>) => setSetup((current) => ({ ...current, ...patch }));
   function toggleChapter(lesson: number) {
     update({
@@ -171,7 +192,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     update({ scope: "chapters", chapters: picked.sort((a, b) => a - b) });
   }
   function start() {
-    if (!selected.length || !available || voiceless) return;
+    if (!selected.length || !available || voiceless || speechless) return;
     setStarting(true);
     void savePreference("quiz-setup", JSON.stringify(setup)).catch(() => undefined);
     router.push(
@@ -244,29 +265,22 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
               <span className={cn(quizModeCopyClass, "quiz-mode-copy")}>{t(modeDescriptions[mode])}</span>
               <span
                 className={cn(quizModeMetaClass, "quiz-mode-meta")}
-                data-warning={(needsVoice(mode) && voice === "missing") || undefined}
+                data-warning={
+                  (needsVoice(mode) && voice === "missing") ||
+                  (needsSpeech(mode) && speechSupport.status === "missing") ||
+                  undefined
+                }
               >
                 {needsVoice(mode) && voice === "missing"
                   ? t("Needs a Mandarin voice")
-                  : bests[mode]
-                    ? t("Best {score}", { score: bests[mode]!.toLocaleString("en") })
-                    : t("No runs yet")}
+                  : needsSpeech(mode) && speechSupport.status === "missing"
+                    ? t("Needs mic and speech recognition")
+                    : bests[mode]
+                      ? t("Best {score}", { score: bests[mode]!.toLocaleString("en") })
+                      : t("No runs yet")}
               </span>
             </Button>
           ))}
-          <Button
-            variant="secondary"
-            className={cn(quizModeClass, "quiz-mode")}
-            disabled
-            aria-label={t("Coming soon: another game is on its way")}
-          >
-            <span className={cn(quizModeWindowClass, "quiz-mode-window")}>
-              <ComingSoonArt />
-            </span>
-            <span className="font-[650] text-(length:--type-subheading) px-1 text-primary quiz-mode-name"><T>Coming soon</T></span>
-            <span className={cn(quizModeCopyClass, "quiz-mode-copy")}><T>A new game is on its way.</T></span>
-            <span className={cn(quizModeMetaClass, "quiz-mode-meta")}><T>Not playable yet</T></span>
-          </Button>
         </div>
       </section>
 
@@ -398,18 +412,22 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
             ? t("Checking for a Mandarin voice on this device…")
             : voiceless
               ? t("{mode} needs a local Mandarin voice. Install or enable one in your device settings, then reload this page.", { mode: t(modeLabels[setup.mode]) })
-              : !selected.length
-                ? t("Choose at least one chapter.")
-                : !available
-                  ? t("{chapters} has no {mode} questions yet.", { chapters: chapterLabel(selected, setup.scope === "all", t), mode: t(modeLabels[setup.mode]) })
-                  : available < setup.length
-                    ? t("{chapters} has {count} questions for this game, so the quiz will use all {count}.", { chapters: chapterLabel(selected, setup.scope === "all", t), count: available })
-                    : t("{mode} · {chapters} · {length} questions from {count} available", { mode: t(modeLabels[setup.mode]), chapters: chapterLabel(selected, setup.scope === "all", t), length: setup.length, count: available })}
+              : needsSpeech(setup.mode) && speechSupport.status === "checking"
+                ? t("Checking microphone and speech recognition support…")
+                : speechless
+                  ? t(speechSupport.reason ?? "Microphone recording and on-device speech recognition are not available in this browser.")
+                  : !selected.length
+                    ? t("Choose at least one chapter.")
+                    : !available
+                      ? t("{chapters} has no {mode} questions yet.", { chapters: chapterLabel(selected, setup.scope === "all", t), mode: t(modeLabels[setup.mode]) })
+                      : available < setup.length
+                        ? t("{chapters} has {count} questions for this game, so the quiz will use all {count}.", { chapters: chapterLabel(selected, setup.scope === "all", t), count: available })
+                        : t("{mode} · {chapters} · {length} questions from {count} available", { mode: t(modeLabels[setup.mode]), chapters: chapterLabel(selected, setup.scope === "all", t), length: setup.length, count: available })}
         </p>
         <Button
           data-tone="gold"
           className="w-full button-block quiz-start-button"
-          disabled={!selected.length || !available || voiceless || starting}
+          disabled={!selected.length || !available || voiceless || speechless || starting}
           onClick={start}
         >
           <Play aria-hidden="true" />

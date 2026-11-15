@@ -84,7 +84,7 @@ describe("source measure-word learning", () => {
         revision={"a".repeat(64)}
       />,
     );
-    const row = screen.getByRole("button", { name: "Explore 书" });
+    const row = screen.getByRole("button", { name: /^书,/ });
     expect(within(row).getByText("本").getAttribute("lang")).toBe("zh-Hans");
     fireEvent.click(row);
     expect(within(screen.getByRole("dialog")).getByText("本")).toBeTruthy();

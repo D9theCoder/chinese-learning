@@ -11,8 +11,8 @@ export function GET() {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f5f5f2",
-    theme_color: "#123f44",
+    background_color: "#f4f4f0",
+    theme_color: "#1f2a44",
     icons: [
       {
         src: "/icons/icon-192.png",

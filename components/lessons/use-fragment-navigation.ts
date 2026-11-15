@@ -1,59 +1,103 @@
 "use client";
 
-import { useEffect } from "react";
-import type { RefObject } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+import type { ReaderLayout } from "@/lib/storage/preferences";
+import { findSlideForFragment, type LessonSlide } from "./lesson-slides";
 
-/** Scrolls to and highlights the section named by the URL fragment. */
+/** Resolves URL fragments to the right slide (when paged), scrolls to the target, and highlights `#source-*` items. */
 export function useFragmentNavigation({
   lessonId,
-  mode,
+  layout,
+  slides,
+  activeSlideId,
+  onSelectSlide,
   routeQuery,
   reader,
 }: {
   lessonId: string;
-  mode: "learning" | "source";
+  layout: ReaderLayout;
+  slides: readonly LessonSlide[];
+  activeSlideId: string;
+  onSelectSlide: (slideId: string, sectionId: string) => void;
   routeQuery: string;
   reader: RefObject<HTMLElement | null>;
 }) {
+  const activeSlideIdRef = useRef(activeSlideId);
+  const onSelectSlideRef = useRef(onSelectSlide);
+  const pendingRef = useRef<{ id: string; behavior: ScrollBehavior } | null>(null);
+  const highlightedRef = useRef<HTMLElement | null>(null);
+  const frameRef = useRef(0);
+
   useEffect(() => {
-    let frame = 0;
-    let highlighted: HTMLElement | null = null;
+    activeSlideIdRef.current = activeSlideId;
+    onSelectSlideRef.current = onSelectSlide;
+  }, [activeSlideId, onSelectSlide]);
+
+  const clearHighlight = useCallback(() => {
+    cancelAnimationFrame(frameRef.current);
+    highlightedRef.current?.removeAttribute("data-source-target");
+    highlightedRef.current = null;
+  }, []);
+
+  const revealDomTarget = useCallback(
+    (id: string, behavior: ScrollBehavior) => {
+      const target = document.getElementById(id);
+      if (!target || !reader.current?.contains(target)) return;
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        if (parent === reader.current) break;
+      }
+      if (id.startsWith("source-")) {
+        highlightedRef.current = target;
+        target.setAttribute("data-source-target", "");
+      }
+      frameRef.current = requestAnimationFrame(() =>
+        target.scrollIntoView({ block: "start", behavior }),
+      );
+    },
+    [reader],
+  );
+
+  useEffect(() => {
     function resolveFragment(behavior: ScrollBehavior) {
-      cancelAnimationFrame(frame);
-      highlighted?.removeAttribute("data-source-target");
-      highlighted = null;
+      clearHighlight();
+      pendingRef.current = null;
       let id: string;
       try {
         id = decodeURIComponent(window.location.hash.slice(1));
       } catch {
         return;
       }
-      const target = document.getElementById(id);
-      if (!target || !reader.current?.contains(target)) return;
-      // Includes optional exercises and source-reference disclosures.
-      for (let parent = target.parentElement; parent; parent = parent.parentElement) {
-        if (parent instanceof HTMLDetailsElement) parent.open = true;
-        if (parent === reader.current) break;
+      if (!id) return;
+      if (layout === "paged") {
+        const slide = findSlideForFragment(slides, id);
+        if (slide && slide.id !== activeSlideIdRef.current) {
+          pendingRef.current = { id, behavior };
+          onSelectSlideRef.current(slide.id, slide.sectionId);
+          return;
+        }
       }
-      if (id.startsWith("source-")) {
-        highlighted = target;
-        target.setAttribute("data-source-target", "");
-      }
-      frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior }));
+      revealDomTarget(id, behavior);
     }
-    // A direct load lands on its section instantly; later fragment changes use
-    // the reader's smooth scroll behavior so map jumps read as movement.
+
     resolveFragment("instant");
     const fragmentChanged = () => resolveFragment("auto");
     window.addEventListener("hashchange", fragmentChanged);
     window.addEventListener("popstate", fragmentChanged);
     return () => {
-      cancelAnimationFrame(frame);
-      highlighted?.removeAttribute("data-source-target");
+      clearHighlight();
+      pendingRef.current = null;
       window.removeEventListener("hashchange", fragmentChanged);
       window.removeEventListener("popstate", fragmentChanged);
     };
-  }, [lessonId, mode, routeQuery, reader]);
+  }, [lessonId, layout, slides, routeQuery, clearHighlight, revealDomTarget]);
+
+  useEffect(() => {
+    const pending = pendingRef.current;
+    if (!pending) return;
+    pendingRef.current = null;
+    revealDomTarget(pending.id, pending.behavior);
+  }, [activeSlideId, layout, revealDomTarget]);
 }
 
 /** Lets fragment navigation use the reader's smooth scrolling. */

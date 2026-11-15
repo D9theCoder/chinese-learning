@@ -79,6 +79,7 @@ test("section jumps animate smoothly and stay instant under reduced motion", asy
     target.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
 
   await page.goto("/lessons/1");
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const link = page.getByRole("button", { name: "Open section map" });
   await link.click();
   const popup = page.getByRole("dialog", { name: "Lesson sections" });

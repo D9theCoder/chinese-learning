@@ -189,12 +189,13 @@ export function SettingsPage() {
         {t("Export backup")}
       </Button>
       <Field
-        className="my-4 [&_[data-slot=input]]:max-w-[28rem]"
+        className="my-4"
         label={t("Choose a backup to restore")}
         htmlFor="backup-file"
       >
         <Input
           id="backup-file"
+          className="max-w-[28rem]"
           type="file"
           accept="application/json,.json"
           disabled={busy}

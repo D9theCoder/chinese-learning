@@ -22,13 +22,13 @@ const hubs = {
     entries: [
       {
         title: "Textbook lessons",
-        description: "Read each lesson, with vocabulary, grammar, and exercises in context.",
+        description: "The canonical textbook to read and look things up, with every section and exercise as printed.",
         href: routes.lessons,
         icon: "book",
       },
       {
         title: "Express Learn",
-        description: "Explore word lists, grammar, and everyday topics in short sessions.",
+        description: "Interactive step-by-step practice by lesson, grammar pattern, word list, or HSK topic with checks and study tips.",
         href: routes.express,
         icon: "express",
       },

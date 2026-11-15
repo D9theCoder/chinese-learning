@@ -22,6 +22,7 @@ import type { ReviewSession } from "@/lib/storage/db.client";
 import { ReviewCardPanel } from "./ReviewCardPanel";
 import { SmartQueue } from "./SmartQueue";
 import { meaningChoices } from "@/lib/review/choices";
+import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
 import { reviewNotices, useReviewSession } from "./use-review-session";
 
 const CardBrowser = dynamic(() => import("./CardBrowser"));
@@ -188,7 +189,7 @@ export function ReviewPage({
               </p>
               {summary?.due.length ? (
                 <Button disabled={busy} onClick={() => void startSession()}>
-                  <T params={{ count: Math.min(10, summary.due.length) }}>{summary.due.length === 1 ? t("Review another {count} card") : t("Review another {count} cards")}</T>
+                  <T params={{ count: Math.min(REVIEW_ROUND_CAP, summary.due.length) }}>{summary.due.length === 1 ? t("Review another {count} card") : t("Review another {count} cards")}</T>
                 </Button>
               ) : null}
             </div>

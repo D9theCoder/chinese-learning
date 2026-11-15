@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { RefObject } from "react";
 import { db } from "@/lib/storage/db.client";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
-import type { LessonLearningPlan } from "@/lib/lessons/curation";
 import type { Translate } from "@/lib/i18n/LanguageProvider";
 
 /**
@@ -12,41 +11,42 @@ import type { Translate } from "@/lib/i18n/LanguageProvider";
  *
  * - `?resumeStudy` restores the place saved by the navigation hub
  *   (`db.studyDestinations`, `id: "lesson"`) as the reader opens. It only moves
- *   the active section and reveals optional material; it never reads or writes
- *   lesson progress and never changes the mode.
+ *   the active section/slide without reading or writing lesson progress.
  * - `?resume` restores the last section recorded in lesson progress
  *   (`db.lessonProgress.lastSectionId`), marks that section as selected so the
- *   active-section observer leaves it alone, switches to Learning or Original
- *   source to match the saved section, and scrolls to it.
- *
- * They stay separate because their store, mode handling and return values differ.
+ *   active-section observer leaves it alone, and scrolls to it.
  */
 
 export function useResumeStudyPlace({
   lesson,
-  plan,
   tStable,
-  setActive,
-  setOptionalOpen,
+  onSelectSection,
   setMessage,
 }: {
   lesson: LessonCorpus;
-  plan: LessonLearningPlan;
   tStable: Translate;
-  setActive: Dispatch<SetStateAction<string>>;
-  setOptionalOpen: Dispatch<SetStateAction<boolean>>;
-  setMessage: Dispatch<SetStateAction<string>>;
+  onSelectSection: (sectionId: string) => void;
+  setMessage: (message: string) => void;
 }) {
   const [navigationReady, setNavigationReady] = useState(false);
+  const selectRef = useRef(onSelectSection);
+
+  useEffect(() => {
+    selectRef.current = onSelectSection;
+  }, [onSelectSection]);
+
   useEffect(() => {
     let active = true;
     void (async () => {
       try {
         if (new URLSearchParams(window.location.search).has("resumeStudy")) {
           const saved = await db.studyDestinations.get("lesson");
-          if (active && saved?.itemId && lesson.sections.some((section) => section.id === saved.itemId)) {
-            setActive(saved.itemId);
-            if (plan.optional.some((item) => item.section.id === saved.itemId)) setOptionalOpen(true);
+          if (
+            active &&
+            saved?.itemId &&
+            lesson.sections.some((section) => section.id === saved.itemId)
+          ) {
+            selectRef.current(saved.itemId);
           }
         }
       } catch {
@@ -58,53 +58,46 @@ export function useResumeStudyPlace({
     return () => {
       active = false;
     };
-  }, [lesson.id, lesson.sections, plan, tStable, setActive, setOptionalOpen, setMessage]);
+  }, [lesson.id, lesson.sections, tStable, setMessage]);
   return navigationReady;
 }
 
 export function useResumeProgress({
   lesson,
-  plan,
   tStable,
   selectedSectionRef,
-  setActive,
-  setMode,
-  setOptionalOpen,
-  setResumeNotice,
+  onSelectSection,
   setMessage,
 }: {
   lesson: LessonCorpus;
-  plan: LessonLearningPlan;
   tStable: Translate;
   selectedSectionRef: RefObject<string | null>;
-  setActive: Dispatch<SetStateAction<string>>;
-  setMode: Dispatch<SetStateAction<"learning" | "source">>;
-  setOptionalOpen: Dispatch<SetStateAction<boolean>>;
-  setResumeNotice: Dispatch<SetStateAction<string>>;
-  setMessage: Dispatch<SetStateAction<string>>;
+  onSelectSection: (sectionId: string) => void;
+  setMessage: (message: string) => void;
 }) {
   const [resumeTarget, setResumeTarget] = useState<string | null>(null);
+  const selectRef = useRef(onSelectSection);
+
+  useEffect(() => {
+    selectRef.current = onSelectSection;
+  }, [onSelectSection]);
+
   useEffect(() => {
     if (!new URLSearchParams(window.location.search).has("resume")) return;
     let cancelled = false;
     void db.lessonProgress
       .get(lesson.id)
       .then((saved) => {
-        if (cancelled || !saved || !lesson.sections.some((section) => section.id === saved.lastSectionId))
+        if (
+          cancelled ||
+          !saved ||
+          !lesson.sections.some((section) => section.id === saved.lastSectionId)
+        )
           return;
         const id = saved.lastSectionId;
         selectedSectionRef.current = id;
-        setActive(id);
+        selectRef.current(id);
         setResumeTarget(id);
-        if (plan.core.some((item) => item.section.id === id)) {
-          setMode("learning");
-        } else if (plan.optional.some((item) => item.section.id === id)) {
-          setMode("learning");
-          setOptionalOpen(true);
-        } else {
-          setMode("source");
-          setResumeNotice("Your saved position is outside Learning; Original source is open.");
-        }
       })
       .catch(() => {
         if (!cancelled) setMessage(tStable("Progress could not be read. Check browser storage."));
@@ -112,28 +105,34 @@ export function useResumeProgress({
     return () => {
       cancelled = true;
     };
-  }, [lesson.id, lesson.sections, plan, tStable, selectedSectionRef, setActive, setMode, setOptionalOpen, setResumeNotice, setMessage]);
+  }, [lesson.id, lesson.sections, tStable, selectedSectionRef, setMessage]);
   return resumeTarget;
 }
 
-/** Scrolls once to a section restored by `?resume`, after it becomes visible. */
+/** Scrolls once to a section restored by `?resume`, after preferences and target visibility are ready. */
 export function useResumeScroll({
   resumeTarget,
-  visibleSections,
+  sections,
+  activeSlideId,
+  ready = true,
 }: {
   resumeTarget: string | null;
-  visibleSections: Section[];
+  sections: readonly Section[];
+  activeSlideId: string;
+  ready?: boolean;
 }) {
   const scrolledResumeTarget = useRef<string | null>(null);
   useEffect(() => {
     if (
+      !ready ||
       !resumeTarget ||
       scrolledResumeTarget.current === resumeTarget ||
-      !visibleSections.some((section) => section.id === resumeTarget)
+      !sections.some((section) => section.id === resumeTarget)
     )
       return;
-    // Resume lands immediately; only in-page section jumps animate.
-    document.getElementById(resumeTarget)?.scrollIntoView({ block: "start", behavior: "instant" });
+    const element = document.getElementById(resumeTarget);
+    if (!element || element.hidden) return;
+    element.scrollIntoView({ block: "start", behavior: "instant" });
     scrolledResumeTarget.current = resumeTarget;
-  }, [resumeTarget, visibleSections]);
+  }, [ready, resumeTarget, sections, activeSlideId]);
 }

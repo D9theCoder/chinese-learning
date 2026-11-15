@@ -11,6 +11,7 @@ import { UserFacingError } from "@/lib/errors";
 
 export const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
 type VocabularySource = { id: string; hanzi: string; pinyin?: string; meaning?: string };
+export type GrammarSource = { id: string; topicZh: string; explanationEn?: string };
 
 /** Enrolls one entry. Resolves false when it was already enrolled. */
 export async function enrollVocabulary(source: VocabularySource, corpusRevision: string) {
@@ -32,6 +33,38 @@ export async function enrollVocabularyBatch(sources: readonly VocabularySource[]
         kind: "recognition",
         front: source.hanzi,
         back: [source.pinyin, source.meaning].filter(Boolean).join("\n"),
+        corpusRevision,
+        card,
+        due: card.due.getTime(),
+        algorithmVersion: FSRSVersion,
+        updatedAt: now.toISOString(),
+      });
+      added.push(id);
+    }
+    return added;
+  });
+}
+
+/** Enrolls one grammar point. Resolves false when it was already enrolled. */
+export async function enrollGrammar(source: GrammarSource, corpusRevision: string) {
+  return (await enrollGrammarBatch([source], corpusRevision)).length > 0;
+}
+
+/** Enrolls grammar points as recognition cards; entries already enrolled are left untouched. */
+export async function enrollGrammarBatch(sources: readonly GrammarSource[], corpusRevision: string) {
+  return db.transaction("rw", db.reviewCards, async () => {
+    const added: string[] = [];
+    const now = new Date();
+    for (const source of sources) {
+      const id = `grammar:${source.id}:recognition`;
+      if (await db.reviewCards.get(id)) continue;
+      const card = createEmptyCard(now);
+      await db.reviewCards.add({
+        id,
+        sourceItemId: source.id,
+        kind: "recognition",
+        front: source.topicZh,
+        back: source.explanationEn?.trim() ?? "",
         corpusRevision,
         card,
         due: card.due.getTime(),

@@ -10,6 +10,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 
 const reasonLabels: Record<QueueReason, string> = {
   missed: "{count} missed in a quiz",
+  exerciseMissed: "{count} missed in an exercise",
   flagged: "{count} you flagged",
   mistakes: "{count} with a character you wrote with mistakes",
   studied: "{count} from lessons you studied",

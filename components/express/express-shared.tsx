@@ -43,13 +43,15 @@ export function ExpressLoading() {
   );
 }
 
-export function Failure({ message, retry, children }: { message: string; retry: () => void; children?: ReactNode }) {
+export function Failure({ message, retry, children }: { message: string; retry?: () => void; children?: ReactNode }) {
   return (
     <StudyAlert variant="error">
       <p><T>{message}</T></p>
-      <Button variant="secondary" onClick={retry}>
-        <T>Retry</T>
-      </Button>
+      {retry ? (
+        <Button variant="secondary" onClick={retry}>
+          <T>Retry</T>
+        </Button>
+      ) : null}
       {children}
     </StudyAlert>
   );

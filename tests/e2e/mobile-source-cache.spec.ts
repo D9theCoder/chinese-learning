@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test("cached search survives reload and clearing it preserves learner preferences", async ({ page }) => {
   await page.goto("/vocabulary?kind=vocabulary&q=nimen");
-  await expect(page.getByRole("button", { name: "Explore 你们", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();
   await page.route("**/api/corpus/search?**", (route) => route.abort());
   await page.reload();
-  await expect(page.getByRole("button", { name: "Explore 你们", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();
   await page.goto("/settings");
   await page.getByRole("checkbox", { name: "Show printed pinyin" }).click();
   await expect(page.getByRole("checkbox", { name: "Show printed pinyin" })).not.toBeChecked();

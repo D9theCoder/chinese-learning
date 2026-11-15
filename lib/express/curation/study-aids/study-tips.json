@@ -1,0 +1,146 @@
+[
+  {
+    "id": "tip-nin-vs-ni",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "Polite 您 vs. everyday 你",
+    "body": "Both mean “you”. Use 您 (nín) for elders, teachers, hosts, or anyone you want to greet respectfully; notice the heart radical 心 underneath 你.",
+    "match": {
+      "hanzi": ["您好", "您", "你"],
+      "grammarIds": ["dc2-ec1-l01-g01"]
+    },
+    "rationale": "Reinforces Lesson 1 greeting register and character structure (你 + 心)."
+  },
+  {
+    "id": "tip-er-vs-liang",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "二 vs. 两 for “two”",
+    "body": "Use 二 (èr) when counting, reading digits, dates, or room/phone numbers. Use 两 (liǎng) right before a measure word, as in 两口人 or 两个老师.",
+    "match": {
+      "hanzi": ["二", "两"],
+      "itemIds": ["dc2-ec1-l01-v010", "dc2-ec1-l05-v022"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 5 grammar point dc2-ec1-l05-g05."
+  },
+  {
+    "id": "tip-mw-kou-vs-ge",
+    "kind": "measure-word",
+    "status": "reviewed",
+    "title": "Measure words 口 and 个",
+    "body": "口 literally means “mouth” and is used specifically to count people in a family (四口人). 个 (gè) is the general measure word for people and everyday nouns when no special classifier is required.",
+    "match": {
+      "hanzi": ["口", "个"],
+      "itemIds": ["dc2-ec1-l05-v003", "dc2-ec1-l05-v019"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 5 vocabulary & grammar dc2-ec1-l05-g01, dc2-ec1-l05-g03."
+  },
+  {
+    "id": "tip-mw-ben",
+    "kind": "measure-word",
+    "status": "reviewed",
+    "title": "Measure word 本 for bound items",
+    "body": "本 (běn) comes from the tree radical 木 with a mark near the root. As a measure word it counts bound printed items such as books, dictionaries, and magazines.",
+    "match": {
+      "hanzi": ["本"],
+      "itemIds": ["dc2-ec1-l08-v026"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 8 vocabulary dc2-ec1-l08-v026."
+  },
+  {
+    "id": "tip-ji-vs-duoshao",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "Asking “how many”: 几 vs. 多少",
+    "body": "几 (jǐ) expects a small number (usually under 10) and takes a measure word (几口人). 多少 (duōshao) handles larger or unknown quantities and prices, and the measure word can be omitted.",
+    "match": {
+      "hanzi": ["几", "多少"],
+      "itemIds": ["dc2-ec1-l05-v011", "dc2-ec1-l05-v018"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 5 grammar dc2-ec1-l05-g02."
+  },
+  {
+    "id": "tip-haishi-vs-huozhe",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "Two words for “or”: 还是 vs. 或者",
+    "body": "Use 还是 (háishi) in questions asking the listener to pick between options (茶还是咖啡？). Use 或者 (huòzhě) in statements offering possibilities.",
+    "match": {
+      "hanzi": ["还是", "或者"],
+      "itemIds": ["dc2-ec1-l12-v012", "dc2-ec1-l15-v015"]
+    },
+    "rationale": "Key beginner distinction between alternative questions (Lesson 12) and declarative “or” (Lesson 15)."
+  },
+  {
+    "id": "tip-xiang-vs-yao",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "Soft 想 vs. direct 要",
+    "body": "想 (xiǎng) expresses a wish or intention (“would like to”), which sounds softer when ordering or sharing plans. 要 (yào) states a firmer intention or request (“want to / need to”).",
+    "match": {
+      "hanzi": ["想", "要"],
+      "itemIds": ["dc2-ec1-l06-v001", "dc2-ec1-l15-v004"]
+    },
+    "rationale": "Helps beginners choose polite vs. direct phrasing across Lessons 6 and 15."
+  },
+  {
+    "id": "tip-neng-hui-keyi",
+    "kind": "usage-contrast",
+    "status": "reviewed",
+    "title": "Comparing 会, 能, and 可以",
+    "body": "会 (huì) highlights a learned skill (speaking Chinese, swimming). 能 (néng) focuses on physical ability or practical possibility. 可以 (kěyǐ) asks or grants permission (“may I…?”).",
+    "match": {
+      "hanzi": ["会", "能", "可以"],
+      "itemIds": ["dc2-ec1-l15-v020", "dc2-ec1-l15-v012", "dc2-ec1-l15-v008"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 15 grammar points dc2-ec1-l15-g02, l15-g03, l15-g04."
+  },
+  {
+    "id": "tip-radical-qingwen",
+    "kind": "character-component",
+    "status": "reviewed",
+    "title": "Speech & gate radicals in 请问",
+    "body": "请 (qǐng) carries the speech radical 讠 (saying polite words), and 问 (wèn) places a mouth 口 inside a gate 门, which you can remember as asking at the door.",
+    "match": {
+      "hanzi": ["请问"],
+      "itemIds": ["dc2-ec1-l03-v001"]
+    },
+    "rationale": "Standard component breakdown helping learners recognize 请 and 问 in Lesson 3."
+  },
+  {
+    "id": "tip-money-kuai-mao-jin",
+    "kind": "usage-hint",
+    "status": "reviewed",
+    "title": "Everyday prices and weights",
+    "body": "In spoken Chinese, 块 (kuài) is yuan and 毛 (máo) is one-tenth of a yuan (10 máo = 1 kuài). Produce is often priced by the 斤 (jīn), which is 500 grams (half a kilogram).",
+    "match": {
+      "hanzi": ["块", "毛", "斤"],
+      "itemIds": ["dc2-ec1-l06-v009", "dc2-ec1-l06-v027", "dc2-ec1-l06-v024"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 6 vocabulary & grammar dc2-ec1-l06-g03, l06-g04."
+  },
+  {
+    "id": "tip-radical-jia",
+    "kind": "character-component",
+    "status": "reviewed",
+    "title": "Character note: 家 (jiā)",
+    "body": "家 combines the roof component 宀 on top with 豕 below, reflecting an ancient household keeping livestock under one roof. Today it means home, family, and also serves as a measure word for shops and companies.",
+    "match": {
+      "hanzi": ["家"],
+      "itemIds": ["dc2-ec1-l11-v003"]
+    },
+    "rationale": "Traditional etymology & Lesson 11 measure word usage."
+  },
+  {
+    "id": "tip-yidianr-vs-yixia",
+    "kind": "usage-hint",
+    "status": "reviewed",
+    "title": "Softening requests with 一下 and 一点儿",
+    "body": "Adding 一下 after a verb (休息一下) makes an action sound brief and casual. Adding 一点儿 before a noun (喝一点儿茶) keeps the amount small and polite.",
+    "match": {
+      "hanzi": ["一下", "一点儿"],
+      "itemIds": ["dc2-ec1-l10-v025", "dc2-ec1-l10-v029"]
+    },
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 10 grammar points dc2-ec1-l10-g03, l10-g04."
+  }
+]

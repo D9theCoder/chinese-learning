@@ -73,7 +73,7 @@
   font-size: var(--type-label);
 }
 .search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"][data-state="active"] {
-  border-color: var(--character-selected-border);
+  border-color: var(--selected-border);
   background: var(--accent);
   color: var(--primary);
   font-weight: 600;

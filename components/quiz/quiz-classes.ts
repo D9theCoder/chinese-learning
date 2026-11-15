@@ -7,7 +7,7 @@ export const quizBestBadgeClass =
   "flex items-center gap-2.5 mt-0 mb-3.5 mx-0 font-[650] text-(color:--quiz-cinnabar-deep)";
 
 export const quizBestMarkClass =
-  "grid place-items-center w-9 h-9 rounded-(--radius-control) bg-(color:--quiz-cinnabar) text-(color:--quiz-paper) font-bold [transform:rotate(-8deg)] [animation:seal-stamp_520ms_var(--motion-ease-out)_400ms_backwards]";
+  "grid place-items-center w-9 h-9 rounded-(--radius-cell) bg-(color:--quiz-cinnabar) text-(color:--quiz-paper) font-bold [transform:rotate(-8deg)] [animation:seal-stamp_520ms_var(--motion-ease-out)_400ms_backwards]";
 
 export const quizBlankClass =
   "inline-flex items-baseline justify-center gap-1.5 min-w-[2.6em] mx-1 py-0 px-2 border-b-3 border-b-(color:--quiz-gold-deep) rounded-none [vertical-align:baseline] data-[state=open]:bg-[rgb(227_181_79_/_0.16)] data-[state=open]:[animation:blank-breathe_2.4s_ease-in-out_infinite] data-[state=correct]:bg-accent data-[state=correct]:border-(color:--quiz-correct-border) data-[state=wrong]:bg-(color:--quiz-wrong-bg) data-[state=wrong]:border-(color:--quiz-cinnabar)";

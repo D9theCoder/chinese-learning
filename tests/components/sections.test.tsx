@@ -89,4 +89,25 @@ describe("source section coverage", () => {
       ),
     ).toBeTruthy();
   });
+
+  it("gives each Lesson 15 exercise table scroll region a unique accessible name", async () => {
+    const lesson: LessonCorpus = JSON.parse(
+      await readFile("books/dc2-ec1/lessons/l15.json", "utf8"),
+    );
+    const exerciseSection = lesson.sections.find((s) => s.type === "exercise")!;
+    render(
+      <SectionRenderer
+        section={exerciseSection}
+        lessonNumber={15}
+        revision={"a".repeat(64)}
+      />,
+    );
+    const labels = screen
+      .getAllByRole("region")
+      .map((node) => node.getAttribute("aria-label"));
+    expect(labels.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(document.querySelectorAll('[id="source-dc2-ec1-l15-ex01"]').length).toBe(1);
+    expect(document.querySelectorAll('[id="source-dc2-ec1-l15-ex03"]').length).toBe(1);
+  });
 });

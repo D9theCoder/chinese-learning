@@ -98,7 +98,7 @@ test("whole first material fits above navigation with either speech fixture", as
     try {
       for (const [name, path, selector] of [
         ["chapter15", "/express/words/dc2-ec1/15", ".express-word-row:first-child .vocab-row"],
-        ["essentials", "/express/topics/hsk-1-curated/essentials", ".express-sentence:first-child .express-utterance .zh"],
+        ["essentials", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance .zh"],
       ]) {
         await page.goto(path);
         await expect(page.locator(selector).first()).toBeVisible();
@@ -160,7 +160,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await expect(page.locator(".vocab-row").nth(20)).toBeFocused();
 
   await page.goto("/express/words/dc2-ec1/4?q=xuexi");
-  await page.getByRole("button", { name: "Explore 学习", exact: true }).click();
+  await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Practice writing 学" }).click();
   await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -174,6 +174,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await expect(page.locator(".express-tools summary").first()).toContainText("Flagged only");
 
   await page.goto("/lessons/4?view=source");
+  await page.getByRole("button", { name: "Full page", exact: true }).click();
   const row = page.locator(".vocab-row").first();
   await row.click();
   await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();

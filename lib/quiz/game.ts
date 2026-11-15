@@ -4,10 +4,11 @@ export const powerUps = ["split", "shield", "skip"] as const;
 export type PowerUp = (typeof powerUps)[number];
 export type Reward = PowerUp | "life";
 
-export type QuizAnswer = { questionId: string; correct: boolean };
+export type QuizAnswer = { questionId: string; correct: boolean; skipped?: boolean };
 export type QuizFeedback = {
   choice: number | null;
   correct: boolean;
+  skipped?: boolean;
   points: number;
   shieldUsed: boolean;
   reward: Reward | null;
@@ -42,6 +43,7 @@ export type QuizAction =
   /** `cleared` finishes a board whose misses were already charged one by one:
    * it still scores, but `correct` records whether the board was flawless. */
   | { type: "answer"; choice: number | null; correct: boolean; elapsedMs: number | null; cleared?: boolean }
+  | { type: "skip-speaking" }
   | { type: "miss"; wordIds: string[] }
   | { type: "next" }
   | { type: "flip" }
@@ -110,6 +112,16 @@ export function quizReducer(state: QuizGameState, action: QuizAction, deck: Quiz
         feedback: { choice: action.choice, correct: false, points: 0, shieldUsed, reward: null },
       };
     }
+    case "skip-speaking": {
+      if (state.phase !== "question" || question?.kind !== "speak") return state;
+      return {
+        ...state,
+        answers: [...state.answers, { questionId: question.id, correct: false, skipped: true }],
+        phase: "feedback",
+        flipped: true,
+        feedback: { choice: null, correct: false, skipped: true, points: 0, shieldUsed: false, reward: null },
+      };
+    }
     case "miss": {
       // One wrong link on a Pair Lanterns board costs a lantern, or the shield, right away.
       if (state.phase !== "question" || question?.kind !== "match") return state;
@@ -152,7 +164,7 @@ export function currentQuestion(state: QuizGameState, deck: QuizDeck): QuizQuest
 
 /** Whether 50/50 has anything to remove: wrong options, or Scramble's extra tiles. */
 export function canSplit(question: QuizQuestion) {
-  if (question.kind === "flash" || question.kind === "match") return false;
+  if (question.kind === "flash" || question.kind === "match" || question.kind === "speak") return false;
   return question.kind !== "scramble" || question.tiles.some((tile) => tile.decoy);
 }
 
@@ -161,7 +173,7 @@ export function canSplit(question: QuizQuestion) {
 export function splitChoices(question: QuizQuestion, random: () => number = Math.random) {
   if (!canSplit(question)) return [];
   if (question.kind === "scramble") return question.tiles.flatMap((tile, index) => (tile.decoy ? [index] : [])).slice(0, 2);
-  if (question.kind === "flash" || question.kind === "match") return [];
+  if (question.kind === "flash" || question.kind === "match" || question.kind === "speak") return [];
   const count = question.kind === "fill" ? question.options.length : question.choices.length;
   const wrong = Array.from({ length: count }, (_, index) => index).filter((index) => index !== question.answer);
   for (let index = wrong.length - 1; index > 0; index--) {
@@ -185,7 +197,7 @@ export function missedWords(state: Pick<QuizGameState, "answers" | "missedWordId
   const all = [...deck.questions, ...deck.reserve];
   const known = new Map(all.flatMap(questionWords).map((word) => [word.id, word]));
   const words = [
-    ...state.answers.filter((answer) => !answer.correct).flatMap((answer) => {
+    ...state.answers.filter((answer) => !answer.correct && !answer.skipped).flatMap((answer) => {
       const question = all.find((item) => item.id === answer.questionId);
       return question && question.kind !== "match" ? questionWords(question) : [];
     }),

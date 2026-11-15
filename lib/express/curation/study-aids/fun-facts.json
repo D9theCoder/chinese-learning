@@ -1,0 +1,74 @@
+[
+  {
+    "id": "fact-copybook-mizi",
+    "status": "reviewed",
+    "title": "Why practice cells have dashed crosshairs",
+    "hanzi": "米字格",
+    "pinyin": "mǐzìgé",
+    "body": "Many Chinese copybooks print squares with vertical, horizontal, and diagonal guides called 米字格 (rice-character grid) because the lines resemble the character 米. They help you balance a character around its centre.",
+    "rationale": "Connects the app's copybook practice cells directly to real Chinese calligraphy practice."
+  },
+  {
+    "id": "fact-cinnabar-seal",
+    "status": "reviewed",
+    "title": "Why seals are stamped in cinnabar red",
+    "hanzi": "印章",
+    "pinyin": "yìnzhāng",
+    "body": "Calligraphy and copybooks use bright cinnabar paste (朱砂, zhūshā) for seals and teacher marks so completed work stands out cleanly against dark ink and paper.",
+    "rationale": "Explains the app's cinnabar seal metaphor in historical copybook practice."
+  },
+  {
+    "id": "fact-question-ma",
+    "status": "reviewed",
+    "title": "Turn any statement into a question with 吗",
+    "hanzi": "吗",
+    "pinyin": "ma",
+    "body": "English changes word order to ask yes-no questions (“You are” → “Are you?”). Mandarin keeps the statement order completely unchanged and simply adds 吗 (ma) at the end.",
+    "rationale": "Highlights one of Mandarin's friendliest grammar rules for beginners (Lesson 4)."
+  },
+  {
+    "id": "fact-no-plural-s",
+    "status": "reviewed",
+    "title": "Nouns stay the same for singular and plural",
+    "hanzi": "学生",
+    "pinyin": "xuésheng",
+    "body": "Chinese nouns do not add a plural ending like -s. Context or a number plus measure word (一个学生 vs. 两个学生) tells you how many there are.",
+    "rationale": "Beginner-friendly insight reinforced in Lesson 5 grammar."
+  },
+  {
+    "id": "fact-dates-big-to-small",
+    "status": "reviewed",
+    "title": "Dates go from largest unit to smallest",
+    "hanzi": "年月日",
+    "pinyin": "nián yuè rì",
+    "body": "Chinese dates and times always move from biggest to smallest: year → month → day → period of day → hour → minute. That is why 九月二十八日 puts the month before the day.",
+    "rationale": "Reinforces Lesson 8 date expressions and Lesson 9 time adverbials."
+  },
+  {
+    "id": "fact-guixing-politeness",
+    "status": "reviewed",
+    "title": "Why you never reply “我贵姓”",
+    "hanzi": "您贵姓",
+    "pinyin": "Nín guìxìng",
+    "body": "贵 (guì) means “honourable” or “valuable”, so 您贵姓？ politely honours the other person's family name. When answering about yourself, drop 贵 and simply say 我姓…… or 免贵姓…….",
+    "source": "Developing Chinese 2nd Ed. Elementary 1 Lesson 3 grammar point dc2-ec1-l03-g01."
+  },
+  {
+    "id": "fact-months-numbered",
+    "status": "reviewed",
+    "title": "Months are simply numbers 1–12 plus 月",
+    "hanzi": "一月",
+    "pinyin": "yīyuè",
+    "body": "Once you know the numbers 1 to 12, you already know all twelve months in Chinese: 一月 (January) through 十二月 (December), because 月 literally means “moon / month”.",
+    "rationale": "Encouraging pattern connecting Lesson 1 numbers with Lesson 8 calendar dates."
+  },
+  {
+    "id": "fact-radicals-clues",
+    "status": "reviewed",
+    "title": "Radicals give clues to meaning",
+    "hanzi": "女",
+    "pinyin": "nǚ",
+    "body": "Many characters combine a meaning clue (radical) with a sound clue. For instance, 妈 (mum), 姐 (older sister), and 妹 (younger sister) all share the woman radical 女 on the left.",
+    "rationale": "Shows learners how Lesson 5 family words and Lesson 2 姓/娜 share the 女 radical."
+  }
+]

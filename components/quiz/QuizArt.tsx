@@ -342,6 +342,26 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
           <path d="M14 62h92" className="art-gap" />
         </>
       ) : null}
+      {mode === "speak" ? (
+        <>
+          <rect x="26" y="14" width="16" height="26" rx="8" className="art-speaker" />
+          <path d="M20 28v4a14 14 0 0 0 28 0v-4M34 46v10M26 56h16" className="art-wave" />
+          {[0, 1].map((wave) => (
+            <path
+              key={wave}
+              className="art-wave"
+              style={{ "--wave": wave } as React.CSSProperties}
+              d={`M${58 + wave * 8} ${24 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${20 + wave * 8}`}
+            />
+          ))}
+          <g className="art-heard">
+            <rect x="78" y="18" width="28" height="34" rx="5" className="art-card" />
+            <text x="92" y="42" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+              说
+            </text>
+          </g>
+        </>
+      ) : null}
     </svg>
   );
 }

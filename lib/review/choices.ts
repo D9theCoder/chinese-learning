@@ -1,8 +1,13 @@
 import type { ReviewCard } from "@/lib/storage/db.client";
 
-/** The meaning line of a recognition card's back (pinyin, when printed, comes first). */
-export function cardMeaning(card: Pick<ReviewCard, "back">) {
-  const lines = card.back.split("\n").filter(Boolean);
+export function isGrammarCard(card: Pick<ReviewCard, "id">) {
+  return card.id.startsWith("grammar:");
+}
+
+/** The meaning line of a recognition card's back (pinyin, when printed, comes first for vocabulary). */
+export function cardMeaning(card: Pick<ReviewCard, "back"> & Partial<Pick<ReviewCard, "id">>) {
+  const lines = card.back.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (card.id && isGrammarCard({ id: card.id })) return lines.length > 0 ? lines.join(" ") : null;
   return lines.length > 1 ? lines.slice(1).join(" ") : null;
 }
 
@@ -13,14 +18,22 @@ function hash(text: string) {
 }
 
 /** Four meanings to choose from before the answer is shown: the card's own and
- * three taken from other enrolled cards. The order depends only on the card and
- * how often it has been reviewed, so a card reshuffles between reviews but not
- * while it is on screen. Null when the deck cannot supply three other meanings. */
+ * three taken from other enrolled cards of the same kind (vocab vs grammar).
+ * The order depends only on the card and how often it has been reviewed, so a
+ * card reshuffles between reviews but not while it is on screen. Null when the
+ * deck cannot supply three other meanings of the same kind. */
 export function meaningChoices(card: ReviewCard, cards: readonly ReviewCard[]) {
   const answer = card.kind === "recognition" ? cardMeaning(card) : null;
   if (!answer) return null;
+  const grammar = isGrammarCard(card);
   const seed = `${card.id}:${card.card.reps}`;
-  const others = [...new Set(cards.filter((other) => other.id !== card.id && other.kind === "recognition").map(cardMeaning))]
+  const others = [
+    ...new Set(
+      cards
+        .filter((other) => other.id !== card.id && other.kind === card.kind && isGrammarCard(other) === grammar)
+        .map(cardMeaning),
+    ),
+  ]
     .filter((meaning): meaning is string => Boolean(meaning) && meaning !== answer)
     .sort((a, b) => hash(seed + a) - hash(seed + b))
     .slice(0, 3);

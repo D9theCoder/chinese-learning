@@ -55,7 +55,7 @@ describe("quiz decks", () => {
     for (const mode of ["fill", "choice", "listen", "tone"] as QuizMode[]) {
       const deck = buildDeck(config({ mode, chapters: mounted, length: 30 }), source);
       for (const question of deck.questions) {
-        if (question.kind === "flash" || question.kind === "match" || question.kind === "scramble") continue;
+        if (question.kind === "flash" || question.kind === "match" || question.kind === "scramble" || question.kind === "speak") continue;
         const options = question.kind === "fill" ? question.options : question.choices;
         expect(options).toHaveLength(4);
         expect(new Set(options).size).toBe(4);
@@ -118,8 +118,9 @@ describe("quiz decks", () => {
   it("accepts only complete quiz URLs for mounted chapters", () => {
     expect(parseQuizConfig({ mode: "fill", chapters: "5,3,3", length: "20", lives: "5", seed: "abcd" }, mounted))
       .toEqual({ mode: "fill", difficulty: "medium", chapters: [3, 5], length: 20, lives: 5, seed: "abcd" });
+    expect(parseQuizConfig({ mode: "speak", chapters: "1", length: "10", lives: "3", seed: "abcd" }, mounted)?.mode).toBe("speak");
     expect(parseQuizConfig({ mode: "fill", chapters: "all", length: "10", lives: "3", seed: "abcd" }, mounted)?.chapters).toEqual(mounted);
-    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "speak" }, { difficulty: "brutal" }, { seed: "../x" }, { chapters: "1;2" }])
+    for (const bad of [{ chapters: "99" }, { length: "11" }, { lives: "4" }, { mode: "invalid" }, { difficulty: "brutal" }, { seed: "../x" }, { chapters: "1;2" }])
       expect(parseQuizConfig({ mode: "fill", chapters: "1", length: "10", lives: "3", seed: "abcd", ...bad }, mounted)).toBeNull();
     expect(quizHref({ ...config(), chapters: "all" })).toBe("/quiz/play?mode=choice&difficulty=medium&chapters=all&length=10&lives=3&seed=abcd1234");
   });

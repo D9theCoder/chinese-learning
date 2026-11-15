@@ -33,7 +33,7 @@ test("source content and search follow the chosen language", async ({ page, requ
   await page.addInitScript(() => localStorage.setItem("language-preference", "id"));
   await page.goto("/lessons/1");
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("你好");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("你好");
   await expect(page.getByText("Halo", { exact: true })).toBeVisible();
   await expect(page.getByText("Hello", { exact: true })).toHaveCount(0);
 

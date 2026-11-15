@@ -5,7 +5,9 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonReader } from "@/components/lessons/LessonReader";
 import { getLessonTranslations } from "@/lib/learning/translations";
 import { parseLessonNumber } from "@/lib/corpus/ids";
+
 export const dynamic = "force-dynamic";
+
 const readLesson = cache(async (lessonNumber: string) => {
   const language = await requestLanguage();
   const number = parseLessonNumber(lessonNumber);
@@ -20,12 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lessonNum
   const { lesson } = await readLesson((await params).lessonNumber);
   return { title: `Lesson ${lesson.lesson_number}: ${lesson.title.zh}` };
 }
+
 export default async function LessonPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lessonNumber: string }>;
-  searchParams: Promise<{ view?: string }>;
 }) {
   const { lessonNumber } = await params;
   const { repository, lesson, language } = await readLesson(lessonNumber);
@@ -37,7 +38,6 @@ export default async function LessonPage({
       lesson={lesson}
       revision={envelope.corpus_revision}
       translations={getLessonTranslations(lesson.id, language)}
-      initialMode={(await searchParams).view === "source" ? "source" : "learning"}
     />
   );
 }

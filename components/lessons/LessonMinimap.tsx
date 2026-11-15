@@ -21,9 +21,10 @@ const lessonMapLegendClass =
   "grid items-center flex-wrap gap-y-1.5 gap-x-3 [grid-template-columns:1fr_1fr] text-(length:--type-micro) text-muted-foreground";
 
 const lessonMapPopoverClass =
-  "data-[slot=popover-content]:w-69.5 data-[slot=popover-content]:max-w-[calc(100vw_-_32px)] data-[slot=popover-content]:max-h-(--radix-popover-content-available-height) data-[slot=popover-content]:overflow-y-auto data-[slot=popover-content]:p-4 data-[slot=popover-content]:bg-card data-[slot=popover-content]:border data-[slot=popover-content]:border-border data-[slot=popover-content]:rounded-(--radius) data-[slot=popover-content]:[box-shadow:none] min-[1100px]:data-[slot=popover-content]:hidden";
+  "data-[slot=popover-content]:w-72 data-[slot=popover-content]:max-w-[calc(100vw_-_32px)] data-[slot=popover-content]:max-h-(--radix-popover-content-available-height) data-[slot=popover-content]:overflow-y-auto data-[slot=popover-content]:p-4 data-[slot=popover-content]:bg-card data-[slot=popover-content]:border data-[slot=popover-content]:border-border data-[slot=popover-content]:rounded-(--radius) data-[slot=popover-content]:[box-shadow:none] min-[1100px]:data-[slot=popover-content]:hidden";
 
-const lessonMapPreviewClass = "min-h-19 mt-3.5 mb-2.5 mx-0 text-(length:--type-label) leading-[1.5]";
+const lessonMapPreviewClass =
+  "min-h-14 mt-3.5 mb-2.5 mx-0 rounded-(--radius) border border-border bg-background/60 p-2.5 text-(length:--type-label) leading-[1.5]";
 
 const lessonMapToggleClass =
   "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
@@ -40,12 +41,14 @@ export type MinimapSection = {
 export function LessonMinimap({
   sections,
   selectedId,
+  partInfo,
   loading,
   flagsUnavailable,
   onNavigate,
 }: {
   sections: MinimapSection[];
   selectedId: string;
+  partInfo?: { part: number; total: number } | null;
   loading: boolean;
   flagsUnavailable: boolean;
   onNavigate: (id: string) => void;
@@ -58,6 +61,7 @@ export function LessonMinimap({
   const current = sections.find((section) => section.id === selectedId);
   const preview = sections.find((section) => section.id === previewId) ?? current;
   const flaggedCount = sections.filter((section) => section.flagged).length;
+  const studiedCount = sections.filter((section) => section.studied).length;
   const visible = sections
     .filter((section) => !flaggedOnly || section.flagged)
     .sort((a, b) => a.order - b.order);
@@ -83,10 +87,22 @@ export function LessonMinimap({
   function map() {
     return (
       <nav className="lesson-map" aria-label={t("Section quick navigation")} aria-busy={loading}>
-        <div className="flex items-center flex-wrap gap-2 justify-between mb-3 lesson-map-heading">
+        <div className="flex items-center flex-wrap gap-2 justify-between mb-2 lesson-map-heading">
           <h2><T>Sections</T></h2>
-          <span className="small muted">{sections.length}</span>
+          <span className="small muted">
+            {loading
+              ? `${sections.length}`
+              : t("{done}/{total} studied", { done: studiedCount, total: sections.length })}
+          </span>
         </div>
+        {current ? (
+          <p className="mt-0 mb-3 text-(length:--type-micro) text-muted-foreground">
+            <T params={{ order: current.order }}>{"Now on section {order}"}</T>
+            {partInfo && partInfo.total > 1
+              ? ` · ${t("Part {part} of {total}", { part: partInfo.part, total: partInfo.total })}`
+              : ""}
+          </p>
+        ) : null}
         {flaggedCount || flaggedOnly ? (
           <Button
             className="data-[slot=button]:w-full data-[slot=button]:mb-3"
@@ -98,7 +114,7 @@ export function LessonMinimap({
             onClick={() => setFlaggedOnly((value) => !value)}
           >
             <Bookmark aria-hidden="true" />
-            {flaggedOnly ? t("Show all sections") : `Flagged only (${flaggedCount})`}
+            {flaggedOnly ? t("Show all sections") : t("Flagged only ({count})", { count: flaggedCount })}
           </Button>
         ) : null}
         {visible.length ? (
@@ -115,7 +131,8 @@ export function LessonMinimap({
                   onMouseEnter={() => setPreviewId(section.id)}
                   onFocus={() => setPreviewId(section.id)}
                   onBlur={() => setPreviewId(null)}
-                  onClick={() => {
+                  onClick={(event) => {
+                    event.preventDefault();
                     navigating.current = open;
                     setOpen(false);
                     setPreviewId(null);
@@ -139,12 +156,12 @@ export function LessonMinimap({
           </StudyEmpty>
         )}
         {preview ? (
-          <p className={cn(lessonMapPreviewClass, "lesson-map-preview")}>
-            <span lang={preview.lang}>
+          <div className={cn(lessonMapPreviewClass, "lesson-map-preview")}>
+            <span className="block font-medium text-foreground" lang={preview.lang}>
               {preview.order}. {preview.title}
             </span>
             <span className="small muted">{status(preview)}</span>
-          </p>
+          </div>
         ) : null}
         <div
           className={cn(lessonMapLegendClass, "lesson-map-legend")}
@@ -184,7 +201,7 @@ export function LessonMinimap({
             className={cn(lessonMapToggleClass, "lesson-map-toggle")}
             size="icon"
             aria-label={t("Open section map")}
-            title={current ? `Sections · current section ${current.order}` : t("Sections")}
+            title={current ? t("Sections · current section {order}", { order: current.order }) : t("Sections")}
           >
             <Grid2X2 aria-hidden="true" />
           </Button>

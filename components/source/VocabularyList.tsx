@@ -202,6 +202,11 @@ function VocabularyRows({
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
+          const hanziText = text(entry.hanzi) ?? t("Word not supplied");
+          const pinyinText = text(entry.pinyin);
+          const rowLabel = pinyinText
+            ? `${hanziText}, ${pinyinText} — ${t("open details")}`
+            : `${hanziText} — ${t("open details")}`;
           return (
             <div
               key={text(entry.id) ?? index}
@@ -226,10 +231,10 @@ function VocabularyRows({
                   trigger.current = event.currentTarget;
                   openSheet(entry);
                 }}
-                aria-label={`Explore ${text(entry.hanzi) ?? "source vocabulary entry"}`}
+                aria-label={rowLabel}
               >
                 <span lang="zh-Hans" className="zh">
-                  {text(entry.hanzi) ?? t("Word not supplied")}
+                  {hanziText}
                 </span>
                 {text(entry.pinyin) ? (
                   <span className="pinyin">
