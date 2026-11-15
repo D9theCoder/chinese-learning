@@ -1,8 +1,8 @@
 /*
  * Owned icon set: accent colour and CSS-only gestures.
  *
- * Every drawing in components/icons/ has one filled accent shape painted with
- * --icon-accent and marks its moving pieces with data-part. A host control
+ * A drawing with a closed outline fills it with one accent shape painted with
+ * --icon-accent (bare strokes such as arrows carry none) and marks its moving pieces with data-part. A host control
  * (anything with data-icon-host) plays one short gesture when hovered or
  * keyboard-focused, and once on press for touch. Only transform, opacity and
  * stroke-dashoffset animate; nothing loops. Reduced motion and the Celebrations

@@ -319,12 +319,12 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "scramble" ? (
         <>
-          <rect x="8" y="38" width="104" height="28" rx="5" className="art-gap" />
+          <rect x="7" y="38" width="106" height="28" rx="5" className="art-gap" />
           {[
-            [12, "好", 52, -7],
-            [38, "你", -26, 6],
-            [64, "吗", 26, -4],
-            [90, "们", -52, 5],
+            [10, "好", 52, -7],
+            [36, "你", -26, 6],
+            [62, "吗", 26, -4],
+            [88, "们", -52, 5],
           ].map(([x, glyph, dx, rot]) => (
             <g key={String(glyph)} className="art-slide" style={{ "--dx": `${dx}px`, "--rot": `${rot}deg` } as React.CSSProperties}>
               <rect x={x as number} y="6" width="22" height="22" rx="4" className="art-tile" />
@@ -344,19 +344,19 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "speak" ? (
         <>
-          <rect x="26" y="14" width="16" height="26" rx="8" className="art-speaker" />
-          <path d="M20 28v4a14 14 0 0 0 28 0v-4M34 46v10M26 56h16" className="art-wave" />
-          {[0, 1].map((wave) => (
+          <rect x="19" y="20" width="10" height="19" rx="5" className="art-speaker" />
+          <path d="M15 33v2a9 9 0 0 0 18 0v-2M24 44v7M19 51h10" className="art-stand" />
+          {[0, 1, 2].map((wave) => (
             <path
               key={wave}
               className="art-wave"
               style={{ "--wave": wave } as React.CSSProperties}
-              d={`M${58 + wave * 8} ${24 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${20 + wave * 8}`}
+              d={`M${40 + wave * 7} ${28 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${16 + wave * 8}`}
             />
           ))}
           <g className="art-heard">
-            <rect x="78" y="18" width="28" height="34" rx="5" className="art-card" />
-            <text x="92" y="42" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+            <rect x="74" y="20" width="32" height="32" rx="5" className="art-card" />
+            <text x="90" y="43" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
               说
             </text>
           </g>

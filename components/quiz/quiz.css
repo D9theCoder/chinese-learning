@@ -209,6 +209,7 @@
 .quiz-mode-art .art-option line { stroke: var(--quiz-on-night-muted); stroke-width: 3; stroke-linecap: round; }
 .quiz-mode-art .art-check { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
 .quiz-mode-art .art-speaker { fill: var(--quiz-gold); }
+.quiz-mode-art .art-stand { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
 .quiz-mode-art .art-wave { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 2.5; stroke-linecap: round; }
 .quiz-mode-art .art-heard { transform-box: fill-box; transform-origin: center; }
 
