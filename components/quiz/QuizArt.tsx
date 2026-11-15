@@ -447,9 +447,33 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
       ) : null}
       {mode === "tone" ? (
         <>
-          <path d="M14 52C34 52 40 22 60 22S86 52 106 52" className="art-contour" />
-          <circle cx="60" cy="22" r="5" className="art-pitch" />
-          <path d="M14 62h92" className="art-gap" />
+          <path d="M14 12h92M14 22h92M14 32h92M14 42h92" className="art-staff" />
+          <path d="M16 26C30 26 38 42 52 42S86 30 104 12" className="art-contour" />
+          <path pathLength="1" d="M16 26C30 26 38 42 52 42S86 30 104 12" className="art-trail" />
+          {(["M5 4.5h10", "M5 9l10-5", "M5 5.5l4 4 6-6", "M5 4l10 5"] as const).map((d, tone) => (
+            <g key={d} transform={`translate(${11 + tone * 26} 53)`}>
+              <g className={tone === 2 ? "art-tone art-pickme" : "art-tone art-decoy"}>
+                <rect width="20" height="13" rx="4" />
+                <path d={d} />
+              </g>
+            </g>
+          ))}
+          <g className="art-rider">
+            <circle cx="16" cy="26" r="8" className="art-rider-glow" />
+            <rect x="12" y="21" width="8" height="10" rx="4" className="art-pitch" />
+            <path d="M16 18.5V21M14 21h4M14 31h4M16 31v2.5" className="art-lamp-line" />
+          </g>
+          <g className="art-seal">
+            <circle cx="83" cy="53" r="5" />
+            <path d="M80.4 53l1.9 1.9 3.4-3.8" />
+          </g>
+          {[
+            "M114 22l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M91 3l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M70 14l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
       {mode === "speak" ? (
