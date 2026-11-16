@@ -93,6 +93,10 @@
 .header-search-link {
     display: none;
   }
+/* Settings lives in the side navigation from here up; the header keeps only the theme switch. */
+.header-settings {
+    display: none;
+  }
 }
 @media (max-width: 420px) {
 .main-content {

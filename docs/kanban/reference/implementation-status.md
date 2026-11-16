@@ -11,7 +11,7 @@ Built on `feat/ez-chinese` from
 section supersedes the copybook entry below where they differ.
 
 - **Brand and header.** The product is EZ Chinese with the Ge-chan mark; from
-  760px the header is a study bar (search, Today strip, theme, Settings).
+  760px the header is a study bar (search, Today strip, theme at the far right; Settings is in the side navigation).
 - **Ge-chan notes.** One shared note (`components/express/GeChan.tsx`) docks at
   the bottom edge instead of drifting across the page, always shows a dismiss
   button and leaves on its own. It carries the fun fact (about every 20 minutes
