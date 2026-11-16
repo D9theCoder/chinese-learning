@@ -43,12 +43,13 @@ describe("icon set", () => {
     (entry): entry is [string, (props: icons.IconProps) => React.JSX.Element] => entry[0].endsWith("Icon"),
   );
 
-  it("draws exactly one accent shape per icon", () => {
+  it("draws at most one accent shape per icon, and none on bare strokes like arrows", () => {
     for (const [name, Component] of components) {
       const { container } = render(<Component />);
       const accents = container.querySelectorAll('[fill="var(--icon-accent)"]');
-      expect(accents.length, name).toBe(1);
-      expect(accents[0].getAttribute("stroke"), name).toBe("none");
+      expect(accents.length, name).toBeLessThanOrEqual(1);
+      if (/^(Arrow|Chevron)/.test(name)) expect(accents.length, name).toBe(0);
+      for (const accent of accents) expect(accent.getAttribute("stroke"), name).toBe("none");
       cleanup();
     }
   });

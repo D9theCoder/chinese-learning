@@ -203,163 +203,327 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
     >
       {mode === "flashcards" ? (
         <>
-          <rect
-            x="40"
-            y="14"
-            width="44"
-            height="50"
-            rx="5"
-            className="art-card art-card-back"
-            transform="rotate(8 62 39)"
-          />
+          {[-9, 9].map((fan) => (
+            <rect
+              key={fan}
+              x="38"
+              y="12"
+              width="44"
+              height="48"
+              rx="5"
+              className="art-card art-card-back art-fan"
+              style={{ "--fan": `${fan}deg` } as React.CSSProperties}
+            />
+          ))}
           <g className="art-flip art-flip-front">
-            <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
-            <text x="56" y="44" textAnchor="middle" className="art-glyph" lang="zh-Hans">
+            <rect x="38" y="12" width="44" height="48" rx="5" className="art-card" />
+            <path d="M60 17v38M43 36h34" className="art-guide" />
+            <text x="60" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
               你
             </text>
           </g>
           <g className="art-flip art-flip-back">
-            <rect x="34" y="10" width="44" height="50" rx="5" className="art-card" />
-            <text x="56" y="31" textAnchor="middle" className="art-glyph art-glyph-pinyin">
+            <rect x="38" y="12" width="44" height="48" rx="5" className="art-card" />
+            <text x="60" y="35" textAnchor="middle" className="art-glyph art-glyph-pinyin">
               nǐ
             </text>
-            <text x="56" y="48" textAnchor="middle" className="art-word">
+            <text x="60" y="50" textAnchor="middle" className="art-word">
               <T>you</T>
             </text>
+            <g className="art-seal">
+              <circle cx="75" cy="19" r="5" />
+              <path d="M72.4 19l1.9 1.9 3.4-3.8" />
+            </g>
           </g>
+          {[
+            "M19 20l1.2 2.8L23 24l-2.8 1.2L19 28l-1.2-2.8L15 24l2.8-1.2z",
+            "M101 11.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M100 45l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
       {mode === "fill" ? (
         <>
-          <rect x="14" y="38" width="26" height="26" rx="4" className="art-card" />
-          <text x="27" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-            你
-          </text>
-          <rect x="47" y="38" width="26" height="26" rx="4" className="art-gap" />
-          <rect x="80" y="38" width="26" height="26" rx="4" className="art-card" />
-          <text x="93" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-            好
-          </text>
+          <rect x="45" y="37" width="30" height="30" rx="7" className="art-ring" />
+          <path d="M12 68h96" className="art-rule" />
+          <g className="art-hop" style={{ "--hop": 0 } as React.CSSProperties}>
+            <rect x="18" y="40" width="24" height="24" rx="4" className="art-card" />
+            <text x="30" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+              你
+            </text>
+          </g>
+          <rect x="49" y="41" width="22" height="22" rx="4" className="art-gap" />
+          <g className="art-hop" style={{ "--hop": 1 } as React.CSSProperties}>
+            <rect x="78" y="40" width="24" height="24" rx="4" className="art-card" />
+            <text x="90" y="58" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+              好
+            </text>
+          </g>
+          <g className="art-ghost art-dim">
+            <rect x="78" y="8" width="20" height="20" rx="4" />
+            <text x="88" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+              呢
+            </text>
+          </g>
           <g className="art-drop">
-            <rect x="47" y="4" width="26" height="26" rx="4" className="art-tile" />
-            <text x="60" y="24" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+            <rect x="50" y="8" width="20" height="20" rx="4" className="art-tile" />
+            <text x="60" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
               很
             </text>
+          </g>
+          <g className="art-ghost art-reject">
+            <rect x="22" y="8" width="20" height="20" rx="4" />
+            <text x="32" y="23" textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+              吗
+            </text>
+          </g>
+          <g className="art-badge">
+            <circle cx="72" cy="40" r="5.5" />
+            <path d="M69.4 40l1.9 1.9 3.4-3.8" />
           </g>
         </>
       ) : null}
       {mode === "choice" ? (
         <>
+          <rect x="12" y="14" width="32" height="44" rx="5" className="art-card" />
+          <text x="28" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
+            好
+          </text>
+          <g className="art-chip">
+            <circle cx="44" cy="14" r="6" />
+            <path d="M42 12.1a2 2 0 1 1 3.2 1.6c-.8.6-1.2 1-1.2 1.9M44 17.9h.01" />
+          </g>
+          {(["miss", "correct", "rest"] as const).map((role, index) => {
+            const y = 10 + index * 19;
+            return (
+              <g key={role} className="art-option" data-role={role} data-correct={role === "correct"}>
+                <rect x="54" y={y} width="54" height="14" rx="7" />
+                <circle cx="63" cy={y + 7} r="3" />
+                {role === "correct" ? <circle cx="63" cy={y + 7} r="1.5" className="art-dot" /> : null}
+                <line x1="70" y1={y + 7} x2={70 + [26, 18, 22][index]} y2={y + 7} />
+              </g>
+            );
+          })}
+          <g className="art-seal">
+            <circle cx="106" cy="29" r="5" />
+            <path d="M103.4 29l1.9 1.9 3.4-3.8" />
+          </g>
           {[
-            [12, 10],
-            [62, 10],
-            [12, 40],
-            [62, 40],
-          ].map(([x, y], index) => (
-            <g key={index} className="art-option" data-correct={index === 2}>
-              <rect x={x} y={y} width="46" height="22" rx="6" />
-              <circle cx={x + 11} cy={y + 11} r="4" />
-              <line x1={x + 20} y1={y + 11} x2={x + 37} y2={y + 11} />
-            </g>
+            "M114 36l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M50 22.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M49 44.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
           ))}
-          <path d="M18 51l4 4 7-8" className="art-check" />
+          <g transform="translate(40 50)">
+            <g className="art-cursor">
+              <path d="M0 0v11.5l3.1-2.7 2.1 4.6 2-.9-2.1-4.5H9.2z" />
+            </g>
+          </g>
         </>
       ) : null}
       {mode === "listen" ? (
         <>
           <path d="M14 30h8l10-9v30l-10-9h-8z" className="art-speaker" />
-          {[0, 1, 2].map((wave) => (
+          {[8, 18, 26, 14, 8].map((height, bar) => (
             <path
-              key={wave}
-              className="art-wave"
-              style={{ "--wave": wave } as React.CSSProperties}
-              d={`M${40 + wave * 7} ${28 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${16 + wave * 8}`}
+              key={bar}
+              className="art-bar"
+              style={{ "--bar": bar } as React.CSSProperties}
+              d={`M${40 + bar * 6} ${36 - height / 2}v${height}`}
             />
           ))}
-          <g className="art-heard">
-            <rect x="74" y="20" width="32" height="32" rx="5" className="art-card" />
-            <text x="90" y="43" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-              听
-            </text>
+          <path d="M70 31a7 7 0 0 1 0 10" className="art-pulse" />
+          {(["说", "听", "读"] as const).map((glyph, index) => {
+            const y = 5 + index * 22;
+            return (
+              <g key={glyph} className={index === 1 ? "art-pickme" : "art-decoy"}>
+                {index === 1 ? <rect x="78" y={y - 2} width="26" height="22" rx="6" className="art-halo" /> : null}
+                <rect x="80" y={y} width="22" height="18" rx="4" className="art-card" />
+                <text x="91" y={y + 14} textAnchor="middle" className="art-glyph art-glyph-pick" lang="zh-Hans">
+                  {glyph}
+                </text>
+              </g>
+            );
+          })}
+          <g className="art-seal">
+            <circle cx="103" cy="26" r="5" />
+            <path d="M100.4 26l1.9 1.9 3.4-3.8" />
           </g>
         </>
       ) : null}
       {mode === "match" ? (
         <>
-          {[
-            ["人", "man", 8],
-            ["水", "water", 29],
-            ["火", "fire", 50],
-          ].map(([glyph, , y], index) => (
-            <g key={String(glyph)}>
-              <rect x="8" y={y as number} width="30" height="15" rx="4" className="art-card" />
-              <text x="23" y={(y as number) + 12} textAnchor="middle" className="art-glyph art-glyph-tiny" lang="zh-Hans">
+          <circle cx="60" cy="10.5" r="8" className="art-glow" />
+          <g className="art-lamp">
+            <rect x="55" y="4.5" width="10" height="12" rx="5" className="art-lit" />
+            <rect x="55" y="4.5" width="10" height="12" rx="5" className="art-lamp-line" />
+            <path d="M60 0v4.5M57.5 4.5h5M57.5 16.5h5M60 16.5v3" className="art-lamp-line" />
+          </g>
+          {([["人", 8, null], ["水", 29, 0], ["火", 50, 1]] as const).map(([glyph, y, step]) => (
+            <g
+              key={glyph}
+              className="art-pair"
+              data-on={step === null ? "" : undefined}
+              style={{ "--step": step ?? 0 } as React.CSSProperties}
+            >
+              <rect x="8" y={y} width="30" height="15" rx="4" className="art-card" />
+              <text x="23" y={y + 12} textAnchor="middle" className="art-glyph art-glyph-tiny" lang="zh-Hans">
                 {glyph}
               </text>
-              <circle cx="38" cy={(y as number) + 7.5} r="2.5" className="art-node" style={{ "--link": index } as React.CSSProperties} />
             </g>
           ))}
-          {[
-            ["fire", 8],
-            ["man", 29],
-            ["water", 50],
-          ].map(([word, y]) => (
-            <g key={String(word)}>
-              <rect x="82" y={y as number} width="30" height="15" rx="4" className="art-card" />
-              <text x="97" y={(y as number) + 10.5} textAnchor="middle" className="art-word">
+          {([["fire", 8, 1], ["man", 29, null], ["water", 50, 0]] as const).map(([word, y, step]) => (
+            <g
+              key={word}
+              className="art-pair"
+              data-on={step === null ? "" : undefined}
+              style={{ "--step": step ?? 0 } as React.CSSProperties}
+            >
+              <rect x="82" y={y} width="30" height="15" rx="4" className="art-card" />
+              <text x="97" y={y + 10.5} textAnchor="middle" className="art-word">
                 {word}
               </text>
-              <circle cx="82" cy={(y as number) + 7.5} r="2.5" className="art-node" />
             </g>
           ))}
-          <path d="M38 15.5L82 36.5" className="art-link" style={{ "--link": 0 } as React.CSSProperties} />
-          <path d="M38 36.5L82 57.5" className="art-link" style={{ "--link": 1 } as React.CSSProperties} />
-          <path d="M38 57.5L82 15.5" className="art-link" style={{ "--link": 2 } as React.CSSProperties} />
+          <path pathLength="1" d="M38 36.5C58 36.5 62 15.5 82 15.5" className="art-try" />
+          <path pathLength="1" d="M38 15.5C58 15.5 62 36.5 82 36.5" className="art-link" data-on="" />
+          <path pathLength="1" d="M38 36.5C58 36.5 62 57.5 82 57.5" className="art-link" style={{ "--step": 0 } as React.CSSProperties} />
+          <path pathLength="1" d="M38 57.5C60 57.5 60 15.5 82 15.5" className="art-link" style={{ "--step": 1 } as React.CSSProperties} />
+          {([[38, 15.5, null], [82, 36.5, null], [38, 36.5, 0], [82, 57.5, 0], [38, 57.5, 1], [82, 15.5, 1]] as const).map(([cx, cy, step]) => (
+            <circle
+              key={`${cx}:${cy}`}
+              cx={cx}
+              cy={cy}
+              r="2.5"
+              className="art-node"
+              data-on={step === null ? "" : undefined}
+              style={{ "--step": step ?? 0 } as React.CSSProperties}
+            />
+          ))}
+          {[
+            "M47 4l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M73 5.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M60 60.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
       {mode === "scramble" ? (
         <>
-          <rect x="8" y="38" width="104" height="28" rx="5" className="art-gap" />
+          {[10, 36, 62, 88].map((x) => (
+            <rect key={x} x={x + 1} y="43" width="20" height="20" rx="3" className="art-gap" />
+          ))}
+          <path pathLength="1" d="M12 68.5c16-1.6 32 1.2 48 0s32-1.4 48 0" className="art-underline" />
+          {([[10, "好", 52, -7, 2], [36, "你", -26, 6, 0], [62, "吗", 26, -4, 3], [88, "们", -52, 5, 1]] as const).map(
+            ([x, glyph, dx, rot, order]) => (
+              <g
+                key={glyph}
+                className="art-slide"
+                style={{ "--dx": `${dx}px`, "--rot": `${rot}deg`, "--order": order } as React.CSSProperties}
+              >
+                <rect x={x} y="7" width="22" height="22" rx="4" className="art-tile" />
+                <text x={x + 11} y="24" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
+                  {glyph}
+                </text>
+              </g>
+            ),
+          )}
+          <g className="art-seal">
+            <circle cx="110" cy="42" r="5" />
+            <path d="M107.4 42l1.9 1.9 3.4-3.8" />
+          </g>
           {[
-            [12, "好", 52, -7],
-            [38, "你", -26, 6],
-            [64, "吗", 26, -4],
-            [90, "们", -52, 5],
-          ].map(([x, glyph, dx, rot]) => (
-            <g key={String(glyph)} className="art-slide" style={{ "--dx": `${dx}px`, "--rot": `${rot}deg` } as React.CSSProperties}>
-              <rect x={x as number} y="6" width="22" height="22" rx="4" className="art-tile" />
-              <text x={(x as number) + 11} y="23" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-                {glyph}
-              </text>
-            </g>
+            "M30 13l1.2 2.8L34 17l-2.8 1.2L30 21l-1.2-2.8L26 17l2.8-1.2z",
+            "M62 9.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M92 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
           ))}
         </>
       ) : null}
       {mode === "tone" ? (
         <>
-          <path d="M14 52C34 52 40 22 60 22S86 52 106 52" className="art-contour" />
-          <circle cx="60" cy="22" r="5" className="art-pitch" />
-          <path d="M14 62h92" className="art-gap" />
+          <path d="M14 12h92M14 22h92M14 32h92M14 42h92" className="art-staff" />
+          <path d="M16 26C30 26 38 42 52 42S86 30 104 12" className="art-contour" />
+          <path pathLength="1" d="M16 26C30 26 38 42 52 42S86 30 104 12" className="art-trail" />
+          {(["M5 4.5h10", "M5 9l10-5", "M5 5.5l4 4 6-6", "M5 4l10 5"] as const).map((d, tone) => (
+            <g key={d} transform={`translate(${11 + tone * 26} 53)`}>
+              <g className={tone === 2 ? "art-tone art-pickme" : "art-tone art-decoy"}>
+                <rect width="20" height="13" rx="4" />
+                <path d={d} />
+              </g>
+            </g>
+          ))}
+          <g className="art-rider">
+            <circle cx="16" cy="26" r="8" className="art-rider-glow" />
+            <rect x="12" y="21" width="8" height="10" rx="4" className="art-pitch" />
+            <path d="M16 18.5V21M14 21h4M14 31h4M16 31v2.5" className="art-lamp-line" />
+          </g>
+          <g className="art-seal">
+            <circle cx="83" cy="53" r="5" />
+            <path d="M80.4 53l1.9 1.9 3.4-3.8" />
+          </g>
+          {[
+            "M114 22l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M91 3l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M70 14l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
       {mode === "speak" ? (
         <>
-          <rect x="26" y="14" width="16" height="26" rx="8" className="art-speaker" />
-          <path d="M20 28v4a14 14 0 0 0 28 0v-4M34 46v10M26 56h16" className="art-wave" />
-          {[0, 1].map((wave) => (
+          <circle cx="25" cy="29" r="14" className="art-rec" />
+          <g className="art-mic">
+            <rect x="20" y="19" width="10" height="20" rx="5" className="art-speaker" />
+            <path d="M22.5 27h5M22.5 31h5" className="art-grille" />
+            <path d="M15 33v2a10 10 0 0 0 20 0v-2M25 45v7M19 52h12" className="art-stand" />
+          </g>
+          {[0, 1, 2].map((wave) => (
             <path
               key={wave}
-              className="art-wave"
+              className="art-voice"
               style={{ "--wave": wave } as React.CSSProperties}
-              d={`M${58 + wave * 8} ${24 - wave * 4}a${10 + wave * 6} ${10 + wave * 6} 0 0 1 0 ${20 + wave * 8}`}
+              d={`M${40 + wave * 6} ${30 - wave * 3}a${8 + wave * 4} ${8 + wave * 4} 0 0 1 0 ${12 + wave * 6}`}
             />
           ))}
-          <g className="art-heard">
-            <rect x="78" y="18" width="28" height="34" rx="5" className="art-card" />
-            <text x="92" y="42" textAnchor="middle" className="art-glyph art-glyph-small" lang="zh-Hans">
-              说
-            </text>
+          <rect x="62" y="11" width="48" height="50" rx="7" className="art-halo" />
+          <rect x="64" y="13" width="44" height="46" rx="5" className="art-card" />
+          <path d="M86 18v22" className="art-guide" />
+          <path d="M68 54h14M90 54h14" className="art-slot" />
+          {([["你", "nǐ", 75], ["好", "hǎo", 97]] as const).map(([glyph, syllable, x], said) => (
+            <g key={glyph}>
+              <text
+                x={x}
+                y="37"
+                textAnchor="middle"
+                className="art-glyph art-glyph-small art-said"
+                lang="zh-Hans"
+                style={{ "--said": said } as React.CSSProperties}
+              >
+                {glyph}
+              </text>
+              <text x={x} y="51" textAnchor="middle" className="art-word art-syll" data-said={said}>
+                {syllable}
+              </text>
+            </g>
+          ))}
+          <g className="art-seal">
+            <circle cx="106" cy="14" r="5" />
+            <path d="M103.4 14l1.9 1.9 3.4-3.8" />
           </g>
+          {[
+            "M50 6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z",
+            "M116 32.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+            "M48 58.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z",
+          ].map((d, spark) => (
+            <path key={d} d={d} className="art-spark" style={{ "--spark": spark } as React.CSSProperties} />
+          ))}
         </>
       ) : null}
     </svg>

@@ -702,7 +702,9 @@ test("desktop and phone capture in one inspection batch", async ({
   }
   await page.goto("/settings");
   await expectRevealed(page);
-  await expect(page.locator('.header-settings[aria-current="page"]')).toBeVisible();
+  // On desktop Settings lives in the side navigation; the header keeps only the theme switch.
+  await expect(page.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
+  await expect(page.locator(".header-settings")).toBeHidden();
 
   await desktop.close();
 });

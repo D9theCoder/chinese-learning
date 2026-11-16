@@ -1,6 +1,6 @@
 import type { ReviewCard } from "@/lib/storage/db.client";
 
-export type QueueCandidateKind = "vocab" | "grammar";
+export type QueueCandidateKind = "vocab" | "grammar" | "sentence";
 
 /** A word or grammar point the queue may introduce, in source order within its lesson. */
 export type QueueWord = {
@@ -26,6 +26,8 @@ export type QueueSignals = {
   studiedLessons: ReadonlySet<number>;
   /** Section ids the learner has marked completed (queues grammar points in those sections). */
   studiedSections?: ReadonlySet<string>;
+  /** Source item ids the learner marked studied one by one (HSK topic sentences). */
+  studiedItems?: ReadonlySet<string>;
 };
 export type QueuePick = { word: QueueWord; score: number; reason: QueueReason };
 
@@ -35,12 +37,14 @@ export const QUEUE_TARGET = 20;
 /** Maximum due cards included in one review round. */
 export const REVIEW_ROUND_CAP = 20;
 
-const weights: Record<QueueReason, number> = {
+const weights: Record<QueueReason | "studiedItem", number> = {
   missed: 5,
   exerciseMissed: 5,
   flagged: 4,
   mistakes: 3,
   studied: 2,
+  /** A sentence the learner marked studied by hand outranks mere exposure to its lesson. */
+  studiedItem: 3,
 };
 
 /** Counts how many times each source item id was missed in an exercise. */
@@ -88,7 +92,7 @@ export function exerciseMissWordIds(
 /** Ranks words and grammar points the learner has shown a need for. Evidence of
  * difficulty leads: quiz or exercise misses (up to three count per channel),
  * then flags, then characters written with mistakes, then plain exposure
- * through a studied lesson (vocab) or studied section (grammar). Ties keep
+ * through a studied lesson (vocab), studied section (grammar) or a sentence marked studied. Ties keep
  * source order, earliest lesson first. An item with no signal is never queued,
  * and an enrolled item or duplicate word is offered once. */
 export function rankQueue(words: readonly QueueWord[], signals: QueueSignals, enrolledIds: ReadonlySet<string>): QueuePick[] {
@@ -97,12 +101,14 @@ export function rankQueue(words: readonly QueueWord[], signals: QueueSignals, en
   const exerciseMissCounts = signals.missedExercises?.length ? countMissedSourceItems(signals.missedExercises) : {};
   words.forEach((word, order) => {
     const kind = word.kind ?? "vocab";
-    const dedupeKey = kind === "grammar" ? `grammar:${word.id}` : `vocab:${word.hanzi}`;
+    const dedupeKey = kind === "vocab" ? `vocab:${word.hanzi}` : `${kind}:${word.id}`;
     if (enrolledIds.has(word.id) || seen.has(dedupeKey)) return;
     const studiedHit =
       kind === "grammar"
         ? Boolean(word.sectionId && signals.studiedSections?.has(word.sectionId))
-        : signals.studiedLessons.has(word.lessonNumber);
+        : kind === "sentence"
+          ? Boolean(signals.studiedItems?.has(word.id))
+          : signals.studiedLessons.has(word.lessonNumber);
     const parts: Record<QueueReason, number> = {
       missed: Math.min(signals.missed[word.id] ?? 0, 3) * weights.missed,
       exerciseMissed: Math.min(exerciseMissCounts[word.id] ?? 0, 3) * weights.exerciseMissed,
@@ -111,7 +117,7 @@ export function rankQueue(words: readonly QueueWord[], signals: QueueSignals, en
         kind === "vocab" && Array.from(word.hanzi).some((character) => signals.mistakeCharacters.has(character))
           ? weights.mistakes
           : 0,
-      studied: studiedHit ? weights.studied : 0,
+      studied: studiedHit ? (kind === "sentence" ? weights.studiedItem : weights.studied) : 0,
     };
     const score = parts.missed + parts.exerciseMissed + parts.flagged + parts.mistakes + parts.studied;
     if (score === 0) return;

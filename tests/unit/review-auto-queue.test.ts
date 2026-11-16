@@ -13,7 +13,7 @@ import {
   type QueueWord,
 } from "@/lib/review/auto-queue";
 import { cardMeaning, meaningChoices } from "@/lib/review/choices";
-import { enrollGrammar, enrollGrammarBatch } from "@/lib/review/fsrs";
+import { enrollGrammar, enrollGrammarBatch, enrollSentenceBatch } from "@/lib/review/fsrs";
 import { db, type ReviewCard } from "@/lib/storage/db.client";
 
 const word = (id: string, hanzi: string, lessonNumber: number): QueueWord => ({ id, hanzi, lessonNumber, meaning: hanzi });
@@ -91,6 +91,26 @@ describe("rankQueue", () => {
       ["l01-v01", "vocab", "studied", 2],
       ["l01-g01", "grammar", "studied", 2],
     ]);
+  });
+
+  it("queues sentences the learner marked studied, apart from words and grammar with the same text", () => {
+    const sentence = (id: string): QueueWord => ({ id, hanzi: "您好", lessonNumber: 1, kind: "sentence" });
+    const picks = rankQueue(
+      [word("v1", "您好", 1), sentence("s1"), sentence("s2")],
+      signals({ studiedItems: new Set(["s1"]) }),
+      new Set(),
+    );
+    expect(picks.map((pick) => [pick.word.id, pick.word.kind ?? "vocab", pick.reason])).toEqual([["s1", "sentence", "studied"]]);
+  });
+
+  it("ranks a hand-marked sentence ahead of words it shares a studied lesson with", () => {
+    const sentence: QueueWord = { id: "s1", hanzi: "你好吗？", lessonNumber: 1, kind: "sentence" };
+    const picks = rankQueue(
+      [word("v1", "你", 1), word("v2", "好", 1), sentence],
+      signals({ studiedLessons: new Set([1]), studiedItems: new Set(["s1"]) }),
+      new Set(),
+    );
+    expect(picks.map((pick) => pick.word.id)).toEqual(["s1", "v1", "v2"]);
   });
 
   it("accepts a list of missed exercise source item ids with the same miss weight and 3-miss cap", () => {
@@ -184,6 +204,40 @@ describe("meaningChoices and grammar cards", () => {
     expect(stored?.back).toBe("Polite greeting");
     expect(stored?.sourceItemId).toBe("dc2-ec1-l01-g01");
     await db.reviewCards.clear();
+  });
+});
+
+describe("sentence cards", () => {
+  it("enrols a studied sentence once with its printed pinyin and English behind", async () => {
+    await db.reviewCards.clear();
+    const source = { id: "hsk1-s1", hanzi: "你好吗？", pinyin: "Nǐ hǎo ma?", english: "How are you?" };
+    expect(await enrollSentenceBatch([source], "rev-1")).toEqual(["sentence:hsk1-s1:recognition"]);
+    expect(await enrollSentenceBatch([source], "rev-1")).toEqual([]);
+    const stored = await db.reviewCards.get("sentence:hsk1-s1:recognition");
+    expect([stored?.kind, stored?.front, stored?.back, stored?.sourceItemId]).toEqual([
+      "recognition",
+      "你好吗？",
+      "Nǐ hǎo ma?\nHow are you?",
+      "hsk1-s1",
+    ]);
+    await db.reviewCards.clear();
+  });
+
+  it("offers sentence meanings only among other sentences", () => {
+    const sentenceCard = (id: string, english: string) =>
+      card(id, `pinyin\n${english}`, 0, { id: `sentence:${id}:recognition` });
+    const deck = [
+      sentenceCard("s1", "How are you?"),
+      sentenceCard("s2", "Thank you."),
+      sentenceCard("s3", "See you later."),
+      sentenceCard("s4", "I am a student."),
+      card("w1", "nǐ\nyou"),
+      card("w2", "hǎo\ngood"),
+      card("w3", "xué\nstudy"),
+    ];
+    const choices = meaningChoices(deck[0], deck);
+    expect(choices?.answer).toBe("How are you?");
+    expect([...(choices?.options ?? [])].sort()).toEqual(["How are you?", "I am a student.", "See you later.", "Thank you."]);
   });
 });
 

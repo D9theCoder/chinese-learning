@@ -323,7 +323,7 @@ export function SettingsPage() {
               />
             </SettingRow>
             <QuizDefaults onSaved={() => setMessage("Saved.", false)} onFailed={() => setMessage("Preference could not be saved.")} />
-            <SettingRow label={t("Fun fact of the day")} hint={t("A short note on Home and Express Learn.")} labelId="setting-funfact">
+            <SettingRow label={t("Ge-chan notes")} hint={t("Fun fact, study tips and quiz clues from Ge-chan.")} labelId="setting-funfact">
               <Switch aria-labelledby="setting-funfact" checked={preferences?.funFact !== false} onCheckedChange={(checked) => save("funFact", checked)} />
             </SettingRow>
           </SettingGroup>

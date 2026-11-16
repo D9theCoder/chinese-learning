@@ -11,7 +11,23 @@ Built on `feat/ez-chinese` from
 section supersedes the copybook entry below where they differ.
 
 - **Brand and header.** The product is EZ Chinese with the Ge-chan mark; from
-  760px the header is a study bar (search, Today strip, theme, Settings).
+  760px the header is a study bar (search, Today strip, theme at the far right; Settings is in the side navigation).
+- **Ge-chan notes.** One shared note (`components/express/GeChan.tsx`) docks at
+  the bottom edge instead of drifting across the page, always shows a dismiss
+  button and leaves on its own. It carries the fun fact (about every 20 minutes
+  of visits, a different fact each time; closing rests it 90 minutes), the
+  reviewed study tip when the learner dwells on a grammar point, and a quiz
+  clue (source pinyin on Choose the meaning, Easy and Medium only, after 12 s,
+  or 6 s on the last lantern and in boss rounds; score unchanged). The fun fact
+  setting is now the Ge-chan switch.
+- **Icons and quiz art.** Home (swept roof, arched door) and Lessons (a leaf
+  turning across the spine) are redrawn. All eight quiz mode illustrations
+  share one 120:72 window and each plays a 3.2 second hover story (reduced
+  motion and Celebrations off leave them at rest).
+- **Topic sentences in Review.** Sentences marked studied in HSK topics queue
+  as `sentence:<id>:recognition` cards (sentence in front, printed pinyin and
+  English behind) through the smart queue; meaning choices draw only from other
+  sentences.
 - **Primitives.** An owned animated icon set replaces `lucide-react`; paper
   sheets without outlines replace framed cards; status marks replace badges;
   surfaces take 16px corners.
