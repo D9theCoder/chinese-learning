@@ -132,3 +132,26 @@
 @media (min-width: 760px) {
   .fun-fact-float { left: 236px; bottom: 20px; width: min(340px, calc(100vw - 280px)); }
 }
+
+/* ---- Word list and Grammar: the find bar ------------------------------------
+   One search field that stays under the header, filters behind one button. */
+.paper-find {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -4px;
+  padding: 12px 4px 8px;
+  background: var(--background);
+}
+.paper-find-filters { flex: none; }
+.paper-find-filters[data-active] { color: var(--selected-border); background: var(--accent); }
+.paper-find-panel[data-slot="popover-content"] {
+  display: grid;
+  gap: 18px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+}
+.paper-find-options { width: 100%; flex-wrap: wrap; height: auto; }

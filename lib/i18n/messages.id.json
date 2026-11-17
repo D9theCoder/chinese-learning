@@ -1381,5 +1381,12 @@
   "Your shadow duel went well. You are ready for the boss!": "Duel bayanganmu berjalan baik. Kamu siap menghadapi bos!",
   "{count} questions. A duel with the boss's shadow, to get ready.": "{count} soal. Duel dengan bayangan bos, untuk bersiap.",
   "{count} questions. Beat it with {mark}% or more.": "{count} soal. Kalahkan dengan {mark}% atau lebih.",
-  "{percent}%, partial hit": "{percent}%, kena sebagian"
+  "{percent}%, partial hit": "{percent}%, kena sebagian",
+  "A region": "Pilih wilayah",
+  "Back": "Kembali",
+  "Category": "Kategori",
+  "Go to": "Lompat ke",
+  "Show": "Tampilkan",
+  "Showing {shown} of {total} grammar points": "Menampilkan {shown} dari {total} poin tata bahasa",
+  "Showing {shown} of {total} words": "Menampilkan {shown} dari {total} kata"
 }

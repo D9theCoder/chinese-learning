@@ -53,7 +53,10 @@ test.use({ serviceWorkers: "block" });
 
 test("chapter jump reaches any chapter and the hub has no HSK topics door", async ({ page }) => {
   await page.goto("/express/words");
-  await page.getByRole("link", { name: "Jump to Region 15" }).click();
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
+  await page.getByRole("combobox", { name: "Go to" }).click();
+  await page.getByRole("option").last().click();
+  await expect(page.locator("#world-region-15")).toBeInViewport();
   await page.getByRole("link", { name: /^Chapter 15 / }).click();
   await expect(page).toHaveURL(/\/express\/words\/dc2-ec1\/15$/);
   await expect(page.locator(".express-word-row").first()).toBeVisible();

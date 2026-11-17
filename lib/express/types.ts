@@ -162,6 +162,7 @@ export type WorldGrammarPoint = GrammarIndexPoint & {
 export type WorldGrammarResponse = {
   bookId: string;
   planetId: string;
+  planetTitle: string;
   groups: { id: GrammarCategory; title: string; points: WorldGrammarPoint[] }[];
   unclassified: number;
 };

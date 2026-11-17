@@ -11,7 +11,6 @@ import {
   SearchIcon,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { Seal } from "@/components/ui/seal";
 import { SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
@@ -19,6 +18,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { StudySheet } from "@/components/ui/study-sheet";
+import { LabeledField } from "@/components/ui/labeled-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SwitchField } from "@/components/ui/switch";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { T } from "@/components/ui/T";
 import { PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
 import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
@@ -38,9 +41,9 @@ import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing";
 import { db } from "@/lib/storage/db.client";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
+import { PaperFind } from "../PaperFind";
+import { PageHeading } from "../express-shared";
 import { useResource } from "../use-resource";
-import { Icon } from "@/components/layout/Icon";
-import { ArtFrame } from "./art";
 
 type WordFilter = "all" | "flagged" | "cleared";
 
@@ -229,38 +232,23 @@ export function ExpressWorldWords() {
 
   if (resource.error) {
     return (
-      <div className="express-world grid gap-4" data-planet="hsk-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="secondary" size="sm">
-            <Link href="/express/hsk-1">
-              <ArrowLeftIcon size={16} aria-hidden="true" />
-              <T>Star chart</T>
-            </Link>
-          </Button>
-          <Button asChild variant="secondary" size="sm">
-            <Link href="/express">
-              <T>Express Learn</T>
-            </Link>
-          </Button>
-        </div>
-        <h1 className="m-0 text-(length:--type-headline)">
-          <T>Word list</T>
-        </h1>
+      <>
+        <PageHeading title={t("Word list")} back={{ href: "/express/hsk-1", label: t("Back") }} compact />
         <StudyAlert variant="error">
           <p><T>{resource.error}</T></p>
           <Button variant="secondary" onClick={resource.retry}>
             <T>Retry</T>
           </Button>
         </StudyAlert>
-      </div>
+      </>
     );
   }
 
   if (!data) {
     return (
-      <div className="express-world grid gap-4" data-planet="hsk-1" role="status" aria-label={t("Loading word list")}>
+      <div className="grid gap-4" role="status" aria-label={t("Loading word list")}>
         <Skeleton className="h-9 w-48" />
-        <Skeleton className="h-24 w-full" />
+        <Skeleton className="h-12 w-full" />
         <Skeleton className="h-44 w-full" />
       </div>
     );
@@ -284,156 +272,93 @@ export function ExpressWorldWords() {
         : null))
     : null;
 
-  return (
-    <div className="express-world grid gap-5" data-planet={data.planetId}>
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="grid gap-1.5 min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="secondary" size="sm">
-              <Link href={worldHref({ kind: "planet", planetId: data.planetId })}>
-                <ArrowLeftIcon size={16} aria-hidden="true" />
-                {data.planetTitle}
-              </Link>
-            </Button>
-            <Button asChild variant="secondary" size="sm">
-              <Link href="/express">
-                <T>Express Learn</T>
-              </Link>
-            </Button>
-            <span className="world-tag" data-tone="accent">
-              <T params={{ count: data.totalWords }}>{"{count} source words"}</T>
-            </span>
-          </div>
-          <h1 className="m-0 text-(length:--type-headline) tracking-tight">
-            <T>Word list</T>
-          </h1>
-          <p className="m-0 world-muted">
-            <T>Every source word in lesson order. Hear audio, flag tricky words, or hide meanings for a quick self-check.</T>
-          </p>
-        </div>
-        <ArtFrame size="sm" label={t("Word list icon")}>
-          <Icon name="wordlist" size={40} />
-        </ArtFrame>
-      </header>
+  const filtering = filter !== "all" || Boolean(trimmedQuery);
 
-      <PronunciationNotice />
+  return (
+    <>
+      <PageHeading
+        title={t("Word list")}
+        back={{ href: worldHref({ kind: "planet", planetId: data.planetId }), label: data.planetTitle }}
+        compact
+      />
+
+      <PaperFind
+        label={t("Filter words")}
+        placeholder={t("Search Hanzi, pinyin, or English…")}
+        value={query}
+        onChange={setQuery}
+        active={filter !== "all" || hideMeanings}
+        filters={(close) => (
+          <>
+            <div className="grid gap-2">
+              <p className="m-0 text-(length:--type-label) font-semibold" id="word-filter-label">
+                <T>Show</T>
+              </p>
+              <Tabs value={filter} onValueChange={(value) => setFilter(value as WordFilter)}>
+                <TabsList aria-labelledby="word-filter-label" className="paper-find-options">
+                  <TabsTrigger value="all">
+                    <T params={{ count: data.totalWords }}>{"All ({count})"}</T>
+                  </TabsTrigger>
+                  <TabsTrigger value="flagged">
+                    <T params={{ count: flaggedTotalCount }}>{"Flagged ({count})"}</T>
+                  </TabsTrigger>
+                  <TabsTrigger value="cleared">
+                    <T params={{ count: clearedRegionCount }}>{"Cleared regions ({count})"}</T>
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
+            <SwitchField
+              checked={hideMeanings}
+              onCheckedChange={(checked) => {
+                setHideMeanings(checked);
+                setRevealedIds({});
+              }}
+            >
+              <T>Hide meanings</T>
+            </SwitchField>
+            <LabeledField label={t("Go to")} htmlFor="word-go-to">
+              <Select
+                onValueChange={(value) => {
+                  close();
+                  // Scroll after the popover and the select have released their focus and scroll lock.
+                  window.setTimeout(() => document.getElementById(`world-region-${value}`)?.scrollIntoView({ block: "start" }), 450);
+                }}
+              >
+                <SelectTrigger id="word-go-to">
+                  <SelectValue placeholder={t("A region")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {filteredRegions.map((region) => (
+                    <SelectItem key={region.id} value={String(region.order)}>
+                      {region.title ?? t("Region {order}", { order: region.order })}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </LabeledField>
+          </>
+        )}
+      />
 
       {study.error ? <StudyAlert variant="error">{t(study.error)}</StudyAlert> : null}
       {flagSaveError ? <StudyAlert variant="error">{flagSaveError}</StudyAlert> : null}
 
-      <section className="world-panel grid gap-3" aria-label={t("Word list controls")}>
-        <div className="grid gap-1.5">
-          <label htmlFor="world-words-search" className="text-(length:--type-label) font-semibold">
-            <T>Filter words</T>
-          </label>
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 min-w-0">
-              <Input
-                id="world-words-search"
-                type="search"
-                className="world-search-input"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t("Search Hanzi, pinyin, or English…")}
-              />
-            </div>
-            {query ? (
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setQuery("")}
-              >
-                <CloseIcon size={16} aria-hidden="true" />
-                <T>Clear</T>
-              </Button>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="world-filter-row" role="group" aria-label={t("Word filters")}>
-            <Button
-              type="button"
-              size="sm"
-              className="world-filter-btn"
-              data-active={filter === "all"}
-              aria-pressed={filter === "all"}
-              onClick={() => setFilter("all")}
-            >
-              <T params={{ count: data.totalWords }}>{"All ({count})"}</T>
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              className="world-filter-btn"
-              data-active={filter === "flagged"}
-              aria-pressed={filter === "flagged"}
-              onClick={() => setFilter("flagged")}
-            >
-              <T params={{ count: flaggedTotalCount }}>{"Flagged ({count})"}</T>
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              className="world-filter-btn"
-              data-active={filter === "cleared"}
-              aria-pressed={filter === "cleared"}
-              onClick={() => setFilter("cleared")}
-            >
-              <T params={{ count: clearedRegionCount }}>{"Cleared regions ({count})"}</T>
-            </Button>
-          </div>
-
-          <Button
-            type="button"
-            size="sm"
-            className="world-filter-btn"
-            data-active={hideMeanings}
-            aria-pressed={hideMeanings}
-            onClick={() => {
-              setHideMeanings((prev) => !prev);
-              setRevealedIds({});
-            }}
-          >
-            {hideMeanings ? <T>Meanings hidden · self-check</T> : <T>Hide meanings</T>}
-          </Button>
-        </div>
-
-        <p className="m-0 text-(length:--type-label) world-muted tabular-nums" role="status">
-          <T params={{ shown: shownWordCount, total: data.totalWords, regions: filteredRegions.length }}>
-            {"Showing {shown} of {total} words across {regions} regions"}
-          </T>
-        </p>
-      </section>
-
-      {filteredRegions.length > 0 ? (
-        <nav className="world-sticky-index" aria-label={t("Jump to region")}>
-          <span className="text-(length:--type-micro) font-semibold world-muted mr-1">
-            <T>Regions:</T>
-          </span>
-          {filteredRegions.map((region) => (
-            <a
-              key={region.id}
-              href={`#world-region-${region.order}`}
-              className="world-pressable world-index-jump"
-              data-cleared={region.isCleared}
-              aria-label={t("Jump to Region {order}", { order: region.order })}
-            >
-              <span>{`R${region.order}`}</span>
-              {region.isCleared ? <Seal data-size="sm" /> : null}
-            </a>
-          ))}
-        </nav>
-      ) : null}
+      <p className="m-0 mt-1 mb-2 text-(length:--type-label) text-muted-foreground tabular-nums" role="status">
+        {filtering ? (
+          <T params={{ shown: shownWordCount, total: data.totalWords }}>{"Showing {shown} of {total} words"}</T>
+        ) : (
+          <T params={{ count: data.totalWords }}>{"{count} words"}</T>
+        )}
+      </p>
 
       {filteredRegions.length === 0 ? (
-        <StudyEmpty className="world-panel">
+        <StudyEmpty>
           <SearchIcon size={24} aria-hidden="true" />
           <h2 className="m-0 text-(length:--type-section)">
             <T>No matching words</T>
           </h2>
-          <p className="m-0 world-muted">
+          <p className="m-0 text-muted-foreground">
             {filter === "flagged" ? (
               <T>You have not flagged any words matching this filter yet.</T>
             ) : filter === "cleared" ? (
@@ -454,92 +379,60 @@ export function ExpressWorldWords() {
           </Button>
         </StudyEmpty>
       ) : (
-        <div className="grid gap-6">
+        <div className="grid gap-8">
           {filteredRegions.map((region) => {
             const zhTitle = text(region.lessonTitle.zh);
             const pyTitle = text(region.lessonTitle.pinyin);
             const enTitle = text(region.lessonTitle.en);
             const regionTitle = region.title ?? t("Region {order}", { order: region.order });
             return (
-              <section
-                key={region.id}
-                id={`world-region-${region.order}`}
-                className="world-word-region"
-                aria-labelledby={`world-region-heading-${region.order}`}
-              >
-                <div className="world-panel flex flex-wrap items-start justify-between gap-3">
-                  <div className="grid gap-1 min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="world-tag" data-tone="accent">
-                        <T params={{ order: region.order }}>{"Region {order}"}</T>
-                      </span>
-                      <span className="world-tag">
-                        {region.visibleCount === 1 ? (
-                          <T params={{ count: region.visibleCount }}>{"{count} word"}</T>
-                        ) : (
-                          <T params={{ count: region.visibleCount }}>{"{count} words"}</T>
-                        )}
-                      </span>
-                      {region.isCleared ? (
-                        <span className="world-tag" data-tone="cleared">
-                          <Seal data-size="sm" />
-                          <span><T>Cleared</T></span>
-                        </span>
-                      ) : null}
-                    </div>
-                    <h2
-                      id={`world-region-heading-${region.order}`}
-                      className="m-0 text-(length:--type-title)"
-                    >
-                      {regionTitle}
-                    </h2>
-                    {zhTitle || pyTitle || enTitle ? (
-                      <p className="m-0 flex flex-wrap items-baseline gap-2 text-(length:--type-label)">
-                        {zhTitle ? (
-                          <span className="zh font-semibold" lang="zh-Hans">{zhTitle}</span>
-                        ) : null}
-                        {pyTitle ? (
-                          <span className="pinyin"><PinyinText>{pyTitle}</PinyinText></span>
-                        ) : null}
-                        {enTitle ? (
-                          <span className="world-muted">{enTitle}</span>
-                        ) : null}
-                      </p>
+              <section key={region.id} id={`world-region-${region.order}`} aria-labelledby={`world-region-heading-${region.order}`} className="grid scroll-mt-20 gap-3">
+                <header className="grid gap-1">
+                  <h2 id={`world-region-heading-${region.order}`} className="m-0 flex items-center gap-2 text-(length:--type-title)">
+                    {regionTitle}
+                    {region.isCleared ? (
+                      <>
+                        <Seal data-size="sm" aria-hidden="true" />
+                        <span className="sr-only"><T>Cleared</T></span>
+                      </>
                     ) : null}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Button asChild variant="secondary" size="sm">
+                  </h2>
+                  {zhTitle || pyTitle || enTitle ? (
+                    <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-(length:--type-label)">
+                      {zhTitle ? <span className="zh font-semibold" lang="zh-Hans">{zhTitle}</span> : null}
+                      {pyTitle ? <span className="pinyin"><PinyinText>{pyTitle}</PinyinText></span> : null}
+                      {enTitle ? <span className="text-muted-foreground">{enTitle}</span> : null}
+                    </p>
+                  ) : null}
+                  <p className="m-0 flex flex-wrap gap-x-4 text-(length:--type-label)">
+                    <Button asChild variant="link" className="h-auto min-h-11 p-0">
                       <Link href={worldHref({ kind: "region", planetId: region.planetId, order: region.order })}>
                         <T>Open region</T>
                         <ChevronRightIcon size={16} aria-hidden="true" />
                       </Link>
                     </Button>
-                    <Button asChild variant="secondary" size="sm">
+                    <Button asChild variant="link" className="h-auto min-h-11 p-0">
                       <Link href={`/express/words/${region.bookId}/${region.lessonNumber}`}>
                         <T params={{ number: region.lessonNumber }}>{"Chapter {number}"}</T>
                         {zhTitle ? ` · ${zhTitle}` : ""}
                       </Link>
                     </Button>
-                  </div>
-                </div>
+                  </p>
+                </header>
 
                 {region.groups.map((group) => (
-                  <div key={group.id} className="grid gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="m-0 text-(length:--type-section)">
-                        {group.title}
-                      </h3>
-                      <span className="text-(length:--type-micro) world-muted tabular-nums">
+                  <div key={group.id} className="grid gap-1">
+                    <h3 className="m-0 flex items-baseline justify-between gap-2 text-(length:--type-section)">
+                      {group.title}
+                      <span className="shrink-0 text-(length:--type-micro) font-normal whitespace-nowrap text-muted-foreground tabular-nums">
                         {group.entries.length === 1 ? (
                           <T params={{ count: group.entries.length }}>{"{count} word"}</T>
                         ) : (
                           <T params={{ count: group.entries.length }}>{"{count} words"}</T>
                         )}
                       </span>
-                    </div>
-
-                    <div className="world-word-grid">
+                    </h3>
+                    <ul className="m-0 list-none divide-y divide-vocabulary-border p-0">
                       {group.entries.map((entry) => {
                         const id = entry.locator.itemId;
                         const hanzi = text(entry.record.hanzi) ?? t("Word");
@@ -548,87 +441,52 @@ export function ExpressWorldWords() {
                         const flagged = Boolean(study.marks[id]?.flagged);
                         const isRevealed = !hideMeanings || Boolean(revealedIds[id]);
                         return (
-                          <article
-                            key={id}
-                            className="world-word-tile"
-                            data-flagged={flagged}
-                          >
-                            <div className="grid gap-1.5">
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="min-w-0">
-                                  <p className="m-0 zh text-(length:--type-chinese) leading-tight" lang="zh-Hans">
-                                    {hanzi}
-                                  </p>
-                                  {pinyin ? (
-                                    <p className="m-0 mt-1 pinyin text-(length:--type-label)">
-                                      <PinyinText>{pinyin}</PinyinText>
-                                    </p>
-                                  ) : null}
-                                </div>
-                                <SoundButton id={`world-word:${id}`} hanzi={hanzi} />
-                              </div>
-
-                              <div className="min-h-7 flex items-center">
-                                {isRevealed ? (
-                                  <p className="m-0 text-(length:--type-label)">
-                                    {meaning ? (
-                                      <span>{meaning}</span>
-                                    ) : (
-                                      <span className="world-muted"><T>Meaning not supplied</T></span>
-                                    )}
-                                  </p>
-                                ) : (
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    className="world-ghost-btn"
-                                    onClick={() =>
-                                      setRevealedIds((prev) => ({ ...prev, [id]: true }))
-                                    }
-                                  >
-                                    <T>Reveal meaning</T>
-                                  </Button>
-                                )}
-                              </div>
-                            </div>
-
-                            <div className="world-word-tile-footer">
+                          <li key={id} data-flagged={flagged} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-1 py-1.5">
+                            <div className="grid min-w-0">
                               <Button
                                 type="button"
-                                size="sm"
-                                className="world-ghost-btn"
+                                variant="ghost"
+                                aria-label={t("Details for {word}", { word: hanzi })}
+                                className="h-auto min-h-11 w-fit flex-wrap items-baseline justify-start gap-x-3 px-0! py-0! text-left font-normal"
+                                onClick={(event) => handleOpenDetails(entry, event.currentTarget)}
+                              >
+                                <span className="zh text-(length:--type-chinese) leading-tight" lang="zh-Hans">{hanzi}</span>
+                                {pinyin ? <span className="pinyin text-(length:--type-label)"><PinyinText>{pinyin}</PinyinText></span> : null}
+                              </Button>
+                              {isRevealed ? (
+                                <p className="m-0 -mt-1.5 pb-2 text-(length:--type-label)">
+                                  {meaning ?? <span className="text-muted-foreground"><T>Meaning not supplied</T></span>}
+                                </p>
+                              ) : (
+                                <Button
+                                  type="button"
+                                  variant="link"
+                                  className="h-auto min-h-11 w-fit p-0!"
+                                  onClick={() => setRevealedIds((prev) => ({ ...prev, [id]: true }))}
+                                >
+                                  <T>Reveal meaning</T>
+                                </Button>
+                              )}
+                            </div>
+                            <div className="flex items-center">
+                              <SoundButton id={`world-word:${id}`} hanzi={hanzi} />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
                                 data-flagged={flagged}
                                 aria-pressed={flagged}
-                                aria-label={
-                                  flagged
-                                    ? t("Unflag {word}", { word: hanzi })
-                                    : t("Flag {word}", { word: hanzi })
-                                }
+                                aria-label={flagged ? t("Unflag {word}", { word: hanzi }) : t("Flag {word}", { word: hanzi })}
                                 disabled={savingFlagId === id || study.isLoading || Boolean(study.error)}
                                 onClick={() => void handleToggleFlag(id)}
                               >
-                                <BookmarkIcon
-                                  size={16}
-                                  fill={flagged ? "currentColor" : "none"}
-                                  aria-hidden="true"
-                                />
-                                <span>{flagged ? t("Flagged") : t("Flag")}</span>
-                              </Button>
-
-                              <Button
-                                type="button"
-                                size="sm"
-                                variant="secondary"
-                                aria-label={t("Details for {word}", { word: hanzi })}
-                                onClick={(event) => handleOpenDetails(entry, event.currentTarget)}
-                              >
-                                <T>Details</T>
+                                <BookmarkIcon size={20} fill={flagged ? "currentColor" : "none"} aria-hidden="true" />
                               </Button>
                             </div>
-                          </article>
+                          </li>
                         );
                       })}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </section>
@@ -636,6 +494,8 @@ export function ExpressWorldWords() {
           })}
         </div>
       )}
+
+      <PronunciationNotice />
 
       <StudySheet
         open={Boolean(selectedEntry)}
@@ -777,6 +637,6 @@ export function ExpressWorldWords() {
           ) : null}
         </SheetContent>
       </StudySheet>
-    </div>
+    </>
   );
 }

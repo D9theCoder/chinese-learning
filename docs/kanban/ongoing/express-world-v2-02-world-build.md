@@ -268,8 +268,11 @@ Done since: ~~Boss shield art (#71)~~. ~~Boss fight and shadow duel screens (§6
 
 Done since: ~~Boss shadow art (`art/boss-shadow/`): the boss's silhouette as a dark lantern with a cinnabar edge, red smoulder and lit eyes; replaces the desaturated stand-in in the duel stage and the trail tile~~.
 
-Next: 10. Word list and
-Grammar (§7). 11. Story (§8), in parallel once the schema exists.
+Departures from the comp on the boss fight (#72, kept; for the final report): the result's second button is "Back to region" and the answer key follows it directly (the comp has "See the answer key"); the playback list shows the latest three answers and is hidden once the ending shows (the answer key replaces it); the health bar sits above the result heading and drains in cinnabar; Ge-chan's line comes from the region's `story` (a generic line until the story merges); no boss name or taunt until the story merges. Verification note: light and dark differ by 188 pixels (max delta 30) outside the question card on the fight screen, none on the card.
+
+Done since: ~~Word list and Grammar (§7): copybook paper pages that follow the app theme. One back link to the planet, the title, a sticky find bar (`components/express/PaperFind.tsx`: one search field with every filter behind one button; the Word list's popover also holds the Hide meanings switch and a Go to region select), then content on the paper ground: region and category headings, hairline-divided rows (the whole word opens the sheet, sound and flag as icons), grammar points as plain sections with the inline try-it. The notice about device voices moved below the list. No tags, panels, region chips or pills. The grammar response now carries `planetTitle` for the back link. Departures from the old page: the jump chips (R1 to R15) became the Go to select; the region and chapter links are plain links~~.
+
+Next: 11. Story (§8), in parallel once the schema exists.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.

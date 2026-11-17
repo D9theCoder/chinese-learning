@@ -520,6 +520,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
     return {
       bookId: book.id,
       planetId: activePlanet.id,
+      planetTitle: activePlanet.title,
       groups: grammarCategories.map((category) => ({
         id: category,
         title: categoryLabels[category],
