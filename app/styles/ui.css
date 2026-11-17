@@ -311,13 +311,12 @@
   box-shadow: none;
   background-color: var(--card-surface);
   background-image:
-    linear-gradient(to bottom, var(--card-accent) 0 3px, transparent 3px),
     radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
     repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
     repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: 0 0, right bottom, right bottom, right bottom, right bottom;
-  background-size: 100% 3px, 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-position: right bottom, right bottom, right bottom, right bottom;
+  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
   background-repeat: no-repeat;
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
@@ -411,13 +410,12 @@
   box-shadow: none;
   background-color: var(--card-surface);
   background-image:
-    linear-gradient(to bottom, var(--card-accent) 0 3px, transparent 3px),
     radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
     repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
     repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: 0 0, right bottom, right bottom, right bottom, right bottom;
-  background-size: 100% 3px, 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-position: right bottom, right bottom, right bottom, right bottom;
+  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
   background-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
