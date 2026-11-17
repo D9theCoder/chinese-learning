@@ -24,7 +24,9 @@ test("Express navigation, chapter controls, and source details work on a phone",
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
-  await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
+  // config.yaml serves the world at /express: the first published planet's map, with no back link to itself.
+  await expect(page.locator(".express-world[data-planet='hsk-1'] h1")).toBeVisible();
+  await expect(page.locator(".express-world").getByRole("link", { name: "Express Learn", exact: true })).toHaveCount(0);
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);
   await page.getByRole("link", { name: /^Word list/ }).click();
   await expect(page.locator(".world-word-region")).toHaveCount(15);
@@ -111,6 +113,16 @@ test("Express handles unavailable source, retries, and cancels explicit device s
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
 });
 
+test("the world version redirects the classic lesson list and runner but keeps Practise links", async ({ page }) => {
+  await page.goto("/express/lessons");
+  await expect(page).toHaveURL(/\/express$/);
+  await expect(page.locator(".express-world").first()).toBeVisible();
+  await page.goto("/express/lessons/4");
+  await expect(page).toHaveURL(/\/express\/hsk-1\/r04$/);
+  await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex02");
+  await expect(page).toHaveURL(/\/express\/lessons\/4\?item=dc2-ec1-l04-ex02$/);
+});
+
 test("Express layouts fit phones, tablets and desktop with large text", async ({ browser, baseURL }) => {
   test.setTimeout(120000);
   await mkdir(".impeccable/review/express", { recursive: true });
@@ -118,7 +130,7 @@ test("Express layouts fit phones, tablets and desktop with large text", async ({
   for (const [width, height] of [[1280, 900], [390, 844], [320, 568], [760, 900], [768, 900], [820, 900]]) {
     await page.setViewportSize({ width, height });
     for (const [name, path, ready] of [
-      ["hub", "/express", ".express-hub-menu"],
+      ["world", "/express", ".express-world"],
       ["words", "/express/words/dc2-ec1/4", ".express-word-row"],
       ["grammar", "/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1", ".express-grammar-detail"],
     ]) {

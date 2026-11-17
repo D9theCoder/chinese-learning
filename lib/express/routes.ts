@@ -121,3 +121,33 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
   }
   return params ? `${base}${path}?${params}` : `${base}${path}`;
 }
+
+/** What `/express/<path>` does for the configured Express version
+ * (`config.yaml` `express.version`).
+ *
+ * - `world`: `/express` shows the first published planet's map; the classic
+ *   lesson list and lesson runner redirect to the matching region, except a
+ *   runner link that names an `item` (the lesson reader's "Practise" link),
+ *   which still opens that exercise in the classic runner.
+ * - `legacy`: every path keeps its classic screen.
+ *
+ * World planet, region and player paths, the word list, grammar and flagged
+ * material render the same in both versions and resolve to `"page"`. */
+export type ExpressEntry =
+  | { kind: "page" }
+  | { kind: "map"; planetId: string }
+  | { kind: "redirect"; href: string };
+
+export function resolveExpressEntry(
+  version: "world" | "legacy",
+  path: string[],
+  hasItem: boolean,
+  firstPublishedPlanetId: string | null,
+): ExpressEntry {
+  if (version === "legacy" || !firstPublishedPlanetId) return { kind: "page" };
+  if (!path.length) return { kind: "map", planetId: firstPublishedPlanetId };
+  if (path[0] !== "lessons" || !isExpressPagePath(path)) return { kind: "page" };
+  if (path.length === 1) return { kind: "redirect", href: "/express" };
+  if (hasItem) return { kind: "page" };
+  return { kind: "redirect", href: `/express/${firstPublishedPlanetId}/${regionKey(Number(path[1]))}` };
+}

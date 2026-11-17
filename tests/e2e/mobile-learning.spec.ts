@@ -745,7 +745,8 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex05");
   await expect(page.getByText("Question 1 of 10", { exact: true })).toBeVisible();
 
-  await page.goto("/express/lessons/15");
+  // The world version redirects a bare /express/lessons/15; a Practise item keeps the classic runner.
+  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex03");
   await expectRevealed(page);
   await page.locator("summary", { hasText: /^Section:/ }).click();
   const optionalToggle = page.getByRole("button", { name: "Include optional", exact: true });

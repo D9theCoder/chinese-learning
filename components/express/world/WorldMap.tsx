@@ -40,7 +40,9 @@ function sessionNodeLabel(
   }
 }
 
-export function WorldMap({ planetId }: { planetId: string }) {
+/** `isHome`: rendered at `/express` itself, so the "Express Learn" back link
+ * would point at this same page and is left out. */
+export function WorldMap({ planetId, isHome = false }: { planetId: string; isHome?: boolean }) {
   const t = useT();
   const router = useRouter();
   const planetsResource = useResource<PlanetsMapResponse>(expressUrl({ kind: "planets" }));
@@ -80,12 +82,14 @@ export function WorldMap({ planetId }: { planetId: string }) {
     return (
       <div className="express-world" data-planet={planetId}>
         <div className="grid gap-4">
-          <Button asChild variant="secondary" className="w-fit">
-            <Link href="/express">
-              <ArrowLeftIcon size={18} aria-hidden="true" />
-              <T>Express Learn</T>
-            </Link>
-          </Button>
+          {isHome ? null : (
+            <Button asChild variant="secondary" className="w-fit">
+              <Link href="/express">
+                <ArrowLeftIcon size={18} aria-hidden="true" />
+                <T>Express Learn</T>
+              </Link>
+            </Button>
+          )}
           <StudyAlert variant="error">
             <p><T>{planetsResource.error}</T></p>
             <Button variant="secondary" onClick={planetsResource.retry}>
@@ -180,12 +184,14 @@ export function WorldMap({ planetId }: { planetId: string }) {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="grid gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="secondary" size="sm">
-              <Link href="/express">
-                <ArrowLeftIcon size={16} aria-hidden="true" />
-                <T>Express Learn</T>
-              </Link>
-            </Button>
+            {isHome ? null : (
+              <Button asChild variant="secondary" size="sm">
+                <Link href="/express">
+                  <ArrowLeftIcon size={16} aria-hidden="true" />
+                  <T>Express Learn</T>
+                </Link>
+              </Button>
+            )}
             <span className="world-tag" data-tone="accent">
               <T params={{ level: activePlanet.hskLevel }}>{"HSK {level}"}</T>
             </span>

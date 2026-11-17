@@ -23,6 +23,10 @@
   background: var(--slide-bg);
   pointer-events: none;
 }
+/* Until a selected child is measured, and whenever none is selected (Settings
+   has no bottom-nav tab), the indicator has no position: hide it rather than
+   leave it at the group's origin (the bottom nav pins its width to 46px). */
+[data-slide-group]:not([data-slide-ready]) > .slide-indicator { visibility: hidden; }
 [data-slide-ready] > .slide-indicator {
   transition:
     transform var(--motion-glide) var(--motion-ease-glide),

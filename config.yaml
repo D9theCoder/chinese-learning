@@ -1,0 +1,15 @@
+# Major product decisions for EZ Chinese.
+#
+# The server reads this file once at start-up and the build validates it
+# (schemas/app-config.schema.json), so restart the server after a change, and
+# rebuild in production (npm run build && npm run start).
+
+express:
+  # Which Express Learn the app serves at /express.
+  #   world:  the gamified space world (planets, regions, levels, bosses).
+  #           Old /express/lessons links redirect to the matching region;
+  #           a lesson reader "Practise" link (/express/lessons/N?item=...)
+  #           still opens that exercise in the classic runner.
+  #   legacy: the classic hub and the lesson-by-lesson runner. The world
+  #           stays reachable at /express/hsk-1.
+  version: world
