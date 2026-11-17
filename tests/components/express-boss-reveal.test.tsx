@@ -116,6 +116,20 @@ describe("RevealView", () => {
     expect(document.querySelector("[data-react]")).toBeNull();
   });
 
+  it("with Celebrations off shows the static result at once, with no Skip and no effect", () => {
+    stubMotion(false);
+    document.documentElement.dataset.celebrations = "off";
+    try {
+      mount(graded([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0]));
+      expect(screen.getByRole("heading", { name: "Boss defeated" })).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
+      expect(document.querySelectorAll("[data-answer-item]")).toHaveLength(12);
+      expect(document.querySelector("[data-react]")).toBeNull();
+    } finally {
+      delete document.documentElement.dataset.celebrations;
+    }
+  });
+
   it("frames a duel as practice: no defeat ending, the shadow, and a levelClear cue when it goes well", () => {
     stubMotion(true);
     const sound = vi.spyOn(soundModule, "playWorldSound");
