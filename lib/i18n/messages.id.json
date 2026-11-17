@@ -1352,5 +1352,11 @@
   "not tried": "belum dicoba",
   "ready": "siap",
   "{done} of {total} levels done. Boss beaten.": "{done} dari {total} level selesai. Bos dikalahkan.",
-  "{done} of {total} levels done. Boss not beaten.": "{done} dari {total} level selesai. Bos belum dikalahkan."
+  "{done} of {total} levels done. Boss not beaten.": "{done} dari {total} level selesai. Bos belum dikalahkan.",
+  "A perfect run. Three stars!": "Sempurna. Tiga bintang!",
+  "Finished. Replay for more stars.": "Selesai. Ulangi untuk bintang lebih banyak.",
+  "Just one miss. Two stars.": "Hanya satu salah. Dua bintang.",
+  "done, 1 star": "selesai, 1 bintang",
+  "done, {count} stars": "selesai, {count} bintang",
+  "{count} of 3 stars. ": "{count} dari 3 bintang. "
 }

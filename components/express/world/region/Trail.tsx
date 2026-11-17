@@ -5,6 +5,7 @@ import { BossArt } from "@/components/express/world/art/BossArt";
 import { BossShadow } from "@/components/express/world/art/BossShadow";
 import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
 import { WorldLink } from "@/components/express/world/ui/controls";
+import { Stars } from "@/components/express/world/ui/Stars";
 import { trailPath, type LabelSide, type Trail as TrailModel, type TrailLayout, type TrailStop } from "@/lib/express/world/trail";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
@@ -154,6 +155,7 @@ function Label({ stop, side, className }: { stop: TrailStop; side: LabelSide; cl
         {stop.title}
       </span>
       {stop.note ? <span className="block text-(length:--type-micro) text-on-night-muted">{stop.note}</span> : null}
+      {stop.stars > 0 ? <Stars earned={stop.stars} size={14} className={cn("mt-0.5", side === "left" && "justify-end")} /> : null}
     </span>
   );
 }

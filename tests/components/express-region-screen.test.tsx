@@ -89,7 +89,7 @@ describe("RegionScreen", () => {
     render(<RegionScreen planetId="hsk-1" order={1} />);
 
     expect(await screen.findByText("1 of 5 levels done. Boss not beaten.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Level 1, Say hello, done" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Level 1, Say hello, done, 1 star" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Level 2, Polite greetings, next" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Shadow duel 1, best 83%" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Boss, ready" })).toBeTruthy();

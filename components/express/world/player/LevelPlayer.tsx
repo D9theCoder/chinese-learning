@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { CloseIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/layout/Icon";
 import { Progress } from "@/components/ui/progress";
-import { Seal } from "@/components/ui/seal";
+import { WorldBackButton, WorldButton, WorldLink } from "@/components/express/world/ui/controls";
+import { Stars } from "@/components/express/world/ui/Stars";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
 import { worldHref } from "@/lib/express/routes";
 import type { ItemResponse, ItemResult } from "@/lib/express/world/scoring";
@@ -24,11 +23,11 @@ import {
   saveLevelDraft,
 } from "@/lib/express/world/session-storage";
 import { playWorldSound } from "@/lib/express/world/sound";
-import { levelStars } from "@/lib/express/world/stars";
+import { levelStars, moodForStars } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
-import { ArtFrame, GeChanCompanion } from "../art";
+import { GeChanSprite } from "../art/ge-chan/GeChanSprite";
 import { WorldStepContent } from "./WorldStepContent";
 import { cn } from "cn";
 
@@ -158,14 +157,15 @@ export function LevelPlayer({
     setSession((prev) => restartLevelSession(prev));
   }
 
+  const earned = session.completed ? levelStars(session.practiceResults) : null;
+  const earnedLine =
+    earned === 3 ? t("A perfect run. Three stars!") : earned === 2 ? t("Just one miss. Two stars.") : t("Finished. Replay for more stars.");
+  const mood = !currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried";
+
   return (
     <div className={cn("world-player", className)} data-world-screen="level" data-completed={session.completed}>
       <header className="world-player-header">
-        <Button asChild variant="ghost" size="icon">
-          <Link href={regionHref} aria-label={t("Close level and return to region")}>
-            <CloseIcon aria-hidden="true" />
-          </Link>
-        </Button>
+        <WorldBackButton href={regionHref} leave label={t("Close level and return to region")} />
         <div className="world-player-progress">
           <div className="world-player-progress-meta">
             <span className="truncate font-semibold text-foreground">{session.title}</span>
@@ -183,79 +183,69 @@ export function LevelPlayer({
         </div>
       </header>
 
-      {session.completed ? (
-        <section className="world-player-stage justify-items-center text-center" aria-live="polite">
-          <ArtFrame size="lg">
-            <GeChanCompanion mood="cheer" />
-          </ArtFrame>
-          <div className="flex items-center gap-2.5">
-            <Seal />
-            <h1 className="m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
-          </div>
+      {session.completed && earned ? (
+        <section className="world-player-stage justify-items-center text-center" aria-live="polite" data-stars={earned}>
+          <GeChanSprite ground="night" mood={moodForStars(earned)} className="aspect-[2/3] h-[clamp(150px,30dvh,260px)] w-auto" />
+          <h1 className="m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
+          <Stars earned={earned} size={32} className="gap-1.5" />
           <p className="m-0 text-(length:--type-body) text-muted-foreground">
-            {t("{title} · {count} steps finished", {
-              title: session.title,
-              count: session.steps.length,
-            })}
+            <span className="sr-only">{t("{count} of 3 stars. ", { count: earned })}</span>
+            {earnedLine}
           </p>
         </section>
       ) : (
         <section className="world-player-stage">
-          {step?.kind === "practice" ? (
-            <div className="flex justify-end">
-              <ArtFrame size="sm">
-                <GeChanCompanion mood={!currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried"} />
-              </ArtFrame>
-            </div>
-          ) : null}
           {step ? (
-            <WorldStepContent
-              step={step}
-              poolById={session.poolById}
-              words={words}
-              castById={castById}
-              lessonHref={lessonHref}
-              practiceResponse={currentResponse}
-              practiceResult={currentResult}
-              onPracticeChange={handlePracticeChange}
-              onPracticeCheck={handlePracticeCheck}
-              onContinue={handleNextOrFinish}
-              onSound={(effect) => playWorldSound(effect, soundEnabled)}
-            />
+            <div className={cn(step.kind === "practice" && "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-1")}>
+              {step.kind === "practice" ? (
+                <GeChanSprite ground="night" mood={mood} className="aspect-[2/3] h-24 w-auto md:h-36" />
+              ) : null}
+              <WorldStepContent
+                step={step}
+                poolById={session.poolById}
+                words={words}
+                castById={castById}
+                lessonHref={lessonHref}
+                practiceResponse={currentResponse}
+                practiceResult={currentResult}
+                onPracticeChange={handlePracticeChange}
+                onPracticeCheck={handlePracticeCheck}
+                onContinue={handleNextOrFinish}
+                onSound={(effect) => playWorldSound(effect, soundEnabled)}
+              />
+            </div>
           ) : null}
         </section>
       )}
 
       {session.completed ? (
         <footer className="world-player-footer">
-          <Button variant="secondary" onClick={handleReplay}>
+          <WorldButton tone="night" size="large" onClick={handleReplay}>
             {t("Replay")}
-          </Button>
-          <Button asChild className="world-player-primary-action">
-            <Link href={regionHref}>{t("Back to region")}</Link>
-          </Button>
+          </WorldButton>
+          <WorldLink href={regionHref} tone="paper" size="large" className="world-player-primary-action">
+            {t("Back to region")}
+          </WorldLink>
         </footer>
       ) : !currentResult ? (
         <footer className="world-player-footer">
-          <Button
-            variant="secondary"
-            disabled={session.stepIndex === 0}
-            onClick={handlePrevious}
-          >
-            {t("Previous")}
-          </Button>
+          <WorldButton tone="night" size="icon" aria-label={t("Previous")} disabled={session.stepIndex === 0} onClick={handlePrevious}>
+            <Icon name="previous" />
+          </WorldButton>
           {step?.kind !== "practice" ? (
-            <Button className="world-player-primary-action" onClick={handleNextOrFinish}>
+            <WorldButton tone="paper" size="large" className="world-player-primary-action" onClick={handleNextOrFinish}>
               {isLast ? t("Finish level") : t("Next")}
-            </Button>
+            </WorldButton>
           ) : requiresCheckButton ? (
-            <Button
+            <WorldButton
+              tone="paper"
+              size="large"
               className="world-player-primary-action"
               disabled={!canManualCheck(practiceItem, currentResponse)}
               onClick={handleManualCheck}
             >
               {t("Check")}
-            </Button>
+            </WorldButton>
           ) : null}
         </footer>
       ) : null}

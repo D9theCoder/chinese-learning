@@ -10,7 +10,7 @@ import type { ItemResponse, ItemResult } from "@/lib/express/world/scoring";
 import type { WorldSoundEffect } from "@/lib/express/world/sound";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { ArtFrame, GeChanCompanion } from "../art";
+import { GeChanSprite } from "../art/ge-chan/GeChanSprite";
 import { WorldItemRenderer } from "./items/WorldItemRenderer";
 import { WordSpeakButton } from "./items/WordSpeakButton";
 
@@ -49,9 +49,6 @@ export function WorldStepContent({
       const href = word?.sourceHref ?? lessonHref;
       return (
         <div className="grid justify-items-center gap-3 text-center" data-step-kind="word">
-          <span className="text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-            {t("New word")}
-          </span>
           <div className="flex items-center justify-center gap-2.5">
             <span lang="zh-Hans" className="font-hanzi text-(length:--type-review) leading-none">
               {hanzi}
@@ -72,7 +69,7 @@ export function WorldStepContent({
             <Link
               href={href}
               prefetch={false}
-              className="inline-flex items-center gap-1 text-(length:--type-label) text-primary underline underline-offset-4"
+              className="inline-flex min-h-11 items-center gap-1 text-(length:--type-label) text-primary underline underline-offset-4"
             >
               <span>{t("See in lesson")}</span>
               <ExternalLinkIcon size={14} aria-hidden="true" />
@@ -84,84 +81,60 @@ export function WorldStepContent({
 
     case "dialogue":
       return (
-        <div className="grid gap-2" data-step-kind="dialogue">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-              {t("Dialogue")}
-            </span>
-            <span className="text-(length:--type-micro) text-muted-foreground">
-              {t("App-written")}
-            </span>
-          </div>
-          <div className="grid gap-2">
-            {step.lines.map((line, index) => {
-              const speaker = castById.get(line.castId);
-              const audioId = `dialogue:${step.id}:${index}`;
-              const playing = speech?.state.active === audioId;
-              const available = Boolean(speech?.state.available);
-              return (
-                <div
-                  key={`${step.id}-${index}`}
-                  className="grid gap-0.5 rounded-(--radius) border border-dialogue-border bg-surface px-3 py-2"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-(length:--type-micro) font-semibold text-primary">
-                      {speaker?.name ?? line.castId}
-                    </span>
-                    {available ? (
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-pressed={playing}
-                        aria-label={playing ? t("Stop the word") : t("Play line {number}", { number: index + 1 })}
-                        onClick={() => {
-                          if (!speech) return;
-                          if (playing) speech.stop();
-                          else speech.speak(audioId, line.hanzi);
-                        }}
-                      >
-                        <SpeakerIcon size={15} aria-hidden="true" />
-                      </Button>
-                    ) : null}
-                  </div>
-                  <p lang="zh-Hans" className="m-0 font-hanzi text-(length:--type-chinese-compact) leading-snug">
-                    {line.hanzi}
-                  </p>
-                  <p className="pinyin m-0 text-(length:--type-label) text-pinyin">
-                    <PinyinText>{line.pinyin}</PinyinText>
-                  </p>
-                  <p className="meaning m-0 text-(length:--type-label) text-muted-foreground">
-                    {line.english}
-                  </p>
+        <div className="grid gap-5" data-step-kind="dialogue">
+          {step.lines.map((line, index) => {
+            const speaker = castById.get(line.castId);
+            const audioId = `dialogue:${step.id}:${index}`;
+            const playing = speech?.state.active === audioId;
+            const available = Boolean(speech?.state.available);
+            return (
+              <div key={`${step.id}-${index}`} className="grid gap-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-(length:--type-label) font-semibold text-gold">
+                    {speaker?.name ?? line.castId}
+                  </span>
+                  {available ? (
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-pressed={playing}
+                      aria-label={playing ? t("Stop the word") : t("Play line {number}", { number: index + 1 })}
+                      onClick={() => {
+                        if (!speech) return;
+                        if (playing) speech.stop();
+                        else speech.speak(audioId, line.hanzi);
+                      }}
+                    >
+                      <SpeakerIcon size={15} aria-hidden="true" />
+                    </Button>
+                  ) : null}
                 </div>
-              );
-            })}
-          </div>
+                <p lang="zh-Hans" className="m-0 font-hanzi text-(length:--type-chinese-compact) leading-snug">
+                  {line.hanzi}
+                </p>
+                <p className="pinyin m-0 text-(length:--type-label) text-pinyin">
+                  <PinyinText>{line.pinyin}</PinyinText>
+                </p>
+                <p className="meaning m-0 text-(length:--type-label) text-muted-foreground">{line.english}</p>
+              </div>
+            );
+          })}
         </div>
       );
 
-    case "note": {
+    case "note":
+    case "funFact": {
       const cast = step.castId ? castById.get(step.castId) : undefined;
+      const geChan = !step.castId || step.castId === "ge-chan";
+      const heading = step.kind === "funFact" ? t("Did you know?") : step.title;
       return (
-        <div className="grid gap-2.5" data-step-kind="note">
-          <div className="flex items-center gap-2.5">
-            {!step.castId || step.castId === "ge-chan" ? (
-              <ArtFrame size="sm">
-                <GeChanCompanion mood="neutral" />
-              </ArtFrame>
-            ) : null}
-            <div className="min-w-0">
-              <span className="block text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-                {cast?.name ?? t("Study note")}
-              </span>
-              <h2 className="m-0 text-(length:--type-section) font-semibold leading-snug">
-                {step.title}
-              </h2>
-            </div>
+        <div className="flex items-end gap-1" data-step-kind={step.kind}>
+          {geChan ? <GeChanSprite ground="night" mood="neutral" className="-mb-1 aspect-[2/3] h-28 w-auto shrink-0" /> : null}
+          <div className="relative grid min-w-0 flex-1 gap-1.5 rounded-2xl bg-on-night px-4 py-3.5 text-night before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
+            {cast && !geChan ? <p className="m-0 text-(length:--type-label) font-semibold">{cast.name}</p> : null}
+            <h2 className="m-0 text-(length:--type-section) font-semibold leading-snug">{heading}</h2>
+            <p className="m-0 text-(length:--type-body) leading-relaxed">{step.text}</p>
           </div>
-          <p className="m-0 rounded-(--radius) border border-border bg-surface px-3.5 py-3 text-(length:--type-body) leading-relaxed">
-            {step.text}
-          </p>
         </div>
       );
     }
@@ -169,60 +142,20 @@ export function WorldStepContent({
     case "grammar":
       return (
         <div className="grid gap-2.5" data-step-kind="grammar">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-              {t("Grammar point")}
-            </span>
-            <span className="text-(length:--type-micro) text-muted-foreground">
-              {t("App-written")}
-            </span>
-          </div>
-          <div className="grid gap-2 rounded-(--radius) border border-border bg-surface px-3.5 py-3">
-            <h2 className="m-0 text-(length:--type-section) font-semibold leading-snug">
-              {step.title}
-            </h2>
-            <p className="m-0 text-(length:--type-body) leading-relaxed">
-              {step.text}
-            </p>
-            {lessonHref ? (
-              <Link
-                href={lessonHref}
-                prefetch={false}
-                className="inline-flex items-center gap-1 text-(length:--type-label) text-primary underline underline-offset-4"
-              >
-                <span>{t("See in lesson")}</span>
-                <ExternalLinkIcon size={14} aria-hidden="true" />
-              </Link>
-            ) : null}
-          </div>
+          <h2 className="m-0 text-(length:--type-section) font-semibold leading-snug">{step.title}</h2>
+          <p className="m-0 text-(length:--type-body) leading-relaxed">{step.text}</p>
+          {lessonHref ? (
+            <Link
+              href={lessonHref}
+              prefetch={false}
+              className="inline-flex min-h-11 w-fit items-center gap-1 text-(length:--type-label) text-primary underline underline-offset-4"
+            >
+              <span>{t("See in lesson")}</span>
+              <ExternalLinkIcon size={14} aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
       );
-
-    case "funFact": {
-      const cast = step.castId ? castById.get(step.castId) : undefined;
-      return (
-        <div className="grid gap-2.5" data-step-kind="funFact">
-          <div className="flex items-center gap-2.5">
-            {!step.castId || step.castId === "ge-chan" ? (
-              <ArtFrame size="sm">
-                <GeChanCompanion mood="neutral" />
-              </ArtFrame>
-            ) : null}
-            <div className="min-w-0">
-              <span className="block text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-                {cast?.name ?? t("Study tip")}
-              </span>
-              <h2 className="m-0 text-(length:--type-section) font-semibold leading-snug">
-                {t("Did you know?")}
-              </h2>
-            </div>
-          </div>
-          <p className="m-0 rounded-(--radius) border border-border bg-surface px-3.5 py-3 text-(length:--type-body) leading-relaxed">
-            {step.text}
-          </p>
-        </div>
-      );
-    }
 
     case "practice": {
       const item = poolById.get(step.itemId);

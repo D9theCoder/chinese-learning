@@ -1,87 +1,77 @@
-/* Express world player: space-fiction expedition cockpit.
-   Fixed high-contrast palette in both light and dark themes (§6a item 9). */
-
-.main-content:has(> .world-player) {
-  padding: 0;
-  padding-bottom: var(--chrome-nav, 5rem);
-  background: #0b1120;
-}
-
-@media (min-width: 760px) {
-  .main-content:has(> .world-player) {
-    padding: 20px 36px 24px;
-    background: transparent;
-  }
-}
+/* Express world player (levels, shadow duels and bosses): the game's night
+   ground, edge to edge, with the world's copybook palette in both app themes
+   (DESIGN.md "Express world v2"). The tokens below are re-declared for the
+   shared controls and item renderers that read them; none is a new colour. */
 
 .world-player {
-  --background: #0b1120;
-  --surface: #14203b;
-  --card: #14203b;
-  --foreground: #eef3ff;
-  --muted: #1d2c4f;
-  --muted-foreground: #b8c5e3;
-  --border: #2c406d;
-  --dialogue-border: #2c406d;
-  --vocabulary-hover: #21325b;
-  --control-border: #4a6298;
-  --control-edge: #24365f;
-  --primary: #f5c451;
-  --primary-hover: #ffd36b;
-  --primary-edge: #b4841c;
-  --primary-foreground: #0b1120;
-  --accent: #173c36;
-  --accent-edge: #3fa880;
-  --selected-border: #53c99b;
-  --success-background: #13362c;
-  --success-edge: #3fa880;
-  --success-text: #8ee5be;
-  --danger-background: #3d1922;
-  --danger-edge: #d45c67;
-  --error-text: #ffb0b8;
-  --destructive: #e05a65;
-  --info-background: #182c4f;
-  --info-text: #9ec4ff;
-  --warning-background: #3a2d14;
-  --warning-text: #ffd478;
-  --pinyin-ink: #cab9ff;
-  --tone-1: #ff949c;
-  --tone-2: #80bfff;
-  --tone-3: #ffd166;
-  --tone-4: #cfa8ff;
-  --writing-border: #4a6298;
-  --writing-guide: #2c406d;
-  --writing-ink: #eef3ff;
-  --writing-outline: #3f5587;
-  --writing-highlight: #53c99b;
-  --focus: #ffd166;
-  --night: #0b1120;
-  --night-deep: #070b15;
-  --on-night: #eef3ff;
-  --on-night-muted: #b8c5e3;
-  --gold: #f5c451;
-  --gold-deep: #b4841c;
-  --glow: #ffd36b;
-  --cinnabar: #eb6b63;
+  --background: #141c2e;
+  --surface: #1f2a44;
+  --card: #1f2a44;
+  --foreground: #f4f4f0;
+  --muted: #1f2a44;
+  --muted-foreground: #b8b4ab;
+  --border: #26304a;
+  --dialogue-border: #26304a;
+  --vocabulary-hover: #26304a;
+  --control-border: #4a5470;
+  --control-edge: #0b1120;
+  --primary: #f4f4f0;
+  --primary-hover: #f4f4f0;
+  --primary-edge: #b8b4ab;
+  --primary-foreground: #141c2e;
+  --accent: #1a3d2c;
+  --accent-edge: #0e2419;
+  --selected-border: #5fb58c;
+  --success-background: #16352a;
+  --success-edge: #0b1f18;
+  --success-text: #a3dcb8;
+  --danger-background: #3b1e21;
+  --danger-edge: #1f0e10;
+  --error-text: #f6a9ac;
+  --destructive: #f0868a;
+  --info-background: #1f2a44;
+  --info-text: #b8b4ab;
+  --warning-background: #382f14;
+  --warning-text: #ecd28d;
+  --pinyin-ink: #c1b1dc;
+  --tone-1: #f39aa8;
+  --tone-2: #97bdf0;
+  --tone-3: #dcc45f;
+  --tone-4: #d0a7e6;
+  --writing-border: #4a5470;
+  --writing-guide: #26304a;
+  --writing-ink: #f4f4f0;
+  --writing-outline: #4a5470;
+  --writing-highlight: #5fb58c;
+  --focus: #ffd27a;
+  --night: #1f2a44;
+  --night-deep: #141c2e;
+  --on-night: #f4f4f0;
+  --on-night-muted: #b8b4ab;
+  --gold: #e3b54f;
+  --gold-deep: #b4872a;
+  --glow: #ffd27a;
+  --cinnabar: #e2665e;
+  /* Bigger Hanzi on the question: the shared sizes, raised for this screen. */
+  --type-chinese-large: clamp(3.25rem, 15vw, 4.5rem);
+  --type-review: clamp(4rem, 19vw, 5.5rem);
 
   color: var(--foreground);
-  background: radial-gradient(circle at 50% 0%, #162447 0%, #0b1120 74%);
-  min-height: calc(100dvh - var(--chrome-top, 76px) - var(--chrome-nav, 5rem));
+  background: var(--night-deep);
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px 14px;
+  padding: 12px 16px 16px;
 }
 
 @media (min-width: 760px) {
   .world-player {
-    max-width: 760px;
-    margin: 0 auto;
-    min-height: calc(100dvh - var(--chrome-top, 64px) - 44px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 24px;
+    padding: 20px 32px 24px;
+  }
+  .world-player > * {
+    width: min(100%, 720px);
+    margin-inline: auto;
   }
 }
 

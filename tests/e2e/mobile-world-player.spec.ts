@@ -250,11 +250,13 @@ test.describe("Express world player E2E", () => {
       }
 
       await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
-      await expect(page.locator('.gechan[data-mood="cheer"]')).toBeVisible();
-      await expect(page.locator('[data-slot="seal"]')).toBeVisible();
+      // Every answer was right: three stars, and Ge-chan cheers.
+      await expect(page.locator('[data-stars="3"] [data-sprite="ge-chan"][data-mood="cheer"]')).toBeVisible();
+      await expect(page.getByText("A perfect run. Three stars!")).toBeVisible();
 
       const savedNode = await readWorldNode(page, `hsk-1-r01-l${level.index}`);
       expect(savedNode?.done).toBe(true);
+      expect(savedNode?.stars).toBe(3);
     }
 
     // Verify Sound Effects toggle persists in Settings -> #sound

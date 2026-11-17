@@ -2,7 +2,7 @@ import type { WorldAttempt, WorldNodeRecord } from "@/lib/storage/db.client";
 import { regionNodes } from "./planets";
 import type { Planet, WorldNode } from "./types";
 import { passesBoss } from "./scoring";
-import { bestStars, type Stars } from "./stars";
+import { bestStars, starsOf, type Stars } from "./stars";
 
 /** Where a node lives; enough to key a progress row. */
 export type NodeAddress = { id: string; planetId: string; regionId: string };
@@ -33,7 +33,7 @@ export function bossStatus(record: WorldNodeRecord | undefined): BossStatus {
 }
 
 export type NodeView =
-  | { node: Extract<WorldNode, { kind: "level" }>; done: boolean }
+  | { node: Extract<WorldNode, { kind: "level" }>; done: boolean; stars: 0 | Stars }
   | { node: Extract<WorldNode, { kind: "assessment" }>; bestScore: number | null }
   | { node: Extract<WorldNode, { kind: "boss" }>; status: BossStatus; bestScore: number | null };
 
@@ -50,7 +50,7 @@ export type RegionProgress = {
 export function regionProgress(regionId: string, levelCount: number, records: ReadonlyMap<string, WorldNodeRecord>): RegionProgress {
   const nodes: NodeView[] = regionNodes(regionId, levelCount).map((node): NodeView => {
     const record = records.get(node.id);
-    if (node.kind === "level") return { node, done: record?.done === true };
+    if (node.kind === "level") return { node, done: record?.done === true, stars: starsOf(record) };
     if (node.kind === "assessment") return { node, bestScore: record?.attempts ? record.bestScore ?? 0 : null };
     return { node, status: bossStatus(record), bestScore: record?.attempts ? record.bestScore ?? 0 : null };
   });

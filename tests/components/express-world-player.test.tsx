@@ -226,7 +226,7 @@ describe("LevelPlayer", () => {
           fireEvent.click(screen.getByRole("button", { name: "Check" }));
         }
         expect(screen.getByText(shouldPass ? "Correct" : "Not quite")).toBeTruthy();
-        expect(document.querySelector(`.gechan[data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
+        expect(document.querySelector(`[data-sprite="ge-chan"][data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       } else {
         const label = index === level1.steps.length - 1 ? "Finish level" : "Next";
@@ -238,7 +238,10 @@ describe("LevelPlayer", () => {
       expect(screen.getByRole("heading", { name: "Level complete" })).toBeTruthy();
     });
 
-    expect(document.querySelector('.gechan[data-mood="cheer"]')).toBeTruthy();
+    // One miss: two stars, and Ge-chan is neutral on the result.
+    expect(document.querySelector('[data-stars="2"] [data-sprite="ge-chan"][data-mood="neutral"]')).toBeTruthy();
+    expect(screen.getByText("Just one miss. Two stars.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Back to region" }).getAttribute("href")).toBe("/express/hsk-1/r01");
     expect(soundSpy).toHaveBeenCalledWith("wrong", true);
     expect(soundSpy).toHaveBeenCalledWith("correct", true);
     expect(soundSpy).toHaveBeenCalledWith("levelClear", true);
@@ -247,6 +250,7 @@ describe("LevelPlayer", () => {
     await waitFor(async () => {
       const saved = await db.worldNodes.get("hsk-1-r01-l1");
       expect(saved?.done).toBe(true);
+      expect(saved?.stars).toBe(2);
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Replay" }));
