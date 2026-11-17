@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r02",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l02",
+  "title": "The Flag Bridge",
+  "hook": "Every lantern on this bridge flies a flag. Whose flag is that? Let's find out which country everyone is from!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Good morning",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r02-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v001"
+        },
+        {
+          "id": "hsk-1-r02-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v007"
+        },
+        {
+          "id": "hsk-1-r02-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v003"
+        },
+        {
+          "id": "hsk-1-r02-s04",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "早上好！",
+              "pinyin": "Zǎoshang hǎo!",
+              "english": "Good morning!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "早上好！我是格酱。",
+              "pinyin": "Zǎoshang hǎo! Wǒ shì Géjiàng.",
+              "english": "Good morning! I am Ge-chan."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我是小灯。",
+              "pinyin": "Wǒ shì Xiǎodēng.",
+              "english": "I am Xiao Deng."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r02-s05",
+          "kind": "note",
+          "origin": "authored",
+          "title": "是 never changes",
+          "text": "是 (shì) means \"to be\". 我是格酱 means \"I am Ge-chan\". Unlike English am, is and are, 是 stays the same for 我, 你 and 他. 早上 (zǎoshang) is the early part of the morning, and 早上好 is how you greet someone at that time.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r02-s06",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i01"
+        },
+        {
+          "id": "hsk-1-r02-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i02"
+        },
+        {
+          "id": "hsk-1-r02-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i03"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "He and people",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r02-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v009"
+        },
+        {
+          "id": "hsk-1-r02-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v006"
+        },
+        {
+          "id": "hsk-1-r02-s11",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你们好！我是老师。",
+              "pinyin": "Nǐmen hǎo! Wǒ shì lǎoshī.",
+              "english": "Hello, everyone! I am a teacher."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "老师好！",
+              "pinyin": "Lǎoshī hǎo!",
+              "english": "Hello, teacher!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r02-s12",
+          "kind": "note",
+          "origin": "authored",
+          "title": "他 and 人",
+          "text": "他 (tā) means \"he\" or \"him\": 他是老师 is \"he is a teacher\". 人 (rén) means \"person\" or \"people\". Put 人 after a place and you get a person from there: that is the pattern the next levels use.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r02-s13",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "人 began as a simple picture of a person seen from the side. It takes only two strokes, which makes it one of the easiest characters to write.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r02-s14",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i13"
+        },
+        {
+          "id": "hsk-1-r02-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i14"
+        },
+        {
+          "id": "hsk-1-r02-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i15"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Which country?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r02-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v004"
+        },
+        {
+          "id": "hsk-1-r02-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v005"
+        },
+        {
+          "id": "hsk-1-r02-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v016"
+        },
+        {
+          "id": "hsk-1-r02-s20",
+          "kind": "note",
+          "origin": "authored",
+          "title": "哪 + 国 + 人",
+          "text": "Build the question piece by piece: 哪 (nǎ) is \"which\", 国 (guó) is \"country\" and 人 (rén) is \"person\". So 哪国人 is literally \"which-country person\", and 你是哪国人？ asks where someone is from. Answer with the country plus 人: 我是中国人.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r02-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "阿竹，你是哪国人？",
+              "pinyin": "Āzhú, nǐ shì nǎ guó rén?",
+              "english": "A-zhu, which country are you from?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我是中国人。",
+              "pinyin": "Wǒ shì Zhōngguó rén.",
+              "english": "I am Chinese."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r02-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i26"
+        },
+        {
+          "id": "hsk-1-r02-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i27"
+        },
+        {
+          "id": "hsk-1-r02-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i28"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "And you?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r02-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v008"
+        },
+        {
+          "id": "hsk-1-r02-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v010"
+        },
+        {
+          "id": "hsk-1-r02-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v012"
+        },
+        {
+          "id": "hsk-1-r02-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v011"
+        },
+        {
+          "id": "hsk-1-r02-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l02-g01",
+          "title": "你呢? keeps the question short",
+          "text": "呢 (ne) goes after a noun or pronoun and asks the question that was just asked, now about that person. After 我是中国人, 你呢？ means \"And you?\" and stands for 你是哪国人？. The earlier question carries the meaning, so you can skip the rest."
+        },
+        {
+          "id": "hsk-1-r02-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，你是哪国人？",
+              "pinyin": "Xiǎodēng, nǐ shì nǎ guó rén?",
+              "english": "Xiao Deng, which country are you from?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我是中国人。阿竹，你呢？",
+              "pinyin": "Wǒ shì Zhōngguó rén. Āzhú, nǐ ne?",
+              "english": "I am Chinese. A-zhu, and you?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我是中国人。",
+              "pinyin": "Wǒ shì Zhōngguó rén.",
+              "english": "I am Chinese."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r02-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i42"
+        },
+        {
+          "id": "hsk-1-r02-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i43"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Count the flags",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r02-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v013"
+        },
+        {
+          "id": "hsk-1-r02-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v014"
+        },
+        {
+          "id": "hsk-1-r02-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l02-v015"
+        },
+        {
+          "id": "hsk-1-r02-s36",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "五，四，三，二，一，零！",
+              "pinyin": "Wǔ, sì, sān, èr, yī, líng!",
+              "english": "Five, four, three, two, one, zero!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "零！早上好，你们好！",
+              "pinyin": "Líng! Zǎoshang hǎo, nǐmen hǎo!",
+              "english": "Zero! Good morning, everyone!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r02-s37",
+          "kind": "note",
+          "origin": "authored",
+          "title": "More flags on the bridge",
+          "text": "Some more country names to spot: 德国 (Déguó, Germany), 法国 (Fǎguó, France), 英国 (Yīngguó, Britain) and 泰国 (Tàiguó, Thailand). Add 人 and you have the people: 德国人 (Déguó rén), a German.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r02-s38",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "四 (sì) sounds a lot like the word for \"die\" (sǐ), only the tone differs. Some buildings skip the number 4 for floors and rooms, a bit like skipping 13 in other places.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r02-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i54"
+        },
+        {
+          "id": "hsk-1-r02-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r02-i55"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r02-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l02-v001",
+      "options": [
+        "morning, early morning",
+        "I, me",
+        "be"
+      ],
+      "answer": "morning, early morning"
+    },
+    {
+      "id": "hsk-1-r02-i02",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "早上",
+      "mode": "hanzi",
+      "options": [
+        "你好",
+        "老师",
+        "早上"
+      ],
+      "answer": "早上"
+    },
+    {
+      "id": "hsk-1-r02-i03",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "早上＿！",
+      "english": "Good morning!",
+      "options": [
+        "我",
+        "好",
+        "是"
+      ],
+      "answer": "好"
+    },
+    {
+      "id": "hsk-1-r02-i04",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l02-v007",
+      "options": [
+        "我",
+        "你",
+        "好"
+      ],
+      "answer": "我"
+    },
+    {
+      "id": "hsk-1-r02-i05",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "我",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r02-i06",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "是",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r02-i07",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "我",
+      "answer": "wǒ"
+    },
+    {
+      "id": "hsk-1-r02-i08",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "是",
+      "answer": "shì"
+    },
+    {
+      "id": "hsk-1-r02-i09",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "我"
+    },
+    {
+      "id": "hsk-1-r02-i10",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "是"
+    },
+    {
+      "id": "hsk-1-r02-i11",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "I am Ge-chan.",
+      "tiles": [
+        "是",
+        "我",
+        "格酱"
+      ],
+      "answer": [
+        "我",
+        "是",
+        "格酱"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i12",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "是",
+      "mode": "pinyin",
+      "options": [
+        "wǒ",
+        "shì",
+        "hǎo"
+      ],
+      "answer": "shì"
+    },
+    {
+      "id": "hsk-1-r02-i13",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l02-v009",
+      "options": [
+        "他",
+        "我",
+        "你"
+      ],
+      "answer": "他"
+    },
+    {
+      "id": "hsk-1-r02-i14",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "他＿老师。",
+      "english": "He is a teacher.",
+      "options": [
+        "人",
+        "好",
+        "是"
+      ],
+      "answer": "是"
+    },
+    {
+      "id": "hsk-1-r02-i15",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l02-v006",
+      "options": [
+        "teacher",
+        "people, human being",
+        "he, him"
+      ],
+      "answer": "people, human being"
+    },
+    {
+      "id": "hsk-1-r02-i16",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l02-v009",
+      "options": [
+        "he, him",
+        "I, me",
+        "you (singular)"
+      ],
+      "answer": "he, him"
+    },
+    {
+      "id": "hsk-1-r02-i17",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "他",
+      "mode": "hanzi",
+      "options": [
+        "你",
+        "我",
+        "他"
+      ],
+      "answer": "他"
+    },
+    {
+      "id": "hsk-1-r02-i18",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "人",
+      "mode": "pinyin",
+      "options": [
+        "tā",
+        "rén",
+        "shì"
+      ],
+      "answer": "rén"
+    },
+    {
+      "id": "hsk-1-r02-i19",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "他",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r02-i20",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "人",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r02-i21",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "他",
+      "answer": "tā"
+    },
+    {
+      "id": "hsk-1-r02-i22",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "人",
+      "answer": "rén"
+    },
+    {
+      "id": "hsk-1-r02-i23",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "人"
+    },
+    {
+      "id": "hsk-1-r02-i24",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "他"
+    },
+    {
+      "id": "hsk-1-r02-i25",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "He is a teacher.",
+      "tiles": [
+        "老师",
+        "他",
+        "是"
+      ],
+      "answer": [
+        "他",
+        "是",
+        "老师"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i26",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l02-v004",
+      "options": [
+        "be",
+        "country, state, nation",
+        "which, what"
+      ],
+      "answer": "which, what"
+    },
+    {
+      "id": "hsk-1-r02-i27",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "中国人",
+      "mode": "hanzi",
+      "options": [
+        "老师",
+        "中国人",
+        "中国"
+      ],
+      "answer": "中国人"
+    },
+    {
+      "id": "hsk-1-r02-i28",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "Which country are you from?",
+      "tiles": [
+        "国",
+        "你",
+        "哪",
+        "人",
+        "是"
+      ],
+      "answer": [
+        "你",
+        "是",
+        "哪",
+        "国",
+        "人"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i29",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l02-v005",
+      "options": [
+        "人",
+        "哪",
+        "国"
+      ],
+      "answer": "国"
+    },
+    {
+      "id": "hsk-1-r02-i30",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l02-v005",
+      "options": [
+        "which, what",
+        "country, state, nation",
+        "people, human being"
+      ],
+      "answer": "country, state, nation"
+    },
+    {
+      "id": "hsk-1-r02-i31",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l02-v016",
+      "options": [
+        "China",
+        "Chinese (people)",
+        "teacher"
+      ],
+      "answer": "China"
+    },
+    {
+      "id": "hsk-1-r02-i32",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "你是＿国人？",
+      "english": "Which country are you from?",
+      "options": [
+        "我",
+        "他",
+        "哪"
+      ],
+      "answer": "哪"
+    },
+    {
+      "id": "hsk-1-r02-i33",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "我是中国＿。",
+      "english": "I am Chinese (a person from China).",
+      "options": [
+        "哪",
+        "人",
+        "国"
+      ],
+      "answer": "人"
+    },
+    {
+      "id": "hsk-1-r02-i34",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "哪",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r02-i35",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "国",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r02-i36",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "哪国人",
+      "answer": "nǎ guó rén"
+    },
+    {
+      "id": "hsk-1-r02-i37",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "中国",
+      "answer": "Zhōngguó"
+    },
+    {
+      "id": "hsk-1-r02-i38",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "中国人",
+      "answer": "zhōngguó rén"
+    },
+    {
+      "id": "hsk-1-r02-i39",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "国"
+    },
+    {
+      "id": "hsk-1-r02-i40",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "He is Chinese.",
+      "tiles": [
+        "他",
+        "中国人",
+        "是"
+      ],
+      "answer": [
+        "他",
+        "是",
+        "中国人"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i41",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        3
+      ],
+      "wordIds": [
+        "dc2-ec1-l02-v004",
+        "dc2-ec1-l02-v005",
+        "dc2-ec1-l02-v016",
+        "dc2-ec1-l02-v017"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i42",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "我是中国人。你＿？",
+      "english": "I am Chinese. And you?",
+      "options": [
+        "好",
+        "呢",
+        "是"
+      ],
+      "answer": "呢"
+    },
+    {
+      "id": "hsk-1-r02-i43",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l02-v010",
+      "options": [
+        "the United States (U.S.A.)",
+        "China",
+        "Japan"
+      ],
+      "answer": "the United States (U.S.A.)"
+    },
+    {
+      "id": "hsk-1-r02-i44",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l02-v012",
+      "options": [
+        "韩国",
+        "美国",
+        "日本"
+      ],
+      "answer": "日本"
+    },
+    {
+      "id": "hsk-1-r02-i45",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l02-v011",
+      "options": [
+        "中国",
+        "韩国",
+        "日本"
+      ],
+      "answer": "韩国"
+    },
+    {
+      "id": "hsk-1-r02-i46",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l02-v011",
+      "options": [
+        "South Korea",
+        "Japan",
+        "the United States (U.S.A.)"
+      ],
+      "answer": "South Korea"
+    },
+    {
+      "id": "hsk-1-r02-i47",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "美国",
+      "mode": "hanzi",
+      "options": [
+        "中国",
+        "韩国",
+        "美国"
+      ],
+      "answer": "美国"
+    },
+    {
+      "id": "hsk-1-r02-i48",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "日本",
+      "mode": "pinyin",
+      "options": [
+        "Hánguó",
+        "Rìběn",
+        "Zhōngguó"
+      ],
+      "answer": "Rìběn"
+    },
+    {
+      "id": "hsk-1-r02-i49",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "美国",
+      "answer": "Měiguó"
+    },
+    {
+      "id": "hsk-1-r02-i50",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "日本",
+      "answer": "Rìběn"
+    },
+    {
+      "id": "hsk-1-r02-i51",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "韩国",
+      "answer": "Hánguó"
+    },
+    {
+      "id": "hsk-1-r02-i52",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "And you?",
+      "tiles": [
+        "呢",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "呢"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i53",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        4
+      ],
+      "wordIds": [
+        "dc2-ec1-l02-v010",
+        "dc2-ec1-l02-v012",
+        "dc2-ec1-l02-v011",
+        "dc2-ec1-l02-v016"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i54",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "五，四，三，二，＿，零！",
+      "english": "Five, four, three, two, one, zero!",
+      "options": [
+        "八",
+        "一",
+        "十"
+      ],
+      "answer": "一"
+    },
+    {
+      "id": "hsk-1-r02-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l02-v015",
+      "options": [
+        "ten",
+        "three",
+        "four"
+      ],
+      "answer": "ten"
+    },
+    {
+      "id": "hsk-1-r02-i56",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l02-v013",
+      "options": [
+        "四",
+        "十",
+        "三"
+      ],
+      "answer": "三"
+    },
+    {
+      "id": "hsk-1-r02-i57",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l02-v013",
+      "options": [
+        "ten",
+        "three",
+        "four"
+      ],
+      "answer": "three"
+    },
+    {
+      "id": "hsk-1-r02-i58",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l02-v014",
+      "options": [
+        "four",
+        "three",
+        "ten"
+      ],
+      "answer": "four"
+    },
+    {
+      "id": "hsk-1-r02-i59",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "三",
+      "mode": "hanzi",
+      "options": [
+        "四",
+        "十",
+        "三"
+      ],
+      "answer": "三"
+    },
+    {
+      "id": "hsk-1-r02-i60",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "十",
+      "mode": "pinyin",
+      "options": [
+        "sān",
+        "shí",
+        "sì"
+      ],
+      "answer": "shí"
+    },
+    {
+      "id": "hsk-1-r02-i61",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "三",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r02-i62",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "四",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r02-i63",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "十",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r02-i64",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "三",
+      "answer": "sān"
+    },
+    {
+      "id": "hsk-1-r02-i65",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "十",
+      "answer": "shí"
+    },
+    {
+      "id": "hsk-1-r02-i66",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "三"
+    },
+    {
+      "id": "hsk-1-r02-i67",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "四"
+    },
+    {
+      "id": "hsk-1-r02-i68",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "十"
+    },
+    {
+      "id": "hsk-1-r02-i69",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        5
+      ],
+      "wordIds": [
+        "dc2-ec1-l02-v013",
+        "dc2-ec1-l02-v014",
+        "dc2-ec1-l02-v015",
+        "dc2-ec1-l01-v012"
+      ]
+    },
+    {
+      "id": "hsk-1-r02-i70",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l02-v018",
+      "options": [
+        "Germany",
+        "France",
+        "Thailand"
+      ],
+      "answer": "Germany"
+    },
+    {
+      "id": "hsk-1-r02-i71",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "德国人",
+      "answer": "déguó rén"
+    }
+  ]
+}
