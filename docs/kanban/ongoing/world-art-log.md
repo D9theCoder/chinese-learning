@@ -17,3 +17,23 @@ Note for the orchestrator: Ge-chan's loops stop under `data-celebrations="off"`;
 | `components/express/world/art/RegionNode.tsx` | 48×48 | `open`, `done`, `cleared`, `boss`, `assessment` (only the active state is drawn, so `data-state` cannot swap the picture; remount with a new `state`) | Open: dark pad, light ring, lit core. Done: jade disc with a check. Assessment: apricot diamond with paper lines. Boss: violet horned head with amber eyes (one shared design). Cleared: the boss head gone grey under a cinnabar 完 seal drawn as strokes (hide `.region-node-horns` for a plain cleared node). No loop; the seal stamps once on mount; the host reaction is a small lift and a halo disc. No locked or assessment-done variant in this API. Shapes differ per state, so they stay distinct in greyscale. |
 | `components/icons/WordListIcon.tsx` | 24 grid | `data-icon="word-list"`, `IconName` `wordlist` | Two-character word in joined copybook cells (accent fill) with two tone marks above; the marks nudge up on hover. |
 | `components/icons/GrammarIcon.tsx` | 24 grid | `data-icon="grammar"`, `IconName` `grammar` | Pattern line with an open slot and a cell tile above it (accent fill); the tile drops toward the slot on hover. Abstract at 16px; revisit if the owner finds it unclear. |
+
+## Evidence provenance
+
+The per-asset sheets were rendered from the development server (webpack) on port 3128 during each item.
+`production-rest.png` is a production build (`next build --webpack`, `next start` on 3128) of all assets
+under reduced motion on a dark and a light ground, and matched the development renders. The HSK 1 land
+drift loop was checked against its seam in production (0 ms against 47900 ms of the 48 s loop differ only
+by the 100 ms step). The nodes and icons were cut off by the throwaway lab layout in that sheet; their
+full renders are in `region-node.png` and `icons-wordlist-grammar.png`.
+
+## Notes for the orchestrator
+
+- Art needs an `.express-world` ancestor; a `data-world-host` control drives hover, focus and press reactions.
+- `app/globals.css` gains one `@import` for `world-art.css`; `lib/ui/icon-name.ts`, `components/layout/Icon.tsx`
+  and `tests/components/icons.test.tsx` gain the `wordlist` and `grammar` names. These may conflict with the screens worker.
+- Any `hsk-1…` monster id draws the one monster until the owner decides the monster count.
+- `cleared` keeps the boss horns; hide `.region-node-horns` for a plain cleared node.
+- The planets ignore `data-celebrations="off"`; Ge-chan, monsters and the node seal respect it.
+- `RegionNode` draws only the active state: remount (or change `state`) to swap; there is no locked or assessment-done variant.
+- `hit` on `BossMonster` is a one-shot: replay it with a new `key` or by leaving `hit` and returning.
