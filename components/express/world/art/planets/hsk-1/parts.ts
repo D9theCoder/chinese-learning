@@ -56,6 +56,44 @@ const SPHERE = `<g data-part="sphere" clip-path="url(#P-clip)">
   <ellipse data-part="gloss" cx="116" cy="106" rx="52" ry="36" transform="rotate(-38 116 106)" fill="url(#P-gloss)"/>
 </g>`;
 
+/** Between SPHERE and SHADE: two continents and an island chain, drawn once and reused. */
+const LAND = `<g data-part="land" clip-path="url(#P-clip)">
+  <defs>
+    <linearGradient id="P-terrain" gradientUnits="userSpaceOnUse" x1="80" y1="90" x2="240" y2="250">
+      <stop offset="0" stop-color="#f3e6bd"/>
+      <stop offset="0.5" stop-color="#ecd08a"/>
+      <stop offset="1" stop-color="#e3b54f"/>
+    </linearGradient>
+    <g id="P-landmass">
+      <path d="M78 118C80 100 98 88 116 90C128 82 146 84 156 94C170 96 182 108 178 122C186 132 180 146 168 148C164 160 150 168 138 164C130 174 112 176 104 166C92 168 80 158 84 146C74 140 72 128 78 118Z"/>
+      <path d="M172 190C176 178 192 172 204 178C216 170 234 178 236 192C248 198 250 214 240 222C242 236 228 248 214 244C204 252 186 248 184 234C172 230 166 216 174 208C168 202 168 194 172 190Z"/>
+      <path d="M85 201C87 196 96 197 101 202C105 206 103 211 97 210C91 210 84 206 85 201Z"/>
+      <path d="M102 215C104 211 111 213 114 217C116 221 113 224 108 223C104 222 101 219 102 215Z"/>
+      <path d="M117 226C119 223 125 225 127 228C129 231 126 234 122 233C118 232 116 229 117 226Z"/>
+      <path d="M131 235C133 233 138 234 140 236C141 239 138 241 135 240C132 240 130 237 131 235Z"/>
+    </g>
+  </defs>
+  <use data-part="shallows" href="#P-landmass" fill="none" stroke="#cfe9da" stroke-opacity="0.3" stroke-width="7" stroke-linejoin="round"/>
+  <use data-part="terrain" href="#P-landmass" fill="url(#P-terrain)"/>
+  <g data-part="relief">
+    <g fill="#b4872a" fill-opacity="0.38">
+      <path d="M104 116C112 106 132 104 144 112C152 118 150 130 140 134C128 140 110 138 104 130C100 126 100 120 104 116Z"/>
+      <path d="M196 196C204 188 222 192 226 202C230 212 222 224 210 224C198 226 190 216 192 206C192 202 194 198 196 196Z"/>
+    </g>
+    <g fill="none" stroke="#8a6520" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round">
+      <path d="M110 118Q120 110 132 114"/>
+      <path d="M122 128Q132 122 142 124"/>
+      <path d="M92 142Q102 136 112 140"/>
+      <path d="M150 142Q158 138 166 140"/>
+      <path d="M118 156Q126 152 134 156"/>
+      <path d="M200 202Q208 196 218 200"/>
+      <path d="M204 214Q212 210 220 214"/>
+      <path d="M190 232Q198 228 206 234"/>
+    </g>
+  </g>
+  <use data-part="coast" href="#P-landmass" fill="none" stroke="#173a2c" stroke-width="1.5" stroke-linejoin="round"/>
+</g>`;
+
 /** Above land and clouds: limb darkening, the night side, and the lit rim. */
 const SHADE = `<g data-part="shade" clip-path="url(#P-clip)">
   <circle data-part="limb" cx="160" cy="160" r="112" fill="url(#P-limb)"/>
@@ -63,9 +101,38 @@ const SHADE = `<g data-part="shade" clip-path="url(#P-clip)">
   <circle data-part="rim-light" cx="160" cy="160" r="110.25" fill="none" stroke="url(#P-rimlight)" stroke-width="3.5"/>
 </g>`;
 
+/** Above SHADE: lantern lights on the night-side coasts. Part of the resting picture. */
+const LIGHTS = `<g data-part="lights" clip-path="url(#P-clip)">
+  <defs>
+    <radialGradient id="P-halo">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#ffd27a" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="P-halo-red">
+      <stop offset="0" stop-color="#e2665e" stop-opacity="0.8"/>
+      <stop offset="0.45" stop-color="#c8423b" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#c8423b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g data-part="lantern" style="--i:0"><circle cx="228" cy="186" r="6.5" fill="url(#P-halo)"/><circle cx="228" cy="186" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:1"><circle cx="236" cy="197" r="6.5" fill="url(#P-halo)"/><circle cx="236" cy="197" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:2"><circle cx="241" cy="208" r="7" fill="url(#P-halo-red)"/><circle cx="241" cy="208" r="2" fill="#e2665e"/></g>
+  <g data-part="lantern" style="--i:3"><circle cx="236" cy="220" r="6.5" fill="url(#P-halo)"/><circle cx="236" cy="220" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:4"><circle cx="230" cy="235" r="6.5" fill="url(#P-halo)"/><circle cx="230" cy="235" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:5"><circle cx="218" cy="240" r="7" fill="url(#P-halo-red)"/><circle cx="218" cy="240" r="2" fill="#e2665e"/></g>
+  <g data-part="lantern" style="--i:6"><circle cx="204" cy="243" r="6.5" fill="url(#P-halo)"/><circle cx="204" cy="243" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:7"><circle cx="192" cy="239" r="6.5" fill="url(#P-halo)"/><circle cx="192" cy="239" r="1.8" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:8"><circle cx="178" cy="222" r="5.5" fill="url(#P-halo)"/><circle cx="178" cy="222" r="1.5" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:9"><circle cx="222" cy="224" r="5" fill="url(#P-halo)"/><circle cx="222" cy="224" r="1.4" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:10"><circle cx="208" cy="231" r="6" fill="url(#P-halo-red)"/><circle cx="208" cy="231" r="1.7" fill="#e2665e"/></g>
+  <g data-part="lantern" style="--i:11"><circle cx="212" cy="206" r="5" fill="url(#P-halo)"/><circle cx="212" cy="206" r="1.4" fill="#ffd27a"/></g>
+  <g data-part="lantern" style="--i:12"><circle cx="136" cy="237" r="5" fill="url(#P-halo)"/><circle cx="136" cy="237" r="1.4" fill="#ffd27a"/></g>
+</g>`;
+
 const withPrefix = (markup: string, prefix: string) => markup.replace(/\bP-/g, `${prefix}-`);
 
 /** The planet's inner markup with ids prefixed by `prefix` (letters, digits, hyphens). */
 export function lanternHavenInner(prefix: string) {
-  return withPrefix([DEFS, ATMOSPHERE, SPHERE, SHADE].join("\n"), prefix);
+  return withPrefix([DEFS, ATMOSPHERE, SPHERE, LAND, SHADE, LIGHTS].join("\n"), prefix);
 }
