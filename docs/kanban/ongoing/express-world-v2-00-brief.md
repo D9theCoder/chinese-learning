@@ -211,10 +211,10 @@ behind one control, then content. **Needs an owner yes.**
 - `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) is
   flaky: it fails 2 of 5 runs on the commit before #52 and still needs a fix.
 - The Next.js security upgrade is done: 16.4.4 to 16.4.6 (#57).
-- Art owed (file 02 §9): the armillary frame, the region lantern star, the
-  boss shield and hit effects, the boss shadow treatment, the HSK 2 to 6
+- Art owed (file 02 §9): the boss shield and hit effects, the boss shadow treatment, the HSK 2 to 6
   planets, and the bosses (count still open; the comp uses the v1 monster
-  recoloured to cinnabar).
+  recoloured to cinnabar). Done: the armillary frame (#61) and the region
+  lantern star.
 - The sample planet is approved as "good enough for now" (2026-11-17); that
   also confirms gradients inside illustrations. Its WebP export (file 02 §9
   alternative A) is still to do.

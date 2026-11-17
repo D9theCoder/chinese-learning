@@ -535,7 +535,7 @@ unready boss. Motion (idle float and blink, cloud drift, ring turn, lantern
 flicker, cheer hop, worried flinch) runs only under
 `prefers-reduced-motion: no-preference` and Celebrations on; the resting
 picture never shows animation-only parts (sparkles, glints, halos). Still owed:
-the armillary frame, the region lantern star, the boss shield and hit effects,
+the boss shield and hit effects,
 the boss's shadow treatment, the HSK 2–6 planets and the bosses. Until the
 boss is drawn, the v1 monster may stand in only recoloured to cinnabar.
 
