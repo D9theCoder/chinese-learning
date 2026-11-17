@@ -17,7 +17,7 @@ import { useExpressMaterial } from "./use-express-material";
 
 const CollectionPractice = dynamic(() => import("./CollectionPractice"));
 
-/** One words, grammar or topic material route: heading, tools, alerts and results. */
+/** One words or grammar material route: heading, tools, alerts and results. */
 export function MaterialSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
   const t = useT();
   const material = useExpressMaterial({ path, overview });
@@ -27,8 +27,6 @@ export function MaterialSurface({ path, overview }: { path: string[]; overview: 
     chapter,
     search,
     detail,
-    topic,
-    topicLevel,
     grammarDetail,
     practiceActive,
     router,
@@ -44,22 +42,15 @@ export function MaterialSurface({ path, overview }: { path: string[]; overview: 
   const title =
     branch === "words"
       ? t("Chapter {number}", { number: path[2] })
-      : branch === "topics"
-        ? (topic?.title ?? t("Topic material"))
-        : grammarDetail
-          ? (text(detail?.record.topic_zh) ?? t("Grammar"))
-          : (categoryLabels[category] ?? t("Grammar"));
+      : grammarDetail
+        ? (text(detail?.record.topic_zh) ?? t("Grammar"))
+        : (categoryLabels[category] ?? t("Grammar"));
   const back =
     branch === "words"
       ? { href: "/express/words", label: t("All chapters") }
-      : branch === "topics"
-        ? {
-            href: `/express/topics/${path[1]}`,
-            label: topicLevel ? t("HSK {level} topics", { level: topicLevel }) : t("All topics"),
-          }
-        : grammarDetail
-          ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? t("Grammar") }
-          : { href: "/express/grammar", label: t("All grammar") };
+      : grammarDetail
+        ? { href: `/express/grammar/${category}?${search}`, label: categoryLabels[category] ?? t("Grammar") }
+        : { href: "/express/grammar", label: t("All grammar") };
   const destinationError = useStudyDestination(
     (current || detail) && !practiceActive && !restoringPages
       ? { id: "express", href: currentRoute, label: title, itemId: detail?.locator.itemId }
@@ -99,9 +90,7 @@ export function MaterialSurface({ path, overview }: { path: string[]; overview: 
             <span className={isPrintedPinyin(text(detail.record.topic_en)) ? "pinyin" : "meaning"}>
               <PinyinText>{text(detail.record.topic_en)}</PinyinText>
             </span>
-          ) : (
-            topic?.description
-          )
+          ) : undefined
         }
         back={back}
       />

@@ -89,11 +89,6 @@ def express_strings() -> dict:
     for course in json.loads((base / "courses.json").read_text("utf8")):
         out[f"course/{course['id']}/title"] = course["title"]
         out[f"course/{course['id']}/coverage"] = course["coverage"]
-    for topic in json.loads((base / "topics.json").read_text("utf8")):
-        out[f"topic/{topic['id']}/title"] = topic["title"]
-        out[f"topic/{topic['id']}/description"] = topic["description"]
-        for entry in topic["entries"]:
-            out[f"topic/{topic['id']}/{entry['itemId']}"] = entry["rationale"]
     for point in json.loads((base / "grammar.json").read_text("utf8")):
         out[f"grammar/{point['pointId']}"] = point["rationale"]
     return out

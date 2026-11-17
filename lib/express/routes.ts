@@ -4,7 +4,7 @@
  * Safe to import from client and server code.
  */
 
-export const expressBranches = ["lessons", "words", "grammar", "topics", "flagged"] as const;
+export const expressBranches = ["lessons", "words", "grammar", "flagged"] as const;
 
 /** Whether `/express/<path>` is a screen the page renders. */
 export function isExpressPagePath(path: string[]): boolean {
@@ -23,9 +23,7 @@ export type ExpressResource =
   | { kind: "words" }
   | { kind: "grammar" }
   | { kind: "grammarIndex" }
-  | { kind: "grammarDetail"; category: string; id: string }
-  | { kind: "courseTopics"; course: string }
-  | { kind: "topicEntries"; course: string; topic: string };
+  | { kind: "grammarDetail"; category: string; id: string };
 
 /** Reads API path segments; null when no resource lives there. */
 export function parseExpressResource(path: string[]): ExpressResource | null {
@@ -38,8 +36,6 @@ export function parseExpressResource(path: string[]): ExpressResource | null {
   if (branch === "grammar" && path.length === 1) return { kind: "grammar" };
   if (branch === "grammar-index" && path.length === 1) return { kind: "grammarIndex" };
   if (branch === "grammar" && path.length === 3) return { kind: "grammarDetail", category: first, id: second };
-  if (branch === "topics" && path.length === 2) return { kind: "courseTopics", course: first };
-  if (branch === "topics" && path.length === 3) return { kind: "topicEntries", course: first, topic: second };
   return null;
 }
 
@@ -57,8 +53,6 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
     case "grammar": path = "/grammar"; break;
     case "grammarIndex": path = "/grammar-index"; break;
     case "grammarDetail": path = `/grammar/${segment(resource.category)}/${segment(resource.id)}`; break;
-    case "courseTopics": path = `/topics/${segment(resource.course)}`; break;
-    case "topicEntries": path = `/topics/${segment(resource.course)}/${segment(resource.topic)}`; break;
   }
   return params ? `${base}${path}?${params}` : `${base}${path}`;
 }

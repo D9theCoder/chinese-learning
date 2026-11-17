@@ -21,10 +21,10 @@ describe("check-ui-foundation", () => {
     );
     expect(codes(bad)).toEqual(["rule-border", "rule-border", "rule-border"]);
     const cells = checkSource(
-      "components/express/CourseTopics.tsx",
+      "components/express/Anything.tsx",
       `export function Ex() { return <div className="border border-rule" />; }`,
     );
-    expect(cells).toEqual([]);
+    expect(codes(cells)).toEqual(["rule-border"]);
   });
 
   it("allows valid -m-N negative margin utilities", () => {

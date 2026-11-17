@@ -21,7 +21,6 @@ import {
   type GrammarIndexResponse,
   type LearningEntry,
   type Locator,
-  type Topic,
 } from "./types";
 import type { ExpressSource } from "./catalog.server";
 
@@ -44,16 +43,13 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
 }
 
 /** Curated titles, descriptions and rationales in another language; keys are
- * `course/<id>/title`, `topic/<id>/<field or itemId>` and `grammar/<pointId>`. */
+ * `course/<id>/title` and `grammar/<pointId>`. */
 function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
   if (Object.keys(strings).length === 0) return catalog;
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
     courses: catalog.courses.map((course) => ({ ...course,
       title: pick(`course/${course.id}/title`, course.title), coverage: pick(`course/${course.id}/coverage`, course.coverage) })),
-    topics: catalog.topics.map((topic) => ({ ...topic,
-      title: pick(`topic/${topic.id}/title`, topic.title), description: pick(`topic/${topic.id}/description`, topic.description),
-      entries: topic.entries.map((entry) => ({ ...entry, rationale: pick(`topic/${topic.id}/${entry.itemId}`, entry.rationale) })) })),
     grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
 }
 
@@ -133,10 +129,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       return { id: book.id, title: text(repo.book.title.en) ?? text(repo.book.title.zh) ?? book.id, chapters };
     }));
     return { books, categories: grammarCategories.map((id) => ({ id, title: categoryLabels[id], count: catalog.grammar.filter((item) => item.category === id).length })),
-      courses: [...catalog.courses].sort((a, b) => a.level - b.level).map((course) => {
-        const topics = publishedTopics(course.id);
-        return { ...course, topicCount: topics.length, entryCount: new Set(topics.flatMap((topic) => topic.entries.map((entry) => `${entry.bookId}:${entry.itemId}`))).size };
-      }), coverage: catalog.coverage };
+      courses: [...catalog.courses].sort((a, b) => a.level - b.level), coverage: catalog.coverage };
   }
   async function lessons(bookId?: string): Promise<ExpressLessonsList> {
     const book = requireBook(bookId ?? catalog.books[0]?.id);
@@ -197,17 +190,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       sourceLinks,
     };
   }
-  function publishedTopics(courseId: string) {
-    return catalog.topics.filter((topic) => topic.courseId === courseId && topic.status === "published").sort((a, b) => a.order - b.order);
-  }
-  function courseTopics(courseId: string) {
-    const course = catalog.courses.find((course) => course.id === courseId);
-    if (!course) throw new ExpressRequestError("This course is unavailable.", 404);
-    return { course, topics: course.status === "published" ? publishedTopics(courseId).map(({ entries, ...topic }) => ({ ...topic,
-      count: entries.length, sentenceCount: entries.filter((entry) => locatorFor(entry.bookId, entry.itemId).kind === "sentence").length,
-      wordCount: entries.filter((entry) => locatorFor(entry.bookId, entry.itemId).kind === "word").length })) : [] };
-  }
-  async function paginate(locators: Locator[], options: BrowseOptions, scope: string, topic?: Topic): Promise<BrowsePage> {
+  async function paginate(locators: Locator[], options: BrowseOptions, scope: string): Promise<BrowsePage> {
     let entries = await Promise.all(locators.map(project));
     if (options.query) {
       const q = options.query.toLocaleLowerCase();
@@ -242,10 +225,6 @@ export async function createExpressService(source: ExpressSource, language: Lang
       } catch { throw new ExpressRequestError("This list changed or its position is invalid. Refresh to start again.", 409); }
     }
     const page = entries.slice(offset, offset + options.limit);
-    if (topic) await Promise.all(page.map(async (entry) => {
-      const reference = topic.entries.find((ref) => ref.bookId === entry.locator.bookId && ref.itemId === entry.locator.itemId);
-      entry.context = await Promise.all((reference?.contextIds ?? []).map((id) => project(locatorFor(entry.locator.bookId, id))));
-    }));
     return { entries: page, available: entries.length, next_cursor: offset + page.length < entries.length
       ? Buffer.from(JSON.stringify({ binding, offset: offset + page.length })).toString("base64url") : null };
   }
@@ -318,15 +297,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
     if (!catalog.grammar.some((item) => item.bookId === book && item.category === category && item.pointId === pointId)) throw new ExpressRequestError("This grammar point is unavailable in this category.", 404);
     return project(locatorFor(book, pointId));
   }
-  async function topicEntries(courseId: string, topicId: string, options: BrowseOptions) {
-    const { course } = courseTopics(courseId);
-    const topic = catalog.topics.find((topic) => topic.courseId === courseId && topic.id === topicId && topic.status === "published");
-    if (course.status !== "published" || !topic) throw new ExpressRequestError("This topic is not available yet.", 404);
-    return paginate(topic.entries.map((entry) => locatorFor(entry.bookId, entry.itemId)), options, `${courseId}/${topicId}`, topic);
-  }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, courseTopics, topicEntries, envelope };
+  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, envelope };
 }

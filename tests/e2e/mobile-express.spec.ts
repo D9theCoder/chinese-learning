@@ -15,19 +15,12 @@ test("Express private API preserves scope, paging, availability and source prove
   expect(first.coverage.returned).toBe(2);
   const changed = await request.get(`/api/corpus/express/words?book=dc2-ec1&lesson=5&after=${first.data.next_cursor}`);
   expect(changed.status()).toBe(409);
-  for (const suffix of ["words?book=dc2-ec1&lesson=99", "grammar/word/missing?book=dc2-ec1", "topics/unknown"])
+  for (const suffix of ["words?book=dc2-ec1&lesson=99", "grammar/word/missing?book=dc2-ec1", "topics/unknown", "topics/hsk-1-curated/essentials"])
     expect((await request.get(`/api/corpus/express/${suffix}`)).status()).toBe(404);
   expect((await request.get("/api/corpus/express/words?limit=101")).status()).toBe(400);
-  const upcoming = await (await request.get("/api/corpus/express/topics/hsk-2-curated")).json();
-  expect(upcoming.data.course.status).toBe("upcoming");
-  expect(upcoming.data.topics).toEqual([]);
-  const essentials = await (await request.get("/api/corpus/express/topics/hsk-1-curated/essentials")).json();
-  expect(essentials.data.entries).toHaveLength(40);
-  expect(essentials.data.entries[0].english.provenance).toBe("learning_aid");
-  expect(essentials.data.entries[0].record.translation ?? null).toBeNull();
 });
 
-test("Express navigation, chapter controls, source details and curated topics work on a phone", async ({ page }) => {
+test("Express navigation, chapter controls, and source details work on a phone", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
@@ -76,15 +69,6 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await page.goto("/express/grammar/word/dc2-ec1-l01-g01?book=dc2-ec1");
   await expect(page.locator(".express-grammar-detail").getByText("Nín hǎo!", { exact: true })).toBeVisible();
   await expect(page.getByText("Device pronunciation", { exact: true })).toHaveCount(0);
-  await page.goto("/express/topics");
-  await expect(page.getByText("Upcoming", { exact: true })).toHaveCount(2);
-  await page.getByRole("link", { name: /^HSK 1 / }).click();
-  await expect(page.locator('main a[href^="/express/topics/hsk-1-curated/"]')).toHaveCount(13);
-  await page.getByRole("link", { name: /40 Essential Sentences/ }).click();
-  await expect(page.getByText("40 sentences", { exact: true })).toBeVisible();
-  await expect(page.getByText("Entry 1 of 40", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "List view", exact: true }).click();
-  await expect(page.locator(".express-sentence")).toHaveCount(40);
   await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
   // Search is reached from the header, not from Express pages.
   await expect(page.getByRole("link", { name: "Search source", exact: true })).toHaveCount(0);
@@ -137,8 +121,6 @@ test("Express layouts fit phones, tablets and desktop with large text", async ({
       ["hub", "/express", ".express-hub-menu"],
       ["words", "/express/words/dc2-ec1/4", ".express-word-row"],
       ["grammar", "/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1", ".express-grammar-detail"],
-      ["topics", "/express/topics/hsk-1-curated", 'main a[href^="/express/topics/hsk-1-curated/"]'],
-      ["sentences", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance"],
     ]) {
       await page.goto(`${baseURL}${path}`);
       await expect(page.locator(ready).first()).toBeVisible();

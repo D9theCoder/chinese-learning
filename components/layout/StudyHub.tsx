@@ -28,7 +28,7 @@ const hubs = {
       },
       {
         title: "Express Learn",
-        description: "Interactive step-by-step practice by lesson, grammar pattern, word list, or HSK topic with checks and study tips.",
+        description: "Interactive step-by-step practice by lesson, grammar pattern, or word list with checks and study tips.",
         href: routes.express,
         icon: "express",
       },
