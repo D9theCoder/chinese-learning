@@ -42,7 +42,7 @@ const sheetCloseClass =
 const sheetWritingClass = "mt-1 grid [grid-template-columns:repeat(6,_minmax(0,_1fr))] gap-1.5";
 
 const vocabularyEntryClass =
-  "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0 [transition:background-color_var(--motion-feedback)_var(--motion-ease-out)] hover:bg-vocabulary-hover [transition-property:background-color,_border-color,_color,_opacity,_transform]";
+  "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0";
 
 const vocabularySheetClass =
   "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-none max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:bottom-7.5 md:mx-auto md:w-[min(500px,_calc(100vw_-_48px))] md:rounded-(--radius)";

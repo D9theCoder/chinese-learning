@@ -270,7 +270,7 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 - **Reading Ink** (`foreground`): body text and Chinese content (`#1f2a44`, dark `#e8e5df`).
 - **Soft Paper Grey** (`muted`): notices, status tags, and secondary or ghost hover (`#eaeae5`, dark `#26241f`).
 - **Quiet Ink** (`muted-foreground`): supporting text, source metadata, and inactive navigation (`#5c5850`, dark `#aca89e`).
-- **Quiet Divider** (`border`): field-adjacent row boundaries, separators, and section actions (`#cfcfc8`, dark `#35322c`). Vocabulary rows retain their slightly lighter `vocabulary-border` and `vocabulary-hover` treatment.
+- **Quiet Divider** (`border`): field-adjacent row boundaries, separators, and section actions (`#cfcfc8`, dark `#35322c`). Vocabulary rows retain their slightly lighter `vocabulary-border`. Word rows (Lessons, Search, Express) take no hover tint: the clipped tint stopped at the action buttons, so only `:focus-visible` marks the row. `vocabulary-hover` now serves only the docked selected word and navigable menu rows.
 
 ### Text roles
 

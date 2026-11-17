@@ -1375,6 +1375,7 @@ details[open] > *:not(summary) {
 .reader .vocab-row > svg {
     grid-column: 4;
     grid-row: 1;
+    align-self: center;
   }
 .reader .vocab-row > span {
     min-width: 0;
