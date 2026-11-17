@@ -58,7 +58,6 @@ const speaking: SourceObject = {
   id: "dc2-ec1-l04-ex03",
   exercise_type: "speaking",
   prompt_zh: "请介绍你自己",
-  scoring: { mode: "transcript_match" },
   answer_status: "provided",
   answer_provenance: "owner_authored",
   items: [
@@ -348,51 +347,28 @@ describe("self-rated and speaking exercises", () => {
     expect(attempts[0].score).toBeUndefined();
   });
 
-  it("never requests a microphone before the learner acts", async () => {
+  it("answers a speaking prompt in writing, never touching the microphone", async () => {
     const getUserMedia = vi.fn();
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
       value: { getUserMedia },
     });
     render(<ExerciseRunner exercise={speaking} revision={REVISION} />);
-    expect(getUserMedia).not.toHaveBeenCalled();
-    expect(
-      await screen.findByText(/On-device speech recognition is not available/),
-    ).toBeTruthy();
-  });
-
-  it("compares an edited transcript as content, not pronunciation", async () => {
-    render(<ExerciseRunner exercise={speaking} revision={REVISION} />);
-    fireEvent.change(await screen.findByLabelText("What you said"), {
-      target: { value: "我学习汉语" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Compare content" }));
-
-    expect(await screen.findByText("Content match 100 / 100")).toBeTruthy();
-    expect(screen.getByText(/not a pronunciation or tone score/)).toBeTruthy();
-    expect(screen.getByText(/100% content match estimate/)).toBeTruthy();
-  });
-
-  it("offers a usable self-rating when recognition is unsupported", async () => {
-    render(<ExerciseRunner exercise={speaking} revision={REVISION} />);
-    const notes = (await screen.findByLabelText(
-      "What you said",
-    )) as HTMLTextAreaElement;
+    const notes = (await screen.findByLabelText("Your response")) as HTMLTextAreaElement;
+    expect(screen.queryByRole("button", { name: /record/i })).toBeNull();
     fireEvent.change(notes, { target: { value: "我今天很好" } });
-    expect(notes.value).toBe("我今天很好");
-    chooseOption("Self-rating", "Confident");
+    chooseOption("How did it go?", "Confident");
     fireEvent.click(
       screen.getByRole("button", { name: "Save self-rated practice" }),
     );
 
-    expect(
-      await screen.findByText(/Saved as self-rated speaking practice/),
-    ).toBeTruthy();
+    expect(await screen.findByText(/Saved as self-rated practice/)).toBeTruthy();
     const attempts = await db.exerciseAttempts.toArray();
     expect(attempts[0]).toMatchObject({
       grading: "self_rated",
       selfRating: "confident",
       answer: "我今天很好",
     });
+    expect(getUserMedia).not.toHaveBeenCalled();
   });
 });

@@ -700,11 +700,11 @@ test("desktop and phone capture in one inspection batch", async ({
     });
     expect(labelsFit).toBe(true);
   }
-  await page.goto("/settings");
-  await expectRevealed(page);
+  await desktop.goto(`${baseURL}/settings`);
+  await expectRevealed(desktop);
   // On desktop Settings lives in the side navigation; the header keeps only the theme switch.
-  await expect(page.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
-  await expect(page.locator(".header-settings")).toBeHidden();
+  await expect(desktop.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
+  await expect(desktop.locator('.header-settings[href="/settings"]')).toBeHidden();
 
   await desktop.close();
 });

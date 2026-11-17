@@ -113,6 +113,16 @@ not heavily paged. Proposal to discuss:
 
 ## 3. Art (advisor writes it; `CLAUDE.md` rules)
 
+**Owner decision (2026-11-17): every gamification asset is written by the
+advisor.** This covers stage/level icons, region and boss nodes, planets,
+sprites, Ge-chan and cast poses, seals, badges, map decorations and any other
+game art. The advisor writes it as plain-text SVG (inline SVG animation, CSS
+keyframes or SMIL are allowed). The implementer pastes it in unchanged and
+changes it only when a render shows a defect, saying what changed. No raster
+images, no generated bitmaps, no third-party icon or sprite packs, and no
+art drawn by the implementer. One asset per advisor call (two at most if
+both are simple), one commit per asset.
+
 One item per advisor call; one commit per item; render at rest and mid-loop;
 light, dark, small size, reduced motion. Rest state must not show
 animation-only elements.

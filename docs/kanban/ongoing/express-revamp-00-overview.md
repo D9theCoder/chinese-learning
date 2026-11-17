@@ -114,6 +114,9 @@ a decision updates those documents in the same PR.
 - **V3b. Lessons reader is too spread out**; tighten vertical rhythm (file 01 A7).
 - **V4. Fewer disclosures.** Avoid `<details>`/dropdowns that hide primary
   content; make screens compact.
+- **V7. All gamification art is advisor-written SVG** (stage icons, nodes,
+  planets, sprites, Ge-chan poses, bosses, seals, decorations), plain-text
+  SVG with optional SVG/CSS animation, one asset per advisor call (file 04 §3).
 - **V6. Card surfaces** (file 01 A10): clickable cards get the raised 3D
   pressable treatment, each area gets a small accent, and cards carry a faint
   copybook detail (all three, owner decision). Done once: in stage A if the

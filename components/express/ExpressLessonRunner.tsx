@@ -29,7 +29,6 @@ import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 import { displayExercise, readExercise } from "@/lib/exercises/types";
 import grammarAssignments from "@/lib/express/curation/grammar.json";
 import { expressUrl } from "@/lib/express/routes";
-import { SayIt } from "./SayIt";
 import type { ExpressLessonDetail, GrammarCategory } from "@/lib/express/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { LearningSection } from "@/lib/lessons/curation";
@@ -792,7 +791,6 @@ function LessonRunnerLoaded({
                         unavailable={study.isLoading || Boolean(study.error)}
                       />
                     </div>
-                    {hanzi ? <SayIt hanzi={hanzi} pinyin={pinyin} meaning={meaning} /> : null}
                     {hanzi ? (
                       <details className="sentence-writing">
                         <summary><T>Practice writing these characters</T></summary>
@@ -848,7 +846,6 @@ function LessonRunnerLoaded({
                       itemId={step.targetRecordId}
                       bookId={bookId}
                     />
-                    {hanzi ? <SayIt hanzi={hanzi} pinyin={pinyin} meaning={supplied} /> : null}
                     <div className="pt-2 border-t border-t-vocabulary-border">
                       <StudyActions
                         id={step.targetRecordId}

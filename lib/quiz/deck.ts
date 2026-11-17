@@ -3,7 +3,7 @@ import { quizTones, toneDistance, toneKey, toneLabel, tonePatterns, type Tone } 
 import {
   defaultDifficulty, quizDifficulties, quizLengths, quizLives, quizModes,
   type ChoiceQuestion, type QuizDifficulty, type Tier, type FillQuestion, type FlashQuestion, type MatchQuestion, type QuizBankChapter, type QuizChapterSummary,
-  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion, type SpeakQuestion,
+  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion,
 } from "./types";
 
 export type QuizVocabulary = {
@@ -366,14 +366,6 @@ export function buildDeck(config: QuizConfig, source: QuizSource): QuizDeck {
     const taught = drillWords(source.vocabulary, Array.from({ length: Math.max(...config.chapters) }, (_, index) => index + 1));
     pool = collect(shuffle(words, random), config.length + reserveSize,
       (entry) => listenChoice(entry, words, random, config.difficulty) ?? listenChoice(entry, taught, random, config.difficulty));
-  } else if (config.mode === "speak") {
-    pool = shuffle(words, random).map((entry): SpeakQuestion => ({
-      kind: "speak",
-      id: `speak:${entry.id}`,
-      lessonNumber: entry.lesson_number,
-      difficulty: targetTier[config.difficulty],
-      word: toWord(entry),
-    }));
   } else {
     // Distractors come from the selected chapters, widening to everything
     // taught so far only when a small selection cannot supply three.
