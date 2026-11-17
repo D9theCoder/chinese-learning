@@ -29,18 +29,26 @@ describe("phonetics recording controls", () => {
     const section = lesson.sections.find((section) => section.type === "phonetics" && Array.isArray(section.content.notes))!;
     const before = JSON.stringify(section);
     render(<DevicePronunciationProvider scope={`lesson:${number}`}><SectionRenderer section={section} revision={"a".repeat(64)} /></DevicePronunciationProvider>);
-    const buttons = screen.getAllByRole("button", { name: /^Play recorded example:/ });
+    const buttons = screen.getAllByRole("button", { name: /, example .+, play$/ });
     expect(buttons).toHaveLength(number === 1 ? 28 : number === 2 ? 15 : 13);
     expect(players).toHaveLength(0);
     expect((buttons[0] as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(buttons[0]);
     expect(players[0].play).toHaveBeenCalledOnce();
-    expect(screen.getByRole("button", { name: /^Stop recorded example:/ }).getAttribute("aria-pressed")).toBe("true");
-    fireEvent.click(screen.getByRole("button", { name: /^Stop recorded example:/ }));
+    expect(screen.getByRole("button", { name: /, example .+, stop$/ }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: /, example .+, stop$/ }));
     expect(players[0].pause).toHaveBeenCalled();
     expect(JSON.stringify(section)).toBe(before);
-    if (number === 2) expect(screen.getByText("uei(ui) [uei]")).toBeTruthy();
-    if (number === 3) expect(screen.getByText("ün [yn]")).toBeTruthy();
+    if (number === 2) {
+      expect(screen.getByText("uei(ui)")).toBeTruthy();
+      expect(screen.getByText("[uei]")).toBeTruthy();
+    }
+    if (number === 3) {
+      expect(screen.getByText("ün")).toBeTruthy();
+      expect(screen.getByText("[yn]")).toBeTruthy();
+      // The whole tile is the control: name, then press state.
+      expect(screen.getByRole("button", { name: "ün, example yūn, play" }).getAttribute("aria-pressed")).toBe("false");
+    }
   });
 
   it("cancels recordings for device speech and scope changes, and announces failure", async () => {
@@ -52,7 +60,7 @@ describe("phonetics recording controls", () => {
     const section = lesson.sections.find((section) => section.type === "phonetics" && Array.isArray(section.content.notes))!;
     const content = <><SectionRenderer section={section} revision={"a".repeat(64)} /><SoundButton id="hanzi" hanzi="学" /></>;
     const view = render(<DevicePronunciationProvider scope="first">{content}</DevicePronunciationProvider>);
-    const record = () => screen.getByRole("button", { name: "Play recorded example: jī for initial j" });
+    const record = () => screen.getByRole("button", { name: "j, example jī, play" });
     fireEvent.click(record());
     fireEvent.click(screen.getByRole("button", { name: "Device pronunciation: 学" }));
     expect(players[0].pause).toHaveBeenCalled();

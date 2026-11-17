@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useId, useRef, useState, type Rea
 import { SpeakerIcon, StopIcon } from "@/components/icons";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { ChoiceTile } from "@/components/ui/choice-tile";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { createDeviceSpeech, type SpeechState } from "@/lib/express/speech";
 import { readVoiceSettings, subscribeVoiceSettings } from "@/lib/express/voice-settings";
@@ -91,32 +92,35 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
   );
 }
 
+/**
+ * One Initials or Finals cell: a pressable tile (the shared ChoiceTile edge)
+ * that plays its bundled recording. The printed label is split for display
+ * only ("b [p]" shows "b" large and "[p]" small); a label that does not match
+ * that shape is printed verbatim.
+ */
 export function PhoneticPronunciation({ printed, sample }: { printed: string; sample: PhoneticSample }) {
   const t = useT();
   const id = useId();
   const speech = useContext(SpeechContext);
   const active = speech?.recording.active === id;
-  const label = `${sample.pinyin} for ${sample.kind === "initials" ? "initial" : "final"} ${sample.token}`;
+  const parts = /^(.+?)\s+(\[[^\]]+\])$/u.exec(printed);
+  const label = `${parts ? parts[1] : printed}, ${t("example")} ${sample.pinyin}, ${active ? t("stop") : t("play")}`;
   return (
-    <span className="flex items-center justify-between gap-2 min-w-0">
-      <span className="grid gap-0.5 min-w-0">
-        <span className="source-prose">{printed}</span>
-        <span className="small muted">
-          <T>Example:</T> <PinyinText>{sample.pinyin}</PinyinText>
-        </span>
+    <ChoiceTile
+      variant="tile"
+      state={active ? "selected" : "default"}
+      className="phonetic-tile"
+      disabled={!speech}
+      aria-label={label}
+      onClick={() => speech?.playRecording(id, sample.src)}
+    >
+      <span className="phonetic-tile-letter">{parts ? parts[1] : printed}</span>
+      {parts ? <span className="phonetic-tile-ipa">{parts[2]}</span> : null}
+      <span className="phonetic-tile-example">
+        <span><PinyinText>{sample.pinyin}</PinyinText></span>
+        {active ? <StopIcon aria-hidden="true" size={14} /> : <SpeakerIcon aria-hidden="true" size={14} />}
       </span>
-      <Button
-        variant={active ? "default" : "ghost"}
-        size="icon"
-        className="express-sound"
-        disabled={!speech}
-        aria-pressed={active}
-        aria-label={`${active ? t("Stop") : t("Play")} recorded example: ${label}`}
-        onClick={() => speech?.playRecording(id, sample.src)}
-      >
-        {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
-      </Button>
-    </span>
+    </ChoiceTile>
   );
 }
 
