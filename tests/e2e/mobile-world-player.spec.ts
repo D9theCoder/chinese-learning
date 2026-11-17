@@ -1,0 +1,390 @@
+import { expect, test, type Page } from "@playwright/test";
+import { mkdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { RegionContent, RegionItem } from "@/lib/express/world/items";
+import { expectRevealed, gotoSettled, isCancelledPrefetch } from "./support";
+
+const EVIDENCE_DIR = join(process.cwd(), "docs/kanban/ongoing/evidence/stage-c2-engine");
+
+async function loadRegionFixture(): Promise<RegionContent> {
+  const raw = await readFile(join(process.cwd(), "content/express/hsk-1/r01.json"), "utf8");
+  return JSON.parse(raw) as RegionContent;
+}
+
+async function drawCharacterOnCanvas(page: Page, character: string) {
+  const raw = await readFile(join(process.cwd(), "public/hanzi-data", `${character}.json`), "utf8");
+  const data = JSON.parse(raw) as { medians: number[][][] };
+  const surface = page.locator('[data-slot="world-writing-surface"]');
+  await expect(surface).toBeVisible();
+  // Wait for HanziWriter to finish mounting its SVG/canvas inside the surface
+  await expect.poll(async () => surface.locator("svg, canvas").count()).toBeGreaterThan(0);
+
+  const box = await surface.boundingBox();
+  expect(box).not.toBeNull();
+  const width = box!.width;
+  const height = box!.height;
+  const padding = 18;
+  const scale = (width - padding * 2) / 1024;
+  const xOffset = padding;
+  const yOffset = padding + 124 * scale;
+
+  for (const stroke of data.medians) {
+    if (stroke.length === 0) continue;
+    const toClient = (pt: number[]) => ({
+      x: box!.x + xOffset + pt[0] * scale,
+      y: box!.y + (height - yOffset - pt[1] * scale),
+    });
+    const first = toClient(stroke[0]);
+    await page.mouse.move(first.x, first.y);
+    await page.mouse.down();
+    for (let i = 1; i < stroke.length; i++) {
+      const next = toClient(stroke[i]);
+      await page.mouse.move(next.x, next.y, { steps: 6 });
+    }
+    await page.mouse.up();
+  }
+}
+
+async function solveActiveItem(page: Page, item: RegionItem, right: boolean, deferred: boolean) {
+  switch (item.type) {
+    case "listen-choose":
+    case "meaning-choice":
+    case "reverse-choice":
+    case "fill-blank": {
+      const choice = right
+        ? item.answer
+        : item.options.find((opt) => opt !== item.answer) ?? item.options[0];
+      const buttons = page.getByRole("group", { name: "Answers" }).getByRole("button");
+      const count = await buttons.count();
+      for (let i = 0; i < count; i++) {
+        const text = (await buttons.nth(i).innerText()).trim();
+        if (text.includes(choice)) {
+          await buttons.nth(i).click();
+          return;
+        }
+      }
+      await buttons.first().click();
+      return;
+    }
+
+    case "tone-listen": {
+      const tone = right ? item.answerTone : item.answerTone === 1 ? 2 : 1;
+      const matcher = tone === 5 ? /Neutral tone/ : new RegExp(`Tone ${tone}`);
+      await page.getByRole("group", { name: "Answers" }).getByRole("button", { name: matcher }).click();
+      return;
+    }
+
+    case "typed-pinyin": {
+      const input = page.getByRole("textbox", { name: "Pinyin answer" });
+      await input.fill(right ? item.answer : "zzzz");
+      if (!deferred) {
+        await page.getByRole("button", { name: "Check", exact: true }).click();
+      }
+      return;
+    }
+
+    case "scramble": {
+      const tiles = right ? item.answer : [...item.tiles].reverse();
+      const bank = page.getByRole("group", { name: "Word bank" });
+      for (const tile of tiles) {
+        await bank.locator("button:not([disabled])").filter({ hasText: tile }).first().click();
+      }
+      if (!deferred) {
+        await page.getByRole("button", { name: "Check", exact: true }).click();
+      }
+      return;
+    }
+
+    case "match-pairs": {
+      const chineseGroup = page.getByRole("group", { name: "Chinese words" }).getByRole("button");
+      const meaningsGroup = page.getByRole("group", { name: "Meanings" }).getByRole("button");
+      const count = await chineseGroup.count();
+      // Read rendered pairs directly when failing; match accurately via indexed lookup when passing
+      if (right) {
+        const wordsMap = await page.evaluate(async () => {
+          const res = await fetch("/api/corpus/express/regions/hsk-1/r01?lang=en");
+          const env = (await res.json()) as { data?: { words?: Record<string, { hanzi: string; meaning: string }> } };
+          return env.data?.words ?? {};
+        });
+        for (const wordId of item.wordIds) {
+          const meta = wordsMap[wordId];
+          if (!meta) continue;
+          await chineseGroup.filter({ hasText: meta.hanzi }).first().click();
+          await meaningsGroup.filter({ hasText: meta.meaning }).first().click();
+        }
+      } else {
+        for (let i = 0; i < count; i++) {
+          await chineseGroup.nth(i).click();
+          await meaningsGroup.nth((i + 1) % count).click();
+        }
+      }
+      return;
+    }
+
+    case "handwriting": {
+      await drawCharacterOnCanvas(page, item.character);
+      return;
+    }
+  }
+}
+
+async function readCurrentWorldSession(page: Page) {
+  return page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const req = indexedDB.open("chinese-learning-v1");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const session = await new Promise<{
+      paper?: { seed: string; itemIds: string[] };
+      position?: number;
+    } | null>((resolve) => {
+      const tx = db.transaction("worldSessions", "readonly");
+      const getReq = tx.objectStore("worldSessions").get("current");
+      getReq.onsuccess = () => resolve((getReq.result as { paper?: { seed: string; itemIds: string[] }; position?: number }) ?? null);
+      getReq.onerror = () => resolve(null);
+    });
+    db.close();
+    return session;
+  });
+}
+
+async function readWorldNode(page: Page, nodeId: string) {
+  return page.evaluate(async (id) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const req = indexedDB.open("chinese-learning-v1");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const row = await new Promise<{ id: string; done?: boolean; bestScore?: number; attempts?: number } | null>((resolve) => {
+      const tx = db.transaction("worldNodes", "readonly");
+      const getReq = tx.objectStore("worldNodes").get(id);
+      getReq.onsuccess = () => resolve((getReq.result as { id: string; done?: boolean; bestScore?: number; attempts?: number }) ?? null);
+      getReq.onerror = () => resolve(null);
+    });
+    db.close();
+    return row;
+  }, nodeId);
+}
+
+async function assertStepFitsMobileViewport(page: Page, contextLabel: string) {
+  const metrics = await page.evaluate(() => ({
+    scrollHeight: document.documentElement.scrollHeight,
+    innerHeight: window.innerHeight,
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(metrics.scrollWidth, `${contextLabel}: horizontal overflow`).toBeLessThanOrEqual(metrics.innerWidth);
+  expect(metrics.scrollHeight, `${contextLabel}: vertical overflow on 390x844`).toBeLessThanOrEqual(metrics.innerHeight);
+}
+
+test.describe("Express world player E2E", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("plays all 5 HSK 1 Region 1 levels cleanly at 390x844, preserves theme parity, and toggles SFX in settings", async ({ page }) => {
+    test.slow();
+    await mkdir(EVIDENCE_DIR, { recursive: true });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => { if (!isCancelledPrefetch(String(error))) errors.push(String(error)); });
+
+    const region = await loadRegionFixture();
+    const poolById = new Map(region.pool.map((item) => [item.id, item]));
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await gotoSettled(page, "/express/hsk-1/r01/l1");
+    await expectRevealed(page);
+    await expect(page.locator(".world-player")).toBeVisible();
+
+    // Check fixed cosmic palette identity across light & dark themes on .world-player
+    const lightPalette = await page.locator(".world-player").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { bg: s.backgroundColor, color: s.color };
+    });
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-theme", "dark");
+    });
+    const darkPalette = await page.locator(".world-player").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { bg: s.backgroundColor, color: s.color };
+    });
+    expect(darkPalette).toEqual(lightPalette);
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+
+    await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-level-word.png") });
+
+    for (const level of region.levels) {
+      if (level.index > 1) {
+        await gotoSettled(page, `/express/hsk-1/r01/l${level.index}`);
+        await expectRevealed(page);
+        await expect(page.locator(".world-player")).toBeVisible();
+      }
+
+      for (let stepIdx = 0; stepIdx < level.steps.length; stepIdx++) {
+        const step = level.steps[stepIdx];
+        await expect(page.getByText(`${stepIdx + 1} / ${level.steps.length}`)).toBeVisible();
+        await assertStepFitsMobileViewport(page, `r01-l${level.index}-step-${stepIdx + 1}-${step.kind}`);
+
+        if (level.index === 1 && stepIdx === 5) {
+          await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-level-practice.png") });
+        }
+
+        if (step.kind === "practice") {
+          const item = poolById.get(step.itemId)!;
+          await solveActiveItem(page, item, true, false);
+          await expect(page.locator('[data-slot="result-band"]')).toBeVisible();
+          await assertStepFitsMobileViewport(page, `r01-l${level.index}-step-${stepIdx + 1}-result`);
+          await page.getByRole("button", { name: "Continue", exact: true }).click();
+        } else {
+          const btnName = stepIdx === level.steps.length - 1 ? "Finish level" : "Next";
+          await page.getByRole("button", { name: btnName, exact: true }).click();
+        }
+      }
+
+      await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
+      await expect(page.locator('[data-art-slot="ge-chan:cheer"]')).toBeVisible();
+      await expect(page.locator('[data-slot="seal"]')).toBeVisible();
+
+      const savedNode = await readWorldNode(page, `hsk-1-r01-l${level.index}`);
+      expect(savedNode?.done).toBe(true);
+    }
+
+    // Verify Sound Effects toggle persists in Settings -> #sound
+    await gotoSettled(page, "/settings?section=sound");
+    const soundSwitch = page.getByRole("switch", { name: "Sound effects" });
+    await expect(soundSwitch).toBeChecked();
+    await soundSwitch.click();
+    await expect(soundSwitch).not.toBeChecked();
+    await page.reload();
+    await expect(page.getByRole("switch", { name: "Sound effects" })).not.toBeChecked();
+
+    expect(errors).toEqual([]);
+  });
+
+  test("defers feedback in assessment, passes and fails boss with retries, supports offline cached region, and captures desktop evidence", async ({ page, browser, baseURL }) => {
+    test.slow();
+    await mkdir(EVIDENCE_DIR, { recursive: true });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => { if (!isCancelledPrefetch(String(error))) errors.push(String(error)); });
+
+    const region = await loadRegionFixture();
+    const poolById = new Map(region.pool.map((item) => [item.id, item]));
+
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    // 1. Assessment runner (deferred mode, new seed on Retry, never clears region)
+    await gotoSettled(page, "/express/hsk-1/r01/a1");
+    await expectRevealed(page);
+    await expect(page.getByText("6 questions · Scored, not counted toward region clear")).toBeVisible();
+    const initialAssessSession = await readCurrentWorldSession(page);
+    const initialAssessSeed = initialAssessSession?.paper?.seed;
+    expect(initialAssessSeed).toBeTruthy();
+
+    await page.getByRole("button", { name: "Start assessment", exact: true }).click();
+    const assessItems = initialAssessSession!.paper!.itemIds;
+    for (let i = 0; i < assessItems.length; i++) {
+      const item = poolById.get(assessItems[i])!;
+      await solveActiveItem(page, item, true, true);
+      // Must NOT show instant result band or Correct/Missed feedback mid-paper
+      await expect(page.locator('[data-slot="result-band"]')).toHaveCount(0);
+      await expect(page.getByText("Correct", { exact: true })).toHaveCount(0);
+      await expect(page.getByText("Missed", { exact: true })).toHaveCount(0);
+      if (i < assessItems.length - 1) {
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else {
+        await page.getByRole("button", { name: "Submit", exact: true }).click();
+      }
+    }
+
+    await expect(page.getByRole("heading", { name: "Assessment complete" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Answer key" })).toBeVisible();
+    await expect(page.locator("[data-answer-item]")).toHaveCount(6);
+
+    await page.getByRole("button", { name: "Retry", exact: true }).click();
+    const retriedAssessSession = await readCurrentWorldSession(page);
+    expect(retriedAssessSession?.paper?.seed).not.toBe(initialAssessSeed);
+
+    // 2. Boss runner: fail first (<75), then Retry and defeat (>=75)
+    await gotoSettled(page, "/express/hsk-1/r01/boss");
+    await expectRevealed(page);
+    await expect(page.getByText("12 questions · Pass mark 75%")).toBeVisible();
+    await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-intro.png") });
+
+    const bossSession1 = await readCurrentWorldSession(page);
+    const bossItems1 = bossSession1!.paper!.itemIds;
+    await page.getByRole("button", { name: "Challenge boss", exact: true }).click();
+
+    for (let i = 0; i < bossItems1.length; i++) {
+      const item = poolById.get(bossItems1[i])!;
+      // On handwriting fail path, skip or draw intentionally wrong strokes (3+ misses / or let fail on non-handwriting)
+      if (item.type === "handwriting") {
+        // Draw bottom-to-top bogus strokes 5 times so HanziWriter advances or fails cleanly?
+        // Even easier: use real strokes for handwriting so canvas finishes fast, and answer all 10+ other items wrong (<30% total)
+        await drawCharacterOnCanvas(page, item.character);
+      } else {
+        await solveActiveItem(page, item, false, true);
+      }
+      await expect(page.locator('[data-slot="result-band"]')).toHaveCount(0);
+      if (i < bossItems1.length - 1) {
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else {
+        await page.getByRole("button", { name: "Submit", exact: true }).click();
+      }
+    }
+
+    await expect(page.getByRole("heading", { name: "Boss not defeated" })).toBeVisible();
+    await expect(page.locator('[data-art-slot="boss:hsk-1-r01:survives"]')).toBeVisible();
+    await expect(page.locator('[data-slot="seal"]')).toHaveCount(0);
+    await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-fail.png") });
+
+    // Retry boss and pass 100%
+    await page.getByRole("button", { name: "Retry", exact: true }).click();
+    const bossSession2 = await readCurrentWorldSession(page);
+    expect(bossSession2?.paper?.seed).not.toBe(bossSession1?.paper?.seed);
+    const bossItems2 = bossSession2!.paper!.itemIds;
+
+    for (let i = 0; i < bossItems2.length; i++) {
+      const item = poolById.get(bossItems2[i])!;
+      await solveActiveItem(page, item, true, true);
+      if (i < bossItems2.length - 1) {
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else {
+        await page.getByRole("button", { name: "Submit", exact: true }).click();
+      }
+    }
+
+    await expect(page.getByRole("heading", { name: "Boss defeated!" })).toBeVisible();
+    await expect(page.locator('[data-art-slot="boss:hsk-1-r01:defeated"]')).toBeVisible();
+    await expect(page.locator('[data-slot="seal"]')).toBeVisible();
+    await expect(page.getByRole("region", { name: "Answer key" })).toBeVisible();
+    await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-pass.png") });
+
+    const bossNode = await readWorldNode(page, "hsk-1-r01-boss");
+    expect(bossNode?.bestScore).toBeGreaterThanOrEqual(75);
+
+    // 3. Offline cached region fallback vs uncached region notice
+    await page.route("**/api/corpus/express**", (route) => route.abort());
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "onLine", { value: false, configurable: true });
+    });
+    await gotoSettled(page, "/express/hsk-1/r01/l2");
+    await expectRevealed(page);
+    await expect(page.getByText(region.levels[1].title)).toBeVisible();
+
+    await gotoSettled(page, "/express/hsk-1/r02/l1");
+    await expectRevealed(page);
+    await expect(page.getByText(/This region has not been cached on this device yet/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
+
+    // 4. Desktop 1280x800 visual check
+    const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/l1`);
+    await expectRevealed(desktop);
+    await expect(desktop.locator(".world-player")).toBeVisible();
+    await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-level-word.png") });
+    await desktop.close();
+
+    expect(errors).toEqual([]);
+  });
+});

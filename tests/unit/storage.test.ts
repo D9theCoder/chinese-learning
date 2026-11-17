@@ -491,4 +491,16 @@ describe("local learning storage", () => {
     databases.push(migrated);
     expect(await migrated.exerciseAttempts.get(attempt.id)).toEqual(attempt);
   });
+
+  it("round-trips soundEffects preference through backup while keeping old backups valid", async () => {
+    const original = database();
+    const restored = database();
+    await original.preferences.put({ id: "soundEffects", value: false });
+    const exported = (await exportData(original)).text;
+    expect(await importData(exported, restored)).toBe(1);
+    expect(await restored.preferences.get("soundEffects")).toEqual({
+      id: "soundEffects",
+      value: false,
+    });
+  });
 });

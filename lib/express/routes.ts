@@ -16,6 +16,13 @@ export function isExpressPagePath(path: string[]): boolean {
   return !(path[0] === "words" && path.length === 2);
 }
 
+/** Whether `/express/<path>` renders one of the Express world player screens
+ * (level, assessment, or boss). Planet and region hub screens stay separate. */
+export function isWorldPlayerPath(path: string[]): boolean {
+  const world = parseWorldPath(path);
+  return world?.kind === "level" || world?.kind === "assessment" || world?.kind === "boss";
+}
+
 /** A screen of the Express world (`/express/hsk-1/r01/l2`). Parsed here so the
  * planet and region ids carry no hard-coded values; not yet rendered by the
  * page, whose branches above are unchanged. */

@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { RegionPath } from "@/components/express/world/RegionPath";
 import { WorldMap } from "@/components/express/world/WorldMap";
+import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
-import { isExpressPagePath, parseWorldPath } from "@/lib/express/routes";
+import { isExpressPagePath, isWorldPlayerPath, parseWorldPath } from "@/lib/express/routes";
 import { readRegionContent } from "@/lib/express/world/content.server";
+import { regionKey } from "@/lib/express/world/planets";
 import planetFile from "@/lib/express/world/planets.json";
 import { text } from "@/lib/corpus/content";
 
@@ -37,6 +39,19 @@ export async function generateMetadata({ params, searchParams }: {
     }
   }
   if (!path.length) return { title: "Express Learn" };
+  if (isWorldPlayerPath(path)) {
+    const world = parseWorldPath(path);
+    if (world && (world.kind === "level" || world.kind === "assessment" || world.kind === "boss")) {
+      const regionLabel = regionKey(world.order).toUpperCase();
+      const nodeLabel =
+        world.kind === "boss"
+          ? "Boss challenge"
+          : world.kind === "assessment"
+            ? `Assessment ${world.index}`
+            : `Level ${world.index}`;
+      return { title: `${regionLabel} · ${nodeLabel} · Express Learn` };
+    }
+  }
   if (path[0] === "flagged") return { title: "Flagged material · Express Learn" };
   let title = path[0] === "lessons" ? "By lesson"
     : path[0] === "words" ? "Word list"
@@ -72,6 +87,16 @@ export async function generateMetadata({ params, searchParams }: {
 }
 export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
   const path = (await params).path ?? [];
+  if (isWorldPlayerPath(path)) {
+    const world = parseWorldPath(path);
+    if (world && (world.kind === "level" || world.kind === "assessment" || world.kind === "boss")) {
+      return (
+        <Suspense fallback={<ExpressLoading />}>
+          <WorldPlayerRoute key={path.join("/")} route={world} />
+        </Suspense>
+      );
+    }
+  }
   const world = parseWorldPath(path);
   if (world) {
     const planet = planetFile.planets.find((entry) => entry.id === world.planetId);
