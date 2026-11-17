@@ -2165,5 +2165,13 @@
         "知道"
       ]
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Signpost Sentinel",
+      "taunt": "Turn left, turn right, turn in a circle! Nobody finds their way past me without asking nicely."
+    },
+    "afterWin": "Every arrow on the square points true now, because you asked 在哪儿 and understood the answer. The whole map is honest again.",
+    "afterLoss": "Getting lost is part of finding the way, and the square has a bench for exactly this. The signs will still be here when you want another look."
+  }
 }

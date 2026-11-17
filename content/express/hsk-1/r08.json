@@ -2183,5 +2183,13 @@
         "怎么样"
       ]
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Sunday Lantern",
+      "taunt": "Every day has its lantern, and every lantern answers to me. Today, I think, is a holiday for me alone."
+    },
+    "afterWin": "The whole calendar is glowing, Monday through Sunday, because you knew 今天几号 and every weekday in turn. Let the party begin.",
+    "afterLoss": "Dates and weekdays tangle for everyone at first. No lantern goes out while you practise. Pick any day you like and try the calendar again."
+  }
 }

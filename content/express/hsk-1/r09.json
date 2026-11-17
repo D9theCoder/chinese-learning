@@ -1563,5 +1563,13 @@
       ],
       "answer": "再见"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Hour Bell",
+      "taunt": "Tick, tock, tick, tock. My bells decide when the day begins. Can you keep my time?"
+    },
+    "afterWin": "You read 七点半, then set the day in order, first this and then that. Every bell in the cove is ringing in step with you.",
+    "afterLoss": "The bells keep ringing whether or not we catch the hour. A missed time is only a time to meet again. Come back at any hour you like."
+  }
 }

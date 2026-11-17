@@ -2031,5 +2031,13 @@
       ],
       "answer": "dictionary"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Haggling Stallkeeper",
+      "taunt": "Coins, coins, shiny coins! Everything here is for sale, if you can count what it costs."
+    },
+    "afterWin": "Your 多少钱 came out clear, and your coins added up on the first try. Every stall in the market is open to you, and the change is exact.",
+    "afterLoss": "The market is in no hurry to close. Every price gets easier the second time you ask. Bring your coins back whenever you like, and we will practise the sums again."
+  }
 }
