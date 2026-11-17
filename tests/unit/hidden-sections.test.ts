@@ -88,6 +88,15 @@ describe("hidden lesson content", () => {
     expect(plan.unavailable.map((item) => item.reason).join(" ")).not.toMatch(/classroom/i);
   });
 
+  it("names no class activity in Indonesian either", async () => {
+    for (let number = 1; number <= 15; number += 1) {
+      const lesson = await repository.getLesson(number, "id");
+      const hidden = withoutHiddenContent(lesson!, "id");
+      const text = JSON.stringify(hidden.sections);
+      expect(text).not.toMatch(/Aktivitas di Kelas|Kegiatan di Kelas|课堂活动/);
+    }
+  });
+
   it("keeps solo practice as ordinary practice sections and drops emptied sections", () => {
     const l4 = withoutHiddenContent(lessons[3]);
     const kept = l4.sections.find((section) => section.id === "dc2-ec1-l04-s12");
