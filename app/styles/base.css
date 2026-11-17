@@ -1001,9 +1001,6 @@ p {
 .sheet-writing .practice-controls > [data-slot="button"] { grid-column: span 3; order: 5; padding-inline: 8px; }
 .sheet-writing:has(.practice-controls > :nth-child(3)) .practice-controls > [data-slot="button"] { grid-column: span 2; }
 .vocabulary-sheet:has(.sheet-writing) .meaning { margin: 0 0 4px; }
-.sheet-practice h3 {
-  margin: 0 0 8px;
-}
 .sheet-close svg {
   width: 22px;
   height: 22px;

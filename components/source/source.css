@@ -155,4 +155,8 @@
   color: var(--primary);
 }
 .vocab-pos { color: var(--muted-foreground); font-size: var(--type-label); }
-.vocabulary-sheet .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+/* The word's heading, character tiles and actions: one rhythm in the sheet and the desktop dock. */
+.sheet-practice { display: grid; gap: 12px; }
+.sheet-practice h3 { margin: 0; }
+.sheet-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: center; gap: 12px; margin-top: 20px; }
+.sheet-actions > [data-slot="button"] { margin: 0; }

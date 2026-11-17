@@ -302,7 +302,7 @@ function VocabularyRows({
               </p>
             )}
             {selectedLessonHref ? (
-              <Button asChild variant="link" size="sm">
+              <Button asChild variant="secondary">
                 <Link href={selectedLessonHref} prefetch={false} data-icon-host="">
                   <Icon name="book" size={18} />
                   <T>See in lesson</T>

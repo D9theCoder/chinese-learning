@@ -276,39 +276,39 @@ export default function CollectionPractice({
             >
               <T>I recalled it</T>
             </Button>
+            {current.locator.kind === "word" ? (
+              <Button
+                variant="secondary"
+                disabled={busy}
+                onClick={async () => {
+                  setSave({ status: "saving" });
+                  try {
+                    const { enrollVocabulary } = await import("@/lib/review/fsrs");
+                    const added = await enrollVocabulary(
+                      {
+                        id: current.locator.itemId,
+                        hanzi: text(current.record.hanzi)!,
+                        pinyin: text(current.record.pinyin),
+                        meaning: text(object(current.record.definitions).en),
+                      },
+                      revision,
+                    );
+                    setSave({
+                      status: "saved",
+                      text: added ? t("Added to vocabulary review.") : t("Already in vocabulary review."),
+                    });
+                  } catch {
+                    setSave({
+                      status: "failed",
+                      text: t("Review enrollment could not be saved. Check browser storage and retry."),
+                    });
+                  }
+                }}
+              >
+                <T>Add to vocabulary review</T>
+              </Button>
+            ) : null}
           </div>
-          {current.locator.kind === "word" ? (
-            <Button
-              variant="ghost"
-              disabled={busy}
-              onClick={async () => {
-                setSave({ status: "saving" });
-                try {
-                  const { enrollVocabulary } = await import("@/lib/review/fsrs");
-                  const added = await enrollVocabulary(
-                    {
-                      id: current.locator.itemId,
-                      hanzi: text(current.record.hanzi)!,
-                      pinyin: text(current.record.pinyin),
-                      meaning: text(object(current.record.definitions).en),
-                    },
-                    revision,
-                  );
-                  setSave({
-                    status: "saved",
-                    text: added ? t("Added to vocabulary review.") : t("Already in vocabulary review."),
-                  });
-                } catch {
-                  setSave({
-                    status: "failed",
-                    text: t("Review enrollment could not be saved. Check browser storage and retry."),
-                  });
-                }
-              }}
-            >
-              <T>Add to vocabulary review</T>
-            </Button>
-          ) : null}
         </div>
       ) : (
         <Button disabled={busy} onClick={() => void write({ ...session, revealed: true })}>

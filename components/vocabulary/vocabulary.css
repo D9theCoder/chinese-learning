@@ -115,6 +115,11 @@
 }
 .search-result-example { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .search-result-hanzi { font-family: var(--font-hanzi-stack); }
+/* A sentence's sound button is centred on the first Hanzi line, not the block. */
+.search-result-sentence { display: flex; align-items: flex-start; gap: 8px; }
+.search-result-sentence > :last-child:not(:first-child) {
+  margin-top: calc((1.4 * var(--type-title) - 44px) / 2);
+}
 .search-result-meta {
   display: flex;
   flex-wrap: wrap;
@@ -124,14 +129,6 @@
   margin: 0;
   font-size: var(--type-label);
   color: var(--muted-foreground);
-}
-.search-result-lesson {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--primary);
-  font-weight: 600;
 }
 mark.search-hit {
   padding: 0 1px;
