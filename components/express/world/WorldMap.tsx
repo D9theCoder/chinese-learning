@@ -256,7 +256,7 @@ export function WorldMap({ planetId }: { planetId: string }) {
                 aria-label={accessibleLabel}
                 onClick={() => handlePlanetSelect(planet)}
               >
-                <div className="flex w-full items-center justify-between gap-2">
+                <div className="flex w-full flex-wrap items-center justify-between gap-1.5">
                   <span className="world-tag" data-tone={active ? "accent" : undefined}>
                     <T params={{ level: planet.hskLevel }}>{"HSK {level}"}</T>
                   </span>
@@ -428,25 +428,25 @@ export function WorldMap({ planetId }: { planetId: string }) {
                       className="world-pressable world-sector-card"
                       data-cleared={cleared ? "true" : undefined}
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
+                      <div className="grid gap-2 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
                           <ArtSlot
                             name={cleared ? "node:cleared" : inProgress ? "node:in-progress" : "node:open"}
                             state={cleared ? "cleared" : inProgress ? "done" : "open"}
                             size="xs"
                           />
-                          <div className="grid min-w-0">
-                            <span className="text-(length:--type-micro) world-muted font-semibold">
-                              <T params={{ order: region.order, lesson: region.lessonNumber }}>
-                                {"Region {order} · L{lesson}"}
-                              </T>
-                            </span>
-                            <span className="text-(length:--type-label) font-semibold leading-tight">
-                              {title}
-                            </span>
-                          </div>
+                          {cleared ? <Seal data-size="sm" /> : null}
                         </div>
-                        {cleared ? <Seal data-size="sm" /> : null}
+                        <div className="grid gap-0.5 min-w-0">
+                          <span className="text-(length:--type-micro) world-muted font-semibold">
+                            <T params={{ order: region.order, lesson: region.lessonNumber }}>
+                              {"Region {order} · L{lesson}"}
+                            </T>
+                          </span>
+                          <span className="text-(length:--type-label) font-semibold leading-snug">
+                            {title}
+                          </span>
+                        </div>
                       </div>
 
                       <div className="grid content-start gap-2 min-w-0">

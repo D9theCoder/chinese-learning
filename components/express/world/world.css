@@ -142,37 +142,43 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  padding: 4px 6px;
+  padding: 4px 8px;
   border: 1.5px dashed var(--world-border-strong);
   border-radius: var(--radius-inner);
   background: var(--world-space-well);
   color: var(--world-ink-muted);
   font-size: var(--type-micro);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .world-art-slot[data-art-size="xs"] {
-  width: 32px;
-  height: 32px;
-  padding: 2px;
+  min-width: 40px;
+  min-height: 36px;
+  max-width: 82px;
+  padding: 3px 6px;
 }
 
 .world-art-slot[data-art-size="sm"] {
-  min-width: 44px;
+  min-width: 48px;
   min-height: 44px;
 }
 
 .world-art-slot[data-art-size="md"] {
-  width: 64px;
-  height: 64px;
+  min-width: 72px;
+  min-height: 64px;
+  max-width: 116px;
+  padding: 5px 8px;
 }
 
 .world-art-slot[data-art-size="lg"] {
-  width: 88px;
-  height: 88px;
+  min-width: 88px;
+  min-height: 88px;
+  max-width: 124px;
+  padding: 6px 10px;
 }
 
 .world-art-slot[data-art-state="cleared"] {
@@ -228,6 +234,7 @@
   font-size: var(--type-micro);
   font-weight: 650;
   line-height: 1.3;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -351,6 +358,10 @@
   background: var(--world-locked);
   color: var(--world-locked-ink);
   opacity: 0.92;
+}
+
+.world-planet-btn .world-tag {
+  padding: 2px 6px;
 }
 
 /* ---------- Command deck (Ge-chan bay + tool entry cards) ---------- */
@@ -619,13 +630,24 @@
 }
 
 .express-world .express-audio-note {
+  padding: 10px 14px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius-control);
   background: var(--world-space-elevated);
-  border-color: var(--world-border);
   color: var(--world-ink-muted);
 }
 
 .express-world .express-audio-note strong {
   color: var(--world-ink);
+}
+
+.express-world .express-audio-note .muted {
+  color: var(--world-ink-muted);
+}
+
+.express-world .express-audio-setup > summary,
+.express-world .express-audio-setup > summary:hover {
+  color: var(--world-planet-glow);
 }
 
 /* ---------- Redesigned Word list (/express/words) ---------- */
