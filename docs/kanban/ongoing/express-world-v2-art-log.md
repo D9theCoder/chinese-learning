@@ -9,4 +9,10 @@ One line per advisor-written item: date, item, commit. Rules in
 | 2026-11-17 | Ge-chan idle animation (float, shadow, blink, ears, brush, charm); 60 fps at 4x CPU throttle in headless Chromium on both grounds | f6f66f5 |
 | 2026-11-17 | Ge-chan cheer mood (face parts, raised brush arm, ears up, hop, sparkles); pose CSS split out and embedded in the static exports. Known defect: shoulder cap of the raised sleeve visible when zoomed (advisor timed out three times on the fix) | 922b040 |
 | 2026-11-17 | Ge-chan worried mood (face parts, sweat drop, hands together, drooped ears, flinch) and the cheer shoulder fix (sleeve stroke matches the jacket when raised) | c9a75be |
-| 2026-11-17 | Ge-chan wiring checks: component test, handoff §2 and §6 brought up to date (no art change) | this commit |
+| 2026-11-17 | Ge-chan wiring checks: component test, handoff §2 and §6 brought up to date (no art change) | e0e3426 |
+| 2026-11-17 | Lantern Haven (HSK 1 sample planet) item 1: sphere, light, night side, atmosphere | d9cb234 |
+| 2026-11-17 | Lantern Haven item 2: paper-gold continents, island chain, 13 lantern lights | 56afe51 |
+| 2026-11-17 | Lantern Haven item 3: cloud wisps, 240-unit seamless drift tile (seam pixel-identical) | 5a53ba9 |
+| 2026-11-17 | Lantern Haven item 2b: coastlines redrawn (the scalloped outlines read as clouds) | b46398e |
+| 2026-11-17 | Lantern Haven item 4: engraved brass ring in two halves, latitude arcs, penumbra hatching; clouds tilted -18deg | 1c49811 |
+| 2026-11-17 | Lantern Haven item 5: cloud drift, ring tick turn, lantern flicker; 60 fps at 4x CPU throttle, DPR 3, 320 and 390px in headless Chromium | d08ef9b |

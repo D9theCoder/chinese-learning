@@ -96,6 +96,8 @@ public/sprites/ge-chan/  static exports for docs and the design system
    dark app themes; and under reduced motion.
 3. **One commit per item.**
 4. Show the owner the renders before wiring the sprite into any screen.
+   **Done:** the owner approved all three moods on both grounds (2026-11-17,
+   live preview); merged in #56. Wiring follows the comp (file 02 §11).
 
 ## 5. Out of scope here
 
