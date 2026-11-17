@@ -1553,5 +1553,13 @@
       ],
       "answer": "一点儿"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Meadow Breeze",
+      "taunt": "Breathe in, little wanderer. The hills are mine, and they are in no hurry to let you pass."
+    },
+    "afterWin": "Hills, water, trees and flowers: you could name the 山 and the 花 without stopping to think. The meadow opened like one long breath.",
+    "afterLoss": "A hill is climbed one step at a time, and resting is part of the walk. Nothing here is spoiled by a wrong turn. The meadow will keep the path warm for you."
+  }
 }
