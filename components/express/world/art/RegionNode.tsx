@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 
-export type RegionNodeState = "open" | "done" | "cleared" | "boss" | "assessment";
+export type RegionNodeState = "open" | "done" | "cleared" | "boss" | "assessment" | "assessment-done";
 
 const line = "var(--world-art-ink)";
 
@@ -32,6 +32,13 @@ const shapes: Record<RegionNodeState, ReactNode> = {
     <>
       <rect x="11" y="11" width="26" height="26" rx="5" transform="rotate(45 24 24)" fill="var(--world-node-paper)" stroke={line} strokeWidth="2.5" />
       <path d="M17 19.5H31M17 24H31M17 28.5H24.5" fill="none" stroke={line} strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
+  "assessment-done": (
+    <>
+      <rect x="11" y="11" width="26" height="26" rx="5" transform="rotate(45 24 24)" fill="var(--world-node-paper-done)" stroke={line} strokeWidth="2.5" />
+      <path d="M13.5 21L21 13.5" fill="none" stroke="var(--world-node-paper-lit)" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+      <path d="M17.2 24.4L22 29L30.6 19.6" fill="none" stroke={line} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
   boss: (
