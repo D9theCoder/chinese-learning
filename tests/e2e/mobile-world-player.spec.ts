@@ -201,22 +201,23 @@ test.describe("Express world player E2E", () => {
     await expectRevealed(page);
     await expect(page.locator(".world-player")).toBeVisible();
 
-    // Check fixed cosmic palette identity across light & dark themes on .world-player
-    const lightPalette = await page.locator(".world-player").evaluate((el) => {
-      const s = getComputedStyle(el);
-      return { bg: s.backgroundColor, color: s.color };
+    // Check fixed cosmic palette identity across light & dark themes on .world-player.
+    // The player remounts once after first paint, so both reads happen in one synchronous evaluate.
+    const palettes = await page.evaluate(() => {
+      const read = () => {
+        const style = getComputedStyle(document.querySelector(".world-player")!);
+        return { bg: style.backgroundColor, color: style.color };
+      };
+      const root = document.documentElement;
+      root.setAttribute("data-theme", "light");
+      const light = read();
+      root.setAttribute("data-theme", "dark");
+      const dark = read();
+      root.setAttribute("data-theme", "light");
+      return { light, dark };
     });
-    await page.evaluate(() => {
-      document.documentElement.setAttribute("data-theme", "dark");
-    });
-    const darkPalette = await page.locator(".world-player").evaluate((el) => {
-      const s = getComputedStyle(el);
-      return { bg: s.backgroundColor, color: s.color };
-    });
-    expect(darkPalette).toEqual(lightPalette);
-    await page.evaluate(() => {
-      document.documentElement.setAttribute("data-theme", "light");
-    });
+    expect(palettes.light.bg).not.toBe("");
+    expect(palettes.dark).toEqual(palettes.light);
 
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-level-word.png") });
 

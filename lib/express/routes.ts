@@ -66,7 +66,12 @@ export function isWorldScreenPath(pathname: string | null, version: "world" | "l
   if (segments[0] !== "express") return false;
   const path = segments.slice(1);
   if (!path.length) return version === "world";
-  return parseWorldPath(path) !== null;
+  return isStarChartPath(path) ? version === "world" : parseWorldPath(path) !== null;
+}
+
+/** The star chart (`/express/chart`): the travel screen between planets. */
+export function isStarChartPath(path: string[]): boolean {
+  return path.length === 1 && path[0] === "chart";
 }
 
 /** Inverse of `parseWorldPath`: the page address of a world screen. */
