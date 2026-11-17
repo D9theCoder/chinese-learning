@@ -1323,5 +1323,9 @@
   "{title}, level {index}": "{title}, level {index}",
   "{title}, not started": "{title}, belum dimulai",
   "{title}, open the star chart": "{title}, buka peta bintang",
-  "{title}, shadow duel {index}": "{title}, duel bayangan {index}"
+  "{title}, shadow duel {index}": "{title}, duel bayangan {index}",
+  "You are here": "Kamu di sini",
+  "{title} opens later. {current} is the only planet for now.": "{title} dibuka nanti. Untuk sekarang {current} satu-satunya planet.",
+  "{title}, coming later": "{title}, hadir nanti",
+  "{title}, you are here": "{title}, kamu di sini"
 }

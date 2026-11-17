@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { RegionPath } from "@/components/express/world/RegionPath";
-import { WorldMap } from "@/components/express/world/WorldMap";
+import { StarChart } from "@/components/express/world/chart/StarChart";
 import { Landing } from "@/components/express/world/landing/Landing";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { getExpressSource } from "@/lib/express/catalog.server";
@@ -98,7 +98,7 @@ export default async function Page({ params, searchParams }: {
   const { express } = await readAppConfig();
   if (isStarChartPath(path)) {
     if (express.version !== "world") notFound();
-    return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={firstPublishedPlanetId ?? "hsk-1"} /></Suspense>;
+    return <Suspense fallback={<ExpressLoading />}><StarChart currentPlanetId={firstPublishedPlanetId ?? "hsk-1"} /></Suspense>;
   }
   const entry = resolveExpressEntry(express.version, path, Boolean((await searchParams).item), firstPublishedPlanetId);
   if (entry.kind === "redirect") redirect(entry.href);
@@ -122,9 +122,8 @@ export default async function Page({ params, searchParams }: {
     if (world.kind === "planet" && planet.status === "published") {
       return <Suspense fallback={<ExpressLoading />}><Landing planetId={world.planetId} /></Suspense>;
     }
-    if (world.kind === "planet" || planet.status === "locked") {
-      return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={world.planetId} /></Suspense>;
-    }
+    // A locked planet cannot be entered: the star chart explains it.
+    if (planet.status === "locked") redirect("/express/chart");
     if (world.kind === "region") {
       const source = await getExpressSource();
       const totalRegions = planet.bookIds.reduce(
