@@ -67,10 +67,10 @@ export function pendingStep(progress: RegionProgress): Step {
 /* ---- Layout ------------------------------------------------------------- */
 
 /** Phone: a two-column zigzag climbing a tall scrolling column. `x` is a percent of the width, `y` px from the top. */
-export const PHONE_STEP = 84;
-const PHONE_BOSS: TrailPoint = { x: 38, y: 84 };
-const PHONE_BOSS_GAP = 112;
-const PHONE_BOTTOM = 64;
+export const PHONE_STEP = 73;
+const PHONE_BOSS: TrailPoint = { x: 38, y: 80 };
+const PHONE_BOSS_GAP = 100;
+const PHONE_BOTTOM = 60;
 const PHONE_RIGHT = [64, 67, 70, 66];
 const PHONE_LEFT = [28, 32, 27, 31];
 
@@ -80,12 +80,13 @@ const DESKTOP_BOSS: TrailPoint = { x: 84, y: 70 };
 const DESKTOP_BOSS_GAP = 96;
 const DESKTOP_BOTTOM = 56;
 
+/* The column alternates by distance from the boss, so the last stop always sits on the boss's side of the climb. */
 export function phoneTrail(count: number): TrailLayout {
   const top = PHONE_BOSS.y + PHONE_BOSS_GAP;
-  const points = Array.from({ length: count }, (_, i): TrailPoint => ({
-    x: (i % 2 === 0 ? PHONE_RIGHT : PHONE_LEFT)[Math.floor(i / 2) % 4],
-    y: top + (count - 1 - i) * PHONE_STEP,
-  }));
+  const points = Array.from({ length: count }, (_, i): TrailPoint => {
+    const j = count - 1 - i;
+    return { x: (j % 2 === 0 ? PHONE_LEFT : PHONE_RIGHT)[Math.floor(j / 2) % 4], y: top + j * PHONE_STEP };
+  });
   const last = points[0]?.y ?? top;
   return { height: last + PHONE_BOTTOM, points: [...points, PHONE_BOSS] };
 }
@@ -93,8 +94,9 @@ export function phoneTrail(count: number): TrailLayout {
 export function desktopTrail(count: number): TrailLayout {
   const top = DESKTOP_BOSS.y + DESKTOP_BOSS_GAP;
   const points = Array.from({ length: count }, (_, i): TrailPoint => {
+    const j = count - 1 - i;
     const t = count > 1 ? i / (count - 1) : 0;
-    return { x: 36 + 38 * t + (i % 2 === 0 ? -8 : 8), y: top + (count - 1 - i) * DESKTOP_STEP };
+    return { x: 36 + 30 * t + (j % 2 === 0 ? -11 : 11), y: top + j * DESKTOP_STEP };
   });
   const last = points[0]?.y ?? top;
   return { height: last + DESKTOP_BOTTOM, points: [...points, DESKTOP_BOSS] };
@@ -171,7 +173,7 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
       const next = isNext("level", index);
       const title = levelTitles.get(index) ?? t("Level {index}", { index });
       const state: TrailStopState = next ? "next" : done ? "done" : "todo";
-      const note = next ? t("Next") : done ? t("Done") : null;
+      const note = next ? null : done ? t("Done") : null;
       const stateWords = next ? t("next") : done ? t("done") : t("not started");
       return {
         key: view.node.id,
@@ -190,7 +192,7 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
     const best = "bestScore" in view ? view.bestScore : null;
     const next = isNext("assessment", index);
     const title = t("Shadow duel");
-    const note = best !== null ? t("Best {score}%", { score: best }) : next ? t("Next") : t("Not tried");
+    const note = best !== null ? t("Best {score}%", { score: best }) : next ? null : t("Not tried");
     return {
       key: view.node.id,
       kind: "duel",

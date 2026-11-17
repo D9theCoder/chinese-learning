@@ -11,7 +11,7 @@ import { cn } from "cn";
  * with a 3px bottom edge that collapses to 1px when pressed. Colours come from
  * the world palette (the same in both app themes), never from `--world-*`.
  */
-export type WorldTone = "night" | "paper" | "cinnabar" | "gold";
+export type WorldTone = "night" | "paper" | "cinnabar" | "gold" | "boss";
 export type WorldSize = "default" | "icon" | "large";
 
 // The shared Button's rules in base.css are unlayered, so a world control that
@@ -25,6 +25,8 @@ const tones: Record<WorldTone, string> = {
   paper: "bg-on-night! text-night-deep! border-on-night-edge! hover:bg-on-night!",
   cinnabar: "bg-cinnabar! text-on-night! border-quiz-cinnabar-deep! hover:bg-cinnabar!",
   gold: "bg-gold! text-night-deep! border-gold-deep! hover:bg-gold!",
+  // The boss tile: dark red ground, 2px cinnabar line, a 5px edge.
+  boss: "bg-boss-ground! text-on-night! border-x-2! border-t-2! border-x-cinnabar! border-t-cinnabar! border-b-[5px]! border-b-quiz-cinnabar-deep! active:border-b-[2px]! hover:bg-boss-ground!",
 };
 const sizes: Record<WorldSize, string> = {
   default: "h-auto min-h-11 px-4 text-(length:--type-label)",

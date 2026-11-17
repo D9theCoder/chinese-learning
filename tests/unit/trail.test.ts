@@ -26,7 +26,7 @@ describe("buildTrail", () => {
     ]);
     expect(trail.nextKey).toBe(`${REGION}-l1`);
     expect(trail.stops.filter((stop) => stop.next)).toHaveLength(1);
-    expect(trail.stops[0]).toMatchObject({ title: "Say hello", state: "next", note: "Next", name: "Level 1, Say hello, next" });
+    expect(trail.stops[0]).toMatchObject({ title: "Say hello", state: "next", note: null, name: "Level 1, Say hello, next" });
     expect(trail.stops[2]).toMatchObject({ title: "Level 3", state: "todo", note: null, name: "Level 3, Level 3, not started" });
     expect(trail.summary).toBe("0 of 5 levels done. Boss not beaten.");
   });
@@ -104,7 +104,10 @@ describe("trail layout", () => {
       const ys = layout.points.map((point) => point.y);
       expect(ys).toEqual([...ys].sort((a, b) => b - a));
       expect(layout.height).toBeGreaterThan(ys[0]);
-      for (const point of layout.points) expect(point.x).toBeGreaterThan(10), expect(point.x).toBeLessThan(90);
+      for (const point of layout.points) {
+        expect(point.x).toBeGreaterThan(10);
+        expect(point.x).toBeLessThan(90);
+      }
     }
   });
 
@@ -115,6 +118,18 @@ describe("trail layout", () => {
 
   it("keeps a six-level region (8 stops and the boss) inside one desktop screen of 720px", () => {
     expect(desktopTrail(8).height).toBeLessThanOrEqual(740);
+  });
+
+  it("ends beside the boss: the last stop sits left of it on both layouts", () => {
+    for (const layout of [phoneTrail(6), phoneTrail(8), desktopTrail(6), desktopTrail(8)]) {
+      const points = layout.points;
+      expect(points.at(-2)!.x).toBeLessThan(points.at(-1)!.x);
+    }
+  });
+
+  it("keeps consecutive desktop stops at least 130px apart across on a 820px stage", () => {
+    const { points } = desktopTrail(8);
+    for (let i = 1; i < 8; i++) expect(Math.abs(points[i].x - points[i - 1].x) * 8.2).toBeGreaterThan(130);
   });
 
   it("draws one S-curve per gap", () => {
