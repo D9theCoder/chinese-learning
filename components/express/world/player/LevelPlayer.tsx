@@ -24,6 +24,7 @@ import {
   saveLevelDraft,
 } from "@/lib/express/world/session-storage";
 import { playWorldSound } from "@/lib/express/world/sound";
+import { levelStars } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
@@ -137,6 +138,7 @@ export function LevelPlayer({
         id: next.session.nodeId,
         planetId,
         regionId: next.session.regionId,
+        stars: levelStars(next.session.practiceResults),
       });
     }
   }

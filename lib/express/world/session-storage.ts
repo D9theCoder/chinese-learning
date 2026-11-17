@@ -24,6 +24,7 @@ import {
   saveSession,
 } from "./storage.client";
 import type { NodeAddress } from "./progress";
+import type { Stars } from "./stars";
 import type { RegionWord } from "./types";
 
 const LEVEL_DRAFT_PREFIX = "ez-world-level-draft:";
@@ -171,7 +172,7 @@ export async function submitPaperAttempt(
 }
 
 export async function completeLevelAttempt(
-  node: NodeAddress,
+  node: NodeAddress & { stars?: Stars },
   database: LearningDatabase = defaultDb,
   now = new Date().toISOString(),
 ): Promise<void> {

@@ -235,10 +235,11 @@ const schemas = {
     regionId: worldId,
     kind: z.enum(["level", "assessment", "boss"]),
     done: z.boolean().optional(),
+    stars: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     bestScore: z.number().int().min(0).max(100).optional(),
     attempts: z.number().int().min(0).max(1_000_000),
     updatedAt: timestamp,
-  }).strict().refine((value) => (value.kind === "level" ? value.bestScore === undefined : value.done === undefined)),
+  }).strict().refine((value) => (value.kind === "level" ? value.bestScore === undefined : value.done === undefined && value.stars === undefined)),
   // Finished attempts only; the paper in progress stays on this device.
   worldAttempts: z.object({
     id: z.uuid(),

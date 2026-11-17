@@ -2,6 +2,7 @@ import type { WorldAttempt, WorldNodeRecord } from "@/lib/storage/db.client";
 import { regionNodes } from "./planets";
 import type { Planet, WorldNode } from "./types";
 import { passesBoss } from "./scoring";
+import { bestStars, type Stars } from "./stars";
 
 /** Where a node lives; enough to key a progress row. */
 export type NodeAddress = { id: string; planetId: string; regionId: string };
@@ -9,9 +10,9 @@ export type NodeAddress = { id: string; planetId: string; regionId: string };
 /** G2: a published planet is fully open, with no order to follow; a locked one cannot be entered. */
 export const isPlanetOpen = (planet: Pick<Planet, "status">) => planet.status === "published";
 
-/** Level done (G6 of the plan): the learner reached the last step. Replays keep it done. */
-export function markLevelDone(previous: WorldNodeRecord | undefined, node: NodeAddress, now: string): WorldNodeRecord {
-  return { id: node.id, planetId: node.planetId, regionId: node.regionId, kind: "level", done: true, attempts: (previous?.attempts ?? 0) + 1, updatedAt: now };
+/** Level done (G6 of the plan): the learner reached the last step. Replays keep it done and keep the best stars. */
+export function markLevelDone(previous: WorldNodeRecord | undefined, node: NodeAddress, now: string, earned: Stars = 1): WorldNodeRecord {
+  return { id: node.id, planetId: node.planetId, regionId: node.regionId, kind: "level", done: true, stars: bestStars(previous?.stars, earned), attempts: (previous?.attempts ?? 0) + 1, updatedAt: now };
 }
 
 /** Folds a finished paper into its node: attempts count up and only the best score is kept (G4). */

@@ -3,12 +3,13 @@
 import { db as defaultDb, type LearningDatabase, type WorldAttempt, type WorldNodeRecord, type WorldSession } from "@/lib/storage/db.client";
 import type { Paper } from "./papers";
 import { markLevelDone, recordAttempt, type NodeAddress } from "./progress";
+import type { Stars } from "./stars";
 import { passesBoss, scorePaper, type ItemResponse, type ItemResult } from "./scoring";
 
-/** Marks a level done. Replays only bump the attempt count; done stays done. */
-export async function saveLevelDone(node: NodeAddress, database: LearningDatabase = defaultDb, now = new Date().toISOString()) {
+/** Marks a level done with the run's stars. Replays bump the attempt count and keep the best stars. */
+export async function saveLevelDone(node: NodeAddress & { stars?: Stars }, database: LearningDatabase = defaultDb, now = new Date().toISOString()) {
   await database.transaction("rw", database.worldNodes, async () => {
-    await database.worldNodes.put(markLevelDone(await database.worldNodes.get(node.id), node, now));
+    await database.worldNodes.put(markLevelDone(await database.worldNodes.get(node.id), node, now, node.stars));
   });
 }
 
