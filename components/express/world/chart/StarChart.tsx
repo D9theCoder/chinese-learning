@@ -123,13 +123,15 @@ type StageProps = {
 function Stage({ layout, className, planets, currentId, traveling, onTravel, onLocked }: StageProps) {
   const t = useT();
   const placed = assignSlots(planets, currentId, layout.slots.length);
+  // Fit the area, but never smaller than the labels can bear: a small screen scrolls instead.
   const box: CSSProperties = {
     aspectRatio: `${layout.width} / ${layout.height}`,
-    width: `min(100cqw, 100cqh * ${layout.width / layout.height})`,
+    width: `min(100cqw, max(${layout.width > 600 ? 720 : 340}px, 100cqh * ${layout.width / layout.height}))`,
   };
   return (
-    <div className={cn("absolute inset-0 [container-type:size]", className)}>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={box}>
+    <div className={cn("absolute inset-0 overflow-y-auto overscroll-contain [container-type:size]", className)}>
+      <div className="flex min-h-full items-center justify-center">
+      <div className="relative shrink-0" style={box}>
         <svg aria-hidden="true" focusable="false" viewBox={`0 0 ${layout.width} ${layout.height}`} className={cn("pointer-events-none absolute inset-0 size-full overflow-visible transition-opacity duration-300", traveling && "opacity-0")}>
           <g fill="none" className="stroke-gold" strokeWidth="1">
             {layout.orbits.radii.map((radius, index) => (
@@ -171,7 +173,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                       "pointer-events-auto absolute -translate-1/2 rounded-full! border! border-gold-deep! bg-night! p-0! hover:bg-night! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow transition-opacity duration-300",
                       traveling && "opacity-0",
                     )}
-                    style={{ ...place, width: pct(spot.size, layout.width), aspectRatio: "1", minHeight: 0 }}
+                    style={{ ...place, width: `max(44px, ${pct(spot.size, layout.width)})`, aspectRatio: "1" }}
                   />
                 )}
                 <div
@@ -198,6 +200,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
             );
           })}
         </ul>
+      </div>
       </div>
     </div>
   );
