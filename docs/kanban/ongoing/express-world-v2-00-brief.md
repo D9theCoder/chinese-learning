@@ -1,7 +1,8 @@
 # Express world v2: brief
 
-Date: 2026-11-17. Status: **design discussion. No app code until the owner
-approves a comp** (§7). The first revamp's handoffs, decision log and evidence
+Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite is in progress; no world screen
+code until the owner approves a comp** (§7). Files: 00 this brief, 01 the
+Ge-chan sprite, 02 the world build spec. The first revamp's handoffs, decision log and evidence
 are in `docs/kanban/completed/express-revamp-17-11-2026/`.
 
 ## 1. Why a v2
@@ -85,6 +86,40 @@ Also: **A10 card surfaces (PR #49):** keep the 3D look, remove the coloured top
 bar ("upper eyebrow"). **Art was deferred** in the previous answer; this round
 asks for a Ge-chan character and complex planets, see §5 question 2.
 
+## 3b. Owner answers (2026-11-17, round 3): these settle §5
+
+1. **Colour: our scheme.** The world uses the copybook palette, not new
+   world colours: `night-deep` and `night` grounds, `on-night` paper-white
+   text, `gold` linework and scoring, `cinnabar` for the boss and seals,
+   `rule` / `accent` grid green for progress and the planet's life. No
+   blue/purple additions, no gradient washes on UI. Gradients are allowed only
+   inside illustrations for light and shade (assumed; confirm with the first
+   sample planet).
+2. **Ge-chan sprite first,** drawn by the advisor, with an **anime-like body**
+   (file `express-world-v2-01-ge-chan-sprite.md`). Planets and the rest of the
+   art come after the sprite.
+3. **No talking voice for now.** The **main story** is written by **DeepSeek
+   v4.1 flash 1017 at low reasoning in opencode** (the story writer), within
+   the content rules in file 02 §8.
+4. **Landing on the current planet,** star chart one tap away: agreed.
+5. **One metaphor per zoom level:** agreed.
+6. **SVG can be very detailed:** the owner disagrees that SVG cannot match the
+   references; it need not match a 3D render but should be richly detailed.
+   **The owner fully agrees** with the SVG technique and both alternatives
+   (file 02 §9 has the details): layered vector painting clipped to the
+   sphere, procedural `feTurbulence` textures seeded per planet, engraved
+   hatching and brass rings, slow CSS layer motion; **pre-rendered to WebP at
+   build** for the chart and thumbnails with only the focused planet live; and
+   **a small WebGL shader** for the focused planet if a sample planet still
+   feels flat in SVG.
+7. **Chrome:** only the main navigation stays (bottom bar on phones, the left
+   rail on desktop). The app header and every other menu, floating note and
+   launcher are hidden on Express world screens.
+8. **Word list and Grammar:** the §4 recommendation is accepted.
+9. **Everything in one go:** stars, the boss shield and reveal, the
+   assessment framing and Ge-chan's animations are all specified now (file 02),
+   not phased.
+
 ## 4. Recommendation for answer 11
 
 Word list and Grammar become **copybook paper pages entered from the world**:
@@ -101,7 +136,7 @@ These two pages would follow the app theme (light and dark), unlike the world
 screens. First screen: one back control, title, sticky search with filters
 behind one control, then content. **Needs an owner yes.**
 
-## 5. Open questions (each blocks the comp)
+## 5. Questions put to the owner (answered in §3b; kept for the reasoning)
 
 1. **Colour.** The reference is deep blue with gold and a nebula, but the owner
    rejects blue/purple and gradients. Proposed direction: take the

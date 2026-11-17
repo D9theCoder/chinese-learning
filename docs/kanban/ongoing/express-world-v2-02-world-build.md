@@ -1,0 +1,202 @@
+# Express world v2, file 02: the world build spec
+
+Date: 2026-11-17. Read `express-world-v2-00-brief.md` (decisions, §3b) first.
+Everything below is specified in one go at the owner's request; the build
+order is §12. No screen code until the owner approves the comp (§11).
+
+## 1. Principles
+
+- **A game, not a page.** Each screen is one place with one job, entered and
+  left like a game screen. No long single page stacking every section.
+- **Our palette** (brief §3b.1): `night-deep` / `night` grounds, `on-night`
+  text, `gold` linework and scores, `cinnabar` for the boss and seals, grid
+  green (`rule`, `accent`) for life and progress. No blue/purple additions, no
+  gradient washes on UI surfaces, no outlined card grids: anything pressable is
+  the raised 3D control (V2) and anything else is ground, not a card.
+- **No tags, no eyebrows, no jargon.** Status is shown by an object's shape or
+  light plus one plain line ("3 of 5 levels · Boss not beaten").
+- **Two names only:** the planet and the region (from data). No "Region 1",
+  "Route nodes", "Star chart · Planets", "Command Deck".
+- **Same in both app themes** for world screens; Word list and Grammar follow
+  the app theme (§7).
+- **Accessibility holds:** every planet, region, level and boss is a real
+  focusable control with a name and state; 44px targets; visible focus;
+  reduced motion shows resting art; nothing relies on colour alone.
+
+## 2. Chrome (brief §3b.7)
+
+On every Express world screen only the main navigation remains: the bottom
+bar on phones and the left rail on desktop. The app header (logo, search,
+theme switch, settings), the tutor launcher, Ge-chan's floating fun-fact note
+and any other floating control are hidden. Each world screen provides its own
+back control where it needs one (top-left, icon plus accessible name).
+
+## 3. Planet landing (`/express`)
+
+The first screen answers "what do I do now".
+
+- **Ground:** the planet's horizon fills the screen edge to edge (no panel,
+  no margin frame), with a fine starfield and the planet's own art (§9).
+- **Region picture (one metaphor):** the planet's 15 regions are **lantern
+  stars of a constellation** drawn in the old Chinese star-chart manner
+  (stars as small circles joined by fine lines, as on the Dunhuang star
+  chart). A region's star is dim until its boss is beaten; beating it lights
+  the lantern and draws the line to the next star. Region stars sit on a
+  winding route so the learner scrolls a short way through the constellation
+  on a phone; the current region is centred on arrival.
+- **Continue:** one large raised button within thumb reach: "Continue: The
+  Hello Gate, level 3" (or "Start: The Hello Gate").
+- **Ge-chan** (file 01 sprite) stands near the Continue button and speaks one
+  line in a bubble on arrival, then rests.
+- **Corner controls only:** the planet chip (planet art at small size and its
+  name) opens the star chart (§4); Word list and Grammar are two book icons
+  (they open §7). No other cards on this screen.
+- **Selecting a region** opens the region (§5).
+
+## 4. Star chart (travel screen)
+
+Inspired by a space game's navigation map (composition only, not its look):
+
+- Full screen, `night-deep` ground, starfield, concentric **orbit lines** in
+  fine gold, and each planet set in a frame drawn from **a Chinese armillary
+  sphere (浑仪) or a luopan ring** (not a copied compass frame), with its name
+  on a hairline rule beneath.
+- Portrait first: planets placed along a gentle vertical orbit so all fit on
+  a 390px screen without panning; landscape and desktop spread them across
+  orbits.
+- The published planet is lit and animated; locked planets are dormant
+  silhouettes with their names and "Coming later" in words; selecting one
+  explains, it does not navigate.
+- Selecting a published planet travels there (a short zoom transition;
+  reduced motion cuts directly) and lands on §3.
+
+## 5. Region
+
+- Opens over the landing as its own screen: region name, Ge-chan's one-line
+  hook, and the region's nodes as a **short trail** (L1 L2 L3 A1 L4 L5 … boss)
+  climbing toward the boss at the top.
+- **Nodes** use `RegionNode` shapes per state (open, done with stars,
+  assessment, boss); stars (§6.1) show under done levels; the boss node shows
+  its readiness (§6.3).
+- No list of cards, no "8 steps · 4 min" tags; one plain line per node only
+  where needed.
+
+## 6. Play
+
+### 6.1 Level player and stars
+
+- Bigger Hanzi, Ge-chan beside the question (not floating), Previous as an
+  icon button, one primary action at the bottom, `ResultBand` feedback.
+- **Stars per practice level:** 1 star for finishing, 2 for at most one miss,
+  3 for a perfect run. Stored per level (new field on the world node record;
+  Dexie migration, backups include it). Replaying keeps the best. The
+  result shows the stars earned and Ge-chan's mood (cheer at 3, neutral at
+  2, worried at 1).
+
+### 6.2 Boss: shield and reveal
+
+- **Intro:** the boss, its name from data, 12 questions, pass mark 75, Ge-chan
+  beside it with one line.
+- **During:** the boss carries a shield of N segments (one per question). Each
+  **answered** question cracks one segment with **identical sound, timing and
+  visuals whether the answer was right or wrong**, so nothing leaks (answers
+  stay hidden until the end).
+- **Reveal (the climax):** after the last answer the shield breaks and the
+  answers play back one by one; each correct answer lands a hit, handwriting
+  credit lands a partial hit, misses whiff. The boss's health bar falls with
+  the running score; at 75% or more the boss is defeated (seal, confetti,
+  Ge-chan cheer, the region's lantern star lights on the landing); below, the
+  boss survives (Ge-chan worried, Retry and Back to region). The full answer
+  key follows. A Skip control jumps to the end; reduced motion shows the static
+  result and answer key at once.
+
+### 6.3 Assessments: "Shadow duel"
+
+- Framed as a duel with the boss's **shadow**: a hologram of the region's
+  boss in the same art, desaturated. Same deferred-answer rules and reveal as
+  the boss, shorter (one assessment per three levels, G4), **scored, not
+  counted**.
+- Its best score charges the **boss readiness** shown on the boss node
+  ("Ready" at 75% or more in the latest shadow duel), a hint, never a gate
+  (G2: no forced order).
+
+### 6.4 Sound and motion
+
+Existing synthesised sound effects and the Settings toggle stay; add shield
+crack, hit, whiff, defeat and survive cues. All motion is off under reduced
+motion and when Celebrations are off.
+
+## 7. Word list and Grammar (brief §4)
+
+Copybook paper pages entered from the landing's book icons, following the app
+theme. First screen: one back control, the title, a sticky search with
+filters behind one control, then content. Deeper pages (a chapter's words, a
+grammar point) already use the paper style and stay.
+
+## 8. Story
+
+- **Writer:** DeepSeek v4.1 flash 1017 at low reasoning in opencode (owner
+  decision). The orchestrator briefs it and reviews its output against these
+  rules; the owner is the final reviewer (D4).
+- **Shape:** an arrival scene per planet; a short beat per region (intro hook
+  on entry, a line after the boss falls, a line after it survives); boss
+  names and one-line taunts. English narrative; Ge-chan's Chinese lines use
+  only words the region has taught (D6) and never cross HSK levels.
+- **Where:** authored content under `content/express/` validated by
+  `scripts/validate-express-content.mjs` (extend the schema for story beats).
+  `books/` is never edited.
+- **No voice** for now.
+
+## 9. Art (advisor-written SVG, one item per call)
+
+**Technique (owner agreed, including both alternatives):**
+
+1. **Layered vector painting:** each planet is 30 to 80 shapes (base sphere,
+   bands, continents, cloud layers, atmosphere rim, day/night terminator)
+   clipped to the sphere with `clipPath`, shaded with radial gradients and
+   highlights. Gradients are allowed inside illustrations only.
+2. **Procedural texture:** `feTurbulence` with displacement and lighting
+   filters for clouds, crusts, ice and dust, seeded per planet so each surface
+   is unique.
+3. **Engraved linework:** hatching and stippling patterns and thin brass
+   rings, matching the armillary-sphere frames.
+4. **Motion:** slow cloud drift, ring turn and a glint pass via CSS on layers;
+   resting picture under reduced motion.
+5. **Alternative A, pre-rendering (adopted):** the SVG stays the source; a
+   build script exports each planet to a small WebP for the star chart and
+   thumbnails; only the focused planet renders live and animated.
+6. **Alternative B, WebGL (on standby):** a small dependency-free fragment
+   shader for the focused planet (a lit, rotating sphere) with the WebP as its
+   static fallback, used only if a sample planet still feels flat in SVG.
+
+**Items, in order:** the Ge-chan sprite (file 01); one sample planet (HSK 1)
+to agree fidelity; the armillary frame; the region lantern star (dim, lit);
+the boss shield and hit effects; the boss shadow treatment; the remaining
+planets; bosses (count still open: one shared design today).
+
+## 10. A10 card surfaces (carried)
+
+PR #49: remove the coloured top accent bar, keep the raised 3D edge and the
+corner grid, then roll out to the remaining inventoried screens. Independent
+of the world; can proceed now.
+
+## 11. Comp and approval
+
+Before world screen code: a comp of the landing, the star chart, a region and
+the boss (intro, mid-fight, reveal) at 390px and 1280px, using the new
+Ge-chan sprite and the sample planet. The owner approves it; then `DESIGN.md`,
+the impeccable sidecar and the "EZ Chinese" design-system artifact are
+rewritten in the same change as the build.
+
+## 12. Build order
+
+1. Ge-chan sprite (file 01). 2. Sample planet and armillary frame.
+3. Comp (§11) and approval. 4. Chrome and landing (§2, §3). 5. Star chart
+(§4). 6. Region (§5). 7. Player and stars (§6.1). 8. Boss shield and reveal
+(§6.2). 9. Shadow duel (§6.3). 10. Word list and Grammar (§7). 11. Story
+(§8), in parallel once the schema exists. 12. Remaining art. A10 (§10) can run
+at any time.
+
+Design and art: the Claude worker with the advisor, or the orchestrator.
+Gemini workers: mechanical work only (tests, wiring, migration, cleanup).
+Merge gate: the orchestrator checks the first phone screen against the comp.
