@@ -1,4 +1,5 @@
 "use client";
+import { isHiddenSectionId } from "@/lib/lessons/hidden-sections";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 import { useLiveQuery } from "dexie-react-hooks";
@@ -44,7 +45,7 @@ export function LessonCatalog({ lessons }: { lessons: LessonSummary[] }) {
         {lessons.map((lesson) => {
           const sectionPrefix = `${lesson.id}-s`;
           const studiedCount =
-            progressByLesson.get(lesson.id)?.completedSectionIds.filter((id) => id.startsWith(sectionPrefix))
+            progressByLesson.get(lesson.id)?.completedSectionIds.filter((id) => id.startsWith(sectionPrefix) && !isHiddenSectionId(id))
               .length ?? 0;
           const flaggedCount = Object.values(marks).filter(
             (mark) => mark.flagged && mark.id.startsWith(sectionPrefix),

@@ -25,6 +25,7 @@ import { SourceDetails } from "@/components/source/SourceDetails";
 import { characters, object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 import type { Section } from "@/lib/corpus/lesson.generated";
+import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 import { displayExercise, readExercise } from "@/lib/exercises/types";
 import grammarAssignments from "@/lib/express/curation/grammar.json";
 import { expressUrl } from "@/lib/express/routes";
@@ -341,6 +342,7 @@ function buildStepsForLearningSection(
       });
       break;
     }
+    // Practice drills (the textbook's "classroom_activity" type); shown as ordinary practice.
     case "classroom_activity": {
       const activities = records(section.content.activities);
       const drills = records(section.content.drills);
@@ -390,7 +392,7 @@ function buildStepsForLearningSection(
 
 function sectionLabel(section: Section, t: ReturnType<typeof useT>): string {
   const title = section.title?.en ?? section.title?.zh;
-  return title ? `${section.order}. ${title}` : `${section.order}. ${t(section.type)}`;
+  return title ? `${section.order}. ${title}` : `${section.order}. ${t(sectionTypeLabel(section.type))}`;
 }
 
 function buildAllBlocks(plan: ExpressLessonDetail["plan"]): LessonSectionBlock[] {

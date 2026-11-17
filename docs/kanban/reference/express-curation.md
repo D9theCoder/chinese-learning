@@ -1,7 +1,7 @@
 # Express Learn curation
 
 This metadata is an app-owned selection layer over canonical source records. It
-stores stable course and topic labels, reviewed grammar categories, source IDs,
+stores stable course labels, reviewed grammar categories, source IDs,
 and editorial rationales. It contains no copied Chinese, printed pinyin, source
 translations, or learning-aid text. The learner-facing material must resolve
 from the referenced corpus records and existing attributed aids.
@@ -34,25 +34,10 @@ Current primary category counts:
 - Phrase: 17
 - Sentence: 15
 
-## Topic selection
+## Topics (removed)
 
-The 12 everyday HSK 1 topic groups, plus Essentials, use only canonical
-vocabulary and sentence IDs. Their order follows the proposed Express catalog. Each entry has a short inclusion rationale;
-context IDs preserve the source turn needed to understand some replies. Sources
-remain read-only and repeated textbook occurrences retain their own IDs.
-
-The published `essentials` topic has exactly 40 distinct sentence IDs and 40
-distinct source texts. Each selected record has printed pinyin and an existing
-English meaning: the current selected records use exact-text English learning
-aids from `lib/learning/translations/`. These are app-authored aids, not
-validated textbook translations. The selection excludes comprehension-question
-records and source utterances with no supplied pinyin or usable English aid.
-Short replies that depend on another turn carry `contextIds`; standalone questions
-ask a clear question without requiring an unseen answer or story.
-
-Other topics are reviewed source groupings and may reuse the same canonical
-record when it supports more than one everyday task. Their IDs and rationales do
-not duplicate the source wording.
+The Specialized HSK topics collections, including the 40 essential sentences, were
+removed on 2026-11-17; `topics.json` and its Indonesian strings no longer exist.
 
 ## Review evidence and limits
 
@@ -61,5 +46,5 @@ files, `generated/grammar-index.json`, `generated/sentence-index.json`,
 `generated/vocabulary-index.json`, and the existing lesson-specific English aid
 modules. The source snapshot contains 15 lessons, 54 grammar points, and 334
 indexed sentence records. Those totals do not imply that every record is suitable
-for an essentials collection. Existing source verification labels are not
+for any collection. Existing source verification labels are not
 independent proof of transcription accuracy.

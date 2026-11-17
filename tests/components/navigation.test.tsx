@@ -18,7 +18,7 @@ describe("grouped mobile navigation", () => {
   it.each([
     ["/", "Home"], ["/learn", "Learn"], ["/lessons/4", "Learn"],
     ["/appendices/dc2-ec1-app-lp01", "Learn"],
-    ["/express/topics/hsk-1-curated/essentials", "Learn"],
+    ["/express/words/dc2-ec1/4", "Learn"],
     ["/practice", "Practice"], ["/writing", "Practice"],
     ["/quiz", "Practice"], ["/quiz/play", "Practice"],
     ["/review", "Review"], ["/vocabulary", "Search"],

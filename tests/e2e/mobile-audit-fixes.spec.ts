@@ -23,7 +23,6 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
     ["/express/words", "Word list · Express Learn"],
     ["/express/grammar/word?book=dc2-ec1", "Word grammar · Express Learn"],
     ["/express/words/dc2-ec1/15", "Chapter 15 words: 大学生可以打工吗 · Express Learn"],
-    ["/express/topics/hsk-1-curated/essentials", "40 Essential Sentences · HSK 1 · Express Learn"],
   ]) {
     await page.goto(route);
     await expect(page).toHaveTitle(route === "/" ? title : `${title} | EZ Chinese`);

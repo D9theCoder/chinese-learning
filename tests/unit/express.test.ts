@@ -7,7 +7,6 @@ vi.mock("server-only", () => ({}));
 import { loadCatalog } from "@/lib/express/catalog.server";
 import { createExpressService, parseBrowse } from "@/lib/express/projection.server";
 import { createRepository } from "@/lib/corpus/repository";
-import { findRecord } from "@/lib/corpus/content";
 import { computeCorpusRevision } from "@/lib/corpus/version.server";
 
 let service: Awaited<ReturnType<typeof createExpressService>>;
@@ -56,20 +55,6 @@ describe("Express canonical browsing", () => {
     }
     expect(total).toBe(501);
   });
-  it("resolves 40 distinct essentials, pinyin, exact aids and required context without changing source nulls", async () => {
-    const page = await service.topicEntries("hsk-1-curated", "essentials", browse("limit=100"));
-    expect(page.entries).toHaveLength(40);
-    expect(new Set(page.entries.map((entry) => String(entry.record.hanzi).normalize("NFKC").replace(/[\p{P}\p{Z}]/gu, ""))).size).toBe(40);
-    const repository = await createRepository(process.cwd());
-    for (const entry of page.entries) {
-      expect(String(entry.record.pinyin)).toMatch(/\S/);
-      expect(entry.english.text).toMatch(/\S/);
-      expect(entry.english.provenance).toBe("learning_aid");
-      expect(entry.record.translation ?? null).toBeNull();
-      expect(entry.record).toEqual(findRecord(await repository.getLesson(entry.locator.lessonNumber), entry.locator.itemId));
-      for (const context of entry.context ?? []) expect(context.record.id).toBe(context.locator.itemId);
-    }
-  });
   it("preserves nested grammar structures and source English precedence", async () => {
     const point = await service.grammarDetail("dc2-ec1", "sentence", "dc2-ec1-l04-g01");
     expect(point.english.provenance).toBe("source");
@@ -87,8 +72,6 @@ describe("Express canonical browsing", () => {
     expect(second.entries[0].record.id).not.toBe(first.entries[0].record.id);
     await expect(service.words(browse(`book=dc2-ec1&lesson=5&after=${first.next_cursor}`))).rejects.toMatchObject({ status: 409 });
     await expect(service.words(browse("book=missing&lesson=4"))).rejects.toMatchObject({ status: 404 });
-    expect(service.courseTopics("hsk-2-curated").topics).toEqual([]);
-    await expect(service.topicEntries("hsk-2-curated", "essentials", browse(""))).rejects.toMatchObject({ status: 404 });
   });
   it("generates deterministically, rejects stale catalogs, and discovers a future chapter/book with over 50 words", async () => {
     function generate(output: string) {

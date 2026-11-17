@@ -15,7 +15,7 @@ const sealUrl = (codepoint) => `https://raw.githubusercontent.com/frankslin/kaiy
 
 // Simplified marks with the Unicode Seal codepoints of their Shuowen forms.
 // Seal script predates simplification, so 复习 is carved as 復習 and 学习 as 學習; 汇 takes the
-// Shuowen headword 㣇 (彙), 法 its headword 灋, and 话 its headword 譮 (話).
+// Shuowen headword 㣇 (彙) and 法 its headword 灋.
 // One named export per mark, so each page bundles only the marks it shows.
 const marks = {
   reviewMark: { text: "复习", traditional: "復習", seal: ["3D574", "3DA20"] },
@@ -23,7 +23,6 @@ const marks = {
   savedMark: { text: "收藏", traditional: "收藏", seal: ["3D946", "3D314"] },
   vocabularyMark: { text: "词汇", traditional: "詞㣇", seal: ["3E9FF", "3EB73"] },
   grammarMark: { text: "语法", traditional: "語灋", seal: ["3D68C", "3EC2C"] },
-  topicsMark: { text: "话题", traditional: "譮題", seal: ["3D6E1", "3E94B"] },
   studyMark: { text: "学习", traditional: "學習", seal: ["3D964", "3DA20"] },
 };
 

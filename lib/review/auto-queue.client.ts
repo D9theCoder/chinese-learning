@@ -2,8 +2,7 @@
 import { db } from "@/lib/storage/db.client";
 import { expressUrl } from "@/lib/express/routes";
 import type { ExpressEnvelope, GrammarIndexResponse } from "@/lib/express/types";
-import { enrollGrammarBatch, enrollSentenceBatch, enrollVocabularyBatch, enrollWriting } from "./fsrs";
-import { studiedTopicSentences } from "./topic-sentences.client";
+import { enrollGrammarBatch, enrollVocabularyBatch, enrollWriting } from "./fsrs";
 import { chapterWords, json, type Overview } from "./words.client";
 import { exerciseMissWordIds, queueAllowance, rankQueue, writingReserve, type ExerciseMiss, type QueueReason, type QueueWord } from "./auto-queue";
 
@@ -84,9 +83,8 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   const mistakeCharacters = new Set(troubled.map((attempt) => attempt.character));
   const studiedLessons = new Set(progress.filter((entry) => entry.completedSectionIds.length > 0).map((entry) => entry.lessonNumber));
   const studiedSections = new Set(progress.flatMap((entry) => entry.completedSectionIds));
-  const studiedItems = new Set(marks.filter((mark) => mark.studied).map((mark) => mark.id));
   const evidenceIds = [...Object.keys(missed), ...missedExercises, ...exerciseMisses.map((miss) => miss.exerciseId), ...flagged];
-  if (!studiedLessons.size && !studiedSections.size && !studiedItems.size && !evidenceIds.length && !mistakeCharacters.size) return empty;
+  if (!studiedLessons.size && !studiedSections.size && !evidenceIds.length && !mistakeCharacters.size) return empty;
 
   const overview = await json<Overview>(expressUrl({ kind: "overview" }));
   const chapters = overview.data.books
@@ -129,25 +127,17 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
     // Vocabulary queueing continues even if the grammar index is unavailable.
   }
 
-  try {
-    // Sentences marked studied inside HSK topics queue as cards of their own.
-    candidates.push(...(await studiedTopicSentences(overview.data.courses ?? [], studiedItems)));
-  } catch {
-    // Vocabulary and grammar queueing continue without topic sentences.
-  }
-
   const enrolled = new Set(cards.map((card) => card.sourceItemId));
   // Hold slots for writing recall so a large chapter cannot crowd it out.
   const reserve = writingReserve(troubled, new Set(cards.map((card) => card.id)), allowance, maxWritingCards);
   const picks = rankQueue(
     candidates,
-    { missed, missedExercises, flagged, mistakeCharacters, studiedLessons, studiedSections, studiedItems },
+    { missed, missedExercises, flagged, mistakeCharacters, studiedLessons, studiedSections },
     enrolled,
   ).slice(0, allowance - reserve);
   const vocabPicks = picks.filter((pick) => (pick.word.kind ?? "vocab") === "vocab");
   const grammarPicks = picks.filter((pick) => pick.word.kind === "grammar");
-  const sentencePicks = picks.filter((pick) => pick.word.kind === "sentence");
-  const [addedVocab, addedGrammar, addedSentences] = await Promise.all([
+  const [addedVocab, addedGrammar] = await Promise.all([
     enrollVocabularyBatch(vocabPicks.map((pick) => pick.word), revision),
     enrollGrammarBatch(
       grammarPicks.map((pick) => ({
@@ -157,17 +147,8 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
       })),
       revision,
     ),
-    enrollSentenceBatch(
-      sentencePicks.map((pick) => ({
-        id: pick.word.id,
-        hanzi: pick.word.hanzi,
-        pinyin: pick.word.pinyin,
-        english: pick.word.meaning,
-      })),
-      revision,
-    ),
   ]);
-  const added = [...addedVocab, ...addedGrammar, ...addedSentences];
+  const added = [...addedVocab, ...addedGrammar];
   const addedIds = new Set(added);
   const reasons: Partial<Record<QueueReason, number>> = {};
   for (const pick of picks) {

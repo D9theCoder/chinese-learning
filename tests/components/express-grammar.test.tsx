@@ -56,9 +56,7 @@ const overview: ExpressOverview = {
       status: "published",
       bookIds: ["dc2-ec1"],
       alignment: "unverified",
-      coverage: "Core HSK 1 topics",
-      topicCount: 2,
-      entryCount: 2,
+      coverage: "Core HSK 1",
     },
     {
       id: "hsk-2-curated",
@@ -68,8 +66,6 @@ const overview: ExpressOverview = {
       bookIds: [],
       alignment: "unverified",
       coverage: "Upcoming",
-      topicCount: 0,
-      entryCount: 0,
     },
   ],
   coverage: { words: 2, grammar: 3, unclassified: 0 },
@@ -168,67 +164,6 @@ const grammarDetailEntry: LearningEntry = {
   aids: {},
 };
 
-const topicMeta = {
-  id: "essentials",
-  courseId: "hsk-1-curated",
-  order: 1,
-  title: "40 Essential Sentences",
-  description: "Everyday phrases",
-  featured: true,
-  entryCount: 2,
-};
-
-const topicMeta2 = {
-  id: "food-and-drink",
-  courseId: "hsk-1-curated",
-  order: 2,
-  title: "Food & Drink",
-  description: "Ordering meals",
-  featured: false,
-  entryCount: 1,
-};
-
-const topicEntries: LearningEntry[] = [
-  {
-    locator: {
-      bookId: "dc2-ec1",
-      lessonId: "dc2-ec1-l04",
-      lessonNumber: 4,
-      sectionId: "dc2-ec1-l04-s02",
-      sectionOrder: 2,
-      itemId: "dc2-ec1-l04-d01",
-      kind: "sentence",
-      order: 1,
-    },
-    record: { id: "dc2-ec1-l04-d01", hanzi: "你学习汉语吗？", pinyin: "Nǐ xuéxí Hànyǔ ma?" },
-    group: "Dialogue",
-    source: { source_id: "dc2-ec1" },
-    verification: { status: "reviewed" },
-    sourceHref: "/lessons/4?view=source#dc2-ec1-l04-s02",
-    english: { text: "Do you study Chinese?", provenance: "learning_aid" },
-    aids: {},
-  },
-  {
-    locator: {
-      bookId: "dc2-ec1",
-      lessonId: "dc2-ec1-l04",
-      lessonNumber: 4,
-      sectionId: "dc2-ec1-l04-s02",
-      sectionOrder: 2,
-      itemId: "dc2-ec1-l04-d02",
-      kind: "sentence",
-      order: 2,
-    },
-    record: { id: "dc2-ec1-l04-d02", hanzi: "我学习汉语。", pinyin: "Wǒ xuéxí Hànyǔ." },
-    group: "Dialogue",
-    source: { source_id: "dc2-ec1" },
-    verification: { status: "reviewed" },
-    sourceHref: "/lessons/4?view=source#dc2-ec1-l04-s02",
-    english: { text: "I study Chinese.", provenance: "learning_aid" },
-    aids: {},
-  },
-];
-
 function mockFetch() {
   vi.stubGlobal(
     "fetch",
@@ -243,24 +178,6 @@ function mockFetch() {
         return new Response(JSON.stringify(envelope(grammarDetailEntry)), {
           headers: { "Content-Type": "application/json" },
         });
-      }
-      if (url.includes("/api/corpus/express/topics/hsk-1-curated/essentials")) {
-        return new Response(
-          JSON.stringify(envelope({ topic: topicMeta, entries: topicEntries, next_cursor: null, available: 2 })),
-          { headers: { "Content-Type": "application/json" } },
-        );
-      }
-      if (url.includes("/api/corpus/express/topics/hsk-1-curated")) {
-        return new Response(
-          JSON.stringify(
-            envelope({
-              course: overview.courses[0],
-              // Return order 2 before order 1 to assert numeric sorting
-              topics: [topicMeta2, topicMeta],
-            }),
-          ),
-          { headers: { "Content-Type": "application/json" } },
-        );
       }
       return new Response(JSON.stringify(envelope(overview)), {
         headers: { "Content-Type": "application/json" },
@@ -308,15 +225,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Express Learn hub, grammar index/detail, and HSK topics", () => {
-  it("renders the 4 doors including By lesson and the daily fun fact on /express", async () => {
+describe("Express Learn hub and grammar index/detail", () => {
+  it("renders the 3 doors and the daily fun fact on /express, with no HSK topics door", async () => {
     mockFetch();
     render(<ExpressPage path={[]} />);
 
     expect((await screen.findByRole("link", { name: /^By lesson/ })).getAttribute("href")).toBe("/express/lessons");
     expect(screen.getByRole("link", { name: /^Word list/ }).getAttribute("href")).toBe("/express/words");
     expect(screen.getByRole("link", { name: /^Grammar/ }).getAttribute("href")).toBe("/express/grammar");
-    expect(screen.getByRole("link", { name: /^Specialized HSK topics/ })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /HSK topics/ })).toBeNull();
 
     // The fun fact arrives as a floating note about a second after the page settles.
     const note = await screen.findByRole("complementary", { name: "Fun fact of the day" }, { timeout: 3000 });
@@ -364,56 +281,5 @@ describe("Express Learn hub, grammar index/detail, and HSK topics", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: "Check sentence" }));
     expect(await screen.findByText("Correct")).toBeTruthy();
-  });
-
-  it("renders HSK topics as a numbered stamped route while keeping upcoming levels non-actionable", async () => {
-    navState.pathname = "/express/topics";
-    mockFetch();
-
-    render(<ExpressPage path={["topics"]} />);
-    expect(await screen.findByRole("link", { name: /^HSK 1/ })).toBeTruthy();
-    expect(screen.getByText("Upcoming")).toBeTruthy();
-    expect(screen.queryByRole("link", { name: /HSK 2/ })).toBeNull();
-
-    cleanup();
-    await clearSourceCache();
-    await db.collectionPractice.put({
-      id: "/express/topics/hsk-1-curated/essentials",
-      entryIds: ["dc2-ec1-l04-d01", "dc2-ec1-l04-d02"],
-      revision: REVISION,
-      expressRevision: REVISION,
-      answers: ["recalled", "recalled"],
-      revealed: false,
-      updatedAt: "2026-11-15T00:00:00Z",
-    });
-    navState.pathname = "/express/topics/hsk-1-curated";
-    render(<ExpressPage path={["topics", "hsk-1-curated"]} />);
-
-    const stop1 = await screen.findByRole("link", { name: /40 Essential Sentences/ });
-    const stop2 = screen.getByRole("link", { name: /Food & Drink/ });
-    expect(stop1.compareDocumentPosition(stop2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(await within(stop1).findByText("Completed")).toBeTruthy();
-  });
-
-  it("opens topic entries on a goal banner, steps one entry at a time, and finishes on a seal recap", async () => {
-    navState.pathname = "/express/topics/hsk-1-curated/essentials";
-    mockFetch();
-
-    render(<ExpressPage path={["topics", "hsk-1-curated", "essentials"]} />);
-
-    expect(await screen.findByText("2 sentences")).toBeTruthy();
-    expect(screen.getByText("你学习汉语吗？")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "See in lesson" }).getAttribute("href")).toBe(
-      "/lessons/4?view=source#dc2-ec1-l04-s02",
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(await screen.findByText("我学习汉语。")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
-    expect(await screen.findByText("Topic complete")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Back to topics" }).getAttribute("href")).toBe(
-      "/express/topics/hsk-1-curated",
-    );
   });
 });

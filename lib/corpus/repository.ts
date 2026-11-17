@@ -1,4 +1,5 @@
 import { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
+import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 import { readFile, realpath } from "node:fs/promises";
 import { dirname } from "node:path";
 import { createHash } from "node:crypto";
@@ -341,8 +342,9 @@ export async function createRepository(
   async function listLessons(locale: Language = "en"): Promise<LessonSummary[]> {
     return Promise.all(
       book.lessons.map(async (reference) => {
-        const lesson = await getLesson(reference.lesson_number, locale);
-        if (!lesson) throw new Error("Missing catalog lesson");
+        const source = await getLesson(reference.lesson_number, locale);
+        if (!source) throw new Error("Missing catalog lesson");
+        const lesson = withoutHiddenContent(source, locale);
         return {
           id: lesson.id,
           lesson_number: lesson.lesson_number,

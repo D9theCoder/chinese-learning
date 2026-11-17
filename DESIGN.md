@@ -347,7 +347,7 @@ A persisted layout preference in `lib/storage/preferences.ts` lets the learner c
 
 Express Learn (`/express`) is the single interactive learning surface: anything checked, stamped, or scored lives here. It inherits the copybook palette, role radii, typography, and flat surfaces while adapting interactive step-by-step patterns (one screenful per step on a phone, tap/choose controls, and bottom-of-screen instant feedback) rather than long scrolling forms.
 
-- **Four paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs), **Word list** (chapter-ordered vocabulary browser with detail sheets), **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check), and **Specialized HSK topics** (numerically ordered stamped route playing entries one at a time with device pronunciation and ending with a stamped recap; Upcoming levels remain non-actionable).
+- **Three paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs), **Word list** (chapter-ordered vocabulary browser with detail sheets), and **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check).
 - **One step engine.** All activity paths share the same step components (`ChoiceTile`, `ResultBand`, `Seal`, `Progress`, `Bubble`, and `HanziCells`). Interactive exercises present one prompt per screen with tappable word banks or choices (retaining a keyboard path) and check one answer at a time without revealing unattempted answers.
 - **Links and attribution.** Every step carries a **See in lesson** link (`sourceLink`) that opens the canonical book on the right slide/fragment. Printed pinyin stays whole beside its Hanzi without per-character guesses. App-authored study tips, tone-change notes, and fun facts live in `Bubble` popovers with a visible **Study tip** attribution distinct from source text, and device speech keeps its availability/attribution notice.
 
@@ -399,7 +399,7 @@ Three shapes stay round because they are pictures, not interface: the header's s
 
 Requested by the owner (updated for Decisions 6 and 7).
 
-- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises and tips live in Express Learn ("by lesson" alongside Word list, Grammar, and Topics).
+- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (minus the items the owner removed on 2026-11-17: tone-drill chants and pair or group activities, listed in `lib/lessons/hidden-sections.ts`; kept solo drills are headed **Practice**) (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises and tips live in Express Learn ("by lesson" alongside Word list and Grammar).
 - **Review fills itself.** On opening Review, the smart queue tops the pile of
   never-rated cards from the learner's own records: quiz misses first,
   then flags, then words containing a character written with mistakes, then
@@ -555,8 +555,8 @@ At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
 reading column so their touch-sized tabs wrap instead of widening the document.
 
-Each document title identifies its task. Lesson, Express chapter, grammar-detail,
-and topic titles use the corresponding source or reviewed collection heading;
+Each document title identifies its task. Lesson, Express chapter and grammar-detail
+titles use the corresponding source or reviewed heading;
 titles never include learner records or search terms. Scrollable source-table
 regions include their section and entry context so repeated tables remain
 distinguishable in landmark navigation.
@@ -710,7 +710,7 @@ well as the stroke-data license.
   Assign Hanzi, pinyin (including its missing-content label), and supporting
   metadata to three explicit grid rows. Center the detail arrow across all
   three rows beside the sound and flag controls; stack metadata with a 4px gap
-  so wrapped meanings and writing cues retain their spacing in words and topics.
+  so wrapped meanings and writing cues retain their spacing in words and grammar.
 - **Grammar:** three labeled navigation rows lead to Word grammar, Phrase
   grammar, and Sentence grammar. Detail pages group a source heading, Chinese
   explanation, supplied English or attributed learning aid, source tables, and
@@ -718,11 +718,6 @@ well as the stroke-data license.
   without duplicating the canonical record or suggesting missing examples exist.
   Collection study actions share the navigation text's horizontal inset: 24px,
   reducing to 18px at the existing 420px phone breakpoint.
-- **HSK topics:** numerically ordered level rows lead to topic rows and source
-  learning entries. HSK 1 has reviewed selections; configured later levels say
-  Upcoming and have no actionable empty course. Show actual collection counts.
-  The title **40 essential sentences** requires 40 validated distinct selections;
-  partial collections use their actual count and explicit draft status.
 - **Pronunciation:** compose `Button` with a labeled sound icon. A screen
   note says **Device pronunciation** with a short availability status; the
   explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
@@ -854,8 +849,9 @@ Requested by the owner so the whole product shares the quiz's bold character.
 
 Requested by the owner.
 
-- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list,
-  Grammar and Topics tiles carry a two-character calligraphic mark in the top-right
+- **Express hub layout.** With three tiles on the two-column hub, the Grammar tile spans both columns from the `md` breakpoint so no cell is left empty; stage C replaces this home.
+- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list
+  and Grammar tiles carry a two-character calligraphic mark in the top-right
   corner instead of a typed Hanzi with pinyin. Brush forms are baked from Zhi Mang
   Xing and seal forms from the Kaiyuan small-seal set (both OFL; texts and pinned
   sources in `components/ui/hub-glyphs.LICENSE.md`) by `scripts/generate-hub-glyphs.mjs`

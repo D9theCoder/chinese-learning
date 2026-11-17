@@ -11,12 +11,11 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { text } from "@/lib/corpus/content";
 import type { ReactNode } from "react";
 import { ExpressMenu, MenuRow } from "./express-shared";
-import { TopicEntries } from "./TopicEntries";
 import { WordGroups } from "./WordGroups";
 import { isPrintedPinyin } from "./GrammarDetail";
 import type { ExpressMaterial } from "./use-express-material";
 
-/** Count, empty states, grouped word/grammar/topic rows and paging for a loaded material page. */
+/** Count, empty states, grouped word and grammar rows and paging for a loaded material page. */
 export function MaterialResults({ material, practice }: { material: ExpressMaterial; practice: ReactNode }) {
   const t = useT();
   const {
@@ -44,13 +43,9 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
         ? current.available === 1
           ? t("word")
           : t("words")
-        : branch === "grammar"
-          ? current.available === 1
-            ? t("point")
-            : t("points")
-          : current.available === 1
-            ? t("entry")
-            : t("entries"),
+        : current.available === 1
+          ? t("point")
+          : t("points"),
   };
   return (
     <>
@@ -98,7 +93,7 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
             </StudyEmpty>
           ) : branch === "words" ? (
             <WordGroups entries={displayed} revision={current.revision} returnTo={currentRoute} />
-          ) : branch === "grammar" ? (
+          ) : (
             <ExpressMenu>
               {displayed.map((entry) => {
                 const pattern = text(entry.record.topic_zh) ?? t("Grammar point");
@@ -137,17 +132,6 @@ export function MaterialResults({ material, practice }: { material: ExpressMater
                 );
               })}
             </ExpressMenu>
-          ) : (
-            <TopicEntries
-              entries={displayed}
-              revision={current.revision}
-              returnTo={currentRoute}
-              backToTopicsHref={
-                currentRoute.startsWith("/express/topics/")
-                  ? `/express/topics/${currentRoute.split("/")[3] ?? ""}`
-                  : undefined
-              }
-            />
           )}
           {current.next && (
             <Button

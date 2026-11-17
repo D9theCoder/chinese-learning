@@ -97,9 +97,8 @@ const CHILD_SELECTOR_VARIANT = /(?:^|:)\[&(?:_|>|\*)/;
 const ARBITRARY_RADIUS = /(?:^|:)!?rounded(?:-(?:tl|tr|bl|br|t|r|b|l|ss|se|es|ee))?-\[([^\]]+)\]$/;
 // `rule` green is the copybook's printed grid; only copybook artefacts draw it.
 const RULE_BORDER = /(?:^|:)!?border(?:-[xytrblse])?-rule(?:-guide)?(?:\/\d+)?$/;
-const RULE_BORDER_FILES = new Set([
-  "components/express/CourseTopics.tsx",
-]);
+// No file draws it today; list a path here to allow one.
+const RULE_BORDER_FILES = new Set([]);
 const PIXEL_LITERAL = /(?:^|[\s_/])(?:\d+(?:\.\d+)?|\.\d+)px(?:$|[\s_/])/i;
 
 const HELP = `UI foundation check (static, narrow)
