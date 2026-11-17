@@ -1872,5 +1872,13 @@
         "dc2-ec1-l05-v026"
       ]
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Courtyard Keeper",
+      "taunt": "Sit down, sit down. Everyone at this table is family. Even you, once you can count us all."
+    },
+    "afterWin": "You named 爸爸, 妈妈 and 哥哥, and every door in the courtyard opened at once. The tea is still warm, and there is a cup waiting for you.",
+    "afterLoss": "The courtyard is patient, and so is the kettle. A family word said the wrong way is still a family word. Come back for tea and try again."
+  }
 }

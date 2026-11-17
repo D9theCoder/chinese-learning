@@ -1566,5 +1566,13 @@
         "dc2-ec1-l01-v012"
       ]
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Name Collector",
+      "taunt": "Every lantern here whispers a name. I keep them all in my sleeves, and I am very good at not giving them back."
+    },
+    "afterWin": "You asked 你叫什么名字, and you answered 我叫格酱. Now every lantern on the lane is wearing its name again.",
+    "afterLoss": "Names can be slippery, and that is how they get learned. Nobody here is in a hurry. Take a breath, and ask again when you are ready."
+  }
 }

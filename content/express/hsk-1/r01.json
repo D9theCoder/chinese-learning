@@ -1006,5 +1006,35 @@
       "type": "handwriting",
       "character": "你"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Gate Lantern",
+      "taunt": "One little 你好? I have heard it a hundred times. Show me a greeting I have not met before."
+    },
+    "afterWin": "You said 你好 to one, 您好 to a teacher and 你们好 to everyone at once, and the whole gate lit up. Every lantern here knows your voice now.",
+    "afterLoss": "The gate stayed shut, and that is fine. A greeting said twice is a greeting learned. I will keep the lantern warm, and we can try the gate again whenever you like.",
+    "arrival": [
+      {
+        "speaker": "ge-chan",
+        "text": "So this is Lantern Haven! I landed right on my feet. Mostly."
+      },
+      {
+        "speaker": "xiao-deng",
+        "text": "Welcome! I am Xiao Deng, and I count every lantern at this gate. One, two... oh, so many are still dark."
+      },
+      {
+        "speaker": "ge-chan",
+        "text": "Dark? Then I will light them! How many are there?"
+      },
+      {
+        "speaker": "xiao-deng",
+        "text": "Fifteen lanes, and a guardian at the end of each. A guardian steps aside only when its words are spoken well."
+      },
+      {
+        "speaker": "a-zhu",
+        "text": "One at a time, little sprout. Say 你好 first, and the gate will answer."
+      }
+    ]
+  }
 }

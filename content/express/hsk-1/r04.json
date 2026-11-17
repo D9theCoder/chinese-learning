@@ -1560,5 +1560,13 @@
         "dc2-ec1-l04-v022"
       ]
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Word Gardener",
+      "taunt": "My garden sprouts a new word every minute. Keep up if you can, little sprout!"
+    },
+    "afterWin": "You said 一起学习 and the whole garden leaned in to listen. Every word bed is green again, and even the quietest vine is flowering.",
+    "afterLoss": "A garden does not grow in one afternoon. A mistaken word is just a seed turned the wrong way. Rest a little, then come back and try the beds again."
+  }
 }
