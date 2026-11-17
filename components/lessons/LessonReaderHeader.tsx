@@ -39,7 +39,7 @@ function ReaderViewMenu({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="secondary" className="reader-view-trigger flex-none max-[479px]:w-11 max-[479px]:px-0">
+        <Button type="button" data-slot="button" variant="secondary" className="reader-view-trigger flex-none max-[479px]:w-11 max-[479px]:px-0">
           <Icon name="filters" size={18} />
           <span className="max-[479px]:sr-only">
             <T>View</T>
