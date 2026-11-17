@@ -862,10 +862,10 @@
   
 }
 /* The power-ups help sits on the night panel: a quiet outlined icon. */
-.quiz-loadout .quiz-help[data-slot="button"] {
+.quiz-loadout .quiz-help:is([data-slot="button"], [data-slot="bubble-trigger"]) {
   flex: none;
   border-color: rgb(255 255 255 / 0.28);
   background: transparent;
   color: var(--on-night);
 }
-.quiz-loadout .quiz-help[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); }
+.quiz-loadout .quiz-help:is([data-slot="button"], [data-slot="bubble-trigger"]):hover { background: rgb(255 255 255 / 0.1); color: var(--on-night); }
