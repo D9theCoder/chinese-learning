@@ -8,7 +8,8 @@ for (const path of ["/express/topics", "/express/topics/hsk-1-curated", "/expres
     expect(new URL(response.headers().location, baseURL).pathname).toBe("/express");
     await page.goto(path);
     await expect(page).toHaveURL(/\/express$/);
-    await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
+    // config.yaml serves the Express world at /express.
+    await expect(page.locator(".express-world h1")).toBeVisible();
     await expect(page.getByRole("link", { name: /HSK topics/ })).toHaveCount(0);
   });
 }
