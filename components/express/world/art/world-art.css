@@ -19,6 +19,25 @@
   --world-hsk1-moon-shade: #d9bf93;
   --world-hsk1-halo: #7ff0dc;
   --world-hsk1-glint: #fff4c9;
+  --world-lock: #d5dbea;
+  --world-hsk2-sand-lit: #ffd9a0;
+  --world-hsk2-sand: #ee8a52;
+  --world-hsk2-sand-deep: #8f3550;
+  --world-hsk2-dune: #ffe6bd;
+  --world-hsk2-dune-deep: #c8506e;
+  --world-hsk2-mesa: #6e2a5c;
+  --world-hsk2-crystal: #8f7cf0;
+  --world-hsk2-crystal-lit: #d6ccff;
+  --world-hsk2-halo: #ff9a7a;
+  --world-hsk2-dormant-lit: #a09ca8;
+  --world-hsk2-dormant: #77738a;
+  --world-hsk2-dormant-deep: #3d3a4f;
+  --world-hsk2-dormant-dune: #aeaab6;
+  --world-hsk2-dormant-dune-deep: #5d5770;
+  --world-hsk2-dormant-mesa: #46415c;
+  --world-hsk2-dormant-crystal: #6c6988;
+  --world-hsk2-dormant-crystal-lit: #a9a6bd;
+  --world-hsk2-dormant-halo: #8a90b4;
 }
 
 .world-art {
@@ -78,4 +97,59 @@
 @keyframes planet-glint {
   0%, 100% { transform: scale(0.2); opacity: 0; }
   50% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- HSK 2: crystal dune world. The drawing reads --p-*; the state picks the palette. */
+.planet-hsk2 {
+  --p-lit: var(--world-hsk2-sand-lit);
+  --p-base: var(--world-hsk2-sand);
+  --p-deep: var(--world-hsk2-sand-deep);
+  --p-band: var(--world-hsk2-dune);
+  --p-band-deep: var(--world-hsk2-dune-deep);
+  --p-mesa: var(--world-hsk2-mesa);
+  --p-crystal: var(--world-hsk2-crystal);
+  --p-crystal-lit: var(--world-hsk2-crystal-lit);
+  --p-halo: var(--world-hsk2-halo);
+}
+.planet-hsk2[data-state="locked"] {
+  --p-lit: var(--world-hsk2-dormant-lit);
+  --p-base: var(--world-hsk2-dormant);
+  --p-deep: var(--world-hsk2-dormant-deep);
+  --p-band: var(--world-hsk2-dormant-dune);
+  --p-band-deep: var(--world-hsk2-dormant-dune-deep);
+  --p-mesa: var(--world-hsk2-dormant-mesa);
+  --p-crystal: var(--world-hsk2-dormant-crystal);
+  --p-crystal-lit: var(--world-hsk2-dormant-crystal-lit);
+  --p-halo: var(--world-hsk2-dormant-halo);
+}
+
+/* ---- Locked planets: dormant. No lift; the lock shakes instead. ----------- */
+.planet-art[data-state="locked"] .planet-react {
+  transform: scale(calc(1 - 0.03 * var(--world-press, 0)));
+}
+.planet-art[data-state="locked"] .planet-halo { opacity: 0.3; transform: none; }
+.planet-art .planet-ward {
+  transform-origin: 80px 80px;
+  opacity: calc(0.45 + 0.45 * var(--world-on, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-art[data-state="locked"] .planet-halo { animation: planet-dormant 9s ease-in-out infinite alternate; }
+  .planet-art .planet-ward {
+    transition: opacity 200ms ease-out;
+    animation: planet-ward-turn 120s linear infinite;
+  }
+  [data-world-host]:is(:focus-visible, :active) .planet-art .planet-lock-body { animation: planet-denied 0.45s ease-in-out; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-world-host]:hover .planet-art .planet-lock-body { animation: planet-denied 0.45s ease-in-out; }
+}
+
+@keyframes planet-dormant { from { opacity: 0.2; } to { opacity: 0.4; } }
+@keyframes planet-ward-turn { to { transform: rotate(360deg); } }
+@keyframes planet-denied {
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1.5px); }
 }
