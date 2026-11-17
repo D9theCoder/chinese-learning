@@ -29,7 +29,7 @@ test("Express navigation, chapter controls, and source details work on a phone",
   await expect(page.locator("[data-world-screen]").getByRole("link", { name: "Express Learn", exact: true })).toHaveCount(0);
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);
   await page.getByRole("link", { name: /^Word list/ }).click();
-  await expect(page.locator(".world-word-region")).toHaveCount(15);
+  await expect(page.locator(`section[id^="world-region-"]`)).toHaveCount(15);
   await page.getByRole("link", { name: /^Chapter 4 / }).click();
   await expect(page.getByRole("heading", { name: "Chapter 4", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /^学习, .*open details$/ })).toBeVisible();

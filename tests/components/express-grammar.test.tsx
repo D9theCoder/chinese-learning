@@ -83,6 +83,7 @@ const grammarDetailEntry: LearningEntry = {
 const worldGrammarData: WorldGrammarResponse = {
   bookId: "dc2-ec1",
   planetId: "hsk-1",
+  planetTitle: "Lantern Haven",
   unclassified: 0,
   groups: [
     {
@@ -302,7 +303,7 @@ describe("Express Learn hub and grammar index/detail", () => {
     expect(screen.getByRole("heading", { name: "Sentence grammar" })).toBeTruthy();
     expect(await screen.findByText("1 of 1 studied")).toBeTruthy();
     expect(screen.getByText("Polite hello")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Region 4 · Study Hall" }).getAttribute("href")).toBe("/express/hsk-1/r04");
+    expect(screen.getByRole("link", { name: "Study Hall" }).getAttribute("href")).toBe("/express/hsk-1/r04");
 
     const bank = screen.getByRole("group", { name: "Word bank for S+V+O" });
     const card = bank.closest("article")!;

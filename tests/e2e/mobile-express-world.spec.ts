@@ -81,15 +81,17 @@ test("World map, region path, word list, and grammar screens work interactively"
   // 3. Redesigned Word list (/express/words)
   await page.goto("/express/words");
   await expect(page.getByRole("heading", { name: "Word list", exact: true })).toBeVisible();
-  await expect(page.locator(".world-word-region")).toHaveCount(15);
-  await expect(page.getByRole("navigation", { name: "Jump to region" })).toBeVisible();
+  await expect(page.locator('section[id^="world-region-"]')).toHaveCount(15);
+  await expect(page.getByRole("link", { name: "Lantern Haven" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Hide meanings" }).click();
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
+  await page.getByRole("switch", { name: "Hide meanings" }).click();
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Reveal meaning" }).first()).toBeVisible();
   await page.getByRole("button", { name: "Reveal meaning" }).first().click();
 
   await page.getByRole("searchbox", { name: "Filter words" }).fill("xuexi");
-  await expect(page.getByText(/Showing 2 of 501 words across 2 regions/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of 501 words/)).toBeVisible();
 
   // 4. Redesigned Grammar (/express/grammar)
   await page.goto("/express/grammar");
@@ -119,8 +121,8 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
   const screens = [
     ["world-map", "/express/hsk-1", "[data-lantern-star]"],
     ["region-path", "/express/hsk-1/r01", 'a[data-stop="boss"]'],
-    ["words", "/express/words", ".world-word-tile"],
-    ["grammar", "/express/grammar", ".world-grammar-card"],
+    ["words", "/express/words", 'button[aria-label^="Details for"]'],
+    ["grammar", "/express/grammar", "article"],
   ] as const;
 
   const page = await browser.newPage({ deviceScaleFactor: 1 });

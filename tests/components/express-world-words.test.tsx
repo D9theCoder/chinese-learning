@@ -212,13 +212,14 @@ describe("ExpressWordWords", () => {
     const r1Section = document.getElementById("world-region-1")!;
     const groupHeadings = within(r1Section)
       .getAllByRole("heading", { level: 3 })
-      .map((node) => node.textContent);
+      .map((node) => node.firstChild?.textContent);
     expect(groupHeadings).toEqual(["Vocabulary", "Proper names"]);
 
-    // Sticky region index & chapter/region navigation links.
-    const jumpNav = screen.getByRole("navigation", { name: "Jump to region" });
-    expect(within(jumpNav).getByRole("link", { name: "Jump to Region 1" }).getAttribute("href")).toBe("#world-region-1");
-    expect(within(jumpNav).getByRole("link", { name: "Jump to Region 2" }).getAttribute("href")).toBe("#world-region-2");
+    // One back control to the planet, no description or tags before the find bar.
+    expect(screen.getByRole("link", { name: "Lantern Haven" }).getAttribute("href")).toBe("/express/hsk-1");
+    expect(screen.getByRole("search", { name: "Filter words" })).toBeTruthy();
+
+    // Chapter and region navigation links.
 
     expect(screen.getByRole("link", { name: /^Chapter 1/ }).getAttribute("href")).toBe("/express/words/dc2-ec1/1");
     expect(screen.getAllByRole("link", { name: /Open region/ })[0].getAttribute("href")).toBe("/express/hsk-1/r01");
@@ -237,32 +238,36 @@ describe("ExpressWordWords", () => {
     mockFetch();
     render(<ExpressPage path={["words"]} />);
 
-    expect(await screen.findByText("Showing 3 of 3 words across 2 regions")).toBeTruthy();
+    expect(await screen.findByText("3 words")).toBeTruthy();
+
+    // Every filter sits behind one button.
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    const chooseFilter = (name: string) => fireEvent.mouseDown(screen.getByRole("tab", { name }), { button: 0 });
 
     // Toggle self-check mode: hides meanings until tapped.
-    fireEvent.click(screen.getByRole("button", { name: "Hide meanings" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Hide meanings" }));
     expect(screen.queryByText("hello")).toBeNull();
     fireEvent.click(screen.getAllByRole("button", { name: "Reveal meaning" })[0]);
     expect(screen.getByText("hello")).toBeTruthy();
 
     // Flag a word and filter by Flagged.
     fireEvent.click(screen.getByRole("button", { name: "Flag 你好" }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Flagged (1)" })).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: "Flagged (1)" }));
-    expect(screen.getByText("Showing 1 of 3 words across 1 regions")).toBeTruthy();
+    await waitFor(() => expect(screen.getByRole("tab", { name: "Flagged (1)" })).toBeTruthy());
+    chooseFilter("Flagged (1)");
+    expect(screen.getByText("Showing 1 of 3 words")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Details for 你好" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Details for 学习" })).toBeNull();
 
     // Switch to Cleared regions filter (Region 2 has boss >= 75).
-    fireEvent.click(screen.getByRole("button", { name: "Cleared regions (1)" }));
-    expect(screen.getByText("Showing 1 of 3 words across 1 regions")).toBeTruthy();
+    chooseFilter("Cleared regions (1)");
+    expect(screen.getByText("Showing 1 of 3 words")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Details for 学习" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Details for 你好" })).toBeNull();
 
     // Reset to All and search by compact pinyin.
-    fireEvent.click(screen.getByRole("button", { name: "All (3)" }));
+    chooseFilter("All (3)");
     fireEvent.change(screen.getByRole("searchbox", { name: "Filter words" }), { target: { value: "xuexi" } });
-    expect(screen.getByText("Showing 1 of 3 words across 1 regions")).toBeTruthy();
+    expect(screen.getByText("Showing 1 of 3 words")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Details for 学习" })).toBeTruthy();
   });
 
