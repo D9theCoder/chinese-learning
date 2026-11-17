@@ -377,6 +377,9 @@ export function SettingsPage() {
             <SettingRow label={t("Play a word when its sheet opens")} hint={t("Uses the device voice above.")} labelId="setting-autoplay">
               <Switch aria-labelledby="setting-autoplay" checked={preferences?.autoPlayWord === true} onCheckedChange={(checked) => save("autoPlayWord", checked)} />
             </SettingRow>
+            <SettingRow label={t("Sound effects")} hint={t("Synthesised chimes and cues in Express Learn.")} labelId="setting-sound-effects">
+              <Switch aria-labelledby="setting-sound-effects" checked={preferences?.soundEffects !== false} onCheckedChange={(checked) => save("soundEffects", checked)} />
+            </SettingRow>
             <AudioCredits />
           </SettingGroup>
 

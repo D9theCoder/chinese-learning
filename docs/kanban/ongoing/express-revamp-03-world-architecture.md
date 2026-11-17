@@ -152,9 +152,9 @@ No speaking items (G7). Reuse quiz logic where it already exists
 algorithm and mistake count as `/writing`; see `lib/writing/` and
 `components/writing/`). Score per character:
 `0 mistakes → 1.0`, `1 → 0.8`, `2 → 0.7`, `3 → 0.6`, `4+ → 0`. Hints that
-reveal strokes count as mistakes the same way the writing page counts them
-(confirm what the checker does and keep it identical). Put the mapping in one
-pure function with unit tests.
+reveal the character outline do not add mistakes or cost points (matching
+`PracticeSession` in `lib/writing/practice-model.ts` and owner confirmation).
+Put the mapping in one pure function with unit tests.
 
 **Score (G9):** `round(100 × earned / possible)`. Boss pass: `score ≥ 75`
 (constant in one place, e.g. `BOSS_PASS_MARK`).
