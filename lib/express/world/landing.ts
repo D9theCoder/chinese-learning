@@ -2,6 +2,7 @@ import type { WorldNodeRecord, WorldSession } from "@/lib/storage/db.client";
 import { worldHref, type WorldPath } from "@/lib/express/routes";
 import type { PlanetRegionSummary } from "@/lib/express/types";
 import { indexNodes, regionProgress, type RegionProgress } from "./progress";
+import { pendingStep } from "./trail";
 
 /** How a region's star is drawn: lit once its boss is beaten, the one to continue, or not started. */
 export type StarState = "lit" | "current" | "dim";
@@ -89,9 +90,9 @@ export function buildLanding(
     if (sessionRegion && sessionPath) {
       target = { href: worldHref(sessionPath), verb: "continue", regionTitle: current.title, step: stepOf(sessionPath) };
     } else if (current.progress) {
-      const pending = current.progress.nodes.find((view) => view.node.kind === "level" && !("done" in view && view.done));
-      const path: WorldPath = pending && pending.node.kind === "level"
-        ? { kind: "level", planetId, order: current.order, index: pending.node.index }
+      const pending = pendingStep(current.progress);
+      const path: WorldPath = pending.kind === "level"
+        ? { kind: "level", planetId, order: current.order, index: pending.index }
         : { kind: "boss", planetId, order: current.order };
       target = { href: worldHref(path), verb, regionTitle: current.title, step: stepOf(path) };
     } else {
