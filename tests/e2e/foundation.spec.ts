@@ -41,7 +41,7 @@ test("Express grammar search resolves printed pinyin and source English titles",
     .toContain("dc2-ec1-l04-g01");
 });
 
-test("Express world API lists planets and serves authored, coming-soon and locked regions", async ({ request }) => {
+test("Express world API lists planets and serves authored and locked regions", async ({ request }) => {
   const planets = await request.get("/api/corpus/express/planets");
   expect(planets.status()).toBe(200);
   const list = (await planets.json()).data.planets as { id: string; status: string; regions: unknown[] }[];
@@ -58,9 +58,10 @@ test("Express world API lists planets and serves authored, coming-soon and locke
   expect(region.words["dc2-ec1-l01-v001"]).toMatchObject({ hanzi: "你", pinyin: "nǐ" });
   expect(region.cast[0].id).toBe("ge-chan");
 
-  const soon = await request.get("/api/corpus/express/regions/hsk-1/r02");
-  expect(soon.status()).toBe(200);
-  expect((await soon.json()).data).toMatchObject({ status: "coming-soon", content: null });
+  // Every HSK 1 region is authored now; the coming-soon status is covered by unit tests.
+  const last = await request.get("/api/corpus/express/regions/hsk-1/r15");
+  expect(last.status()).toBe(200);
+  expect((await last.json()).data).toMatchObject({ status: "authored" });
 
   expect((await request.get("/api/corpus/express/regions/hsk-2/r01")).status()).toBe(403);
   expect((await request.get("/api/corpus/express/regions/hsk-1/r16")).status()).toBe(404);
