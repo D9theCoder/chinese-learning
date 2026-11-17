@@ -158,12 +158,17 @@ nothing is on `master` yet (PR #37 targets `master`).
 | --- | --- | --- |
 | A1–A5, A9 (+ toolbar icon buttons) | #38 | merged |
 | A6–A8 | #42 | merged |
-| A10 card surfaces | — | waiting on design question 1 (file 04 §6) |
+| A10 card surfaces (3 reference screens) | #49 | CI green; waiting on owner review before merge and rollout |
 | B1, B2, B5 | #40 | merged |
 | B3, B4 | #39 | merged |
 | C1 data layer, scoring, storage, routes, region 1 | #41 | merged |
 | C content regions 2–8 / 9–15 | #44 / #43 | merged |
-| C2 world screens, art, design revision | — | waiting on the design discussion (file 04 §6) |
+| C2 world player, deferred answers, sound effects | #45 | merged |
+| C2 world map, region path, word list, grammar | #46 | merged |
+| C2 world art (planets, Ge-chan, boss, nodes, icons) | #47 | merged |
+| C2 art wired into screens and players | #50 | merged |
+| Tutor voice input removed; Lessons grouped by HSK | #48 | merged |
+| `/express` switch to the world, old-runner retirement, redirects | — | waiting on owner review of the world screens |
 
 Departures to note: the 14 printed speaking exercises became written,
 self-rated prompts (they have no playable target), so `ListeningItem` is not
@@ -177,7 +182,10 @@ on the handoff's written direction without a separate owner yes.
 - Whether the authored Express content needs Indonesian translations at launch
   (`lib/i18n/messages.id.json` exists for UI strings). Default: UI strings yes,
   authored learning content English-only until the owner decides.
-- The final visual direction for the world (file 04 lists the questions).
+- Boss monster count (one shared design today) and real HSK 3–6 planet
+  designs (dormant stand-ins today).
+- The world screens use boxed tags (`HSK 1`, `Open`, `Locked`, `0 of 15
+  cleared`, `Ge-chan`, `Regions 1–5`); confirm whether they count as pills.
 
 ## Validation expectations (all stages)
 
