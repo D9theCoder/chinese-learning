@@ -114,7 +114,7 @@ html.reader-smooth-scroll {
 .phonetic-tile {
   --tile-pt: 8px;
   --tile-pb: 6px;
-  --tile-px: 8px;
+  --tile-px: 4px;
   width: 100%;
   min-height: 88px;
   flex-direction: column;
@@ -129,10 +129,14 @@ html.reader-smooth-scroll {
   flex: none;
 }
 .phonetic-tile-letter {
-  font-size: var(--type-chinese);
+  font-size: 1.3rem;
   font-weight: 650;
   line-height: 1.1;
   overflow-wrap: normal;
+}
+@media (min-width: 760px) {
+  .phonetic-tile { --tile-px: 8px; }
+  .phonetic-tile-letter { font-size: var(--type-chinese); }
 }
 .phonetic-tile-ipa {
   font-size: var(--type-label);
@@ -207,6 +211,13 @@ html.reader-smooth-scroll {
   border-bottom: 2px solid var(--muted-foreground);
   vertical-align: baseline;
 }
-@media (min-width: 760px) {
-  .exercise-cards[data-layout="exchange"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+/* A printed word with no recording: the display tile, sized to match the chips. */
+.contrast-word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
 }

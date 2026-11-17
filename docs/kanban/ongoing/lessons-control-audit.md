@@ -16,10 +16,12 @@ weight 600). It is the 3D language `DESIGN.md` calls "Buttons".
 
 Lesson catalog (`/lessons`), reader in Full page and Paged layouts, lesson 1
 (phonetics, vocabulary, dialogue, grammar, exercises, writing, other) and
-lesson 6 (phonetics exercises, exercise tables, dialogues). The appendix route
-does not exist in this build (`/lessons/appendix` renders "not available"), so
-there is nothing to audit there. The vocabulary word sheet belongs to PR #38 and
-is audited only as far as the in-reader rows.
+lesson 6 (phonetics exercises, exercise tables, dialogues), plus a pass over all
+15 lessons for the remaining tables. The appendix lives at
+`/appendices/language-points-01-partial`; it renders through `SourceContent`, so
+it uses the same rows 12-21 below (language-point tables and speech lines) and has
+no controls of its own beyond the shared speaker buttons. The vocabulary word
+sheet belongs to PR #38 and is listed here without changes.
 
 ## Inventory
 
@@ -39,7 +41,7 @@ is audited only as far as the in-reader rows.
 | 12 | Dialogue line (`TextSection`, `.dialogue-line`) | row | none | 12 | 12/14 | 400 | 119+ tall | - | Keep; zebra from `--vocabulary-hover` |
 | 13 | Dialogue speaker label (`speakerClass`) | tinted label | none | 12 | 0/10 | 650 | - | - | Keep (label, not a control) |
 | 14 | Dialogue line speaker (`SoundButton`) | ghost icon | none | 12 | 0 | 600 | 44 x 44 | I | Keep |
-| 15 | Vocabulary row in reader (`.vocab-row`, `Button` ghost) | ghost row | none | 0 | 10/0 | 400 | 64-91 x 557 | I: opens word sheet | Keep (A2 removed hover tint; no edge by owner decision) |
+| 15 | Vocabulary row in reader (`.vocab-row`, `Button` ghost) | ghost row | none | 0 | 10/0 | 400 | 64-91 x 557 | I: opens word sheet | Keep (the hover tint removal is PR #38, not this branch; no edge by owner decision) |
 | 16 | Mark studied (`Button` secondary lg) | secondary | 1px + 3px | 12 | 11/18 | 600 | 44 x 145 | I | Keep |
 | 17 | Flag for later (`Button` ghost lg) | ghost | none | 12 | 11/18 | 600 | 46 x 175 | I | Keep |
 | 18 | Practise this (`Button asChild` secondary sm) | secondary | 1px + 3px | 12 | 11/18 | 600 | 46 x 171 | I | Keep |
@@ -50,6 +52,7 @@ is audited only as far as the in-reader rows.
 | 23 | Catalog speaker (`SoundButton`) | ghost icon | none | 12 | 0 | 600 | 44 x 44 | I | Keep |
 | 24 | Start Lesson 1 (`Button` default lg) | primary | 1px + 3px | 12 | 11/18 | 600 | 46 x 186 | I | Keep |
 | 25 | Reader header View / back / minimap | ghost / icon | none | 12 | - | 600 | 44 | I | Keep; outside the page body |
+| 25b | Vocabulary word sheet (`study-sheet`, PR #38) | sheet | - | - | - | - | - | I | Listed only; owned by PR #38 |
 | 26 | `<summary>` disclosures (Voice setup, "Names in the source") | text | none | 0 | 0 | 600 | 44 tall | I | Keep; not tile-like |
 
 Sizes seen for speaker buttons: every speaker renders 44 x 44. The "different
@@ -90,3 +93,15 @@ but it is called out for A7 tightening.
 
 Interactive after A6: contrast chips and pair speakers (already), Initials and
 Finals tiles (new). Display-only: all other phonetics item lists.
+
+## Tables that remain after A8
+
+Genuinely tabular and kept as `<table>` (hidden caption, empty cells for absent
+values, zebra rows): L4 phonetics `Initial | Syllable` and `Base | Syllable`
+groups, `Original | Pronounced`, tone-change tables, `Radical | Name | Printed
+pinyin | Example` (L9-15), `Topic | Explanation` grammar points, L2 `Number |
+Country zh | Country pinyin`, L3 `Name | Printed pinyin`. Not converted in this
+stage, flagged as follow-up: the numbered `Number | Question | Printed pinyin`
+comprehension lists (text sections) and the `Number | Chinese | Printed pinyin |
+Meaning` expressions table, which are lists more than tables; and the L6-7
+`Title zh | Title en | Explanation` notes table, whose headers are schema names.

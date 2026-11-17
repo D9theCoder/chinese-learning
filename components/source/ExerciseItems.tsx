@@ -23,6 +23,12 @@ export function isExerciseItemList(value: readonly unknown[], field?: string): v
     const item = entry as SourceObject;
     const keys = Object.keys(item).filter((key) => !HIDDEN.includes(key) && item[key] !== null && item[key] !== undefined);
     if (!keys.every((key) => SHOWN.includes(key))) return false;
+    const nested = [item.lines, item.turns].filter(Array.isArray).flat();
+    const LINE_KEYS = ["speaker", "prompt_zh", "prompt_pinyin", "text_zh", "text_pinyin"];
+    const lineKeysKnown = nested.every(
+      (raw) => raw !== null && typeof raw === "object" && Object.keys(raw as SourceObject).every((key) => LINE_KEYS.includes(key)),
+    );
+    if (!lineKeysKnown) return false;
     return keys.some((key) => ["prompt_zh", "prompt_a", "lines", "turns"].includes(key));
   });
 }
@@ -31,7 +37,7 @@ export function isExerciseItemList(value: readonly unknown[], field?: string): v
 export function itemLines(item: SourceObject): Line[] {
   const structured = Array.isArray(item.lines) ? item.lines : Array.isArray(item.turns) ? item.turns : undefined;
   if (structured) {
-    return structured.map((raw) => {
+    const lines: Line[] = structured.map((raw) => {
       const line = object(raw);
       return {
         speaker: text(line.speaker),
@@ -39,6 +45,16 @@ export function itemLines(item: SourceObject): Line[] {
         pinyin: text(line.prompt_pinyin) ?? text(line.text_pinyin),
       };
     });
+    // The flat prompt is dropped only when it is exactly the lines joined with " / ".
+    const joined = structured
+      .map((raw) => {
+        const line = object(raw);
+        return `${text(line.speaker) ? `${text(line.speaker)}: ` : ""}${text(line.prompt_zh) ?? text(line.text_zh) ?? ""}`;
+      })
+      .join(" / ");
+    const whole = text(item.prompt_zh);
+    if (whole && squash(whole) !== squash(joined)) lines.push({ zh: whole, pinyin: text(item.prompt_pinyin) });
+    return lines;
   }
   if (item.prompt_a !== undefined || item.blank_b !== undefined) {
     const a = text(item.prompt_a);

@@ -55,3 +55,41 @@ describe("exercise items as exchange cards", () => {
     expect(screen.queryByText("Not supplied")).toBeNull();
   });
 });
+
+describe("exercise items across the corpus", () => {
+  it("cards drop no printed text: every item's strings appear in its card or it falls back", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const { isExerciseItemList, itemLines } = await import("@/components/source/ExerciseItems");
+    let cards = 0;
+    let fallbacks = 0;
+    for (const file of readdirSync("books/dc2-ec1/lessons")) {
+      const lesson = JSON.parse(readFileSync(`books/dc2-ec1/lessons/${file}`, "utf8"));
+      for (const section of lesson.sections) {
+        for (const exercise of section.content?.exercises ?? []) {
+          if (!Array.isArray(exercise.items)) continue;
+          if (!isExerciseItemList(exercise.items, "items")) { fallbacks += 1; continue; }
+          cards += 1;
+          for (const item of exercise.items) {
+            const shown = itemLines(item).map((line) => `${line.zh ?? ""} ${line.pinyin ?? ""} ${line.english ?? ""} ${line.speaker ?? ""}`).join(" ");
+            for (const key of ["prompt_zh", "prompt_a", "blank_b", "prompt_b", "prompt_en"]) {
+              const value = item[key];
+              if (typeof value !== "string" || !value.trim()) continue;
+              // A joined prompt may be absent only when its parts (or lines) are shown.
+              const norm = (text: string) => text.replace(/\s+/gu, " ").trim();
+              const structured = item.lines ?? item.turns;
+              const joined = structured?.map((line: Record<string, string>) => `${line.speaker ? `${line.speaker}: ` : ""}${line.prompt_zh ?? line.text_zh ?? ""}`).join(" / ");
+              // A flat prompt that equals its parts joined is the one allowed omission.
+              const covered =
+                norm(shown).includes(norm(value)) ||
+                (key === "prompt_zh" && joined !== undefined && norm(joined) === norm(value)) ||
+                (key === "prompt_zh" && item.prompt_a !== undefined && norm([item.prompt_a, item.blank_b, item.prompt_b].filter(Boolean).join(" ")) === norm(value));
+              expect(covered, `${file} ${exercise.id} ${key}`).toBe(true);
+            }
+          }
+        }
+      }
+    }
+    expect(cards).toBeGreaterThan(10);
+    expect(fallbacks).toBeGreaterThanOrEqual(0);
+  });
+});

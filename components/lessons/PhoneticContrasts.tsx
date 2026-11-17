@@ -44,7 +44,7 @@ function ContrastRow({ word }: { word: string }) {
   const id = useId();
   const speech = usePronunciation();
   const syllables = word.split(" — ");
-  if (syllables.length !== 2) return <span className="source-prose"><PinyinText>{word}</PinyinText></span>;
+  if (syllables.length !== 2) return <span className="contrast-word source-prose"><PinyinText>{word}</PinyinText></span>;
   const [first, second] = syllables;
   const samples = syllables.map(syllableSample);
   const pairActive = speech?.recording.active === `${id}:pair`;
@@ -52,7 +52,7 @@ function ContrastRow({ word }: { word: string }) {
     <>
       {syllables.map((syllable, position) => {
         const sample = samples[position];
-        if (!sample) return <span key={position} className="source-prose px-2"><PinyinText>{syllable}</PinyinText></span>;
+        if (!sample) return <span key={position} className="contrast-word source-prose"><PinyinText>{syllable}</PinyinText></span>;
         const active = speech?.recording.active === `${id}:${position}`;
         return (
           <Button
@@ -64,7 +64,7 @@ function ContrastRow({ word }: { word: string }) {
             aria-label={t(active ? "Stop {syllable}" : "Play {syllable}", { syllable })}
             onClick={() => speech?.playRecording(`${id}:${position}`, sample.src)}
           >
-            <PinyinText>{syllable}</PinyinText>
+            <span><PinyinText>{syllable}</PinyinText></span>
           </Button>
         );
       })}
