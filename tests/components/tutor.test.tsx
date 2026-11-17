@@ -205,3 +205,23 @@ describe("tutor settings", () => {
     expect(await tutorDb.providers.count()).toBe(0);
   });
 });
+
+describe("tutor on Express world screens", () => {
+  it("ignores Ctrl+/ and reads as closed while disabled", async () => {
+    const { rerender } = render(
+      <TutorProvider>
+        <Tutor />
+      </TutorProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
+    expect(await screen.findByRole("complementary", { name: "Chinese tutor" })).toBeTruthy();
+    rerender(
+      <TutorProvider disabled>
+        <Tutor />
+      </TutorProvider>,
+    );
+    expect(screen.queryByRole("complementary", { name: "Chinese tutor" })).toBeNull();
+    fireEvent.keyDown(window, { key: "/", ctrlKey: true });
+    expect(screen.queryByRole("complementary", { name: "Chinese tutor" })).toBeNull();
+  });
+});

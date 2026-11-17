@@ -108,7 +108,10 @@ export function TutorProvider({ children, disabled = false }: { children: ReactN
   const providers = useLiveQuery(() => tutorDb.providers.orderBy("createdAt").toArray());
   const threads = useLiveQuery(() => tutorDb.threads.orderBy("updatedAt").reverse().toArray());
   const pathname = usePathname();
-  const [open, setOpenState] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  // A disabled tutor (a world screen) closes, so it does not reopen when the learner leaves.
+  if (disabled && openState) setOpenState(false);
+  const open = openState && !disabled;
   const [threadId, setThreadId] = useState<string | null>(null);
   const [live, setLive] = useState<TutorMessage | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -142,9 +145,7 @@ export function TutorProvider({ children, disabled = false }: { children: ReactN
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, setOpen, disabled]);
-  useEffect(() => {
-    if (disabled) setOpenState(false);
-  }, [disabled]);
+
 
   useEffect(() => () => controller.current?.abort(), []);
 
