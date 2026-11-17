@@ -223,9 +223,8 @@ baseline validation is recorded in
   on polyphonic characters. The app has no speaking or recording exercises:
   on-device recognition is missing in many browsers, so pronunciation is
   practised by listening (Listen and pick, tone listening, listening items) and
-  never graded from the learner's voice. Only the AI tutor's dictation uses the
-  microphone, on this device. No cloud recognizer is used; remote speech
-  providers remain a future decision.
+  never graded from the learner's voice. No feature—including the AI tutor—uses
+  the microphone; remote speech providers remain a future decision.
 - Previously loaded Search and Express responses can be reused from device cache.
   Uncached source material and lesson pages still require the private server.
   Express browsing does not mark lessons complete or enroll review cards automatically; existing

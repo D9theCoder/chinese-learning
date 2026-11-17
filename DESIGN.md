@@ -924,7 +924,7 @@ Recorded from the shipped implementation in `components/tutor/` and
 - **Conversation.** The message list is the panel's only scrolling region.
   Replies offer Copy and Retry; waiting is a text status announced to assistive
   technology, and the reasoning trace stays readable as text.
-- **Composer.** One labeled message field with Attach images, Voice input, and a
+- **Composer.** One labeled message field with Attach images and a
   Send action that becomes Stop reply while streaming. Attachment and request
   errors appear in error text beside the field. Model and reasoning effort use
   the shared `Select`.

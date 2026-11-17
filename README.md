@@ -102,11 +102,8 @@ and geometry-cache entries are ignored.
 
 ### Microphone
 
-The app has no speaking exercises, because on-device recognition is missing in
-many browsers. Only the AI tutor's dictation records audio: it needs HTTPS or
-localhost and browser microphone permission, transcribes on this device and never
-uploads or saves the audio. The app permits microphone access for its own origin
-only; camera and geolocation remain disabled.
+The app has no speaking exercises or voice input. Camera, microphone, and
+geolocation permissions remain disabled by `Permissions-Policy`.
 
 ## Source and API
 

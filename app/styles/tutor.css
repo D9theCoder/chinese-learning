@@ -150,11 +150,6 @@
 .tutor-tool[data-slot="button"] { color: var(--muted-foreground); }
 .tutor-tool[data-slot="button"] svg { width: 19px; height: 19px; }
 .tutor-tool[data-slot="button"]:hover { color: var(--primary); }
-.tutor-tool[data-slot="button"][data-active] {
-  background: var(--danger-background);
-  color: var(--destructive);
-  animation: tutor-listen 1.4s ease-in-out infinite;
-}
 .tutor-lang[data-slot="button"] { font-size: var(--type-label); font-weight: 700; }
 
 .tutor-suggestion[data-slot="button"] {
@@ -177,7 +172,6 @@
 
 /* ---- Composer -------------------------------------------------------------- */
 .tutor-field:focus-within { border-color: var(--primary); outline: 2px solid var(--focus); outline-offset: 2px; }
-.tutor-field[data-listening] { border-color: var(--destructive); }
 .tutor-input[data-slot="textarea"] {
   min-height: 44px;
   max-height: 168px;
@@ -278,9 +272,6 @@
 }
 @keyframes tutor-caret {
   to { visibility: hidden; }
-}
-@keyframes tutor-listen {
-  50% { background: transparent; }
 }
 @keyframes tutor-seal-breathe {
   50% { background: rgb(227 181 79 / 0.28); }

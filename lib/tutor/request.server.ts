@@ -127,9 +127,3 @@ export const pollSchema = z.object({
   deviceAuthId: z.string().min(1).max(500),
   userCode: z.string().min(1).max(50),
 });
-
-export const transcribeSchema = z.object({
-  credential: sealed,
-  audio: base64.max(limits.audioChars),
-  mediaType: z.string().regex(/^audio\/[\w.+-]+(;.*)?$/).max(100),
-});

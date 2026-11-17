@@ -170,6 +170,17 @@ describe("tutor panel", () => {
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("renders the composer without a microphone or voice input control", async () => {
+    await addProvider();
+    renderTutor();
+    fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
+    const panel = await screen.findByRole("complementary", { name: "Chinese tutor" });
+    expect(await within(panel).findByRole("textbox", { name: "Message the tutor" })).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "Attach images" })).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "Send" })).toBeTruthy();
+    expect(within(panel).queryByRole("button", { name: /voice input|microphone/i })).toBeNull();
+  });
 });
 
 describe("tutor settings", () => {
