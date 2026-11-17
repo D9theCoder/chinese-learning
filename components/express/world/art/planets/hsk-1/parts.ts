@@ -3,8 +3,8 @@
  * pasted verbatim (CLAUDE.md "Complex SVG work"); `P` in each id is replaced
  * by a per-instance prefix so several planets can share a page.
  *
- * Paint order: ATMOSPHERE, SPHERE, (land, clouds), SHADE, (lantern lights),
- * (ring). Every surface layer clips to `url(#P-clip)`.
+ * Paint order: RING_BACK, ATMOSPHERE, SPHERE, HATCH, LAND, CLOUDS, SHADE,
+ * LIGHTS, RING_FRONT. Every surface layer clips to `url(#P-clip)`.
  */
 
 export const LANTERN_HAVEN_VIEWBOX = "0 0 320 320";
@@ -45,6 +45,26 @@ const DEFS = `<defs>
   </radialGradient>
 </defs>`;
 
+/** Before ATMOSPHERE: the far half of the engraved brass ring, tilted -18deg with the equator. */
+const RING_BACK = `<g data-part="ring" data-side="back" transform="translate(160 160) rotate(-18)" opacity="0.78">
+  <defs>
+    <linearGradient id="P-brass" gradientUnits="userSpaceOnUse" x1="-148" y1="-30" x2="148" y2="30">
+      <stop offset="0" stop-color="#f3dc9a"/>
+      <stop offset="0.45" stop-color="#e3b54f"/>
+      <stop offset="1" stop-color="#b4872a"/>
+    </linearGradient>
+  </defs>
+  <path data-part="ring-band" d="M148 0A148 32.56 0 0 0 -148 0L-134 0A134 29.48 0 0 1 134 0Z" fill="#e3b54f" fill-opacity="0.2"/>
+  <g data-part="ring-ticks" fill="none" transform="scale(1 0.22)">
+    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#b4872a" stroke-width="8" stroke-dasharray="1 3"/>
+    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#e3b54f" stroke-width="12" stroke-dasharray="1.2 18.8"/>
+  </g>
+  <g data-part="ring-lines" fill="none" stroke="url(#P-brass)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M148 0A148 32.56 0 0 0 -148 0"/>
+    <path d="M134 0A134 29.48 0 0 0 -134 0"/>
+  </g>
+</g>`;
+
 /** Behind the sphere: offset glow (thick toward the light) and a fine outline. */
 const ATMOSPHERE = `<g data-part="atmosphere">
   <circle cx="150" cy="148" r="134" fill="url(#P-air)"/>
@@ -54,6 +74,38 @@ const ATMOSPHERE = `<g data-part="atmosphere">
 const SPHERE = `<g data-part="sphere" clip-path="url(#P-clip)">
   <circle cx="160" cy="160" r="112" fill="url(#P-sea)"/>
   <ellipse data-part="gloss" cx="116" cy="106" rx="52" ry="36" transform="rotate(-38 116 106)" fill="url(#P-gloss)"/>
+</g>`;
+
+/** Between SPHERE and LAND: tilted latitude arcs and engraved penumbra hatching. */
+const HATCH = `<g data-part="hatch" clip-path="url(#P-clip)" fill="none">
+  <g data-part="graticule" transform="translate(160 160) rotate(-18)" stroke-linecap="round">
+    <defs>
+      <g id="P-lat">
+        <path d="M-85.8 -70.2A85.8 18.9 0 0 0 85.8 -70.2"/>
+        <path d="M-112 0A112 24.6 0 0 0 112 0"/>
+        <path d="M-85.8 70.2A85.8 18.9 0 0 0 85.8 70.2"/>
+      </g>
+    </defs>
+    <use href="#P-lat" transform="translate(0 1.4)" stroke="#cfe9da" stroke-opacity="0.22" stroke-width="0.9"/>
+    <use href="#P-lat" stroke="#173a2c" stroke-opacity="0.6" stroke-width="1.1"/>
+  </g>
+  <g data-part="night-hatch" stroke="#0e1420" stroke-opacity="0.55" stroke-width="1">
+    <circle cx="112" cy="104" r="86" stroke-opacity="0.12" stroke-width="0.6"/>
+    <circle cx="112" cy="104" r="90.5" stroke-opacity="0.18" stroke-width="0.6"/>
+    <circle cx="112" cy="104" r="95" stroke-opacity="0.24" stroke-width="0.7"/>
+    <circle cx="112" cy="104" r="99.5" stroke-opacity="0.3" stroke-width="0.7"/>
+    <circle cx="112" cy="104" r="104" stroke-opacity="0.36" stroke-width="0.8"/>
+    <circle cx="112" cy="104" r="108.5" stroke-opacity="0.42" stroke-width="0.8"/>
+    <circle cx="112" cy="104" r="113" stroke-opacity="0.48" stroke-width="0.9"/>
+    <circle cx="112" cy="104" r="117.5" stroke-opacity="0.52" stroke-width="0.9"/>
+    <circle cx="112" cy="104" r="122"/>
+    <circle cx="112" cy="104" r="126.5"/>
+    <circle cx="112" cy="104" r="131"/>
+    <circle cx="112" cy="104" r="135.5"/>
+    <circle cx="112" cy="104" r="140"/>
+    <circle cx="112" cy="104" r="144.5"/>
+    <circle cx="112" cy="104" r="149"/>
+  </g>
 </g>`;
 
 /** Between SPHERE and SHADE: two continents and an island chain, drawn once and reused. */
@@ -97,7 +149,7 @@ const LAND = `<g data-part="land" clip-path="url(#P-clip)">
 </g>`;
 
 /** Between LAND and SHADE: brush-streak wisps; a 240-unit tile drawn twice for a seamless drift. */
-const CLOUDS = `<g data-part="clouds" clip-path="url(#P-clip)">
+const CLOUDS = `<g data-part="clouds" clip-path="url(#P-clip)" transform="rotate(-18 160 160)">
   <defs>
     <filter id="P-wisp" filterUnits="userSpaceOnUse" x="36" y="40" width="248" height="240" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.03 0.11" numOctaves="2" seed="7" result="n"/>
@@ -164,9 +216,25 @@ const LIGHTS = `<g data-part="lights" clip-path="url(#P-clip)">
   <g data-part="lantern" style="--i:12"><circle cx="136" cy="237" r="5" fill="url(#P-halo)"/><circle cx="136" cy="237" r="1.4" fill="#ffd27a"/></g>
 </g>`;
 
+/** After LIGHTS: the near half of the ring, with a dark keyline so it reads over land. */
+const RING_FRONT = `<g data-part="ring" data-side="front" transform="translate(160 160) rotate(-18)">
+  <g data-part="ring-keyline" opacity="0.5">
+    <path d="M-148 0A148 32.56 0 0 0 148 0L134 0A134 29.48 0 0 1 -134 0Z" fill="#0e1420" stroke="#0e1420" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <path data-part="ring-band" d="M-148 0A148 32.56 0 0 0 148 0L134 0A134 29.48 0 0 1 -134 0Z" fill="#e3b54f" fill-opacity="0.2"/>
+  <g data-part="ring-ticks" fill="none" transform="scale(1 0.22)">
+    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#b4872a" stroke-width="8" stroke-dasharray="1 3"/>
+    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#e3b54f" stroke-width="12" stroke-dasharray="1.2 18.8"/>
+  </g>
+  <g data-part="ring-lines" fill="none" stroke="url(#P-brass)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M-148 0A148 32.56 0 0 0 148 0"/>
+    <path d="M-134 0A134 29.48 0 0 0 134 0"/>
+  </g>
+</g>`;
+
 const withPrefix = (markup: string, prefix: string) => markup.replace(/\bP-/g, `${prefix}-`);
 
 /** The planet's inner markup with ids prefixed by `prefix` (letters, digits, hyphens). */
 export function lanternHavenInner(prefix: string) {
-  return withPrefix([DEFS, ATMOSPHERE, SPHERE, LAND, CLOUDS, SHADE, LIGHTS].join("\n"), prefix);
+  return withPrefix([DEFS, RING_BACK, ATMOSPHERE, SPHERE, HATCH, LAND, CLOUDS, SHADE, LIGHTS, RING_FRONT].join("\n"), prefix);
 }
