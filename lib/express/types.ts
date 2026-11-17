@@ -71,6 +71,10 @@ export type GrammarIndexResponse = {
   groups: { id: GrammarCategory; title: string; points: GrammarIndexPoint[] }[];
   unclassified: number;
 };
+import type { ExpressCast } from "./world/cast.generated";
+import type { RegionContent } from "./world/items";
+import type { Planet, RegionRef, WorldNode } from "./world/types";
+
 export type LearningEntry = {
   locator: Locator; record: SourceObject; group: string; source: SourceObject;
   verification: SourceObject; sourceHref: string | null;
@@ -82,3 +86,83 @@ export type ExpressEnvelope<T> = {
   corpus_revision: string; express_revision: string;
   data: T; coverage: Record<string, unknown>;
 };
+
+export type PlanetRegionSummary = {
+  id: string;
+  planetId: string;
+  order: number;
+  lessonNumber: number;
+  lessonId: string;
+  bookId: string;
+  title: string | null;
+  hook: string | null;
+  status: "authored" | "coming-soon";
+  levelCount: number;
+  assessmentCount: number;
+  nodes: WorldNode[];
+  wordCount: number;
+  grammarCount: number;
+  lessonTitle: SourceObject;
+};
+
+export type PlanetsMapResponse = {
+  planets: Planet[];
+  regionSummaries: Record<string, PlanetRegionSummary>;
+  coverage: ExpressCatalog["coverage"];
+};
+
+export type RegionWord = {
+  id: string;
+  hanzi: string | null;
+  pinyin: string | null;
+  meaning: string | null;
+  sourceHref: string | null;
+  audio: "device-voice";
+};
+
+export type WorldRegionResponse = {
+  planet: Pick<Planet, "id" | "hskLevel" | "title" | "status" | "artId">;
+  region: RegionRef & { title: string | null; hook: string | null };
+  status: "authored" | "coming-soon";
+  nodes: WorldNode[];
+  content: RegionContent | null;
+  contentRevision: string | null;
+  cast: ExpressCast["cast"][number][];
+  words: Record<string, RegionWord>;
+};
+
+export type WorldWordsRegion = {
+  id: string;
+  planetId: string;
+  order: number;
+  lessonNumber: number;
+  lessonId: string;
+  bookId: string;
+  title: string | null;
+  lessonTitle: SourceObject;
+  wordCount: number;
+  groups: { id: string; title: string; entries: LearningEntry[] }[];
+};
+
+export type WorldWordsResponse = {
+  planetId: string;
+  planetTitle: string;
+  regions: WorldWordsRegion[];
+  totalWords: number;
+};
+
+export type WorldGrammarPoint = GrammarIndexPoint & {
+  entry: LearningEntry;
+  planetId: string;
+  regionId: string | null;
+  regionOrder: number | null;
+  regionTitle: string | null;
+};
+
+export type WorldGrammarResponse = {
+  bookId: string;
+  planetId: string;
+  groups: { id: GrammarCategory; title: string; points: WorldGrammarPoint[] }[];
+  unclassified: number;
+};
+
