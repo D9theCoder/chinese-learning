@@ -7,7 +7,7 @@ html.reader-smooth-scroll {
   scroll-behavior: smooth;
 }
 .reader .lesson-section + .lesson-section {
-  margin-top: 24px;
+  margin-top: 8px;
 }
 .reader .reader-section-heading h2 {
   font-size: var(--type-title);
@@ -148,4 +148,8 @@ html.reader-smooth-scroll {
   margin-top: 2px;
   font-size: var(--type-body);
   font-weight: 600;
+}
+/* Pairs print four to a printed row: four tiles across from the reader's width. */
+.phonetics-content .source-group[data-source-field="pairs"] > .source-group > .source-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }

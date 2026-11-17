@@ -14,7 +14,7 @@ const chipClass = "min-h-[44px] min-w-[44px] px-4 text-(length:--type-chinese) f
 /** Groups of printed syllable pairs; each syllable plays its recorded clip, and never falls back to the device voice. */
 export function PhoneticContrasts({ groups }: { groups: readonly ContrastGroup[] }) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-6">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-x-6 gap-y-4">
       {groups.map((group, index) => (
         <ContrastGroupColumn key={index} group={group} />
       ))}
@@ -26,7 +26,7 @@ function ContrastGroupColumn({ group }: { group: ContrastGroup }) {
   const pair = typeof group.pair === "string" ? group.pair : "";
   const words = Array.isArray(group.words) ? group.words.filter((word): word is string => typeof word === "string") : [];
   return (
-    <div className="grid content-start gap-2">
+    <div className="grid content-start gap-1">
       {pair ? <h4 className="m-0 text-(length:--type-section)"><PinyinText>{pair.replaceAll(" — ", " · ")}</PinyinText></h4> : null}
       <ul className="m-0 grid list-none gap-2 p-0">
         {words.map((word, index) => (

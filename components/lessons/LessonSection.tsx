@@ -16,9 +16,9 @@ import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 
-const readerSectionHeadingClass = "mt-0 mb-5 mx-0 md:mb-6";
+const readerSectionHeadingClass = "mt-0 mb-4 mx-0";
 
-const sectionActionsClass = "flex justify-between gap-3 flex-wrap mt-10";
+const sectionActionsClass = "flex justify-between gap-3 flex-wrap mt-6";
 
 export function LessonSection({
   section,

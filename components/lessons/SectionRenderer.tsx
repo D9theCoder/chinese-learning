@@ -29,7 +29,7 @@ import { ExerciseHeading } from "./ExerciseHeading";
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-inner) bg-accent font-[650] leading-[1.7]";
 
-const exerciseBlockClass = "source-group mb-10 last:mb-0";
+const exerciseBlockClass = "source-group mb-6 last:mb-0";
 
 const ANSWER_KEY_FIELDS = [
   "answers",
@@ -158,7 +158,7 @@ function PhoneticsSection({ section, translations, learning }: Props) {
       {exercises.map((exercise, index) => {
         const id = text(exercise.id) ?? `${section.id}:${index}`;
         return (
-          <div key={id} className="phonetics-exercise mb-10 last:mb-0" id={text(exercise.id) ? `source-${exercise.id}` : undefined}>
+          <div key={id} className="phonetics-exercise mb-6 last:mb-0" id={text(exercise.id) ? `source-${exercise.id}` : undefined}>
             <ExerciseHeading
               id={id}
               number={exercise.number as string | number | undefined}
@@ -299,7 +299,7 @@ function ExerciseSection({ section, lessonNumber, translations, learning }: Prop
   const sectionContext = section.title?.en ?? section.title?.zh ?? section.id;
   return (
     <>
-      {instructions ? <p className="source-prose mb-4">{instructions}</p> : null}
+      {instructions ? <p className="source-prose mb-3">{instructions}</p> : null}
       {records(section.content.exercises).map((exercise, index) => {
         const exerciseId = text(exercise.id);
         const heading =

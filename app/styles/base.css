@@ -1378,10 +1378,10 @@ details[open] > *:not(summary) {
   }
 .phonetics-content .source-group,
   .phonetics-content .source-fields {
-    margin: 12px 0;
+    margin: 8px 0;
   }
 .phonetics-content h3 {
-    margin: 16px 0 8px;
+    margin: 12px 0 6px;
   }
 .phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields {
     display: flex;
