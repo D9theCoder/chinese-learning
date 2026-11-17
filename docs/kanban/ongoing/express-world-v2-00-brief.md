@@ -211,11 +211,12 @@ behind one control, then content. **Needs an owner yes.**
 - `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) is
   flaky: it fails 2 of 5 runs on the commit before #52 and still needs a fix.
 - The Next.js security upgrade is done: 16.4.4 to 16.4.6 (#57).
-- Art owed (file 02 §9): the boss shadow treatment, the HSK 2 to 6 planets, and
+- Art owed (file 02 §9): the HSK 2 to 6 planets, and
   the other bosses (count still open; every region shares the HSK 1 boss for
   now, a new cinnabar paper-lantern spirit awaiting owner approval). Done: the
   armillary frame (#61), the region lantern star (#63), the HSK 1 boss (#66,
-  #67), the boss shield and reveal effects (#71).
+  #67), the boss shield and reveal effects (#71), the boss shadow (this item, replaces
+  the desaturated stand-in).
 - Screens done (file 02 §12): chrome (#62), landing (#64), star chart (#65),
   region (#68), level player and stars (#70). Story schema (#69); the writer is
   running.
