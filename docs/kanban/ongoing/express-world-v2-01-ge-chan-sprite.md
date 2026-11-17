@@ -25,6 +25,7 @@ read as the same character:
   `paper #ffffff`, `paper-warm #f4f4f0`, `leaf #3f8f6b`, `sprout #cfe9da`,
   `grid #8fc0a6`, `seal #c8423b`, `gold #e3b54f`, `glow #ffd27a`), plus a
   skin tone and its shade, declared once as named constants. No blue or purple.
+  Also used: `#e8e5df` (the brand `rim`, skirt shade).
 - **Anime-like:** chibi-to-anime proportions (large head, large expressive
   eyes with highlights, small nose and mouth, clean line art in `night`),
   cel shading with one shadow tone per colour; no gradients except soft cheek
@@ -54,7 +55,8 @@ public/sprites/ge-chan/  static exports for docs and the design system
   part by name. Required parts: `shadow`, `body`, `outfit`, `arm-left`,
   `arm-right`, `hand-left`, `hand-right`, `hair-back`, `head`, `face`,
   `eyes`, `eyelids`, `brows`, `mouth`, `blush`, `hair-front`, `ear-left`,
-  `ear-right`, `prop` (brush or copybook), `seal-charm`.
+  `ear-right`, `prop` (brush or copybook), `seal-charm`, `neck`, and the
+  wrappers `float` (the idle bob) and `figure` (the night rim).
 - Each export's root carries `data-sprite="ge-chan"` and `data-mood`.
 - The art log entry goes in
   `docs/kanban/ongoing/express-world-v2-art-log.md` (one line per advisor
@@ -99,3 +101,20 @@ public/sprites/ge-chan/  static exports for docs and the design system
 Wiring the sprite into screens (file 02), the talking animation, other cast
 members, and replacing `BrandMark` or `GeChanCompanion` (they stay until the
 v2 screens replace their uses).
+
+## 6. As built (2026-11-17)
+
+- **Hair is mint** (`#cfe9da`, shade `#8fc0a6`), the brand mark's sprout head
+  colour; owner approved. Navy hair vanished on the world ground.
+- **Shoes are leaf green**; the ground shadow is `night-deep` at 30% (shows on
+  paper, invisible on `night-deep`; grounding on the world is decided in the
+  landing comp).
+- **Night ground:** a 3-unit paper-warm rim from an SVG dilate filter on
+  `figure` (not a drawn path). If it stutters during the idle animation on a
+  throttled phone, the advisor draws a single rim path instead.
+- **Short neck:** at the owner's request the head groups are lowered 9 units
+  (`GE_CHAN_HEAD_DROP`); a placement offset, the advisor's paths are unchanged.
+- **Source of truth:** `parts.ts` holds the markup verbatim and
+  `GeChanSprite.tsx` renders it; `npm run sprites:export` writes
+  `public/sprites/ge-chan/ge-chan-neutral.svg` and `-night.svg`, and a unit
+  test fails if they are stale.
