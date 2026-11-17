@@ -400,7 +400,7 @@ Three shapes stay round because they are pictures, not interface: the header's s
 
 Requested by the owner (updated for Decisions 6 and 7).
 
-- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises, tips, and "Say it" speaking live in Express Learn ("by lesson" alongside Word list, Grammar, and Topics).
+- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (minus the items the owner removed on 2026-11-17: tone-drill chants and pair or group activities, listed in `lib/lessons/hidden-sections.ts`; kept solo drills are headed **Practice**) (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises, tips, and "Say it" speaking live in Express Learn ("by lesson" alongside Word list, Grammar, and Topics).
 - **Review fills itself.** On opening Review, the smart queue tops the pile of
   never-rated cards from the learner's own records: quiz misses first,
   then flags, then words containing a character written with mistakes, then
@@ -850,6 +850,7 @@ Requested by the owner so the whole product shares the quiz's bold character.
 
 Requested by the owner.
 
+- **Express hub layout.** With three tiles on the two-column hub, the Grammar tile spans both columns from the `md` breakpoint so no cell is left empty; stage C replaces this home.
 - **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list
   and Grammar tiles carry a two-character calligraphic mark in the top-right
   corner instead of a typed Hanzi with pinyin. Brush forms are baked from Zhi Mang
