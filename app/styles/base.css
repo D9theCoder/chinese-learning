@@ -580,7 +580,7 @@ p {
   margin-bottom: 0;
 }
 [data-slot="badge"] {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-inner);
   box-shadow: none;
   max-width: 100%;
   white-space: normal;

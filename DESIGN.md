@@ -372,8 +372,8 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 - **Copybook artefacts (`--radius-cell: 0px`):** `HanziCells`, `Seal`, practice cells, writing canvas grid, and ruled lines stay strictly square.
 - **Surfaces (`--radius: 16px`, round two):** cards, panels, source sections, night covers, dialogs, sheets, `Bubble` popovers, the quiz stage, and the tutor panel take 16px corners.
-- **Nested inside a control (`--radius-inner: 8px`):** the switch track, the segmented thumb and key hints, so they sit concentric with their 12px parent.
-- **Pressable controls and compact tags (`--radius-control: 12px`):** `Button`, `ChoiceTile`, inputs, selects, checkboxes, character chips, segmented options, status tags, and notices take 12px corners, never pill shapes (except existing decorative illustrations).
+- **Nested inside a control or a compact tag (`--radius-inner: 8px`):** the switch track, the segmented thumb and key hints, so they sit concentric with their 12px parent, and tags (`Badge`, the dialogue speaker name). A tag is only about 20 to 24px tall, so a 12px corner would meet in the middle and read as a pill; 8px keeps it a rounded rectangle.
+- **Pressable controls (`--radius-control: 12px`):** `Button`, `ChoiceTile`, inputs, selects, checkboxes, character chips, segmented options, and notices take 12px corners, never pill shapes (except existing decorative illustrations).
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
