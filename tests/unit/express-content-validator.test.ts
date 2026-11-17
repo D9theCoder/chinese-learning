@@ -117,4 +117,52 @@ describe("Express content validator", () => {
     expect(termsOf("没(有)")).toEqual(["没", "没有"]);
     expect(termsOf("从……到……")).toEqual(["从", "到"]);
   });
+
+  describe("story beats", () => {
+    const story = () => ({
+      boss: { name: "The Doorkeeper", taunt: "Nobody passes without a proper greeting." },
+      afterWin: "You did it! The gate is open.",
+      afterLoss: "Not yet. Let's look at the ones we missed.",
+    });
+    const withStory = (change: (value: any, region: any) => void, options: { required?: boolean } = {}) =>
+      check((inputs, region) => {
+        region.story = story();
+        change(region.story, region);
+        if (options.required) inputs.rules = { ...inputs.rules, storyRequired: true };
+      });
+
+    it("accepts a complete story", () => {
+      expect(withStory(() => {}).errors).toEqual([]);
+    });
+
+    it("does not require a story until the rule says so, and then does", () => {
+      expect(check(() => {}).errors).toEqual([]);
+      expect(check((inputs) => { inputs.rules = { ...inputs.rules, storyRequired: true }; }).errors.join()).toMatch(/story beats are required/);
+    });
+
+    it("rejects an incomplete story, a Han boss name and a multi-line taunt", () => {
+      expect(withStory((value) => { delete value.afterLoss; }).errors.join()).toMatch(/afterLoss/);
+      expect(withStory((value) => { delete value.boss.taunt; }).errors.join()).toMatch(/taunt/);
+      expect(withStory((value) => { value.boss.name = "门卫"; }).errors.join()).toMatch(/pattern/);
+      expect(withStory((value) => { value.boss.taunt = "One.\nTwo."; }).errors.join()).toMatch(/pattern/);
+    });
+
+    it("scope-checks Han text in the story lines like every other string", () => {
+      const later = base.vocabulary.find((entry: any) => entry.lesson_id === "dc2-ec1-l02" && /^\p{Script=Han}{2}$/u.test(entry.hanzi));
+      const result = withStory((value) => { value.afterWin = `Now say ${later.hanzi}!`; });
+      expect(result.errors.some((error) => error.includes(later.hanzi) && error.includes("after this region") && error.includes("story.afterWin"))).toBe(true);
+      expect(withStory((value) => { value.afterWin = "Say 你好 to the gate!"; }).errors).toEqual([]);
+    });
+
+    it("keeps the arrival scene to the first region, with speakers from the region's cast", () => {
+      const arrival = (speaker: string) => [1, 2, 3].map((n) => ({ speaker, text: `Line ${n}.` }));
+      expect(withStory((value) => { value.arrival = arrival("ge-chan"); }).errors).toEqual([]);
+      expect(withStory((value) => { value.arrival = arrival("nobody"); }).errors.join()).toMatch(/speaker nobody is not in this region's castIds/);
+      const second = check((inputs) => {
+        inputs.regions[1].data.story = { ...story(), arrival: arrival("ge-chan") };
+      });
+      expect(second.errors.join()).toMatch(/arrival scene belongs to the planet's first region/);
+      expect(withStory((value) => { value.arrival = arrival("ge-chan").slice(0, 2); }).errors.join()).toMatch(/arrival/);
+    });
+  });
 });

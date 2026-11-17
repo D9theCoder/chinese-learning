@@ -143,8 +143,16 @@ grammar point) already use the paper style and stay.
   names and one-line taunts. English narrative; Ge-chan's Chinese lines use
   only words the region has taught (D6) and never cross HSK levels.
 - **Where:** authored content under `content/express/` validated by
-  `scripts/validate-express-content.mjs` (extend the schema for story beats).
-  `books/` is never edited.
+  `scripts/validate-express-content.mjs`. `books/` is never edited. Each
+  region file has an optional `story` object (`schemas/express-region.schema.json`):
+  `boss.name` (English, no Han, 2 to 40 characters), `boss.taunt` (one line,
+  140 characters at most), `afterWin` and `afterLoss` (Ge-chan's lines, 200 at
+  most), and on a planet's **first region only** an `arrival` scene of 3 to 6
+  `{speaker, text}` lines (speakers from the region's `castIds`). The intro
+  hook stays `hook`. Han text anywhere in `story` is scope-checked like every
+  other string (words taught up to this region only). `rules.storyRequired`
+  (in `lib/express/world/rules.json`) is `false` while regions are being
+  written; set it to `true` once all 15 have a story.
 - **No voice** for now.
 
 ## 9. Art (advisor-written SVG, one item per call)

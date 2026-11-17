@@ -351,6 +351,7 @@ export interface ExpressRegion {
    * @minItems 1
    */
   pool: [Item, ...Item[]];
+  story?: Story;
 }
 export interface Level {
   index: number;
@@ -364,4 +365,112 @@ export interface Level {
     | [Step, Step, Step, Step, Step, Step]
     | [Step, Step, Step, Step, Step, Step, Step]
     | [Step, Step, Step, Step, Step, Step, Step, Step];
+}
+/**
+ * The region's story beats (spec section 8). `hook` stays the intro on entry; the others live here. English narrative: any Han text is scope-checked against the region's taught vocabulary like every other string. `arrival` is the planet's arrival scene and belongs only to the planet's first region.
+ */
+export interface Story {
+  boss: {
+    /**
+     * The boss's name, in English.
+     */
+    name: string;
+    /**
+     * One line the boss says as the fight opens.
+     */
+    taunt: string;
+  };
+  /**
+   * Ge-chan's line after the boss falls.
+   */
+  afterWin: string;
+  /**
+   * Ge-chan's line after the boss survives.
+   */
+  afterLoss: string;
+  /**
+   * @minItems 3
+   * @maxItems 6
+   */
+  arrival?:
+    | [
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        }
+      ]
+    | [
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        }
+      ]
+    | [
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        }
+      ]
+    | [
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        },
+        {
+          speaker: Slug;
+          text: string;
+        }
+      ];
 }

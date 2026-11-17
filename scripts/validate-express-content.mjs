@@ -184,6 +184,17 @@ export function validateContent(inputs) {
       if (before !== node.afterLevel || node.afterLevel % 3 !== 0) fail(node.id, "an assessment follows every third level");
     });
 
+    // Story beats (spec section 8). Their Han text is scope-checked below with every other string.
+    // `rules.storyRequired` flips on once every region is authored; until then a region may have none yet.
+    if (!data.story) {
+      if (rules.storyRequired) fail("", "story beats are required (boss name and taunt, line after the boss falls, line after it survives)");
+    } else if (data.story.arrival) {
+      if (region.order !== 1) fail("story.arrival", "the arrival scene belongs to the planet's first region");
+      for (const [index, line] of data.story.arrival.entries()) {
+        if (!data.castIds.includes(line.speaker)) fail(`story.arrival[${index}]`, `speaker ${line.speaker} is not in this region's castIds`);
+      }
+    }
+
     // 2. Vocabulary scope and 3. planet crossing, by segmenting Han text.
     const inScopeTerms = new Map();
     const outScopeTerms = new Map();
