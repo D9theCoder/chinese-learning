@@ -18,3 +18,4 @@ One line per advisor-written item: date, item, commit. Rules in
 | 2026-11-17 | Lantern Haven item 5: cloud drift, ring tick turn, lantern flicker; 60 fps at 4x CPU throttle, DPR 3, 320 and 390px in headless Chromium | d08ef9b |
 | 2026-11-17 | Armillary frame (浑仪): meridian, equator, ecliptic, pivots, glint; one layer behind the planet, no ids | d227f5e |
 | 2026-11-17 | Region lantern star (dim, current, lit): flat comp halo redrawn as a radial gradient after a render showed grey plates; lit adds a small paper lantern (departure from the comp, listed in the README) | dbf7c7d |
+| 2026-11-18 | HSK 1 boss idle (hollow paper-lantern spirit, cinnabar and gold): sway, arms, ember, blink; checked at 78px in a 96px tile, 260px and 120px on night-deep, frozen at 0s, 2.6s and 6.14s, reduced motion has 0 animations | (this commit) |
