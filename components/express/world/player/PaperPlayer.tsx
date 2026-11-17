@@ -262,9 +262,14 @@ export function PaperPlayer({
           {isBoss && graded.passed ? <Confetti key={confettiKey} tier="cannons" /> : null}
           <div className="grid justify-items-center gap-2 rounded-(--radius) border border-border bg-surface px-4 py-4 text-center">
             {isBoss ? (
-              <ArtFrame size="xl">
-                <BossMonster monsterId={region.id} state={graded.passed ? "defeated" : "triumphant"} />
-              </ArtFrame>
+              <div className="flex items-end justify-center gap-3">
+                <ArtFrame size="xl">
+                  <BossMonster monsterId={region.id} state={graded.passed ? "defeated" : "triumphant"} />
+                </ArtFrame>
+                <ArtFrame size="md">
+                  <GeChanCompanion mood={graded.passed ? "cheer" : "worried"} />
+                </ArtFrame>
+              </div>
             ) : (
               <ArtFrame size="lg">
                 <GeChanCompanion mood="cheer" />

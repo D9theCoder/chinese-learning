@@ -226,6 +226,7 @@ describe("LevelPlayer", () => {
           fireEvent.click(screen.getByRole("button", { name: "Check" }));
         }
         expect(screen.getByText(shouldPass ? "Correct" : "Not quite")).toBeTruthy();
+        expect(document.querySelector(`.gechan[data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       } else {
         const label = index === level1.steps.length - 1 ? "Finish level" : "Next";
@@ -380,6 +381,7 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss not defeated" })).toBeTruthy();
     });
     expect(document.querySelector('[data-monster][data-state="triumphant"]')).toBeTruthy();
+    expect(document.querySelector('.gechan[data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
     expect(soundSpy).toHaveBeenCalledWith("bossHit", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.done).not.toBe(true);
@@ -433,6 +435,7 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss defeated!" })).toBeTruthy();
     });
     expect(document.querySelector('[data-monster][data-state="defeated"]')).toBeTruthy();
+    expect(document.querySelector('.gechan[data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
     expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);
