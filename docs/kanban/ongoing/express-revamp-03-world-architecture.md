@@ -41,8 +41,8 @@ type WorldNode =
 
 Node order example for a region with 5 levels:
 `L1 L2 L3 A1 L4 L5 BOSS`. With 6 levels: `L1 L2 L3 A1 L4 L5 L6 A2 BOSS`
-(assessment after every 3 levels, G4; the boss replaces a trailing assessment
-when they would coincide).
+(assessment after every 3 levels, G4, so a 6-level region ends with an
+assessment and then the boss; this is what PR #41 implemented).
 
 ## 2. HSK templating (D2, D3)
 

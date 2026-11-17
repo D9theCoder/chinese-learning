@@ -222,6 +222,11 @@ pinyin or nulls; this is presentation only (`AGENTS.md`).
 
 ## A9. Quiz mode art missing at rest (Quiz page)
 
+> **Resolved in PR #38, with a different cause than diagnosed below.** All
+> eight mode illustrations already showed at rest. The blank square was the
+> loadout's power-ups help trigger (a `Bubble`), whose `data-slot` missed the
+> night-panel button rule, so its icon was invisible until hover.
+
 **Observed (owner screenshot, 2026-11-17):** on `/quiz`, the **Tone lantern**
 mode card ("Hear a word, then pick its tones. Printed pinyin shows after.")
 shows an empty light square where the mode's illustration belongs. The art

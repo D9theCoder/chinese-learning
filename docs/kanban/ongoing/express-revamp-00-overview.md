@@ -140,6 +140,27 @@ owner's pain points about it (owner item 8: mixed flat and 3D buttons, a
 design that is "too boring" for the theme, too many dropdowns, not compact)
 are requirements for the new level player (file 04 §2.3).
 
+## Status (2026-11-17)
+
+Work is merged into the integration branch `revamp/gamified-express-learn`;
+nothing is on `master` yet (PR #37 targets `master`).
+
+| Stage | PR | State |
+| --- | --- | --- |
+| A1–A5, A9 (+ toolbar icon buttons) | #38 | merged |
+| A6–A8 | #42 | merged |
+| A10 card surfaces | — | waiting on design question 1 (file 04 §6) |
+| B1, B2, B5 | #40 | merged |
+| B3, B4 | #39 | merged |
+| C1 data layer, scoring, storage, routes, region 1 | #41 | merged |
+| C content regions 2–8 / 9–15 | #44 / #43 | merged |
+| C2 world screens, art, design revision | — | waiting on the design discussion (file 04 §6) |
+
+Departures to note: the 14 printed speaking exercises became written,
+self-rated prompts (they have no playable target), so `ListeningItem` is not
+used outside the world yet; A8 exchange cards and display-only tiles shipped
+on the handoff's written direction without a separate owner yes.
+
 ## Open items (do not block A or B)
 
 - HSK syllabus choice (D3).
