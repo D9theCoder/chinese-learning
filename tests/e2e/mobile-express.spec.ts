@@ -64,7 +64,7 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
   await closeReaderView(page);
   await expect(page.locator("[data-source-target]")).toBeVisible();
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await page.getByRole("switch", { name: "Show meanings", exact: true }).click();
   await expect(page.getByRole("switch", { name: "Show meanings", exact: true })).not.toBeChecked();
   await page.goto("/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1");
