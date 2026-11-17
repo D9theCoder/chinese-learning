@@ -173,6 +173,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       ) : null}
       <div className="grid gap-3.5 mt-2 mb-7 md:grid-cols-3">
         <HubTile
+          area="review"
           href="/review"
           title={t("Review")}
           icon={<ReviewIcon aria-hidden="true" />}
@@ -182,6 +183,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           detail={review?.due.length ? t("{count} due", { count: review.due.length }) : undefined}
         />
         <HubTile
+          area="quiz"
           href="/quiz"
           title={t("Quiz")}
           icon={<QuizIcon aria-hidden="true" />}
@@ -189,6 +191,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           description={t("Play a round on the chapters you choose.")}
         />
         <HubTile
+          area="saved"
           href="/express/flagged"
           title={t("Flagged material")}
           icon={<BookmarkIcon aria-hidden="true" />}

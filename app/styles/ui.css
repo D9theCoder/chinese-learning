@@ -275,15 +275,66 @@
 
 /* ---- List card: the one navigable row-card ------------------------------
    Used by the lesson catalog; Express menu rows lean the same way. */
+:is([data-slot="list-card"], .hub-tile)[data-area="lessons"] {
+  --card-accent: var(--area-lessons);
+  --card-accent-tint: var(--area-lessons-tint);
+}
+:is([data-slot="list-card"], .hub-tile)[data-area="review"] {
+  --card-accent: var(--area-review);
+  --card-accent-tint: var(--area-review-tint);
+}
+:is([data-slot="list-card"], .hub-tile)[data-area="quiz"] {
+  --card-accent: var(--area-quiz);
+  --card-accent-tint: var(--area-quiz-tint);
+}
+:is([data-slot="list-card"], .hub-tile)[data-area="writing"] {
+  --card-accent: var(--area-writing);
+  --card-accent-tint: var(--area-writing-tint);
+}
+:is([data-slot="list-card"], .hub-tile)[data-area="saved"] {
+  --card-accent: var(--area-saved);
+  --card-accent-tint: var(--area-saved-tint);
+}
+
 [data-slot="list-card"] {
+  --card-pt: 0px;
+  --card-pb: 0px;
+  --card-surface: var(--surface);
+  --card-accent: var(--area-lessons);
+  --card-accent-tint: var(--area-lessons-tint);
+  --card-grid: var(--card-paper-rule);
+  padding: var(--card-pt) 0 var(--card-pb);
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--control-edge);
   border-radius: var(--radius);
-  background: var(--surface);
-  transition: background-color var(--motion-feedback) var(--motion-ease-out);
+  overflow: hidden;
+  box-shadow: none;
+  background-color: var(--card-surface);
+  background-image:
+    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
+    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
+    radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
+  background-position: right bottom, right bottom, right bottom, right bottom;
+  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-repeat: no-repeat;
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out);
 }
-[data-slot="list-card"]:has(a:hover) {
-  background: var(--vocabulary-hover);
+[data-slot="list-card"][data-started] {
+  border-color: var(--selected-border);
+  border-bottom-color: var(--area-lessons-edge);
 }
-:root[data-theme="dark"] [data-slot="list-card"] { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+[data-slot="list-card"]:has([data-lesson-row]:hover) {
+  --card-surface: var(--vocabulary-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="list-card"]:has([data-lesson-row]:active) {
+    border-bottom-width: 1px;
+    padding-top: calc(var(--card-pt) + 2px);
+  }
+}
 [data-slot="list-card"] a > svg:last-child,
 .express-menu-row > svg:last-child {
   transition: transform var(--motion-rise) var(--motion-ease-glide);
@@ -313,13 +364,16 @@
   --hub-flood-deep: var(--night-deep);
   --hub-seal: var(--gold);
   --hub-seal-ink: var(--night-deep);
+  --hub-pt: 22px;
+  --hub-pb: 22px;
+  --hub-px: 24px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 6px;
   min-height: 168px;
-  padding: 22px 24px;
+  padding: var(--hub-pt) var(--hub-px) var(--hub-pb);
   overflow: hidden;
   border-radius: var(--radius);
   text-decoration: none;
@@ -341,10 +395,34 @@
 }
 .hub-tile[data-attention]:not([data-featured]) { --hub-brush: var(--gold-deep); }
 .hub-tile:not([data-featured]) {
+  --hub-pt: 172px;
+  --hub-pb: 22px;
+  --hub-px: 24px;
   min-height: 268px;
-  padding-top: 172px;
   background: var(--surface);
   color: var(--foreground);
+}
+.hub-tile[data-area]:not([data-featured]) {
+  --card-surface: var(--surface);
+  --card-grid: var(--card-paper-rule);
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--control-edge);
+  box-shadow: none;
+  background-color: var(--card-surface);
+  background-image:
+    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
+    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
+    radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
+  background-position: right bottom, right bottom, right bottom, right bottom;
+  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hub-tile[data-area]:not([data-featured]):active {
+    border-bottom-width: 1px;
+    padding-top: calc(var(--hub-pt) + 2px);
+  }
 }
 .hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
 .hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -435,8 +513,23 @@
 }
 .hub-tile:not([data-featured]) > .hub-ink-copy { inset: -1px; }
 .hub-ink-copy :is(.hub-title, .hub-description, .hub-detail, .hub-icon) { color: inherit !important; }
+.hub-ink-copy .hub-icon {
+  border-color: currentColor;
+  background: transparent;
+}
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
+.hub-tile[data-area]:not([data-featured]) .hub-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-inner);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+  background: var(--card-accent-tint);
+  color: var(--card-accent);
+}
+.hub-tile[data-area]:not([data-featured]) .hub-icon svg { width: 20px; height: 20px; }
 .hub-tile[data-featured] .hub-icon { color: var(--glow); }
 .hub-title {
   display: flex;
@@ -466,18 +559,30 @@
 }
 .hub-tile[data-featured] .hub-detail { color: var(--on-night-muted); }
 .hub-tile :is(.hub-title, .hub-description, .hub-detail, .hub-icon) {
-  transition: color 220ms var(--motion-ease-out);
+  transition:
+    color 220ms var(--motion-ease-out),
+    background-color 220ms var(--motion-ease-out),
+    border-color 220ms var(--motion-ease-out);
 }
 /* Inked: the flood has crossed the copy, so the copy swaps to the flood's ink. */
 .hub-tile[data-ink]:not([data-featured]) :is(.hub-title, .hub-description) { color: var(--on-night); }
 .hub-tile[data-ink]:not([data-featured]) .hub-detail { color: var(--on-night-muted); }
 .hub-tile[data-ink]:not([data-featured]) .hub-icon { color: var(--glow); }
+.hub-tile[data-area][data-ink]:not([data-featured]) .hub-icon {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 210 122 / 0.45);
+}
 .hub-tile[data-featured][data-ink] .hub-title { color: var(--primary); }
 .hub-tile[data-featured][data-ink] .hub-description { color: var(--foreground); }
 .hub-tile[data-featured][data-ink] .hub-detail { color: var(--muted-foreground); }
 .hub-tile[data-featured][data-ink] .hub-icon { color: var(--cinnabar); }
 @media (max-width: 759px) {
-  .hub-tile:not([data-featured]) { min-height: 216px; padding: 142px 20px 20px; }
+  .hub-tile:not([data-featured]) {
+    --hub-pt: 142px;
+    --hub-pb: 20px;
+    --hub-px: 20px;
+    min-height: 216px;
+  }
   .hub-tile:not([data-featured]) .hub-mark { top: 18px; right: 20px; height: 5.5rem; }
   .hub-tile[data-featured] { min-height: 320px; padding: 180px 20px 20px; }
   .hub-tile[data-featured] .hub-mark { top: 20px; right: 22px; height: 7.5rem; }

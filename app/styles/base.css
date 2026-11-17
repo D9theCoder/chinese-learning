@@ -82,6 +82,20 @@
   --glow: #ffd27a;
   --cinnabar: #c8423b;
 
+  /* Area accents & paper surface detail for interactive cards. */
+  --card-paper-rule: rgb(143 192 166 / 0.28);
+  --area-lessons: #3f8f6b;
+  --area-lessons-edge: #2a6148;
+  --area-lessons-tint: rgb(63 143 107 / 0.08);
+  --area-review: #c8423b;
+  --area-review-tint: rgb(200 66 59 / 0.08);
+  --area-quiz: #1f2a44;
+  --area-quiz-tint: rgb(31 42 68 / 0.06);
+  --area-writing: #1f2a44;
+  --area-writing-tint: rgb(31 42 68 / 0.06);
+  --area-saved: #9a6e18;
+  --area-saved-tint: rgb(154 110 24 / 0.08);
+
   /* Typography: one Chinese-capable UI stack and the semantic roles in
      DESIGN.md. Values stay in rem so browser text scaling and the saved
      font-large preference keep working. */
@@ -182,6 +196,18 @@
   --on-night-edge: #b8b4ab;
   --night-edge: rgb(255 255 255 / 0.1);
   --cinnabar: #e2665e;
+  --card-paper-rule: rgb(95 181 140 / 0.14);
+  --area-lessons: #5fb58c;
+  --area-lessons-edge: #0e2419;
+  --area-lessons-tint: rgb(95 181 140 / 0.10);
+  --area-review: #e2665e;
+  --area-review-tint: rgb(226 102 94 / 0.11);
+  --area-quiz: #e8e5df;
+  --area-quiz-tint: rgb(232 229 223 / 0.08);
+  --area-writing: #e8e5df;
+  --area-writing-tint: rgb(232 229 223 / 0.08);
+  --area-saved: #e3b54f;
+  --area-saved-tint: rgb(227 181 79 / 0.10);
 }
 @layer components {
 * {
