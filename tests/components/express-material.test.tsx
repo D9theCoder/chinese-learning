@@ -31,7 +31,6 @@ const chapter = {
 const overview = {
   books: [{ id: "dc2-ec1", title: "Book one", chapters: [chapter] }],
   categories: [],
-  courses: [],
   coverage: { words: 1, grammar: 0, unclassified: 0 },
 };
 const word = {

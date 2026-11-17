@@ -50,7 +50,7 @@ def build(root, app_root):
     schema_path = app_root / "lib/express/curation/schema.json"
     schema = json.loads(schema_path.read_bytes())
     metadata = {}
-    for name in ["courses", "grammar"]:
+    for name in ["grammar"]:
         value = json.loads((schema_path.parent / f"{name}.json").read_bytes())
         jsonschema.validate(value, {**schema, "$ref": f"#/$defs/{name}"})
         metadata[name] = value
@@ -95,13 +95,15 @@ def build(root, app_root):
         if kinds.get(key) != "grammar" or key in assigned:
             raise ValueError("Invalid or duplicate grammar assignment")
         assigned.add(key)
-    courses = {course["id"]: course for course in metadata["courses"]}
-    if len(courses) != len(metadata["courses"]):
-        raise ValueError("Duplicate course ID")
+    planets_path = app_root / "lib/express/world/planets.json"
+    planets = json.loads(planets_path.read_bytes())
+    jsonschema.validate(planets, json.loads((app_root / "schemas/express-planets.schema.json").read_bytes()))
+    if len({planet["id"] for planet in planets["planets"]}) != len(planets["planets"]):
+        raise ValueError("Duplicate planet ID")
     mounted = {book["id"] for book in books}
-    for course in courses.values():
-        if not set(course["bookIds"]).issubset(mounted):
-            raise ValueError("Course references an unmounted book")
+    for planet in planets["planets"]:
+        if not set(planet["bookIds"]).issubset(mounted):
+            raise ValueError("Planet references an unmounted book")
     app_files = [schema_path, *sorted(path for path in schema_path.parent.glob("*.json") if path.name != "id.json"),
                  app_root / "scripts/build_express_catalog.py",
                  app_root / "lib/learning/translations.ts",

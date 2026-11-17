@@ -41,7 +41,7 @@ def fetch(url: str, name: str) -> Path:
 def collect() -> str:
     chars: set[str] = set(PUNCTUATION)
     sources = [ROOT / "manifest.json", *sorted((ROOT / "books").rglob("*.json"))]
-    for folder in ("app", "components", "lib"):
+    for folder in ("app", "components", "lib", "content"):
         sources += sorted(p for p in (ROOT / folder).rglob("*") if p.suffix in {".ts", ".tsx", ".json", ".css"})
     for path in sources:
         chars.update(HAN.findall(path.read_text(encoding="utf-8", errors="ignore")))

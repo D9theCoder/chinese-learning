@@ -1,10 +1,4 @@
 {
- "course/hsk-1-curated/coverage": "Dikurasi dari Developing Chinese (Edisi ke-2) Elementary Comprehensive Course 1, pelajaran 1-15. Buku ini tidak mencantumkan tingkat HSK atau versi silabus; keselarasan item belum terverifikasi.",
- "course/hsk-1-curated/title": "HSK 1 Kurasi",
- "course/hsk-2-curated/coverage": "Belum ada buku sumber atau pemetaan item yang dikonfigurasi; cakupan belum dinilai.",
- "course/hsk-2-curated/title": "HSK 2 Kurasi",
- "course/hsk-3-curated/coverage": "Belum ada buku sumber atau pemetaan item yang dikonfigurasi; cakupan belum dinilai.",
- "course/hsk-3-curated/title": "HSK 3 Kurasi",
  "grammar/dc2-ec1-l01-g01": "Membahas cara menyapa dengan hormat melalui satu pilihan kata.",
  "grammar/dc2-ec1-l02-g01": "Menjelaskan pola pertanyaan elips yang maknanya bergantung pada percakapan sebelumnya.",
  "grammar/dc2-ec1-l03-g01": "Memperlakukan pertanyaan nama keluarga yang lazim dan bersifat hormat sebagai frasa tetap.",
@@ -58,5 +52,11 @@
  "grammar/dc2-ec1-l15-g01": "Membahas kata kerja bantu yang menyatakan niat.",
  "grammar/dc2-ec1-l15-g02": "Menjelaskan kata kerja bantu untuk kemampuan, kemungkinan, atau izin.",
  "grammar/dc2-ec1-l15-g03": "Membahas kata kerja bantu untuk kemampuan atau kondisi yang mendukung.",
- "grammar/dc2-ec1-l15-g04": "Menjelaskan kata kerja bantu untuk kemampuan yang sudah dipelajari."
+ "grammar/dc2-ec1-l15-g04": "Menjelaskan kata kerja bantu untuk kemampuan yang sudah dipelajari.",
+ "planet/hsk-1/title": "Lantern Haven",
+ "planet/hsk-2/title": "Bamboo Reach",
+ "planet/hsk-3/title": "Jade Harbour",
+ "planet/hsk-4/title": "Ink Spire",
+ "planet/hsk-5/title": "Silk Meadow",
+ "planet/hsk-6/title": "Moon Archive"
 }

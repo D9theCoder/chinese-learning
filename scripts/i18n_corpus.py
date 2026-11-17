@@ -86,9 +86,8 @@ def quiz_strings(bank: dict) -> dict:
 def express_strings() -> dict:
     out = {}
     base = ROOT / "lib" / "express" / "curation"
-    for course in json.loads((base / "courses.json").read_text("utf8")):
-        out[f"course/{course['id']}/title"] = course["title"]
-        out[f"course/{course['id']}/coverage"] = course["coverage"]
+    for planet in json.loads((ROOT / "lib" / "express" / "world" / "planets.json").read_text("utf8"))["planets"]:
+        out[f"planet/{planet['id']}/title"] = planet["title"]
     for point in json.loads((base / "grammar.json").read_text("utf8")):
         out[f"grammar/{point['pointId']}"] = point["rationale"]
     return out

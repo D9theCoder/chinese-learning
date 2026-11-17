@@ -8,10 +8,6 @@ export type GrammarCategory = (typeof grammarCategories)[number];
 export const categoryLabels: Record<GrammarCategory, string> = {
   word: "Word grammar", phrase: "Phrase grammar", sentence: "Sentence grammar",
 };
-export type Course = {
-  id: string; level: number; title: string; status: "published" | "upcoming";
-  bookIds: string[]; alignment: "unverified"; coverage: string;
-};
 export type GrammarAssignment = {
   bookId: string; pointId: string; category: GrammarCategory;
   status: "reviewed"; rationale: string;
@@ -24,14 +20,13 @@ export type ExpressCatalog = {
   version: 1; corpus_revision: string; express_revision: string;
   app_inputs: Record<string, string>;
   books: { id: string; chapters: { lessonNumber: number; lessonId: string; wordCount: number }[] }[];
-  records: Locator[]; courses: Course[]; grammar: GrammarAssignment[];
+  records: Locator[]; grammar: GrammarAssignment[];
   coverage: { words: number; grammar: number; unclassified: number };
 };
 export type Chapter = { bookId: string; lessonNumber: number; lessonId: string; title: SourceObject; wordCount: number };
 export type ExpressOverview = {
   books: { id: string; title: string; chapters: Chapter[] }[];
   categories: { id: GrammarCategory; title: string; count: number }[];
-  courses: Course[];
   coverage: ExpressCatalog["coverage"];
 };
 export type ExpressLessonSummary = {

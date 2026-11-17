@@ -1,0 +1,211 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExpressRegion",
+  "description": "Authored Express Learn content for one region (one book lesson). Vocabulary is the book's, referenced by canonical id; everything else is app-written and marked origin=authored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "origin", "id", "planetId", "lessonId", "title", "hook", "castIds", "levels", "pool"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "origin": { "const": "authored" },
+    "id": { "$ref": "#/definitions/slug" },
+    "planetId": { "$ref": "#/definitions/slug" },
+    "lessonId": { "$ref": "#/definitions/canonicalId" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "hook": { "type": "string", "minLength": 1, "maxLength": 200, "description": "One line in Ge-chan's voice shown on the region intro." },
+    "castIds": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "$ref": "#/definitions/slug" } },
+    "allow": {
+      "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "pattern": "^\\p{Script=Han}+$" },
+      "description": "Han words outside the vocabulary scope that this region may use (particles, function words). Each one is reported by the validator."
+    },
+    "levels": { "type": "array", "minItems": 4, "maxItems": 6, "items": { "$ref": "#/definitions/level" } },
+    "pool": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/item" }, "description": "Every scored item. Levels, assessments and the boss draw from it." }
+  },
+  "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 80 },
+    "canonicalId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*-l\\d{2}-[a-z0-9]{1,30}$|^[a-z0-9][a-z0-9-]*-l\\d{2}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "choices": { "type": "array", "uniqueItems": true, "minItems": 3, "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 80 } },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "title", "minutes", "steps"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "minutes": { "type": "integer", "minimum": 3, "maximum": 5 },
+        "steps": { "type": "array", "minItems": 6, "maxItems": 8, "items": { "$ref": "#/definitions/step" } }
+      }
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "wordId"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "word" },
+            "origin": { "const": "source" },
+            "wordId": { "$ref": "#/definitions/canonicalId" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "title", "text"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "note" }, "origin": { "const": "authored" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 60 }, "text": { "$ref": "#/definitions/text" },
+            "castId": { "$ref": "#/definitions/slug" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "lines"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "dialogue" }, "origin": { "const": "authored" },
+            "lines": {
+              "type": "array", "minItems": 2, "maxItems": 6,
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["castId", "hanzi", "pinyin", "english"],
+                "properties": {
+                  "castId": { "$ref": "#/definitions/slug" },
+                  "hanzi": { "type": "string", "minLength": 1, "maxLength": 60 },
+                  "pinyin": { "type": "string", "minLength": 1, "maxLength": 120 },
+                  "english": { "type": "string", "minLength": 1, "maxLength": 120 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "pointId", "title", "text"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "grammar" }, "origin": { "const": "authored" },
+            "pointId": { "$ref": "#/definitions/canonicalId" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 60 }, "text": { "$ref": "#/definitions/text" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "text"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "funFact" }, "origin": { "const": "authored" },
+            "text": { "$ref": "#/definitions/text" }, "castId": { "$ref": "#/definitions/slug" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "kind", "origin", "itemId"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "kind": { "const": "practice" }, "origin": { "const": "authored" },
+            "itemId": { "$ref": "#/definitions/slug" }
+          }
+        }
+      ]
+    },
+    "itemBase": {
+      "type": "object",
+      "required": ["id", "origin", "type", "levels"],
+      "properties": {
+        "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" },
+        "levels": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "integer", "minimum": 1 }, "description": "The levels whose material this item tests; assessments draw by these." }
+      }
+    },
+    "item": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "hanzi", "mode", "options", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "listen-choose" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "hanzi": { "type": "string", "minLength": 1, "maxLength": 20, "description": "Read aloud by the device voice; hidden until answered." },
+            "mode": { "enum": ["hanzi", "pinyin"], "description": "What the tiles show." },
+            "options": { "$ref": "#/definitions/choices" }, "answer": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "hanzi", "answerTone"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "tone-listen" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "hanzi": { "type": "string", "minLength": 1, "maxLength": 1, "description": "One character read aloud; the learner picks its tone." },
+            "answerTone": { "type": "integer", "minimum": 1, "maximum": 5, "description": "5 is the neutral tone." }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "wordId", "options", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "meaning-choice" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "wordId": { "$ref": "#/definitions/canonicalId" },
+            "options": { "$ref": "#/definitions/choices" }, "answer": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "wordId", "options", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "reverse-choice" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "wordId": { "$ref": "#/definitions/canonicalId" },
+            "options": { "$ref": "#/definitions/choices" }, "answer": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "wordIds"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "match-pairs" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "wordIds": { "type": "array", "uniqueItems": true, "minItems": 4, "maxItems": 5, "items": { "$ref": "#/definitions/canonicalId" }, "description": "Hanzi to meaning pairs. The whole set is worth one point." }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "english", "tiles", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "scramble" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "english": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "tiles": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 20 } },
+            "answer": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 20 } }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "sentence", "english", "options", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "fill-blank" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "sentence": { "type": "string", "minLength": 2, "maxLength": 40, "description": "Contains exactly one blank, written ＿." },
+            "english": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "options": { "$ref": "#/definitions/choices" }, "answer": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "hanzi", "answer"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "typed-pinyin" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "hanzi": { "type": "string", "minLength": 1, "maxLength": 20 },
+            "answer": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Pinyin with tone marks. Tone numbers and spacing are accepted when scoring." }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "character"],
+          "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "handwriting" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "character": { "type": "string", "minLength": 1, "maxLength": 1, "pattern": "^\\p{Script=Han}$" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@
  * (/api/corpus/express/…) and the browser fetches that connect them.
  * Safe to import from client and server code.
  */
+import { regionKey } from "./world/planets";
 
 export const expressBranches = ["lessons", "words", "grammar", "flagged"] as const;
 
@@ -15,6 +16,48 @@ export function isExpressPagePath(path: string[]): boolean {
   return !(path[0] === "words" && path.length === 2);
 }
 
+/** A screen of the Express world (`/express/hsk-1/r01/l2`). Parsed here so the
+ * planet and region ids carry no hard-coded values; not yet rendered by the
+ * page, whose branches above are unchanged. */
+export type WorldPath =
+  | { kind: "planet"; planetId: string }
+  | { kind: "region"; planetId: string; order: number }
+  | { kind: "level"; planetId: string; order: number; index: number }
+  | { kind: "assessment"; planetId: string; order: number; index: number }
+  | { kind: "boss"; planetId: string; order: number };
+
+const planetSegment = /^hsk-[1-9]\d?$/;
+const regionSegment = /^r(\d{2,3})$/;
+const nodeSegment = /^([la])([1-9]\d?)$/;
+
+/** Reads the segments after `/express`; null when they are not a world screen. */
+export function parseWorldPath(path: string[]): WorldPath | null {
+  const [planetId, region, node] = path;
+  if (!planetId || !planetSegment.test(planetId) || path.length > 3) return null;
+  if (path.length === 1) return { kind: "planet", planetId };
+  const match = regionSegment.exec(region);
+  const order = match ? Number(match[1]) : 0;
+  if (!match || order < 1 || region !== regionKey(order)) return null;
+  if (path.length === 2) return { kind: "region", planetId, order };
+  if (node === "boss") return { kind: "boss", planetId, order };
+  const nodeMatch = nodeSegment.exec(node);
+  if (!nodeMatch) return null;
+  const index = Number(nodeMatch[2]);
+  return nodeMatch[1] === "l" ? { kind: "level", planetId, order, index } : { kind: "assessment", planetId, order, index };
+}
+
+/** Inverse of `parseWorldPath`: the page address of a world screen. */
+export function worldHref(target: WorldPath): string {
+  const base = `/express/${target.planetId}`;
+  switch (target.kind) {
+    case "planet": return base;
+    case "region": return `${base}/${regionKey(target.order)}`;
+    case "level": return `${base}/${regionKey(target.order)}/l${target.index}`;
+    case "assessment": return `${base}/${regionKey(target.order)}/a${target.index}`;
+    case "boss": return `${base}/${regionKey(target.order)}/boss`;
+  }
+}
+
 /** One readable resource of the Express API. */
 export type ExpressResource =
   | { kind: "overview" }
@@ -23,7 +66,9 @@ export type ExpressResource =
   | { kind: "words" }
   | { kind: "grammar" }
   | { kind: "grammarIndex" }
-  | { kind: "grammarDetail"; category: string; id: string };
+  | { kind: "grammarDetail"; category: string; id: string }
+  | { kind: "planets" }
+  | { kind: "region"; planetId: string; order: number };
 
 /** Reads API path segments; null when no resource lives there. */
 export function parseExpressResource(path: string[]): ExpressResource | null {
@@ -36,6 +81,11 @@ export function parseExpressResource(path: string[]): ExpressResource | null {
   if (branch === "grammar" && path.length === 1) return { kind: "grammar" };
   if (branch === "grammar-index" && path.length === 1) return { kind: "grammarIndex" };
   if (branch === "grammar" && path.length === 3) return { kind: "grammarDetail", category: first, id: second };
+  if (branch === "planets" && path.length === 1) return { kind: "planets" };
+  if (branch === "regions" && path.length === 3) {
+    const world = parseWorldPath([first, second]);
+    if (world?.kind === "region") return { kind: "region", planetId: world.planetId, order: world.order };
+  }
   return null;
 }
 
@@ -53,6 +103,8 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
     case "grammar": path = "/grammar"; break;
     case "grammarIndex": path = "/grammar-index"; break;
     case "grammarDetail": path = `/grammar/${segment(resource.category)}/${segment(resource.id)}`; break;
+    case "planets": path = "/planets"; break;
+    case "region": path = `/regions/${segment(resource.planetId)}/${regionKey(resource.order)}`; break;
   }
   return params ? `${base}${path}?${params}` : `${base}${path}`;
 }

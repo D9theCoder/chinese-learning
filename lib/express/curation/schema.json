@@ -2,18 +2,6 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$defs": {
     "id": {"type":"string","pattern":"^[a-z0-9][a-z0-9-]*$"},
-    "courses": {
-      "type":"array","items": {
-        "type":"object","additionalProperties":false,
-        "required":["id","level","title","status","bookIds","alignment","coverage"],
-        "properties": {
-          "id":{"$ref":"#/$defs/id"},"level":{"type":"integer","minimum":1},
-          "title":{"type":"string","minLength":1},"status":{"enum":["published","upcoming"]},
-          "bookIds":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
-          "alignment":{"const":"unverified"},"coverage":{"type":"string","minLength":1}
-        }
-      }
-    },
     "grammar": {
       "type":"array","items": {
         "type":"object","additionalProperties":false,
