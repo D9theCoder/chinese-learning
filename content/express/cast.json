@@ -1,0 +1,27 @@
+{
+  "origin": "authored",
+  "cast": [
+    {
+      "id": "ge-chan",
+      "name": "Ge-chan",
+      "hanzi": "格酱",
+      "pinyin": "Géjiàng",
+      "bio": "A sprout-eared explorer who has just landed on Lantern Haven. Curious, a little clumsy, and always ready to say hello first.",
+      "protagonist": true
+    },
+    {
+      "id": "xiao-deng",
+      "name": "Xiao Deng",
+      "hanzi": "小灯",
+      "pinyin": "Xiǎodēng",
+      "bio": "A paper lantern who keeps the Haven's gate. Counts everything out loud and glows brighter when a word is said well."
+    },
+    {
+      "id": "a-zhu",
+      "name": "A-zhu",
+      "hanzi": "阿竹",
+      "pinyin": "Āzhú",
+      "bio": "A calm bamboo-flute player who teaches the Haven's newcomers. Speaks slowly and never rushes a tone."
+    }
+  ]
+}

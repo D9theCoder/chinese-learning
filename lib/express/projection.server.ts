@@ -23,6 +23,12 @@ import {
   type Locator,
 } from "./types";
 import type { ExpressSource } from "./catalog.server";
+import planetFile from "./world/planets.json";
+import { readCast, readRegionContent, wordIdsOf, type CastMember } from "./world/content.server";
+import { buildPlanets, regionNodes } from "./world/planets";
+import { contentRevision } from "./world/papers";
+import type { RegionContent } from "./world/items";
+import type { Planet, PlanetConfig, RegionRef, WorldNode } from "./world/types";
 
 export class ExpressRequestError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -43,13 +49,11 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
 }
 
 /** Curated titles, descriptions and rationales in another language; keys are
- * `course/<id>/title` and `grammar/<pointId>`. */
+ * `planet/<id>/title` and `grammar/<pointId>`. */
 function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
   if (Object.keys(strings).length === 0) return catalog;
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
-    courses: catalog.courses.map((course) => ({ ...course,
-      title: pick(`course/${course.id}/title`, course.title), coverage: pick(`course/${course.id}/coverage`, course.coverage) })),
     grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
 }
 
@@ -129,7 +133,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       return { id: book.id, title: text(repo.book.title.en) ?? text(repo.book.title.zh) ?? book.id, chapters };
     }));
     return { books, categories: grammarCategories.map((id) => ({ id, title: categoryLabels[id], count: catalog.grammar.filter((item) => item.category === id).length })),
-      courses: [...catalog.courses].sort((a, b) => a.level - b.level), coverage: catalog.coverage };
+      coverage: catalog.coverage };
   }
   async function lessons(bookId?: string): Promise<ExpressLessonsList> {
     const book = requireBook(bookId ?? catalog.books[0]?.id);
@@ -297,9 +301,57 @@ export async function createExpressService(source: ExpressSource, language: Lang
     if (!catalog.grammar.some((item) => item.bookId === book && item.category === category && item.pointId === pointId)) throw new ExpressRequestError("This grammar point is unavailable in this category.", 404);
     return project(locatorFor(book, pointId));
   }
+  const planetStrings: Record<string, string> = await source.curation(language);
+  /** Planets in HSK order with their derived regions; titles localised like other curated strings. */
+  async function planets(): Promise<Planet[]> {
+    return buildPlanets(planetFile.planets as PlanetConfig[], catalog.books).map((planet) => ({
+      ...planet,
+      title: Object.hasOwn(planetStrings, `planet/${planet.id}/title`) ? planetStrings[`planet/${planet.id}/title`] : planet.title,
+    }));
+  }
+  /** A book word joined into a region: what the level player shows and plays. */
+  type RegionWord = {
+    id: string; hanzi: string | null; pinyin: string | null; meaning: string | null;
+    sourceHref: string | null;
+    /** Words are read aloud by the device voice from their Hanzi. */
+    audio: "device-voice";
+  };
+  type RegionResponse = {
+    planet: Pick<Planet, "id" | "hskLevel" | "title" | "status" | "artId">;
+    region: RegionRef & { title: string | null; hook: string | null };
+    /** `coming-soon` while the region has no authored content. */
+    status: "authored" | "coming-soon";
+    nodes: WorldNode[];
+    content: RegionContent | null;
+    /** Hash of the scored pool (see papers.ts); changes whenever authored items change, which `express_revision` does not track. */
+    contentRevision: string | null;
+    cast: CastMember[];
+    words: Record<string, RegionWord>;
+  };
+  /** One region: authored content joined with the book's vocabulary records. */
+  async function region(planetId: string, order: number): Promise<RegionResponse> {
+    const planet = (await planets()).find((entry) => entry.id === planetId);
+    if (!planet) throw new ExpressRequestError("This planet is unavailable.", 404);
+    if (planet.status === "locked") throw new ExpressRequestError("This planet is locked.", 403);
+    const ref = planet.regions.find((entry) => entry.order === order);
+    if (!ref) throw new ExpressRequestError("This region is unavailable.", 404);
+    const summary = { id: planet.id, hskLevel: planet.hskLevel, title: planet.title, status: planet.status, artId: planet.artId };
+    const content = await readRegionContent(planet.id, ref.order);
+    if (!content) return { planet: summary, region: { ...ref, title: null, hook: null }, status: "coming-soon", nodes: [], content: null, contentRevision: null, cast: [], words: {} };
+    if (content.lessonId !== ref.lessonId) throw new Error("Authored region content is for a different lesson");
+    const words: Record<string, RegionWord> = {};
+    for (const id of wordIdsOf(content)) {
+      const entry = await project(locatorFor(ref.bookId, id));
+      words[id] = { id, hanzi: text(entry.record.hanzi) ?? null, pinyin: text(entry.record.pinyin) ?? null,
+        meaning: entry.english.text, sourceHref: entry.sourceHref, audio: "device-voice" };
+    }
+    const cast = (await readCast()).filter((member) => content.castIds.includes(member.id));
+    return { planet: summary, region: { ...ref, title: content.title, hook: content.hook }, status: "authored",
+      nodes: regionNodes(content.id, content.levels.length), content, contentRevision: contentRevision(content), cast, words };
+  }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, envelope };
+  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, planets, region, envelope };
 }

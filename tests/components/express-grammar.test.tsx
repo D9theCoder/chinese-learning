@@ -48,26 +48,6 @@ const overview: ExpressOverview = {
     { id: "phrase", title: "Phrase grammar", count: 1 },
     { id: "sentence", title: "Sentence grammar", count: 1 },
   ],
-  courses: [
-    {
-      id: "hsk-1-curated",
-      level: 1,
-      title: "HSK 1",
-      status: "published",
-      bookIds: ["dc2-ec1"],
-      alignment: "unverified",
-      coverage: "Core HSK 1",
-    },
-    {
-      id: "hsk-2-curated",
-      level: 2,
-      title: "HSK 2",
-      status: "upcoming",
-      bookIds: [],
-      alignment: "unverified",
-      coverage: "Upcoming",
-    },
-  ],
   coverage: { words: 2, grammar: 3, unclassified: 0 },
 };
 
