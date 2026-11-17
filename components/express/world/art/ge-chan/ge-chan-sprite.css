@@ -1,0 +1,35 @@
+/* Ge-chan sprite: idle animation. With no animation running she is at rest:
+   eyes open, nothing displaced. Origins are in each part's drawn coordinates. */
+[data-sprite="ge-chan"] :is([data-part="shadow"], [data-part="ear-left"], [data-part="ear-right"], [data-part="prop"], [data-part="seal-charm"]) {
+  transform-box: view-box;
+}
+[data-sprite="ge-chan"] [data-part="shadow"] { transform-origin: 120px 343px; }
+[data-sprite="ge-chan"] [data-part="ear-left"] { transform-origin: 87px 42px; }
+[data-sprite="ge-chan"] [data-part="ear-right"] { transform-origin: 153px 42px; }
+[data-sprite="ge-chan"] [data-part="prop"] { transform-origin: 161px 239px; }
+[data-sprite="ge-chan"] [data-part="seal-charm"] { transform-origin: 98px 224px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="float"] { animation: ge-chan-float 3.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="shadow"] { animation: ge-chan-shadow 3.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="ear-left"] { animation: ge-chan-ear-left 2.8s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="ear-right"] { animation: ge-chan-ear-right 2.8s ease-in-out 0.35s infinite alternate; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="prop"] { animation: ge-chan-brush 3.1s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="seal-charm"] { animation: ge-chan-charm 2.6s infinite; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="eyes"] { animation: ge-chan-eyes 5.2s step-end infinite; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="eyelids"] { animation: ge-chan-lids 5.2s step-end infinite; }
+}
+
+@keyframes ge-chan-float { to { transform: translateY(-4px); } }
+@keyframes ge-chan-shadow { to { transform: scale(0.9); opacity: 0.75; } }
+@keyframes ge-chan-ear-left { to { transform: rotate(-3deg); } }
+@keyframes ge-chan-ear-right { to { transform: rotate(3deg); } }
+@keyframes ge-chan-brush { to { transform: rotate(-3deg); } }
+@keyframes ge-chan-charm {
+  0% { transform: rotate(0deg); animation-timing-function: ease-out; }
+  25% { transform: rotate(3.5deg); animation-timing-function: ease-in-out; }
+  75% { transform: rotate(-3.5deg); animation-timing-function: ease-in; }
+  100% { transform: rotate(0deg); }
+}
+@keyframes ge-chan-eyes { 0% { opacity: 1; } 95% { opacity: 0; } 98% { opacity: 1; } }
+@keyframes ge-chan-lids { 0% { opacity: 0; } 95% { opacity: 1; } 98% { opacity: 0; } }

@@ -21,9 +21,14 @@ Ge-chan's full-body, anime-style sprite for the Express world (v2). Handoff:
   `seal-charm`, `arm-left` (with `hand-left`), `arm-right` (with `hand-right`
   and `prop`, the brush), `head`, `face` (`blush`, `eyes`, `eyelids`,
   `mouth`), `hair-front`, `brows`. Left and right are the viewer's.
-- The head groups are lowered by `GE_CHAN_HEAD_DROP` (9) for a short neck, so
-  animation pivots are: ears (87, 51) and (153, 51), head (120, 159), arms
-  (88, 180) and (152, 180), seal charm (98, 224).
+- The head groups are lowered by `GE_CHAN_HEAD_DROP` (9) for a short neck.
+  CSS `transform-origin` resolves inside that wrapper, so pivots use the drawn
+  coordinates: ears (87, 42) and (153, 42), head (120, 150), arms (88, 180)
+  and (152, 180), brush (161, 239), seal charm (98, 224).
+- `ge-chan-sprite.css` (loaded from `app/globals.css`) runs the idle loop: a
+  3.6s float with the shadow shrinking, a blink every 5.2s, ear sway, brush
+  drift and charm swing. All motion is off under reduced motion or with
+  Celebrations off, which shows the resting picture.
 - `ground="night"` draws a 3-unit paper-warm (`#f4f4f0`) rim around the
   silhouette, as `BrandMark` does on night.
 
@@ -37,5 +42,5 @@ trim and brush `#e3b54f`, glints `#ffd27a`, skin `#f6dcc8` with shade
 
 ## Status
 
-Neutral pose only. Next (one advisor item each): the idle animation CSS, then
-the cheer and worried moods. Not yet used by any screen.
+Neutral pose with the idle animation. Next (one advisor item): the cheer and
+worried moods, which also switch the blink off where the eyes are drawn closed. Not yet used by any screen.

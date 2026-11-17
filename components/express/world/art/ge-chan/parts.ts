@@ -168,9 +168,10 @@ export const GE_CHAN_FRONT = `
 
 /**
  * The head (ears, hair, face) is lowered by this many units from where the
- * advisor drew it, so the neck is short (owner request). Head and ear pivots
- * for animation are therefore the drawn ones plus this offset: ears
- * (87, 42 + drop) and (153, 42 + drop), head (120, 150 + drop).
+ * advisor drew it, so the neck is short (owner request). CSS transform
+ * origins on head parts resolve inside this offset wrapper, so they use the
+ * drawn coordinates (ears 87,42 and 153,42); only root-space measurements
+ * (screenshots, hit areas) add the offset.
  */
 export const GE_CHAN_HEAD_DROP = 9;
 const headDrop = (markup: string) => `<g transform="translate(0 ${GE_CHAN_HEAD_DROP})">${markup}</g>`;
