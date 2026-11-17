@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExpressCast",
+  "description": "The app-written cast of Express Learn. Ge-chan is the protagonist. Authored for Express only; the Lessons reader keeps the book's characters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["origin", "cast"],
+  "properties": {
+    "origin": { "const": "authored" },
+    "cast": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "hanzi", "pinyin", "bio"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Name in Latin letters, as written in English text." },
+          "hanzi": { "type": "string", "minLength": 1, "maxLength": 6, "pattern": "^\\p{Script=Han}+$" },
+          "pinyin": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "bio": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "protagonist": { "const": true }
+        }
+      }
+    }
+  }
+}

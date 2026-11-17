@@ -1,0 +1,10 @@
+{
+  "bossPassMark": 75,
+  "bossPaperSize": 12,
+  "assessmentPaperSize": 6,
+  "bossMinHandwriting": 1,
+  "bossMinListening": 2,
+  "levelsPerRegion": { "min": 4, "max": 6 },
+  "stepsPerLevel": { "min": 6, "max": 8 },
+  "handwritingTenths": { "0": 10, "1": 8, "2": 7, "3": 6 }
+}

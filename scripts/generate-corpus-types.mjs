@@ -28,6 +28,8 @@ for (const name of ["manifest", "book", "lesson", "appendix"]) {
 await mkdir("lib/express/world", { recursive: true });
 for (const [schemaName, output] of [
   ["express-planets", "planets"],
+  ["express-region", "region"],
+  ["express-cast", "cast"],
 ]) {
   const schema = JSON.parse(await readFile(`schemas/${schemaName}.schema.json`, "utf8"));
   await writeFile(
