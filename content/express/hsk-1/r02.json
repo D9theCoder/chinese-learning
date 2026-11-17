@@ -1319,5 +1319,13 @@
       "hanzi": "德国人",
       "answer": "déguó rén"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Banner Warden",
+      "taunt": "Flags, flags, flags! Every one of them knows its country. Do you know yours, little traveller?"
+    },
+    "afterWin": "You asked 你是哪国人 and answered it too, and every flag on the bridge turned to face you. Even the ones that were hiding behind the rail.",
+    "afterLoss": "The bridge is long, and a wrong answer only means another look at the flags. Nothing is lost, and the warden is happy to wait. Come back whenever you like."
+  }
 }
