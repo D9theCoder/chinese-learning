@@ -168,7 +168,7 @@ nothing is on `master` yet (PR #37 targets `master`).
 | C2 world art (planets, Ge-chan, boss, nodes, icons) | #47 | merged |
 | C2 art wired into screens and players | #50 | merged |
 | Tutor voice input removed; Lessons grouped by HSK | #48 | merged |
-| `config.yaml` (`express.version`), `/express` serves the world, lesson redirects | this branch | done; the classic runner stays for `legacy` and reader Practise links |
+| `config.yaml` (`express.version`), `/express` serves the world, lesson redirects | #52 | merged; the classic runner stays for `legacy` and reader Practise links |
 
 Departures to note: the 14 printed speaking exercises became written,
 self-rated prompts (they have no playable target), so `ListeningItem` is not
