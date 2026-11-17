@@ -28,11 +28,6 @@
 .reader .dialogue-line { padding: 12px 14px; }
 .dialogue-line .zh { margin-bottom: 4px; }
 .dialogue-line:nth-child(odd) { background: var(--vocabulary-hover); }
-.phonetics-content .source-list > li {
-  padding: 8px 12px;
-  border-radius: var(--radius-control);
-  background: var(--vocabulary-hover);
-}
 .source-table th { background: var(--table-head); color: var(--primary); }
 .source-table tbody tr:nth-child(even) td { background: var(--vocabulary-hover); }
 

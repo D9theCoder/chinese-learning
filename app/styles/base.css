@@ -890,11 +890,6 @@ p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.phonetics-content .source-field[data-source-field="initials"] .source-list,
-.phonetics-content .source-field[data-source-field="finals"] .source-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 8px 16px;
-}
 .source-group {
   margin: 18px 0;
 }
@@ -1392,10 +1387,6 @@ details[open] > *:not(summary) {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
-  }
-.phonetics-content .source-list {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 8px 16px;
   }
 .phonetics-content .source-field[data-source-field="contrasts"] > h3 {
     padding-bottom: 0;
