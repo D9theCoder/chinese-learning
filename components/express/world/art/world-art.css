@@ -71,6 +71,10 @@
   --world-node-husk-horn: #7a84ab;
   --world-node-seal: #d24b41;
   --world-node-seal-ink: #fff6ec;
+  --world-dormant-craters: #7b8196;
+  --world-dormant-bands: #8a7c8e;
+  --world-dormant-ice: #7a8c93;
+  --world-dormant-rifts: #8c8079;
 }
 
 .world-art {
@@ -357,3 +361,15 @@
 }
 
 @keyframes region-node-stamp { from { opacity: 0; transform: scale(1.4); } }
+
+/* ---- Dormant stand-in planets (HSK 3 and later, until each has its own design). */
+.planet-dormant {
+  --p-base: var(--world-dormant-craters);
+  --p-lit: color-mix(in oklab, var(--p-base) 62%, #fff);
+  --p-deep: color-mix(in oklab, var(--p-base) 48%, var(--world-art-ink));
+  --p-mark: color-mix(in oklab, var(--p-base) 70%, var(--world-art-ink));
+  --p-halo: var(--world-hsk2-dormant-halo);
+}
+.planet-dormant[data-kind="bands"] { --p-base: var(--world-dormant-bands); }
+.planet-dormant[data-kind="ice"] { --p-base: var(--world-dormant-ice); }
+.planet-dormant[data-kind="rifts"] { --p-base: var(--world-dormant-rifts); }
