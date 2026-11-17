@@ -24,12 +24,15 @@ import {
   saveSession,
 } from "./storage.client";
 import type { NodeAddress } from "./progress";
+import type { Stars } from "./stars";
 import type { RegionWord } from "./types";
 
 const LEVEL_DRAFT_PREFIX = "ez-world-level-draft:";
 
 type LevelDraft = {
   stepIndex: number;
+  /** Wrong practice answers so far, so a resumed run still earns the stars it deserves. */
+  misses?: number;
   contentRevision: string;
   updatedAt: string;
 };
@@ -53,11 +56,24 @@ export function loadLevelDraft(nodeId: string, expectedRevision: string): number
   }
 }
 
-export function saveLevelDraft(nodeId: string, stepIndex: number, contentRevision: string): void {
+/** Misses recorded in the saved draft; 0 when there is none or it is for other content. */
+export function loadLevelDraftMisses(nodeId: string, expectedRevision: string): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw = window.localStorage.getItem(`${LEVEL_DRAFT_PREFIX}${nodeId}`);
+    const parsed = raw ? (JSON.parse(raw) as Partial<LevelDraft>) : null;
+    if (!parsed || parsed.contentRevision !== expectedRevision) return 0;
+    return typeof parsed.misses === "number" && Number.isInteger(parsed.misses) && parsed.misses > 0 ? Math.min(parsed.misses, 99) : 0;
+  } catch {
+    return 0;
+  }
+}
+export function saveLevelDraft(nodeId: string, stepIndex: number, contentRevision: string, misses = 0): void {
   if (typeof window === "undefined") return;
   try {
     const draft: LevelDraft = {
       stepIndex,
+      misses,
       contentRevision,
       updatedAt: new Date().toISOString(),
     };
@@ -171,7 +187,7 @@ export async function submitPaperAttempt(
 }
 
 export async function completeLevelAttempt(
-  node: NodeAddress,
+  node: NodeAddress & { stars?: Stars },
   database: LearningDatabase = defaultDb,
   now = new Date().toISOString(),
 ): Promise<void> {

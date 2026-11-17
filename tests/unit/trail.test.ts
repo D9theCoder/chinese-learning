@@ -33,9 +33,18 @@ describe("buildTrail", () => {
 
   it("marks done levels and moves the next stop to the first level not done", () => {
     const trail = trailFor(5, [done(1), done(2)]);
-    expect(trail.stops[0]).toMatchObject({ state: "done", note: "Done", next: false });
+    expect(trail.stops[0]).toMatchObject({ state: "done", note: null, stars: 1, name: "Level 1, Say hello, done, 1 star", next: false });
     expect(trail.stops[2]).toMatchObject({ state: "next", next: true, label: { phone: "below", desktop: "below" } });
     expect(trail.summary).toBe("2 of 5 levels done. Boss not beaten.");
+  });
+
+  it("shows the best stars on done levels and none on others", () => {
+    const rows = [row("l1", { done: true, stars: 3 }), row("l2", { done: true, stars: 2 })];
+    const trail = trailFor(5, rows);
+    expect(trail.stops[0]).toMatchObject({ stars: 3, name: "Level 1, Say hello, done, 3 stars" });
+    expect(trail.stops[1]).toMatchObject({ stars: 2, name: "Level 2, Polite greetings, done, 2 stars" });
+    expect(trail.stops[2]).toMatchObject({ state: "next", stars: 0 });
+    expect(trail.stops[4]).toMatchObject({ stars: 0, state: "todo" });
   });
 
   it("makes the boss next once every level is done, and keeps it unready until a shadow duel reaches the pass mark", () => {

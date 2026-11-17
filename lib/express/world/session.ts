@@ -34,6 +34,8 @@ export type LevelSession = {
   visitedIndices: number[];
   practiceResults: Record<string, LevelPracticeRecord>;
   previouslyDone: boolean;
+  /** Misses from before this page loaded (a resumed run); they still count for the stars. */
+  priorMisses: number;
   completed: boolean;
 };
 
@@ -49,8 +51,9 @@ export function createLevelSession(params: {
   levelIndex: number;
   existingNode?: WorldNodeRecord;
   initialStepIndex?: number;
+  initialMisses?: number;
 }): LevelSession {
-  const { region, planetId, levelIndex, existingNode, initialStepIndex = 0 } = params;
+  const { region, planetId, levelIndex, existingNode, initialStepIndex = 0, initialMisses = 0 } = params;
   const level = region.levels.find((entry) => entry.index === levelIndex);
   if (!level) {
     throw new Error(`Region ${region.id} has no level ${levelIndex}`);
@@ -73,6 +76,7 @@ export function createLevelSession(params: {
     visitedIndices,
     practiceResults: {},
     previouslyDone: existingNode?.done === true,
+    priorMisses: stepIndex > 0 ? initialMisses : 0,
     completed: false,
   };
 }
@@ -136,6 +140,7 @@ export function restartLevelSession(session: LevelSession): LevelSession {
     stepIndex: 0,
     visitedIndices: [0],
     practiceResults: {},
+    priorMisses: 0,
     completed: false,
   };
 }

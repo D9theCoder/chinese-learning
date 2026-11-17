@@ -162,10 +162,10 @@ async function readWorldNode(page: Page, nodeId: string) {
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
-    const row = await new Promise<{ id: string; done?: boolean; bestScore?: number; attempts?: number } | null>((resolve) => {
+    const row = await new Promise<{ id: string; done?: boolean; stars?: number; bestScore?: number; attempts?: number } | null>((resolve) => {
       const tx = db.transaction("worldNodes", "readonly");
       const getReq = tx.objectStore("worldNodes").get(id);
-      getReq.onsuccess = () => resolve((getReq.result as { id: string; done?: boolean; bestScore?: number; attempts?: number }) ?? null);
+      getReq.onsuccess = () => resolve((getReq.result as { id: string; done?: boolean; stars?: number; bestScore?: number; attempts?: number }) ?? null);
       getReq.onerror = () => resolve(null);
     });
     db.close();
@@ -250,11 +250,13 @@ test.describe("Express world player E2E", () => {
       }
 
       await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
-      await expect(page.locator('.gechan[data-mood="cheer"]')).toBeVisible();
-      await expect(page.locator('[data-slot="seal"]')).toBeVisible();
+      // Every answer was right: three stars, and Ge-chan cheers.
+      await expect(page.locator('[data-stars="3"] [data-sprite="ge-chan"][data-mood="cheer"]')).toBeVisible();
+      await expect(page.getByText("A perfect run. Three stars!")).toBeVisible();
 
       const savedNode = await readWorldNode(page, `hsk-1-r01-l${level.index}`);
       expect(savedNode?.done).toBe(true);
+      expect(savedNode?.stars).toBe(3);
     }
 
     // Verify Sound Effects toggle persists in Settings -> #sound

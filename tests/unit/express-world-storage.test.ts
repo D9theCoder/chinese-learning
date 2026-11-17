@@ -48,6 +48,14 @@ describe("progress rules", () => {
     expect(progress).toMatchObject({ levelsDone: 1, levelsTotal: 5, boss: "untried", cleared: false });
     expect(progress.nodes.map((view) => view.node.id)).toEqual(["hsk-1-r01-l1", "hsk-1-r01-l2", "hsk-1-r01-l3", "hsk-1-r01-a1", "hsk-1-r01-l4", "hsk-1-r01-l5", "hsk-1-r01-boss"]);
   });
+  it("keeps the best stars across replays", () => {
+    const address = { id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01" };
+    const first = markLevelDone(undefined, address, now, 2);
+    const worse = markLevelDone(first, address, now, 1);
+    const better = markLevelDone(worse, address, now, 3);
+    expect([first.stars, worse.stars, better.stars]).toEqual([2, 2, 3]);
+    expect(markLevelDone(undefined, address, now).stars).toBe(1);
+  });
   it("keeps the best assessment score and ignores it for clears", () => {
     const base = { nodeId: "hsk-1-r01-a1", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "assessment" as const };
     const high = recordAttempt(undefined, { ...base, score: 90, finishedAt: now });
@@ -91,7 +99,29 @@ describe("version 9 stores", () => {
     // Saved practice inside removed topics is dropped; other collections stay.
     expect((await upgraded.collectionPractice.toArray()).map((row) => row.id)).toEqual(["/express/words/dc2-ec1/1"]);
     await saveLevelDone({ id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01" }, upgraded);
-    expect((await loadNodes("hsk-1", upgraded))[0]).toMatchObject({ kind: "level", done: true });
+    expect((await loadNodes("hsk-1", upgraded))[0]).toMatchObject({ kind: "level", done: true, stars: 1 });
+  });
+
+  it("gives a level finished before stars existed one star and leaves other rows alone", async () => {
+    const name = `stars-${crypto.randomUUID()}`;
+    const old = new Dexie(name);
+    old.version(9).stores({ worldNodes: "&id,regionId,planetId,updatedAt", worldAttempts: "&id,nodeId,finishedAt", worldSessions: "&id" });
+    await old.open();
+    const stamp = "2026-11-01T00:00:00.000Z";
+    await old.table("worldNodes").bulkPut([
+      { id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "level", done: true, attempts: 2, updatedAt: stamp },
+      { id: "hsk-1-r01-l2", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "level", done: false, attempts: 1, updatedAt: stamp },
+      { id: "hsk-1-r01-a1", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "assessment", bestScore: 80, attempts: 1, updatedAt: stamp },
+      { id: "hsk-1-r01-boss", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "boss", bestScore: 90, attempts: 1, updatedAt: stamp },
+    ]);
+    old.close();
+    const upgraded = database(name);
+    await upgraded.open();
+    const rows = new Map((await upgraded.worldNodes.toArray()).map((row) => [row.id, row]));
+    expect(rows.get("hsk-1-r01-l1")).toMatchObject({ done: true, stars: 1, attempts: 2 });
+    expect(rows.get("hsk-1-r01-l2")?.stars).toBeUndefined();
+    expect(rows.get("hsk-1-r01-a1")?.stars).toBeUndefined();
+    expect(rows.get("hsk-1-r01-boss")?.stars).toBeUndefined();
   });
 });
 
@@ -117,7 +147,7 @@ describe("world storage and backup", () => {
 
   it("round-trips world nodes and attempts through a backup and leaves the session on the device", async () => {
     const source = database();
-    await saveLevelDone({ id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01" }, source, "2026-11-17T09:00:00.000Z");
+    await saveLevelDone({ id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01", stars: 3 }, source, "2026-11-17T09:00:00.000Z");
     const paper = assessmentPaper(content, 3, "s");
     await saveFinishedPaper({ node: { id: paper.nodeId, planetId: "hsk-1", regionId: "hsk-1-r01" }, paper, ...answer(paper.itemIds, 5) }, source, "2026-11-17T09:30:00.000Z");
     const bossP = bossPaper(content, "keep");
@@ -125,6 +155,7 @@ describe("world storage and backup", () => {
     const { text } = await exportData(source);
     const backup = JSON.parse(text);
     expect(backup.records.worldNodes).toHaveLength(2);
+    expect(backup.records.worldNodes.find((row: { id: string }) => row.id === "hsk-1-r01-l1")).toMatchObject({ stars: 3 });
     expect(backup.records.worldAttempts).toHaveLength(1);
     expect(backup.records.worldSessions).toBeUndefined();
     const restored = database();
@@ -132,6 +163,18 @@ describe("world storage and backup", () => {
     expect(await restored.worldNodes.toArray()).toEqual(await source.worldNodes.toArray());
     expect(await restored.worldAttempts.toArray()).toEqual(await source.worldAttempts.toArray());
     expect(await restored.worldSessions.count()).toBe(0);
+  });
+
+  it("restores a backup from before stars and refuses stars on anything but a level", async () => {
+    const source = database();
+    await saveLevelDone({ id: "hsk-1-r01-l1", planetId: "hsk-1", regionId: "hsk-1-r01" }, source, "2026-11-17T09:00:00.000Z");
+    const backup = JSON.parse((await exportData(source)).text);
+    delete backup.records.worldNodes[0].stars;
+    const restored = database();
+    expect(await importData(JSON.stringify(backup), restored)).toBeGreaterThanOrEqual(1);
+    expect((await restored.worldNodes.toArray())[0].stars).toBeUndefined();
+    backup.records.worldNodes[0] = { id: "hsk-1-r01-boss", planetId: "hsk-1", regionId: "hsk-1-r01", kind: "boss", bestScore: 80, stars: 2, attempts: 1, updatedAt: "2026-11-17T09:00:00.000Z" };
+    await expect(importData(JSON.stringify(backup), database())).rejects.toThrow();
   });
 
   it("imports a backup written before the world stores existed", async () => {

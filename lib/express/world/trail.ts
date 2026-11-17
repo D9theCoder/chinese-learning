@@ -30,6 +30,8 @@ export type TrailStop = {
   title: string;
   /** One short sentence-case line under the title, or null. */
   note: string | null;
+  /** Stars earned on a done level, 0 otherwise; drawn under the title. */
+  stars: 0 | 1 | 2 | 3;
   /** The link's accessible name: kind, title and state in words. */
   name: string;
   state: TrailStopState;
@@ -67,10 +69,10 @@ export function pendingStep(progress: RegionProgress): Step {
 /* ---- Layout ------------------------------------------------------------- */
 
 /** Phone: a two-column zigzag climbing a tall scrolling column. `x` is a percent of the width, `y` px from the top. */
-export const PHONE_STEP = 73;
+export const PHONE_STEP = 78;
 const PHONE_BOSS: TrailPoint = { x: 38, y: 80 };
-const PHONE_BOSS_GAP = 100;
-const PHONE_BOTTOM = 60;
+const PHONE_BOSS_GAP = 96;
+const PHONE_BOTTOM = 68;
 const PHONE_RIGHT = [64, 67, 70, 66];
 const PHONE_LEFT = [28, 32, 27, 31];
 
@@ -170,18 +172,25 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
     if (view.node.kind === "level") {
       const index = view.node.index;
       const done = "done" in view && view.done;
+      const stars = "stars" in view ? view.stars : 0;
       const next = isNext("level", index);
       const title = levelTitles.get(index) ?? t("Level {index}", { index });
       const state: TrailStopState = next ? "next" : done ? "done" : "todo";
-      const note = next ? null : done ? t("Done") : null;
-      const stateWords = next ? t("next") : done ? t("done") : t("not started");
+      const stateWords = next
+        ? t("next")
+        : done
+          ? stars === 1
+            ? t("done, 1 star")
+            : t("done, {count} stars", { count: stars })
+          : t("not started");
       return {
         key: view.node.id,
         kind: "level",
         index,
         href: worldHref({ kind: "level", planetId, order, index }),
         title,
-        note,
+        note: null,
+        stars: next ? 0 : stars,
         name: t("Level {index}, {title}, {state}", { index, title, state: stateWords }),
         state,
         next,
@@ -200,6 +209,7 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
       href: worldHref({ kind: "assessment", planetId, order, index }),
       title,
       note,
+      stars: 0,
       name: t("Shadow duel {index}, {state}", {
         index,
         state: best !== null ? t("best {score}%", { score: best }) : t("not tried"),
@@ -230,6 +240,7 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
     href: worldHref({ kind: "boss", planetId, order }),
     title: t("Boss"),
     note: bossNote,
+    stars: 0,
     name: t("Boss, {state}", {
       state: cleared ? t("beaten") : bossReady ? t("ready") : t("not ready yet"),
     }),

@@ -128,6 +128,8 @@ export type WorldNodeRecord = {
   kind: "level" | "assessment" | "boss";
   /** Levels only: the learner reached the last step. Stays true on replay. */
   done?: boolean;
+  /** Levels only: the best run's stars, 1 to 3 (1 finished, 2 at most one miss, 3 perfect). */
+  stars?: 1 | 2 | 3;
   /** Assessments and bosses: the best score so far, in whole percent. */
   bestScore?: number;
   /** Levels finished or papers submitted. */
@@ -263,6 +265,15 @@ export class LearningDatabase extends Dexie {
       // Specialized HSK topics are gone, so their saved practice rows are dead.
       .upgrade((transaction) =>
         transaction.table("collectionPractice").filter((row) => /^\/express\/topics(?:[/?#]|$)/u.test(String(row.id))).delete(),
+      );
+    // Version 10 gives levels stars. The field is not indexed, so no store changes;
+    // a level finished before stars existed keeps one star for finishing.
+    this.version(10)
+      .stores({})
+      .upgrade((transaction) =>
+        transaction.table("worldNodes").toCollection().modify((row) => {
+          if (row.kind === "level" && row.done === true && row.stars === undefined) row.stars = 1;
+        }),
       );
   }
 }
