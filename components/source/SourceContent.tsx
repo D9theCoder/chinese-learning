@@ -2,6 +2,7 @@
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
+import { ExerciseItemCards, isExerciseItemList } from "@/components/source/ExerciseItems";
 import { PhoneticContrasts } from "@/components/lessons/PhoneticContrasts";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -137,6 +138,7 @@ export function SourceContent({
     return <span>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>;
   if (Array.isArray(value)) {
     if (!value.length) return null;
+    if (isExerciseItemList(value, field)) return <ExerciseItemCards items={value} pronunciation={pronunciation} translations={translations} />;
     if (field === "contrasts" && pronunciation && value.every((group) => group !== null && typeof group === "object")) return <PhoneticContrasts groups={value} />;
     if (
       compact &&
@@ -190,7 +192,7 @@ export function SourceContent({
           tabIndex={0}
         >
           <table className="source-table">
-            <caption>{field ? t(label(field)) : t("Source table")}</caption>
+            <caption className="sr-only">{field ? t(label(field)) : t("Source table")}</caption>
             <thead>
               <tr>
                 {keys.map((key) => (
@@ -208,7 +210,7 @@ export function SourceContent({
                 >
                   {keys.map((key) => (
                     <td key={key}>
-                      <SourceContent
+                      {object(row)[key] === null || object(row)[key] === undefined ? null : <SourceContent
                         context={context}
                         presentation={presentation}
                         pronunciation={pronunciation}
@@ -217,7 +219,7 @@ export function SourceContent({
                         compact={compact}
                         translations={translations}
                         suppressTranslation={hasEnglishSibling(object(row), key)}
-                      />
+                      />}
                     </td>
                   ))}
                 </tr>

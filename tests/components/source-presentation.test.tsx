@@ -38,7 +38,8 @@ describe("learner-facing source presentation", () => {
     const { container } = render(<SourceContent presentation="source" value={{ title_zh: "你好吗", title_en: null, pinyin: "Nǐ hǎo ma", examples: [{ hanzi: "你", pinyin: "nǐ" }, { hanzi: "好", pinyin: null }], appendix_note: { unfamiliar: "partial" } }} />);
     expect(screen.getByText("Title zh")).toBeTruthy();
     expect(screen.getByText("Title en")).toBeTruthy();
-    expect(screen.getAllByText("Not supplied")).toHaveLength(2);
+    // Only the null title prints a placeholder; an absent table cell stays empty.
+    expect(screen.getAllByText("Not supplied")).toHaveLength(1);
     expect(screen.getByRole("table")).toBeTruthy();
     expect(pinyinText(container, "Nǐ hǎo ma")).toBe(true);
     expect(screen.getByText("partial")).toBeTruthy();

@@ -153,3 +153,60 @@ html.reader-smooth-scroll {
 .phonetics-content .source-group[data-source-field="pairs"] > .source-group > .source-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
+
+/* ---- Exercise items as practice cards ---------------------------------------
+   One card per printed item: the number in a practice cell, then one speech
+   line per speaker with its sound beside the first line of the text. Blanks
+   print as a ruled writing gap. Presentation only; the data is unchanged. */
+.exercise-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.exercise-cards[data-layout="single"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.exercise-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.exercise-card-number { margin-top: 10px; }
+.exercise-card-lines { display: grid; flex: 1 1 auto; min-width: 0; }
+.exercise-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.exercise-line + .exercise-line { border-top: 1px dashed var(--border); }
+.exercise-line-speaker {
+  flex: none;
+  min-width: 1.5rem;
+  margin-top: 10px;
+  color: var(--primary);
+  font-size: var(--type-label);
+  font-weight: 650;
+}
+.exercise-line-text { flex: 1 1 auto; min-width: 0; padding: 8px 0; }
+.exercise-line-zh { font-size: var(--type-chinese-compact); line-height: 1.5; }
+.exercise-line > [data-slot="button"] { flex: none; margin-left: auto; }
+.writing-gap {
+  display: inline-block;
+  width: 4.5em;
+  height: 1em;
+  margin: 0 0.15em;
+  border-bottom: 2px solid var(--muted-foreground);
+  vertical-align: baseline;
+}
+@media (min-width: 760px) {
+  .exercise-cards[data-layout="exchange"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+}
