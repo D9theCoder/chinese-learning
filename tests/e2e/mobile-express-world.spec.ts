@@ -49,10 +49,21 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.getByRole("link", { name: "Word list" })).toHaveAttribute("href", "/express/words");
   await expect(page.getByRole("link", { name: "Grammar" })).toHaveAttribute("href", "/express/grammar");
 
-  // Locked planet URL cannot be entered.
+  // The star chart: the planet chip opens it; a locked planet explains itself and never navigates.
+  await page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ }).click();
+  await expect(page).toHaveURL(/\/express\/chart$/);
+  await expect(page.getByRole("heading", { name: "Star chart", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Lantern Haven, you are here" })).toBeVisible();
+  const lockedHsk2 = page.getByRole("button", { name: /Bamboo Reach, coming later/ });
+  await lockedHsk2.focus();
+  await expect(lockedHsk2).toBeFocused();
+  await lockedHsk2.click();
+  await expect(page).toHaveURL(/\/express\/chart$/);
+  await expect(page.getByRole("status").filter({ hasText: /Bamboo Reach opens later/ })).toBeVisible();
+
+  // A locked planet's address cannot be entered: it lands on the star chart.
   await page.goto("/express/hsk-2/r01");
-  await expect(page.getByRole("heading", { name: "Lantern Haven" })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: /HSK 2/ })).toBeVisible();
+  await expect(page).toHaveURL(/\/express\/chart$/);
 
   // 2. Region path (/express/hsk-1/r01)
   await page.goto("/express/hsk-1/r01");
