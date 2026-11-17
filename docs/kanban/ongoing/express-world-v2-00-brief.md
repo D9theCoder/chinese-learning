@@ -208,8 +208,11 @@ behind one control, then content. **Needs an owner yes.**
 - **Express-world e2e evidence** now writes to `test-results/evidence/` so test
   runs no longer rewrite committed docs.
 - HSK syllabus (D3), lifelines (G5): open.
-- `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) is
-  flaky: it fails 2 of 5 runs on the commit before #52 and still needs a fix.
+- `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) was flaky
+  (9 of 12 runs failed): the first stroke was sent before the writer listened.
+  Fixed: wait for the quiz prompt, measure the surface per stroke, pace the touch
+  events and repeat only the first stroke until it registers. 15 of 15 serial
+  passes, 24 of 24 under three workers.
 - The Next.js security upgrade is done: 16.4.4 to 16.4.6 (#57).
 - Art owed (file 02 §9): the HSK 2 to 6 planets, and
   the other bosses (count still open; every region shares the HSK 1 boss for
