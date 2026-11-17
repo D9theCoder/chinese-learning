@@ -1,0 +1,184 @@
+/* Express world player: space-fiction expedition cockpit.
+   Fixed high-contrast palette in both light and dark themes (§6a item 9). */
+
+.main-content:has(> .world-player) {
+  padding: 0;
+  padding-bottom: var(--chrome-nav, 5rem);
+  background: #0b1120;
+}
+
+@media (min-width: 760px) {
+  .main-content:has(> .world-player) {
+    padding: 20px 36px 24px;
+    background: transparent;
+  }
+}
+
+.world-player {
+  --background: #0b1120;
+  --surface: #14203b;
+  --card: #14203b;
+  --foreground: #eef3ff;
+  --muted: #1d2c4f;
+  --muted-foreground: #b8c5e3;
+  --border: #2c406d;
+  --dialogue-border: #2c406d;
+  --vocabulary-hover: #21325b;
+  --control-border: #4a6298;
+  --control-edge: #24365f;
+  --primary: #f5c451;
+  --primary-hover: #ffd36b;
+  --primary-edge: #b4841c;
+  --primary-foreground: #0b1120;
+  --accent: #173c36;
+  --accent-edge: #3fa880;
+  --selected-border: #53c99b;
+  --success-background: #13362c;
+  --success-edge: #3fa880;
+  --success-text: #8ee5be;
+  --danger-background: #3d1922;
+  --danger-edge: #d45c67;
+  --error-text: #ffb0b8;
+  --destructive: #e05a65;
+  --info-background: #182c4f;
+  --info-text: #9ec4ff;
+  --warning-background: #3a2d14;
+  --warning-text: #ffd478;
+  --pinyin-ink: #cab9ff;
+  --tone-1: #ff949c;
+  --tone-2: #80bfff;
+  --tone-3: #ffd166;
+  --tone-4: #cfa8ff;
+  --writing-border: #4a6298;
+  --writing-guide: #2c406d;
+  --writing-ink: #eef3ff;
+  --writing-outline: #3f5587;
+  --writing-highlight: #53c99b;
+  --focus: #ffd166;
+  --night: #0b1120;
+  --night-deep: #070b15;
+  --on-night: #eef3ff;
+  --on-night-muted: #b8c5e3;
+  --gold: #f5c451;
+  --gold-deep: #b4841c;
+  --glow: #ffd36b;
+  --cinnabar: #eb6b63;
+
+  color: var(--foreground);
+  background: radial-gradient(circle at 50% 0%, #162447 0%, #0b1120 74%);
+  min-height: calc(100dvh - var(--chrome-top, 76px) - var(--chrome-nav, 5rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 14px;
+}
+
+@media (min-width: 760px) {
+  .world-player {
+    max-width: 760px;
+    margin: 0 auto;
+    min-height: calc(100dvh - var(--chrome-top, 64px) - 44px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+}
+
+.world-player :focus-visible {
+  outline-color: var(--focus);
+}
+
+.world-player [data-slot="input"] {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--control-border);
+}
+
+.world-player-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.world-player-progress {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.world-player-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--type-label);
+}
+
+.world-player-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.world-player-results-stage {
+  align-content: start;
+}
+
+.world-player-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.world-player-primary-action {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 760px) {
+  .world-player-primary-action {
+    flex: 0 1 auto;
+    min-width: 160px;
+    margin-left: auto;
+  }
+}
+
+.world-writing-surface {
+  transform: none !important;
+  transition: none !important;
+}
+
+[data-slot="world-art-slot"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+  padding: 8px 12px;
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+[data-slot="world-art-slot"][data-variant="companion"] {
+  min-width: 56px;
+  min-height: 56px;
+}
+
+[data-slot="world-art-slot"][data-variant="boss"] {
+  min-width: 112px;
+  min-height: 84px;
+}
+
+[data-slot="world-art-slot"][data-variant="badge"] {
+  min-width: 72px;
+  min-height: 56px;
+}

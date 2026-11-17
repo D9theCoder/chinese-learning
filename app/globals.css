@@ -27,6 +27,7 @@
 @import "./styles/tutor.css";
 @import "./styles/theme.css";
 @import "../components/quiz/quiz.css";
+@import "../components/express/world/player/world-player.css";
 
 /* Registry `dark:` utilities follow the app theme, not only the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

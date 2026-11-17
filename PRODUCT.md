@@ -410,6 +410,18 @@ ship.
   (`worldNodes`, `worldAttempts`, and the device-only `worldSessions`); nodes
   and finished attempts are in backups and older backups import unchanged.
   Express progress is separate from Lessons progress (`lessonProgress`).
+- **Offline and sound.** The region API (`/api/corpus/express/regions/…`) keeps
+  `Cache-Control: private, no-store` and stays excluded from Service Worker
+  runtime caching (`app/sw.ts`); once fetched online, the client reuses the
+  existing bounded `sourceCache` IndexedDB cache for up to seven days
+  (invalidated by corpus or content revision and clearable in Settings).
+  Uncached regions or document reloads offline show a connection/offline notice
+  with Retry. Handwriting items still read stroke geometry from served assets;
+  if stroke data fails offline in a cached region, levels offer Retry and
+  assessments/bosses also allow skipping the item for zero points so the rest
+  of the paper remains submittable. Synthesised Web Audio sound effects (with a
+  Settings toggle) run on answer feedback, level clear, boss hit, and boss
+  defeat regardless of reduced-motion preferences unless toggled off.
 
 ## Product Principles
 
