@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r15",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l15",
+  "title": "Harvest Gate",
+  "hook": "The holiday has begun and the Haven's workshops are hiring. Find a job, ask what you may do and say what you can do, then plan a trip!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "A holiday job",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v001"
+        },
+        {
+          "id": "hsk-1-r15-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v002"
+        },
+        {
+          "id": "hsk-1-r15-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v021"
+        },
+        {
+          "id": "hsk-1-r15-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v018"
+        },
+        {
+          "id": "hsk-1-r15-s05",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l15-g01",
+          "title": "要 means want to or going to",
+          "text": "要 (yào) before a verb says what you want or plan to do: 我要打工 means I am going to work part-time. To say you do not want to, use 不想 instead of 不要: 我不想打工。"
+        },
+        {
+          "id": "hsk-1-r15-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "放假了，你要做什么？",
+              "pinyin": "Fàng jià le, nǐ yào zuò shénme?",
+              "english": "The holiday has started. What are you going to do?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "假期我要打工，我想挣钱。",
+              "pinyin": "Jiàqī wǒ yào dǎ gōng, wǒ xiǎng zhèng qián.",
+              "english": "In the holiday I will take a part-time job, since I want to earn money."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i01"
+        },
+        {
+          "id": "hsk-1-r15-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "May I work here?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v014"
+        },
+        {
+          "id": "hsk-1-r15-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v016"
+        },
+        {
+          "id": "hsk-1-r15-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v006"
+        },
+        {
+          "id": "hsk-1-r15-s12",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "At many Chinese universities, students find part-time jobs in the dining hall or in an office.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r15-s13",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l15-g02",
+          "title": "可以 means can or may",
+          "text": "可以 (kěyǐ) means may or can, and it is how you ask for or give permission: 我可以在这儿打工吗？ means May I work part-time here? Reply with 可以 for yes, or 不可以 for no."
+        },
+        {
+          "id": "hsk-1-r15-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我可以在餐厅打工吗？",
+              "pinyin": "Wǒ kěyǐ zài cāntīng dǎ gōng ma?",
+              "english": "May I work part-time in the dining hall?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "可以。办公室有一个工作，你当老师很合适。",
+              "pinyin": "Kěyǐ. Bàngōngshì yǒu yí ge gōngzuò, nǐ dāng lǎoshī hěn héshì.",
+              "english": "Yes. There is a job in the office, and you would be a good teacher."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i03"
+        },
+        {
+          "id": "hsk-1-r15-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i04"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Can you help?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v017"
+        },
+        {
+          "id": "hsk-1-r15-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v026"
+        },
+        {
+          "id": "hsk-1-r15-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v029"
+        },
+        {
+          "id": "hsk-1-r15-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v012"
+        },
+        {
+          "id": "hsk-1-r15-s21",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l15-g03",
+          "title": "能 for ability right now",
+          "text": "能 (néng) means can or be able to, because you have the strength, the time or the chance: 我今天能帮你 means I am able to help you today. Ask 你能帮忙吗？ when you want to know if someone is free to help."
+        },
+        {
+          "id": "hsk-1-r15-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "你能帮忙吗？",
+              "pinyin": "Nǐ néng bāng máng ma?",
+              "english": "Can you help?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "能，你告诉我，什么时候？",
+              "pinyin": "Néng, nǐ gàosu wǒ, shénme shíhou?",
+              "english": "Yes. Tell me, when?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "明天上午。非常感谢！",
+              "pinyin": "Míngtiān shàngwǔ. Fēicháng gǎnxiè!",
+              "english": "Tomorrow morning. Thank you very much!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i05"
+        },
+        {
+          "id": "hsk-1-r15-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i06"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Driving home",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v024"
+        },
+        {
+          "id": "hsk-1-r15-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v027"
+        },
+        {
+          "id": "hsk-1-r15-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v023"
+        },
+        {
+          "id": "hsk-1-r15-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v020"
+        },
+        {
+          "id": "hsk-1-r15-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l15-g04",
+          "title": "会 for a learned skill",
+          "text": "会 (huì) means can in the sense of knowing how, after you have learned it: 我会开车 means I can drive. Use 能 for what is possible right now and 会 for what you have learned."
+        },
+        {
+          "id": "hsk-1-r15-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你会开车吗？",
+              "pinyin": "Nǐ huì kāi chē ma?",
+              "english": "Can you drive?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "会，可是我没有车。",
+              "pinyin": "Huì, kěshì wǒ méiyǒu chē.",
+              "english": "Yes, but I do not have a car."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我有一辆车，我们回学校吧。",
+              "pinyin": "Wǒ yǒu yí liàng chē, wǒmen huí xuéxiào ba.",
+              "english": "I have a car. Let us go back to school."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i07"
+        },
+        {
+          "id": "hsk-1-r15-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i08"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Study buddies",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v009"
+        },
+        {
+          "id": "hsk-1-r15-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v010"
+        },
+        {
+          "id": "hsk-1-r15-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v025"
+        },
+        {
+          "id": "hsk-1-r15-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v013"
+        },
+        {
+          "id": "hsk-1-r15-s37",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "阿竹会说泰语，你会吗？",
+              "pinyin": "Āzhú huì shuō Tàiyǔ, nǐ huì ma?",
+              "english": "A-zhu can speak Thai. Can you?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我不会。我们互相辅导吧！",
+              "pinyin": "Wǒ bú huì. Wǒmen hùxiāng fǔdǎo ba!",
+              "english": "I cannot. Let us tutor each other!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我陪你们去大学。",
+              "pinyin": "Wǒ péi nǐmen qù dàxué.",
+              "english": "I will go with you to the university."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s38",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Names of languages are short in Chinese: 汉语 is Chinese and 泰语 is Thai.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r15-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i09"
+        },
+        {
+          "id": "hsk-1-r15-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i10"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Holiday plans",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r15-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v019"
+        },
+        {
+          "id": "hsk-1-r15-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v015"
+        },
+        {
+          "id": "hsk-1-r15-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l15-v028"
+        },
+        {
+          "id": "hsk-1-r15-s44",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "假期你想去哪儿旅游？",
+              "pinyin": "Jiàqī nǐ xiǎng qù nǎr lǚyóu?",
+              "english": "Where do you want to travel in the holiday?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我想去北京，或者上海。",
+              "pinyin": "Wǒ xiǎng qù Běijīng, huòzhě Shànghǎi.",
+              "english": "I want to go to Beijing, or Shanghai."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "去上海比较远，去北京比较方便。",
+              "pinyin": "Qù Shànghǎi bǐjiào yuǎn, qù Běijīng bǐjiào fāngbiàn.",
+              "english": "Shanghai is relatively far, and Beijing is more convenient."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r15-s45",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i11"
+        },
+        {
+          "id": "hsk-1-r15-s46",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i12"
+        },
+        {
+          "id": "hsk-1-r15-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i13"
+        },
+        {
+          "id": "hsk-1-r15-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r15-i14"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r15-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v001",
+      "options": [
+        "help, do a favour, give (lend) a hand",
+        "have a temporary job",
+        "earn money, make money"
+      ],
+      "answer": "have a temporary job"
+    },
+    {
+      "id": "hsk-1-r15-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "挣钱",
+      "mode": "hanzi",
+      "options": [
+        "感谢",
+        "打工",
+        "挣钱"
+      ],
+      "answer": "挣钱"
+    },
+    {
+      "id": "hsk-1-r15-i03",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v006",
+      "options": [
+        "act as, work as, serve as",
+        "drive",
+        "return, go back"
+      ],
+      "answer": "act as, work as, serve as"
+    },
+    {
+      "id": "hsk-1-r15-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "我＿在餐厅打工吗？",
+      "english": "May I work part-time in the dining hall?",
+      "options": [
+        "感谢",
+        "可以",
+        "旅游"
+      ],
+      "answer": "可以"
+    },
+    {
+      "id": "hsk-1-r15-i05",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v012",
+      "options": [
+        "used for vehicles",
+        "want, wish",
+        "can, be able to"
+      ],
+      "answer": "can, be able to"
+    },
+    {
+      "id": "hsk-1-r15-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "感谢",
+      "mode": "hanzi",
+      "options": [
+        "互相",
+        "告诉",
+        "感谢"
+      ],
+      "answer": "感谢"
+    },
+    {
+      "id": "hsk-1-r15-i07",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v027",
+      "options": [
+        "used for vehicles",
+        "help",
+        "keep sb. company, accompany"
+      ],
+      "answer": "used for vehicles"
+    },
+    {
+      "id": "hsk-1-r15-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我＿开车。",
+      "english": "I can drive.",
+      "options": [
+        "会",
+        "回",
+        "陪"
+      ],
+      "answer": "会"
+    },
+    {
+      "id": "hsk-1-r15-i09",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v010",
+      "options": [
+        "thank, be grateful",
+        "each other, mutually",
+        "Thai (language)"
+      ],
+      "answer": "each other, mutually"
+    },
+    {
+      "id": "hsk-1-r15-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v025",
+      "options": [
+        "陪",
+        "会",
+        "当"
+      ],
+      "answer": "陪"
+    },
+    {
+      "id": "hsk-1-r15-i11",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v028",
+      "options": [
+        "Thai (language)",
+        "have a holiday or vacation",
+        "comparatively, relatively"
+      ],
+      "answer": "comparatively, relatively"
+    },
+    {
+      "id": "hsk-1-r15-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v015",
+      "options": [
+        "dining hall, cafeteria",
+        "or",
+        "vacation, holiday"
+      ],
+      "answer": "or"
+    },
+    {
+      "id": "hsk-1-r15-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "旅游",
+      "mode": "hanzi",
+      "options": [
+        "旅游",
+        "感谢",
+        "互相"
+      ],
+      "answer": "旅游"
+    },
+    {
+      "id": "hsk-1-r15-i14",
+      "origin": "authored",
+      "levels": [
+        3,
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v003",
+      "options": [
+        "college, university",
+        "vacation, holiday",
+        "tell, let know"
+      ],
+      "answer": "tell, let know"
+    },
+    {
+      "id": "hsk-1-r15-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "要",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r15-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "当",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r15-i17",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "能",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r15-i18",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "帮",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r15-i19",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "回",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r15-i20",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "开",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r15-i21",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "车",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r15-i22",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "陪",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r15-i23",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "辆",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r15-i24",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "打"
+    },
+    {
+      "id": "hsk-1-r15-i25",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "要"
+    },
+    {
+      "id": "hsk-1-r15-i26",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "当"
+    },
+    {
+      "id": "hsk-1-r15-i27",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "帮"
+    },
+    {
+      "id": "hsk-1-r15-i28",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "能"
+    },
+    {
+      "id": "hsk-1-r15-i29",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "车"
+    },
+    {
+      "id": "hsk-1-r15-i30",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "回"
+    },
+    {
+      "id": "hsk-1-r15-i31",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "会"
+    },
+    {
+      "id": "hsk-1-r15-i32",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "陪"
+    },
+    {
+      "id": "hsk-1-r15-i33",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "打工",
+      "answer": "dǎ gōng"
+    },
+    {
+      "id": "hsk-1-r15-i34",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "挣钱",
+      "answer": "zhèng qián"
+    },
+    {
+      "id": "hsk-1-r15-i35",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "放假",
+      "answer": "fàng jià"
+    },
+    {
+      "id": "hsk-1-r15-i36",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "餐厅",
+      "answer": "cāntīng"
+    },
+    {
+      "id": "hsk-1-r15-i37",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "可以",
+      "answer": "kěyǐ"
+    },
+    {
+      "id": "hsk-1-r15-i38",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "帮忙",
+      "answer": "bāng máng"
+    },
+    {
+      "id": "hsk-1-r15-i39",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "感谢",
+      "answer": "gǎnxiè"
+    },
+    {
+      "id": "hsk-1-r15-i40",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "开",
+      "answer": "kāi"
+    },
+    {
+      "id": "hsk-1-r15-i41",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "辅导",
+      "answer": "fǔdǎo"
+    },
+    {
+      "id": "hsk-1-r15-i42",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "大学",
+      "answer": "dàxué"
+    },
+    {
+      "id": "hsk-1-r15-i43",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "旅游",
+      "answer": "lǚyóu"
+    },
+    {
+      "id": "hsk-1-r15-i44",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "或者",
+      "answer": "huòzhě"
+    },
+    {
+      "id": "hsk-1-r15-i45",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "假期",
+      "mode": "pinyin",
+      "options": [
+        "Hànsī",
+        "kěyǐ",
+        "jiàqī"
+      ],
+      "answer": "jiàqī"
+    },
+    {
+      "id": "hsk-1-r15-i46",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "办公室",
+      "mode": "pinyin",
+      "options": [
+        "dǎ wǎngqiú",
+        "shì yīfu",
+        "bàngōngshì"
+      ],
+      "answer": "bàngōngshì"
+    },
+    {
+      "id": "hsk-1-r15-i47",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "告诉",
+      "mode": "pinyin",
+      "options": [
+        "gàosu",
+        "dàxué",
+        "zhèng qián"
+      ],
+      "answer": "gàosu"
+    },
+    {
+      "id": "hsk-1-r15-i48",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "车",
+      "mode": "pinyin",
+      "options": [
+        "chē",
+        "bāng",
+        "liàng"
+      ],
+      "answer": "chē"
+    },
+    {
+      "id": "hsk-1-r15-i49",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "互相",
+      "mode": "pinyin",
+      "options": [
+        "hùxiāng",
+        "Hànsī",
+        "fàng jià"
+      ],
+      "answer": "hùxiāng"
+    },
+    {
+      "id": "hsk-1-r15-i50",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "比较",
+      "mode": "pinyin",
+      "options": [
+        "bǐjiào",
+        "gǎnxiè",
+        "hùxiāng"
+      ],
+      "answer": "bǐjiào"
+    },
+    {
+      "id": "hsk-1-r15-i51",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v001",
+        "dc2-ec1-l15-v002",
+        "dc2-ec1-l15-v021",
+        "dc2-ec1-l15-v018"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i52",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v014",
+        "dc2-ec1-l15-v016",
+        "dc2-ec1-l15-v006",
+        "dc2-ec1-l15-v007"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i53",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v017",
+        "dc2-ec1-l15-v026",
+        "dc2-ec1-l15-v029",
+        "dc2-ec1-l15-v003"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i54",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v024",
+        "dc2-ec1-l15-v027",
+        "dc2-ec1-l15-v023",
+        "dc2-ec1-l15-v022"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i55",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v009",
+        "dc2-ec1-l15-v010",
+        "dc2-ec1-l15-v025",
+        "dc2-ec1-l15-v013"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i56",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l15-v019",
+        "dc2-ec1-l15-v015",
+        "dc2-ec1-l15-v028",
+        "dc2-ec1-l15-v008"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i57",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "假期我要＿。",
+      "english": "In the holiday I will work part-time.",
+      "options": [
+        "互相",
+        "打工",
+        "比较"
+      ],
+      "answer": "打工"
+    },
+    {
+      "id": "hsk-1-r15-i58",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "这个工作对你很＿。",
+      "english": "This job suits you well.",
+      "options": [
+        "放假",
+        "辅导",
+        "合适"
+      ],
+      "answer": "合适"
+    },
+    {
+      "id": "hsk-1-r15-i59",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "你＿帮忙吗？",
+      "english": "Can you help?",
+      "options": [
+        "能",
+        "回",
+        "当"
+      ],
+      "answer": "能"
+    },
+    {
+      "id": "hsk-1-r15-i60",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "非常＿你！",
+      "english": "Thank you very much!",
+      "options": [
+        "旅游",
+        "感谢",
+        "辅导"
+      ],
+      "answer": "感谢"
+    },
+    {
+      "id": "hsk-1-r15-i61",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我有一＿车。",
+      "english": "I have a car.",
+      "options": [
+        "辆",
+        "门",
+        "杯"
+      ],
+      "answer": "辆"
+    },
+    {
+      "id": "hsk-1-r15-i62",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我们＿辅导吧。",
+      "english": "Let us tutor each other.",
+      "options": [
+        "比较",
+        "互相",
+        "或者"
+      ],
+      "answer": "互相"
+    },
+    {
+      "id": "hsk-1-r15-i63",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我想去北京，＿上海。",
+      "english": "I want to go to Beijing, or Shanghai.",
+      "options": [
+        "可以",
+        "互相",
+        "或者"
+      ],
+      "answer": "或者"
+    },
+    {
+      "id": "hsk-1-r15-i64",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "去北京＿方便。",
+      "english": "Going to Beijing is more convenient.",
+      "options": [
+        "辅导",
+        "放假",
+        "比较"
+      ],
+      "answer": "比较"
+    },
+    {
+      "id": "hsk-1-r15-i65",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "scramble",
+      "english": "May I work here?",
+      "tiles": [
+        "打工",
+        "可以",
+        "我",
+        "吗",
+        "在这儿"
+      ],
+      "answer": [
+        "我",
+        "可以",
+        "在这儿",
+        "打工",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i66",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "scramble",
+      "english": "I can drive.",
+      "tiles": [
+        "开车",
+        "我",
+        "会"
+      ],
+      "answer": [
+        "我",
+        "会",
+        "开车"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i67",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "I want to go travelling.",
+      "tiles": [
+        "我",
+        "想",
+        "旅游",
+        "去"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "去",
+        "旅游"
+      ]
+    },
+    {
+      "id": "hsk-1-r15-i68",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "打工",
+      "mode": "hanzi",
+      "options": [
+        "大学",
+        "打工",
+        "感谢"
+      ],
+      "answer": "打工"
+    },
+    {
+      "id": "hsk-1-r15-i69",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v002",
+      "options": [
+        "餐厅",
+        "放假",
+        "挣钱"
+      ],
+      "answer": "挣钱"
+    },
+    {
+      "id": "hsk-1-r15-i70",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v021",
+      "options": [
+        "each other, mutually",
+        "vacation, holiday",
+        "thank, be grateful"
+      ],
+      "answer": "vacation, holiday"
+    },
+    {
+      "id": "hsk-1-r15-i71",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v018",
+      "options": [
+        "comparatively, relatively",
+        "proper, suitable",
+        "have a holiday or vacation"
+      ],
+      "answer": "have a holiday or vacation"
+    },
+    {
+      "id": "hsk-1-r15-i72",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "要",
+      "mode": "hanzi",
+      "options": [
+        "辆",
+        "陪",
+        "要"
+      ],
+      "answer": "要"
+    },
+    {
+      "id": "hsk-1-r15-i73",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v014",
+      "options": [
+        "餐厅",
+        "汉思",
+        "告诉"
+      ],
+      "answer": "餐厅"
+    },
+    {
+      "id": "hsk-1-r15-i74",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "办公室",
+      "mode": "hanzi",
+      "options": [
+        "办公室",
+        "试衣服",
+        "打网球"
+      ],
+      "answer": "办公室"
+    },
+    {
+      "id": "hsk-1-r15-i75",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "合适",
+      "mode": "hanzi",
+      "options": [
+        "假期",
+        "合适",
+        "辅导"
+      ],
+      "answer": "合适"
+    },
+    {
+      "id": "hsk-1-r15-i76",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v008",
+      "options": [
+        "可以",
+        "互相",
+        "比较"
+      ],
+      "answer": "可以"
+    },
+    {
+      "id": "hsk-1-r15-i77",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v017",
+      "options": [
+        "可以",
+        "帮忙",
+        "餐厅"
+      ],
+      "answer": "帮忙"
+    },
+    {
+      "id": "hsk-1-r15-i78",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v026",
+      "options": [
+        "要",
+        "帮",
+        "辆"
+      ],
+      "answer": "帮"
+    },
+    {
+      "id": "hsk-1-r15-i79",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v029",
+      "options": [
+        "感谢",
+        "辅导",
+        "告诉"
+      ],
+      "answer": "感谢"
+    },
+    {
+      "id": "hsk-1-r15-i80",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v024",
+      "options": [
+        "used for vehicles",
+        "help",
+        "vehicle, automobile"
+      ],
+      "answer": "vehicle, automobile"
+    },
+    {
+      "id": "hsk-1-r15-i81",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v023",
+      "options": [
+        "当",
+        "开",
+        "帮"
+      ],
+      "answer": "开"
+    },
+    {
+      "id": "hsk-1-r15-i82",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v020",
+      "options": [
+        "会",
+        "要",
+        "当"
+      ],
+      "answer": "会"
+    },
+    {
+      "id": "hsk-1-r15-i83",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "回",
+      "mode": "hanzi",
+      "options": [
+        "辆",
+        "回",
+        "能"
+      ],
+      "answer": "回"
+    },
+    {
+      "id": "hsk-1-r15-i84",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l15-v009",
+      "options": [
+        "coach, tutor, guide",
+        "Thai (language)",
+        "have a temporary job"
+      ],
+      "answer": "coach, tutor, guide"
+    },
+    {
+      "id": "hsk-1-r15-i85",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "互相",
+      "mode": "hanzi",
+      "options": [
+        "互相",
+        "大学",
+        "感谢"
+      ],
+      "answer": "互相"
+    },
+    {
+      "id": "hsk-1-r15-i86",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "陪",
+      "mode": "hanzi",
+      "options": [
+        "会",
+        "陪",
+        "开"
+      ],
+      "answer": "陪"
+    },
+    {
+      "id": "hsk-1-r15-i87",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "大学",
+      "mode": "hanzi",
+      "options": [
+        "泰语",
+        "汉思",
+        "大学"
+      ],
+      "answer": "大学"
+    },
+    {
+      "id": "hsk-1-r15-i88",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l15-v005",
+      "options": [
+        "车",
+        "会",
+        "当"
+      ],
+      "answer": "会"
+    },
+    {
+      "id": "hsk-1-r15-i89",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "比较",
+      "mode": "hanzi",
+      "options": [
+        "告诉",
+        "挣钱",
+        "比较"
+      ],
+      "answer": "比较"
+    }
+  ]
+}
