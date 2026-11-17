@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { RegionPath } from "@/components/express/world/RegionPath";
 import { WorldMap } from "@/components/express/world/WorldMap";
@@ -7,7 +7,8 @@ import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerR
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
-import { isExpressPagePath, isWorldPlayerPath, parseWorldPath } from "@/lib/express/routes";
+import { isExpressPagePath, isWorldPlayerPath, parseWorldPath, resolveExpressEntry } from "@/lib/express/routes";
+import { readAppConfig } from "@/lib/config/app-config.server";
 import { readRegionContent } from "@/lib/express/world/content.server";
 import { regionKey } from "@/lib/express/world/planets";
 import planetFile from "@/lib/express/world/planets.json";
@@ -85,8 +86,19 @@ export async function generateMetadata({ params, searchParams }: {
   }
   return { title: `${title} · Express Learn` };
 }
-export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
+const firstPublishedPlanetId = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
+
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ path?: string[] }>;
+  searchParams: Promise<{ item?: string | string[] }>;
+}) {
   const path = (await params).path ?? [];
+  const { express } = await readAppConfig();
+  const entry = resolveExpressEntry(express.version, path, Boolean((await searchParams).item), firstPublishedPlanetId);
+  if (entry.kind === "redirect") redirect(entry.href);
+  if (entry.kind === "map") {
+    return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={entry.planetId} isHome /></Suspense>;
+  }
   if (isWorldPlayerPath(path)) {
     const world = parseWorldPath(path);
     if (world && (world.kind === "level" || world.kind === "assessment" || world.kind === "boss")) {

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "npm run ui:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
+    "build": "npm run ui:check && npm run config:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "lint": "npm run ui:check && eslint .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "corpus:check": "node scripts/check-corpus.mjs && node scripts/validate-express-content.mjs",
+    "config:check": "node scripts/check-app-config.mjs",
     "express:content": "node scripts/validate-express-content.mjs",
     "quiz:check": "node scripts/check-quiz-bank.mjs",
     "i18n:check": "python3 scripts/i18n_corpus.py check",
@@ -71,6 +72,7 @@
     "server-only": "0.0.1",
     "three": "0.187.0",
     "ts-fsrs": "5.4.2",
+    "yaml": "2.8.1",
     "zod": "4.6.7"
   },
   "overrides": {
