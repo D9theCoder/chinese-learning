@@ -1,5 +1,10 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
+/** Region 15 stands in for a region that has no authored content yet, so the test keeps working as regions are authored. */
+vi.mock("@/lib/express/world/content.server", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/lib/express/world/content.server")>();
+  return { ...original, readRegionContent: (planetId: string, order: number) => (order === 15 ? Promise.resolve(null) : original.readRegionContent(planetId, order)) };
+});
 import { loadCatalog } from "@/lib/express/catalog.server";
 import { createExpressService, ExpressRequestError } from "@/lib/express/projection.server";
 import { createRepository } from "@/lib/corpus/repository";
@@ -83,9 +88,9 @@ describe("region resource", () => {
   });
 
   it("shows a region without authored content as coming soon", async () => {
-    const region = await service.region("hsk-1", 2);
+    const region = await service.region("hsk-1", 15);
     expect(region).toMatchObject({ status: "coming-soon", content: null, nodes: [], words: {} });
-    expect(region.region).toMatchObject({ id: "hsk-1-r02", lessonId: "dc2-ec1-l02", title: null });
+    expect(region.region).toMatchObject({ id: "hsk-1-r15", lessonId: "dc2-ec1-l15", title: null });
   });
 
   it("refuses locked, unknown and out-of-range addresses", async () => {

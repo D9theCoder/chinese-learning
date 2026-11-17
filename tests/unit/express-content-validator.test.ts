@@ -17,11 +17,11 @@ function check(change: (inputs: Inputs, region: any) => void): Result {
 const withText = (text: string) => check((_, region) => { region.levels[0].steps[3].text = text; });
 
 describe("Express content validator", () => {
-  it("accepts the authored region 1 content", () => {
+  it("accepts the authored region content", () => {
     const result = validateContent(base) as Result;
     expect(result.errors).toEqual([]);
     expect(result.warnings).toEqual([]);
-    expect(base.regions.map((region: { file: string }) => region.file)).toEqual(["content/express/hsk-1/r01.json"]);
+    expect(base.regions.map((region: { file: string }) => region.file)).toContain("content/express/hsk-1/r01.json");
   });
 
   it("reports a word taught in a later lesson with its location", () => {
