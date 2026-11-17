@@ -11,12 +11,12 @@ import { T } from "@/components/ui/T";
 import { expressUrl, worldHref } from "@/lib/express/routes";
 import type { WorldRegionResponse } from "@/lib/express/types";
 import { assessmentLevels } from "@/lib/express/world/planets";
-import { indexNodes, regionProgress } from "@/lib/express/world/progress";
+import { indexNodes, isPlanetOpen, regionProgress } from "@/lib/express/world/progress";
 import { BOSS_PASS_MARK } from "@/lib/express/world/rules";
 import { loadNodes, loadSession } from "@/lib/express/world/storage.client";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useResource } from "../use-resource";
-import { ArtSlot } from "./ArtSlot";
+import { ArtFrame, BossMonster, GeChanCompanion, PlanetArt, RegionNode } from "./art";
 import { isAssessmentView, isBossView, isLevelView, parseWorldNodeId } from "./world-helpers";
 
 export function RegionPath({ planetId, order }: { planetId: string; order: number }) {
@@ -137,12 +137,9 @@ export function RegionPath({ planetId, order }: { planetId: string; order: numbe
             {regionTitle}
           </h1>
         </div>
-        <ArtSlot
-          name={`planet:${data.planet.id}`}
-          state={cleared ? "cleared" : "open"}
-          size="md"
-          label={t("{title} planet emblem", { title: data.planet.title })}
-        />
+        <ArtFrame size="lg" label={t("{title} planet emblem", { title: data.planet.title })}>
+          <PlanetArt planetId={data.planet.id} state={isPlanetOpen(data.planet) ? "published" : "locked"} />
+        </ArtFrame>
       </header>
 
       {progressState?.storageError ? (
@@ -154,12 +151,9 @@ export function RegionPath({ planetId, order }: { planetId: string; order: numbe
       <section aria-label={t("Region guide")} className="world-panel world-gechan-bay">
         <div className="flex items-start gap-3.5">
           <span className="world-gechan-companion">
-            <ArtSlot
-              name="ge-chan:guide"
-              state="guide"
-              size="md"
-              label={t("Ge-chan companion")}
-            />
+            <ArtFrame size="md" label={t("Ge-chan companion")}>
+              <GeChanCompanion mood="neutral" />
+            </ArtFrame>
           </span>
           <div className="grid gap-1 min-w-0">
             <span className="world-tag w-fit" data-tone="accent">
@@ -232,16 +226,15 @@ export function RegionPath({ planetId, order }: { planetId: string; order: numbe
                     key={view.node.id}
                     href={href}
                     className="world-pressable world-node-card"
+                    data-world-host
                     data-node-kind="level"
                     data-node-done={done ? "true" : undefined}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <ArtSlot
-                          name={done ? "node:cleared" : "node:open"}
-                          state={done ? "cleared" : "open"}
-                          size="sm"
-                        />
+                        <ArtFrame size="sm">
+                          <RegionNode state={done ? "done" : "open"} />
+                        </ArtFrame>
                         <div className="grid min-w-0">
                           <span className="world-tag w-fit" data-tone={done ? "cleared" : "accent"}>
                             <T params={{ index: view.node.index }}>{"L{index}"}</T>
@@ -287,15 +280,14 @@ export function RegionPath({ planetId, order }: { planetId: string; order: numbe
                     key={view.node.id}
                     href={href}
                     className="world-pressable world-node-card"
+                    data-world-host
                     data-node-kind="assessment"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <ArtSlot
-                          name="node:assessment"
-                          state={view.bestScore !== null ? "done" : "open"}
-                          size="sm"
-                        />
+                        <ArtFrame size="sm">
+                          <RegionNode state={view.bestScore !== null ? "assessment-done" : "assessment"} />
+                        </ArtFrame>
                         <div className="grid min-w-0">
                           <span className="world-tag w-fit" data-tone="gold">
                             <T params={{ index: view.node.index }}>{"A{index}"}</T>
@@ -338,14 +330,12 @@ export function RegionPath({ planetId, order }: { planetId: string; order: numbe
             <Link
               href={worldHref({ kind: "boss", planetId, order })}
               className="world-pressable world-boss-card"
+              data-world-host
               data-cleared={cleared ? "true" : undefined}
             >
-              <ArtSlot
-                name={`boss:${data.region.id}`}
-                state={cleared ? "cleared" : "boss"}
-                size="lg"
-                label={t("{title} boss monster", { title: regionTitle })}
-              />
+              <ArtFrame size="lg" label={t("{title} boss monster", { title: regionTitle })}>
+                <BossMonster monsterId={data.region.id} state={cleared ? "defeated" : "idle"} />
+              </ArtFrame>
 
               <div className="grid gap-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">

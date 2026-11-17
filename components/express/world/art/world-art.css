@@ -5,7 +5,8 @@
  * each asset reads those two numbers. They are only ever set when motion is
  * allowed, so reduced motion shows the resting picture.
  */
-.express-world {
+.express-world,
+.world-art-frame {
   --world-art-ink: #141c2e;
   --world-hsk1-sea-lit: #8be4d6;
   --world-hsk1-sea: #2a9d9a;
@@ -375,3 +376,15 @@
 .planet-dormant[data-kind="bands"] { --p-base: var(--world-dormant-bands); }
 .planet-dormant[data-kind="ice"] { --p-base: var(--world-dormant-ice); }
 .planet-dormant[data-kind="rifts"] { --p-base: var(--world-dormant-rifts); }
+
+/* ---- Frame: sizes the art and carries the palette anywhere. ---------------- */
+.world-art-frame {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  inline-size: 72px;
+}
+.world-art-frame[data-size="xs"] { inline-size: 36px; }
+.world-art-frame[data-size="sm"] { inline-size: 48px; }
+.world-art-frame[data-size="lg"] { inline-size: 96px; }
+.world-art-frame[data-size="xl"] { inline-size: 128px; }

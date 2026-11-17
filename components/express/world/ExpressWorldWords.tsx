@@ -39,7 +39,8 @@ import { getWordWritingStatus, useWritingProgress } from "@/lib/progress/writing
 import { db } from "@/lib/storage/db.client";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useResource } from "../use-resource";
-import { ArtSlot } from "./ArtSlot";
+import { Icon } from "@/components/layout/Icon";
+import { ArtFrame } from "./art";
 
 type WordFilter = "all" | "flagged" | "cleared";
 
@@ -310,12 +311,9 @@ export function ExpressWorldWords() {
             <T>Every source word in lesson order. Hear audio, flag tricky words, or hide meanings for a quick self-check.</T>
           </p>
         </div>
-        <ArtSlot
-          name="icon:word-list"
-          size="sm"
-          state="guide"
-          label={t("Word list icon")}
-        />
+        <ArtFrame size="sm" label={t("Word list icon")}>
+          <Icon name="wordlist" size={40} />
+        </ArtFrame>
       </header>
 
       <PronunciationNotice />
