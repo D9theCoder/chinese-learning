@@ -43,13 +43,11 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
 }
 
 /** Curated titles, descriptions and rationales in another language; keys are
- * `course/<id>/title` and `grammar/<pointId>`. */
+ * `planet/<id>/title` and `grammar/<pointId>`. */
 function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
   if (Object.keys(strings).length === 0) return catalog;
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
-    courses: catalog.courses.map((course) => ({ ...course,
-      title: pick(`course/${course.id}/title`, course.title), coverage: pick(`course/${course.id}/coverage`, course.coverage) })),
     grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
 }
 
@@ -129,7 +127,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       return { id: book.id, title: text(repo.book.title.en) ?? text(repo.book.title.zh) ?? book.id, chapters };
     }));
     return { books, categories: grammarCategories.map((id) => ({ id, title: categoryLabels[id], count: catalog.grammar.filter((item) => item.category === id).length })),
-      courses: [...catalog.courses].sort((a, b) => a.level - b.level), coverage: catalog.coverage };
+      coverage: catalog.coverage };
   }
   async function lessons(bookId?: string): Promise<ExpressLessonsList> {
     const book = requireBook(bookId ?? catalog.books[0]?.id);

@@ -51,6 +51,8 @@ const config: NextConfig = {
       "./schemas/*.json",
       "./generated/*.json",
       "./lib/express/curation/*.json",
+      "./lib/express/world/*.json",
+      "./content/express/**/*.json",
       "./lib/quiz/bank/*.json",
       "./lib/learning/translations.ts",
       "./lib/learning/translations/*.ts",

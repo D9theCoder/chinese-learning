@@ -2,9 +2,8 @@
   "version": 1,
   "corpus_revision": "bb924d8ba9cc4130ce348ef0c039f11e02ef52864a2d046e2fe71ba70706266d",
   "app_inputs": {
-    "lib/express/curation/courses.json": "c86dcfaba2c3fc5ecded81c278194bdc6317790a0e277602887c1db5f48fdc44",
     "lib/express/curation/grammar.json": "0239de30fdb19c3fe74cf32ac3166d27e691e92bc2c6279a504686cdf9e08c03",
-    "lib/express/curation/schema.json": "cee1307c169072a3e695f367cbafbd26d04069d1ed749cd5c50b96188872d11b",
+    "lib/express/curation/schema.json": "dad27e645180b9554b18b714578edc78c85b25fa7fc836d841906d85c9d3e278",
     "lib/learning/translations/l01.ts": "7df64b58a14e3dda20bebb59dd0c001809d353db734bd0785a8caa1d6934cdae",
     "lib/learning/translations/l02.ts": "95beef3c120dd322a078c1a1f8e811d5f6ceb289efa8f6b6edaf23e44ad10150",
     "lib/learning/translations/l03.ts": "de2d7920269ab331594f46065cf365f4b6b4b14388ec6d9fafbe1fe2dcb1c37d",
@@ -21,7 +20,7 @@
     "lib/learning/translations/l14.ts": "6bae15d62ec2b319ccc1c111ff7db6cd2865e3579debcd0872d20ae6d094e7d6",
     "lib/learning/translations/l15.ts": "4ce272cbfa15613e225941b1b4648421a94186184c7f96d368b36de40373e1a2",
     "lib/learning/translations.ts": "6836d0ad7899fd19682b70441a5508882fa39312c87d620ebec858b4405f209a",
-    "scripts/build_express_catalog.py": "683e6d892068dc190c682f8b082a0a7219da84bc9b514e6677ef2774175eedd3"
+    "scripts/build_express_catalog.py": "d81c492262da640c5acc60f3bfb0c36a30a01fb42b2c10e3ce1b385f223b6f7b"
   },
   "books": [
     {
@@ -8187,37 +8186,6 @@
       "order": 2
     }
   ],
-  "courses": [
-    {
-      "id": "hsk-1-curated",
-      "level": 1,
-      "title": "HSK 1 Curated",
-      "status": "published",
-      "bookIds": [
-        "dc2-ec1"
-      ],
-      "alignment": "unverified",
-      "coverage": "Curated from Developing Chinese (2nd Edition) Elementary Comprehensive Course 1, lessons 1-15. The book has no declared HSK level or syllabus version; item alignment is unverified."
-    },
-    {
-      "id": "hsk-2-curated",
-      "level": 2,
-      "title": "HSK 2 Curated",
-      "status": "upcoming",
-      "bookIds": [],
-      "alignment": "unverified",
-      "coverage": "No source book or item mapping is configured; coverage has not been assessed."
-    },
-    {
-      "id": "hsk-3-curated",
-      "level": 3,
-      "title": "HSK 3 Curated",
-      "status": "upcoming",
-      "bookIds": [],
-      "alignment": "unverified",
-      "coverage": "No source book or item mapping is configured; coverage has not been assessed."
-    }
-  ],
   "grammar": [
     {
       "bookId": "dc2-ec1",
@@ -8603,5 +8571,5 @@
     "grammar": 54,
     "unclassified": 0
   },
-  "express_revision": "14f9428adddcecd841c48dc25d48ed597475dce869b75b67c2482261e4710f70"
+  "express_revision": "5ec47c7db52453aa6120b1c53b73e508d3380159c0a691e3893590f1c598c238"
 }

@@ -24,6 +24,20 @@ for (const name of ["manifest", "book", "lesson", "appendix"]) {
   });
   await writeFile(`lib/corpus/${name}.generated.ts`, output);
 }
+// Express world schemas live in the app repository, not in the corpus root.
+await mkdir("lib/express/world", { recursive: true });
+for (const [schemaName, output] of [
+  ["express-planets", "planets"],
+]) {
+  const schema = JSON.parse(await readFile(`schemas/${schemaName}.schema.json`, "utf8"));
+  await writeFile(
+    `lib/express/world/${output}.generated.ts`,
+    await compile(schema, schema.title, {
+      unknownAny: true,
+      bannerComment: "/* Generated from the Express JSON Schemas. Run npm run corpus:types. */",
+    }),
+  );
+}
 const ajv = new Ajv({
   strict: false,
   allErrors: true,

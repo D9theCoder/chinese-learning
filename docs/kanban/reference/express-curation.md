@@ -6,17 +6,18 @@ and editorial rationales. It contains no copied Chinese, printed pinyin, source
 translations, or learning-aid text. The learner-facing material must resolve
 from the referenced corpus records and existing attributed aids.
 
-## Course coverage
+## Planet coverage
 
-`hsk-1-curated` is published from `dc2-ec1`, the mounted *Developing Chinese
-(2nd Edition) Elementary Comprehensive Course 1*. Its available source scope is
-lessons 1 through 15. HSK 2 and HSK 3 are configured as upcoming with empty book
-coverage. Neither future course has sample lessons or fabricated counts.
+Planets replace the old course list. `lib/express/world/planets.json` (validated
+by `schemas/express-planets.schema.json`) is the only planet configuration:
+`hsk-1` is published from `dc2-ec1`, the mounted *Developing Chinese (2nd
+Edition) Elementary Comprehensive Course 1*, and its 15 lessons are the planet's
+15 regions. HSK 2 to 6 are locked with empty book coverage and no content. The
+list and the syllabus size are configuration, not code.
 
-The book metadata declares no HSK level or syllabus version. All three courses
-therefore record `alignment: unverified`. The HSK 1 label describes this app's
-curated organization and is not a claim that the book or all its records align
-to an official syllabus.
+The book metadata declares no HSK level or syllabus version. The HSK 1 label
+describes this app's organization and is not a claim that the book or all its
+records align to an official syllabus.
 
 ## Grammar review
 
