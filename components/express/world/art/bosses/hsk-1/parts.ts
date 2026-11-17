@@ -65,7 +65,8 @@ const BODY = `<g data-part="body">
   <path data-part="rim-light" d="M46.7 106.1A78 64 0 0 1 93.3 67.9" fill="none" stroke="#f4f4f0" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
   <g data-part="talisman">
     <path d="M109 56H131V98L125.5 93L120 98L114.5 93L109 98Z" fill="#f4f4f0" stroke="#141c2e" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M115 70H125M120 70V86M115 78H125" fill="none" stroke="#c8423b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M120 68L126.5 78L120 88L113.5 78Z" fill="none" stroke="#c8423b" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="120" cy="78" r="1.8" fill="#c8423b"/>
   </g>
 </g>`;
 
@@ -100,6 +101,39 @@ const FACE_IDLE = `<g data-part="face" data-face="idle">
   </g>
 </g>`;
 
-/** Paint order: arms, horns, loop, body, tassel, caps, face. `P-` ids take the per-instance prefix. */
-export const bossHsk1Inner = (prefix: string) =>
-  `${DEFS}<g data-part="sway">${ARMS}${HORNS}${LOOP}${BODY}${TASSEL}${CAPS}${FACE_IDLE}</g>`.replaceAll("P-", `${prefix}-`);
+const FACE_DEFEATED = `<g data-part="face" data-face="defeated">
+  <rect data-part="shade" x="36" y="63.5" width="168" height="129" fill="#2a1416" fill-opacity="0.34" clip-path="url(#P-body)"/>
+  <g data-part="eyes" fill="none" stroke="#141c2e" stroke-width="5" stroke-linecap="round">
+    <path d="M76 116L96 136M96 116L76 136"/>
+    <path d="M144 116L164 136M164 116L144 136"/>
+  </g>
+  <g data-part="brows" fill="#141c2e">
+    <path d="M60 105L102 91L105 100L63 114Z"/>
+    <path d="M180 105L138 91L135 100L177 114Z"/>
+  </g>
+  <g data-part="mouth">
+    <path d="M90 172L100 165L110 173L120 165L130 173L140 165L150 172" fill="none" stroke="#141c2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>`;
+
+const FACE_TRIUMPHANT = `<g data-part="face" data-face="triumphant">
+  <g data-part="eyes" fill="#ffd27a" stroke="#141c2e" stroke-width="3" stroke-linejoin="round">
+    <path d="M66 128C74 116 100 124 105 141C96 133 78 129 66 128Z"/>
+    <path d="M174 128C166 116 140 124 135 141C144 133 162 129 174 128Z"/>
+  </g>
+  <g data-part="brows" fill="#141c2e">
+    <path d="M58 94L110 112L107 124L60 107Z"/>
+    <path d="M182 94L130 112L133 124L180 107Z"/>
+  </g>
+  <g data-part="mouth">
+    <path d="M70 148L84 160L96 147L108 162L120 147L132 162L144 147L156 160L170 148C165 178 143 190 120 190C97 190 75 178 70 148Z" fill="#2a1416" stroke="#141c2e" stroke-width="3" stroke-linejoin="round"/>
+    <path data-part="mouth-fire" d="M88 173C98 184 109 186.5 120 186.5C131 186.5 142 184 152 173C142 177.5 131 179.5 120 179.5C109 179.5 98 177.5 88 173Z" fill="#ffd27a"/>
+  </g>
+</g>`;
+
+export type BossHsk1State = "idle" | "defeated" | "triumphant";
+const FACES: Record<BossHsk1State, string> = { idle: FACE_IDLE, defeated: FACE_DEFEATED, triumphant: FACE_TRIUMPHANT };
+
+/** Paint order: arms, horns, loop, body, tassel, caps, face. Only the face changes per state; poses are CSS. */
+export const bossHsk1Inner = (prefix: string, state: BossHsk1State = "idle") =>
+  `${DEFS}<g data-part="sway">${ARMS}${HORNS}${LOOP}${BODY}${TASSEL}${CAPS}${FACES[state]}</g>`.replaceAll("P-", `${prefix}-`);

@@ -1,26 +1,44 @@
-/* HSK 1 boss: motion only. The markup in parts.ts is the resting picture;
- * under reduced motion or Celebrations off nothing here runs. */
+/* HSK 1 boss. Poses are static and sit outside the motion gate, so each state
+ * is a complete still picture. Under reduced motion or Celebrations off only
+ * the poses apply. The defeated boss never moves. */
+.boss-hsk1 :is([data-part="sway"], [data-part="arm-left"], [data-part="arm-right"], [data-part="tassel"]) {
+  --boss-pose: rotate(0deg);
+  transform-box: view-box;
+  transform: var(--boss-pose);
+}
+.boss-hsk1 [data-part="sway"] { transform-origin: 120px 38px; }
+.boss-hsk1 [data-part="arm-left"] { transform-origin: 46px 104px; }
+.boss-hsk1 [data-part="arm-right"] { transform-origin: 194px 104px; }
+.boss-hsk1 [data-part="tassel"] { transform-origin: 120px 208px; }
+
+/* Defeated: knocked crooked, light out; arms and tassel hang plumb. */
+.boss-hsk1[data-state="defeated"] [data-part="sway"] { --boss-pose: rotate(9deg); }
+.boss-hsk1[data-state="defeated"] :is([data-part="arm-left"], [data-part="arm-right"], [data-part="tassel"]) { --boss-pose: rotate(-9deg); }
+.boss-hsk1[data-state="defeated"] [data-part="ember"] { opacity: 0; }
+
+/* Triumphant: both arms thrown up. */
+.boss-hsk1[data-state="triumphant"] :is([data-part="arm-left"], [data-part="arm-right"]) { --boss-pose: scaleY(-1); }
+
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-celebrations="off"]) .boss-hsk1 :is([data-part="sway"], [data-part="arm-left"], [data-part="arm-right"], [data-part="tassel"]) {
-    transform-box: view-box;
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) :is([data-part="sway"], [data-part="arm-left"], [data-part="arm-right"], [data-part="tassel"]) {
     animation: boss-hsk1-sway 5.2s ease-in-out infinite;
   }
-  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="sway"] { transform-origin: 120px 38px; --boss-sway: 1.8deg; }
-  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="arm-left"] { transform-origin: 46px 104px; --boss-sway: 4deg; animation-delay: -0.5s; }
-  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="arm-right"] { transform-origin: 194px 104px; --boss-sway: 4deg; animation-delay: -0.5s; }
-  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="tassel"] { transform-origin: 120px 208px; --boss-sway: 6deg; animation-delay: -0.7s; }
-  :root:not([data-celebrations="off"]) .boss-hsk1 :is([data-part="ember"], [data-part="mouth-fire"]) {
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) [data-part="sway"] { --boss-sway: 1.8deg; }
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) :is([data-part="arm-left"], [data-part="arm-right"]) { --boss-sway: 4deg; animation-delay: -0.5s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) [data-part="tassel"] { --boss-sway: 6deg; animation-delay: -0.7s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1[data-state="triumphant"] :is([data-part="arm-left"], [data-part="arm-right"]) { --boss-sway: 6deg; animation-duration: 0.9s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) :is([data-part="ember"], [data-part="mouth-fire"]) {
     animation: boss-hsk1-ember 2.6s ease-in-out infinite;
   }
-  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="eyes"] {
+  :root:not([data-celebrations="off"]) .boss-hsk1:not([data-state="defeated"]) [data-part="eyes"] {
     transform-box: fill-box;
     transform-origin: center;
     animation: boss-hsk1-blink 6.4s linear infinite;
   }
 }
 @keyframes boss-hsk1-sway {
-  0%, 100% { transform: rotate(calc(var(--boss-sway) * -1)); }
-  50% { transform: rotate(var(--boss-sway)); }
+  0%, 100% { transform: var(--boss-pose) rotate(calc(var(--boss-sway) * -1)); }
+  50% { transform: var(--boss-pose) rotate(var(--boss-sway)); }
 }
 @keyframes boss-hsk1-ember {
   0%, 100% { opacity: 1; }
