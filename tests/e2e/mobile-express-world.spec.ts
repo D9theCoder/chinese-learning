@@ -37,7 +37,7 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.locator(".world-sector-card")).toHaveCount(15);
   await expect(page.locator(".world-orbit-tier")).toHaveCount(3);
   await expect(page.getByRole("img", { name: "Lantern Haven planet emblem" })).toBeVisible();
-  await expect(page.locator('[data-art-slot="ge-chan:guide"]')).toBeVisible();
+  await expect(page.locator('.gechan[data-mood="neutral"]')).toBeVisible();
 
   // Locked planet is focusable and explains without navigating away.
   const lockedHsk2 = page.getByRole("button", { name: /HSK 2.*locked/i });
@@ -59,7 +59,7 @@ test("World map, region path, word list, and grammar screens work interactively"
   // 2. Region path (/express/hsk-1/r01)
   await page.goto("/express/hsk-1/r01");
   await expect(page.getByRole("heading", { name: "The Hello Gate" })).toBeVisible();
-  await expect(page.locator('[data-art-slot="boss:hsk-1-r01"]')).toBeVisible();
+  await expect(page.locator('[data-monster][data-state]')).toBeVisible();
   await expect(page.getByText("Scored · Not counted")).toBeVisible();
   await expect(page.getByText("Pass mark 75")).toBeVisible();
   await expect(page.locator('a[href="/express/hsk-1/r01/l1"]')).toBeVisible();

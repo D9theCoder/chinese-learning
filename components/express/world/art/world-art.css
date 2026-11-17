@@ -5,7 +5,8 @@
  * each asset reads those two numbers. They are only ever set when motion is
  * allowed, so reduced motion shows the resting picture.
  */
-.express-world {
+.express-world,
+.world-art-frame {
   --world-art-ink: #141c2e;
   --world-hsk1-sea-lit: #8be4d6;
   --world-hsk1-sea: #2a9d9a;
@@ -71,6 +72,12 @@
   --world-node-husk-horn: #7a84ab;
   --world-node-seal: #d24b41;
   --world-node-seal-ink: #fff6ec;
+  --world-node-paper-done: #f2b65c;
+  --world-node-paper-lit: #fff1cf;
+  --world-dormant-craters: #7b8196;
+  --world-dormant-bands: #8a7c8e;
+  --world-dormant-ice: #7a8c93;
+  --world-dormant-rifts: #8c8079;
 }
 
 .world-art {
@@ -357,3 +364,33 @@
 }
 
 @keyframes region-node-stamp { from { opacity: 0; transform: scale(1.4); } }
+
+/* ---- Dormant stand-in planets (HSK 3 and later, until each has its own design). */
+.planet-dormant {
+  --p-base: var(--world-dormant-craters);
+  --p-lit: color-mix(in oklab, var(--p-base) 62%, #fff);
+  --p-deep: color-mix(in oklab, var(--p-base) 48%, var(--world-art-ink));
+  --p-mark: color-mix(in oklab, var(--p-base) 70%, var(--world-art-ink));
+  --p-halo: var(--world-hsk2-dormant-halo);
+}
+.planet-dormant[data-kind="bands"] { --p-base: var(--world-dormant-bands); }
+.planet-dormant[data-kind="ice"] { --p-base: var(--world-dormant-ice); }
+.planet-dormant[data-kind="rifts"] { --p-base: var(--world-dormant-rifts); }
+
+/* ---- Frame: sizes the art and carries the palette anywhere. ---------------- */
+.world-art-frame {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  inline-size: 72px;
+}
+.world-art-frame[data-size="xs"] { inline-size: 36px; }
+.world-art-frame[data-size="sm"] { inline-size: 48px; }
+.world-art-frame[data-size="lg"] { inline-size: 96px; }
+.world-art-frame[data-size="xl"] { inline-size: 128px; }
+
+/* Buttons force a size on nested svg; art inside a frame always fills the frame. */
+.world-art-frame > .world-art {
+  width: 100% !important;
+  height: auto !important;
+}

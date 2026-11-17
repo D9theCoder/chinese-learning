@@ -79,7 +79,7 @@ afterEach(() => {
 });
 
 describe("RegionPath", () => {
-  it("renders ordered L1 L2 L3 A1 L4 L5 BOSS nodes with Ge-chan hook, ArtSlots, and pass mark 75", async () => {
+  it("renders ordered L1 L2 L3 A1 L4 L5 BOSS nodes with Ge-chan hook, art, and pass mark 75", async () => {
     render(<RegionPath planetId="hsk-1" order={1} />);
 
     expect(await screen.findByRole("heading", { name: "The Hello Gate" })).toBeTruthy();

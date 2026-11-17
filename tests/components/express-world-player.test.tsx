@@ -226,6 +226,7 @@ describe("LevelPlayer", () => {
           fireEvent.click(screen.getByRole("button", { name: "Check" }));
         }
         expect(screen.getByText(shouldPass ? "Correct" : "Not quite")).toBeTruthy();
+        expect(document.querySelector(`.gechan[data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       } else {
         const label = index === level1.steps.length - 1 ? "Finish level" : "Next";
@@ -237,7 +238,7 @@ describe("LevelPlayer", () => {
       expect(screen.getByRole("heading", { name: "Level complete" })).toBeTruthy();
     });
 
-    expect(document.querySelector('[data-art-slot="ge-chan:cheer"]')).toBeTruthy();
+    expect(document.querySelector('.gechan[data-mood="cheer"]')).toBeTruthy();
     expect(soundSpy).toHaveBeenCalledWith("wrong", true);
     expect(soundSpy).toHaveBeenCalledWith("correct", true);
     expect(soundSpy).toHaveBeenCalledWith("levelClear", true);
@@ -329,7 +330,7 @@ describe("PaperPlayer", () => {
     expect(screen.queryByRole("region", { name: "Answer key" })).toBeNull();
   });
 
-  it("handles boss fail (<75) with survives art and bossHit, and boss pass (>=75) with Seal, defeated art, and bossDefeated", async () => {
+  it("handles boss fail (<75) with the triumphant monster and bossHit, and boss pass (>=75) with Seal, defeated art, and bossDefeated", async () => {
     stubSpeechAndAudio();
     const soundSpy = vi.spyOn(soundModule, "playWorldSound");
 
@@ -366,7 +367,7 @@ describe("PaperPlayer", () => {
     );
 
     expect(screen.getByText("12 questions · Pass mark 75%")).toBeTruthy();
-    expect(document.querySelector('[data-art-slot="boss:hsk-1-r01:idle"]')).toBeTruthy();
+    expect(document.querySelector('[data-monster][data-state="idle"]')).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Challenge boss" }));
 
     answerVisibleItem(bossFail.items[lastIdx], false);
@@ -379,7 +380,8 @@ describe("PaperPlayer", () => {
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Boss not defeated" })).toBeTruthy();
     });
-    expect(document.querySelector('[data-art-slot="boss:hsk-1-r01:survives"]')).toBeTruthy();
+    expect(document.querySelector('[data-monster][data-state="triumphant"]')).toBeTruthy();
+    expect(document.querySelector('.gechan[data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
     expect(soundSpy).toHaveBeenCalledWith("bossHit", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.done).not.toBe(true);
@@ -432,7 +434,8 @@ describe("PaperPlayer", () => {
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Boss defeated!" })).toBeTruthy();
     });
-    expect(document.querySelector('[data-art-slot="boss:hsk-1-r01:defeated"]')).toBeTruthy();
+    expect(document.querySelector('[data-monster][data-state="defeated"]')).toBeTruthy();
+    expect(document.querySelector('.gechan[data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
     expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);

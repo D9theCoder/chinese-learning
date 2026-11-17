@@ -152,28 +152,3 @@
   transform: none !important;
   transition: none !important;
 }
-
-:where([data-art-slot]) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: var(--radius);
-  border: 1px dashed var(--border);
-  background: var(--surface);
-  color: var(--muted-foreground);
-  padding: 8px 12px;
-  font-size: var(--type-micro);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-:where([data-art-slot][data-art-variant="companion"]) {
-  min-width: 56px;
-  min-height: 56px;
-}
-
-:where([data-art-slot][data-art-variant="boss"]) {
-  min-width: 112px;
-  min-height: 84px;
-}

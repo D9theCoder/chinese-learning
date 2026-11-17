@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from "@/components/icons";
+import { Icon } from "@/components/layout/Icon";
 import { Button } from "@/components/ui/button";
 import { Seal } from "@/components/ui/seal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,12 +19,8 @@ import type { Planet } from "@/lib/express/world/types";
 import { text } from "@/lib/corpus/content";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useResource } from "../use-resource";
-import { ArtSlot } from "./ArtSlot";
+import { ArtFrame, GeChanCompanion, PlanetArt, RegionNode } from "./art";
 import { isLevelView, maxAssessmentScore, orbitChunks, parseWorldNodeId } from "./world-helpers";
-
-function planetArtSlotName(planet: Planet) {
-  return `planet:${planet.id}`;
-}
 
 function sessionNodeLabel(
   path: WorldPath,
@@ -208,12 +205,9 @@ export function WorldMap({ planetId }: { planetId: string }) {
             {activePlanet.title}
           </h1>
         </div>
-        <ArtSlot
-          name={planetArtSlotName(activePlanet)}
-          state={allCleared ? "cleared" : "open"}
-          size="lg"
-          label={t("{title} planet emblem", { title: activePlanet.title })}
-        />
+        <ArtFrame size="xl" label={t("{title} planet emblem", { title: activePlanet.title })}>
+          <PlanetArt planetId={activePlanet.id} state={isPlanetOpen(activePlanet) ? "published" : "locked"} />
+        </ArtFrame>
       </header>
 
       {worldState?.storageError ? (
@@ -249,6 +243,7 @@ export function WorldMap({ planetId }: { planetId: string }) {
                 type="button"
                 variant="secondary"
                 className="world-planet-btn"
+                data-world-host
                 data-active={active ? "true" : undefined}
                 data-locked={!open ? "true" : undefined}
                 aria-current={active ? "true" : undefined}
@@ -264,11 +259,9 @@ export function WorldMap({ planetId }: { planetId: string }) {
                     {open ? (planetCleared ? <T>Cleared</T> : <T>Open</T>) : <T>Locked</T>}
                   </span>
                 </div>
-                <ArtSlot
-                  name={planetArtSlotName(planet)}
-                  state={!open ? "locked" : planetCleared ? "cleared" : "open"}
-                  size="sm"
-                />
+                <ArtFrame size="lg" className="-my-3">
+                  <PlanetArt planetId={planet.id} state={open ? "published" : "locked"} />
+                </ArtFrame>
                 <span className="text-(length:--type-label) font-semibold leading-snug">
                   {planet.title}
                 </span>
@@ -319,12 +312,9 @@ export function WorldMap({ planetId }: { planetId: string }) {
         <div className="world-panel world-gechan-bay">
           <div className="flex items-start gap-3.5">
             <span className="world-gechan-companion">
-              <ArtSlot
-                name="ge-chan:guide"
-                state="guide"
-                size="md"
-                label={t("Ge-chan companion")}
-              />
+              <ArtFrame size="md" label={t("Ge-chan companion")}>
+                <GeChanCompanion mood="neutral" />
+              </ArtFrame>
             </span>
             <div className="grid gap-1 min-w-0">
               <span className="world-tag w-fit" data-tone="accent">
@@ -352,8 +342,8 @@ export function WorldMap({ planetId }: { planetId: string }) {
         </div>
 
         <div className="world-entry-stack">
-          <Link href="/express/words" className="world-pressable world-entry-card">
-            <ArtSlot name="icon:word-list" size="sm" />
+          <Link href="/express/words" className="world-pressable world-entry-card" data-icon-host>
+            <Icon name="wordlist" size={32} />
             <span className="grid gap-0.5 flex-1 min-w-0">
               <span className="text-(length:--type-section) font-semibold">
                 <T>Word list</T>
@@ -367,8 +357,8 @@ export function WorldMap({ planetId }: { planetId: string }) {
             <ChevronRightIcon size={18} className="shrink-0" aria-hidden="true" />
           </Link>
 
-          <Link href="/express/grammar" className="world-pressable world-entry-card">
-            <ArtSlot name="icon:grammar" size="sm" />
+          <Link href="/express/grammar" className="world-pressable world-entry-card" data-icon-host>
+            <Icon name="grammar" size={32} />
             <span className="grid gap-0.5 flex-1 min-w-0">
               <span className="text-(length:--type-section) font-semibold">
                 <T>Grammar</T>
@@ -418,7 +408,6 @@ export function WorldMap({ planetId }: { planetId: string }) {
                   const assessmentBest = progress ? maxAssessmentScore(progress) : null;
                   const bossState = progress?.boss ?? "untried";
                   const cleared = bossState === "cleared";
-                  const inProgress = !cleared && levelsDone > 0;
                   const comingSoon = summary?.status === "coming-soon";
 
                   return (
@@ -430,12 +419,9 @@ export function WorldMap({ planetId }: { planetId: string }) {
                     >
                       <div className="grid gap-2 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <ArtSlot
-                            name={cleared ? "node:cleared" : inProgress ? "node:in-progress" : "node:open"}
-                            state={cleared ? "cleared" : inProgress ? "done" : "open"}
-                            size="xs"
-                          />
-                          {cleared ? <Seal data-size="sm" /> : null}
+                          <ArtFrame size="xs">
+                            <RegionNode state={cleared ? "cleared" : "open"} />
+                          </ArtFrame>
                         </div>
                         <div className="grid gap-0.5 min-w-0">
                           <span className="text-(length:--type-micro) world-muted font-semibold">

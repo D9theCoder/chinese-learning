@@ -28,7 +28,7 @@ import { playWorldSound } from "@/lib/express/world/sound";
 import type { RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { AnswerKeyList } from "./AnswerKeyList";
-import { ArtSlot } from "./ArtSlot";
+import { ArtFrame, BossMonster, GeChanCompanion } from "../art";
 import { WorldItemRenderer } from "./items/WorldItemRenderer";
 import { cn } from "cn";
 
@@ -191,9 +191,13 @@ export function PaperPlayer({
       {phase === "intro" ? (
         <section className="world-player-stage justify-items-center text-center">
           {isBoss ? (
-            <ArtSlot name={`boss:${region.id}:idle`} variant="boss" />
+            <ArtFrame size="xl">
+              <BossMonster monsterId={region.id} state="idle" />
+            </ArtFrame>
           ) : (
-            <ArtSlot name="ge-chan:encourage" variant="companion" />
+            <ArtFrame size="lg">
+              <GeChanCompanion mood="neutral" />
+            </ArtFrame>
           )}
           <div className="grid gap-1">
             <p className="m-0 text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
@@ -238,7 +242,9 @@ export function PaperPlayer({
         <section className="world-player-stage">
           {isBoss ? (
             <div className="flex items-center justify-center gap-2">
-              <ArtSlot name={`boss:${region.id}:idle`} variant="boss" className="min-h-10 py-1" />
+              <ArtFrame size="md">
+                <BossMonster monsterId={region.id} state="idle" />
+              </ArtFrame>
             </div>
           ) : null}
           <WorldItemRenderer
@@ -256,12 +262,18 @@ export function PaperPlayer({
           {isBoss && graded.passed ? <Confetti key={confettiKey} tier="cannons" /> : null}
           <div className="grid justify-items-center gap-2 rounded-(--radius) border border-border bg-surface px-4 py-4 text-center">
             {isBoss ? (
-              <ArtSlot
-                name={graded.passed ? `boss:${region.id}:defeated` : `boss:${region.id}:survives`}
-                variant="boss"
-              />
+              <div className="flex items-end justify-center gap-3">
+                <ArtFrame size="xl">
+                  <BossMonster monsterId={region.id} state={graded.passed ? "defeated" : "triumphant"} />
+                </ArtFrame>
+                <ArtFrame size="md">
+                  <GeChanCompanion mood={graded.passed ? "cheer" : "worried"} />
+                </ArtFrame>
+              </div>
             ) : (
-              <ArtSlot name="ge-chan:cheer" variant="companion" />
+              <ArtFrame size="lg">
+                <GeChanCompanion mood="cheer" />
+              </ArtFrame>
             )}
             <div className="flex items-center gap-2">
               {isBoss && graded.passed ? <Seal /> : null}

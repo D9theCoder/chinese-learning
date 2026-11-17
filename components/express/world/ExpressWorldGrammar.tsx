@@ -28,7 +28,8 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useResource } from "../use-resource";
-import { ArtSlot } from "./ArtSlot";
+import { Icon } from "@/components/layout/Icon";
+import { ArtFrame } from "./art";
 
 const speakable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…]/u.test(value);
 
@@ -397,12 +398,9 @@ export function ExpressWorldGrammar() {
             <T>Find the pattern behind the sentence. Hear real examples, assemble sentences inline, or jump to the region that teaches it.</T>
           </p>
         </div>
-        <ArtSlot
-          name="icon:grammar"
-          size="sm"
-          state="guide"
-          label={t("Grammar icon")}
-        />
+        <ArtFrame size="sm" label={t("Grammar icon")}>
+          <Icon name="grammar" size={40} />
+        </ArtFrame>
       </header>
 
       <PronunciationNotice />

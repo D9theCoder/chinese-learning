@@ -27,7 +27,7 @@ import { playWorldSound } from "@/lib/express/world/sound";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
-import { ArtSlot } from "./ArtSlot";
+import { ArtFrame, GeChanCompanion } from "../art";
 import { WorldStepContent } from "./WorldStepContent";
 import { cn } from "cn";
 
@@ -183,7 +183,9 @@ export function LevelPlayer({
 
       {session.completed ? (
         <section className="world-player-stage justify-items-center text-center" aria-live="polite">
-          <ArtSlot name="ge-chan:cheer" variant="companion" />
+          <ArtFrame size="lg">
+            <GeChanCompanion mood="cheer" />
+          </ArtFrame>
           <div className="flex items-center gap-2.5">
             <Seal />
             <h1 className="m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
@@ -197,6 +199,13 @@ export function LevelPlayer({
         </section>
       ) : (
         <section className="world-player-stage">
+          {step?.kind === "practice" ? (
+            <div className="flex justify-end">
+              <ArtFrame size="sm">
+                <GeChanCompanion mood={!currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried"} />
+              </ArtFrame>
+            </div>
+          ) : null}
           {step ? (
             <WorldStepContent
               step={step}
