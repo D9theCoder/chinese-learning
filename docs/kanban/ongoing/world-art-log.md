@@ -28,7 +28,7 @@ e2e suite and WebKit were not run.
 
 ## Notes for the orchestrator
 
-- Art needs an `.express-world` ancestor; a `data-world-host` control drives hover, focus and press reactions.
+- Art needs an `.express-world` ancestor or an `ArtFrame` (which carries the palette; inside a `Button` the frame also overrides the forced svg size); a `data-world-host` control drives hover, focus and press reactions.
 - `app/globals.css` gains one `@import` for `world-art.css`; `lib/ui/icon-name.ts`, `components/layout/Icon.tsx`
   and `tests/components/icons.test.tsx` gain the `wordlist` and `grammar` names. These may conflict with the screens worker.
 - Any `hsk-1…` monster id draws the one monster until the owner decides the monster count.
