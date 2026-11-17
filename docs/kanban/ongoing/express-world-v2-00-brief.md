@@ -1,7 +1,8 @@
 # Express world v2: brief
 
-Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite is in progress; no world screen
-code until the owner approves a comp** (§7). Files: 00 this brief, 01 the
+Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite is approved and merged (#56); the
+sample planet is drawn for owner review; no world screen code until the owner
+approves a comp** (§7). Files: 00 this brief, 01 the
 Ge-chan sprite, 02 the world build spec. The first revamp's handoffs, decision log and evidence
 are in `docs/kanban/completed/express-revamp-17-11-2026/`.
 
@@ -200,14 +201,14 @@ behind one control, then content. **Needs an owner yes.**
 
 ## 8. Carried items
 
-- **A10 (PR #49, `revamp/stage-a10-card-surfaces`):** remove the top accent bar,
+- **A10 (PR #49, `revamp/stage-a10-card-surfaces`):** done for the reference
+  screens: top accent bar removed, 3D edge kept, merged. Was: remove the top accent bar,
   keep the 3D edge, then roll out to the remaining inventoried screens.
 - **Express-world e2e evidence** now writes to `test-results/evidence/` so test
   runs no longer rewrite committed docs.
 - HSK syllabus (D3), lifelines (G5): open.
 - `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) is
   flaky: it fails 2 of 5 runs on the commit before #52 and still needs a fix.
-- The build reports a known Next.js security advisory; the owner has not
-  answered whether to run the security upgrade.
+- The Next.js security upgrade is done: 16.4.4 to 16.4.6 (#57).
 - Art owed when the owner asks: bosses (one shared design today), HSK 3 to 6
   planets (dormant stand-ins today).

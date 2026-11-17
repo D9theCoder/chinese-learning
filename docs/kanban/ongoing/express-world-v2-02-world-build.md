@@ -176,9 +176,11 @@ planets; bosses (count still open: one shared design today).
 
 ## 10. A10 card surfaces (carried)
 
-PR #49: remove the coloured top accent bar, keep the raised 3D edge and the
-corner grid, then roll out to the remaining inventoried screens. Independent
-of the world; can proceed now.
+PR #49 (merged): the coloured top accent bar is removed and the raised 3D
+edge and corner grid kept on the reference screens. Rollout to the rest of the
+inventory follows one rule: a surface gets the raised edge only when the whole
+surface is one press target (`.search-result` in full, `.lesson-map-link` edge
+only; not `HubRow`, static panels or the legacy Express hub).
 
 ## 11. Comp and approval
 
