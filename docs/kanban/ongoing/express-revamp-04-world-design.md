@@ -179,10 +179,12 @@ first; the rest after D3 is decided, unless the owner says draw all.
    introduces planets and regions, gives hints, reacts to answers and
    narrates levels (genre reference: an RPG companion guide). Ge-chan's
    look stays original and is drawn by the advisor (V7).
-6. **Bosses are evil monsters**, one per region, that are defeated only when
+6. **Bosses are evil monsters** that are defeated only when
    the learner scores at or above the pass mark (75). Below 75 the monster
    survives and the learner retries. Each monster is advisor-drawn SVG (V7),
-   themed to its planet.
+   themed to its planet. How many distinct monsters (one per region, per
+   planet, or a few reused) is still open: draw one for region 1 first and
+   ask the owner when showing the comp.
 7. **Answer reveal:** in assessments and bosses, never reveal per question.
    Show the score and the full answer key only after every item is done.
 8. **Sound effects: create our own.** Original sounds synthesised in code
