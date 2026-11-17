@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isCancelledPrefetch, openReaderView, closeReaderView } from "./support";
+import { isCancelledPrefetch, openReaderView, closeReaderView, markArrivalSeen } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -21,6 +21,7 @@ test("Express private API preserves scope, paging, availability and source prove
 });
 
 test("Express navigation, chapter controls, and source details work on a phone", async ({ page }) => {
+  await markArrivalSeen(page);
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
