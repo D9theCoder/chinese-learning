@@ -86,20 +86,18 @@ export function Landing({ planetId }: { planetId: string }) {
       <Starfield className="absolute inset-0 size-full" />
 
       {/* The planet's horizon, cropped by the bottom edge. */}
-      <div aria-hidden="true" className="pointer-events-none absolute top-[71%] left-[-235px] w-[860px] max-w-none md:top-[47%] md:left-[48%] md:w-[760px]">
+      <div aria-hidden="true" className="pointer-events-none absolute top-[71%] left-[-235px] w-[860px] max-w-none lg:top-[47%] lg:left-[48%] lg:w-[760px]">
         <PlanetView planetId={planet.id} className="block size-full" />
       </div>
 
-      <Constellation regions={landing.regions} />
-
-      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4 md:px-8 md:pt-6">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-4 md:px-8 md:pt-6">
         <div className="pointer-events-auto flex min-w-0 flex-col items-start gap-1.5">
           <WorldLink
             href={STAR_CHART_HREF}
             aria-label={t("{title}, open the star chart", { title: planet.title })}
             className="h-auto min-h-11 justify-start gap-2 py-1 pr-3 pl-1 text-(length:--type-label) max-w-full whitespace-nowrap md:text-(length:--type-body)"
           >
-            <PlanetView planetId={planet.id} className="size-9 shrink-0" />
+            <PlanetView planetId={planet.id} still className="size-9 shrink-0" />
             <span className="min-w-0 truncate">{planet.title}</span>
             <ChevronRightIcon size={16} aria-hidden="true" className="rotate-90" />
           </WorldLink>
@@ -119,14 +117,19 @@ export function Landing({ planetId }: { planetId: string }) {
         </div>
       </header>
 
-      <div data-landing-bottom="" className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-1 px-4 pb-4 md:inset-x-auto md:left-[calc(50%-50px)] md:w-[520px] md:pb-10">
-        <GeChanSprite ground="night" mood={allLit ? "cheer" : "neutral"} className="-mb-1 aspect-[2/3] h-[clamp(132px,21dvh,177px)] w-auto shrink-0 md:h-[210px]" />
+      <div data-landing-bottom="" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end gap-1 px-4 pb-4 md:inset-x-auto md:left-1/2 md:w-[min(560px,100%)] md:-translate-x-1/2 lg:left-[max(1rem,calc(100%-588px))] lg:w-[520px] lg:translate-x-0 lg:pb-10">
+        <GeChanSprite ground="night" mood={allLit ? "cheer" : "neutral"} className="-mb-1 aspect-[2/3] h-[clamp(132px,21dvh,177px)] w-auto shrink-0 lg:h-[210px]" />
         <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-3 pb-1">
           <p className="relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-[360px]:text-(length:--type-micro) before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night md:text-(length:--type-body)">
             {line}
           </p>
           <ContinueButton target={landing.target} />
         </div>
+      </div>
+
+      {/* After the controls in the DOM, so Tab reaches Continue before the fifteen stars. */}
+      <div className="absolute inset-0 z-0">
+        <Constellation regions={landing.regions} />
       </div>
     </div>
   );

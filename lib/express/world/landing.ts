@@ -124,7 +124,7 @@ export function desktopConstellation(count: number): StarPoint[] {
     const t = count > 1 ? index / (count - 1) : 0;
     return {
       x: round(21 + 71 * t),
-      y: round(76 - 62 * t + 5 * Math.sin(index * 1.1 + 1)),
+      y: round(80 - 54 * t + 4 * Math.sin(index * 1.1 + 1)),
     };
   });
 }

@@ -14,15 +14,17 @@ import { cn } from "cn";
 export type WorldTone = "night" | "paper" | "cinnabar" | "gold";
 export type WorldSize = "default" | "icon" | "large";
 
+// The shared Button's rules in base.css are unlayered, so a world control that
+// is a Button needs `!` on the properties they set (DESIGN.md Tailwind rules).
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-(--radius-control) border-b-[3px] font-[650] no-underline " +
-  "select-none transition-[border-bottom-width,transform] duration-100 active:translate-y-0.5 active:border-b-[1px] " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-[3px]";
+  "inline-flex items-center justify-center gap-2 rounded-(--radius-control)! border-x-0! border-t-0! border-b-[3px]! font-[650] no-underline " +
+  "select-none transition-[border-bottom-width,transform] duration-100 active:translate-y-0.5 active:border-b-[1px]! " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-[3px]!";
 const tones: Record<WorldTone, string> = {
-  night: "bg-night text-on-night border-night-control-edge hover:bg-night",
-  paper: "bg-on-night text-night-deep border-on-night-edge hover:bg-on-night",
-  cinnabar: "bg-cinnabar text-on-night border-quiz-cinnabar-deep hover:bg-cinnabar",
-  gold: "bg-gold text-night-deep border-gold-deep hover:bg-gold",
+  night: "bg-night! text-on-night! border-night-control-edge! hover:bg-night!",
+  paper: "bg-on-night! text-night-deep! border-on-night-edge! hover:bg-on-night!",
+  cinnabar: "bg-cinnabar! text-on-night! border-quiz-cinnabar-deep! hover:bg-cinnabar!",
+  gold: "bg-gold! text-night-deep! border-gold-deep! hover:bg-gold!",
 };
 const sizes: Record<WorldSize, string> = {
   default: "h-auto min-h-11 px-4 text-(length:--type-label)",
@@ -44,7 +46,8 @@ export function WorldLink({ tone, size, className, ...props }: LinkProps) {
 
 /** A raised control that acts. */
 export function WorldButton({ tone, size, className, ...props }: ButtonProps) {
-  return <Button className={worldControlClass(tone, size, className)} {...props} />;
+  // The shared press rule already shifts the face as the edge collapses; do not shift twice.
+  return <Button className={worldControlClass(tone, size, cn("active:translate-y-0!", className))} {...props} />;
 }
 
 /**

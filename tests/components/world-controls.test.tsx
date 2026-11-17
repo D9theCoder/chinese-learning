@@ -11,7 +11,7 @@ describe("World controls", () => {
     const link = screen.getByRole("link", { name: "Back to Lantern Haven" });
     expect(link.getAttribute("href")).toBe("/express");
     expect(link.className).toContain("size-11");
-    expect(link.className).toContain("border-b-[3px]");
+    expect(link.className).toContain("border-b-[3px]!");
   });
 
   it("uses a close glyph and its own name when leaving a fight", () => {
@@ -20,8 +20,8 @@ describe("World controls", () => {
   });
 
   it("gives each tone its own face and edge", () => {
-    expect(worldControlClass("night")).toContain("border-night-control-edge");
-    expect(worldControlClass("paper")).toContain("border-on-night-edge");
-    expect(worldControlClass("cinnabar")).toContain("border-quiz-cinnabar-deep");
+    expect(worldControlClass("night")).toContain("border-night-control-edge!");
+    expect(worldControlClass("paper")).toContain("border-on-night-edge!");
+    expect(worldControlClass("cinnabar")).toContain("border-quiz-cinnabar-deep!");
   });
 });

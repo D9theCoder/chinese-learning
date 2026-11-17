@@ -1,15 +1,15 @@
 /* Lantern Haven (HSK 1 planet): motion only. The markup in parts.ts is the
  * resting picture; under reduced motion or Celebrations off nothing here runs. */
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-celebrations="off"]) .planet-lantern-haven [data-part="cloud-drift"] {
+  :root:not([data-celebrations="off"]) .planet-lantern-haven:not([data-still]) [data-part="cloud-drift"] {
     animation: lantern-haven-cloud-drift 90s linear infinite;
   }
 
-  :root:not([data-celebrations="off"]) .planet-lantern-haven [data-part="ring-ticks"] path {
+  :root:not([data-celebrations="off"]) .planet-lantern-haven:not([data-still]) [data-part="ring-ticks"] path {
     animation: lantern-haven-ring-turn 18s linear infinite;
   }
 
-  :root:not([data-celebrations="off"]) .planet-lantern-haven [data-part="lantern"] {
+  :root:not([data-celebrations="off"]) .planet-lantern-haven:not([data-still]) [data-part="lantern"] {
     animation-name: lantern-haven-flicker;
     animation-duration: calc(3.1s + var(--i, 0) * 0.29s);
     animation-delay: calc(var(--i, 0) * -0.83s);

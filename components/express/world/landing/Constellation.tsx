@@ -13,7 +13,7 @@ type StarVars = CSSProperties & Record<"--px" | "--py" | "--dx" | "--dy", string
  * The planet's regions as lantern stars of a constellation, joined by a fine
  * dotted route; a lit star draws a gold line to the next. On a phone the route
  * climbs a tall column that scrolls inside the screen (the region to continue
- * is centred on arrival); from 760px it climbs diagonally across the area.
+ * is centred on arrival); from 1024px it climbs diagonally across the area.
  * Every star is a 44px link named by its region and state.
  */
 export function Constellation({ regions }: { regions: readonly LandingRegion[] }) {
@@ -50,12 +50,12 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
         : t("{title}, not started", { title: region.title });
 
   return (
-    <div ref={scroller} className="absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-width:none] md:overflow-hidden">
-      <div className="relative h-(--ph) w-full md:h-full" style={{ "--ph": `${phone.height}px` } as CSSProperties}>
-        <svg aria-hidden="true" focusable="false" viewBox={`0 0 100 ${phone.height}`} preserveAspectRatio="none" className="absolute inset-0 size-full md:hidden">
+    <div ref={scroller} className="absolute inset-0 scroll-pt-24 scroll-pb-80 overflow-y-auto overscroll-contain [scrollbar-width:none] lg:overflow-hidden">
+      <div className="relative h-(--ph) w-full lg:h-full" style={{ "--ph": `${phone.height}px` } as CSSProperties}>
+        <svg aria-hidden="true" focusable="false" viewBox={`0 0 100 ${phone.height}`} preserveAspectRatio="none" className="absolute inset-0 size-full lg:hidden">
           <Route points={phone.points} litSegments={litSegments} />
         </svg>
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 hidden size-full md:block">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 hidden size-full lg:block">
           <Route points={desktop} litSegments={litSegments} />
         </svg>
         <ul className="m-0 list-none p-0">
@@ -67,9 +67,8 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
               "--dy": `${desktop[index].y}%`,
             };
             const named = region.state === "current" || index === lastLit;
-            const desktopLeft = region.state === "lit" || desktop[index].x > 75;
             return (
-              <li key={region.id} className="group absolute top-(--py) left-(--px) size-0 md:top-(--dy) md:left-(--dx)" style={vars}>
+              <li key={region.id} className="group absolute top-(--py) left-(--px) size-0 lg:top-(--dy) lg:left-(--dx)" style={vars}>
                 <Link
                   href={region.href}
                   aria-label={label(region)}
@@ -81,9 +80,13 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute top-0 w-40 -translate-y-1/2 md:w-44",
-                    phone.points[index].x > 50 ? "right-7 left-auto text-right" : "right-auto left-7 text-left",
-                    desktopLeft ? "md:right-7 md:left-auto md:text-right" : "md:right-auto md:left-7 md:text-left",
+                    "pointer-events-none absolute",
+                    region.state === "lit"
+                      ? "top-6 left-0 w-44 -translate-x-1/2 text-center"
+                      : cn(
+                          "top-0 w-40 -translate-y-1/2 lg:right-7 lg:left-auto lg:w-44 lg:text-right",
+                          phone.points[index].x > 50 ? "right-7 left-auto text-right" : "right-auto left-7 text-left",
+                        ),
                     !named && "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100",
                   )}
                 >
