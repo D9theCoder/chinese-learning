@@ -88,4 +88,31 @@ describe("ListeningItem", () => {
     expect(play).toHaveBeenCalledOnce();
     expect(engine.speak).not.toHaveBeenCalled();
   });
+
+  it("defers reveal and allows changing selection in deferred mode", async () => {
+    stubSpeech();
+    const onResult = vi.fn();
+    const onSelect = vi.fn();
+    render(item({ mode: "deferred", onSelect, onResult }));
+    await screen.findByRole("button", { name: "Play the word" });
+
+    const wrongTile = screen.getByRole("button", { name: /你好/ });
+    const rightTile = screen.getByRole("button", { name: /谢谢/ });
+
+    fireEvent.click(wrongTile);
+    expect(onSelect).toHaveBeenCalledWith("0");
+    expect(onResult).not.toHaveBeenCalled();
+    expect(screen.queryByText("You heard 谢谢.")).toBeNull();
+    expect(screen.queryByText("Not quite")).toBeNull();
+    expect(screen.queryByText("Correct")).toBeNull();
+    expect(wrongTile.getAttribute("data-state")).toBe("selected");
+    expect(rightTile.getAttribute("data-state")).toBe("default");
+
+    fireEvent.click(rightTile);
+    expect(onSelect).toHaveBeenCalledWith("1");
+    expect(onResult).not.toHaveBeenCalled();
+    expect(rightTile.getAttribute("data-state")).toBe("selected");
+    expect(wrongTile.getAttribute("data-state")).toBe("default");
+    expect(screen.queryByText("Correct")).toBeNull();
+  });
 });
