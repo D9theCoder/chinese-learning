@@ -47,6 +47,14 @@
   --world-gechan-paper-warm: #f4f4f0;
   --world-gechan-rim: #e8e5df;
   --world-gechan-drop: #9fdcff;
+  --world-hsk1-monster-lit: #9b86ea;
+  --world-hsk1-monster: #6350b8;
+  --world-hsk1-monster-deep: #2d2466;
+  --world-hsk1-monster-mark: #57c7b8;
+  --world-hsk1-monster-horn: #2f8f6f;
+  --world-hsk1-monster-eye: #ffcf6b;
+  --world-hsk1-monster-tooth: #f2fff9;
+  --world-hsk1-monster-mouth: #1a1238;
 }
 
 .world-art {
@@ -245,4 +253,69 @@
   20% { transform: translateY(0); opacity: 1; }
   70% { transform: translateY(2.5px); opacity: 1; }
   100% { transform: translateY(4px); opacity: 0; }
+}
+
+/* ---- Boss monsters. data-state picks the pose, face, arms and aura. ------- */
+.monster { --arm: 0deg; --aura: 0.45; }
+.monster[data-state="hit"] { --arm: -16deg; }
+.monster[data-state="defeated"] { --arm: -20deg; --aura: 0; }
+.monster[data-state="triumphant"] { --arm: 14deg; --aura: 0.9; }
+
+.monster :is(.monster-pose, .monster-breath) { transform-origin: 80px 130px; }
+.monster .monster-arm-l { --dir: 1; transform-origin: 44px 100px; }
+.monster .monster-arm-r { --dir: -1; transform-origin: 116px 100px; }
+.monster .monster-arm { transform: rotate(calc(var(--dir) * var(--arm))); }
+.monster .monster-aura { opacity: var(--aura); }
+.monster .monster-star { transform-box: fill-box; transform-origin: center; }
+.monster [data-mouth="grin"] { transform-origin: 80px 106px; }
+
+.monster [data-eyes],
+.monster [data-mouth],
+.monster .monster-flash,
+.monster .monster-star { opacity: 0; }
+.monster:is([data-state="idle"], [data-state="triumphant"]) :is([data-eyes="open"], [data-mouth="grin"]),
+.monster:is([data-state="hit"], [data-state="defeated"]) :is([data-eyes="hurt"], [data-mouth="frown"]) { opacity: 1; }
+
+.monster[data-state="hit"] .monster-pose { transform: translateY(2px) scale(1.04, 0.94); }
+.monster[data-state="defeated"] .monster-pose { transform: scale(1.06, 0.55); opacity: 0.5; }
+.monster[data-state="triumphant"] .monster-pose { transform: scale(1.08); }
+.monster[data-state="triumphant"] [data-mouth="grin"] { transform: scale(1.14); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .monster :is(.monster-pose, .monster-arm, [data-mouth]) {
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease-out;
+  }
+  .monster :is([data-eyes], .monster-aura) { transition: opacity 200ms ease-out; }
+
+  :root:not([data-celebrations="off"]) .monster:not([data-state="defeated"]) .monster-breath { animation: monster-breath 2.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="idle"] .monster-arm { animation: monster-sway 2.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-pose { animation: monster-flinch 0.5s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-flash { animation: monster-flash 0.4s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-star { animation: monster-star 0.5s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="defeated"] .monster-pose { animation: monster-sink 0.9s ease-in; }
+  :root:not([data-celebrations="off"]) .monster[data-state="triumphant"] .monster-pose { animation: monster-gloat 0.45s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="triumphant"] .monster-arm { animation: monster-sway 0.45s ease-in-out infinite alternate; }
+}
+
+@keyframes monster-breath { to { transform: scale(1.015, 1.035); } }
+@keyframes monster-sway { to { transform: rotate(calc(var(--dir) * (var(--arm) + 8deg))); } }
+@keyframes monster-flinch {
+  0% { transform: none; }
+  18% { transform: translate(5px, -3px) rotate(6deg) scale(0.95, 1.05); }
+  45% { transform: translate(-3px, 0) rotate(-3deg) scale(1.06, 0.92); }
+  70% { transform: translate(1.5px, 2px) scale(1.02, 0.97); }
+}
+@keyframes monster-flash { from { opacity: 0.85; } }
+@keyframes monster-star {
+  0% { transform: scale(0.3); opacity: 1; }
+  55% { transform: scale(1.15) rotate(25deg); opacity: 1; }
+  100% { transform: scale(1.3) rotate(40deg); opacity: 0; }
+}
+@keyframes monster-sink {
+  0% { transform: none; opacity: 1; }
+  25% { transform: translateY(-4px) scale(0.94, 1.08); opacity: 1; }
+}
+@keyframes monster-gloat {
+  from { transform: scale(1.08); }
+  to { transform: translateY(-4px) scale(1.1, 1.06); }
 }
