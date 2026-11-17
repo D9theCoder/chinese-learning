@@ -49,6 +49,7 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
       progress,
       levelTitles: new Map(data.content.levels.map((level) => [level.index, level.title])),
       session: stored.session ? parseWorldNodeId(stored.session.nodeId) : null,
+      bossName: data.content.story?.boss.name ?? null,
       t,
     });
   }, [data, stored, planetId, order, t]);
@@ -78,7 +79,9 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
   }
 
   const title = data.region.title ?? data.planet.title;
-  const hook = data.region.hook ?? t("Pick a stop and we start.");
+  // Ge-chan's line: the region's own beat after a win or a loss at the boss, else its hook.
+  const story = data.content?.story;
+  const hook = (trail?.cleared ? story?.afterWin : trail?.bossLost ? story?.afterLoss : null) ?? data.region.hook ?? t("Pick a stop and we start.");
 
   return (
     <div className={ground} data-planet={planetId}>

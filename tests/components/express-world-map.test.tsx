@@ -77,6 +77,7 @@ const payload: PlanetsMapResponse = {
       wordCount: 10,
       grammarCount: 2,
       lessonTitle: { zh: "你好", pinyin: "Nǐ hǎo", en: "Hello" },
+      arrival: null,
     },
     "hsk-1-r02": {
       id: "hsk-1-r02",
@@ -94,6 +95,7 @@ const payload: PlanetsMapResponse = {
       wordCount: 12,
       grammarCount: 3,
       lessonTitle: { zh: "谢谢你", pinyin: "Xièxie nǐ", en: "Thank you" },
+      arrival: null,
     },
   },
   coverage: { words: 501, grammar: 54, unclassified: 0 },

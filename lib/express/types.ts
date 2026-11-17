@@ -103,6 +103,8 @@ export type PlanetRegionSummary = {
   wordCount: number;
   grammarCount: number;
   lessonTitle: SourceObject;
+  /** The planet's arrival scene, on its first region only; speakers are named from the cast. */
+  arrival: { speaker: string; name: string; text: string }[] | null;
 };
 
 export type PlanetsMapResponse = {

@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { isCancelledPrefetch } from "./support";
+import { isCancelledPrefetch, markArrivalSeen } from "./support";
 
 test("Express world private APIs serve planets, world words, and world grammar", async ({ request }) => {
   const planetsRes = await request.get("/api/corpus/express/planets");
@@ -26,6 +26,7 @@ test("Express world private APIs serve planets, world words, and world grammar",
 
 test("World map, region path, word list, and grammar screens work interactively", async ({ page }) => {
   test.setTimeout(60000);
+  await markArrivalSeen(page);
   const errors: string[] = [];
   page.on("pageerror", (error) => {
     if (!isCancelledPrefetch(error.message)) errors.push(error.message);
@@ -126,6 +127,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
   ] as const;
 
   const page = await browser.newPage({ deviceScaleFactor: 1 });
+  await markArrivalSeen(page);
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme });
     for (const [width, height] of [[390, 844], [1280, 900]] as const) {
@@ -163,4 +165,18 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
     });
   }
   await reducedPage.close();
+});
+
+test("the Lantern Haven arrival scene plays once on a first visit and can be skipped", async ({ page }) => {
+  await page.goto("/express");
+  const scene = page.getByRole("region", { name: "Arrival" });
+  await expect(scene).toBeVisible();
+  await expect(scene.getByText("So this is Lantern Haven!", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(scene.getByText("Xiao Deng", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Skip the scene", exact: true }).click();
+  await expect(page.locator("[data-landing-bottom]")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("[data-landing-bottom]")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Arrival" })).toHaveCount(0);
 });

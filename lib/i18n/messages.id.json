@@ -1327,7 +1327,8 @@
   "{title}, you are here": "{title}, kamu di sini",
   "Beaten. Best {score}%.": "Dikalahkan. Terbaik {score}%.",
   "Boss": "Bos",
-  "Boss, {state}": "Bos, {state}",
+  "{boss}, {state}": "{boss}, {state}",
+  "Skip the scene": "Lewati adegan",
   "Level {index}, {title}, {state}": "Level {index}, {title}, {state}",
   "Loading region": "Memuat wilayah",
   "Not beaten yet. Best {score}%.": "Belum dikalahkan. Terbaik {score}%.",
@@ -1388,5 +1389,7 @@
   "Go to": "Lompat ke",
   "Show": "Tampilkan",
   "Showing {shown} of {total} grammar points": "Menampilkan {shown} dari {total} poin tata bahasa",
-  "Showing {shown} of {total} words": "Menampilkan {shown} dari {total} kata"
+  "Showing {shown} of {total} words": "Menampilkan {shown} dari {total} kata",
+  "Arrival": "Kedatangan",
+  "Begin": "Mulai"
 }

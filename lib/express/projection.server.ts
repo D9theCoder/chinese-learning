@@ -348,6 +348,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       }
       set.add(item.pointId);
     }
+    const castById = new Map((await readCast()).map((member) => [member.id, member.name]));
     const regionSummaries: Record<string, PlanetRegionSummary> = {};
     const repoCache = new Map<string, Awaited<ReturnType<typeof source.repository>>>();
     for (const planet of allPlanets) {
@@ -389,6 +390,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
             wordCount: chapter?.wordCount ?? 0,
             grammarCount,
             lessonTitle: lesson ? object(lesson.title) : {},
+            arrival: content?.story?.arrival?.map((line) => ({ speaker: line.speaker, name: castById.get(line.speaker) ?? line.speaker, text: line.text })) ?? null,
           };
         }),
       );

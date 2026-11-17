@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Icon } from "@/components/layout/Icon";
 import { ChevronRightIcon } from "@/components/icons";
@@ -16,6 +16,7 @@ import { buildLanding, type ContinueTarget } from "@/lib/express/world/landing";
 import { isPlanetOpen } from "@/lib/express/world/progress";
 import { loadNodes, loadSession } from "@/lib/express/world/storage.client";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { ArrivalScene, arrivalSeen } from "./ArrivalScene";
 import { Constellation } from "./Constellation";
 
 export const STAR_CHART_HREF = "/express/chart";
@@ -52,6 +53,16 @@ export function Landing({ planetId }: { planetId: string }) {
     return buildLanding(planet.id, summaries, stored.rows, stored.session, parseWorldNodeId);
   }, [data, planet, stored]);
 
+  // The arrival scene: once, on the first visit, before any progress on the planet.
+  const [arrivalDone, setArrivalDone] = useState(true);
+  const arrival = data && planet
+    ? (planet.regions.map((region) => data.regionSummaries[region.id]?.arrival).find((lines) => lines && lines.length > 0) ?? null)
+    : null;
+  const fresh = Boolean(stored && stored.rows.length === 0 && !stored.session);
+  useEffect(() => {
+    if (planet && arrival && fresh) setArrivalDone(arrivalSeen(planet.id));
+  }, [planet, arrival, fresh]);
+
   if (resource.error) {
     return (
       <div className={ground} data-planet={planetId}>
@@ -73,6 +84,10 @@ export function Landing({ planetId }: { planetId: string }) {
         <Starfield className="absolute inset-0 size-full" />
       </div>
     );
+  }
+
+  if (arrival && fresh && !arrivalDone) {
+    return <ArrivalScene planetId={planet.id} lines={arrival} onDone={() => setArrivalDone(true)} />;
   }
 
   const allLit = landing.total > 0 && landing.litCount === landing.total;

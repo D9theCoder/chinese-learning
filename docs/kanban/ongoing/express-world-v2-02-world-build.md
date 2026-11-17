@@ -272,7 +272,9 @@ Departures from the comp on the boss fight (#72, kept; for the final report): th
 
 Done since: ~~Word list and Grammar (§7): copybook paper pages that follow the app theme. One back link to the planet, the title, a sticky find bar (`components/express/PaperFind.tsx`: one search field with every filter behind one button; the Word list's popover also holds the Hide meanings switch and a Go to region select), then content on the paper ground: region and category headings, hairline-divided rows (the whole word opens the sheet, sound and flag as icons), grammar points as plain sections with the inline try-it. The notice about device voices moved below the list. No tags, panels, region chips or pills. The grammar response now carries `planetTitle` for the back link. Departures from the old page: the jump chips (R1 to R15) became the Go to select; the region and chapter links are plain links~~.
 
-Next: 11. Story (§8), in parallel once the schema exists.
+Done since: ~~Story wiring (§8): the region trail names the boss from `story.boss.name` ("Boss" until written), Ge-chan's line on the region screen is `afterWin` once the boss is beaten and `afterLoss` after a lost fight (else the hook), the fight intro shows the boss name and taunt and the result Ge-chan line (#72), and Lantern Haven's `arrival` scene plays once in place of the landing on a first visit (`landing/ArrivalScene.tsx`; seen flag in `localStorage` as `express-arrival-seen:<planet>`; Next, Begin, Skip the scene). The planet map summary now carries `arrival` (speakers named from the cast). Regions 1 to 5 have their story (#75); 6 to 15 are in progress, and `rules.storyRequired` flips to true when all 15 are written~~.
+
+Next: 11. Story batches for regions 6 to 15, then the flag.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.

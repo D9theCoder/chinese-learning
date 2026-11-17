@@ -65,6 +65,14 @@ describe("buildTrail", () => {
     expect(ready.stops.at(-1)).toMatchObject({ state: "ready", note: "Ready. Your shadow duel scored 83%." });
   });
 
+  it("names the boss from its story and flags a boss that was tried and not beaten", () => {
+    const named = buildTrail({ planetId: "hsk-1", order: 1, progress: regionProgress(REGION, 5, indexNodes([boss(50)])), levelTitles: titles, session: null, bossName: "The Gate Lantern", t });
+    expect(named.stops.at(-1)).toMatchObject({ title: "The Gate Lantern", name: "The Gate Lantern, not ready yet" });
+    expect(named.bossLost).toBe(true);
+    expect(trailFor(5, []).bossLost).toBe(false);
+    expect(trailFor(5, [boss(80)]).bossLost).toBe(false);
+  });
+
   it("never gates the boss: it links even when nothing else is done", () => {
     expect(trailFor(5, []).stops.at(-1)?.href).toBe("/express/hsk-1/r01/boss");
   });

@@ -50,6 +50,8 @@ export type Trail = {
   /** Best shadow duel score, or null when none was tried. */
   duelBest: number | null;
   bossReady: boolean;
+  /** The boss was fought and not beaten yet. */
+  bossLost: boolean;
   cleared: boolean;
   phone: TrailLayout;
   desktop: TrailLayout;
@@ -133,11 +135,13 @@ export type TrailInput = {
   levelTitles: ReadonlyMap<number, string>;
   /** The saved session's path when it points into this region. */
   session: WorldPath | null;
+  /** The boss's authored name; the plain word "Boss" when none is written yet. */
+  bossName?: string | null;
   /** Text for the boss tile and for a stop with no authored title. */
   t: Translate;
 };
 
-export function buildTrail({ planetId, order, progress, levelTitles, session, t }: TrailInput): Trail {
+export function buildTrail({ planetId, order, progress, levelTitles, session, bossName, t }: TrailInput): Trail {
   const views = progress.nodes.filter((view): view is Exclude<NodeView, { node: { kind: "boss" } }> => view.node.kind !== "boss");
   const bossView = progress.nodes.find((view) => view.node.kind === "boss");
   const cleared = progress.cleared;
@@ -238,10 +242,11 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
     kind: "boss",
     index: 0,
     href: worldHref({ kind: "boss", planetId, order }),
-    title: t("Boss"),
+    title: bossName ?? t("Boss"),
     note: bossNote,
     stars: 0,
-    name: t("Boss, {state}", {
+    name: t("{boss}, {state}", {
+      boss: bossName ?? t("Boss"),
       state: cleared ? t("beaten") : bossReady ? t("ready") : t("not ready yet"),
     }),
     state: bossState,
@@ -255,5 +260,5 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, t 
     ? t("{done} of {total} levels done. Boss beaten.", { done: progress.levelsDone, total })
     : t("{done} of {total} levels done. Boss not beaten.", { done: progress.levelsDone, total });
 
-  return { stops, nextKey: nextStop?.key ?? null, summary, duelBest, bossReady, cleared, phone, desktop };
+  return { stops, nextKey: nextStop?.key ?? null, summary, duelBest, bossReady, cleared, bossLost: !cleared && bossStatus === "not-defeated", phone, desktop };
 }
