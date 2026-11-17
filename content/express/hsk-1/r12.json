@@ -1679,5 +1679,13 @@
       ],
       "answer": "下"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Hobby Recruiter",
+      "taunt": "Sign here, sign there, sign everywhere! Everyone on this terrace joins something. What are you interested in?"
+    },
+    "afterWin": "You told me your 爱好 and what you are interested in, and three clubs are already arguing over you. The tea is green, the terrace is loud, and every seat is taken.",
+    "afterLoss": "A hobby is not a test, and a club can wait a week. Nothing on this terrace closes early. Sit with a cup of tea and tell me again when you like."
+  }
 }
