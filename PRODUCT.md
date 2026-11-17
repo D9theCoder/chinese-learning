@@ -230,12 +230,12 @@ baseline validation is recorded in
   client adapter; it requires no JS library or backend speech service. Prefer
   a local Mandarin voice and report unavailable voices clearly. Printed pinyin
   remains authoritative; synthesis is not verified textbook audio and may differ
-  on polyphonic characters. Speaking practice may record audio locally for
-  playback and self-rating; recordings never leave the device and are not saved
-  with attempts. Automatic transcript comparison is used only where the browser
-  offers on-device Mandarin recognition, is labeled a content match, and never
-  claims pronunciation or tone accuracy. No cloud recognizer fallback is used;
-  remote speech providers remain a future decision.
+  on polyphonic characters. The app has no speaking or recording exercises:
+  on-device recognition is missing in many browsers, so pronunciation is
+  practised by listening (Listen and pick, tone listening, listening items) and
+  never graded from the learner's voice. Only the AI tutor's dictation uses the
+  microphone, on this device. No cloud recognizer is used; remote speech
+  providers remain a future decision.
 - Previously loaded Search and Express responses can be reused from device cache.
   Uncached source material and lesson pages still require the private server.
   Express browsing does not mark lessons complete or enroll review cards automatically; existing
