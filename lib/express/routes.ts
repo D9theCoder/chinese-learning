@@ -67,6 +67,7 @@ export type ExpressResource =
   | { kind: "worldWords" }
   | { kind: "grammar" }
   | { kind: "grammarIndex" }
+  | { kind: "worldGrammar" }
   | { kind: "grammarDetail"; category: string; id: string }
   | { kind: "planets" }
   | { kind: "region"; planetId: string; order: number };
@@ -82,6 +83,7 @@ export function parseExpressResource(path: string[]): ExpressResource | null {
   if (branch === "world-words" && path.length === 1) return { kind: "worldWords" };
   if (branch === "grammar" && path.length === 1) return { kind: "grammar" };
   if (branch === "grammar-index" && path.length === 1) return { kind: "grammarIndex" };
+  if (branch === "world-grammar" && path.length === 1) return { kind: "worldGrammar" };
   if (branch === "grammar" && path.length === 3) return { kind: "grammarDetail", category: first, id: second };
   if (branch === "planets" && path.length === 1) return { kind: "planets" };
   if (branch === "regions" && path.length === 3) {
@@ -105,6 +107,7 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
     case "worldWords": path = "/world-words"; break;
     case "grammar": path = "/grammar"; break;
     case "grammarIndex": path = "/grammar-index"; break;
+    case "worldGrammar": path = "/world-grammar"; break;
     case "grammarDetail": path = `/grammar/${segment(resource.category)}/${segment(resource.id)}`; break;
     case "planets": path = "/planets"; break;
     case "region": path = `/regions/${segment(resource.planetId)}/${regionKey(resource.order)}`; break;

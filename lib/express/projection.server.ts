@@ -23,6 +23,8 @@ import {
   type Locator,
   type PlanetRegionSummary,
   type PlanetsMapResponse,
+  type WorldGrammarPoint,
+  type WorldGrammarResponse,
   type WorldWordsRegion,
   type WorldWordsResponse,
 } from "./types";
@@ -464,9 +466,90 @@ export async function createExpressService(source: ExpressSource, language: Lang
     const totalWords = regions.reduce((sum, region) => sum + region.wordCount, 0);
     return { planetId: activePlanet.id, planetTitle: activePlanet.title, regions, totalWords };
   }
+  async function worldGrammar(bookId?: string): Promise<WorldGrammarResponse> {
+    const book = requireBook(bookId ?? catalog.books[0]?.id);
+    const allPlanets = await planets();
+    const activePlanet =
+      allPlanets.find((planet) => planet.status === "published" && planet.bookIds.includes(book.id)) ??
+      allPlanets.find((planet) => planet.status === "published") ??
+      allPlanets[0];
+    if (!activePlanet) throw new ExpressRequestError("No published planet is available.", 404);
+
+    const regionByLessonId = new Map<string, { regionId: string; order: number; title: string | null }>();
+    await Promise.all(
+      activePlanet.regions.map(async (ref) => {
+        const content = await readRegionContent(activePlanet.id, ref.order);
+        regionByLessonId.set(ref.lessonId, {
+          regionId: ref.id,
+          order: ref.order,
+          title: content?.title ?? null,
+        });
+      }),
+    );
+
+    const assignmentsById = new Map(
+      catalog.grammar
+        .filter((item) => item.bookId === book.id)
+        .map((item) => [item.pointId, item]),
+    );
+    const grammarLocators = catalog.records.filter(
+      (item) => item.bookId === book.id && item.kind === "grammar" && assignmentsById.has(item.itemId),
+    );
+    const projected = await Promise.all(grammarLocators.map(project));
+    const pointsByCategory = new Map<typeof grammarCategories[number], WorldGrammarPoint[]>(
+      grammarCategories.map((category) => [category, []]),
+    );
+
+    for (const entry of projected) {
+      const assignment = assignmentsById.get(entry.locator.itemId);
+      if (!assignment) continue;
+      const topicEn = text(entry.record.topic_en);
+      const topicIsPinyin = Boolean(topicEn && hasToneMarks(topicEn));
+      const rawGloss = !topicIsPinyin && topicEn ? topicEn : entry.english.text;
+      const gloss = rawGloss
+        ? rawGloss.split(/(?<=[.!?])\s+/u)[0] ?? rawGloss
+        : null;
+      const glossProvenance =
+        !topicIsPinyin && topicEn
+          ? "source"
+          : entry.english.text
+            ? entry.english.provenance
+            : "unavailable";
+      const regionInfo = regionByLessonId.get(entry.locator.lessonId);
+      pointsByCategory.get(assignment.category)!.push({
+        bookId: book.id,
+        pointId: assignment.pointId,
+        category: assignment.category,
+        pattern: text(entry.record.topic_zh) ?? assignment.pointId,
+        gloss,
+        glossProvenance,
+        lessonNumber: entry.locator.lessonNumber,
+        lessonId: entry.locator.lessonId,
+        sectionId: entry.locator.sectionId,
+        rationale: assignment.rationale,
+        sourceHref: entry.sourceHref,
+        entry,
+        planetId: activePlanet.id,
+        regionId: regionInfo?.regionId ?? null,
+        regionOrder: regionInfo?.order ?? null,
+        regionTitle: regionInfo?.title ?? null,
+      });
+    }
+
+    return {
+      bookId: book.id,
+      planetId: activePlanet.id,
+      groups: grammarCategories.map((category) => ({
+        id: category,
+        title: categoryLabels[category],
+        points: pointsByCategory.get(category) ?? [],
+      })),
+      unclassified: catalog.coverage.unclassified,
+    };
+  }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, worldWords, grammar, grammarIndex, grammarDetail, planets, planetsMap, region, envelope };
+  return { overview, lessons, lessonDetail, words, worldWords, grammar, grammarIndex, worldGrammar, grammarDetail, planets, planetsMap, region, envelope };
 }

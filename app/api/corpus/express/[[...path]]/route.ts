@@ -22,6 +22,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
       case "worldWords": data = await service.worldWords(); break;
       case "grammar": data = await service.grammar(options); break;
       case "grammarIndex": data = await service.grammarIndex(options.book); break;
+      case "worldGrammar": data = await service.worldGrammar(options.book); break;
       case "grammarDetail": data = await service.grammarDetail(options.book ?? "", resource.category, resource.id); break;
       case "planets": data = await service.planetsMap(); break;
       case "region": data = await service.region(resource.planetId, resource.order); break;

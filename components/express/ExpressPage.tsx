@@ -13,9 +13,9 @@ import { cn } from "cn";
 import { ExpressLessons } from "./ExpressLessons";
 import { ExpressLessonRunner } from "./ExpressLessonRunner";
 import { ExpressLoading, Failure, PageHeading } from "./express-shared";
-import { GrammarIndex } from "./GrammarIndex";
 import { MaterialSurface } from "./MaterialSurface";
 import { FloatingFunFact } from "./FloatingFunFact";
+import { ExpressWorldGrammar } from "./world/ExpressWorldGrammar";
 import { ExpressWorldWords } from "./world/ExpressWorldWords";
 import { useResource } from "./use-resource";
 
@@ -28,6 +28,7 @@ const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 export function ExpressPage({ path }: { path: string[] }) {
   if (path[0] === "flagged" && path.length === 1) return <FlaggedMaterial />;
   if (path[0] === "words" && path.length === 1) return <ExpressWorldWordsPage />;
+  if (path[0] === "grammar" && path.length === 1) return <ExpressWorldGrammarPage />;
   return <ExpressCatalogPage path={path} />;
 }
 
@@ -37,6 +38,17 @@ function ExpressWorldWordsPage() {
     <div className={cn("express-page", readingClasses(preferences))}>
       <PronunciationProvider>
         <ExpressWorldWords />
+      </PronunciationProvider>
+    </div>
+  );
+}
+
+function ExpressWorldGrammarPage() {
+  const preferences = useReadingPreferences();
+  return (
+    <div className={cn("express-page", readingClasses(preferences))}>
+      <PronunciationProvider>
+        <ExpressWorldGrammar />
       </PronunciationProvider>
     </div>
   );
@@ -122,13 +134,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return (
       <PronunciationProvider>
         <ExpressLessonRunner lessonNumber={lessonNumber} />
-      </PronunciationProvider>
-    );
-  }
-  if (path[0] === "grammar" && path.length === 1) {
-    return (
-      <PronunciationProvider>
-        <GrammarIndex />
       </PronunciationProvider>
     );
   }
