@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BossArt } from "@/components/express/world/art/BossArt";
-import { BossShadow } from "@/components/express/world/art/BossShadow";
+import { BossShadow } from "@/components/express/world/art/boss-shadow/BossShadow";
 import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
 import { WorldLink } from "@/components/express/world/ui/controls";
 import { Stars } from "@/components/express/world/ui/Stars";

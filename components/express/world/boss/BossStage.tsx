@@ -1,7 +1,7 @@
 import { BossArt, type BossArtState } from "@/components/express/world/art/BossArt";
 import { BossFx, type BossFxKind } from "@/components/express/world/art/boss-fx/BossFx";
 import { BossShield } from "@/components/express/world/art/boss-shield/BossShield";
-import { BossShadow } from "@/components/express/world/art/BossShadow";
+import { BossShadow } from "@/components/express/world/art/boss-shadow/BossShadow";
 import { cn } from "cn";
 
 export type BossReaction = { kind: BossFxKind; beat: number };
