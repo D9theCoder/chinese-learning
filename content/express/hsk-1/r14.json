@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r14",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l14",
+  "title": "Frostlantern Bazaar",
+  "hook": "Winter has reached the Haven! Browse the Bazaar for a warm sweater, then learn to say what you bought, what you did and how you feel.",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "A cold winter",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v001"
+        },
+        {
+          "id": "hsk-1-r14-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v002"
+        },
+        {
+          "id": "hsk-1-r14-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v004"
+        },
+        {
+          "id": "hsk-1-r14-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v003"
+        },
+        {
+          "id": "hsk-1-r14-s05",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l14-g05",
+          "title": "还 for something that continues",
+          "text": "In this lesson 还 (hái) means still. It says a situation has not changed: 天气还很冷 means The weather is still very cold. Put 还 before the adjective or verb."
+        },
+        {
+          "id": "hsk-1-r14-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "现在北京的天气怎么样？",
+              "pinyin": "Xiànzài Běijīng de tiānqì zěnmeyàng?",
+              "english": "What is the weather in Beijing like now?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "还很冷。",
+              "pinyin": "Hái hěn lěng.",
+              "english": "It is still very cold."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "今年冬天特别冷！",
+              "pinyin": "Jīnnián dōngtiān tèbié lěng!",
+              "english": "This winter is especially cold!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i01"
+        },
+        {
+          "id": "hsk-1-r14-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "What to wear",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v008"
+        },
+        {
+          "id": "hsk-1-r14-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v014"
+        },
+        {
+          "id": "hsk-1-r14-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v015"
+        },
+        {
+          "id": "hsk-1-r14-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v006"
+        },
+        {
+          "id": "hsk-1-r14-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你穿什么衣服？",
+              "pinyin": "Nǐ chuān shénme yīfu?",
+              "english": "What clothes are you wearing?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我穿毛衣，也穿羽绒服。",
+              "pinyin": "Wǒ chuān máoyī, yě chuān yǔróngfú.",
+              "english": "I wear a sweater, and a down jacket too."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s14",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Winters in Beijing are cold and dry, so down jackets are everywhere in the cold months.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r14-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i03"
+        },
+        {
+          "id": "hsk-1-r14-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i04"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "So thick, so new",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v013"
+        },
+        {
+          "id": "hsk-1-r14-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v007"
+        },
+        {
+          "id": "hsk-1-r14-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v021"
+        },
+        {
+          "id": "hsk-1-r14-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v012"
+        },
+        {
+          "id": "hsk-1-r14-s21",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l14-g04",
+          "title": "这么 means so",
+          "text": "这么 (zhème) makes an adjective stronger: so, such. 这么冷 means so cold, and 这么漂亮 means so beautiful. Use it when you are pointing at the degree you can see."
+        },
+        {
+          "id": "hsk-1-r14-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这件毛衣真漂亮呀！",
+              "pinyin": "Zhè jiàn máoyī zhēn piàoliang ya!",
+              "english": "This sweater is really beautiful!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "是新的，但是不太厚。",
+              "pinyin": "Shì xīn de, dànshì bú tài hòu.",
+              "english": "It is new, but not very thick."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "冬天这么冷，要穿厚衣服。",
+              "pinyin": "Dōngtiān zhème lěng, yào chuān hòu yīfu.",
+              "english": "Winter is so cold, so you need thick clothes."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i05"
+        },
+        {
+          "id": "hsk-1-r14-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i06"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "To the shopping mall",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v010"
+        },
+        {
+          "id": "hsk-1-r14-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v011"
+        },
+        {
+          "id": "hsk-1-r14-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v009"
+        },
+        {
+          "id": "hsk-1-r14-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v033"
+        },
+        {
+          "id": "hsk-1-r14-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l14-g01",
+          "title": "了 after a verb",
+          "text": "了 (le) right after a verb says the action is done: 我买了一件毛衣 means I bought a sweater. This is different from the 了 at the end of a sentence, which reports a change."
+        },
+        {
+          "id": "hsk-1-r14-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你有空儿吗？",
+              "pinyin": "Nǐ yǒu kòngr ma?",
+              "english": "Do you have a moment?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "有，我去了一趟商场，买了一件毛衣。",
+              "pinyin": "Yǒu, wǒ qù le yí tàng shāngchǎng, mǎi le yí jiàn máoyī.",
+              "english": "Yes. I went to the mall and bought a sweater."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i07"
+        },
+        {
+          "id": "hsk-1-r14-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i08"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "A bad cold",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v005"
+        },
+        {
+          "id": "hsk-1-r14-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v027"
+        },
+        {
+          "id": "hsk-1-r14-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v018"
+        },
+        {
+          "id": "hsk-1-r14-s36",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Asking what is wrong",
+          "text": "你怎么了？ (Nǐ zěnme le?) is a kind way to ask What is the matter? when someone looks unwell. Answer with how you feel, such as 我感冒了.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r14-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l14-g02",
+          "title": "一……就……",
+          "text": "一……就…… links two actions that follow right after each other: as soon as the first one happens, the second one does. 我一生病就去医院 means As soon as I fall ill, I go to the hospital."
+        },
+        {
+          "id": "hsk-1-r14-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你怎么了？",
+              "pinyin": "Nǐ zěnme le?",
+              "english": "What is the matter?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我感冒了。我一生病就去医院。",
+              "pinyin": "Wǒ gǎnmào le. Wǒ yì shēng bìng jiù qù yīyuàn.",
+              "english": "I have a cold. As soon as I fall ill, I go to the hospital."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "要吃药，也要吃一点儿水果。",
+              "pinyin": "Yào chī yào, yě yào chī yìdiǎnr shuǐguǒ.",
+              "english": "You should take medicine and eat a little fruit too."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i09"
+        },
+        {
+          "id": "hsk-1-r14-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i10"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Getting well",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r14-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v020"
+        },
+        {
+          "id": "hsk-1-r14-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v022"
+        },
+        {
+          "id": "hsk-1-r14-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l14-v024"
+        },
+        {
+          "id": "hsk-1-r14-s44",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l14-g03",
+          "title": "就 for early or quick",
+          "text": "就 (jiù) stresses that something happens early or quickly: 今天就好了 means It was better already today. It makes the time sound short or soon."
+        },
+        {
+          "id": "hsk-1-r14-s45",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我吃了药，今天就好了。",
+              "pinyin": "Wǒ chī le yào, jīntiān jiù hǎo le.",
+              "english": "I took the medicine and was better already today."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "真快！",
+              "pinyin": "Zhēn kuài!",
+              "english": "So fast!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你好了，我们去跑步吧。",
+              "pinyin": "Nǐ hǎo le, wǒmen qù pǎo bù ba.",
+              "english": "You are better, so let us go running."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r14-s46",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i11"
+        },
+        {
+          "id": "hsk-1-r14-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i12"
+        },
+        {
+          "id": "hsk-1-r14-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r14-i13"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r14-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v003",
+      "options": [
+        "shopping mall, department store",
+        "but, however",
+        "especially, particularly"
+      ],
+      "answer": "especially, particularly"
+    },
+    {
+      "id": "hsk-1-r14-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "冬天",
+      "mode": "hanzi",
+      "options": [
+        "冬天",
+        "暖和",
+        "衣服"
+      ],
+      "answer": "冬天"
+    },
+    {
+      "id": "hsk-1-r14-i03",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v015",
+      "options": [
+        "down jacket",
+        "Monday",
+        "have time off, be free"
+      ],
+      "answer": "down jacket"
+    },
+    {
+      "id": "hsk-1-r14-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v006",
+      "options": [
+        "呀",
+        "快",
+        "穿"
+      ],
+      "answer": "穿"
+    },
+    {
+      "id": "hsk-1-r14-i05",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v007",
+      "options": [
+        "cold",
+        "really, truly",
+        "thick"
+      ],
+      "answer": "thick"
+    },
+    {
+      "id": "hsk-1-r14-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "冬天＿冷，要穿厚衣服。",
+      "english": "Winter is so cold; wear thick clothes.",
+      "options": [
+        "一趟",
+        "已经",
+        "这么"
+      ],
+      "answer": "这么"
+    },
+    {
+      "id": "hsk-1-r14-i07",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v009",
+      "options": [
+        "piece",
+        "cold",
+        "used for a round trip, etc."
+      ],
+      "answer": "used for a round trip, etc."
+    },
+    {
+      "id": "hsk-1-r14-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "scramble",
+      "english": "I bought a sweater.",
+      "tiles": [
+        "一件",
+        "买了",
+        "毛衣",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "买了",
+        "一件",
+        "毛衣"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i09",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v018",
+      "options": [
+        "especially, particularly",
+        "see a doctor, consult a doctor",
+        "catch a cold"
+      ],
+      "answer": "see a doctor, consult a doctor"
+    },
+    {
+      "id": "hsk-1-r14-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v017",
+      "options": [
+        "医院",
+        "暖和",
+        "生病"
+      ],
+      "answer": "医院"
+    },
+    {
+      "id": "hsk-1-r14-i11",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v022",
+      "options": [
+        "get well, be recovered",
+        "really, truly",
+        "run"
+      ],
+      "answer": "get well, be recovered"
+    },
+    {
+      "id": "hsk-1-r14-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我吃了药，今天＿好了。",
+      "english": "I took the medicine and was better already today.",
+      "options": [
+        "还",
+        "真",
+        "就"
+      ],
+      "answer": "就"
+    },
+    {
+      "id": "hsk-1-r14-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "快",
+      "mode": "hanzi",
+      "options": [
+        "跑",
+        "快",
+        "趟"
+      ],
+      "answer": "快"
+    },
+    {
+      "id": "hsk-1-r14-i14",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v034",
+      "options": [
+        "capable, competent",
+        "medicine, drug",
+        "used for a round trip, etc."
+      ],
+      "answer": "capable, competent"
+    },
+    {
+      "id": "hsk-1-r14-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "冷",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r14-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "穿",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r14-i17",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "厚",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i18",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "件",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i19",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "新",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r14-i20",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "里",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r14-i21",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "趟",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i22",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "就",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i23",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "药",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i24",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "跑",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r14-i25",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "快",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r14-i26",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "冷"
+    },
+    {
+      "id": "hsk-1-r14-i27",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "穿"
+    },
+    {
+      "id": "hsk-1-r14-i28",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "厚"
+    },
+    {
+      "id": "hsk-1-r14-i29",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "新"
+    },
+    {
+      "id": "hsk-1-r14-i30",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "真"
+    },
+    {
+      "id": "hsk-1-r14-i31",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "件"
+    },
+    {
+      "id": "hsk-1-r14-i32",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "快"
+    },
+    {
+      "id": "hsk-1-r14-i33",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "跑"
+    },
+    {
+      "id": "hsk-1-r14-i34",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "药"
+    },
+    {
+      "id": "hsk-1-r14-i35",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "就"
+    },
+    {
+      "id": "hsk-1-r14-i36",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "今年",
+      "answer": "jīnnián"
+    },
+    {
+      "id": "hsk-1-r14-i37",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "天气",
+      "answer": "tiānqì"
+    },
+    {
+      "id": "hsk-1-r14-i38",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "毛衣",
+      "answer": "máoyī"
+    },
+    {
+      "id": "hsk-1-r14-i39",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "衣服",
+      "answer": "yīfu"
+    },
+    {
+      "id": "hsk-1-r14-i40",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "真",
+      "answer": "zhēn"
+    },
+    {
+      "id": "hsk-1-r14-i41",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "商场",
+      "answer": "shāngchǎng"
+    },
+    {
+      "id": "hsk-1-r14-i42",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "感冒",
+      "answer": "gǎnmào"
+    },
+    {
+      "id": "hsk-1-r14-i43",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "医院",
+      "answer": "yīyuàn"
+    },
+    {
+      "id": "hsk-1-r14-i44",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "药",
+      "answer": "yào"
+    },
+    {
+      "id": "hsk-1-r14-i45",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "好",
+      "answer": "hǎo"
+    },
+    {
+      "id": "hsk-1-r14-i46",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "冬天",
+      "mode": "pinyin",
+      "options": [
+        "Běijīng",
+        "dōngtiān",
+        "liángkuai"
+      ],
+      "answer": "dōngtiān"
+    },
+    {
+      "id": "hsk-1-r14-i47",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "毛衣",
+      "mode": "pinyin",
+      "options": [
+        "yīfu",
+        "máoyī",
+        "tèbié"
+      ],
+      "answer": "máoyī"
+    },
+    {
+      "id": "hsk-1-r14-i48",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "但是",
+      "mode": "pinyin",
+      "options": [
+        "dànshì",
+        "kòngr",
+        "kàn bìng"
+      ],
+      "answer": "dànshì"
+    },
+    {
+      "id": "hsk-1-r14-i49",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "商场",
+      "mode": "pinyin",
+      "options": [
+        "jīnnián",
+        "dōngtiān",
+        "shāngchǎng"
+      ],
+      "answer": "shāngchǎng"
+    },
+    {
+      "id": "hsk-1-r14-i50",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "感冒",
+      "mode": "pinyin",
+      "options": [
+        "kòngr",
+        "gǎnmào",
+        "tiānqì"
+      ],
+      "answer": "gǎnmào"
+    },
+    {
+      "id": "hsk-1-r14-i51",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "快",
+      "mode": "pinyin",
+      "options": [
+        "yào",
+        "kuài",
+        "hòu"
+      ],
+      "answer": "kuài"
+    },
+    {
+      "id": "hsk-1-r14-i52",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v001",
+        "dc2-ec1-l14-v002",
+        "dc2-ec1-l14-v004",
+        "dc2-ec1-l14-v003"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i53",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v008",
+        "dc2-ec1-l14-v014",
+        "dc2-ec1-l14-v015",
+        "dc2-ec1-l14-v006"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i54",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v013",
+        "dc2-ec1-l14-v007",
+        "dc2-ec1-l14-v021",
+        "dc2-ec1-l14-v012"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i55",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v010",
+        "dc2-ec1-l14-v011",
+        "dc2-ec1-l14-v009",
+        "dc2-ec1-l14-v033"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i56",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v005",
+        "dc2-ec1-l14-v027",
+        "dc2-ec1-l14-v018",
+        "dc2-ec1-l14-v017"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i57",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l14-v020",
+        "dc2-ec1-l14-v022",
+        "dc2-ec1-l14-v024",
+        "dc2-ec1-l14-v030"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i58",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "今年冬天＿冷。",
+      "english": "This winter is especially cold.",
+      "options": [
+        "特别",
+        "已经",
+        "一趟"
+      ],
+      "answer": "特别"
+    },
+    {
+      "id": "hsk-1-r14-i59",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "我穿毛衣，也穿＿。",
+      "english": "I wear a sweater and a down jacket.",
+      "options": [
+        "羽绒服",
+        "商场",
+        "医院"
+      ],
+      "answer": "羽绒服"
+    },
+    {
+      "id": "hsk-1-r14-i60",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "这＿毛衣真漂亮。",
+      "english": "This sweater is really beautiful.",
+      "options": [
+        "里",
+        "趟",
+        "件"
+      ],
+      "answer": "件"
+    },
+    {
+      "id": "hsk-1-r14-i61",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我去了一＿商场。",
+      "english": "I went to the mall once.",
+      "options": [
+        "药",
+        "件",
+        "趟"
+      ],
+      "answer": "趟"
+    },
+    {
+      "id": "hsk-1-r14-i62",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我一生病＿去医院。",
+      "english": "As soon as I am ill, I go to the hospital.",
+      "options": [
+        "真",
+        "还",
+        "就"
+      ],
+      "answer": "就"
+    },
+    {
+      "id": "hsk-1-r14-i63",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "他生病了，我们去＿。",
+      "english": "He is ill; let us go to the hospital.",
+      "options": [
+        "商场",
+        "天气",
+        "医院"
+      ],
+      "answer": "医院"
+    },
+    {
+      "id": "hsk-1-r14-i64",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "scramble",
+      "english": "The weather is still very cold.",
+      "tiles": [
+        "冷",
+        "还",
+        "很",
+        "天气"
+      ],
+      "answer": [
+        "天气",
+        "还",
+        "很",
+        "冷"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i65",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "As soon as I am ill, I go to the hospital.",
+      "tiles": [
+        "就",
+        "生病",
+        "去医院",
+        "我",
+        "一"
+      ],
+      "answer": [
+        "我",
+        "一",
+        "生病",
+        "就",
+        "去医院"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i66",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "I went to the mall once.",
+      "tiles": [
+        "一趟",
+        "商场",
+        "去了",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "去了",
+        "一趟",
+        "商场"
+      ]
+    },
+    {
+      "id": "hsk-1-r14-i67",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "今年",
+      "mode": "hanzi",
+      "options": [
+        "今年",
+        "毛衣",
+        "水果"
+      ],
+      "answer": "今年"
+    },
+    {
+      "id": "hsk-1-r14-i68",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v002",
+      "options": [
+        "冬天",
+        "水果",
+        "商场"
+      ],
+      "answer": "冬天"
+    },
+    {
+      "id": "hsk-1-r14-i69",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "冷",
+      "mode": "hanzi",
+      "options": [
+        "呀",
+        "冷",
+        "穿"
+      ],
+      "answer": "冷"
+    },
+    {
+      "id": "hsk-1-r14-i70",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "天气",
+      "mode": "hanzi",
+      "options": [
+        "今年",
+        "天气",
+        "北京"
+      ],
+      "answer": "天气"
+    },
+    {
+      "id": "hsk-1-r14-i71",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v029",
+      "options": [
+        "药",
+        "还",
+        "呀"
+      ],
+      "answer": "还"
+    },
+    {
+      "id": "hsk-1-r14-i72",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v008",
+      "options": [
+        "衣服",
+        "空儿",
+        "商场"
+      ],
+      "answer": "衣服"
+    },
+    {
+      "id": "hsk-1-r14-i73",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v014",
+      "options": [
+        "看病",
+        "毛衣",
+        "特别"
+      ],
+      "answer": "毛衣"
+    },
+    {
+      "id": "hsk-1-r14-i74",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v006",
+      "options": [
+        "wear, put on",
+        "still, yet",
+        "used at the end of a sentence to express surprise"
+      ],
+      "answer": "wear, put on"
+    },
+    {
+      "id": "hsk-1-r14-i75",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "件",
+      "mode": "hanzi",
+      "options": [
+        "好",
+        "件",
+        "还"
+      ],
+      "answer": "件"
+    },
+    {
+      "id": "hsk-1-r14-i76",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "厚",
+      "mode": "hanzi",
+      "options": [
+        "厚",
+        "跑",
+        "好"
+      ],
+      "answer": "厚"
+    },
+    {
+      "id": "hsk-1-r14-i77",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v021",
+      "options": [
+        "inside, in",
+        "new",
+        "still, yet"
+      ],
+      "answer": "new"
+    },
+    {
+      "id": "hsk-1-r14-i78",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v012",
+      "options": [
+        "inside, in",
+        "really, truly",
+        "thick"
+      ],
+      "answer": "really, truly"
+    },
+    {
+      "id": "hsk-1-r14-i79",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v023",
+      "options": [
+        "这么",
+        "但是",
+        "北京"
+      ],
+      "answer": "这么"
+    },
+    {
+      "id": "hsk-1-r14-i80",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "呀",
+      "mode": "hanzi",
+      "options": [
+        "趟",
+        "跑",
+        "呀"
+      ],
+      "answer": "呀"
+    },
+    {
+      "id": "hsk-1-r14-i81",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "但是",
+      "mode": "hanzi",
+      "options": [
+        "但是",
+        "衣服",
+        "生病"
+      ],
+      "answer": "但是"
+    },
+    {
+      "id": "hsk-1-r14-i82",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "商场",
+      "mode": "hanzi",
+      "options": [
+        "凉快",
+        "冬天",
+        "商场"
+      ],
+      "answer": "商场"
+    },
+    {
+      "id": "hsk-1-r14-i83",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v011",
+      "options": [
+        "里",
+        "新",
+        "跑"
+      ],
+      "answer": "里"
+    },
+    {
+      "id": "hsk-1-r14-i84",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v033",
+      "options": [
+        "unoccupied time",
+        "warm",
+        "especially, particularly"
+      ],
+      "answer": "unoccupied time"
+    },
+    {
+      "id": "hsk-1-r14-i85",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v032",
+      "options": [
+        "羽绒服",
+        "有空儿",
+        "没错儿"
+      ],
+      "answer": "有空儿"
+    },
+    {
+      "id": "hsk-1-r14-i86",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v005",
+      "options": [
+        "商场",
+        "医院",
+        "感冒"
+      ],
+      "answer": "感冒"
+    },
+    {
+      "id": "hsk-1-r14-i87",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v027",
+      "options": [
+        "fall ill, be ill, be sick",
+        "weather",
+        "(woolen) sweater"
+      ],
+      "answer": "fall ill, be ill, be sick"
+    },
+    {
+      "id": "hsk-1-r14-i88",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v026",
+      "options": [
+        "凉快",
+        "这么",
+        "水果"
+      ],
+      "answer": "水果"
+    },
+    {
+      "id": "hsk-1-r14-i89",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l14-v020",
+      "options": [
+        "还",
+        "药",
+        "冷"
+      ],
+      "answer": "药"
+    },
+    {
+      "id": "hsk-1-r14-i90",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v024",
+      "options": [
+        "used at the end of a sentence to express surprise",
+        "fast, quick, rapid",
+        "get well, be recovered"
+      ],
+      "answer": "fast, quick, rapid"
+    },
+    {
+      "id": "hsk-1-r14-i91",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l14-v030",
+      "options": [
+        "still, yet",
+        "new",
+        "run"
+      ],
+      "answer": "run"
+    },
+    {
+      "id": "hsk-1-r14-i92",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "就",
+      "mode": "hanzi",
+      "options": [
+        "件",
+        "就",
+        "冷"
+      ],
+      "answer": "就"
+    }
+  ]
+}

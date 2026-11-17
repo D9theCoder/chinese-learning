@@ -7,7 +7,7 @@ html.reader-smooth-scroll {
   scroll-behavior: smooth;
 }
 .reader .lesson-section + .lesson-section {
-  margin-top: 24px;
+  margin-top: 8px;
 }
 .reader .reader-section-heading h2 {
   font-size: var(--type-title);
@@ -63,3 +63,161 @@ html.reader-smooth-scroll {
 /* Exercise heading: the number in a 28px printed practice cell. */
 .exercise-number { --cell: 28px; font-family: var(--font-ui); font-size: var(--type-label); font-weight: 650; color: var(--primary); flex: none; }
 .exercise-heading .exercise-prompt { font-size: var(--type-title); line-height: 1.4; }
+
+/* ---- Phonetics tiles: one tile language for the reader ---------------------
+   Display-only items (听后选择, "yi", 儿化 and other printed syllable lists)
+   share the fa tile's surface, border and corners, minus the raised 3px edge
+   and press motion, which are reserved for tiles that act. Initials and Finals
+   are the pressable ChoiceTile. Wraps happen only at spaces, and a grid row
+   stretches its tiles to one height. */
+.phonetics-content .source-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 8px;
+}
+.phonetics-content .source-list > li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: var(--type-body);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+/* A printed pair ("(1) A. …" / "B. …") is one item: tighter inside, looser between. */
+.phonetics-content .source-group[data-source-field="items"] > .source-group > .source-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 6px 8px;
+}
+.phonetics-content .source-group[data-source-field="items"] { gap: 12px; }
+/* Initials and Finals: 3 columns on phones, 4 from 760px. */
+.phonetics-content .source-field[data-source-field="initials"] .source-list,
+.phonetics-content .source-field[data-source-field="finals"] .source-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.phonetics-content .source-field[data-source-field="initials"] .source-list > li,
+.phonetics-content .source-field[data-source-field="finals"] .source-list > li {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+@media (min-width: 760px) {
+  .phonetics-content .source-field[data-source-field="initials"] .source-list,
+  .phonetics-content .source-field[data-source-field="finals"] .source-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.phonetic-tile {
+  --tile-pt: 8px;
+  --tile-pb: 6px;
+  --tile-px: 4px;
+  width: 100%;
+  min-height: 88px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.phonetic-tile .choice-tile-label {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  flex: none;
+}
+.phonetic-tile-letter {
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+@media (min-width: 760px) {
+  .phonetic-tile { --tile-px: 8px; }
+  .phonetic-tile-letter { font-size: var(--type-chinese); }
+}
+.phonetic-tile-ipa {
+  font-size: var(--type-label);
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.2;
+  overflow-wrap: normal;
+}
+.phonetic-tile-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+/* Pairs print four to a printed row: four tiles across from the reader's width. */
+.phonetics-content .source-group[data-source-field="pairs"] > .source-group > .source-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+/* ---- Exercise items as practice cards ---------------------------------------
+   One card per printed item: the number in a practice cell, then one speech
+   line per speaker with its sound beside the first line of the text. Blanks
+   print as a ruled writing gap. Presentation only; the data is unchanged. */
+.exercise-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.exercise-cards[data-layout="single"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.exercise-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.exercise-card-number { margin-top: 10px; }
+.exercise-card-lines { display: grid; flex: 1 1 auto; min-width: 0; }
+.exercise-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.exercise-line + .exercise-line { border-top: 1px dashed var(--border); }
+.exercise-line-speaker {
+  flex: none;
+  min-width: 1.5rem;
+  margin-top: 10px;
+  color: var(--primary);
+  font-size: var(--type-label);
+  font-weight: 650;
+}
+.exercise-line-text { flex: 1 1 auto; min-width: 0; padding: 8px 0; }
+.exercise-line-zh { font-size: var(--type-chinese-compact); line-height: 1.5; }
+.exercise-line > [data-slot="button"] { flex: none; margin-left: auto; }
+.writing-gap {
+  display: inline-block;
+  width: 4.5em;
+  height: 1em;
+  margin: 0 0.15em;
+  border-bottom: 2px solid var(--muted-foreground);
+  vertical-align: baseline;
+}
+/* A printed word with no recording: the display tile, sized to match the chips. */
+.contrast-word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}

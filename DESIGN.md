@@ -326,7 +326,7 @@ Panels use (24px) internal padding and (26px) bottom spacing. Source sections us
 
 Vocabulary uses a three-column grid on phones: Hanzi, printed pinyin, and an arrow; the meaning occupies the first two columns below. At (1040px), chapter vocabulary uses four columns for Hanzi, pinyin, meaning, and action, with a (64px) minimum row height. Dialogue places the speaker in a narrow column beside the Hanzi/pinyin reading group on desktop and stacks it above the group on phones. Source sections do not contain a redundant Card wrapper. The desktop chapter header keeps the title, supplied pinyin, and English title beside metadata and provenance. Source tables scroll within their own region; metadata and long content wrap rather than widening the page.
 
-Phonetic scalar arrays use semantic lists without discarding source values or nested drill groups. Desktop contrast groups form a three-column grid; tone rows and other primitive lists use compact aligned columns. Exercise number and prompt share a compact introduction, with supplied instructions and track references nearby. Narrow layouts retain a single reading flow. Other source section types keep their existing generic content presentation; canonical section order and source provenance remain unchanged.
+Reader rhythm (2026-11-17): section gap 24px, section heading to content 16px, field and group headings 20px above and 8px below (12/6 in phonetics), exercise blocks 24px apart, exercise heading to instruction 8px, dialogue rows 8px 14px, chapter vocabulary rows 56px. Interactive tiles keep 44px targets through padding. Printed exercise items (prompt lists, dialogue completions) are practice cards, not tables: the number in a practice cell, one speech line per speaker with its sound beside the first line, blanks as a ruled gap, no placeholder text for absent fields, and no column that repeats another. A real `<table>` stays only for genuinely tabular rows, with a screen-reader-only caption, empty cells for absent values and zebra rows from tokens. Phonetic scalar arrays use semantic lists without discarding source values or nested drill groups. Display-only syllable items (listen-and-choose, tone-marking and erhua lists) take the fa tile surface (white, 1px `control-border`, 12px corners) without the 3px raised edge or press motion, wrap only at spaces, and stretch to one height per row; only tiles that play a recording carry the edge. Desktop contrast groups form a three-column grid; tone rows and other primitive lists use compact aligned columns. Exercise number and prompt share a compact introduction, with supplied instructions and track references nearby. Narrow layouts retain a single reading flow. Other source section types keep their existing generic content presentation; canonical section order and source provenance remain unchanged.
 
 ### Lesson reader: the book, two layouts (Decision 6)
 
@@ -606,7 +606,11 @@ tokens, flat surfaces, language labels, and keyboard focus styles apply.
 ### Recorded phonetic examples
 
 The initials/finals lists in Lessons 1–3 keep their exact source pinyin and IPA,
-with an adjacent 44px recording control and a visible **Example:** syllable.
+as pressable tiles (the shared `ChoiceTile` edge, owner decision 2026-11-17):
+the printed letter large and centred, the IPA small beneath, and the example
+syllable in tone colour with a small speaker glyph. The whole tile plays the
+recording and its accessible name reads "b, example bō, play". Tiles sit in a
+grid of 4 columns from 760px and 3 on phones.
 These are complete recorded syllables, including carrier initials where needed,
 and are labeled as app-added examples rather than isolated phonemes or textbook
 audio. The 56 source entries map to 55 unmodified, locally served MP3s from the
