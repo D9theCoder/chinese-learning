@@ -146,7 +146,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       chapters.map(async (chapter) => {
         const stored = await repo.getLesson(chapter.lessonNumber, language);
         if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
-        const lesson = withoutHiddenContent(stored);
+        const lesson = withoutHiddenContent(stored, language);
         const plan = buildLearningPlan(lesson);
         const coreSectionIds = plan.core.map((item) => item.section.id);
         const optionalSectionIds = plan.optional.map((item) => item.section.id);
@@ -183,7 +183,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
     const repo = await source.repository(book.id);
     const stored = await repo.getLesson(lessonNumber, language);
     if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
-    const lesson = withoutHiddenContent(stored);
+    const lesson = withoutHiddenContent(stored, language);
     const plan = buildLearningPlan(lesson);
     const translations = getLessonTranslations(lesson.id, language);
     const sourceLinks: Record<string, string> = {};

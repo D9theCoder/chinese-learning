@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
+import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 import {
   readingClasses,
   savePreference,
@@ -310,7 +311,7 @@ function LessonReaderContent({
     if (section.title?.en) return { text: section.title.en, lang: "en" };
     if (translated) return { text: translated, lang: "en" };
     if (section.title?.zh) return { text: section.title.zh, lang: "zh-Hans" };
-    return { text: section.type.replaceAll("_", " "), lang: "en" };
+    return { text: sectionTypeLabel(section.type), lang: "en" };
   };
 
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;

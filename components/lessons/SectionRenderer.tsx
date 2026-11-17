@@ -380,7 +380,7 @@ function CharacterWritingSection({ section, translations, learning, returnTo }: 
   );
 }
 
-function ClassroomActivitySection({ section, translations, learning }: Props) {
+function PracticeActivitySection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}
@@ -423,7 +423,7 @@ const renderers = {
   grammar: GrammarSection,
   exercise: ExerciseSection,
   character_writing: CharacterWritingSection,
-  classroom_activity: ClassroomActivitySection,
+  classroom_activity: PracticeActivitySection,
   summary: SummarySection,
   other: OtherSection,
 } satisfies Record<Section["type"], (props: Props) => ReactNode>;

@@ -13,7 +13,7 @@ export async function resolveFlags(repository: Awaited<ReturnType<typeof createR
   const [lessons, words, grammar, sentences, characters] = await Promise.all([
     Promise.all(numbers.map(async (number) => {
       const lesson = await repository.getLesson(number, locale);
-      return lesson ? withoutHiddenContent(lesson) : lesson;
+      return lesson ? withoutHiddenContent(lesson, locale) : lesson;
     })),
     repository.index("vocabulary", locale), repository.index("grammar", locale), repository.index("sentences", locale),
     ids.some((id) => id.startsWith("character:")) ? repository.listCharacters(locale) : Promise.resolve([]),

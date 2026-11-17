@@ -420,6 +420,13 @@ unchanged, and printed exercise numbers are not renumbered.
   `dc2-ec1-l02-pe02`, `dc2-ec1-l03-pe02`) are hidden from the Lessons reader
   (Paged and Full page), its minimap and counts, and the Express by-lesson
   runner. The rest of each phonetics exercise section stays.
+- **Pair and group work:** no activity that needs two or more people is shown
+  (partner spelling, "ask each other", small-group Q&A, and the partner
+  "Dialogue practice" exercise `dc2-ec1-l04-ex07`). Solo-usable drills from
+  the textbook's in-class activity sections stay as ordinary **Practice**
+  sections; the "class activity" name no longer appears in the UI. The
+  vocabulary category "Classroom expression" is unchanged. Per-item decisions
+  live in `lib/lessons/hidden-sections.ts`.
 
 ## Accessibility & Inclusion
 

@@ -16,7 +16,7 @@ const readLesson = cache(async (lessonNumber: string) => {
   const repository = await getRepository();
   const source = await repository.getLesson(number, language);
   if (!source) notFound();
-  return { repository, lesson: withoutHiddenContent(source), language };
+  return { repository, lesson: withoutHiddenContent(source, language), language };
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ lessonNumber: string }> }) {
