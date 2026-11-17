@@ -26,10 +26,20 @@ describe("Ge-chan sprite", () => {
     expect(geChanInner("paper", "rim")).not.toMatch(/\sid="/);
   });
 
+  it("hides the cheer parts and sparkles unless the pose CSS shows them", () => {
+    const markup = geChanInner("paper", "rim");
+    for (const part of ["eyes-cheer", "mouth-cheer", "brows-cheer"]) expect(markup).toContain(`data-part="${part}" display="none"`);
+    expect(markup.match(/data-part="sparkle"[^>]*opacity="0"/g)).toHaveLength(4);
+  });
+
   it("matches the static exports in public/sprites/ge-chan (run npm run sprites:export)", () => {
-    for (const [file, ground] of [["ge-chan-neutral.svg", "paper"], ["ge-chan-neutral-night.svg", "night"]] as const) {
-      const exported = readFileSync(resolve(process.cwd(), "public/sprites/ge-chan", file), "utf8");
-      expect(exported, file).toBe(geChanSvgDocument(ground));
+    const poseCss = readFileSync(resolve(process.cwd(), "components/express/world/art/ge-chan/ge-chan-pose.css"), "utf8");
+    for (const mood of ["neutral", "cheer"] as const) {
+      for (const ground of ["paper", "night"] as const) {
+        const file = `ge-chan-${mood}${ground === "night" ? "-night" : ""}.svg`;
+        const exported = readFileSync(resolve(process.cwd(), "public/sprites/ge-chan", file), "utf8");
+        expect(exported, file).toBe(geChanSvgDocument(ground, mood, poseCss));
+      }
     }
   });
 });

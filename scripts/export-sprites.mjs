@@ -8,10 +8,12 @@ import { geChanSvgDocument } from "../components/express/world/art/ge-chan/parts
 const root = resolve(import.meta.dirname, "..");
 const dir = resolve(root, "public/sprites/ge-chan");
 const check = process.argv.includes("--check");
-const files = {
-  "ge-chan-neutral.svg": geChanSvgDocument("paper"),
-  "ge-chan-neutral-night.svg": geChanSvgDocument("night"),
-};
+const poseCss = readFileSync(resolve(root, "components/express/world/art/ge-chan/ge-chan-pose.css"), "utf8");
+const files = {};
+for (const mood of ["neutral", "cheer"]) {
+  files[`ge-chan-${mood}.svg`] = geChanSvgDocument("paper", mood, poseCss);
+  files[`ge-chan-${mood}-night.svg`] = geChanSvgDocument("night", mood, poseCss);
+}
 mkdirSync(dir, { recursive: true });
 let stale = 0;
 for (const [name, content] of Object.entries(files)) {

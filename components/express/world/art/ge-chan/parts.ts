@@ -115,7 +115,8 @@ export const GE_CHAN_ARMS = `
 </g>
 `;
 
-/** Head, face (blush, eyes, eyelids, mouth), front hair, brows. */
+/** Head, face (blush, eyes, eyelids, mouth), front hair, brows, then the
+ * cheer face parts (hidden unless the pose CSS shows them). */
 export const GE_CHAN_FRONT = `
 <g data-part="head">
   <path d="M64 86C62 112 82 142 120 150C158 142 178 112 176 86C176 56 152 40 120 40C88 40 64 56 64 86Z" fill="#f6dcc8" stroke="#1f2a44" stroke-width="2.6" stroke-linejoin="round"/>
@@ -164,6 +165,18 @@ export const GE_CHAN_FRONT = `
   <path d="M82 82Q92 78 103 81"/>
   <path d="M158 82Q148 78 137 81"/>
 </g>
+<g data-part="eyes-cheer" display="none" fill="none" stroke="#1f2a44" stroke-linecap="round">
+  <path d="M80.5 109Q94 92 107.5 109M159.5 109Q146 92 132.5 109" stroke-width="3.8"/>
+  <path d="M80.5 109L76.5 111M159.5 109L163.5 111" stroke-width="2.6"/>
+</g>
+<g data-part="mouth-cheer" display="none">
+  <path d="M110.5 126.5H129.5Q129 140 120 140Q111 140 110.5 126.5Z" fill="#1f2a44" stroke="#1f2a44" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M114.5 137.2Q120 133 125.5 137.2Q123 139 120 139Q117 139 114.5 137.2Z" fill="#c8423b"/>
+</g>
+<g data-part="brows-cheer" display="none" fill="none" stroke="#1f2a44" stroke-width="2.6" stroke-linecap="round">
+  <path d="M82 80Q92 73.5 104 78"/>
+  <path d="M158 80Q148 73.5 136 78"/>
+</g>
 `;
 
 /**
@@ -176,6 +189,18 @@ export const GE_CHAN_FRONT = `
 export const GE_CHAN_HEAD_DROP = 9;
 const headDrop = (markup: string) => `<g transform="translate(0 ${GE_CHAN_HEAD_DROP})">${markup}</g>`;
 
+/** Cheer sparkles, in root coordinates: outside the rim and the float. Hidden at rest. */
+export const GE_CHAN_SPARKLES = `
+<g data-part="sparkles" fill="#e3b54f" stroke="#1f2a44" stroke-width="1.2" stroke-linejoin="round">
+  <path data-part="sparkle" style="--i:0" opacity="0" d="M28 63Q28 72 37 72Q28 72 28 81Q28 72 19 72Q28 72 28 63Z"/>
+  <path data-part="sparkle" style="--i:1" opacity="0" d="M212 43Q212 50 219 50Q212 50 212 57Q212 50 205 50Q212 50 212 43Z"/>
+  <path data-part="sparkle" style="--i:2" opacity="0" d="M34 152.5Q34 158 39.5 158Q34 158 34 163.5Q34 158 28.5 158Q34 158 34 152.5Z"/>
+  <path data-part="sparkle" style="--i:3" opacity="0" d="M210 191Q210 196 215 196Q210 196 210 201Q210 196 205 196Q210 196 210 191Z"/>
+</g>
+`;
+
+export type GeChanMood = "neutral" | "cheer";
+
 export type GeChanGround = "paper" | "night";
 
 /** The rim filter's markup for a given element id. */
@@ -187,10 +212,12 @@ export function geChanRimFilter(id: string): string {
 export function geChanInner(ground: GeChanGround, rimId: string): string {
   const filter = ground === "night" ? ` filter="url(#${rimId})"` : "";
   const defs = ground === "night" ? `<defs>${geChanRimFilter(rimId)}</defs>` : "";
-  return `${defs}${GE_CHAN_SHADOW}<g data-part="float"><g data-part="figure"${filter}>${headDrop(GE_CHAN_BEHIND)}${GE_CHAN_BODY}${GE_CHAN_ARMS}${headDrop(GE_CHAN_FRONT)}</g></g>`;
+  return `${defs}${GE_CHAN_SHADOW}<g data-part="float"><g data-part="figure"${filter}>${headDrop(GE_CHAN_BEHIND)}${GE_CHAN_BODY}${GE_CHAN_ARMS}${headDrop(GE_CHAN_FRONT)}</g></g>${GE_CHAN_SPARKLES}`;
 }
 
-/** A standalone SVG document of the sprite (used by the static export). */
-export function geChanSvgDocument(ground: GeChanGround = "paper"): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${GE_CHAN_VIEWBOX}" data-sprite="ge-chan" data-mood="neutral" data-ground="${ground}">${geChanInner(ground, "ge-chan-rim")}</svg>\n`;
+/** A standalone SVG document of the sprite (used by the static export). The
+ * pose stylesheet (`ge-chan-pose.css`) is embedded so moods render without
+ * the app's CSS. */
+export function geChanSvgDocument(ground: GeChanGround, mood: GeChanMood, poseCss: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${GE_CHAN_VIEWBOX}" data-sprite="ge-chan" data-mood="${mood}" data-ground="${ground}"><style>${poseCss}</style>${geChanInner(ground, "ge-chan-rim")}</svg>\n`;
 }

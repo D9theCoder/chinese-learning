@@ -6,4 +6,5 @@ One line per advisor-written item: date, item, commit. Rules in
 | Date | Item | Commit |
 | --- | --- | --- |
 | 2026-11-17 | Ge-chan sprite, neutral full body (head, body 2a, arms 2b; head lowered 9 units at the owner's request) | a1f16aa |
-| 2026-11-17 | Ge-chan idle animation (float, shadow, blink, ears, brush, charm); 60 fps at 4x CPU throttle in headless Chromium on both grounds | this commit |
+| 2026-11-17 | Ge-chan idle animation (float, shadow, blink, ears, brush, charm); 60 fps at 4x CPU throttle in headless Chromium on both grounds | f6f66f5 |
+| 2026-11-17 | Ge-chan cheer mood (face parts, raised brush arm, ears up, hop, sparkles); pose CSS split out and embedded in the static exports. Known defect: shoulder cap of the raised sleeve visible when zoomed (advisor timed out three times on the fix) | this commit |

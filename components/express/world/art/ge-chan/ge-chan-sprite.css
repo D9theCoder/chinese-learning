@@ -1,14 +1,5 @@
-/* Ge-chan sprite: idle animation. With no animation running she is at rest:
-   eyes open, nothing displaced. Origins are in each part's drawn coordinates. */
-[data-sprite="ge-chan"] :is([data-part="shadow"], [data-part="ear-left"], [data-part="ear-right"], [data-part="prop"], [data-part="seal-charm"]) {
-  transform-box: view-box;
-}
-[data-sprite="ge-chan"] [data-part="shadow"] { transform-origin: 120px 343px; }
-[data-sprite="ge-chan"] [data-part="ear-left"] { transform-origin: 87px 42px; }
-[data-sprite="ge-chan"] [data-part="ear-right"] { transform-origin: 153px 42px; }
-[data-sprite="ge-chan"] [data-part="prop"] { transform-origin: 161px 239px; }
-[data-sprite="ge-chan"] [data-part="seal-charm"] { transform-origin: 98px 224px; }
-
+/* Ge-chan sprite: motion (idle loop and mood entries). With no animation
+   running she is at rest. Pivots and poses live in ge-chan-pose.css. */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="float"] { animation: ge-chan-float 3.6s ease-in-out infinite alternate; }
   :root:not([data-celebrations="off"]) [data-sprite="ge-chan"] [data-part="shadow"] { animation: ge-chan-shadow 3.6s ease-in-out infinite alternate; }
@@ -33,3 +24,25 @@
 }
 @keyframes ge-chan-eyes { 0% { opacity: 1; } 95% { opacity: 0; } 98% { opacity: 1; } }
 @keyframes ge-chan-lids { 0% { opacity: 0; } 95% { opacity: 1; } 98% { opacity: 0; } }
+
+/* Cheer: entry hop, raised ears that keep swaying, sparkles. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"][data-mood="cheer"] [data-part="figure"] { animation: ge-chan-hop 0.7s ease-out; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"][data-mood="cheer"] [data-part="ear-left"] { animation-name: ge-chan-ear-left-cheer; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"][data-mood="cheer"] [data-part="ear-right"] { animation-name: ge-chan-ear-right-cheer; }
+  :root:not([data-celebrations="off"]) [data-sprite="ge-chan"][data-mood="cheer"] [data-part="sparkle"] { animation: ge-chan-sparkle 1.6s ease-in-out calc(var(--i, 0) * 0.3s) infinite; }
+}
+@keyframes ge-chan-hop {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-7px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-2.5px); }
+  100% { transform: translateY(0); }
+}
+@keyframes ge-chan-ear-left-cheer { from { transform: rotate(10deg); } to { transform: rotate(7deg); } }
+@keyframes ge-chan-ear-right-cheer { from { transform: rotate(-10deg); } to { transform: rotate(-7deg); } }
+@keyframes ge-chan-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1); }
+  60% { opacity: 0.85; transform: scale(0.8); }
+}
