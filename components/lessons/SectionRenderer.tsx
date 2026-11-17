@@ -27,7 +27,7 @@ import { practiseHref } from "./practise-link";
 import { ExerciseHeading } from "./ExerciseHeading";
 
 const speakerClass =
-  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-control) bg-accent font-[650] leading-[1.7]";
+  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-inner) bg-accent font-[650] leading-[1.7]";
 
 const exerciseBlockClass = "source-group mb-10 last:mb-0";
 

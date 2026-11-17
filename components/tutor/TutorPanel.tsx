@@ -89,7 +89,7 @@ function Connect() {
         {t("Add an API key for OpenAI, Anthropic or a compatible endpoint, or sign in with ChatGPT. Keys are encrypted on the app server and never shown again.")}
       </p>
       <Button asChild className="self-start">
-        <Link href="/settings#tutor" onClick={() => setOpen(false)}>
+        <Link href="/settings?section=tutor" onClick={() => setOpen(false)}>
           {t("Set up the tutor")}
         </Link>
       </Button>

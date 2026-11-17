@@ -58,7 +58,7 @@ describe("tutor panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
     const panel = await screen.findByRole("complementary", { name: "Chinese tutor" });
     expect(await within(panel).findByText("Connect a model to start")).toBeTruthy();
-    expect(within(panel).getByRole("link", { name: "Set up the tutor" }).getAttribute("href")).toBe("/settings#tutor");
+    expect(within(panel).getByRole("link", { name: "Set up the tutor" }).getAttribute("href")).toBe("/settings?section=tutor");
   });
 
   it("streams a reply with its reasoning and sends only the sealed credential", async () => {

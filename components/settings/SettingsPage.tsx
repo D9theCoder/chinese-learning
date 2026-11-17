@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { celebrationLevels, readPreference, savePreference, useAppPreferences, writingGoals, type Celebrations, type PreferenceId } from "@/lib/storage/preferences";
 import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/auto-queue.client";
@@ -16,6 +18,7 @@ import { SlidingGroup } from "@/components/ui/sliding-group";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Icon } from "@/components/layout/Icon";
+import { ArrowLeftIcon, BookIcon, ChevronRightIcon, DownloadIcon, MessagesIcon, ReviewIcon, SpeakerIcon, ViewIcon, type IconProps } from "@/components/icons";
 import { InstallApp } from "@/components/offline/InstallApp";
 import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
@@ -31,13 +34,21 @@ import { clearSourceCache } from "@/lib/storage/source-cache";
 
 const cellClass = "border border-border px-2 py-1.5 text-left";
 const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
-const sections = [
-  { id: "reading", label: "Reading" },
-  { id: "study", label: "Study" },
-  { id: "sound", label: "Sound" },
-  { id: "appearance", label: "Appearance" },
-  { id: "data", label: "Data" },
-] as const;
+type SectionMeta = { id: string; label: string; icon: ComponentType<IconProps> };
+const baseSections: readonly SectionMeta[] = [
+  { id: "reading", label: "Reading", icon: BookIcon },
+  { id: "study", label: "Study", icon: ReviewIcon },
+  { id: "sound", label: "Sound", icon: SpeakerIcon },
+  { id: "appearance", label: "Appearance", icon: ViewIcon },
+  { id: "data", label: "Data", icon: DownloadIcon },
+];
+// The tutor section only exists in builds that enable it.
+const sections: readonly SectionMeta[] = tutorEnabled
+  ? [...baseSections.slice(0, 4), { id: "tutor", label: "AI tutor", icon: MessagesIcon }, baseSections[4]]
+  : baseSections;
+// Old in-page anchors map to the section that holds their target.
+const anchorSection: Record<string, string> = { backups: "data" };
+const phoneQuery = "(max-width: 759px)";
 const celebrationLabels: Record<Celebrations, string> = { full: "Full", subtle: "Subtle", off: "Off" };
 
 /** Two to four exclusive options: a small segmented control. */
@@ -119,6 +130,31 @@ function QuizDefaults({ onSaved, onFailed }: { onSaved: () => void; onFailed: ()
 
 export function SettingsPage() {
   const { t, language } = useLanguage();
+  const router = useRouter();
+  const requested = useSearchParams().get("section");
+  const active = sections.find((section) => section.id === requested)?.id ?? null;
+  const previous = useRef<string | null | undefined>(undefined);
+  // Phones show one section at a time: focus follows the navigation (the
+  // heading on open, the list row on return). The first render never moves focus.
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = active;
+    if (before === undefined || before === active || !window.matchMedia(phoneQuery).matches) return;
+    if (active) {
+      const heading = document.getElementById(`${active}-title`);
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus();
+    } else if (before) {
+      document.querySelector<HTMLElement>(`[data-settings-link="${before}"]`)?.focus();
+    }
+  }, [active]);
+  // Links such as /settings#backups from before sections had their own URL.
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    const target = anchorSection[anchor] ?? anchor;
+    if (!requested && sections.some((section) => section.id === target))
+      router.replace(`/settings?section=${target}${anchor === target ? "" : `#${anchor}`}`);
+  }, [requested, router]);
   const preferences = useAppPreferences();
   const [message, setMessageText] = useState<{ key: string; params?: Params; failed: boolean; serial: number } | null>(null);
   const serial = useRef(0);
@@ -260,17 +296,25 @@ export function SettingsPage() {
   return (
     <div className="settings-page">
       <h1 className="settings-title">{t("Settings & your data")}</h1>
-      <div className="settings-layout">
+      <div className="settings-layout" data-section={active ?? "list"}>
         <nav className="settings-sections" aria-label={t("Settings sections")}>
           <ul>
             {sections.map((section) => (
               <li key={section.id}>
-                <a href={`#${section.id}`}>{t(section.label)}</a>
+                <Link href={`/settings?section=${section.id}`} data-settings-link={section.id} prefetch={false}>
+                  <section.icon size={22} aria-hidden="true" />
+                  <span>{t(section.label)}</span>
+                  <ChevronRightIcon size={20} aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="settings-groups min-w-0">
+          <Link href="/settings" className="settings-back" prefetch={false}>
+            <ArrowLeftIcon size={20} aria-hidden="true" />
+            <span>{t("All settings")}</span>
+          </Link>
           <SettingGroup id="reading" title={t("Reading")}>
             <SettingRow label={t("Lesson layout")} hint={t("Slides you page through, or the whole lesson on one page.")} labelId="setting-layout">
               <Segmented

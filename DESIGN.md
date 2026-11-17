@@ -270,7 +270,7 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 - **Reading Ink** (`foreground`): body text and Chinese content (`#1f2a44`, dark `#e8e5df`).
 - **Soft Paper Grey** (`muted`): notices, status tags, and secondary or ghost hover (`#eaeae5`, dark `#26241f`).
 - **Quiet Ink** (`muted-foreground`): supporting text, source metadata, and inactive navigation (`#5c5850`, dark `#aca89e`).
-- **Quiet Divider** (`border`): field-adjacent row boundaries, separators, and section actions (`#cfcfc8`, dark `#35322c`). Vocabulary rows retain their slightly lighter `vocabulary-border` and `vocabulary-hover` treatment.
+- **Quiet Divider** (`border`): field-adjacent row boundaries, separators, and section actions (`#cfcfc8`, dark `#35322c`). Vocabulary rows retain their slightly lighter `vocabulary-border`. Word rows (Lessons, Search, Express) take no hover tint: the clipped tint stopped at the action buttons, so only `:focus-visible` marks the row. `vocabulary-hover` now serves only the docked selected word and navigable menu rows.
 
 ### Text roles
 
@@ -371,8 +371,8 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 - **Copybook artefacts (`--radius-cell: 0px`):** `HanziCells`, `Seal`, practice cells, writing canvas grid, and ruled lines stay strictly square.
 - **Surfaces (`--radius: 16px`, round two):** cards, panels, source sections, night covers, dialogs, sheets, `Bubble` popovers, the quiz stage, and the tutor panel take 16px corners.
-- **Nested inside a control (`--radius-inner: 8px`):** the switch track, the segmented thumb and key hints, so they sit concentric with their 12px parent.
-- **Pressable controls and compact tags (`--radius-control: 12px`):** `Button`, `ChoiceTile`, inputs, selects, checkboxes, character chips, segmented options, status tags, and notices take 12px corners, never pill shapes (except existing decorative illustrations).
+- **Nested inside a control or a compact tag (`--radius-inner: 8px`):** the switch track, the segmented thumb and key hints, so they sit concentric with their 12px parent, and tags (`Badge`, the dialogue speaker name). A tag is only about 20 to 24px tall, so a 12px corner would meet in the middle and read as a pill; 8px keeps it a rounded rectangle.
+- **Pressable controls (`--radius-control: 12px`):** `Button`, `ChoiceTile`, inputs, selects, checkboxes, character chips, segmented options, and notices take 12px corners, never pill shapes (except existing decorative illustrations).
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
@@ -545,7 +545,7 @@ Review's housekeeping is one secondary "Deck · N" button in the Review hero (ou
 
 ### Settings rows
 
-`components/ui/setting-row.tsx`: a `SettingGroup` is a paper sheet with a small uppercase heading; each `SettingRow` puts its label and a one-line hint at the left and the control at the right (below the text on phones), at least 52px tall, with `border` hairlines between rows (a list, so dividers are allowed). Controls by kind: on/off is a `Switch`; two to four exclusive options are a small segmented control; more is a select. No checkbox pairs and no select for two options. Settings groups are Reading, Study, Sound, Appearance and Data; a chip row of section links sits under the heading, and from 1040px the groups sit in two columns so Reading and Study share the first screen. A saved preference is a passing toast (`role="status"`), a failure a toast that stays until dismissed; the backup preview opens in a dialog. Display preferences that apply app-wide are mirrored onto `<html>` (`data-celebrations`, `data-tone-colors`).
+`components/ui/setting-row.tsx`: a `SettingGroup` is a paper sheet with a small uppercase heading; each `SettingRow` puts its label and a one-line hint at the left and the control at the right (below the text on phones), at least 52px tall, with `border` hairlines between rows (a list, so dividers are allowed). Controls by kind: on/off is a `Switch`; two to four exclusive options are a small segmented control; more is a select. No checkbox pairs and no select for two options. Settings groups are Reading, Study, Sound, Appearance and Data; on phones (under 760px) Settings opens as a plain list of section names (owned icon at the left, chevron at the right, 56px rows on `surface` with 12px corners, not pills); tapping one shows only that section with an "All settings" back link above it, the choice is kept in the URL as `?section=` so back, forward and reload work, and focus moves to the section heading on open and back to its list row on return. From 760px there is no list: every section shows in order under its heading, and from 1040px the groups sit in two columns so Reading and Study share the first screen. A saved preference is a passing toast (`role="status"`), a failure a toast that stays until dismissed; the backup preview opens in a dialog. Display preferences that apply app-wide are mirrored onto `<html>` (`data-celebrations`, `data-tone-colors`).
 
 ### Navigation
 

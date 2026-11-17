@@ -26,7 +26,7 @@ export function LessonRow({ className, ...props }: ComponentProps<typeof Link>) 
       data-lesson-row=""
       data-icon-host=""
       className={cn(
-        "group flex min-w-0 flex-1 items-center gap-4 border-b-0 py-[18px] pr-2 pb-[22px] pl-[22px] no-underline transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) active:scale-[0.98]",
+        "group flex min-w-0 flex-1 items-center gap-4 border-b-0 py-5 pr-2 pl-[22px] no-underline transition-[background-color,border-color,color,opacity,transform] duration-(--motion-feedback) ease-(--motion-ease-out) active:scale-[0.98]",
         className,
       )}
       {...props}

@@ -60,7 +60,7 @@ function SearchFilters({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="ghost" size="icon" aria-label={t("Search filters")} className="search-filters-trigger" data-active={language !== "auto" || match !== "contains" ? "" : undefined}>
+        <Button type="button" data-slot="button" variant="outline" size="icon" aria-label={t("Search filters")} className="search-filters-trigger" data-active={language !== "auto" || match !== "contains" ? "" : undefined}>
           <Icon name="filters" size={20} />
         </Button>
       </PopoverTrigger>

@@ -62,7 +62,7 @@ export function Bubble({
           type="button"
           variant="outline"
           size={triggerLabel ? "sm" : "icon"}
-          data-slot="bubble-trigger"
+          data-slot="button"
           aria-label={accessibleLabel}
           className={cn("bubble-trigger", className)}
         >

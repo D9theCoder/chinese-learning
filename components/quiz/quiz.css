@@ -829,4 +829,4 @@
   background: transparent;
   color: var(--on-night);
 }
-.quiz-loadout .quiz-help[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); }
+.quiz-loadout .quiz-help[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); color: var(--on-night); }

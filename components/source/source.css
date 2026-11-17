@@ -50,9 +50,6 @@
   border-bottom: 1px solid var(--vocabulary-border);
   background: transparent;
 }
-.vocab-row:hover {
-  background: var(--vocabulary-hover);
-}
 .vocab-row[data-slot="button"] {
   height: auto;
   justify-content: normal;
@@ -63,6 +60,7 @@
   white-space: normal;
 }
 .vocab-row[data-slot="button"]:hover {
+  background: transparent;
   color: inherit;
 }
 .vocab-row .vocab-context {
@@ -126,8 +124,9 @@
     margin-bottom: 16px;
   }
 .reader .vocab-row {
-    grid-template-columns: minmax(100px, 0.8fr) minmax(120px, 1fr) minmax(0, 1.6fr) 22px;
-    gap: 12px;
+    grid-template-columns: max-content max-content minmax(0, 1fr) 22px;
+    align-items: baseline;
+    gap: 12px 16px;
     padding: 10px 0;
     min-height: 64px;
   }
@@ -156,4 +155,8 @@
   color: var(--primary);
 }
 .vocab-pos { color: var(--muted-foreground); font-size: var(--type-label); }
-.vocabulary-sheet .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+/* The word's heading, character tiles and actions: one rhythm in the sheet and the desktop dock. */
+.sheet-practice { display: grid; gap: 12px; }
+.sheet-practice h3 { margin: 0; }
+.sheet-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: center; gap: 12px; margin-top: 20px; }
+.sheet-actions > [data-slot="button"] { margin: 0; }
