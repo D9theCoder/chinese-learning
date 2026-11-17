@@ -347,7 +347,7 @@ A persisted layout preference in `lib/storage/preferences.ts` lets the learner c
 
 Express Learn (`/express`) is the single interactive learning surface: anything checked, stamped, or scored lives here. It inherits the copybook palette, role radii, typography, and flat surfaces while adapting interactive step-by-step patterns (one screenful per step on a phone, tap/choose controls, and bottom-of-screen instant feedback) rather than long scrolling forms.
 
-- **Four paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs and offering a "Say it" step where applicable), **Word list** (chapter-ordered vocabulary browser with detail sheets), **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check), and **Specialized HSK topics** (numerically ordered stamped route playing entries one at a time with device pronunciation and ending with a stamped recap; Upcoming levels remain non-actionable).
+- **Three paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs and offering a "Say it" step where applicable), **Word list** (chapter-ordered vocabulary browser with detail sheets), and **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check).
 - **One step engine.** All activity paths share the same step components (`ChoiceTile`, `ResultBand`, `Seal`, `Progress`, `Bubble`, and `HanziCells`). Interactive exercises present one prompt per screen with tappable word banks or choices (retaining a keyboard path) and check one answer at a time without revealing unattempted answers.
 - **Links and attribution.** Every step carries a **See in lesson** link (`sourceLink`) that opens the canonical book on the right slide/fragment. Printed pinyin stays whole beside its Hanzi without per-character guesses. App-authored study tips, tone-change notes, and fun facts live in `Bubble` popovers with a visible **Study tip** attribution distinct from source text, and device speech keeps its availability/attribution notice.
 
@@ -719,11 +719,6 @@ well as the stroke-data license.
   without duplicating the canonical record or suggesting missing examples exist.
   Collection study actions share the navigation text's horizontal inset: 24px,
   reducing to 18px at the existing 420px phone breakpoint.
-- **HSK topics:** numerically ordered level rows lead to topic rows and source
-  learning entries. HSK 1 has reviewed selections; configured later levels say
-  Upcoming and have no actionable empty course. Show actual collection counts.
-  The title **40 essential sentences** requires 40 validated distinct selections;
-  partial collections use their actual count and explicit draft status.
 - **Pronunciation:** compose `Button` with a labeled sound icon. A screen
   note says **Device pronunciation** with a short availability status; the
   explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
@@ -855,8 +850,8 @@ Requested by the owner so the whole product shares the quiz's bold character.
 
 Requested by the owner.
 
-- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list,
-  Grammar and Topics tiles carry a two-character calligraphic mark in the top-right
+- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list
+  and Grammar tiles carry a two-character calligraphic mark in the top-right
   corner instead of a typed Hanzi with pinyin. Brush forms are baked from Zhi Mang
   Xing and seal forms from the Kaiyuan small-seal set (both OFL; texts and pinned
   sources in `components/ui/hub-glyphs.LICENSE.md`) by `scripts/generate-hub-glyphs.mjs`

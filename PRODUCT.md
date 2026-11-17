@@ -43,7 +43,7 @@ Make the supplied textbook corpus usable for canonical reading and lookup alongs
 
 **Textbook lessons (`/lessons`) is the book:** the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, **Grammar**, and **Specialized HSK topics**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, and **Grammar**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -195,18 +195,6 @@ baseline validation is recorded in
   practice. Categories are reviewed app metadata attached to canonical grammar
   IDs; explanations, examples, and tables resolve from source records. A category
   must not imply the textbook explicitly used that classification.
-- **Specialized HSK topics:** level-grouped, curated textbook selections
-  stepped sequentially with device pronunciation and a recap. HSK 1
-  initially offers the requested Personal information, Social, Objects, Numbers,
-  Time, Places, and Food topics, plus corpus-supported extensions described in
-  the plan. A curated **40 essential sentences** collection targets 40 distinct,
-  useful source sentences. Publish that exact title only after selection,
-  provenance, context, and distinctness checks pass. Never manufacture sentences
-  or pad a collection to meet the target.
-- **Curated topics only:** confirmed by the owner on 2026-10-14. Everyone sees
-  the same reviewed collections. Adaptive recommendations, personalized sentence
-  generation, favorite-topic management, and a new learner profile are outside
-  the first release.
 - HSK labels identify app study collections. Each collection records its book
   coverage and alignment status. Official HSK alignment remains unverified until
   a named syllabus and item mapping are reviewed; current HSK 1 must not absorb
@@ -397,7 +385,7 @@ unavailable or failed. Recording notices render only for playback errors.
   answer fields or scoring; exercises link out with **Practise this**; listening
   sections offer labelled device pronunciation). Express Learn (`/express`)
   absorbs the Learning view as its **by lesson** path and hosts all stepped,
-  checked, stamped, or scored learning alongside Word list, Grammar, and Topics,
+  checked, stamped, or scored learning alongside Word list and Grammar,
   linked back with **See in lesson** and preserving `lessonProgress`.
 - Review enrolls automatically from the learner's own records (quiz misses,
   flags, handwriting mistakes, studied lessons), with a visible explanation, an
@@ -427,6 +415,13 @@ unchanged, and printed exercise numbers are not renumbered.
   sections; the "class activity" name no longer appears in the UI. The
   vocabulary category "Classroom expression" is unchanged. Per-item decisions
   live in `lib/lessons/hidden-sections.ts`.
+- **Specialized HSK topics:** the Topics path, its curated collections (including
+  the 40 essential sentences), the topic data and every dependency are gone:
+  Express routes and API, Review topic-sentence queueing, backups' topic routes,
+  and the Home and tutor mentions. `/express/topics/*` redirects permanently to
+  `/express`. Sentence review cards already created from topics stay as ordinary
+  sentence cards. The earlier "Specialized HSK topics" and "Curated topics only"
+  statements are withdrawn.
 
 ## Accessibility & Inclusion
 
