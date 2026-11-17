@@ -12,7 +12,7 @@ import type { IconName } from "@/lib/ui/icon-name";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { db } from "@/lib/storage/db.client";
 import { routes } from "@/lib/navigation/routes";
-import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
+import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
 
 const hubs = {
@@ -72,6 +72,7 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
         saved.find(
           (entry) =>
             isStudyPath(entry.href) &&
+            !isRemovedStudyPath(entry.href) &&
             matchesDestination(new URL(entry.href, "https://study.invalid").pathname, group),
         ) ?? null
       );

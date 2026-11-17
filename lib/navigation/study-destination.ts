@@ -1,5 +1,9 @@
 import { isAppPathCandidate } from "@/lib/navigation/app-path";
 import { resumablePathPattern } from "@/lib/navigation/routes";
+/** Screens that no longer exist (removed Specialized HSK topics); saved places there are ignored. */
+export function isRemovedStudyPath(value: string): boolean {
+  return /^\/express\/topics(?:[/?#]|$)/u.test(value);
+}
 /** Only known study routes can be restored from learner-owned records. */
 export function isStudyPath(value: string): boolean {
   if (!isAppPathCandidate(value)) return false;

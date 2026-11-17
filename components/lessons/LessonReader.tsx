@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
-import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
+import { isHiddenSectionId, sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 import {
   readingClasses,
   savePreference,
@@ -294,7 +294,7 @@ function LessonReaderContent({
 
   const completedIds = progress?.completedSectionIds ?? [];
   const absentProgress = completedIds.filter(
-    (id) => !lesson.sections.some((section) => section.id === id),
+    (id) => !isHiddenSectionId(id) && !lesson.sections.some((section) => section.id === id),
   ).length;
   const sectionIsStudied = (id: string) => completedIds.includes(id);
   const studiedCount = lesson.sections.filter((section) =>

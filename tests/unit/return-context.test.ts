@@ -49,3 +49,12 @@ describe("return destinations for character practice", () => {
     expect(new URL(unsafe, "https://app.test").searchParams.has("return")).toBe(false);
   });
 });
+
+describe("saved places in removed screens", () => {
+  it("ignores Specialized HSK topic routes when resuming", async () => {
+    const { isRemovedStudyPath } = await import("@/lib/navigation/study-destination");
+    expect(isRemovedStudyPath("/express/topics")).toBe(true);
+    expect(isRemovedStudyPath("/express/topics/hsk-1-curated/essentials?x=1")).toBe(true);
+    expect(isRemovedStudyPath("/express/words/dc2-ec1/4")).toBe(false);
+  });
+});

@@ -416,12 +416,15 @@ unchanged, and printed exercise numbers are not renumbered.
   vocabulary category "Classroom expression" is unchanged. Per-item decisions
   live in `lib/lessons/hidden-sections.ts`.
 - **Specialized HSK topics:** the Topics path, its curated collections (including
-  the 40 essential sentences), the topic data and every dependency are gone:
-  Express routes and API, Review topic-sentence queueing, backups' topic routes,
-  and the Home and tutor mentions. `/express/topics/*` redirects permanently to
-  `/express`. Sentence review cards already created from topics stay as ordinary
-  sentence cards. The earlier "Specialized HSK topics" and "Curated topics only"
-  statements are withdrawn.
+  the 40 essential sentences), the topic data and every code dependency are gone:
+  Express routes and API, the Express hub tile, Review topic-sentence queueing
+  and the Home description. `/express/topics/*` redirects permanently to
+  `/express`. Old backups that hold topic practice sessions or topic study
+  destinations still import; saved places inside topics are ignored by Home, and
+  sentence review cards already created from topics stay as ordinary sentence
+  cards. Flagged had no topic category, so it is unchanged, and the tutor prompt
+  only mentions HSK preparation in general, so it is unchanged. The earlier
+  "Specialized HSK topics" and "Curated topics only" statements are withdrawn.
 
 ## Accessibility & Inclusion
 

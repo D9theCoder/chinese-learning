@@ -67,6 +67,11 @@ export function practiceTitle(language: Language): { en: string; zh: string } {
   return PRACTICE_TITLES[language];
 }
 
+/** Whether a canonical section ID belongs to a section this module removes whole. */
+export function isHiddenSectionId(id: string): boolean {
+  return Object.hasOwn(HIDDEN_ACTIVITIES, id) && HIDDEN_ACTIVITIES[id].all === true;
+}
+
 /** Plain-text name for a section type, used only when a section has no title. */
 export function sectionTypeLabel(type: Section["type"]): string {
   return type === "classroom_activity" ? "practice" : type.replaceAll("_", " ");

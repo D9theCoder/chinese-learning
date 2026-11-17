@@ -24,7 +24,7 @@ section supersedes the copybook entry below where they differ.
   turning across the spine) are redrawn. All eight quiz mode illustrations
   share one 120:72 window and each plays a 3.2 second hover story (reduced
   motion and Celebrations off leave them at rest).
-- **Topic sentences in Review.** Sentences marked studied in HSK topics queue
+- **Topic sentences in Review (removed 2026-11-17).** Sentences marked studied in HSK topics queued
   as `sentence:<id>:recognition` cards (sentence in front, printed pinyin and
   English behind) through the smart queue; meaning choices draw only from other
   sentences.
@@ -72,7 +72,7 @@ are kept as the record of what was verified at the time.
   Listening sections offer tap-to-play device pronunciation.
 - **Express Learn is the interactive page.** A by-lesson path
   (`/express/lessons/<n>`, optional `?item=<recordId>`) joins word lists,
-  grammar and HSK topics on one step engine. Exercises check one prompt at a
+  grammar (and, until 2026-11-17, HSK topics) on one step engine. Exercises check one prompt at a
   time and never reveal unattempted answers. App-authored study tips, tone
   notes and fun facts live in `lib/express/curation/study-aids/`.
 - **Review.** Smart queue with a twenty-card target and round cap, a meaning

@@ -16,7 +16,7 @@ import { Icon } from "@/components/layout/Icon";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { exploreWindow } from "@/lib/learning/explore";
 import { summarizeReviewCards } from "@/lib/review/summary";
-import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
+import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
 import { BackupStatus } from "@/components/settings/BackupStatus";
 import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -29,7 +29,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     try {
       return (
         (await db.studyDestinations.orderBy("updatedAt").reverse().toArray()).find((entry) =>
-          isStudyPath(entry.href),
+          isStudyPath(entry.href) && !isRemovedStudyPath(entry.href),
         ) ?? null
       );
     } catch {

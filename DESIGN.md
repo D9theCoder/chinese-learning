@@ -556,8 +556,8 @@ At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
 reading column so their touch-sized tabs wrap instead of widening the document.
 
-Each document title identifies its task. Lesson, Express chapter, grammar-detail,
-and topic titles use the corresponding source or reviewed collection heading;
+Each document title identifies its task. Lesson, Express chapter and grammar-detail
+titles use the corresponding source or reviewed heading;
 titles never include learner records or search terms. Scrollable source-table
 regions include their section and entry context so repeated tables remain
 distinguishable in landmark navigation.
@@ -711,7 +711,7 @@ well as the stroke-data license.
   Assign Hanzi, pinyin (including its missing-content label), and supporting
   metadata to three explicit grid rows. Center the detail arrow across all
   three rows beside the sound and flag controls; stack metadata with a 4px gap
-  so wrapped meanings and writing cues retain their spacing in words and topics.
+  so wrapped meanings and writing cues retain their spacing in words and grammar.
 - **Grammar:** three labeled navigation rows lead to Word grammar, Phrase
   grammar, and Sentence grammar. Detail pages group a source heading, Chinese
   explanation, supplied English or attributed learning aid, source tables, and

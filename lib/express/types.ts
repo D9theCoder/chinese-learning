@@ -80,7 +80,7 @@ export type LearningEntry = {
   locator: Locator; record: SourceObject; group: string; source: SourceObject;
   verification: SourceObject; sourceHref: string | null;
   english: { text: string | null; provenance: "source" | "learning_aid" | "unavailable" };
-  aids: Record<string, string>; context?: LearningEntry[];
+  aids: Record<string, string>;
 };
 export type BrowsePage = { entries: LearningEntry[]; next_cursor: string | null; available: number };
 export type ExpressEnvelope<T> = {

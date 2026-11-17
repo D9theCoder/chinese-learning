@@ -5,6 +5,7 @@ import { buildLearningPlan } from "@/lib/lessons/curation";
 import {
   HIDDEN_ACTIVITIES,
   HIDDEN_EXERCISES,
+  isHiddenSectionId,
   withoutHiddenContent,
 } from "@/lib/lessons/hidden-sections";
 import { buildLessonSlides } from "@/components/lessons/lesson-slides";
@@ -118,5 +119,11 @@ describe("hidden lesson content", () => {
   it("shrinks the lesson summary section count", async () => {
     const summaries = await repository.listLessons();
     expect(summaries[0].sectionCount).toBeLessThan(lessons[0].sections.length);
+  });
+
+  it("recognises section IDs removed whole, so stale progress is not counted", () => {
+    expect(isHiddenSectionId("dc2-ec1-l01-s11")).toBe(true);
+    expect(isHiddenSectionId("dc2-ec1-l04-s12")).toBe(false);
+    expect(isHiddenSectionId("dc2-ec1-l01-s01")).toBe(false);
   });
 });
