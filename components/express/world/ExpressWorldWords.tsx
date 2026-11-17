@@ -321,7 +321,8 @@ export function ExpressWorldWords() {
               <Select
                 onValueChange={(value) => {
                   close();
-                  window.setTimeout(() => document.getElementById(`world-region-${value}`)?.scrollIntoView({ block: "start" }), 0);
+                  // Scroll after the popover and the select have released their focus and scroll lock.
+                  window.setTimeout(() => document.getElementById(`world-region-${value}`)?.scrollIntoView({ block: "start" }), 450);
                 }}
               >
                 <SelectTrigger id="word-go-to">
@@ -385,7 +386,7 @@ export function ExpressWorldWords() {
             const enTitle = text(region.lessonTitle.en);
             const regionTitle = region.title ?? t("Region {order}", { order: region.order });
             return (
-              <section key={region.id} id={`world-region-${region.order}`} aria-labelledby={`world-region-heading-${region.order}`} className="grid gap-3">
+              <section key={region.id} id={`world-region-${region.order}`} aria-labelledby={`world-region-heading-${region.order}`} className="grid scroll-mt-20 gap-3">
                 <header className="grid gap-1">
                   <h2 id={`world-region-heading-${region.order}`} className="m-0 flex items-center gap-2 text-(length:--type-title)">
                     {regionTitle}
