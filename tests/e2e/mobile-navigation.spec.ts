@@ -77,3 +77,18 @@ test("hubs reflow on narrow phones and enlarged text, with direct desktop activi
     }
   }
 });
+
+test("the bottom-nav indicator hides on Settings, which has no tab, and returns on Home", async ({ page }) => {
+  const indicator = page.locator(".bottom-nav > .slide-indicator");
+  await page.goto("/settings");
+  await expect(page.locator(".bottom-nav a[aria-current]")).toHaveCount(0);
+  await expect(indicator).toBeHidden();
+  await page.goto("/");
+  await expect(indicator).toBeVisible();
+  const [nav, home, box] = await Promise.all([
+    page.locator(".bottom-nav").boundingBox(),
+    page.locator(".bottom-nav a", { hasText: "Home" }).boundingBox(),
+    indicator.boundingBox(),
+  ]);
+  expect(box && home && nav && box.x >= nav.x && box.x >= home.x && box.x + box.width <= home.x + home.width).toBe(true);
+});
