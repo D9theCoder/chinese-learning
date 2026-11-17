@@ -1770,5 +1770,13 @@
       ],
       "answer": "play, have fun"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Moonbridge Landlord",
+      "taunt": "Every house on this lane has been rented and rented again. Mine is the finest, and I am not sure you can afford the words."
+    },
+    "afterWin": "You said 已经搬家了 and told the whole story of the big flat without losing the thread. The key is yours now, and the lane is quiet at last.",
+    "afterLoss": "Renting takes a few looks before the right door opens. A muddled answer costs nothing here. The lane keeps its lights on, and the landlord keeps the key for you."
+  }
 }
