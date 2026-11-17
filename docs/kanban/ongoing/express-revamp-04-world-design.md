@@ -161,6 +161,43 @@ first; the rest after D3 is decided, unless the owner says draw all.
   operable; locked planets announce their state.
 - No pills, no disclosures in the player, one pressable style.
 
+## 6a. Owner answers (2026-11-17) — these override §1–§5 where they differ
+
+1. **Theme scope: Express only.** The rest of the app stays copybook and gets
+   the A10 card revision now (file 01 A10). Express world cards are designed
+   here, in the world's own style.
+2. **Visual direction: space fiction**, in the spirit of a space-travel RPG
+   where every planet has its own distinct theme (landscape, palette,
+   atmosphere, motifs). Use the genre feel only: never copy any existing
+   game's characters, names, art, UI or music.
+3. **Map layout: free creative choice, but it must be novel.** Avoid the
+   default vertical "lesson path with circles" pattern. Run the design
+   through Impeccable and `/frontend-design` and show the owner a comp first.
+4. **Names: placeholders for now.** The owner will name planets and regions
+   later; keep names in data, never hard-coded in components.
+5. **Ge-chan is the main mascot and guide**: a floating companion who
+   introduces planets and regions, gives hints, reacts to answers and
+   narrates levels (genre reference: an RPG companion guide). Ge-chan's
+   look stays original and is drawn by the advisor (V7).
+6. **Bosses are evil monsters**, one per region, that are defeated only when
+   the learner scores at or above the pass mark (75). Below 75 the monster
+   survives and the learner retries. Each monster is advisor-drawn SVG (V7),
+   themed to its planet.
+7. **Answer reveal:** in assessments and bosses, never reveal per question.
+   Show the score and the full answer key only after every item is done.
+8. **Sound effects: create our own.** Original sounds synthesised in code
+   (for example Web Audio) for correct, wrong, level clear, boss hit and boss
+   defeated. No third-party audio files. Respect reduced motion where sound
+   accompanies motion, and add a Settings toggle.
+9. **Light and dark: the Express world looks the same in both themes.** Only
+   shared general components that the world reuses (Button, sheets, dialogs)
+   follow the app theme. Contrast must pass in the world's own palette.
+10. **Card revision timing:** follows from 1. A10 is done now for the rest of
+    the app; the world's cards are designed in this stage.
+
+Also decided: PR #41's game choices stand (rounded score, so 74.5 passes;
+handwriting hints cost no points), and the AI tutor's voice input is removed.
+
 ## 6. Questions for the design discussion (owner)
 
 1. Theme scope: Express only, or the whole app? (Default: Express only with

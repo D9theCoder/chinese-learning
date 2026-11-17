@@ -140,6 +140,15 @@ owner's pain points about it (owner item 8: mixed flat and 3D buttons, a
 design that is "too boring" for the theme, too many dropdowns, not compact)
 are requirements for the new level player (file 04 §2.3).
 
+## Design answers (2026-11-17)
+
+The owner answered file 04 §6. They are recorded in file 04 §6a: an
+Express-only space-fiction theme with a distinct theme per planet, a novel map,
+Ge-chan as the floating companion guide, evil-monster bosses beaten at 75 or
+more, answers revealed only at the end, original synthesised sound effects,
+one look in both themes, placeholder names, A10 done now for the rest of the
+app, PR #41's scoring choices confirmed, and the tutor's voice input removed.
+
 ## Status (2026-11-17)
 
 Work is merged into the integration branch `revamp/gamified-express-learn`;

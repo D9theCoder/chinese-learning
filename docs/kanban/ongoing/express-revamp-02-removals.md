@@ -112,7 +112,8 @@ replace it with a listening equivalent where the surface needs an item.
 | Stored quiz/attempt records with `speak` | `lib/backup/stores.ts` schemas, `quizResults`, `quizSessions` | Tolerate or drop old `speak` records; backups must still import. |
 | Settings, Home, PRODUCT/DESIGN text, i18n | grep `Say it`, `speak`, `Record`, `microphone`, `recognition` | Remove copy and settings that only served speaking. |
 
-**Keep:** the AI tutor's dictation (`lib/tutor/dictation.client.ts`,
+**Update 2026-11-17: the owner decided to remove the tutor's voice input too.**
+Originally kept: the AI tutor's dictation (`lib/tutor/dictation.client.ts`,
 `whisper.worker.ts`, `TutorComposer.tsx`) is voice *input for chat*, not a
 speaking exercise. Leave it unless the owner says otherwise; mention it in the
 PR so the owner can decide.
