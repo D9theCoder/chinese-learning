@@ -3,6 +3,7 @@ import Dexie from "dexie";
 import { LearningDatabase, type ExerciseAttempt } from "@/lib/storage/db.client";
 import { exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
 import { resolvePreferences } from "@/lib/storage/preferences";
+import { isQuizMode } from "@/lib/quiz/types";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 
 const databases: LearningDatabase[] = [];
@@ -278,6 +279,17 @@ describe("local learning storage", () => {
     await expect(importData(JSON.stringify(backup), database())).resolves.toBeGreaterThanOrEqual(0);
     backup.records.quizResults = [{ ...result, missedWordIds: ["not-canonical"] }];
     await expect(importData(JSON.stringify(backup), database())).rejects.toThrow();
+  });
+  it("still imports quiz history recorded in the removed Say it mode", async () => {
+    const restored = database();
+    const backup = JSON.parse((await exportData(database())).text);
+    const old = { id: "run-speak", mode: "speak", chapters: [2], length: 10, lives: 3, score: 400, correct: 4, answered: 6,
+      bestStreak: 3, outcome: "out", missedWordIds: [], finishedAt: new Date().toISOString() };
+    backup.records.quizResults = [old];
+    await expect(importData(JSON.stringify(backup), restored)).resolves.toBeGreaterThanOrEqual(1);
+    expect(await restored.quizResults.toArray()).toEqual([old]);
+    expect(isQuizMode(old.mode)).toBe(false);
+    expect(isQuizMode("tone")).toBe(true);
   });
   it("accepts backups predating study marks", async () => {
     const restored = database();
