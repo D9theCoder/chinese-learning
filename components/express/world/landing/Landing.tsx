@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Icon } from "@/components/layout/Icon";
 import { ChevronRightIcon } from "@/components/icons";
@@ -54,14 +54,12 @@ export function Landing({ planetId }: { planetId: string }) {
   }, [data, planet, stored]);
 
   // The arrival scene: once, on the first visit, before any progress on the planet.
-  const [arrivalDone, setArrivalDone] = useState(true);
+  // The page renders only after the planet data has loaded in the browser, so reading the seen flag here is safe.
+  const [arrivalLeft, setArrivalLeft] = useState(false);
   const arrival = data && planet
     ? (planet.regions.map((region) => data.regionSummaries[region.id]?.arrival).find((lines) => lines && lines.length > 0) ?? null)
     : null;
   const fresh = Boolean(stored && stored.rows.length === 0 && !stored.session);
-  useEffect(() => {
-    if (planet && arrival && fresh) setArrivalDone(arrivalSeen(planet.id));
-  }, [planet, arrival, fresh]);
 
   if (resource.error) {
     return (
@@ -86,8 +84,8 @@ export function Landing({ planetId }: { planetId: string }) {
     );
   }
 
-  if (arrival && fresh && !arrivalDone) {
-    return <ArrivalScene planetId={planet.id} lines={arrival} onDone={() => setArrivalDone(true)} />;
+  if (arrival && fresh && !arrivalLeft && !arrivalSeen(planet.id)) {
+    return <ArrivalScene planetId={planet.id} title={planet.title} lines={arrival} onDone={() => setArrivalLeft(true)} />;
   }
 
   const allLit = landing.total > 0 && landing.litCount === landing.total;

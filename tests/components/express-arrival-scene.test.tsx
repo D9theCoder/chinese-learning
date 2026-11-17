@@ -17,7 +17,7 @@ afterEach(() => {
 describe("ArrivalScene", () => {
   it("steps through the lines, names the speaker and remembers it was seen", () => {
     const done = vi.fn();
-    render(<ArrivalScene planetId="hsk-1" lines={lines} onDone={done} />);
+    render(<ArrivalScene planetId="hsk-1" title="Lantern Haven" lines={lines} onDone={done} />);
     expect(screen.getByRole("region", { name: "Arrival" })).toBeTruthy();
     expect(screen.getByText("So this is Lantern Haven!")).toBeTruthy();
     expect(document.querySelector('[data-sprite="ge-chan"]')).toBeTruthy();
@@ -36,7 +36,7 @@ describe("ArrivalScene", () => {
 
   it("Skip leaves at once and also counts as seen", () => {
     const done = vi.fn();
-    render(<ArrivalScene planetId="hsk-1" lines={lines} onDone={done} />);
+    render(<ArrivalScene planetId="hsk-1" title="Lantern Haven" lines={lines} onDone={done} />);
     fireEvent.click(screen.getByRole("button", { name: "Skip the scene" }));
     expect(done).toHaveBeenCalledOnce();
     expect(arrivalSeen("hsk-1")).toBe(true);

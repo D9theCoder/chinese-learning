@@ -156,6 +156,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
     deviceScaleFactor: 1,
     viewport: { width: 1280, height: 900 },
   });
+  await markArrivalSeen(reducedPage);
   for (const [name, route, readySelector] of screens) {
     await reducedPage.goto(`${baseURL}${route}`);
     await expect(reducedPage.locator(readySelector).first()).toBeVisible();

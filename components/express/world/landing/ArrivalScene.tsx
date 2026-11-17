@@ -32,7 +32,7 @@ function markSeen(planetId: string) {
  * a time on the night ground; Next moves on, Skip leaves. Speakers other than
  * Ge-chan have no drawn sprite, so they appear as a named line.
  */
-export function ArrivalScene({ planetId, lines, onDone }: { planetId: string; lines: readonly ArrivalLine[]; onDone: () => void }) {
+export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: string; title: string; lines: readonly ArrivalLine[]; onDone: () => void }) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const next = useRef<HTMLButtonElement>(null);
@@ -53,6 +53,7 @@ export function ArrivalScene({ planetId, lines, onDone }: { planetId: string; li
 
   return (
     <section aria-label={t("Arrival")} className="relative flex flex-1 flex-col overflow-hidden bg-night-deep text-on-night">
+      <h1 className="sr-only">{title}</h1>
       <Starfield className="absolute inset-0 size-full" />
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-6">
         {isGeChan ? (
