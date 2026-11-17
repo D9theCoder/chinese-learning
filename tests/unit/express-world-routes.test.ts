@@ -8,7 +8,7 @@ vi.mock("@/lib/express/world/content.server", async (importOriginal) => {
 import { loadCatalog } from "@/lib/express/catalog.server";
 import { createExpressService, ExpressRequestError } from "@/lib/express/projection.server";
 import { createRepository } from "@/lib/corpus/repository";
-import { expressUrl, isExpressPagePath, parseExpressResource, parseWorldPath, worldHref, type WorldPath } from "@/lib/express/routes";
+import { expressUrl, isExpressPagePath, isWorldPlayerPath, parseExpressResource, parseWorldPath, worldHref, type WorldPath } from "@/lib/express/routes";
 
 describe("world page paths", () => {
   const cases: [string[], WorldPath | null][] = [
@@ -38,6 +38,14 @@ describe("world page paths", () => {
     expect(isExpressPagePath(["hsk-1", "r01"])).toBe(false);
     expect(isExpressPagePath(["lessons", "4"])).toBe(true);
     expect(isExpressPagePath([])).toBe(true);
+  });
+  it("recognises player routes without claiming planet or region screens", () => {
+    expect(isWorldPlayerPath(["hsk-1"])).toBe(false);
+    expect(isWorldPlayerPath(["hsk-1", "r01"])).toBe(false);
+    expect(isWorldPlayerPath(["hsk-1", "r01", "l1"])).toBe(true);
+    expect(isWorldPlayerPath(["hsk-1", "r01", "a1"])).toBe(true);
+    expect(isWorldPlayerPath(["hsk-1", "r01", "boss"])).toBe(true);
+    expect(isWorldPlayerPath(["lessons", "1"])).toBe(false);
   });
 });
 

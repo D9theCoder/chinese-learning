@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { ExpressPage } from "@/components/express/ExpressPage";
 import { db } from "@/lib/storage/db.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
-import type { ExpressOverview, GrammarIndexResponse, LearningEntry } from "@/lib/express/types";
+import type { ExpressOverview, LearningEntry, WorldGrammarResponse } from "@/lib/express/types";
 
 const navState = vi.hoisted(() => ({
   pathname: "/express",
@@ -51,70 +51,6 @@ const overview: ExpressOverview = {
   coverage: { words: 2, grammar: 3, unclassified: 0 },
 };
 
-const grammarIndex: GrammarIndexResponse = {
-  bookId: "dc2-ec1",
-  unclassified: 0,
-  groups: [
-    {
-      id: "word",
-      title: "Word grammar",
-      points: [
-        {
-          pointId: "dc2-ec1-l01-g01",
-          bookId: "dc2-ec1",
-          lessonId: "dc2-ec1-l01",
-          lessonNumber: 1,
-          sectionId: "dc2-ec1-l01-s03",
-          category: "word",
-          pattern: "您好！",
-          gloss: "Polite hello",
-          glossProvenance: "source",
-          rationale: "Word-level polite greeting.",
-          sourceHref: "/lessons/1?view=source#dc2-ec1-l01-s03",
-        },
-      ],
-    },
-    {
-      id: "phrase",
-      title: "Phrase grammar",
-      points: [
-        {
-          pointId: "dc2-ec1-l06-g01",
-          bookId: "dc2-ec1",
-          lessonId: "dc2-ec1-l06",
-          lessonNumber: 6,
-          sectionId: "dc2-ec1-l06-s03",
-          category: "phrase",
-          pattern: "多少钱",
-          gloss: "How much money",
-          glossProvenance: "source",
-          rationale: "Question phrase.",
-          sourceHref: "/lessons/6?view=source#dc2-ec1-l06-s03",
-        },
-      ],
-    },
-    {
-      id: "sentence",
-      title: "Sentence grammar",
-      points: [
-        {
-          pointId: "dc2-ec1-l04-g01",
-          bookId: "dc2-ec1",
-          lessonId: "dc2-ec1-l04",
-          lessonNumber: 4,
-          sectionId: "dc2-ec1-l04-s03",
-          category: "sentence",
-          pattern: "S+V+O",
-          gloss: "Subject + Verb + Object",
-          glossProvenance: "source",
-          rationale: "Basic word order.",
-          sourceHref: "/lessons/4?view=source#dc2-ec1-l04-s03",
-        },
-      ],
-    },
-  ],
-};
-
 const grammarDetailEntry: LearningEntry = {
   locator: {
     bookId: "dc2-ec1",
@@ -144,13 +80,139 @@ const grammarDetailEntry: LearningEntry = {
   aids: {},
 };
 
+const worldGrammarData: WorldGrammarResponse = {
+  bookId: "dc2-ec1",
+  planetId: "hsk-1",
+  unclassified: 0,
+  groups: [
+    {
+      id: "word",
+      title: "Word grammar",
+      points: [
+        {
+          pointId: "dc2-ec1-l01-g01",
+          bookId: "dc2-ec1",
+          lessonId: "dc2-ec1-l01",
+          lessonNumber: 1,
+          sectionId: "dc2-ec1-l01-s03",
+          category: "word",
+          pattern: "您好！",
+          gloss: "Polite hello",
+          glossProvenance: "source",
+          rationale: "Word-level polite greeting.",
+          sourceHref: "/lessons/1?view=source#dc2-ec1-l01-s03",
+          planetId: "hsk-1",
+          regionId: "hsk-1-r01",
+          regionOrder: 1,
+          regionTitle: "The Hello Gate",
+          entry: {
+            locator: {
+              bookId: "dc2-ec1",
+              lessonId: "dc2-ec1-l01",
+              lessonNumber: 1,
+              sectionId: "dc2-ec1-l01-s03",
+              sectionOrder: 3,
+              itemId: "dc2-ec1-l01-g01",
+              kind: "grammar",
+              order: 1,
+            },
+            record: {
+              id: "dc2-ec1-l01-g01",
+              topic_zh: "您好！",
+              topic_en: "Polite hello",
+              examples: [{ id: "g1-ex", hanzi: "您好！", pinyin: "Nín hǎo!", translation: "Hello (polite)!" }],
+            },
+            group: "Grammar",
+            source: { source_id: "dc2-ec1" },
+            verification: { status: "reviewed" },
+            sourceHref: "/lessons/1?view=source#dc2-ec1-l01-s03",
+            english: { text: "Polite hello", provenance: "source" },
+            aids: {},
+          },
+        },
+      ],
+    },
+    {
+      id: "phrase",
+      title: "Phrase grammar",
+      points: [
+        {
+          pointId: "dc2-ec1-l06-g01",
+          bookId: "dc2-ec1",
+          lessonId: "dc2-ec1-l06",
+          lessonNumber: 6,
+          sectionId: "dc2-ec1-l06-s03",
+          category: "phrase",
+          pattern: "多少钱",
+          gloss: "How much money",
+          glossProvenance: "source",
+          rationale: "Question phrase.",
+          sourceHref: "/lessons/6?view=source#dc2-ec1-l06-s03",
+          planetId: "hsk-1",
+          regionId: "hsk-1-r06",
+          regionOrder: 6,
+          regionTitle: "Market Square",
+          entry: {
+            locator: {
+              bookId: "dc2-ec1",
+              lessonId: "dc2-ec1-l06",
+              lessonNumber: 6,
+              sectionId: "dc2-ec1-l06-s03",
+              sectionOrder: 3,
+              itemId: "dc2-ec1-l06-g01",
+              kind: "grammar",
+              order: 1,
+            },
+            record: {
+              id: "dc2-ec1-l06-g01",
+              topic_zh: "多少钱",
+              topic_en: "How much money",
+              examples: [],
+            },
+            group: "Grammar",
+            source: { source_id: "dc2-ec1" },
+            verification: { status: "reviewed" },
+            sourceHref: "/lessons/6?view=source#dc2-ec1-l06-s03",
+            english: { text: "How much money", provenance: "source" },
+            aids: {},
+          },
+        },
+      ],
+    },
+    {
+      id: "sentence",
+      title: "Sentence grammar",
+      points: [
+        {
+          pointId: "dc2-ec1-l04-g01",
+          bookId: "dc2-ec1",
+          lessonId: "dc2-ec1-l04",
+          lessonNumber: 4,
+          sectionId: "dc2-ec1-l04-s03",
+          category: "sentence",
+          pattern: "S+V+O",
+          gloss: "Subject + Verb + Object",
+          glossProvenance: "source",
+          rationale: "Basic word order.",
+          sourceHref: "/lessons/4?view=source#dc2-ec1-l04-s03",
+          planetId: "hsk-1",
+          regionId: "hsk-1-r04",
+          regionOrder: 4,
+          regionTitle: "Study Hall",
+          entry: grammarDetailEntry,
+        },
+      ],
+    },
+  ],
+};
+
 function mockFetch() {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url.includes("/api/corpus/express/grammar-index")) {
-        return new Response(JSON.stringify(envelope(grammarIndex)), {
+      if (url.includes("/api/corpus/express/world-grammar")) {
+        return new Response(JSON.stringify(envelope(worldGrammarData)), {
           headers: { "Content-Type": "application/json" },
         });
       }
@@ -228,7 +290,7 @@ describe("Express Learn hub and grammar index/detail", () => {
     await waitFor(async () => expect((await db.preferences.get("funFactSeen"))?.value).toBeTruthy());
   });
 
-  it("renders /express/grammar as a grouped pattern index with studied counts and seal", async () => {
+  it("renders /express/grammar with category groups, studied counts, region links, and inline try-it check", async () => {
     navState.pathname = "/express/grammar";
     await db.studyMarks.put({ id: "dc2-ec1-l01-g01", flagged: false, studied: true, updatedAt: "2026-11-15T00:00:00Z" });
     mockFetch();
@@ -240,6 +302,15 @@ describe("Express Learn hub and grammar index/detail", () => {
     expect(screen.getByRole("heading", { name: "Sentence grammar" })).toBeTruthy();
     expect(await screen.findByText("1 of 1 studied")).toBeTruthy();
     expect(screen.getByText("Polite hello")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Region 4 · Study Hall" }).getAttribute("href")).toBe("/express/hsk-1/r04");
+
+    const bank = screen.getByRole("group", { name: "Word bank for S+V+O" });
+    const card = bank.closest("article")!;
+    for (const word of ["我", "学习", "汉语"]) {
+      fireEvent.click(within(bank).getByRole("button", { name: word }));
+    }
+    fireEvent.click(within(card).getByRole("button", { name: "Check sentence" }));
+    expect(await within(card).findByText("Correct")).toBeTruthy();
   });
 
   it("renders GrammarDetail worked examples and verifies Build the sentence word bank via ResultBand", async () => {

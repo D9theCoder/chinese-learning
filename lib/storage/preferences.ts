@@ -30,6 +30,8 @@ type PreferenceValues = {
   autoPlayWord: boolean;
   /** Confetti and icon gestures; the OS reduced-motion setting always wins. */
   celebrations: Celebrations;
+  /** Synthesised sound effects in the Express world player; on by default. */
+  soundEffects: boolean;
   /** ISO time before which Ge-chan's fun fact stays away; per device, not backed up. An older local date string counts as already past. */
   funFactSeen: string;
 };
@@ -53,6 +55,7 @@ export const backupPreferenceIds = [
   "funFact",
   "autoPlayWord",
   "celebrations",
+  "soundEffects",
 ] as const;
 
 export function savePreference<K extends PreferenceId>(id: K, value: PreferenceValues[K]) {
@@ -79,6 +82,7 @@ export type AppPreferences = ReadingPreferences & {
   funFact: boolean;
   autoPlayWord: boolean;
   celebrations: Celebrations;
+  soundEffects: boolean;
 };
 
 export function resolvePreferences(read: (id: string) => unknown): AppPreferences {
@@ -95,6 +99,7 @@ export function resolvePreferences(read: (id: string) => unknown): AppPreference
     funFact: read("funFact") !== false,
     autoPlayWord: read("autoPlayWord") === true,
     celebrations: celebrationLevels.find((value) => value === celebrations) ?? "full",
+    soundEffects: read("soundEffects") !== false,
   };
 }
 

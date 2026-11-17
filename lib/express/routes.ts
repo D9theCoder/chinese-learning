@@ -16,6 +16,13 @@ export function isExpressPagePath(path: string[]): boolean {
   return !(path[0] === "words" && path.length === 2);
 }
 
+/** Whether `/express/<path>` renders one of the Express world player screens
+ * (level, assessment, or boss). Planet and region hub screens stay separate. */
+export function isWorldPlayerPath(path: string[]): boolean {
+  const world = parseWorldPath(path);
+  return world?.kind === "level" || world?.kind === "assessment" || world?.kind === "boss";
+}
+
 /** A screen of the Express world (`/express/hsk-1/r01/l2`). Parsed here so the
  * planet and region ids carry no hard-coded values; not yet rendered by the
  * page, whose branches above are unchanged. */
@@ -64,8 +71,10 @@ export type ExpressResource =
   | { kind: "lessons" }
   | { kind: "lessonDetail"; lessonNumber: number }
   | { kind: "words" }
+  | { kind: "worldWords" }
   | { kind: "grammar" }
   | { kind: "grammarIndex" }
+  | { kind: "worldGrammar" }
   | { kind: "grammarDetail"; category: string; id: string }
   | { kind: "planets" }
   | { kind: "region"; planetId: string; order: number };
@@ -78,8 +87,10 @@ export function parseExpressResource(path: string[]): ExpressResource | null {
   if (branch === "lessons" && path.length === 2 && /^[1-9]\d?$/.test(first))
     return { kind: "lessonDetail", lessonNumber: Number(first) };
   if (branch === "words" && path.length === 1) return { kind: "words" };
+  if (branch === "world-words" && path.length === 1) return { kind: "worldWords" };
   if (branch === "grammar" && path.length === 1) return { kind: "grammar" };
   if (branch === "grammar-index" && path.length === 1) return { kind: "grammarIndex" };
+  if (branch === "world-grammar" && path.length === 1) return { kind: "worldGrammar" };
   if (branch === "grammar" && path.length === 3) return { kind: "grammarDetail", category: first, id: second };
   if (branch === "planets" && path.length === 1) return { kind: "planets" };
   if (branch === "regions" && path.length === 3) {
@@ -100,8 +111,10 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
     case "lessons": path = "/lessons"; break;
     case "lessonDetail": path = `/lessons/${resource.lessonNumber}`; break;
     case "words": path = "/words"; break;
+    case "worldWords": path = "/world-words"; break;
     case "grammar": path = "/grammar"; break;
     case "grammarIndex": path = "/grammar-index"; break;
+    case "worldGrammar": path = "/world-grammar"; break;
     case "grammarDetail": path = `/grammar/${segment(resource.category)}/${segment(resource.id)}`; break;
     case "planets": path = "/planets"; break;
     case "region": path = `/regions/${segment(resource.planetId)}/${regionKey(resource.order)}`; break;
