@@ -2,7 +2,7 @@
 
 Date: 2026-11-17. Read `express-world-v2-00-brief.md` (decisions, §3b) first.
 Everything below is specified in one go at the owner's request; the build
-order is §12. No screen code until the owner approves the comp (§11).
+order is §12. The comp is approved (§11), so screen code can start.
 
 ## 1. Principles
 
@@ -184,20 +184,64 @@ only; not `HubRow`, static panels or the legacy Express hub).
 
 ## 11. Comp and approval
 
-Before world screen code: a comp of the landing, the star chart, a region and
-the boss (intro, mid-fight, reveal) at 390px and 1280px, using the new
-Ge-chan sprite and the sample planet. The owner approves it; then `DESIGN.md`,
-the impeccable sidecar and the "EZ Chinese" design-system artifact are
-rewritten in the same change as the build.
+**Approved by the owner on 2026-11-17** ("no complaints for now"):
+[Express World v2 Mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE)
+(a private design canvas; share it from its Share menu before others can open
+it). Ten screens using the real region 2 content (The Flag Bridge, its level
+names, Ge-chan's authored hook, pool item 你是＿国人？):
+
+- Phone, 390px: landing, star chart, region, boss intro, boss mid-fight, boss
+  reveal (clickable in Play).
+- Desktop, 1280px: landing, star chart, region, boss mid-fight. The desktop
+  boss intro and reveal follow the phone layouts.
+
+What the comp fixes for the build:
+
+- **Chrome:** only the main navigation, dark (`#101521` bar or rail, Learn
+  active on the grid-green backing); each screen has its own back control.
+- **Landing:** constellation of lantern stars on a dotted route (lit star with
+  a gold line to the next; current star ringed with its name and "2 of 5
+  levels done"; unvisited stars small and dim, each a named control), the
+  planet's horizon filling the lower screen, the planet chip with "1 of 15
+  lanterns lit", Word list and Grammar as icon buttons, Ge-chan with one line,
+  and Continue (paper-white, raised) naming the region and level.
+- **Star chart:** concentric gold orbits, the current planet in its frame with
+  its name on a gold hairline and "You are here"; locked planets as dark
+  discs with "Coming later".
+- **Region:** a trail of raised square nodes climbing to the boss: finished
+  levels on paper with gold stars, the next level in gold with Ge-chan beside
+  it, the shadow duel as a grey copy of the boss, the boss as a cinnabar tile
+  with its readiness line.
+- **Boss:** a 12-segment gold shield around the boss (answered segments dim
+  with a crack, identical for right and wrong), the question on quiz paper
+  with Ge-chan beside it, ChoiceTiles, Previous as an icon, Next. Reveal:
+  defeated boss, a seal with "Boss defeated", the score against 75%, the boss
+  health bar, the played-back answers (Hit, Miss, partial hit for
+  handwriting), Ge-chan cheering ("The Flag Bridge lantern is lit!"), Back to
+  Lantern Haven and See the answer key.
+
+Stand-ins in the comp (not decisions): the boss is the v1 monster recoloured
+to cinnabar until the advisor draws the real one; plain gold rings stand in
+for the armillary frame; the boss name and taunt are placeholders for the
+story writer; Ge-chan and the planet are still images (the real ones animate);
+a system Kai face stands in for the app's Hanzi font.
+
+Still owed with the build: `DESIGN.md`, the impeccable sidecar and the "EZ
+Chinese" design-system artifact are rewritten in the same change as the first
+world screens.
 
 ## 12. Build order
 
-1. Ge-chan sprite (file 01). 2. Sample planet and armillary frame.
-3. Comp (§11) and approval. 4. Chrome and landing (§2, §3). 5. Star chart
-(§4). 6. Region (§5). 7. Player and stars (§6.1). 8. Boss shield and reveal
-(§6.2). 9. Shadow duel (§6.3). 10. Word list and Grammar (§7). 11. Story
-(§8), in parallel once the schema exists. 12. Remaining art. A10 (§10) can run
-at any time.
+Done: ~~1. Ge-chan sprite (file 01; #56, owner-approved)~~.
+~~2a. Sample planet, Lantern Haven (#58; owner: "good enough for now", which
+also confirms gradients inside illustrations)~~. ~~3. Comp and approval
+(§11)~~. ~~A10 card surfaces on the reference screens (#49)~~.
+
+Next: 2b. Armillary frame (advisor, one item per call). 4. Chrome and landing
+(§2, §3). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
+8. Boss shield and reveal (§6.2). 9. Shadow duel (§6.3). 10. Word list and
+Grammar (§7). 11. Story (§8), in parallel once the schema exists.
+12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.
 Gemini workers: mechanical work only (tests, wiring, migration, cleanup).

@@ -1,8 +1,9 @@
 # Express world v2: brief
 
-Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite is approved and merged (#56); the
-sample planet is drawn for owner review; no world screen code until the owner
-approves a comp** (§7). Files: 00 this brief, 01 the
+Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite (#56) and the sample planet
+(#58) are approved and merged; the comp is approved
+([mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE), file 02 §11),
+so the world screens can be built** (§7, file 02 §12). Files: 00 this brief, 01 the
 Ge-chan sprite, 02 the world build spec. The first revamp's handoffs, decision log and evidence
 are in `docs/kanban/completed/express-revamp-17-11-2026/`.
 
@@ -188,8 +189,8 @@ behind one control, then content. **Needs an owner yes.**
 
 ## 7. Process
 
-1. Settle §5 with the owner; record answers here.
-2. **Comp first:** first screen (planet landing), star chart, a region, the
+1. ~~Settle §5 with the owner; record answers here.~~ Done (§3b).
+2. ~~**Comp first:**~~ Done and approved 2026-11-17 (file 02 §11). Was: **Comp first:** first screen (planet landing), star chart, a region, the
    boss, at 390px and 1280px, approved by the owner before code.
 3. **Builders:** design and art by the Claude worker with the advisor (art by
    the advisor, one item per call) or the orchestrator; Gemini workers only for
@@ -201,14 +202,19 @@ behind one control, then content. **Needs an owner yes.**
 
 ## 8. Carried items
 
-- **A10 (PR #49, `revamp/stage-a10-card-surfaces`):** done for the reference
-  screens: top accent bar removed, 3D edge kept, merged. Was: remove the top accent bar,
-  keep the 3D edge, then roll out to the remaining inventoried screens.
+- **A10 (#49):** done for the reference screens (top accent bar removed, 3D
+  edge kept). The rollout to `.search-result` and `.lesson-map-link` is still
+  to do (file 02 §10).
 - **Express-world e2e evidence** now writes to `test-results/evidence/` so test
   runs no longer rewrite committed docs.
 - HSK syllabus (D3), lifelines (G5): open.
 - `tests/e2e/mobile-study-progress.spec.ts:76` (synthetic touch strokes) is
   flaky: it fails 2 of 5 runs on the commit before #52 and still needs a fix.
 - The Next.js security upgrade is done: 16.4.4 to 16.4.6 (#57).
-- Art owed when the owner asks: bosses (one shared design today), HSK 3 to 6
-  planets (dormant stand-ins today).
+- Art owed (file 02 §9): the armillary frame, the region lantern star, the
+  boss shield and hit effects, the boss shadow treatment, the HSK 2 to 6
+  planets, and the bosses (count still open; the comp uses the v1 monster
+  recoloured to cinnabar).
+- The sample planet is approved as "good enough for now" (2026-11-17); that
+  also confirms gradients inside illustrations. Its WebP export (file 02 §9
+  alternative A) is still to do.
