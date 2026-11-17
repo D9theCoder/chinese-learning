@@ -25,6 +25,7 @@ read as the same character:
   `paper #ffffff`, `paper-warm #f4f4f0`, `leaf #3f8f6b`, `sprout #cfe9da`,
   `grid #8fc0a6`, `seal #c8423b`, `gold #e3b54f`, `glow #ffd27a`), plus a
   skin tone and its shade, declared once as named constants. No blue or purple.
+  Also used: `#e8e5df` (the brand `rim`, skirt shade).
 - **Anime-like:** chibi-to-anime proportions (large head, large expressive
   eyes with highlights, small nose and mouth, clean line art in `night`),
   cel shading with one shadow tone per colour; no gradients except soft cheek
@@ -39,11 +40,12 @@ One folder, nothing else:
 ```
 components/express/world/art/ge-chan/
   README.md              parts, moods, animations, usage, provenance
-  GeChanSprite.tsx       the canonical sprite (React), props: mood, pose, size
-  ge-chan-sprite.css     idle and mood animations, reduced-motion rest state
-  parts.ts               shared path data and the palette constants
+  GeChanSprite.tsx       the canonical sprite (React), props: ground, mood, label
+  ge-chan-pose.css       mood poses (part swaps, arm and ear rotations); static
+  ge-chan-sprite.css     idle and mood-entry motion, gated on motion settings
+  parts.ts               the advisor's markup, verbatim, and the geometry constants
 public/sprites/ge-chan/  static exports for docs and the design system
-  ge-chan-neutral.svg, ge-chan-cheer.svg, ge-chan-worried.svg
+  ge-chan-{neutral,cheer,worried}.svg and their -night.svg variants (six)
 ```
 
 - The **React component is the source of truth.** The static SVGs in
@@ -54,7 +56,8 @@ public/sprites/ge-chan/  static exports for docs and the design system
   part by name. Required parts: `shadow`, `body`, `outfit`, `arm-left`,
   `arm-right`, `hand-left`, `hand-right`, `hair-back`, `head`, `face`,
   `eyes`, `eyelids`, `brows`, `mouth`, `blush`, `hair-front`, `ear-left`,
-  `ear-right`, `prop` (brush or copybook), `seal-charm`.
+  `ear-right`, `prop` (brush or copybook), `seal-charm`, `neck`, and the
+  wrappers `float` (the idle bob) and `figure` (the night rim).
 - Each export's root carries `data-sprite="ge-chan"` and `data-mood`.
 - The art log entry goes in
   `docs/kanban/ongoing/express-world-v2-art-log.md` (one line per advisor
@@ -99,3 +102,43 @@ public/sprites/ge-chan/  static exports for docs and the design system
 Wiring the sprite into screens (file 02), the talking animation, other cast
 members, and replacing `BrandMark` or `GeChanCompanion` (they stay until the
 v2 screens replace their uses).
+
+## 6. As built (2026-11-17)
+
+- **Hair is mint** (`#cfe9da`, shade `#8fc0a6`), the brand mark's sprout head
+  colour; owner approved. Navy hair vanished on the world ground.
+- **Shoes are leaf green**; the ground shadow is `night-deep` at 30% (shows on
+  paper, invisible on `night-deep`; grounding on the world is decided in the
+  landing comp).
+- **Night ground:** a 3-unit paper-warm rim from an SVG dilate filter on
+  `figure` (not a drawn path). If it stutters during the idle animation on a
+  throttled phone, the advisor draws a single rim path instead.
+- **Short neck:** at the owner's request the head groups are lowered 9 units
+  (`GE_CHAN_HEAD_DROP`); a placement offset, the advisor's paths are unchanged.
+- **Source of truth:** `parts.ts` holds the markup verbatim and
+  `GeChanSprite.tsx` renders it; `npm run sprites:export` writes the six
+  static files (three moods, paper and night), each embedding the pose CSS,
+  and a unit test fails if they are stale.
+- **Moods:** all three parts sets are drawn once; `data-mood` on the root and
+  `ge-chan-pose.css` show the right face parts and set the poses. Arm poses
+  are **rotations** of the drawn arms (cheer: right arm -118deg raising the
+  brush; worried: arms ±36deg to the waist; ears ±10deg / ±30deg), not
+  redrawn arms. These angles were the orchestrator's choice, not the
+  owner's. The raised sleeve's first path takes the jacket stroke so the
+  shoulder cap does not show.
+- **Motion split:** `ge-chan-pose.css` is static (used by the exports);
+  `ge-chan-sprite.css` holds the idle loop, the cheer hop with sparkles and
+  the worried flinch, only under `prefers-reduced-motion: no-preference` and
+  Celebrations on (both checked: no running animations otherwise). Sparkles
+  are hidden at rest (opacity 0).
+- **Palette:** the colours are literals in the advisor's markup (the values
+  in §1 plus skin `#f6dcc8` / `#e9bfa6` and skirt shade `#e8e5df`), not named
+  constants; only the rim colour is a constant (`GE_CHAN_RIM_COLOR`).
+- **Tests:** `tests/unit/ge-chan-sprite.test.ts` (parts, rest state, ids,
+  exports) and `tests/components/ge-chan-sprite.test.tsx` (labelling, a mood
+  change keeps the drawn nodes, unique rim ids per sprite).
+- **Precache:** `public/sprites/` falls inside the service worker precache, so
+  the six exports (about 16 KB each) ship to every install; exclude the folder
+  if that matters later.
+- **Performance:** 60 fps with no long frames at 4x CPU throttle, DPR 3, in
+  headless Chromium; not measured on a physical phone.
