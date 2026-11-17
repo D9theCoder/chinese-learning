@@ -1,0 +1,35 @@
+/* HSK 1 boss: motion only. The markup in parts.ts is the resting picture;
+ * under reduced motion or Celebrations off nothing here runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .boss-hsk1 :is([data-part="sway"], [data-part="arm-left"], [data-part="arm-right"], [data-part="tassel"]) {
+    transform-box: view-box;
+    animation: boss-hsk1-sway 5.2s ease-in-out infinite;
+  }
+  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="sway"] { transform-origin: 120px 38px; --boss-sway: 1.8deg; }
+  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="arm-left"] { transform-origin: 46px 104px; --boss-sway: 4deg; animation-delay: -0.5s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="arm-right"] { transform-origin: 194px 104px; --boss-sway: 4deg; animation-delay: -0.5s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="tassel"] { transform-origin: 120px 208px; --boss-sway: 6deg; animation-delay: -0.7s; }
+  :root:not([data-celebrations="off"]) .boss-hsk1 :is([data-part="ember"], [data-part="mouth-fire"]) {
+    animation: boss-hsk1-ember 2.6s ease-in-out infinite;
+  }
+  :root:not([data-celebrations="off"]) .boss-hsk1 [data-part="eyes"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: boss-hsk1-blink 6.4s linear infinite;
+  }
+}
+@keyframes boss-hsk1-sway {
+  0%, 100% { transform: rotate(calc(var(--boss-sway) * -1)); }
+  50% { transform: rotate(var(--boss-sway)); }
+}
+@keyframes boss-hsk1-ember {
+  0%, 100% { opacity: 1; }
+  22% { opacity: 0.72; }
+  41% { opacity: 0.94; }
+  63% { opacity: 0.6; }
+  82% { opacity: 0.9; }
+}
+@keyframes boss-hsk1-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
