@@ -1,17 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { BookIcon, LanguagesIcon, ListIcon } from "@/components/icons";
-import { HanziCells } from "@/components/ui/hanzi-cells";
 import { HubTile } from "@/components/ui/hub-tile";
 import { studyMark, vocabularyMark, grammarMark } from "@/components/ui/hub-glyphs.generated";
-import { LabeledField } from "@/components/ui/labeled-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { PinyinText } from "@/components/ui/pinyin-text";
-import { T } from "@/components/ui/T";
 import { PronunciationProvider } from "@/components/pronunciation/Pronunciation";
 import { readingClasses, useReadingPreferences } from "@/lib/storage/preferences";
-import { text } from "@/lib/corpus/content";
 import { expressUrl } from "@/lib/express/routes";
 import type { ExpressOverview } from "@/lib/express/types";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
@@ -19,10 +12,11 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 import { ExpressLessons } from "./ExpressLessons";
 import { ExpressLessonRunner } from "./ExpressLessonRunner";
-import { ExpressLoading, ExpressMenu, Failure, MenuRow, PageHeading, expressControlsClass } from "./express-shared";
-import { GrammarIndex } from "./GrammarIndex";
+import { ExpressLoading, Failure, PageHeading } from "./express-shared";
 import { MaterialSurface } from "./MaterialSurface";
 import { FloatingFunFact } from "./FloatingFunFact";
+import { ExpressWorldGrammar } from "./world/ExpressWorldGrammar";
+import { ExpressWorldWords } from "./world/ExpressWorldWords";
 import { useResource } from "./use-resource";
 
 export { ExpressLoading };
@@ -33,7 +27,31 @@ const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 
 export function ExpressPage({ path }: { path: string[] }) {
   if (path[0] === "flagged" && path.length === 1) return <FlaggedMaterial />;
+  if (path[0] === "words" && path.length === 1) return <ExpressWorldWordsPage />;
+  if (path[0] === "grammar" && path.length === 1) return <ExpressWorldGrammarPage />;
   return <ExpressCatalogPage path={path} />;
+}
+
+function ExpressWorldWordsPage() {
+  const preferences = useReadingPreferences();
+  return (
+    <div className={cn("express-page", readingClasses(preferences))}>
+      <PronunciationProvider>
+        <ExpressWorldWords />
+      </PronunciationProvider>
+    </div>
+  );
+}
+
+function ExpressWorldGrammarPage() {
+  const preferences = useReadingPreferences();
+  return (
+    <div className={cn("express-page", readingClasses(preferences))}>
+      <PronunciationProvider>
+        <ExpressWorldGrammar />
+      </PronunciationProvider>
+    </div>
+  );
 }
 
 function ExpressCatalogPage({ path }: { path: string[] }) {
@@ -59,7 +77,6 @@ function ExpressCatalogPage({ path }: { path: string[] }) {
 
 function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
   const t = useT();
-  const router = useRouter();
   if (!path.length) {
     const chapterCount = overview.books.reduce((sum, book) => sum + book.chapters.length, 0);
     return (
@@ -117,79 +134,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     return (
       <PronunciationProvider>
         <ExpressLessonRunner lessonNumber={lessonNumber} />
-      </PronunciationProvider>
-    );
-  }
-  if (path[0] === "words" && path.length === 1)
-    return (
-      <>
-        <PageHeading
-          title={t("Word list")}
-          description={t("Every source word, in chapter order.")}
-          back={{ href: "/express", label: t("Express Learn") }}
-        />
-        <div className={cn(expressControlsClass, "express-controls")}>
-          <LabeledField label={t("Jump to chapter")} htmlFor="express-chapter-jump">
-            <Select value="" onValueChange={(value) => router.push(`/express/words/${value}`)}>
-              <SelectTrigger id="express-chapter-jump">
-                <SelectValue placeholder={t("Choose a chapter")} />
-              </SelectTrigger>
-              <SelectContent>
-                {overview.books.flatMap((book) =>
-                  book.chapters.map((chapter) => (
-                    <SelectItem key={chapter.lessonId} value={`${book.id}/${chapter.lessonNumber}`}>
-                      <T>Chapter</T> {chapter.lessonNumber} · {text(chapter.title.zh)}
-                    </SelectItem>
-                  )),
-                )}
-              </SelectContent>
-            </Select>
-          </LabeledField>
-        </div>
-        {overview.books.map((book) => (
-          <section key={book.id} className="express-book">
-            <h2>{book.title}</h2>
-            <ExpressMenu>
-              {book.chapters.map((chapter) => {
-                const zhTitle = text(chapter.title.zh);
-                const pyTitle = text(chapter.title.pinyin);
-                return (
-                  <MenuRow
-                    key={chapter.lessonId}
-                    href={`/express/words/${book.id}/${chapter.lessonNumber}`}
-                    title={t("Chapter {number}", { number: chapter.lessonNumber })}
-                    description={
-                      <>
-                        {zhTitle ? (
-                          <span className="block text-(length:--type-section) mt-1">
-                            <HanziCells text={zhTitle} />
-                          </span>
-                        ) : null}
-                        {pyTitle ? (
-                          <span className="pinyin mr-2">
-                            <PinyinText>{pyTitle}</PinyinText>
-                          </span>
-                        ) : null}
-                        <span className="meaning">{text(chapter.title.en)}</span>
-                      </>
-                    }
-                    detail={
-                      chapter.wordCount === 1
-                        ? t("{count} word", { count: chapter.wordCount })
-                        : t("{count} words", { count: chapter.wordCount })
-                    }
-                  />
-                );
-              })}
-            </ExpressMenu>
-          </section>
-        ))}
-      </>
-    );
-  if (path[0] === "grammar" && path.length === 1) {
-    return (
-      <PronunciationProvider>
-        <GrammarIndex />
       </PronunciationProvider>
     );
   }

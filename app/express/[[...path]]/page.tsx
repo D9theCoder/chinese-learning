@@ -1,12 +1,16 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
+import { RegionPath } from "@/components/express/world/RegionPath";
+import { WorldMap } from "@/components/express/world/WorldMap";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
 import { isExpressPagePath, isWorldPlayerPath, parseWorldPath } from "@/lib/express/routes";
+import { readRegionContent } from "@/lib/express/world/content.server";
 import { regionKey } from "@/lib/express/world/planets";
+import planetFile from "@/lib/express/world/planets.json";
 import { text } from "@/lib/corpus/content";
 
 export async function generateMetadata({ params, searchParams }: {
@@ -14,6 +18,26 @@ export async function generateMetadata({ params, searchParams }: {
   searchParams: Promise<{ book?: string }>;
 }) {
   const path = (await params).path ?? [];
+  const world = parseWorldPath(path);
+  if (world) {
+    const planet = planetFile.planets.find((entry) => entry.id === world.planetId);
+    if (!planet) return { title: "Express Learn" };
+    if (world.kind === "planet" || planet.status === "locked") {
+      return { title: `${planet.title} · Express Learn` };
+    }
+    if (world.kind === "region") {
+      try {
+        const content = await readRegionContent(world.planetId, world.order);
+        return {
+          title: content
+            ? `${content.title} · ${planet.title} · Express Learn`
+            : `Region ${world.order} · ${planet.title} · Express Learn`,
+        };
+      } catch {
+        return { title: `Region ${world.order} · ${planet.title} · Express Learn` };
+      }
+    }
+  }
   if (!path.length) return { title: "Express Learn" };
   if (isWorldPlayerPath(path)) {
     const world = parseWorldPath(path);
@@ -72,6 +96,28 @@ export default async function Page({ params }: { params: Promise<{ path?: string
         </Suspense>
       );
     }
+  }
+  const world = parseWorldPath(path);
+  if (world) {
+    const planet = planetFile.planets.find((entry) => entry.id === world.planetId);
+    if (!planet) notFound();
+    if (world.kind === "planet" || planet.status === "locked") {
+      return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={world.planetId} /></Suspense>;
+    }
+    if (world.kind === "region") {
+      const source = await getExpressSource();
+      const totalRegions = planet.bookIds.reduce(
+        (sum, id) => sum + (source.catalog.books.find((book) => book.id === id)?.chapters.length ?? 0),
+        0,
+      );
+      if (world.order > totalRegions) notFound();
+      return (
+        <Suspense fallback={<ExpressLoading />}>
+          <RegionPath planetId={world.planetId} order={world.order} />
+        </Suspense>
+      );
+    }
+    notFound();
   }
   if (!isExpressPagePath(path)) notFound();
   return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;

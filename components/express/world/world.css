@@ -1,0 +1,808 @@
+/* Express World: space-fiction observatory universe scoped under `.express-world`.
+   Looks identical in both light and dark app themes; shared primitives
+   (Button, sheets, dialogs, selects) still follow the app theme tokens. */
+
+.express-world {
+  --world-space: #0b1120;
+  --world-space-elevated: #111b33;
+  --world-space-card: #162340;
+  --world-space-card-hover: #1d2d52;
+  --world-space-well: #0d1629;
+  --world-space-edge: #050914;
+  --world-border: #2a3e6b;
+  --world-border-strong: #46639e;
+  --world-ink: #f3f6ff;
+  --world-ink-muted: #b0c0de;
+  --world-pinyin: #d2c4f6;
+  --world-tone-1: #ff9fa8;
+  --world-tone-2: #92c5ff;
+  --world-tone-3: #f2d26d;
+  --world-tone-4: #d8aff5;
+  --world-gold: #f2c14e;
+  --world-gold-deep: #9e7312;
+  --world-gold-ink: #111622;
+  --world-cinnabar: #e86258;
+  --world-cinnabar-bg: #2e151b;
+  --world-cinnabar-edge: #9b2d26;
+  --world-cleared: #53d1a2;
+  --world-cleared-bg: #11342f;
+  --world-cleared-edge: #277d62;
+  --world-locked: #101728;
+  --world-locked-border: #23304f;
+  --world-locked-ink: #8fa1c2;
+  --world-focus: #7fb8ff;
+
+  /* Default planetary theme accents (overridden per planet id). */
+  --world-planet-accent: #f2b84b;
+  --world-planet-glow: #ffd982;
+  --world-planet-ring: rgb(242 184 75 / 0.22);
+  --world-planet-tint: rgb(242 184 75 / 0.09);
+
+  position: relative;
+  min-width: 0;
+  max-width: 1020px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--world-border);
+  background:
+    radial-gradient(620px 320px at 88% 0%, var(--world-planet-tint), transparent 70%),
+    radial-gradient(480px 280px at 10% 100%, rgb(61 111 196 / 0.14), transparent 72%),
+    var(--world-space);
+  color: var(--world-ink);
+}
+
+.express-world[data-planet="hsk-1"] {
+  --world-planet-accent: #f2b84b;
+  --world-planet-glow: #ffdf8c;
+  --world-planet-ring: rgb(242 184 75 / 0.25);
+  --world-planet-tint: rgb(242 184 75 / 0.12);
+}
+
+.express-world[data-planet="hsk-2"] {
+  --world-planet-accent: #57c79a;
+  --world-planet-glow: #92e6c2;
+  --world-planet-ring: rgb(87 199 154 / 0.24);
+  --world-planet-tint: rgb(87 199 154 / 0.11);
+}
+
+.express-world[data-planet="hsk-3"] {
+  --world-planet-accent: #56bee8;
+  --world-planet-glow: #98dcfa;
+  --world-planet-ring: rgb(86 190 232 / 0.24);
+  --world-planet-tint: rgb(86 190 232 / 0.11);
+}
+
+.express-world[data-planet="hsk-4"] {
+  --world-planet-accent: #a892f7;
+  --world-planet-glow: #cbc0fc;
+  --world-planet-ring: rgb(168 146 247 / 0.24);
+  --world-planet-tint: rgb(168 146 247 / 0.11);
+}
+
+.express-world[data-planet="hsk-5"] {
+  --world-planet-accent: #eb8ba7;
+  --world-planet-glow: #f7b8cb;
+  --world-planet-ring: rgb(235 139 167 / 0.24);
+  --world-planet-tint: rgb(235 139 167 / 0.11);
+}
+
+.express-world[data-planet="hsk-6"] {
+  --world-planet-accent: #c9d5ef;
+  --world-planet-glow: #ebf0fc;
+  --world-planet-ring: rgb(201 213 239 / 0.22);
+  --world-planet-tint: rgb(201 213 239 / 0.1);
+}
+
+@media (max-width: 759px) {
+  .express-world {
+    padding: 14px;
+    gap: 14px;
+  }
+  .world-planet-btn[data-slot="button"] {
+    min-height: 96px;
+    padding: 10px 10px 8px;
+  }
+  .world-panel {
+    padding: 14px;
+  }
+  .world-entry-card {
+    min-height: 60px;
+    padding: 10px 12px;
+  }
+}
+
+.express-world :focus-visible {
+  outline: 3px solid var(--world-focus);
+  outline-offset: 3px;
+}
+
+.express-world h1,
+.express-world h2,
+.express-world h3,
+.express-world .zh {
+  color: var(--world-ink);
+}
+
+.express-world .world-muted {
+  color: var(--world-ink-muted);
+}
+
+.express-world .pinyin {
+  color: var(--world-pinyin);
+}
+.express-world .pinyin [data-tone="1"] { color: var(--world-tone-1); }
+.express-world .pinyin [data-tone="2"] { color: var(--world-tone-2); }
+.express-world .pinyin [data-tone="3"] { color: var(--world-tone-3); }
+.express-world .pinyin [data-tone="4"] { color: var(--world-tone-4); }
+.express-world .pinyin [data-tone="5"] { color: var(--world-ink-muted); }
+
+/* ---------- ArtSlot placeholder convention ---------- */
+
+.world-art-slot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 4px 8px;
+  border: 1.5px dashed var(--world-border-strong);
+  border-radius: var(--radius-inner);
+  background: var(--world-space-well);
+  color: var(--world-ink-muted);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.world-art-slot[data-art-size="xs"] {
+  min-width: 40px;
+  min-height: 36px;
+  max-width: 82px;
+  padding: 3px 6px;
+}
+
+.world-art-slot[data-art-size="sm"] {
+  min-width: 48px;
+  min-height: 44px;
+}
+
+.world-art-slot[data-art-size="md"] {
+  min-width: 72px;
+  min-height: 64px;
+  max-width: 116px;
+  padding: 5px 8px;
+}
+
+.world-art-slot[data-art-size="lg"] {
+  min-width: 88px;
+  min-height: 88px;
+  max-width: 124px;
+  padding: 6px 10px;
+}
+
+.world-art-slot[data-art-state="cleared"] {
+  border-style: solid;
+  border-color: var(--world-cleared);
+  background: var(--world-cleared-bg);
+  color: var(--world-cleared);
+}
+
+.world-art-slot[data-art-state="done"] {
+  border-style: solid;
+  border-color: var(--world-planet-accent);
+  color: var(--world-planet-glow);
+}
+
+.world-art-slot[data-art-state="boss"] {
+  border-style: solid;
+  border-color: var(--world-cinnabar);
+  background: var(--world-cinnabar-bg);
+  color: var(--world-cinnabar);
+}
+
+.world-art-slot[data-art-state="locked"] {
+  border-color: var(--world-locked-border);
+  background: var(--world-locked);
+  color: var(--world-locked-ink);
+}
+
+.world-art-slot[data-art-state="guide"] {
+  border-style: solid;
+  border-color: var(--world-planet-accent);
+  background: var(--world-space-elevated);
+  color: var(--world-planet-glow);
+}
+
+.world-art-tag {
+  display: block;
+  max-width: 100%;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Squared telemetry tags (strictly never pills) ---------- */
+
+.world-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius-cell);
+  background: var(--world-space-well);
+  color: var(--world-ink-muted);
+  font-size: var(--type-micro);
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-tag[data-tone="accent"] {
+  border-color: var(--world-planet-accent);
+  color: var(--world-planet-glow);
+}
+
+.world-tag[data-tone="cleared"] {
+  border-color: var(--world-cleared-edge);
+  background: var(--world-cleared-bg);
+  color: var(--world-cleared);
+}
+
+.world-tag[data-tone="boss"] {
+  border-color: var(--world-cinnabar-edge);
+  background: var(--world-cinnabar-bg);
+  color: var(--world-cinnabar);
+}
+
+.world-tag[data-tone="gold"] {
+  border-color: var(--world-gold-deep);
+  background: var(--world-space-well);
+  color: var(--world-gold);
+}
+
+/* ---------- 3D Pressable surfaces ---------- */
+
+.world-pressable {
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out);
+}
+
+.world-pressable:hover {
+  background: var(--world-space-card-hover);
+  border-color: var(--world-border-strong);
+  border-bottom-color: var(--world-space-edge);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .world-pressable:not([aria-disabled="true"]):active {
+    border-bottom-width: 1px;
+    margin-top: 2px;
+  }
+}
+
+/* ---------- Planet horizon rail ---------- */
+
+.world-planet-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(172px, 68%);
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.world-planet-rail > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 760px) {
+  .world-planet-rail {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+@media (min-width: 1040px) {
+  .world-planet-rail {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.world-planet-btn[data-slot="button"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  text-align: left;
+  white-space: normal;
+}
+
+.world-planet-btn[data-slot="button"]:hover {
+  background: var(--world-space-card-hover);
+}
+
+.world-planet-btn[data-slot="button"][data-active="true"] {
+  border-color: var(--world-planet-accent);
+  border-bottom-color: var(--world-gold-deep);
+  background: var(--world-space-elevated);
+  box-shadow: inset 0 0 0 1px var(--world-planet-ring);
+}
+
+.world-planet-btn[data-slot="button"][data-locked="true"] {
+  border-color: var(--world-locked-border);
+  border-bottom-color: var(--world-space-edge);
+  background: var(--world-locked);
+  color: var(--world-locked-ink);
+  opacity: 0.92;
+}
+
+.world-planet-btn .world-tag {
+  padding: 2px 6px;
+}
+
+/* ---------- Command deck (Ge-chan bay + tool entry cards) ---------- */
+
+.world-command-deck {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .world-command-deck {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.world-panel {
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius);
+  background: var(--world-space-elevated);
+  padding: 18px;
+}
+
+.world-gechan-bay {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  border-color: var(--world-planet-ring);
+}
+
+.world-gechan-companion {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .world-gechan-companion {
+    animation: world-float 3.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes world-float {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(3px); }
+}
+
+.world-entry-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.world-entry-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-height: 76px;
+}
+
+/* ---------- Novel Star-Sector Orbital Atlas ---------- */
+
+.world-orbits {
+  display: grid;
+  gap: 20px;
+}
+
+.world-orbit-tier {
+  position: relative;
+  padding: 16px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgb(22 35 64 / 0.55), rgb(11 17 32 / 0.65));
+}
+
+.world-orbit-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--world-border);
+}
+
+.world-sector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 540px) {
+  .world-sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .world-sector-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+  }
+  /* Subtle orbital stagger so the map reads as a celestial constellation arc, not a table. */
+  .world-sector-grid > :nth-child(even) {
+    margin-top: 14px;
+  }
+}
+
+.world-sector-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-height: 168px;
+  padding: 12px;
+}
+
+.world-sector-card[data-cleared="true"] {
+  border-color: var(--world-cleared-edge);
+  background:
+    linear-gradient(180deg, rgb(17 52 47 / 0.55), var(--world-space-card));
+}
+
+.world-sector-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.world-sector-pip {
+  width: 12px;
+  height: 6px;
+  border: 1px solid var(--world-border-strong);
+  border-radius: var(--radius-cell);
+  background: var(--world-space-well);
+}
+
+.world-sector-pip[data-done="true"] {
+  border-color: var(--world-planet-accent);
+  background: var(--world-planet-accent);
+}
+
+/* ---------- Region path constellation track ---------- */
+
+.world-node-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .world-node-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .world-node-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.world-node-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 142px;
+  padding: 16px;
+}
+
+.world-node-card[data-node-kind="assessment"] {
+  border-color: var(--world-gold-deep);
+  background:
+    linear-gradient(180deg, rgb(242 193 78 / 0.08), var(--world-space-card));
+}
+
+.world-node-card[data-node-done="true"] {
+  border-color: var(--world-cleared-edge);
+}
+
+.world-boss-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-color: var(--world-cinnabar-edge);
+  border-bottom-color: var(--world-space-edge);
+  background:
+    radial-gradient(420px 200px at 90% 20%, rgb(232 98 88 / 0.16), transparent 70%),
+    var(--world-space-elevated);
+}
+
+.world-boss-card[data-cleared="true"] {
+  border-color: var(--world-cleared-edge);
+  background:
+    radial-gradient(420px 200px at 90% 20%, rgb(83 209 162 / 0.14), transparent 70%),
+    var(--world-space-elevated);
+}
+
+@media (min-width: 760px) {
+  .world-boss-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* ---------- Express World inputs, buttons & sound contrast ---------- */
+
+.express-world [data-slot="input"].world-search-input {
+  background: var(--world-space-well);
+  border-color: var(--world-border-strong);
+  color: var(--world-ink);
+  min-height: 44px;
+}
+
+.express-world [data-slot="input"].world-search-input::placeholder {
+  color: var(--world-ink-muted);
+}
+
+.express-world .world-filter-btn[data-slot="button"],
+.express-world .world-ghost-btn[data-slot="button"] {
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+}
+
+.express-world .world-filter-btn[data-slot="button"]:hover,
+.express-world .world-ghost-btn[data-slot="button"]:hover {
+  background: var(--world-space-card-hover);
+  border-color: var(--world-border-strong);
+}
+
+.express-world .world-filter-btn[data-slot="button"][data-active="true"] {
+  border-color: var(--world-planet-accent);
+  border-bottom-color: var(--world-gold-deep);
+  background: var(--world-space-elevated);
+  color: var(--world-planet-glow);
+}
+
+.express-world .world-ghost-btn[data-slot="button"][data-flagged="true"] {
+  border-color: var(--world-gold-deep);
+  background: var(--world-space-elevated);
+  color: var(--world-gold);
+}
+
+.express-world .express-sound[data-slot="button"] {
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  background: var(--world-space-well);
+  color: var(--world-ink);
+}
+
+.express-world .express-sound[data-slot="button"]:hover:not(:disabled) {
+  background: var(--world-space-card-hover);
+  border-color: var(--world-border-strong);
+}
+
+.express-world .express-sound[data-slot="button"][aria-pressed="true"] {
+  border-color: var(--world-planet-accent);
+  background: var(--world-planet-accent);
+  color: var(--world-gold-ink);
+}
+
+.express-world .express-audio-note {
+  padding: 10px 14px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius-control);
+  background: var(--world-space-elevated);
+  color: var(--world-ink-muted);
+}
+
+.express-world .express-audio-note strong {
+  color: var(--world-ink);
+}
+
+.express-world .express-audio-note .muted {
+  color: var(--world-ink-muted);
+}
+
+.express-world .express-audio-setup > summary,
+.express-world .express-audio-setup > summary:hover {
+  color: var(--world-planet-glow);
+}
+
+/* ---------- Redesigned Word list (/express/words) ---------- */
+
+.world-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.world-sticky-index {
+  position: sticky;
+  top: 8px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius);
+  background: var(--world-space-elevated);
+  box-shadow: 0 8px 24px rgb(5 9 20 / 0.55);
+}
+
+.world-index-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: var(--type-label);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-index-jump[data-cleared="true"] {
+  border-color: var(--world-cleared-edge);
+  color: var(--world-cleared);
+}
+
+.world-word-region {
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: 88px;
+}
+
+.world-word-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .world-word-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .world-word-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.world-word-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  min-width: 0;
+}
+
+.world-word-tile[data-flagged="true"] {
+  border-color: var(--world-gold-deep);
+}
+
+.world-word-tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--world-border);
+}
+
+/* ---------- Redesigned Grammar index (/express/grammar) ---------- */
+
+.world-grammar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 840px) {
+  .world-grammar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.world-grammar-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  min-width: 0;
+}
+
+.world-grammar-card[data-studied="true"] {
+  border-color: var(--world-cleared-edge);
+}
+
+.world-grammar-tryit {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius-inner);
+  background: var(--world-space-well);
+}
+
+.express-world [data-slot="choice-tile"] {
+  border-color: var(--world-border-strong);
+  border-bottom-color: var(--world-space-edge);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+}
+
+.express-world [data-slot="choice-tile"][data-state="selected"] {
+  border-color: var(--world-planet-accent);
+  background: var(--world-space-elevated);
+  color: var(--world-planet-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-gechan-companion {
+    animation: none !important;
+  }
+  .world-pressable {
+    transition: none;
+  }
+}
