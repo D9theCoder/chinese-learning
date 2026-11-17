@@ -1,0 +1,359 @@
+/*
+ * Express world art. The palette is the world's own and is the same in light
+ * and dark. A host control (anything with data-world-host) drives reactions by
+ * setting --world-on (hover, keyboard focus, press) and --world-press (press);
+ * each asset reads those two numbers. They are only ever set when motion is
+ * allowed, so reduced motion shows the resting picture.
+ */
+.express-world {
+  --world-art-ink: #141c2e;
+  --world-hsk1-sea-lit: #8be4d6;
+  --world-hsk1-sea: #2a9d9a;
+  --world-hsk1-sea-deep: #14586b;
+  --world-hsk1-land: #7ccf8e;
+  --world-hsk1-land-lit: #c4eeb0;
+  --world-hsk1-cloud: #f2fff9;
+  --world-hsk1-ring: #f2b65c;
+  --world-hsk1-ring-lit: #ffe2a6;
+  --world-hsk1-moon: #f6e7c8;
+  --world-hsk1-moon-shade: #d9bf93;
+  --world-hsk1-halo: #7ff0dc;
+  --world-hsk1-glint: #fff4c9;
+  --world-lock: #d5dbea;
+  --world-hsk2-sand-lit: #ffd9a0;
+  --world-hsk2-sand: #ee8a52;
+  --world-hsk2-sand-deep: #8f3550;
+  --world-hsk2-dune: #ffe6bd;
+  --world-hsk2-dune-deep: #c8506e;
+  --world-hsk2-mesa: #6e2a5c;
+  --world-hsk2-crystal: #8f7cf0;
+  --world-hsk2-crystal-lit: #d6ccff;
+  --world-hsk2-halo: #ff9a7a;
+  --world-hsk2-dormant-lit: #a09ca8;
+  --world-hsk2-dormant: #77738a;
+  --world-hsk2-dormant-deep: #3d3a4f;
+  --world-hsk2-dormant-dune: #aeaab6;
+  --world-hsk2-dormant-dune-deep: #5d5770;
+  --world-hsk2-dormant-mesa: #46415c;
+  --world-hsk2-dormant-crystal: #6c6988;
+  --world-hsk2-dormant-crystal-lit: #a9a6bd;
+  --world-hsk2-dormant-halo: #8a90b4;
+  --world-gechan-ink: #1f2a44;
+  --world-gechan-leaf: #3f8f6b;
+  --world-gechan-sprout: #cfe9da;
+  --world-gechan-seal: #c8423b;
+  --world-gechan-glow: #ffd27a;
+  --world-gechan-paper: #ffffff;
+  --world-gechan-paper-warm: #f4f4f0;
+  --world-gechan-rim: #e8e5df;
+  --world-gechan-drop: #9fdcff;
+  --world-hsk1-monster-lit: #9b86ea;
+  --world-hsk1-monster: #6350b8;
+  --world-hsk1-monster-deep: #2d2466;
+  --world-hsk1-monster-mark: #57c7b8;
+  --world-hsk1-monster-horn: #2f8f6f;
+  --world-hsk1-monster-eye: #ffcf6b;
+  --world-hsk1-monster-tooth: #f2fff9;
+  --world-hsk1-monster-mouth: #1a1238;
+  --world-node-line: #cfdcff;
+  --world-node-pad: #26335c;
+  --world-node-core: #7ff0dc;
+  --world-node-halo: #7ff0dc;
+  --world-node-done: #6fd69a;
+  --world-node-done-lit: #d6f7df;
+  --world-node-paper: #ffdf9e;
+  --world-node-boss: #7a64d8;
+  --world-node-boss-horn: #3fae84;
+  --world-node-boss-eye: #ffcf6b;
+  --world-node-boss-mouth: #1a1238;
+  --world-node-boss-tooth: #f2fff9;
+  --world-node-husk: #56608a;
+  --world-node-husk-horn: #7a84ab;
+  --world-node-seal: #d24b41;
+  --world-node-seal-ink: #fff6ec;
+}
+
+.world-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-world-host]:focus-visible { --world-on: 1; }
+  [data-world-host]:active { --world-on: 1; --world-press: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-world-host]:hover { --world-on: 1; }
+}
+
+/* ---- Planets -------------------------------------------------------------- */
+.planet-art .planet-react,
+.planet-art .planet-halo,
+.planet-art .planet-ring { transform-origin: 80px 80px; }
+.planet-art .planet-react {
+  transform: scale(calc(1 + 0.05 * var(--world-on, 0) - 0.09 * var(--world-press, 0)));
+}
+.planet-art .planet-halo {
+  opacity: 0.7;
+  transform: scale(calc(1 + 0.1 * var(--world-on, 0)));
+}
+.planet-art .planet-ring { transform: rotate(calc(var(--world-on, 0) * 10deg)); }
+.planet-art .planet-glints { opacity: var(--world-on, 0); }
+.planet-art .planet-glint { transform-box: fill-box; transform-origin: center; }
+
+.planet-hsk1 .planet-moon-hop {
+  transform-origin: 30px 34px;
+  transform: translate(calc(var(--world-on, 0) * 5px), calc(var(--world-on, 0) * -6px))
+    scale(calc(1 + 0.15 * var(--world-on, 0)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-art .planet-react { transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .planet-art .planet-ring { transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .planet-art .planet-moon-hop { transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .planet-art .planet-glints { transition: opacity 200ms ease-out; }
+  .planet-art .planet-halo {
+    transition: transform 500ms ease-out;
+    animation: planet-breathe 6s ease-in-out infinite alternate;
+  }
+  .planet-art .planet-land { animation: planet-drift 48s linear infinite; }
+  .planet-art .planet-clouds { animation: planet-drift 26s linear infinite; }
+  .planet-art .planet-moon { animation: planet-float 5s ease-in-out infinite alternate; }
+  .planet-art .planet-glint { animation: planet-glint 1.6s ease-in-out calc(var(--i, 0) * 0.35s) infinite; }
+}
+
+@keyframes planet-drift { to { transform: translateX(-120px); } }
+@keyframes planet-breathe { from { opacity: 0.5; } to { opacity: 0.9; } }
+@keyframes planet-float { to { transform: translateY(-3px); } }
+@keyframes planet-glint {
+  0%, 100% { transform: scale(0.2); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- HSK 2: crystal dune world. The drawing reads --p-*; the state picks the palette. */
+.planet-hsk2 {
+  --p-lit: var(--world-hsk2-sand-lit);
+  --p-base: var(--world-hsk2-sand);
+  --p-deep: var(--world-hsk2-sand-deep);
+  --p-band: var(--world-hsk2-dune);
+  --p-band-deep: var(--world-hsk2-dune-deep);
+  --p-mesa: var(--world-hsk2-mesa);
+  --p-crystal: var(--world-hsk2-crystal);
+  --p-crystal-lit: var(--world-hsk2-crystal-lit);
+  --p-halo: var(--world-hsk2-halo);
+}
+.planet-hsk2[data-state="locked"] {
+  --p-lit: var(--world-hsk2-dormant-lit);
+  --p-base: var(--world-hsk2-dormant);
+  --p-deep: var(--world-hsk2-dormant-deep);
+  --p-band: var(--world-hsk2-dormant-dune);
+  --p-band-deep: var(--world-hsk2-dormant-dune-deep);
+  --p-mesa: var(--world-hsk2-dormant-mesa);
+  --p-crystal: var(--world-hsk2-dormant-crystal);
+  --p-crystal-lit: var(--world-hsk2-dormant-crystal-lit);
+  --p-halo: var(--world-hsk2-dormant-halo);
+}
+
+/* ---- Locked planets: dormant. No lift; the lock shakes instead. ----------- */
+.planet-art[data-state="locked"] .planet-react {
+  transform: scale(calc(1 - 0.03 * var(--world-press, 0)));
+}
+.planet-art[data-state="locked"] .planet-halo { opacity: 0.3; transform: none; }
+.planet-art .planet-ward {
+  transform-origin: 80px 80px;
+  opacity: calc(0.45 + 0.45 * var(--world-on, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-art[data-state="locked"] .planet-halo { animation: planet-dormant 9s ease-in-out infinite alternate; }
+  .planet-art .planet-ward {
+    transition: opacity 200ms ease-out;
+    animation: planet-ward-turn 120s linear infinite;
+  }
+  [data-world-host]:is(:focus-visible, :active) .planet-art .planet-lock-body { animation: planet-denied 0.45s ease-in-out; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-world-host]:hover .planet-art .planet-lock-body { animation: planet-denied 0.45s ease-in-out; }
+}
+
+@keyframes planet-dormant { from { opacity: 0.2; } to { opacity: 0.4; } }
+@keyframes planet-ward-turn { to { transform: rotate(360deg); } }
+@keyframes planet-denied {
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1.5px); }
+}
+
+/* ---- Ge-chan companion. data-mood picks the face, ears, hands and jet size. */
+.gechan { --jet: 1; }
+.gechan[data-mood="cheer"] { --jet: 1.35; }
+.gechan[data-mood="worried"] { --jet: 0.7; }
+
+.gechan :is(.gechan-ear, .gechan-hand, .gechan-eyes, .gechan-flame, .gechan-sparkle) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gechan .gechan-ear-l { transform-origin: 75% 80%; }
+.gechan .gechan-ear-r { transform-origin: 25% 80%; }
+.gechan .gechan-flame { transform-origin: 50% 0%; transform: scaleY(var(--jet)); }
+.gechan .gechan-jet-glow { opacity: 0.8; }
+
+.gechan .gechan-face,
+.gechan .gechan-drop,
+.gechan .gechan-sparkle { opacity: 0; }
+.gechan[data-mood="neutral"] [data-face="neutral"],
+.gechan[data-mood="cheer"] [data-face="cheer"],
+.gechan[data-mood="worried"] [data-face="worried"],
+.gechan[data-mood="worried"] .gechan-drop { opacity: 1; }
+.gechan[data-mood="worried"] .gechan-blush { opacity: 0.4; }
+
+.gechan[data-mood="cheer"] .gechan-mood { transform: translateY(-2px); }
+.gechan[data-mood="cheer"] .gechan-ear-l { transform: rotate(12deg); }
+.gechan[data-mood="cheer"] .gechan-ear-r { transform: rotate(-12deg); }
+.gechan[data-mood="cheer"] .gechan-hand-l { transform: translate(-5px, -10px) rotate(30deg); }
+.gechan[data-mood="cheer"] .gechan-hand-r { transform: translate(5px, -10px) rotate(-30deg); }
+
+.gechan[data-mood="worried"] .gechan-mood { transform: translateY(2px); }
+.gechan[data-mood="worried"] .gechan-ear-l { transform: rotate(-16deg); }
+.gechan[data-mood="worried"] .gechan-ear-r { transform: rotate(16deg); }
+.gechan[data-mood="worried"] .gechan-hand-l { transform: translate(4px, -1.5px); }
+.gechan[data-mood="worried"] .gechan-hand-r { transform: translate(-4px, -1.5px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gechan :is(.gechan-mood, .gechan-ear, .gechan-hand) { transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .gechan :is(.gechan-face, .gechan-blush, .gechan-drop) { transition: opacity 160ms ease-out; }
+
+  :root:not([data-celebrations="off"]) .gechan .gechan-float { animation: gechan-float 3.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .gechan .gechan-eyes { animation: gechan-blink 4.8s ease-in-out infinite; }
+  :root:not([data-celebrations="off"]) .gechan .gechan-flame { animation: gechan-flame 0.42s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .gechan .gechan-flame + .gechan-flame { animation-delay: -0.2s; }
+  :root:not([data-celebrations="off"]) .gechan .gechan-jet-glow { animation: gechan-jet 1.8s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .gechan[data-mood="cheer"] .gechan-mood { animation: gechan-hop 0.7s ease-out; }
+  :root:not([data-celebrations="off"]) .gechan[data-mood="cheer"] .gechan-sparkle { animation: gechan-sparkle 1.4s ease-in-out calc(var(--i, 0) * 0.22s) infinite; }
+  :root:not([data-celebrations="off"]) .gechan[data-mood="worried"] .gechan-mood { animation: gechan-shiver 0.5s ease-in-out; }
+  :root:not([data-celebrations="off"]) .gechan[data-mood="worried"] .gechan-drop { animation: gechan-sweat 1.8s ease-in infinite; }
+}
+
+@keyframes gechan-float { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes gechan-blink {
+  0%, 91%, 97%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+@keyframes gechan-flame {
+  from { transform: scaleY(calc(var(--jet) * 0.72)); }
+  to { transform: scaleY(calc(var(--jet) * 1.12)); }
+}
+@keyframes gechan-jet { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes gechan-hop {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-6px); }
+  65% { transform: translateY(0); }
+  82% { transform: translateY(-3.5px); }
+}
+@keyframes gechan-shiver {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 2px); }
+  40% { transform: translate(1.5px, 2px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, 2px); }
+}
+@keyframes gechan-sparkle {
+  0%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(20deg); opacity: 1; }
+}
+@keyframes gechan-sweat {
+  0% { transform: translateY(-1.5px); opacity: 0; }
+  20% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(2.5px); opacity: 1; }
+  100% { transform: translateY(4px); opacity: 0; }
+}
+
+/* ---- Boss monsters. data-state picks the pose, face, arms and aura. ------- */
+.monster { --arm: 0deg; --aura: 0.45; }
+.monster[data-state="hit"] { --arm: -16deg; }
+.monster[data-state="defeated"] { --arm: -20deg; --aura: 0; }
+.monster[data-state="triumphant"] { --arm: 14deg; --aura: 0.9; }
+
+.monster :is(.monster-pose, .monster-breath) { transform-origin: 80px 130px; }
+.monster .monster-arm-l { --dir: 1; transform-origin: 44px 100px; }
+.monster .monster-arm-r { --dir: -1; transform-origin: 116px 100px; }
+.monster .monster-arm { transform: rotate(calc(var(--dir) * var(--arm))); }
+.monster .monster-aura { opacity: var(--aura); }
+.monster .monster-star { transform-box: fill-box; transform-origin: center; }
+.monster [data-mouth="grin"] { transform-origin: 80px 106px; }
+
+.monster [data-eyes],
+.monster [data-mouth],
+.monster .monster-flash,
+.monster .monster-star { opacity: 0; }
+.monster:is([data-state="idle"], [data-state="triumphant"]) :is([data-eyes="open"], [data-mouth="grin"]),
+.monster:is([data-state="hit"], [data-state="defeated"]) :is([data-eyes="hurt"], [data-mouth="frown"]) { opacity: 1; }
+
+.monster[data-state="hit"] .monster-pose { transform: translateY(2px) scale(1.04, 0.94); }
+.monster[data-state="defeated"] .monster-pose { transform: scale(1.06, 0.55); opacity: 0.5; }
+.monster[data-state="triumphant"] .monster-pose { transform: scale(1.08); }
+.monster[data-state="triumphant"] [data-mouth="grin"] { transform: scale(1.14); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .monster :is(.monster-pose, .monster-arm, [data-mouth]) {
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease-out;
+  }
+  .monster :is([data-eyes], .monster-aura) { transition: opacity 200ms ease-out; }
+
+  :root:not([data-celebrations="off"]) .monster:not([data-state="defeated"]) .monster-breath { animation: monster-breath 2.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="idle"] .monster-arm { animation: monster-sway 2.6s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-pose { animation: monster-flinch 0.5s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-flash { animation: monster-flash 0.4s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="hit"] .monster-star { animation: monster-star 0.5s ease-out; }
+  :root:not([data-celebrations="off"]) .monster[data-state="defeated"] .monster-pose { animation: monster-sink 0.9s ease-in; }
+  :root:not([data-celebrations="off"]) .monster[data-state="triumphant"] .monster-pose { animation: monster-gloat 0.45s ease-in-out infinite alternate; }
+  :root:not([data-celebrations="off"]) .monster[data-state="triumphant"] .monster-arm { animation: monster-sway 0.45s ease-in-out infinite alternate; }
+}
+
+@keyframes monster-breath { to { transform: scale(1.015, 1.035); } }
+@keyframes monster-sway { to { transform: rotate(calc(var(--dir) * (var(--arm) + 8deg))); } }
+@keyframes monster-flinch {
+  0% { transform: none; }
+  18% { transform: translate(5px, -3px) rotate(6deg) scale(0.95, 1.05); }
+  45% { transform: translate(-3px, 0) rotate(-3deg) scale(1.06, 0.92); }
+  70% { transform: translate(1.5px, 2px) scale(1.02, 0.97); }
+}
+@keyframes monster-flash { from { opacity: 0.85; } }
+@keyframes monster-star {
+  0% { transform: scale(0.3); opacity: 1; }
+  55% { transform: scale(1.15) rotate(25deg); opacity: 1; }
+  100% { transform: scale(1.3) rotate(40deg); opacity: 0; }
+}
+@keyframes monster-sink {
+  0% { transform: none; opacity: 1; }
+  25% { transform: translateY(-4px) scale(0.94, 1.08); opacity: 1; }
+}
+@keyframes monster-gloat {
+  from { transform: scale(1.08); }
+  to { transform: translateY(-4px) scale(1.1, 1.06); }
+}
+
+/* ---- Region nodes. One small drawing per state; no idle loop. ------------- */
+.region-node :is(.region-node-react, .region-node-halo, .region-node-core) { transform-origin: 24px 24px; }
+.region-node .region-node-react {
+  transform: scale(calc(1 + 0.08 * var(--world-on, 0) - 0.14 * var(--world-press, 0)));
+}
+.region-node .region-node-halo {
+  opacity: calc(0.3 * var(--world-on, 0));
+  transform: scale(calc(0.8 + 0.2 * var(--world-on, 0)));
+}
+.region-node .region-node-core { transform: scale(calc(1 + 0.3 * var(--world-on, 0))); }
+.region-node .region-node-seal { transform-origin: 24px 26px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .region-node :is(.region-node-react, .region-node-core) { transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .region-node .region-node-halo { transition: opacity 160ms ease-out, transform 240ms ease-out; }
+  :root:not([data-celebrations="off"]) .region-node .region-node-seal {
+    animation: region-node-stamp 240ms var(--motion-ease-out, ease-out);
+  }
+}
+
+@keyframes region-node-stamp { from { opacity: 0; transform: scale(1.4); } }
