@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
+import { isHiddenSectionId, sectionTypeLabel } from "@/lib/lessons/hidden-sections";
 import {
   readingClasses,
   savePreference,
@@ -293,7 +294,7 @@ function LessonReaderContent({
 
   const completedIds = progress?.completedSectionIds ?? [];
   const absentProgress = completedIds.filter(
-    (id) => !lesson.sections.some((section) => section.id === id),
+    (id) => !isHiddenSectionId(id) && !lesson.sections.some((section) => section.id === id),
   ).length;
   const sectionIsStudied = (id: string) => completedIds.includes(id);
   const studiedCount = lesson.sections.filter((section) =>
@@ -310,7 +311,7 @@ function LessonReaderContent({
     if (section.title?.en) return { text: section.title.en, lang: "en" };
     if (translated) return { text: translated, lang: "en" };
     if (section.title?.zh) return { text: section.title.zh, lang: "zh-Hans" };
-    return { text: section.type.replaceAll("_", " "), lang: "en" };
+    return { text: sectionTypeLabel(section.type), lang: "en" };
   };
 
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;

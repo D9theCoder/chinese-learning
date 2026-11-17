@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isStudyPath } from "@/lib/navigation/study-destination";
 import { isStudyMarkId } from "@/lib/progress/ids";
-import { quizDifficulties, quizModes } from "@/lib/quiz/types";
+import { quizDifficulties, storedQuizModes } from "@/lib/quiz/types";
 import { backupPreferenceIds } from "@/lib/storage/preferences";
 import { isCanonicalId } from "@/lib/corpus/ids";
 import { isHanzi } from "@/lib/corpus/content";
@@ -205,7 +205,7 @@ const schemas = {
   // Finished quiz runs only; an unfinished run stays on this device.
   quizResults: z.object({
     id: z.string().min(1).max(100),
-    mode: z.enum(quizModes),
+    mode: z.enum(storedQuizModes),
     difficulty: z.enum(quizDifficulties).optional(),
     chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
     length: z.number().int().min(1).max(100),

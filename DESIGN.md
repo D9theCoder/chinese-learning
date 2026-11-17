@@ -347,11 +347,10 @@ A persisted layout preference in `lib/storage/preferences.ts` lets the learner c
 
 Express Learn (`/express`) is the single interactive learning surface: anything checked, stamped, or scored lives here. It inherits the copybook palette, role radii, typography, and flat surfaces while adapting interactive step-by-step patterns (one screenful per step on a phone, tap/choose controls, and bottom-of-screen instant feedback) rather than long scrolling forms.
 
-- **Four paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs and offering a "Say it" step where applicable), **Word list** (chapter-ordered vocabulary browser with detail sheets), **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check), and **Specialized HSK topics** (numerically ordered stamped route playing entries one at a time with device pronunciation and ending with a stamped recap; Upcoming levels remain non-actionable).
+- **Three paths into the corpus:** **By lesson** (lists lessons in numeric order and plays one lesson's sections as steps, reading and writing `lessonProgress` under canonical section IDs), **Word list** (chapter-ordered vocabulary browser with detail sheets), and **Grammar** (pattern index grouped `word` / `phrase` / `sentence` with pattern cells, one-line English gloss, lesson number, studied seal, per-group counts, and worked detail pages with stepped examples plus a source-backed "build the sentence" word-bank check).
 - **One step engine.** All activity paths share the same step components (`ChoiceTile`, `ResultBand`, `Seal`, `Progress`, `Bubble`, and `HanziCells`). Interactive exercises present one prompt per screen with tappable word banks or choices (retaining a keyboard path) and check one answer at a time without revealing unattempted answers.
 - **Links and attribution.** Every step carries a **See in lesson** link (`sourceLink`) that opens the canonical book on the right slide/fragment. Printed pinyin stays whole beside its Hanzi without per-character guesses. App-authored study tips, tone-change notes, and fun facts live in `Bubble` popovers with a visible **Study tip** attribution distinct from source text, and device speech keeps its availability/attribution notice.
 
-- **Say it.** Vocabulary and dialogue steps in the by-lesson path carry an optional "Say it" disclosure that mounts the shared speaking step (`components/speech/SpeakingStep.tsx`) only when opened, so the microphone is never requested unprompted. Recognition feedback and tone feedback are shown separately; the result is practice feedback, never a saved score or a review rating.
 - **Exercise misses feed Review.** When a scored attempt is saved, the Hanzi answers of its missed prompts are kept per device; the Review smart queue promotes the same lesson's own words that appear in them ("missed in an exercise"), and a clean attempt clears them.
 
 Phone content stays in one reading column above the safe-area-aware bottom bar (and above `ResultBand` when active). At the desktop rail breakpoint, retain a single content column until there is enough room for an optional selector beside the material; never force a split at tablet widths. Selectors discover mounted chapters and configured HSK collections dynamically.
@@ -400,7 +399,7 @@ Three shapes stay round because they are pictures, not interface: the header's s
 
 Requested by the owner (updated for Decisions 6 and 7).
 
-- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises, tips, and "Say it" speaking live in Express Learn ("by lesson" alongside Word list, Grammar, and Topics).
+- **Lessons as the book; Express as the workshop.** The lesson reader shows canonical sections only (minus the items the owner removed on 2026-11-17: tone-drill chants and pair or group activities, listed in `lib/lessons/hidden-sections.ts`; kept solo drills are headed **Practice**) (Paged by default, Full page via layout toggle) with no answer fields or gamification; interactive section steps, exercises and tips live in Express Learn ("by lesson" alongside Word list and Grammar).
 - **Review fills itself.** On opening Review, the smart queue tops the pile of
   never-rated cards from the learner's own records: quiz misses first,
   then flags, then words containing a character written with mistakes, then
@@ -556,8 +555,8 @@ At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
 reading column so their touch-sized tabs wrap instead of widening the document.
 
-Each document title identifies its task. Lesson, Express chapter, grammar-detail,
-and topic titles use the corresponding source or reviewed collection heading;
+Each document title identifies its task. Lesson, Express chapter and grammar-detail
+titles use the corresponding source or reviewed heading;
 titles never include learner records or search terms. Scrollable source-table
 regions include their section and entry context so repeated tables remain
 distinguishable in landmark navigation.
@@ -653,7 +652,7 @@ existing device write succeeds. Review's caught-up state adds a quiet check;
 Again, Hard, Good, and Easy retain equal secondary-button emphasis and describe
 recall, not a correctness grade. Exercise saves stay ungraded when no key
 exists, become scored when supplied keys produce deterministic 0–100 practice
-feedback, and are self-rated for personal speaking and writing; none of these
+feedback, and are self-rated for personal speaking-prompt and writing exercises (answered in writing; nothing is recorded); none of these
 scores are review ratings.
 
 Bookmarks use the owned `BookmarkIcon` and destructive red with a visible or accessible
@@ -711,7 +710,7 @@ well as the stroke-data license.
   Assign Hanzi, pinyin (including its missing-content label), and supporting
   metadata to three explicit grid rows. Center the detail arrow across all
   three rows beside the sound and flag controls; stack metadata with a 4px gap
-  so wrapped meanings and writing cues retain their spacing in words and topics.
+  so wrapped meanings and writing cues retain their spacing in words and grammar.
 - **Grammar:** three labeled navigation rows lead to Word grammar, Phrase
   grammar, and Sentence grammar. Detail pages group a source heading, Chinese
   explanation, supplied English or attributed learning aid, source tables, and
@@ -719,11 +718,6 @@ well as the stroke-data license.
   without duplicating the canonical record or suggesting missing examples exist.
   Collection study actions share the navigation text's horizontal inset: 24px,
   reducing to 18px at the existing 420px phone breakpoint.
-- **HSK topics:** numerically ordered level rows lead to topic rows and source
-  learning entries. HSK 1 has reviewed selections; configured later levels say
-  Upcoming and have no actionable empty course. Show actual collection counts.
-  The title **40 essential sentences** requires 40 validated distinct selections;
-  partial collections use their actual count and explicit draft status.
 - **Pronunciation:** compose `Button` with a labeled sound icon. A screen
   note says **Device pronunciation** with a short availability status; the
   explanation of synthesized audio, voice-setup guidance, and **Recheck voices**
@@ -855,8 +849,9 @@ Requested by the owner so the whole product shares the quiz's bold character.
 
 Requested by the owner.
 
-- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list,
-  Grammar and Topics tiles carry a two-character calligraphic mark in the top-right
+- **Express hub layout.** With three tiles on the two-column hub, the Grammar tile spans both columns from the `md` breakpoint so no cell is left empty; stage C replaces this home.
+- **Hub tile marks.** Home's Review, Quiz and Saved tiles and Express's Word list
+  and Grammar tiles carry a two-character calligraphic mark in the top-right
   corner instead of a typed Hanzi with pinyin. Brush forms are baked from Zhi Mang
   Xing and seal forms from the Kaiyuan small-seal set (both OFL; texts and pinned
   sources in `components/ui/hub-glyphs.LICENSE.md`) by `scripts/generate-hub-glyphs.mjs`
@@ -893,7 +888,8 @@ Requested by the owner.
   switch keeps animating live. Settings offers the same preference as a segmented
   **Appearance** control. Choosing the device's own theme from the header returns
   to Match device.
-- **Quiz mode art.** The eight game tiles share one `120:72` window (`.quiz-mode-window`, `aspect-ratio`) holding a `viewBox="0 0 120 72"` illustration, so every tile is the same size whatever its label. Each illustration rests as a calm, centred picture and tells one 3.2 second story while its tile is hovered, focused or chosen: Flash cards fan, flip and stamp a seal; Fill in the blanks tries a wrong tile then drops the right one in; Multiple choice moves a cursor from a wrong answer to the right one; Listen and pick plays equaliser bars to the heard tile; Pair lanterns ties two pairs and lights the lantern; Sentence scramble hops tiles into their slots and underlines the sentence; Tone lantern glides a lantern along the third-tone contour; Say it pops each printed syllable under its Hanzi. Anything that appears only during the story (seals, sparkles, halos, rings) is hidden at rest, because the history tickets show the resting picture. Motion animates `transform`, `opacity`, `fill`, `stroke` and `stroke-dashoffset` only, and reduced motion leaves the art at rest.
+- **Quiz mode art.** The seven game tiles share one `120:72` window (`.quiz-mode-window`, `aspect-ratio`) holding a `viewBox="0 0 120 72"` illustration, so every tile is the same size whatever its label. Each illustration rests as a calm, centred picture and tells one 3.2 second story while its tile is hovered, focused or chosen: Flash cards fan, flip and stamp a seal; Fill in the blanks tries a wrong tile then drops the right one in; Multiple choice moves a cursor from a wrong answer to the right one; Listen and pick plays equaliser bars to the heard tile; Pair lanterns ties two pairs and lights the lantern; Sentence scramble hops tiles into their slots and underlines the sentence; Tone lantern glides a lantern along the third-tone contour. Anything that appears only during the story (seals, sparkles, halos, rings) is hidden at rest, because the history tickets show the resting picture. Motion animates `transform`, `opacity`, `fill`, `stroke` and `stroke-dashoffset` only, and reduced motion leaves the art at rest.
+- **Listening item.** `components/exercises/ListeningItem.tsx` is the one reusable listening question outside the quiz: a raised 72×64 play tile in the same 3px-edge pressable language as `ChoiceTile` (night face, gold speaker, gold-tinted edge so it holds on the dark theme; three bars rise while it plays, still under reduced motion; bundled recording for bare pinyin, device voice for Hanzi, never autoplay), three or four `ChoiceTile`s with 1–4 key hints, and a `ResultBand` that appears on the first pick and locks the item. A correct pick is worth one point (`lib/exercises/listening.ts`, which also builds distinct, seeded options and the tone-listening variant: hear a syllable, pick its tones). It never shows the heard text before the answer, and with no Mandarin voice it disables playback and shows the device-pronunciation notice.
 - **Listen and pick.** The quiz's fourth game plays a word through device
   pronunciation and offers four Hanzi whose toned pinyin all differ. The card holds
   one 96px night play button (gold icon, ink rings spreading while it speaks); after

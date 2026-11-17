@@ -1,4 +1,5 @@
 "use client";
+import { isHiddenSectionId } from "@/lib/lessons/hidden-sections";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
@@ -25,7 +26,7 @@ export function LessonsHero({ lessons }: { lessons: LessonSummary[] }) {
   const studiedBy = new Map<string, number>();
   for (const entry of progress ?? []) {
     const prefix = `${entry.lessonId}-s`;
-    studiedBy.set(entry.lessonId, entry.completedSectionIds.filter((id) => id.startsWith(prefix)).length);
+    studiedBy.set(entry.lessonId, entry.completedSectionIds.filter((id) => id.startsWith(prefix) && !isHiddenSectionId(id)).length);
   }
   const started = lessons.filter((lesson) => (studiedBy.get(lesson.id) ?? 0) > 0);
   const sections = [...studiedBy.values()].reduce((sum, count) => sum + count, 0);

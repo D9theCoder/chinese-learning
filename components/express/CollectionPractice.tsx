@@ -230,9 +230,6 @@ export default function CollectionPractice({
           <T>Save and leave practice</T>
         </Button>
       </SessionHeading>
-      {current.context?.length ? (
-        <p className="small muted"><T>From a source dialogue. Reveal the answer to see the preceding turn.</T></p>
-      ) : null}
       <p className="text-(length:--type-review) text-center my-7 mx-0 font-[450] review-front" lang="zh-Hans">
         {hanzi}
       </p>
@@ -241,13 +238,6 @@ export default function CollectionPractice({
       </p>
       {session.revealed ? (
         <div className="pt-4 border-t border-t-border practice-answer">
-          {current.context?.map((context) => (
-            <div key={context.locator.itemId}>
-              <span className="small muted"><T>Previous source turn</T></span>
-              <p lang="zh-Hans">{text(context.record.hanzi)}</p>
-              <p>{context.english.text ?? t("Meaning not supplied")}</p>
-            </div>
-          ))}
           {current.locator.kind === "grammar" ? (
             <SourceContent value={current.record} translations={current.aids} context="Grammar answer" />
           ) : (

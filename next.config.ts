@@ -57,6 +57,10 @@ const config: NextConfig = {
       "./scripts/build_express_catalog.py",
     ],
   },
+  async redirects() {
+    // Specialized HSK topics were removed; old links and bookmarks land on Express Learn.
+    return [{ source: "/express/topics/:path*", destination: "/express", permanent: true }];
+  },
   async headers() {
     return [
       {

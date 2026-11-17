@@ -420,7 +420,7 @@ function addClassroomSection(plan: LessonLearningPlan, section: Section): void {
     addUnavailable(
       plan,
       section,
-      "Classroom-only activity items are withheld because no solo-usable models or items are supplied for them.",
+      "Some practice items are withheld because no solo-usable models or items are supplied for them.",
     );
   }
   if (!retained && !removed) {
@@ -428,7 +428,7 @@ function addClassroomSection(plan: LessonLearningPlan, section: Section): void {
     addUnavailable(
       plan,
       section,
-      "This classroom activity contains instructions only; it has no supplied solo-usable model or items.",
+      "This practice section contains instructions only; it has no supplied solo-usable model or items.",
     );
   }
 }

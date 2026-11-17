@@ -57,7 +57,7 @@ export function MaterialToolbar({
           </span>
         </summary>
         <div className={cn(expressControlsClass, "express-controls")}>
-          {branch !== "topics" && book && (
+          {book && (
             <LabeledField label={t("Chapter")} htmlFor="express-chapter">
               <Select
                 value={String(chapterNumber ?? "all")}

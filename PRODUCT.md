@@ -43,7 +43,7 @@ Make the supplied textbook corpus usable for canonical reading and lookup alongs
 
 **Textbook lessons (`/lessons`) is the book:** the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, **Grammar**, and **Specialized HSK topics**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, and **Grammar**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -195,18 +195,6 @@ baseline validation is recorded in
   practice. Categories are reviewed app metadata attached to canonical grammar
   IDs; explanations, examples, and tables resolve from source records. A category
   must not imply the textbook explicitly used that classification.
-- **Specialized HSK topics:** level-grouped, curated textbook selections
-  stepped sequentially with device pronunciation and a recap. HSK 1
-  initially offers the requested Personal information, Social, Objects, Numbers,
-  Time, Places, and Food topics, plus corpus-supported extensions described in
-  the plan. A curated **40 essential sentences** collection targets 40 distinct,
-  useful source sentences. Publish that exact title only after selection,
-  provenance, context, and distinctness checks pass. Never manufacture sentences
-  or pad a collection to meet the target.
-- **Curated topics only:** confirmed by the owner on 2026-10-14. Everyone sees
-  the same reviewed collections. Adaptive recommendations, personalized sentence
-  generation, favorite-topic management, and a new learner profile are outside
-  the first release.
 - HSK labels identify app study collections. Each collection records its book
   coverage and alignment status. Official HSK alignment remains unverified until
   a named syllabus and item mapping are reviewed; current HSK 1 must not absorb
@@ -230,12 +218,12 @@ baseline validation is recorded in
   client adapter; it requires no JS library or backend speech service. Prefer
   a local Mandarin voice and report unavailable voices clearly. Printed pinyin
   remains authoritative; synthesis is not verified textbook audio and may differ
-  on polyphonic characters. Speaking practice may record audio locally for
-  playback and self-rating; recordings never leave the device and are not saved
-  with attempts. Automatic transcript comparison is used only where the browser
-  offers on-device Mandarin recognition, is labeled a content match, and never
-  claims pronunciation or tone accuracy. No cloud recognizer fallback is used;
-  remote speech providers remain a future decision.
+  on polyphonic characters. The app has no speaking or recording exercises:
+  on-device recognition is missing in many browsers, so pronunciation is
+  practised by listening (Listen and pick, tone listening, listening items) and
+  never graded from the learner's voice. Only the AI tutor's dictation uses the
+  microphone, on this device. No cloud recognizer is used; remote speech
+  providers remain a future decision.
 - Previously loaded Search and Express responses can be reused from device cache.
   Uncached source material and lesson pages still require the private server.
   Express browsing does not mark lessons complete or enroll review cards automatically; existing
@@ -397,7 +385,7 @@ unavailable or failed. Recording notices render only for playback errors.
   answer fields or scoring; exercises link out with **Practise this**; listening
   sections offer labelled device pronunciation). Express Learn (`/express`)
   absorbs the Learning view as its **by lesson** path and hosts all stepped,
-  checked, stamped, or scored learning alongside Word list, Grammar, and Topics,
+  checked, stamped, or scored learning alongside Word list and Grammar,
   linked back with **See in lesson** and preserving `lessonProgress`.
 - Review enrolls automatically from the learner's own records (quiz misses,
   flags, handwriting mistakes, studied lessons), with a visible explanation, an
@@ -409,6 +397,34 @@ unavailable or failed. Recording notices render only for playback errors.
   `#f4f4f0`, grid green, cinnabar seal) and role-based corners (`0px` cells and
   seals, `8px` surfaces, `12px` pressable controls with a collapsing 3px bottom
   edge); see DESIGN.md.
+
+## Owner-directed removals, 2026-11-17
+
+Learner-facing surfaces hide these textbook items in the rendering layer
+(`lib/lessons/hidden-sections.ts`); the canonical corpus, IDs and indexes are
+unchanged, and printed exercise numbers are not renumbered.
+
+- **Tone drills:** the three four-tone chants (`dc2-ec1-l01-pe02`,
+  `dc2-ec1-l02-pe02`, `dc2-ec1-l03-pe02`) are hidden from the Lessons reader
+  (Paged and Full page), its minimap and counts, and the Express by-lesson
+  runner. The rest of each phonetics exercise section stays.
+- **Pair and group work:** no activity that needs two or more people is shown
+  (partner spelling, "ask each other", small-group Q&A, and the partner
+  "Dialogue practice" exercise `dc2-ec1-l04-ex07`). Solo-usable drills from
+  the textbook's in-class activity sections stay as ordinary **Practice**
+  sections; the "class activity" name no longer appears in the UI. The
+  vocabulary category "Classroom expression" is unchanged. Per-item decisions
+  live in `lib/lessons/hidden-sections.ts`.
+- **Specialized HSK topics:** the Topics path, its curated collections (including
+  the 40 essential sentences), the topic data and every code dependency are gone:
+  Express routes and API, the Express hub tile, Review topic-sentence queueing
+  and the Home description. `/express/topics/*` redirects permanently to
+  `/express`. Old backups that hold topic practice sessions or topic study
+  destinations still import; saved places inside topics are ignored by Home, and
+  sentence review cards already created from topics stay as ordinary sentence
+  cards. Flagged had no topic category, so it is unchanged, and the tutor prompt
+  only mentions HSK preparation in general, so it is unchanged. The earlier
+  "Specialized HSK topics" and "Curated topics only" statements are withdrawn.
 
 ## Accessibility & Inclusion
 

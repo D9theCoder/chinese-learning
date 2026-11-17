@@ -1,10 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { BookIcon, LanguagesIcon, ListIcon, MessagesIcon } from "@/components/icons";
+import { BookIcon, LanguagesIcon, ListIcon } from "@/components/icons";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { HubTile } from "@/components/ui/hub-tile";
-import { studyMark, vocabularyMark, grammarMark, topicsMark } from "@/components/ui/hub-glyphs.generated";
+import { studyMark, vocabularyMark, grammarMark } from "@/components/ui/hub-glyphs.generated";
 import { LabeledField } from "@/components/ui/labeled-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -17,7 +17,6 @@ import type { ExpressOverview } from "@/lib/express/types";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
-import { CourseTopics, UpcomingCourseRow } from "./CourseTopics";
 import { ExpressLessons } from "./ExpressLessons";
 import { ExpressLessonRunner } from "./ExpressLessonRunner";
 import { ExpressLoading, ExpressMenu, Failure, MenuRow, PageHeading, expressControlsClass } from "./express-shared";
@@ -62,16 +61,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
   const t = useT();
   const router = useRouter();
   if (!path.length) {
-    // When configuration publishes exactly one HSK level, its topics are one
-    // step away; the complete level view stays at /express/topics.
-    const publishedCourses = overview.courses.filter((course) => course.status === "published");
     const chapterCount = overview.books.reduce((sum, book) => sum + book.chapters.length, 0);
-    const hskHref =
-      publishedCourses.length === 1 ? `/express/topics/${publishedCourses[0].id}` : "/express/topics";
-    const hskDescription =
-      publishedCourses.length === 1
-        ? t("Everyday Chinese, curated from your textbook. Start with HSK {level}.", { level: publishedCourses[0].level })
-        : t("Useful Chinese for everyday situations.");
     return (
       <>
         <PageHeading title={t("Express Learn")} description={t("A few words. A useful pattern. Something to say.")} />
@@ -95,23 +85,12 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           />
           <HubTile
             href="/express/grammar"
+            className="md:col-span-2"
             title={t("Grammar")}
             icon={<LanguagesIcon aria-hidden="true" />}
             glyph={grammarMark}
             description={t("Understand how words fit together.")}
             detail={t("{count} points · Word, phrase & sentence", { count: overview.coverage.grammar - overview.coverage.unclassified })}
-          />
-          <HubTile
-            href={hskHref}
-            title={t("Specialized HSK topics")}
-            icon={<MessagesIcon aria-hidden="true" />}
-            glyph={topicsMark}
-            description={hskDescription}
-            detail={
-              publishedCourses.length === 1
-                ? t("App-curated collections · HSK {level}", { level: publishedCourses[0].level })
-                : t("App-curated collections")
-            }
           />
         </div>
         <FloatingFunFact />
@@ -214,32 +193,6 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
       </PronunciationProvider>
     );
   }
-  if (path[0] === "topics" && path.length === 1)
-    return (
-      <>
-        <PageHeading
-          title={t("Specialized HSK topics")}
-          description={t("Choose a collection, then a situation you want to explore.")}
-          back={{ href: "/express", label: t("Express Learn") }}
-        />
-        <ExpressMenu>
-          {overview.courses.map((course) =>
-            course.status === "published" ? (
-              <MenuRow
-                key={course.id}
-                href={`/express/topics/${course.id}`}
-                title={t("HSK {level}", { level: course.level })}
-                description={t("Everyday Chinese, curated from your textbook.")}
-                detail={t("{collections} collections · {entries} source entries", { collections: course.topicCount, entries: course.entryCount })}
-              />
-            ) : (
-              <UpcomingCourseRow key={course.id} level={course.level} />
-            ),
-          )}
-        </ExpressMenu>
-      </>
-    );
-  if (path[0] === "topics" && path.length === 2) return <CourseTopics courseId={path[1]} />;
   return (
     <PronunciationProvider>
       <MaterialSurface path={path} overview={overview} />

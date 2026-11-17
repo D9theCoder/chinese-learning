@@ -51,33 +51,14 @@ for (const phone of [false, true]) {
 // in WebKit; these tests exercise the app's own source cache.
 test.use({ serviceWorkers: "block" });
 
-test("chapter jump and configured HSK shortcuts retain complete level access", async ({ page }) => {
+test("chapter jump reaches any chapter and the hub has no HSK topics door", async ({ page }) => {
   await page.goto("/express/words");
   await page.getByRole("combobox", { name: "Jump to chapter" }).click();
   await page.getByRole("option", { name: /^Chapter 15 / }).click();
   await expect(page).toHaveURL(/\/express\/words\/dc2-ec1\/15$/);
   await expect(page.locator(".express-word-row").first()).toBeVisible();
   await page.goto("/express");
-  await page.getByRole("link", { name: /^Specialized HSK topics/ }).click();
-  await expect(page).toHaveURL(/\/express\/topics\/hsk-1-curated$/);
-  await page.getByRole("link", { name: "All HSK levels", exact: true }).click();
-  await expect(page).toHaveURL(/\/express\/topics$/);
-  await expect(page.getByText("Upcoming", { exact: true })).toHaveCount(2);
-  for (const published of [0, 2]) {
-    await page.route(/\/api\/corpus\/express(\?.*)?$/u, async (route) => {
-      const response = await route.fetch();
-      const value = await response.json();
-      value.data.courses.forEach((course: { status: string }, i: number) => { course.status = i < published ? "published" : "upcoming"; });
-      await route.fulfill({ response, json: value });
-    });
-    await page.goto("/settings?section=data");
-    await page.getByRole("button", { name: "Clear cached study content", exact: true }).click();
-    await expect(page.getByText("Cached study content cleared. Your learning records were kept.")).toBeVisible();
-    await page.goto("/express");
-    await page.getByRole("link", { name: /^Specialized HSK topics/ }).click();
-    await expect(page).toHaveURL(/\/express\/topics$/);
-    await page.unroute(/\/api\/corpus\/express(\?.*)?$/u);
-  }
+  await expect(page.getByRole("link", { name: /HSK topics/ })).toHaveCount(0);
 });
 
 test("whole first material fits above navigation with either speech fixture", async ({ browser, baseURL }) => {
@@ -97,7 +78,6 @@ test("whole first material fits above navigation with either speech fixture", as
     try {
       for (const [name, path, selector] of [
         ["chapter15", "/express/words/dc2-ec1/15", ".express-word-row:first-child .vocab-row"],
-        ["essentials", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance .zh"],
       ]) {
         await page.goto(path);
         await expect(page.locator(selector).first()).toBeVisible();
