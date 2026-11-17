@@ -5,8 +5,10 @@ export const LEVELS_PER_ASSESSMENT = 3;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+/** The URL and file segment of a region: order 3 -> `r03`. */
+export const regionKey = (order: number) => `r${pad(order)}`;
 /** `hsk-1` + 3 -> `hsk-1-r03`. */
-export const regionId = (planetId: string, order: number) => `${planetId}-r${pad(order)}`;
+export const regionId = (planetId: string, order: number) => `${planetId}-${regionKey(order)}`;
 export const levelNodeId = (region: string, index: number) => `${region}-l${index}`;
 export const assessmentNodeId = (region: string, index: number) => `${region}-a${index}`;
 export const bossNodeId = (region: string) => `${region}-boss`;

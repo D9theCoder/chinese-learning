@@ -8,6 +8,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 - `components/`: feature-grouped React components; shared primitives in `components/ui/`.
 - `lib/`: corpus retrieval, IndexedDB storage, review scheduling, and handwriting logic.
 - `manifest.json`, `books/`, and `schemas/`: canonical textbook corpus and JSON schemas; `generated/` contains derived search indexes.
+- `content/express/`: authored Express world content (region files and the cast), validated against `schemas/express-*.schema.json`; planet config and world logic live in `lib/express/world/`. Never edit `books/` for it.
 - `scripts/`: corpus validation, retrieval, and asset generators. `public/` holds icons and licensed stroke geometry.
 - `tests/`: unit, component, browser, and Python retrieval checks. `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
 
@@ -21,7 +22,7 @@ Requires Node.js 22.22.2+, Python 3, and Python `jsonschema`.
 - `npm run lint` / `npm run typecheck`: run ESLint and strict TypeScript checks.
 - `npm test`: run Vitest unit and component tests.
 - `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
-- `npm run corpus:check`: validate source and reconcile indexes on a temporary copy.
+- `npm run corpus:check`: validate source and reconcile indexes on a temporary copy, then validate the authored Express content (`npm run express:content` runs only that part).
 - `npm run corpus:types` / `npm run hanzi:prepare`: regenerate application types/validators and local stroke assets.
 - `python3 scripts/prepare-hanzi-font.py` (needs Python `fonttools` and `brotli`): rebuild the Kai Hanzi font subset. Run it whenever corpus or interface Hanzi change, including authored study aids; characters outside the subset fall back to the system font.
 

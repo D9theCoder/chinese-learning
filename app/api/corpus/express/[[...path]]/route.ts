@@ -22,6 +22,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
       case "grammar": data = await service.grammar(options); break;
       case "grammarIndex": data = await service.grammarIndex(options.book); break;
       case "grammarDetail": data = await service.grammarDetail(options.book ?? "", resource.category, resource.id); break;
+      case "planets": data = { planets: await service.planets() }; break;
+      case "region": data = await service.region(resource.planetId, resource.order); break;
     }
     const browse = data as { available?: number; entries?: unknown[]; next_cursor?: string | null };
     return corpusJson(service.envelope(data, {

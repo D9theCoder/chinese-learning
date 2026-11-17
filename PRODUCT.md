@@ -195,16 +195,18 @@ baseline validation is recorded in
   practice. Categories are reviewed app metadata attached to canonical grammar
   IDs; explanations, examples, and tables resolve from source records. A category
   must not imply the textbook explicitly used that classification.
-- HSK labels identify app study collections. Each collection records its book
-  coverage and alignment status. Official HSK alignment remains unverified until
-  a named syllabus and item mapping are reviewed; current HSK 1 must not absorb
-  every textbook item automatically. Word list and Grammar retain full textbook
+- HSK labels identify app planets, each listing the books it covers. Official
+  HSK alignment remains unverified until a named syllabus and item mapping are
+  reviewed; the loaded book is kept as it teaches (D1), and the app records no
+  alignment flag. Word list and Grammar retain full textbook
   coverage independently of the selected HSK collection.
-- HSK 2, HSK 3, and later levels are configuration-driven future collections.
-  Show configured unavailable levels as Upcoming with no invented counts or
-  sample lessons. Make them available only after their corpus and curation pass
+- HSK 2 and later levels are configuration-driven planets (see the Express
+  world below). Show configured unavailable levels as locked with no invented
+  counts or sample lessons. Make them available only after their corpus and curation pass
   the same validation. Never relabel current records to populate a future level.
-- All Chinese learning material resolves to canonical corpus records. Curated
+- In Word list, Grammar and the Lessons reader, all Chinese learning material
+  resolves to canonical corpus records (the Express world below is the owner's
+  scoped exception). Curated
   titles, category assignments, ordering, and eligibility decisions live in
   separate app metadata containing source references, not copied learning text.
   Reuse existing English aids with documented provenance and source-English
@@ -354,6 +356,60 @@ lanterns), the daily fun fact, playing a word when its sheet opens, and
 Celebrations (Full, Subtle, Off; the device's reduced-motion setting always
 wins). Each is a backed-up preference with a default; older backups restore to
 the defaults.
+
+## Express world, 2026-11-17
+
+Owner decisions (handoff `docs/kanban/ongoing/express-revamp-00-overview.md`,
+D1 to D10 and G1 to G9) that replace the four Express paths with one world.
+Architecture and data are implemented (stage C1); the screens that render the
+world are not built yet, so `/express` still shows the existing hub until they
+ship.
+
+- **Hierarchy.** Planet (an HSK level) → region (a book lesson) → levels, an
+  assessment after every third level, and one boss. The loaded book,
+  *Developing Chinese (2nd Ed.) Elementary Comprehensive Course 1*, is the HSK 1
+  planet and its 15 lessons are its 15 regions. Planets are configuration
+  (`lib/express/world/planets.json`): HSK 2 and later are locked, have no books
+  and no content, and a later official, legally obtained book is mounted by
+  configuration and authored content only. The syllabus size (HSK 3.0 or the
+  older six levels) is undecided and is the length of that list.
+- **No forced order.** Every region and level of a published planet is open;
+  replaying is always allowed; there is no placement test.
+- **Express may diverge from the book; the Lessons reader may not.** In Express
+  only, the owner is the author: example sentences, tone practice, character
+  names, fun facts, grammar explanations and exercises may be newly written.
+  The **vocabulary** taught stays the book's, and nothing may cross planets.
+  Authored text is labelled `"origin": "authored"` and shown as app-written,
+  never as textbook text; records quoting the book carry `"origin": "source"`
+  and the canonical id. The Lessons reader, Word list, Grammar pages and the
+  corpus keep the source-fidelity rules above unchanged. No external reviewer
+  checks authored Chinese for now. Ge-chan is the protagonist and a small app
+  cast (`content/express/cast.json`) replaces the book's characters in Express.
+- **Vocabulary scope.** A region's authored text and items may use only words
+  taught in its own lesson or an earlier lesson of the same planet, plus its
+  cast names and an explicit per-region allowlist. `npm run corpus:check` (and
+  so `npm run build`) enforces this with `scripts/validate-express-content.mjs`,
+  together with answer keys, node structure, boss and assessment pool size and
+  cast references.
+- **Scoring.** Every item in an assessment or boss is scored; levels use the
+  same items with feedback and no grade. Items are worth 1 point; a match-pairs
+  set is one point earned only when every pair is right; a handwritten
+  character is 1 point scaled by its stroke mistakes (0 → 100%, 1 → 80%,
+  2 → 70%, 3 → 60%, 4 or more → 0%), taking the mistake count of the writing
+  checker (hints do not add mistakes there, so they do not here). Score =
+  round(100 × earned / possible). There is no speaking item anywhere.
+- **Boss and progress.** The boss pass mark is 75 on the displayed (rounded)
+  score; below it the region shows "Boss not defeated" and may be retried
+  without limit. A region is cleared by a best boss score of 75 or more and a
+  planet is complete when every region is cleared. A level is done when its last
+  step is reached. An assessment shows its answer key after scoring, keeps only
+  its best score and never counts toward progress. Boss and assessment papers
+  are drawn with a stored seed from a pool larger than one paper, so a resume
+  shows the same paper and a retry a new one. Lifelines are deferred.
+- **Storage.** Express world progress lives in IndexedDB version 9
+  (`worldNodes`, `worldAttempts`, and the device-only `worldSessions`); nodes
+  and finished attempts are in backups and older backups import unchanged.
+  Express progress is separate from Lessons progress (`lessonProgress`).
 
 ## Product Principles
 
