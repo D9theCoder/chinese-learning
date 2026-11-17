@@ -23,6 +23,8 @@ import {
   type Locator,
   type PlanetRegionSummary,
   type PlanetsMapResponse,
+  type WorldWordsRegion,
+  type WorldWordsResponse,
 } from "./types";
 import type { ExpressSource } from "./catalog.server";
 import planetFile from "./world/planets.json";
@@ -410,9 +412,61 @@ export async function createExpressService(source: ExpressSource, language: Lang
     }
     return { planets: allPlanets, regionSummaries, coverage: catalog.coverage };
   }
+  async function worldWords(): Promise<WorldWordsResponse> {
+    const allPlanets = await planets();
+    const activePlanet = allPlanets.find((planet) => planet.status === "published") ?? allPlanets[0];
+    if (!activePlanet) throw new ExpressRequestError("No published planet is available.", 404);
+    const repoCache = new Map<string, Awaited<ReturnType<typeof source.repository>>>();
+    const wordLocatorsByLesson = new Map<string, Locator[]>();
+    for (const locator of catalog.records) {
+      if (locator.kind !== "word") continue;
+      const key = `${locator.bookId}:${locator.lessonNumber}`;
+      const list = wordLocatorsByLesson.get(key) ?? [];
+      list.push(locator);
+      wordLocatorsByLesson.set(key, list);
+    }
+    const regions: WorldWordsRegion[] = await Promise.all(
+      activePlanet.regions.map(async (ref) => {
+        const content = await readRegionContent(activePlanet.id, ref.order);
+        let repo = repoCache.get(ref.bookId);
+        if (!repo) {
+          repo = await source.repository(ref.bookId);
+          repoCache.set(ref.bookId, repo);
+        }
+        const lesson = await repo.getLesson(ref.lessonNumber, language);
+        const locators = [...(wordLocatorsByLesson.get(`${ref.bookId}:${ref.lessonNumber}`) ?? [])].sort(
+          (a, b) => a.sectionOrder - b.sectionOrder || a.order - b.order,
+        );
+        const entries = await Promise.all(locators.map(project));
+        const groups: { id: string; title: string; entries: LearningEntry[] }[] = [];
+        for (const entry of entries) {
+          const last = groups[groups.length - 1];
+          if (!last || last.id !== entry.locator.sectionId) {
+            groups.push({ id: entry.locator.sectionId, title: entry.group, entries: [entry] });
+          } else {
+            last.entries.push(entry);
+          }
+        }
+        return {
+          id: ref.id,
+          planetId: activePlanet.id,
+          order: ref.order,
+          lessonNumber: ref.lessonNumber,
+          lessonId: ref.lessonId,
+          bookId: ref.bookId,
+          title: content?.title ?? null,
+          lessonTitle: lesson ? object(lesson.title) : {},
+          wordCount: entries.length,
+          groups,
+        };
+      }),
+    );
+    const totalWords = regions.reduce((sum, region) => sum + region.wordCount, 0);
+    return { planetId: activePlanet.id, planetTitle: activePlanet.title, regions, totalWords };
+  }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, planets, planetsMap, region, envelope };
+  return { overview, lessons, lessonDetail, words, worldWords, grammar, grammarIndex, grammarDetail, planets, planetsMap, region, envelope };
 }

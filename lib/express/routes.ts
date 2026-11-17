@@ -64,6 +64,7 @@ export type ExpressResource =
   | { kind: "lessons" }
   | { kind: "lessonDetail"; lessonNumber: number }
   | { kind: "words" }
+  | { kind: "worldWords" }
   | { kind: "grammar" }
   | { kind: "grammarIndex" }
   | { kind: "grammarDetail"; category: string; id: string }
@@ -78,6 +79,7 @@ export function parseExpressResource(path: string[]): ExpressResource | null {
   if (branch === "lessons" && path.length === 2 && /^[1-9]\d?$/.test(first))
     return { kind: "lessonDetail", lessonNumber: Number(first) };
   if (branch === "words" && path.length === 1) return { kind: "words" };
+  if (branch === "world-words" && path.length === 1) return { kind: "worldWords" };
   if (branch === "grammar" && path.length === 1) return { kind: "grammar" };
   if (branch === "grammar-index" && path.length === 1) return { kind: "grammarIndex" };
   if (branch === "grammar" && path.length === 3) return { kind: "grammarDetail", category: first, id: second };
@@ -100,6 +102,7 @@ export function expressUrl(resource: ExpressResource, params?: URLSearchParams):
     case "lessons": path = "/lessons"; break;
     case "lessonDetail": path = `/lessons/${resource.lessonNumber}`; break;
     case "words": path = "/words"; break;
+    case "worldWords": path = "/world-words"; break;
     case "grammar": path = "/grammar"; break;
     case "grammarIndex": path = "/grammar-index"; break;
     case "grammarDetail": path = `/grammar/${segment(resource.category)}/${segment(resource.id)}`; break;

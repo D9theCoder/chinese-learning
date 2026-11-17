@@ -557,6 +557,225 @@
   }
 }
 
+/* ---------- Express World inputs, buttons & sound contrast ---------- */
+
+.express-world [data-slot="input"].world-search-input {
+  background: var(--world-space-well);
+  border-color: var(--world-border-strong);
+  color: var(--world-ink);
+  min-height: 44px;
+}
+
+.express-world [data-slot="input"].world-search-input::placeholder {
+  color: var(--world-ink-muted);
+}
+
+.express-world .world-filter-btn[data-slot="button"],
+.express-world .world-ghost-btn[data-slot="button"] {
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+}
+
+.express-world .world-filter-btn[data-slot="button"]:hover,
+.express-world .world-ghost-btn[data-slot="button"]:hover {
+  background: var(--world-space-card-hover);
+  border-color: var(--world-border-strong);
+}
+
+.express-world .world-filter-btn[data-slot="button"][data-active="true"] {
+  border-color: var(--world-planet-accent);
+  border-bottom-color: var(--world-gold-deep);
+  background: var(--world-space-elevated);
+  color: var(--world-planet-glow);
+}
+
+.express-world .world-ghost-btn[data-slot="button"][data-flagged="true"] {
+  border-color: var(--world-gold-deep);
+  background: var(--world-space-elevated);
+  color: var(--world-gold);
+}
+
+.express-world .express-sound[data-slot="button"] {
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  background: var(--world-space-well);
+  color: var(--world-ink);
+}
+
+.express-world .express-sound[data-slot="button"]:hover:not(:disabled) {
+  background: var(--world-space-card-hover);
+  border-color: var(--world-border-strong);
+}
+
+.express-world .express-sound[data-slot="button"][aria-pressed="true"] {
+  border-color: var(--world-planet-accent);
+  background: var(--world-planet-accent);
+  color: var(--world-gold-ink);
+}
+
+.express-world .express-audio-note {
+  background: var(--world-space-elevated);
+  border-color: var(--world-border);
+  color: var(--world-ink-muted);
+}
+
+.express-world .express-audio-note strong {
+  color: var(--world-ink);
+}
+
+/* ---------- Redesigned Word list (/express/words) ---------- */
+
+.world-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.world-sticky-index {
+  position: sticky;
+  top: 8px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius);
+  background: var(--world-space-elevated);
+  box-shadow: 0 8px 24px rgb(5 9 20 / 0.55);
+}
+
+.world-index-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: var(--type-label);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-index-jump[data-cleared="true"] {
+  border-color: var(--world-cleared-edge);
+  color: var(--world-cleared);
+}
+
+.world-word-region {
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: 88px;
+}
+
+.world-word-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .world-word-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .world-word-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.world-word-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  min-width: 0;
+}
+
+.world-word-tile[data-flagged="true"] {
+  border-color: var(--world-gold-deep);
+}
+
+.world-word-tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--world-border);
+}
+
+/* ---------- Redesigned Grammar index (/express/grammar) ---------- */
+
+.world-grammar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 840px) {
+  .world-grammar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.world-grammar-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--world-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--world-space-edge);
+  border-radius: var(--radius-control);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+  min-width: 0;
+}
+
+.world-grammar-card[data-studied="true"] {
+  border-color: var(--world-cleared-edge);
+}
+
+.world-grammar-tryit {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--world-border);
+  border-radius: var(--radius-inner);
+  background: var(--world-space-well);
+}
+
+.express-world [data-slot="choice-tile"] {
+  border-color: var(--world-border-strong);
+  border-bottom-color: var(--world-space-edge);
+  background: var(--world-space-card);
+  color: var(--world-ink);
+}
+
+.express-world [data-slot="choice-tile"][data-state="selected"] {
+  border-color: var(--world-planet-accent);
+  background: var(--world-space-elevated);
+  color: var(--world-planet-glow);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .world-gechan-companion {
     animation: none !important;
