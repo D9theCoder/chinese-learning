@@ -45,10 +45,6 @@ export function pollChatGptLogin(deviceAuthId: string, userCode: string, signal?
   );
 }
 
-export function transcribe(credential: string, audio: string, mediaType: string) {
-  return post<{ text: string }>("/api/tutor/transcribe", { credential, audio, mediaType });
-}
-
 export async function* streamTutor(request: ChatRequest, signal: AbortSignal): AsyncGenerator<ChatEvent> {
   let response: Response;
   try {

@@ -45,6 +45,11 @@ async function drawCharacterOnCanvas(page: Page, character: string) {
   }
 }
 
+function exactTileText(text: string): RegExp {
+  const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^\\s*\\d*\\s*${escaped}\\s*\\d*\\s*$`);
+}
+
 async function solveActiveItem(page: Page, item: RegionItem, right: boolean, deferred: boolean) {
   switch (item.type) {
     case "listen-choose":
@@ -109,8 +114,9 @@ async function solveActiveItem(page: Page, item: RegionItem, right: boolean, def
         for (const wordId of item.wordIds) {
           const meta = wordsMap[wordId];
           if (!meta) continue;
-          await chineseGroup.filter({ hasText: meta.hanzi }).first().click();
-          await meaningsGroup.filter({ hasText: meta.meaning }).first().click();
+          // Whole-text match, so 你 never hits 你们 (deferred tiles may add a pair number).
+          await chineseGroup.filter({ hasText: exactTileText(meta.hanzi) }).first().click();
+          await meaningsGroup.filter({ hasText: exactTileText(meta.meaning) }).first().click();
         }
       } else {
         for (let i = 0; i < count; i++) {

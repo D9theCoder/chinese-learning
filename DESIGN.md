@@ -850,9 +850,12 @@ Requested by the owner so the whole product shares the quiz's bold character.
   fill until the indicator is measured. Desktop and mobile navigation use it too.
 - **Motion.** New tokens: `--motion-glide` (420ms), `--motion-rise` (300ms), and
   `--motion-ease-glide`. Selection indicators glide and step/band slides transition cleanly; since 2026-11-15, pressable controls collapse their 3px bottom edge to 1px on active press instead of scaling, and reading sections stay static. Reduced motion disables all animations and transitions.
-- **Lessons.** The catalog opens with a night hero (lessons started, sections studied,
-  one continue action) and shows each lesson as a card with a progress trail along
-  its bottom edge, the lesson number in the English line, and the word count.
+- **Lessons.** The catalog opens with a night hero (HSK level and book summary, lessons
+  started, sections studied, one continue action), groups each mounted book under its
+  configured HSK level (`HSK 1` with its **Language points** appendix), renders configured
+  later HSK levels as focusable, non-link locked copybook entries ("Coming later"), and
+  shows each lesson as a card with a progress trail along its bottom edge, the lesson
+  number in the English line, and the word count.
 - **Reading comfort.** Section titles sit in an indigo-ink band; field labels become
   quiet tags; dialogue speakers are grid-green (`accent`) tags on alternately tinted lines; drills and
   tables get tinted grounds. Source text, order, and pinyin are unchanged.
@@ -939,7 +942,7 @@ Recorded from the shipped implementation in `components/tutor/` and
 - **Conversation.** The message list is the panel's only scrolling region.
   Replies offer Copy and Retry; waiting is a text status announced to assistive
   technology, and the reasoning trace stays readable as text.
-- **Composer.** One labeled message field with Attach images, Voice input, and a
+- **Composer.** One labeled message field with Attach images and a
   Send action that becomes Stop reply while streaming. Attachment and request
   errors appear in error text beside the field. Model and reasoning effort use
   the shared `Select`.
