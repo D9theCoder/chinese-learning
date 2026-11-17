@@ -25,7 +25,15 @@ Under `prefers-reduced-motion: no-preference` and Celebrations on: slow sway,
 arms swing, the ember breathes and the eyes blink. Reduced motion and
 Celebrations off leave the resting picture (0 animations, checked).
 
+## States
+
+`BossHsk1` takes `state` (`idle`, `defeated`, `triumphant`) and sets
+`data-state`; `bossHsk1Inner(prefix, state)` swaps only the face group
+(`mouth-fire` is absent when defeated, `shade` exists only when defeated).
+Poses are static CSS outside the motion gate, so each state is a complete
+still picture: defeated is knocked crooked (9deg), light out, never moves;
+triumphant throws both arms up and waves them (0.9s) under motion.
+
 ## Still to draw
 
-The `defeated` and `triumphant` faces and poses (separate advisor item), the
-shield and hit effects (task 7).
+The shield and hit effects (task 7).

@@ -1,8 +1,8 @@
 import { useId, type ComponentProps } from "react";
 import { cn } from "cn";
-import { BOSS_HSK1_VIEWBOX, bossHsk1Inner } from "./parts";
+import { BOSS_HSK1_VIEWBOX, bossHsk1Inner, type BossHsk1State } from "./parts";
 
-export type BossHsk1State = "idle";
+export type { BossHsk1State };
 
 /**
  * The HSK 1 boss, a hollow paper-lantern spirit. The art lives in
@@ -19,7 +19,7 @@ export function BossHsk1({ state = "idle", className, ...props }: Omit<Component
       aria-hidden="true"
       focusable="false"
       className={cn("boss-hsk1", className)}
-      dangerouslySetInnerHTML={{ __html: bossHsk1Inner(prefix) }}
+      dangerouslySetInnerHTML={{ __html: bossHsk1Inner(prefix, state) }}
       {...props}
     />
   );
