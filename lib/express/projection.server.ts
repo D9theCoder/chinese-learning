@@ -7,6 +7,7 @@ import { getLessonTranslations } from "@/lib/learning/translations";
 import { memoize } from "@/lib/corpus/helpers";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 import { buildLearningPlan } from "@/lib/lessons/curation";
+import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 import { sourceLink } from "./source-link";
 import {
   categoryLabels,
@@ -143,8 +144,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
     const chapters = [...book.chapters].sort((a, b) => a.lessonNumber - b.lessonNumber);
     const summaries: ExpressLessonSummary[] = await Promise.all(
       chapters.map(async (chapter) => {
-        const lesson = await repo.getLesson(chapter.lessonNumber, language);
-        if (!lesson) throw new ExpressRequestError("This lesson is unavailable.", 404);
+        const stored = await repo.getLesson(chapter.lessonNumber, language);
+        if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
+        const lesson = withoutHiddenContent(stored);
         const plan = buildLearningPlan(lesson);
         const coreSectionIds = plan.core.map((item) => item.section.id);
         const optionalSectionIds = plan.optional.map((item) => item.section.id);
@@ -179,8 +181,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
       throw new ExpressRequestError("This lesson is unavailable.", 404);
     }
     const repo = await source.repository(book.id);
-    const lesson = await repo.getLesson(lessonNumber, language);
-    if (!lesson) throw new ExpressRequestError("This lesson is unavailable.", 404);
+    const stored = await repo.getLesson(lessonNumber, language);
+    if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
+    const lesson = withoutHiddenContent(stored);
     const plan = buildLearningPlan(lesson);
     const translations = getLessonTranslations(lesson.id, language);
     const sourceLinks: Record<string, string> = {};

@@ -2,6 +2,7 @@ import type { Language } from "@/lib/i18n";
 import type { createRepository } from "@/lib/corpus/repository";
 import { findRecord, object, text } from "@/lib/corpus/content";
 import type { FlaggedEntry } from "./flagged";
+import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 import { lessonNumberOf, lessonSourceHref } from "@/lib/corpus/ids";
 
 export async function resolveFlags(repository: Awaited<ReturnType<typeof createRepository>>, ids: readonly string[], locale: Language = "en"): Promise<FlaggedEntry[]> {
@@ -10,7 +11,10 @@ export async function resolveFlags(repository: Awaited<ReturnType<typeof createR
     return number ? [number] : [];
   }))];
   const [lessons, words, grammar, sentences, characters] = await Promise.all([
-    Promise.all(numbers.map((number) => repository.getLesson(number, locale))),
+    Promise.all(numbers.map(async (number) => {
+      const lesson = await repository.getLesson(number, locale);
+      return lesson ? withoutHiddenContent(lesson) : lesson;
+    })),
     repository.index("vocabulary", locale), repository.index("grammar", locale), repository.index("sentences", locale),
     ids.some((id) => id.startsWith("character:")) ? repository.listCharacters(locale) : Promise.resolve([]),
   ]);

@@ -410,6 +410,17 @@ unavailable or failed. Recording notices render only for playback errors.
   seals, `8px` surfaces, `12px` pressable controls with a collapsing 3px bottom
   edge); see DESIGN.md.
 
+## Owner-directed removals, 2026-11-17
+
+Learner-facing surfaces hide these textbook items in the rendering layer
+(`lib/lessons/hidden-sections.ts`); the canonical corpus, IDs and indexes are
+unchanged, and printed exercise numbers are not renumbered.
+
+- **Tone drills:** the three four-tone chants (`dc2-ec1-l01-pe02`,
+  `dc2-ec1-l02-pe02`, `dc2-ec1-l03-pe02`) are hidden from the Lessons reader
+  (Paged and Full page), its minimap and counts, and the Express by-lesson
+  runner. The rest of each phonetics exercise section stays.
+
 ## Accessibility & Inclusion
 
 Use readable Chinese-capable typography, preserve tone marks and ü, label Chinese
