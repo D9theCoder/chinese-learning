@@ -358,7 +358,7 @@ the defaults.
 
 ## Express world, 2026-11-17
 
-Owner decisions (handoff `docs/kanban/ongoing/express-revamp-00-overview.md`,
+Owner decisions (handoff `docs/kanban/completed/express-revamp-17-11-2026/express-revamp-00-overview.md`,
 D1 to D10 and G1 to G9) that replace the four Express paths with one world.
 The world is built and, since 2026-11-17, is what `/express` serves. The
 choice lives in `config.yaml` at the repository root (`express.version:

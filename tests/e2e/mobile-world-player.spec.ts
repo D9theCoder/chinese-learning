@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
 import { expectRevealed, gotoSettled, isCancelledPrefetch } from "./support";
 
-const EVIDENCE_DIR = join(process.cwd(), "docs/kanban/ongoing/evidence/stage-c2-engine");
+const EVIDENCE_DIR = join(process.cwd(), "test-results/evidence/stage-c2-engine");
 
 async function loadRegionFixture(): Promise<RegionContent> {
   const raw = await readFile(join(process.cwd(), "content/express/hsk-1/r01.json"), "utf8");

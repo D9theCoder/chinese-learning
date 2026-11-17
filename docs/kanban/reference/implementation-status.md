@@ -7,7 +7,7 @@ release acceptance remain outside the completed work.
 ## EZ Chinese, round two, 2026-11-16
 
 Built on `feat/ez-chinese` from
-`docs/kanban/ongoing/handoff-2026-11-15-ez-chinese.md` (packages A to H). This
+`docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md` (packages A to H). This
 section supersedes the copybook entry below where they differ.
 
 - **Brand and header.** The product is EZ Chinese with the Ge-chan mark; from

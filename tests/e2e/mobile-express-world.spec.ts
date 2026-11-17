@@ -102,7 +102,7 @@ test("World map, region path, word list, and grammar screens work interactively"
 
 test("Stage C2 world screens pass responsive layout checks and capture evidence", async ({ browser, baseURL }) => {
   test.setTimeout(120000);
-  await mkdir("docs/kanban/ongoing/evidence/stage-c2-screens", { recursive: true });
+  await mkdir("test-results/evidence/stage-c2-screens", { recursive: true });
 
   const screens = [
     ["world-map", "/express/hsk-1", ".world-sector-card"],
@@ -127,7 +127,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
         const pillCount = await page.locator(".express-world .rounded-full").count();
         expect(pillCount, `${name} must not contain pills`).toBe(0);
         await page.screenshot({
-          path: `docs/kanban/ongoing/evidence/stage-c2-screens/${name}-${width}-${theme}.png`,
+          path: `test-results/evidence/stage-c2-screens/${name}-${width}-${theme}.png`,
           fullPage: false,
         });
       }
@@ -144,7 +144,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
     await reducedPage.goto(`${baseURL}${route}`);
     await expect(reducedPage.locator(readySelector).first()).toBeVisible();
     await reducedPage.screenshot({
-      path: `docs/kanban/ongoing/evidence/stage-c2-screens/${name}-1280-reduced-motion.png`,
+      path: `test-results/evidence/stage-c2-screens/${name}-1280-reduced-motion.png`,
       fullPage: false,
     });
   }
