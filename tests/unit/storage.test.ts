@@ -160,6 +160,45 @@ describe("local learning storage", () => {
       (await restored.lessonProgress.get("dc2-ec1-l04"))?.lessonNumber,
     ).toBe(4);
   });
+  it("imports a backup that still holds Specialized HSK topic records", async () => {
+    const original = database();
+    const restored = database();
+    const now = new Date();
+    // What the app wrote while topics existed: a topic practice session, a sentence
+    // card enrolled from a topic, and a destination inside a topic.
+    await original.collectionPractice.put({
+      id: "/express/topics/hsk-1-curated/essentials",
+      entryIds: ["dc2-ec1-l04-d01", "dc2-ec1-l04-d02"],
+      revision: "a".repeat(64),
+      expressRevision: "b".repeat(64),
+      answers: ["recalled"],
+      revealed: false,
+      updatedAt: now.toISOString(),
+    });
+    await original.reviewCards.add({
+      id: "sentence:dc2-ec1-l04-d01:recognition",
+      sourceItemId: "dc2-ec1-l04-d01",
+      kind: "recognition",
+      front: "你学习汉语吗？",
+      back: "Nǐ xuéxí Hànyǔ ma?\nDo you study Chinese?",
+      corpusRevision: "a".repeat(64),
+      card: createEmptyCard(now),
+      due: now.getTime(),
+      algorithmVersion: FSRSVersion,
+      updatedAt: now.toISOString(),
+    });
+    await original.studyDestinations.put({
+      id: "express",
+      href: "/express/topics/hsk-1-curated/essentials",
+      label: "40 Essential Sentences",
+      position: 0,
+      updatedAt: now.toISOString(),
+    });
+    const backup = JSON.parse((await exportData(original)).text);
+    expect(await importData(JSON.stringify(backup), restored)).toBeGreaterThan(0);
+    expect(await restored.collectionPractice.count()).toBe(1);
+    expect(await restored.reviewCards.get("sentence:dc2-ec1-l04-d01:recognition")).toBeTruthy();
+  });
   it("drops the download caches when an existing database upgrades", async () => {
     const name = `test-upgrade-${crypto.randomUUID()}`;
     const old = new Dexie(name);
