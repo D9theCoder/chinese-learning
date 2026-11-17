@@ -259,7 +259,7 @@ export function WorldMap({ planetId }: { planetId: string }) {
                     {open ? (planetCleared ? <T>Cleared</T> : <T>Open</T>) : <T>Locked</T>}
                   </span>
                 </div>
-                <ArtFrame size="sm">
+                <ArtFrame size="lg" className="-my-3">
                   <PlanetArt planetId={planet.id} state={open ? "published" : "locked"} />
                 </ArtFrame>
                 <span className="text-(length:--type-label) font-semibold leading-snug">

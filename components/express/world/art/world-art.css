@@ -388,3 +388,9 @@
 .world-art-frame[data-size="sm"] { inline-size: 48px; }
 .world-art-frame[data-size="lg"] { inline-size: 96px; }
 .world-art-frame[data-size="xl"] { inline-size: 128px; }
+
+/* Buttons force a size on nested svg; art inside a frame always fills the frame. */
+.world-art-frame > .world-art {
+  width: 100% !important;
+  height: auto !important;
+}
