@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { CloseIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Seal } from "@/components/ui/seal";
-import { Confetti } from "@/components/writing/Confetti";
+import { Icon } from "@/components/layout/Icon";
+import { BossStage } from "@/components/express/world/boss/BossStage";
+import { RevealView } from "@/components/express/world/boss/RevealView";
+import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
 import type { RegionContent } from "@/lib/express/world/items";
 import { worldHref } from "@/lib/express/routes";
-import { BOSS_PASS_MARK, UNITS_PER_POINT } from "@/lib/express/world/rules";
+import { BOSS_PASS_MARK } from "@/lib/express/world/rules";
 import type { HandwritingResponse, ItemResponse } from "@/lib/express/world/scoring";
 import {
   isPaperItemAnswered,
@@ -27,15 +26,22 @@ import {
 import { playWorldSound } from "@/lib/express/world/sound";
 import type { RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { AnswerKeyList } from "./AnswerKeyList";
-import { ArtFrame, BossMonster, GeChanCompanion } from "../art";
 import { WorldItemRenderer } from "./items/WorldItemRenderer";
 import { cn } from "cn";
 
+/**
+ * The boss fight and the shadow duel. Intro (the boss, its taunt, the rules),
+ * the fight (a shield ring around the boss with one segment per question,
+ * cracked as each question is left, never on answering, so right and wrong
+ * look identical; the question on a paper card; answers hidden), then the
+ * reveal (see RevealView). The data layer, scoring and storage are the v1
+ * engine unchanged.
+ */
 export function PaperPlayer({
   region,
   words,
   planetId,
+  planetTitle,
   order,
   soundEnabled,
   initialSession,
@@ -44,6 +50,7 @@ export function PaperPlayer({
   region: RegionContent;
   words: Readonly<Record<string, RegionWord>>;
   planetId: string;
+  planetTitle: string;
   order: number;
   soundEnabled: boolean;
   initialSession: PaperSession;
@@ -51,16 +58,23 @@ export function PaperPlayer({
 }) {
   const t = useT();
   const regionHref = worldHref({ kind: "region", planetId, order });
+  const landingHref = worldHref({ kind: "planet", planetId });
   const [session, setSession] = useState<PaperSession>(initialSession);
   const [phase, setPhase] = useState<"intro" | "active" | "result">("intro");
   const [graded, setGraded] = useState<GradedPaper | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [confettiKey, setConfettiKey] = useState(0);
+  // The shield cracks on leaving a question forward. `cracked` is the furthest
+  // question left; coming back with Previous never repairs or re-cracks it.
+  const [cracked, setCracked] = useState(initialSession.position);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [runKey, setRunKey] = useState(0);
 
   const isBoss = session.kind === "boss";
+  const total = session.items.length;
+  const bossName = region.story?.boss.name ?? t("Boss");
   const paperTitle = isBoss
-    ? t("Boss challenge")
-    : t("Assessment {number}", { number: Math.ceil((session.afterLevel ?? 3) / 3) });
+    ? bossName
+    : t("Shadow duel {index}", { index: Math.ceil((session.afterLevel ?? 3) / 3) });
   const nodeHref = isBoss
     ? worldHref({ kind: "boss", planetId, order })
     : worldHref({
@@ -73,18 +87,18 @@ export function PaperPlayer({
   const currentItem = session.items[session.position];
   const currentResponse = currentItem ? session.responses[currentItem.id] : undefined;
   const currentAnswered = currentItem ? isPaperItemAnswered(currentItem, currentResponse) : false;
-  const answeredCount = session.items.filter((item) =>
-    isPaperItemAnswered(item, session.responses[item.id]),
-  ).length;
-  const isLast = session.position >= session.items.length - 1;
+  const isLast = session.position >= total - 1;
+
+  function crackTo(next: number) {
+    if (next <= cracked) return;
+    setCracked(next);
+    setFresh(next - 1);
+    playWorldSound("shieldCrack", soundEnabled);
+  }
 
   function handleStart() {
     setPhase("active");
-    void recordWorldDestination({
-      href: nodeHref,
-      label: paperTitle,
-      position: session.position,
-    });
+    void recordWorldDestination({ href: nodeHref, label: paperTitle, position: session.position });
   }
 
   function handleResponseChange(response: ItemResponse) {
@@ -95,20 +109,18 @@ export function PaperPlayer({
   }
 
   function handleMove(nextPosition: number) {
+    if (nextPosition > session.position) crackTo(nextPosition);
     const nextSession = movePaperPosition(session, nextPosition);
     setSession(nextSession);
     void persistPaperProgress(nextSession).catch(() => {});
-    void recordWorldDestination({
-      href: nodeHref,
-      label: paperTitle,
-      position: nextSession.position,
-    });
+    void recordWorldDestination({ href: nodeHref, label: paperTitle, position: nextSession.position });
   }
 
   function handleOfflineSkip() {
     if (!currentItem || currentItem.type !== "handwriting") return;
     const skipped: HandwritingResponse = { mistakes: 4, completed: true };
     const updated = setPaperResponse(session, currentItem.id, skipped);
+    if (!isLast) crackTo(session.position + 1);
     const nextSession = isLast ? updated : movePaperPosition(updated, session.position + 1);
     setSession(nextSession);
     void persistPaperProgress(nextSession).catch(() => {});
@@ -118,19 +130,12 @@ export function PaperPlayer({
     if (submitting) return;
     setSubmitting(true);
     try {
+      // Save the attempt before anything plays, so leaving mid-reveal loses nothing.
       const { graded: outcome } = await submitPaperAttempt(session, words);
+      crackTo(total);
+      setRunKey((key) => key + 1);
       setGraded(outcome);
       setPhase("result");
-      if (isBoss) {
-        if (outcome.passed) {
-          playWorldSound("bossDefeated", soundEnabled);
-          setConfettiKey((key) => key + 1);
-        } else {
-          playWorldSound("bossHit", soundEnabled);
-        }
-      } else {
-        playWorldSound("levelClear", soundEnabled);
-      }
     } finally {
       setSubmitting(false);
     }
@@ -144,223 +149,145 @@ export function PaperPlayer({
     });
     setSession(nextSession);
     setGraded(null);
+    setCracked(0);
+    setFresh(null);
     setPhase("active");
     void persistPaperProgress(nextSession).catch(() => {});
   }
+
+  const heading =
+    phase === "active"
+      ? t("Question {current} of {total}", { current: session.position + 1, total })
+      : region.title;
 
   return (
     <div
       className={cn("world-player", className)}
       data-world-screen={session.kind}
       data-paper-phase={phase}
-      data-boss-passed={graded?.passed}
+      data-boss-passed={graded && isBoss ? graded.passed : undefined}
     >
-      <header className="world-player-header">
-        <Button asChild variant="ghost" size="icon">
-          <Link href={regionHref} aria-label={t("Close and return to region")}>
-            <CloseIcon aria-hidden="true" />
-          </Link>
-        </Button>
-        <div className="world-player-progress">
-          <div className="world-player-progress-meta">
-            <span className="truncate font-semibold text-foreground">{paperTitle}</span>
-            <span className="shrink-0 text-muted-foreground tabular-nums">
-              {phase === "intro"
-                ? t("{count} items", { count: session.items.length })
-                : phase === "result" && graded
-                  ? `${graded.score.percent}%`
-                  : `${session.position + 1} / ${session.items.length}`}
-            </span>
-          </div>
-          <Progress
-            tone="night"
-            aria-label={t("Paper progress")}
-            value={
-              phase === "intro"
-                ? 0
-                : phase === "result"
-                  ? session.items.length
-                  : answeredCount
-            }
-            max={session.items.length}
-            complete={phase === "result"}
-          />
-        </div>
+      <header className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2.5">
+        <WorldBackButton
+          href={regionHref}
+          leave={phase === "active"}
+          label={phase === "active" ? t("Leave the fight") : t("Back to region")}
+        />
+        <p className="m-0 truncate text-center text-(length:--type-label) font-semibold tabular-nums">{heading}</p>
+        <span aria-hidden="true" />
       </header>
 
       {phase === "intro" ? (
         <section className="world-player-stage justify-items-center text-center">
-          {isBoss ? (
-            <ArtFrame size="xl">
-              <BossMonster monsterId={region.id} state="idle" />
-            </ArtFrame>
-          ) : (
-            <ArtFrame size="lg">
-              <GeChanCompanion mood="neutral" />
-            </ArtFrame>
-          )}
-          <div className="grid gap-1">
-            <p className="m-0 text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
-              {region.title}
-            </p>
-            <h1 className="m-0 text-(length:--type-title) font-bold">{paperTitle}</h1>
+          <div className="relative grid justify-items-center">
+            <BossStage shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
+            <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60 shadow-[0_0_0_1px_var(--night)]" />
           </div>
-          <div className="grid w-full gap-1.5 rounded-(--radius) border border-border bg-surface px-4 py-3 text-(length:--type-label)">
-            <p className="m-0 font-medium text-foreground">
+          <div className="grid gap-1">
+            <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
+            {isBoss && region.story?.boss.taunt ? (
+              <p className="m-0 text-(length:--type-body) text-cinnabar-bright italic">{region.story.boss.taunt}</p>
+            ) : null}
+          </div>
+          <div className="grid gap-1 text-(length:--type-body)">
+            <p className="m-0">
               {isBoss
-                ? t("{count} questions · Pass mark {mark}%", {
-                    count: session.items.length,
-                    mark: BOSS_PASS_MARK,
-                  })
-                : t("{count} questions · Scored, not counted toward region clear", {
-                    count: session.items.length,
-                  })}
+                ? t("{count} questions. Beat it with {mark}% or more.", { count: total, mark: BOSS_PASS_MARK })
+                : t("{count} questions. A duel with the boss's shadow, to get ready.", { count: total })}
             </p>
-            <p className="m-0 text-muted-foreground">
-              {t("Your score and full answer key appear together after the last question.")}
-            </p>
+            <p className="m-0 text-on-night-muted">{t("You see your answers only at the end.")}</p>
             {session.previousBestScore !== null ? (
-              <p className="m-0 font-semibold text-primary tabular-nums">
+              <p className="m-0 font-semibold text-gold tabular-nums">
                 {t("Best score: {score}%", { score: session.previousBestScore })}
               </p>
             ) : null}
             {session.resumed ? (
-              <p className="m-0 text-info-text">
-                {t("Resuming saved attempt · Question {current} of {total}", {
-                  current: session.position + 1,
-                  total: session.items.length,
-                })}
+              <p className="m-0 text-on-night-muted">
+                {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
               </p>
             ) : session.resetDueToContentChange ? (
-              <p className="m-0 text-warning-text">
-                {t("This region changed since your last try, so a new paper is ready.")}
-              </p>
+              <p className="m-0 text-gold">{t("This region changed since your last try, so a new paper is ready.")}</p>
             ) : null}
+          </div>
+          <div className="flex items-end justify-center gap-1 [@media(max-height:700px)]:hidden">
+            <GeChanSprite ground="night" mood="neutral" className="-mb-1 aspect-[2/3] h-24 w-auto shrink-0" />
+            <p className="relative m-0 mb-2 max-w-64 rounded-2xl bg-on-night px-3.5 py-3 text-left text-(length:--type-label) leading-snug text-night before:absolute before:bottom-4 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
+              {isBoss ? t("Take your time. You can do this!") : t("This is only practice. Nothing is lost if you miss.")}
+            </p>
           </div>
         </section>
       ) : phase === "active" && currentItem ? (
-        <section className="world-player-stage">
-          {isBoss ? (
-            <div className="flex items-center justify-center gap-2">
-              <ArtFrame size="md">
-                <BossMonster monsterId={region.id} state="idle" />
-              </ArtFrame>
-            </div>
-          ) : null}
-          <WorldItemRenderer
-            key={currentItem.id}
-            item={currentItem}
-            words={words}
-            mode="deferred"
-            value={currentResponse}
-            onChange={handleResponseChange}
-            onOfflineSkip={currentItem.type === "handwriting" ? handleOfflineSkip : undefined}
+        <section className="world-player-stage content-start!">
+          <BossStage
+            shadow={!isBoss}
+            shield={{ count: total, cracked, fresh, broken: false }}
+            className="mx-auto h-[clamp(120px,24dvh,230px)] w-auto"
           />
+          <div className="world-paper grid gap-3 rounded-2xl p-4">
+            <WorldItemRenderer
+              key={currentItem.id}
+              item={currentItem}
+              words={words}
+              mode="deferred"
+              value={currentResponse}
+              onChange={handleResponseChange}
+              onOfflineSkip={currentItem.type === "handwriting" ? handleOfflineSkip : undefined}
+            />
+          </div>
         </section>
       ) : graded ? (
-        <section className="world-player-stage world-player-results-stage">
-          {isBoss && graded.passed ? <Confetti key={confettiKey} tier="cannons" /> : null}
-          <div className="grid justify-items-center gap-2 rounded-(--radius) border border-border bg-surface px-4 py-4 text-center">
-            {isBoss ? (
-              <div className="flex items-end justify-center gap-3">
-                <ArtFrame size="xl">
-                  <BossMonster monsterId={region.id} state={graded.passed ? "defeated" : "triumphant"} />
-                </ArtFrame>
-                <ArtFrame size="md">
-                  <GeChanCompanion mood={graded.passed ? "cheer" : "worried"} />
-                </ArtFrame>
-              </div>
-            ) : (
-              <ArtFrame size="lg">
-                <GeChanCompanion mood="cheer" />
-              </ArtFrame>
-            )}
-            <div className="flex items-center gap-2">
-              {isBoss && graded.passed ? <Seal /> : null}
-              <h1 className="m-0 text-(length:--type-title) font-bold">
-                {isBoss
-                  ? graded.passed
-                    ? t("Boss defeated!")
-                    : t("Boss not defeated")
-                  : t("Assessment complete")}
-              </h1>
-            </div>
-            <p className="m-0 text-(length:--type-headline) font-bold text-primary tabular-nums">
-              {graded.score.percent}%
-            </p>
-            <p className="m-0 text-(length:--type-label) text-muted-foreground">
-              {t("{earned} / {possible} points · Best {best}%", {
-                earned: Number((graded.score.earnedUnits / UNITS_PER_POINT).toFixed(1)),
-                possible: graded.score.maxUnits / UNITS_PER_POINT,
-                best: graded.bestScore,
-              })}
-            </p>
-            {isBoss && !graded.passed ? (
-              <p className="m-0 text-(length:--type-label) text-error-text">
-                {t("Score at least {mark}% to defeat this boss and clear the region.", {
-                  mark: BOSS_PASS_MARK,
-                })}
-              </p>
-            ) : !isBoss ? (
-              <p className="m-0 text-(length:--type-micro) text-muted-foreground">
-                {t("Assessments stay practice-only and never block or clear regions.")}
-              </p>
-            ) : null}
-          </div>
-          <AnswerKeyList entries={graded.answerKey} />
-        </section>
+        <RevealView
+          key={runKey}
+          graded={graded}
+          duel={!isBoss}
+          story={region.story}
+          planetTitle={planetTitle}
+          landingHref={landingHref}
+          regionHref={regionHref}
+          soundEnabled={soundEnabled}
+          onRetry={handleRetry}
+        />
       ) : null}
 
       {phase === "intro" ? (
         <footer className="world-player-footer">
-          <Button asChild variant="secondary">
-            <Link href={regionHref}>{t("Back to region")}</Link>
-          </Button>
-          <Button className="world-player-primary-action" onClick={handleStart}>
-            {session.resumed
-              ? t("Resume")
-              : isBoss
-                ? t("Challenge boss")
-                : t("Start assessment")}
-          </Button>
+          <WorldButton tone={isBoss ? "cinnabar" : "paper"} size="large" className="world-player-primary-action" onClick={handleStart}>
+            {session.resumed ? t("Resume") : isBoss ? t("Start the fight") : t("Start the duel")}
+          </WorldButton>
         </footer>
       ) : phase === "active" ? (
         <footer className="world-player-footer">
-          <Button
-            variant="secondary"
+          <WorldButton
+            size="icon"
+            aria-label={t("Previous")}
             disabled={session.position === 0}
             onClick={() => handleMove(session.position - 1)}
           >
-            {t("Previous")}
-          </Button>
+            <Icon name="previous" />
+          </WorldButton>
           {isLast ? (
-            <Button
+            <WorldButton
+              tone="paper"
+              size="large"
               className="world-player-primary-action"
               disabled={!currentAnswered || submitting}
               onClick={handleSubmit}
             >
               {submitting ? t("Scoring…") : t("Submit")}
-            </Button>
+            </WorldButton>
           ) : (
-            <Button
+            <WorldButton
+              tone="paper"
+              size="large"
               className="world-player-primary-action"
               disabled={!currentAnswered}
               onClick={() => handleMove(session.position + 1)}
             >
               {t("Next")}
-            </Button>
+            </WorldButton>
           )}
         </footer>
-      ) : (
-        <footer className="world-player-footer">
-          <Button asChild variant="secondary">
-            <Link href={regionHref}>{t("Back to region")}</Link>
-          </Button>
-          <Button className="world-player-primary-action" onClick={handleRetry}>
-            {t("Retry")}
-          </Button>
-        </footer>
-      )}
+      ) : null}
     </div>
   );
 }

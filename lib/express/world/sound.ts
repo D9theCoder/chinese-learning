@@ -1,6 +1,15 @@
 /** Synthesised Web Audio cues for the Express world player. No external audio files. */
 
-export type WorldSoundEffect = "correct" | "wrong" | "levelClear" | "bossHit" | "bossDefeated";
+export type WorldSoundEffect =
+  | "correct"
+  | "wrong"
+  | "levelClear"
+  | "bossHit"
+  | "bossDefeated"
+  | "shieldCrack"
+  | "hitPartial"
+  | "whiff"
+  | "bossSurvives";
 
 export type AudioNodeLike = {
   connect(destination: unknown): unknown;
@@ -60,6 +69,22 @@ const SOUND_PATTERNS: Record<WorldSoundEffect, readonly ToneStep[]> = {
   bossHit: [
     { type: "sawtooth", freqStart: 180, freqEnd: 72, delay: 0, duration: 0.15, gain: 0.12 },
     { type: "triangle", freqStart: 440, freqEnd: 293.66, delay: 0.03, duration: 0.12, gain: 0.11 },
+  ],
+  // One cue for every answered question, right or wrong, so the fight never leaks.
+  shieldCrack: [
+    { type: "square", freqStart: 1180, freqEnd: 420, delay: 0, duration: 0.06, gain: 0.07 },
+    { type: "triangle", freqStart: 660, freqEnd: 220, delay: 0.03, duration: 0.12, gain: 0.1 },
+  ],
+  hitPartial: [
+    { type: "triangle", freqStart: 392, freqEnd: 262, delay: 0, duration: 0.12, gain: 0.09 },
+  ],
+  whiff: [
+    { type: "sine", freqStart: 640, freqEnd: 300, delay: 0, duration: 0.16, gain: 0.06 },
+    { type: "triangle", freqStart: 300, freqEnd: 200, delay: 0.05, duration: 0.12, gain: 0.05 },
+  ],
+  bossSurvives: [
+    { type: "triangle", freqStart: 196, freqEnd: 146.83, delay: 0, duration: 0.25, gain: 0.12 },
+    { type: "triangle", freqStart: 164.81, freqEnd: 110, delay: 0.18, duration: 0.32, gain: 0.12 },
   ],
   bossDefeated: [
     { type: "triangle", freqStart: 523.25, delay: 0, duration: 0.12, gain: 0.15 },

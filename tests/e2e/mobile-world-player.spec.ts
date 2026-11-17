@@ -285,12 +285,12 @@ test.describe("Express world player E2E", () => {
     // 1. Assessment runner (deferred mode, new seed on Retry, never clears region)
     await gotoSettled(page, "/express/hsk-1/r01/a1");
     await expectRevealed(page);
-    await expect(page.getByText("6 questions · Scored, not counted toward region clear")).toBeVisible();
+    await expect(page.getByText("6 questions. A duel with the boss's shadow, to get ready.")).toBeVisible();
     const initialAssessSession = await readCurrentWorldSession(page);
     const initialAssessSeed = initialAssessSession?.paper?.seed;
     expect(initialAssessSeed).toBeTruthy();
 
-    await page.getByRole("button", { name: "Start assessment", exact: true }).click();
+    await page.getByRole("button", { name: "Start the duel", exact: true }).click();
     const assessItems = initialAssessSession!.paper!.itemIds;
     for (let i = 0; i < assessItems.length; i++) {
       const item = poolById.get(assessItems[i])!;
@@ -306,7 +306,9 @@ test.describe("Express world player E2E", () => {
       }
     }
 
-    await expect(page.getByRole("heading", { name: "Assessment complete" })).toBeVisible();
+    // The reveal plays the answers back; Skip jumps to the ending.
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Shadow duel complete" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Answer key" })).toBeVisible();
     await expect(page.locator("[data-answer-item]")).toHaveCount(6);
 
@@ -317,12 +319,12 @@ test.describe("Express world player E2E", () => {
     // 2. Boss runner: fail first (<75), then Retry and defeat (>=75)
     await gotoSettled(page, "/express/hsk-1/r01/boss");
     await expectRevealed(page);
-    await expect(page.getByText("12 questions · Pass mark 75%")).toBeVisible();
+    await expect(page.getByText("12 questions. Beat it with 75% or more.")).toBeVisible();
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-intro.png") });
 
     const bossSession1 = await readCurrentWorldSession(page);
     const bossItems1 = bossSession1!.paper!.itemIds;
-    await page.getByRole("button", { name: "Challenge boss", exact: true }).click();
+    await page.getByRole("button", { name: "Start the fight", exact: true }).click();
 
     for (let i = 0; i < bossItems1.length; i++) {
       const item = poolById.get(bossItems1[i])!;
@@ -335,6 +337,7 @@ test.describe("Express world player E2E", () => {
         await solveActiveItem(page, item, false, true);
       }
       await expect(page.locator('[data-slot="result-band"]')).toHaveCount(0);
+      if (i === 3) await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-fight.png") });
       if (i < bossItems1.length - 1) {
         await page.getByRole("button", { name: "Next", exact: true }).click();
       } else {
@@ -342,8 +345,11 @@ test.describe("Express world player E2E", () => {
       }
     }
 
+    await expect(page.locator("[data-outcome]")).toHaveCount(3);
+    await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-reveal.png") });
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Boss not defeated" })).toBeVisible();
-    await expect(page.locator('[data-monster][data-state="triumphant"]')).toBeVisible();
+    await expect(page.locator('[data-boss-art][data-state="triumphant"]')).toBeVisible();
     await expect(page.locator('[data-slot="seal"]')).toHaveCount(0);
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-fail.png") });
 
@@ -363,8 +369,9 @@ test.describe("Express world player E2E", () => {
       }
     }
 
-    await expect(page.getByRole("heading", { name: "Boss defeated!" })).toBeVisible();
-    await expect(page.locator('[data-monster][data-state="defeated"]')).toBeVisible();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Boss defeated" })).toBeVisible();
+    await expect(page.locator('[data-boss-art][data-state="defeated"]')).toBeVisible();
     await expect(page.locator('[data-slot="seal"]')).toBeVisible();
     await expect(page.getByRole("region", { name: "Answer key" })).toBeVisible();
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-pass.png") });
@@ -392,6 +399,11 @@ test.describe("Express world player E2E", () => {
     await expectRevealed(desktop);
     await expect(desktop.locator(".world-player")).toBeVisible();
     await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-level-word.png") });
+    await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/boss`);
+    await expectRevealed(desktop);
+    await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-boss-intro.png") });
+    await desktop.getByRole("button", { name: "Start the fight", exact: true }).click();
+    await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-boss-fight.png") });
     await desktop.close();
 
     expect(errors).toEqual([]);
