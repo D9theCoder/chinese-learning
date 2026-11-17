@@ -13,4 +13,6 @@ export type IconName =
   | "previous"
   | "next"
   | "express"
-  | "quiz";
+  | "quiz"
+  | "wordlist"
+  | "grammar";

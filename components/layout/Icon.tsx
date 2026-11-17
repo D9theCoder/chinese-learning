@@ -7,12 +7,14 @@ import {
   ChevronRightIcon,
   CloseIcon,
   FilterIcon,
+  GrammarIcon,
   HomeIcon,
   PenIcon,
   QuizIcon,
   ReviewIcon,
   SearchIcon,
   SettingsIcon,
+  WordListIcon,
   type IconProps,
 } from "@/components/icons";
 import type { IconName } from "@/lib/ui/icon-name";
@@ -31,6 +33,8 @@ const icons = {
   next: ChevronRightIcon,
   express: BoltIcon,
   quiz: QuizIcon,
+  wordlist: WordListIcon,
+  grammar: GrammarIcon,
 } satisfies Record<IconName, unknown>;
 /** The icon names this module can draw; tests assert it matches IconName. */
 export const iconNames = Object.keys(icons) as IconName[];
