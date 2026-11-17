@@ -85,6 +85,7 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
           />
           <HubTile
             href="/express/grammar"
+            className="md:col-span-2"
             title={t("Grammar")}
             icon={<LanguagesIcon aria-hidden="true" />}
             glyph={grammarMark}
