@@ -94,6 +94,38 @@ const LAND = `<g data-part="land" clip-path="url(#P-clip)">
   <use data-part="coast" href="#P-landmass" fill="none" stroke="#173a2c" stroke-width="1.5" stroke-linejoin="round"/>
 </g>`;
 
+/** Between LAND and SHADE: brush-streak wisps; a 240-unit tile drawn twice for a seamless drift. */
+const CLOUDS = `<g data-part="clouds" clip-path="url(#P-clip)">
+  <defs>
+    <filter id="P-wisp" filterUnits="userSpaceOnUse" x="36" y="40" width="248" height="240" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.11" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.7"/>
+    </filter>
+    <g id="P-wisps">
+      <path d="M146 62Q158 55 172 58Q184 59 190 63Q176 67 162 65.5Q152 65 146 62Z"/>
+      <path d="M82 77Q98 69 118 72Q134 73 142 77Q124 81.5 104 80Q90 80 82 77Z"/>
+      <path d="M108 85Q120 82 134 84Q122 87 108 85Z"/>
+      <path d="M162 99Q180 89 202 93Q220 94 230 99Q210 104.5 188 103Q172 103 162 99Z"/>
+      <path d="M184 108Q198 105 214 107.5Q200 110.5 184 108Z"/>
+      <path d="M66 133Q80 125 96 127.5Q110 128 118 132.5Q102 137 86 136Q74 136 66 133Z"/>
+      <path d="M194 149Q208 141 226 144Q240 144.5 250 149Q234 153 216 152Q202 152 194 149Z"/>
+      <path d="M54 168.5Q62 163.5 72 165Q80 165.5 86 168.5Q76 171.5 66 171Q58 171 54 168.5Z"/>
+      <path d="M96 178Q106 175.5 118 177.5Q107 180 96 178Z"/>
+      <path d="M108 187Q124 178 144 181Q162 181.5 172 187Q154 192 134 191Q118 191 108 187Z"/>
+      <path d="M88 251Q102 243.5 120 246Q134 246.5 144 251Q128 255 110 254Q96 254 88 251Z"/>
+    </g>
+    <g id="P-cloudtile">
+      <use data-part="cloud-shadow" href="#P-wisps" transform="translate(3 4)" fill="#173a2c" fill-opacity="0.26"/>
+      <use data-part="wisps" href="#P-wisps" fill="#f4f4f0" fill-opacity="0.8"/>
+    </g>
+  </defs>
+  <g data-part="cloud-drift">
+    <use href="#P-cloudtile" filter="url(#P-wisp)"/>
+    <use href="#P-cloudtile" transform="translate(-240 0)" filter="url(#P-wisp)"/>
+  </g>
+</g>`;
+
 /** Above land and clouds: limb darkening, the night side, and the lit rim. */
 const SHADE = `<g data-part="shade" clip-path="url(#P-clip)">
   <circle data-part="limb" cx="160" cy="160" r="112" fill="url(#P-limb)"/>
@@ -134,5 +166,5 @@ const withPrefix = (markup: string, prefix: string) => markup.replace(/\bP-/g, `
 
 /** The planet's inner markup with ids prefixed by `prefix` (letters, digits, hyphens). */
 export function lanternHavenInner(prefix: string) {
-  return withPrefix([DEFS, ATMOSPHERE, SPHERE, LAND, SHADE, LIGHTS].join("\n"), prefix);
+  return withPrefix([DEFS, ATMOSPHERE, SPHERE, LAND, CLOUDS, SHADE, LIGHTS].join("\n"), prefix);
 }
