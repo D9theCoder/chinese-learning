@@ -140,7 +140,7 @@
    contrast floor (4.5:1, tone colors included on dark-green selection).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
-:root[data-theme="dark"] {
+:root[data-theme="dark"]:not(:has([data-world-screen])) {
   color-scheme: dark;
   --background: #141311;
   --foreground: #e8e5df;

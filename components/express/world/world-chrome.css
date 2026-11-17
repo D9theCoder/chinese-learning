@@ -1,0 +1,82 @@
+/* Express world v2 chrome (docs/kanban/ongoing/express-world-v2-02-world-build.md §2).
+ * `<main data-world-screen>` (set by AppShell from the path) turns the app
+ * frame into a game frame: the header and the tutor are not rendered, only the
+ * main navigation stays, in its dark form, and the content fills the area edge
+ * to edge on night-deep. The palette is the same in both app themes: base.css
+ * leaves the dark token block off while a world screen is mounted. */
+:root:has([data-world-screen]) {
+  color-scheme: dark;
+  /* The shared focus ring is blue; the world has no blue, and glow reads on night. */
+  --focus: var(--glow);
+  background: var(--night-deep);
+}
+:root:has([data-world-screen]) body {
+  background: var(--night-deep);
+  color: var(--on-night);
+}
+:root:has([data-world-screen]) .app-layout {
+  max-width: none;
+  margin: 0;
+}
+:root:has([data-world-screen]) .main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 0 var(--chrome-nav, calc(72px + env(safe-area-inset-bottom)));
+  background: var(--night-deep);
+  color: var(--on-night);
+}
+
+/* Phone: the bottom bar. */
+:root:has([data-world-screen]) .bottom-nav {
+  --slide-bg: var(--color-night-accent);
+  --slide-fg: var(--on-night);
+  background: var(--color-night-bar);
+  border-top: 1px solid var(--color-night-hairline);
+}
+:root:has([data-world-screen]) .bottom-nav a {
+  color: var(--on-night-muted);
+}
+:root:has([data-world-screen]) .bottom-nav a[aria-current] {
+  color: var(--on-night);
+}
+:root:has([data-world-screen]) .bottom-nav a[aria-current] svg {
+  background: var(--color-night-accent);
+  border-radius: var(--radius-control);
+}
+:root:has([data-world-screen]) .bottom-nav[data-slide-ready] a[aria-current] svg {
+  background: transparent;
+}
+
+/* Desktop: the 205px left rail, full height with its hairline. */
+@media (min-width: 760px) {
+  :root:has([data-world-screen]) .main-content {
+    padding: 0;
+  }
+  :root:has([data-world-screen]) .desktop-nav {
+    --slide-bg: var(--color-night-accent);
+    --slide-fg: var(--on-night);
+    height: 100dvh;
+    max-height: none;
+    background: var(--color-night-bar);
+    border-right: 1px solid var(--color-night-hairline);
+  }
+  :root:has([data-world-screen]) .desktop-nav a {
+    color: var(--on-night-muted);
+  }
+  :root:has([data-world-screen]) .desktop-nav a:hover {
+    background: transparent;
+    color: var(--on-night);
+  }
+  :root:has([data-world-screen]) .desktop-nav a[aria-current] {
+    background: var(--color-night-accent);
+    color: var(--on-night);
+  }
+  :root:has([data-world-screen]) .desktop-nav[data-slide-ready] a[aria-current] {
+    background: transparent;
+  }
+  :root:has([data-world-screen]) .desktop-nav p,
+  :root:has([data-world-screen]) .desktop-nav [data-slot="separator"] {
+    display: none;
+  }
+}

@@ -53,6 +53,22 @@ export function parseWorldPath(path: string[]): WorldPath | null {
   return nodeMatch[1] === "l" ? { kind: "level", planetId, order, index } : { kind: "assessment", planetId, order, index };
 }
 
+/**
+ * Whether `pathname` (a full URL path such as `/express/hsk-1/r02`) is an
+ * Express world screen: the landing (`/express`, when the world is on), a
+ * planet, a region or a level, assessment or boss. Word list, Grammar and the
+ * other paper pages are not world screens. Used by the app shell to hide
+ * everything but the main navigation; mirrors the branches of the express page.
+ */
+export function isWorldScreenPath(pathname: string | null, version: "world" | "legacy"): boolean {
+  if (!pathname) return false;
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments[0] !== "express") return false;
+  const path = segments.slice(1);
+  if (!path.length) return version === "world";
+  return parseWorldPath(path) !== null;
+}
+
 /** Inverse of `parseWorldPath`: the page address of a world screen. */
 export function worldHref(target: WorldPath): string {
   const base = `/express/${target.planetId}`;

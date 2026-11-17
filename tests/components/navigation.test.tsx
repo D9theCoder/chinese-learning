@@ -24,7 +24,7 @@ describe("grouped mobile navigation", () => {
     ["/review", "Review"], ["/vocabulary", "Search"],
   ])("keeps one parent selected on %s", (pathname, label) => {
     route.pathname = pathname;
-    render(<AppShell><h1>Study</h1></AppShell>);
+    render(<AppShell expressVersion="world"><h1>Study</h1></AppShell>);
     const nav = within(screen.getByRole("navigation", { name: "Mobile navigation" }));
     expect(nav.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Learn", "Practice", "Review", "Search"]);
     expect(nav.getByRole("link", { current: "page" }).textContent).toBe(label);
@@ -40,7 +40,7 @@ describe("grouped mobile navigation", () => {
   it.each(["/settings", "/quizzes", "/expressions", "/writing-other"]) (
     "does not select an unrelated tab on %s", (pathname) => {
       route.pathname = pathname;
-      render(<AppShell>Study</AppShell>);
+      render(<AppShell expressVersion="world">Study</AppShell>);
       const nav = within(screen.getByRole("navigation", { name: "Mobile navigation" }));
       expect(nav.queryByRole("link", { current: "page" })).toBeNull();
     },
@@ -69,5 +69,33 @@ describe("study hubs", () => {
     const activities = within(screen.getByRole("navigation", { name: "Practice activities" }));
     expect(activities.getByRole("link", { name: /Handwriting/ }).getAttribute("href")).toBe("/writing");
     expect(activities.getByRole("link", { name: /Quiz/ }).getAttribute("href")).toBe("/quiz");
+  });
+});
+
+describe("Express world chrome", () => {
+  it.each(["/express", "/express/hsk-1", "/express/hsk-1/r02", "/express/hsk-1/r02/l3", "/express/hsk-1/r02/boss"])(
+    "marks %s as a world screen and renders no header",
+    (pathname) => {
+      route.pathname = pathname;
+      const { container } = render(<AppShell expressVersion="world"><h1>World</h1></AppShell>);
+      expect(container.querySelector("main[data-world-screen]")).not.toBeNull();
+      expect(container.querySelector("header")).toBeNull();
+      expect(screen.getByRole("navigation", { name: "Mobile navigation" })).toBeTruthy();
+      expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeTruthy();
+    },
+  );
+
+  it.each(["/express/words", "/express/grammar", "/learn", "/"])("keeps the full chrome on %s", (pathname) => {
+    route.pathname = pathname;
+    const { container } = render(<AppShell expressVersion="world"><h1>Paper</h1></AppShell>);
+    expect(container.querySelector("main[data-world-screen]")).toBeNull();
+    expect(container.querySelector("header")).not.toBeNull();
+  });
+
+  it("keeps the full chrome on the landing when the legacy hub is configured", () => {
+    route.pathname = "/express";
+    const { container } = render(<AppShell expressVersion="legacy"><h1>Hub</h1></AppShell>);
+    expect(container.querySelector("main[data-world-screen]")).toBeNull();
+    expect(container.querySelector("header")).not.toBeNull();
   });
 });

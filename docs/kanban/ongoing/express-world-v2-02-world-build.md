@@ -237,8 +237,16 @@ Done: ~~1. Ge-chan sprite (file 01; #56, owner-approved)~~.
 also confirms gradients inside illustrations)~~. ~~3. Comp and approval
 (§11)~~. ~~A10 card surfaces on the reference screens (#49)~~.
 
-Next: 2b. Armillary frame (advisor, one item per call). 4. Chrome and landing
-(§2, §3). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
+Done since: ~~2b. Armillary frame (#61)~~. ~~Chrome (§2): `AppShell` marks
+`<main data-world-screen>` from the path (`isWorldScreenPath`), the header and
+the tutor are not rendered, `world-chrome.css` restyles the two navigations dark
+and pins the light palette (base.css leaves the dark token block off while a
+world screen is mounted); `WorldBackButton` and the raised world controls are in
+`components/express/world/ui/controls.tsx`~~. New fixed tokens (tokens.css):
+`night-hairline`, `night-control-edge`, `night-bar`, `night-accent`, `star-dim`,
+`boss-ground`, `quiz-cinnabar-deep`, `cinnabar-bright`.
+
+Next: 4. Landing (§3). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
 8. Boss shield and reveal (§6.2). 9. Shadow duel (§6.3). 10. Word list and
 Grammar (§7). 11. Story (§8), in parallel once the schema exists.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.

@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { LanguageRefresh } from "@/lib/i18n/LanguageRefresh";
 import { languageScript } from "@/lib/i18n";
 import { themeScript } from "@/lib/ui/theme";
+import { readAppConfig } from "@/lib/config/app-config.server";
 
 export const metadata: Metadata = {
   title: { default: "EZ Chinese", template: "%s | EZ Chinese" },
@@ -28,7 +29,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#1e2538" },
   ],
 };
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { express } = await readAppConfig();
   return (
     // The inline script resolves data-theme before first paint, so the DOM wins.
     <html lang="en" data-theme="light" suppressHydrationWarning>
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LanguageProvider>
         <LanguageRefresh />
         <InstallAppProvider>
-          <AppShell>
+          <AppShell expressVersion={express.version}>
             <ServiceWorkerRegistration />
             {children}
           </AppShell>
