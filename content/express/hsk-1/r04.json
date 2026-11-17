@@ -1,0 +1,1564 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r04",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l04",
+  "title": "The Language Garden",
+  "hook": "Words bloom in every language here. Can you say a few? Let's study together!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "allow": [
+    "语"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "She, he and they",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v002"
+        },
+        {
+          "id": "hsk-1-r04-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v004"
+        },
+        {
+          "id": "hsk-1-r04-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v005"
+        },
+        {
+          "id": "hsk-1-r04-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v001"
+        },
+        {
+          "id": "hsk-1-r04-s05",
+          "kind": "note",
+          "origin": "authored",
+          "title": "们 makes a group",
+          "text": "们 (men) turns a person word into a group: 你 becomes 你们, 他 becomes 他们 and 她 (tā, \"she\") becomes 她们. 她 and 他 sound the same, tā, so you tell them apart by the character. 留学生 (liúxuéshēng) is a student who studies abroad.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r04-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "她是中国人，他是美国人。",
+              "pinyin": "Tā shì Zhōngguó rén, tā shì Měiguó rén.",
+              "english": "She is Chinese and he is American."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "他们是留学生。",
+              "pinyin": "Tāmen shì liúxuéshēng.",
+              "english": "They are international students."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i01"
+        },
+        {
+          "id": "hsk-1-r04-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Study together",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v003"
+        },
+        {
+          "id": "hsk-1-r04-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v006"
+        },
+        {
+          "id": "hsk-1-r04-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v007"
+        },
+        {
+          "id": "hsk-1-r04-s12",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "他们一起上课。",
+              "pinyin": "Tāmen yìqǐ shàng kè.",
+              "english": "They are having class together."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我也一起上课！",
+              "pinyin": "Wǒ yě yìqǐ shàng kè!",
+              "english": "I will join the class too!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "好，一起学习。",
+              "pinyin": "Hǎo, yìqǐ xuéxí.",
+              "english": "Good, let's study together."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s13",
+          "kind": "note",
+          "origin": "authored",
+          "title": "一起 sits before the verb",
+          "text": "一起 (yìqǐ) means \"together\" and goes before the verb: 一起学习, 一起上课. 上课 (shàng kè) is \"to attend class\". Notice the sound change: 一 is normally yī, but before a first, second or third tone it is said yì, so 一起 sounds like yìqǐ.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r04-s14",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i16"
+        },
+        {
+          "id": "hsk-1-r04-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i17"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Languages",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s16",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v008"
+        },
+        {
+          "id": "hsk-1-r04-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v014"
+        },
+        {
+          "id": "hsk-1-r04-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v015"
+        },
+        {
+          "id": "hsk-1-r04-s19",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l04-g01",
+          "title": "Subject, verb, object",
+          "text": "A Chinese sentence usually runs Subject + Verb + Object, just like English: 我说英语 is \"I speak English\" and 他学习法语 is \"he studies French\". The verb does not change for I, you or he, so 说 stays 说."
+        },
+        {
+          "id": "hsk-1-r04-s20",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我说英语，也学习法语。",
+              "pinyin": "Wǒ shuō Yīngyǔ, yě xuéxí Fǎyǔ.",
+              "english": "I speak English and I also study French."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我说汉语，也说英语。",
+              "pinyin": "Wǒ shuō Hànyǔ, yě shuō Yīngyǔ.",
+              "english": "I speak Chinese and I also speak English."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s21",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i26"
+        },
+        {
+          "id": "hsk-1-r04-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i27"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Not",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s23",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v013"
+        },
+        {
+          "id": "hsk-1-r04-s24",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v019"
+        },
+        {
+          "id": "hsk-1-r04-s25",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l04-g02",
+          "title": "Adverbs go before the verb",
+          "text": "Little words like 也 (\"also\") and 不 (\"not\") go right before the verb, never after it: 我也学习法语, 我不说英语. When both appear, 也 comes first: 我也不说英语 means \"I do not speak English either\". Before a fourth-tone word, 不 is said bú: 不是."
+        },
+        {
+          "id": "hsk-1-r04-s26",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "阿竹，你是我同学。",
+              "pinyin": "Āzhú, nǐ shì wǒ tóngxué.",
+              "english": "A-zhu, you are my classmate."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我不是你同学，我是老师。",
+              "pinyin": "Wǒ bú shì nǐ tóngxué, wǒ shì lǎoshī.",
+              "english": "I am not your classmate, I am the teacher."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我是你同学！",
+              "pinyin": "Wǒ shì nǐ tóngxué!",
+              "english": "I am your classmate!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s27",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i41"
+        },
+        {
+          "id": "hsk-1-r04-s28",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i42"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Yes-no questions",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s29",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v012"
+        },
+        {
+          "id": "hsk-1-r04-s30",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v018"
+        },
+        {
+          "id": "hsk-1-r04-s31",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l04-g03",
+          "title": "Add 吗 to ask yes or no",
+          "text": "Put 吗 (ma) at the end of a statement and it becomes a yes-or-no question: 你学习法语吗？ means \"Do you study French?\". There is no word for yes or no; answer with the verb, 学习, or with 不 plus the verb, 不学习. 谁 (shéi) is the question word \"who\": 谁说法语？"
+        },
+        {
+          "id": "hsk-1-r04-s32",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "谁说法语？",
+              "pinyin": "Shéi shuō Fǎyǔ?",
+              "english": "Who speaks French?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我说法语。你学习法语吗？",
+              "pinyin": "Wǒ shuō Fǎyǔ. Nǐ xuéxí Fǎyǔ ma?",
+              "english": "I speak French. Do you study French?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我不学习法语，我学习汉语。",
+              "pinyin": "Wǒ bù xuéxí Fǎyǔ, wǒ xuéxí Hànyǔ.",
+              "english": "I do not study French. I study Chinese."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s33",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "In spoken Chinese you can say 谁 as shéi or shuí. They mean the same thing, and the book gives both. In a question, 吗 is always light and short, and the voice usually rises a little at the end.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r04-s34",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i54"
+        },
+        {
+          "id": "hsk-1-r04-s35",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i55"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "More languages",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r04-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v010"
+        },
+        {
+          "id": "hsk-1-r04-s37",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v020"
+        },
+        {
+          "id": "hsk-1-r04-s38",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v021"
+        },
+        {
+          "id": "hsk-1-r04-s39",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l04-v022"
+        },
+        {
+          "id": "hsk-1-r04-s40",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Country + 语",
+          "text": "Most language names are the country's first character plus 语 (yǔ), \"language\": 英国 gives 英语, 法国 gives 法语, 德国 gives 德语, 韩国 gives 韩语 and 日本 gives 日语. China is the exception: the language is 汉语 (Hànyǔ).",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r04-s41",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "她说德语，他说韩语。",
+              "pinyin": "Tā shuō Déyǔ, tā shuō Hányǔ.",
+              "english": "She speaks German and he speaks Korean."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "他们是留学生吗？",
+              "pinyin": "Tāmen shì liúxuéshēng ma?",
+              "english": "Are they international students?"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r04-s42",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i67"
+        },
+        {
+          "id": "hsk-1-r04-s43",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r04-i68"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r04-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l04-v002",
+      "options": [
+        "she, her",
+        "he, him",
+        "used to form a plural number when added to a personal pronoun or a noun"
+      ],
+      "answer": "she, her"
+    },
+    {
+      "id": "hsk-1-r04-i02",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "他＿是留学生。",
+      "english": "They are international students.",
+      "options": [
+        "吗",
+        "一起",
+        "们"
+      ],
+      "answer": "们"
+    },
+    {
+      "id": "hsk-1-r04-i03",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l04-v002",
+      "options": [
+        "们",
+        "她",
+        "他"
+      ],
+      "answer": "她"
+    },
+    {
+      "id": "hsk-1-r04-i04",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l04-v004",
+      "options": [
+        "they, them",
+        "you (plural)",
+        "she, her"
+      ],
+      "answer": "they, them"
+    },
+    {
+      "id": "hsk-1-r04-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l04-v001",
+      "options": [
+        "teacher",
+        "they, them",
+        "student studying abroad"
+      ],
+      "answer": "student studying abroad"
+    },
+    {
+      "id": "hsk-1-r04-i06",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "她",
+      "mode": "pinyin",
+      "options": [
+        "wǒ",
+        "tā",
+        "men"
+      ],
+      "answer": "tā"
+    },
+    {
+      "id": "hsk-1-r04-i07",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "留学生",
+      "mode": "hanzi",
+      "options": [
+        "留学生",
+        "老师",
+        "他们"
+      ],
+      "answer": "留学生"
+    },
+    {
+      "id": "hsk-1-r04-i08",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "她",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r04-i09",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "她",
+      "answer": "tā"
+    },
+    {
+      "id": "hsk-1-r04-i10",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "他们",
+      "answer": "tāmen"
+    },
+    {
+      "id": "hsk-1-r04-i11",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "留学生",
+      "answer": "liúxuéshēng"
+    },
+    {
+      "id": "hsk-1-r04-i12",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "她"
+    },
+    {
+      "id": "hsk-1-r04-i13",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "们"
+    },
+    {
+      "id": "hsk-1-r04-i14",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "She is an international student.",
+      "tiles": [
+        "是",
+        "留学生",
+        "她"
+      ],
+      "answer": [
+        "她",
+        "是",
+        "留学生"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i15",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        1
+      ],
+      "wordIds": [
+        "dc2-ec1-l04-v002",
+        "dc2-ec1-l04-v004",
+        "dc2-ec1-l04-v001",
+        "dc2-ec1-l03-v013"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i16",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l04-v003",
+      "options": [
+        "learn, study",
+        "attend class, go to class, have class",
+        "together"
+      ],
+      "answer": "learn, study"
+    },
+    {
+      "id": "hsk-1-r04-i17",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "他们＿学习。",
+      "english": "They study together.",
+      "options": [
+        "吗",
+        "谁",
+        "一起"
+      ],
+      "answer": "一起"
+    },
+    {
+      "id": "hsk-1-r04-i18",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l04-v007",
+      "options": [
+        "一起",
+        "上课",
+        "学习"
+      ],
+      "answer": "上课"
+    },
+    {
+      "id": "hsk-1-r04-i19",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l04-v006",
+      "options": [
+        "together",
+        "learn, study",
+        "attend class, go to class, have class"
+      ],
+      "answer": "together"
+    },
+    {
+      "id": "hsk-1-r04-i20",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "一起",
+      "mode": "hanzi",
+      "options": [
+        "学习",
+        "上课",
+        "一起"
+      ],
+      "answer": "一起"
+    },
+    {
+      "id": "hsk-1-r04-i21",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "上课",
+      "mode": "pinyin",
+      "options": [
+        "yìqǐ",
+        "shàng kè",
+        "xuéxí"
+      ],
+      "answer": "shàng kè"
+    },
+    {
+      "id": "hsk-1-r04-i22",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "学习",
+      "answer": "xuéxí"
+    },
+    {
+      "id": "hsk-1-r04-i23",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "一起",
+      "answer": "yìqǐ"
+    },
+    {
+      "id": "hsk-1-r04-i24",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "上课",
+      "answer": "shàng kè"
+    },
+    {
+      "id": "hsk-1-r04-i25",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "They study together.",
+      "tiles": [
+        "学习",
+        "他们",
+        "一起"
+      ],
+      "answer": [
+        "他们",
+        "一起",
+        "学习"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i26",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l04-v014",
+      "options": [
+        "French (language)",
+        "speak, say, talk",
+        "English (language)"
+      ],
+      "answer": "English (language)"
+    },
+    {
+      "id": "hsk-1-r04-i27",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "I study French.",
+      "tiles": [
+        "学习",
+        "我",
+        "法语"
+      ],
+      "answer": [
+        "我",
+        "学习",
+        "法语"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i28",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l04-v015",
+      "options": [
+        "法语",
+        "英语",
+        "说"
+      ],
+      "answer": "法语"
+    },
+    {
+      "id": "hsk-1-r04-i29",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l04-v008",
+      "options": [
+        "learn, study",
+        "ask",
+        "speak, say, talk"
+      ],
+      "answer": "speak, say, talk"
+    },
+    {
+      "id": "hsk-1-r04-i30",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l04-v015",
+      "options": [
+        "student studying abroad",
+        "French (language)",
+        "English (language)"
+      ],
+      "answer": "French (language)"
+    },
+    {
+      "id": "hsk-1-r04-i31",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "英语",
+      "mode": "hanzi",
+      "options": [
+        "英语",
+        "法语",
+        "汉语"
+      ],
+      "answer": "英语"
+    },
+    {
+      "id": "hsk-1-r04-i32",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "法语",
+      "mode": "pinyin",
+      "options": [
+        "Yīngyǔ",
+        "shuō",
+        "Fǎyǔ"
+      ],
+      "answer": "Fǎyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i33",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "说",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r04-i34",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "英语",
+      "answer": "Yīngyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i35",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "法语",
+      "answer": "Fǎyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i36",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "说",
+      "answer": "shuō"
+    },
+    {
+      "id": "hsk-1-r04-i37",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "说"
+    },
+    {
+      "id": "hsk-1-r04-i38",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "He speaks English.",
+      "tiles": [
+        "说",
+        "英语",
+        "他"
+      ],
+      "answer": [
+        "他",
+        "说",
+        "英语"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i39",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "我说英语，我＿学习法语。",
+      "english": "I speak English and I also study French.",
+      "options": [
+        "谁",
+        "也",
+        "吗"
+      ],
+      "answer": "也"
+    },
+    {
+      "id": "hsk-1-r04-i40",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        3
+      ],
+      "wordIds": [
+        "dc2-ec1-l04-v008",
+        "dc2-ec1-l04-v014",
+        "dc2-ec1-l04-v015",
+        "dc2-ec1-l04-v003"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i41",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l04-v013",
+      "options": [
+        "also, too, as well",
+        "very, very much",
+        "not, no"
+      ],
+      "answer": "not, no"
+    },
+    {
+      "id": "hsk-1-r04-i42",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "我＿说法语。",
+      "english": "I do not speak French.",
+      "options": [
+        "谁",
+        "不",
+        "吗"
+      ],
+      "answer": "不"
+    },
+    {
+      "id": "hsk-1-r04-i43",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l04-v019",
+      "options": [
+        "同学",
+        "老师",
+        "她"
+      ],
+      "answer": "同学"
+    },
+    {
+      "id": "hsk-1-r04-i44",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l04-v019",
+      "options": [
+        "teacher",
+        "she, her",
+        "fellow student, schoolmate, classmate"
+      ],
+      "answer": "fellow student, schoolmate, classmate"
+    },
+    {
+      "id": "hsk-1-r04-i45",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "同学",
+      "mode": "hanzi",
+      "options": [
+        "学习",
+        "同学",
+        "老师"
+      ],
+      "answer": "同学"
+    },
+    {
+      "id": "hsk-1-r04-i46",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "不",
+      "mode": "pinyin",
+      "options": [
+        "bù",
+        "wǒ",
+        "shuō"
+      ],
+      "answer": "bù"
+    },
+    {
+      "id": "hsk-1-r04-i47",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "不",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r04-i48",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "同学",
+      "answer": "tóngxué"
+    },
+    {
+      "id": "hsk-1-r04-i49",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "不",
+      "answer": "bù"
+    },
+    {
+      "id": "hsk-1-r04-i50",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "不"
+    },
+    {
+      "id": "hsk-1-r04-i51",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "I do not speak English.",
+      "tiles": [
+        "我",
+        "说",
+        "不",
+        "英语"
+      ],
+      "answer": [
+        "我",
+        "不",
+        "说",
+        "英语"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i52",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "He also does not study French.",
+      "tiles": [
+        "他",
+        "不",
+        "也",
+        "法语",
+        "学习"
+      ],
+      "answer": [
+        "他",
+        "也",
+        "不",
+        "学习",
+        "法语"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i53",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "我学习英语，他＿学习英语。",
+      "english": "I study English and he studies English too.",
+      "options": [
+        "吗",
+        "谁",
+        "也"
+      ],
+      "answer": "也"
+    },
+    {
+      "id": "hsk-1-r04-i54",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "你说英语＿？",
+      "english": "Do you speak English?",
+      "options": [
+        "一起",
+        "吗",
+        "谁"
+      ],
+      "answer": "吗"
+    },
+    {
+      "id": "hsk-1-r04-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l04-v018",
+      "options": [
+        "who, whom",
+        "what",
+        "which, what"
+      ],
+      "answer": "who, whom"
+    },
+    {
+      "id": "hsk-1-r04-i56",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "他是＿？",
+      "english": "Who is he?",
+      "options": [
+        "吗",
+        "一起",
+        "谁"
+      ],
+      "answer": "谁"
+    },
+    {
+      "id": "hsk-1-r04-i57",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "Do you speak English?",
+      "tiles": [
+        "吗",
+        "英语",
+        "你",
+        "说"
+      ],
+      "answer": [
+        "你",
+        "说",
+        "英语",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i58",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "Is he your classmate?",
+      "tiles": [
+        "你",
+        "他",
+        "是",
+        "吗",
+        "同学"
+      ],
+      "answer": [
+        "他",
+        "是",
+        "你",
+        "同学",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i59",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l04-v012",
+      "options": [
+        "不",
+        "们",
+        "吗"
+      ],
+      "answer": "吗"
+    },
+    {
+      "id": "hsk-1-r04-i60",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l04-v018",
+      "options": [
+        "哪",
+        "谁",
+        "什么"
+      ],
+      "answer": "谁"
+    },
+    {
+      "id": "hsk-1-r04-i61",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l04-v012",
+      "options": [
+        "used at the end of a question",
+        "used to form a plural number when added to a personal pronoun or a noun",
+        "not, no"
+      ],
+      "answer": "used at the end of a question"
+    },
+    {
+      "id": "hsk-1-r04-i62",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "谁",
+      "mode": "hanzi",
+      "options": [
+        "什么",
+        "哪",
+        "谁"
+      ],
+      "answer": "谁"
+    },
+    {
+      "id": "hsk-1-r04-i63",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "吗",
+      "answer": "ma"
+    },
+    {
+      "id": "hsk-1-r04-i64",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "谁"
+    },
+    {
+      "id": "hsk-1-r04-i65",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "吗"
+    },
+    {
+      "id": "hsk-1-r04-i66",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "你学习法语吗",
+      "answer": "nǐ xuéxí fǎyǔ ma"
+    },
+    {
+      "id": "hsk-1-r04-i67",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l04-v020",
+      "options": [
+        "Japanese (language)",
+        "Chinese (language)",
+        "German (language)"
+      ],
+      "answer": "Japanese (language)"
+    },
+    {
+      "id": "hsk-1-r04-i68",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "德语",
+      "mode": "hanzi",
+      "options": [
+        "韩语",
+        "日语",
+        "德语"
+      ],
+      "answer": "德语"
+    },
+    {
+      "id": "hsk-1-r04-i69",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l04-v021",
+      "options": [
+        "德语",
+        "韩语",
+        "日语"
+      ],
+      "answer": "韩语"
+    },
+    {
+      "id": "hsk-1-r04-i70",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l04-v010",
+      "options": [
+        "Chinese (language)",
+        "English (language)",
+        "Korean (language)"
+      ],
+      "answer": "Chinese (language)"
+    },
+    {
+      "id": "hsk-1-r04-i71",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l04-v022",
+      "options": [
+        "French (language)",
+        "Japanese (language)",
+        "German (language)"
+      ],
+      "answer": "German (language)"
+    },
+    {
+      "id": "hsk-1-r04-i72",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "日语",
+      "mode": "pinyin",
+      "options": [
+        "Hànyǔ",
+        "Rìyǔ",
+        "Déyǔ"
+      ],
+      "answer": "Rìyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i73",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "汉语",
+      "answer": "Hànyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i74",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "日语",
+      "answer": "Rìyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i75",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "韩语",
+      "answer": "Hányǔ"
+    },
+    {
+      "id": "hsk-1-r04-i76",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "德语",
+      "answer": "Déyǔ"
+    },
+    {
+      "id": "hsk-1-r04-i77",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "Do you speak Japanese?",
+      "tiles": [
+        "说",
+        "日语",
+        "你",
+        "吗"
+      ],
+      "answer": [
+        "你",
+        "说",
+        "日语",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i78",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "He studies German.",
+      "tiles": [
+        "学习",
+        "德语",
+        "他"
+      ],
+      "answer": [
+        "他",
+        "学习",
+        "德语"
+      ]
+    },
+    {
+      "id": "hsk-1-r04-i79",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "我学习汉语，我不学习＿。",
+      "english": "I study Chinese, I do not study Korean.",
+      "options": [
+        "韩语",
+        "谁",
+        "不"
+      ],
+      "answer": "韩语"
+    },
+    {
+      "id": "hsk-1-r04-i80",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        6
+      ],
+      "wordIds": [
+        "dc2-ec1-l04-v014",
+        "dc2-ec1-l04-v010",
+        "dc2-ec1-l04-v020",
+        "dc2-ec1-l04-v022"
+      ]
+    }
+  ]
+}

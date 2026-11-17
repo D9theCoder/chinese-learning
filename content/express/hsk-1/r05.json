@@ -1,0 +1,1876 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r05",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l05",
+  "title": "The Family Courtyard",
+  "hook": "Doors are open and tea is steaming. Who lives in this courtyard? Let's count the whole family!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "My family",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v001"
+        },
+        {
+          "id": "hsk-1-r05-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v002"
+        },
+        {
+          "id": "hsk-1-r05-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v003"
+        },
+        {
+          "id": "hsk-1-r05-s04",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l05-g01",
+          "title": "口 counts the people in a family",
+          "text": "To say how many people are in a family, put 口 (kǒu) between the number and 人: 我家有四口人 is \"There are four people in my family\". 家 (jiā) is \"family, home\" and 有 (yǒu) is \"to have\", so 我家有 literally says \"my family has\"."
+        },
+        {
+          "id": "hsk-1-r05-s05",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我家有四口人。",
+              "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+              "english": "There are four people in my family."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我家有三口人。",
+              "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+              "english": "There are three people in my family."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s06",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "口 is a little picture of a mouth, and it also means \"mouth\". Counting a family by 口 is like counting how many mouths sit at the table.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r05-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i01"
+        },
+        {
+          "id": "hsk-1-r05-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Mum, dad and brother",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v004"
+        },
+        {
+          "id": "hsk-1-r05-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v005"
+        },
+        {
+          "id": "hsk-1-r05-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v006"
+        },
+        {
+          "id": "hsk-1-r05-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v007"
+        },
+        {
+          "id": "hsk-1-r05-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我家有四口人：爸爸、妈妈、哥哥和我。",
+              "pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.",
+              "english": "There are four people in my family: dad, mum, my older brother and me."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我家有三口人：爸爸、妈妈和我。",
+              "pinyin": "Wǒ jiā yǒu sān kǒu rén: bàba, māma hé wǒ.",
+              "english": "There are three people in my family: dad, mum and me."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s14",
+          "kind": "note",
+          "origin": "authored",
+          "title": "和 joins nouns, and more family words",
+          "text": "和 (hé) means \"and\" and joins nouns: 爸爸和妈妈, \"dad and mum\". Put it before the last item in a list, as in the dialogue. Three more family words belong with 哥哥 (gēge, older brother): 姐姐 (jiějie, older sister), 弟弟 (dìdi, younger brother) and 妹妹 (mèimei, younger sister).",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r05-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i19"
+        },
+        {
+          "id": "hsk-1-r05-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i20"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "How many?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v011"
+        },
+        {
+          "id": "hsk-1-r05-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v018"
+        },
+        {
+          "id": "hsk-1-r05-s19",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l05-g02",
+          "title": "几 and 多少 both ask how many",
+          "text": "Use 几 (jǐ) when you expect a small number, usually under ten: 你家有几口人？ Use 多少 (duōshao) when the number could be big or you have no idea: 你们班有多少个学生？ Both stand where the answer will go. After 多少 the measure word is optional: 多少学生 and 多少个学生 both work."
+        },
+        {
+          "id": "hsk-1-r05-s20",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l05-g04",
+          "title": "Numbers from 1 to 99",
+          "text": "Say the digits to build a number. 10 is 十, and 11 to 19 are 十 plus the digit: 十一, 十二, 十五. Tens above ten put the digit first: 二十 is 20, 三十 is 30. Add the last digit for numbers between: 二十三 is 23, 九十九 is 99."
+        },
+        {
+          "id": "hsk-1-r05-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，你家有几口人？",
+              "pinyin": "Xiǎodēng, nǐ jiā yǒu jǐ kǒu rén?",
+              "english": "Xiao Deng, how many people are in your family?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "四口人。阿竹，你呢？",
+              "pinyin": "Sì kǒu rén. Āzhú, nǐ ne?",
+              "english": "Four. A-zhu, and you?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我家有三口人。",
+              "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+              "english": "There are three people in my family."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i35"
+        },
+        {
+          "id": "hsk-1-r05-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i36"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Class and students",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s24",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v019"
+        },
+        {
+          "id": "hsk-1-r05-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v017"
+        },
+        {
+          "id": "hsk-1-r05-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v020"
+        },
+        {
+          "id": "hsk-1-r05-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v010"
+        },
+        {
+          "id": "hsk-1-r05-s28",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l05-g03",
+          "title": "A measure word goes between the number and the noun",
+          "text": "In Chinese you need a measure word between the number (or 几) and the thing counted: 两个学生, \"two students\". 个 (gè) is the all-purpose one. 口 only counts family members, so use 个 for students, teachers and friends."
+        },
+        {
+          "id": "hsk-1-r05-s29",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你们班有多少个学生？",
+              "pinyin": "Nǐmen bān yǒu duōshao gè xuésheng?",
+              "english": "How many students are in your class?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我们班有十二个学生。",
+              "pinyin": "Wǒmen bān yǒu shí'èr gè xuésheng.",
+              "english": "There are twelve students in our class."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "有几个法国人？",
+              "pinyin": "Yǒu jǐ gè Fǎguó rén?",
+              "english": "How many French people are there?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "有两个法国人，三个美国人。",
+              "pinyin": "Yǒu liǎng gè Fǎguó rén, sān gè Měiguó rén.",
+              "english": "There are two French people and three Americans."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s30",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i50"
+        },
+        {
+          "id": "hsk-1-r05-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i51"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "We all",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s32",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v021"
+        },
+        {
+          "id": "hsk-1-r05-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v016"
+        },
+        {
+          "id": "hsk-1-r05-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v022"
+        },
+        {
+          "id": "hsk-1-r05-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v009"
+        },
+        {
+          "id": "hsk-1-r05-s36",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l05-g05",
+          "title": "两 or 二?",
+          "text": "Both mean \"two\". Use 二 (èr) for counting and for reading numbers: 一, 二, 三; 十二; 二十. Use 两 (liǎng) for an amount before a measure word: 两口人, 两个学生. Say 二十 for 20, but 两个 for \"two of them\"."
+        },
+        {
+          "id": "hsk-1-r05-s37",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你们都是学生吗？",
+              "pinyin": "Nǐmen dōu shì xuésheng ma?",
+              "english": "Are you all students?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "是，我们都是学生。",
+              "pinyin": "Shì, wǒmen dōu shì xuésheng.",
+              "english": "Yes, we are all students."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s38",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i67"
+        },
+        {
+          "id": "hsk-1-r05-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i68"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Jobs",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r05-s40",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v012"
+        },
+        {
+          "id": "hsk-1-r05-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v013"
+        },
+        {
+          "id": "hsk-1-r05-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v008"
+        },
+        {
+          "id": "hsk-1-r05-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v014"
+        },
+        {
+          "id": "hsk-1-r05-s44",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l05-v015"
+        },
+        {
+          "id": "hsk-1-r05-s45",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，你爸爸做什么工作？",
+              "pinyin": "Xiǎodēng, nǐ bàba zuò shénme gōngzuò?",
+              "english": "Xiao Deng, what work does your dad do?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我爸爸是医生，我妈妈是律师。",
+              "pinyin": "Wǒ bàba shì yīshēng, wǒ māma shì lǜshī.",
+              "english": "My dad is a doctor and my mum is a lawyer."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我爸爸是职员。",
+              "pinyin": "Wǒ bàba shì zhíyuán.",
+              "english": "My dad is an office worker."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r05-s46",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i86"
+        },
+        {
+          "id": "hsk-1-r05-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r05-i87"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r05-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l05-v003",
+      "options": [
+        "a measure word",
+        "family, home",
+        "have, possess, there be"
+      ],
+      "answer": "a measure word"
+    },
+    {
+      "id": "hsk-1-r05-i02",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "我家有四＿人。",
+      "english": "There are four people in my family.",
+      "options": [
+        "和",
+        "几",
+        "口"
+      ],
+      "answer": "口"
+    },
+    {
+      "id": "hsk-1-r05-i03",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l05-v001",
+      "options": [
+        "有",
+        "家",
+        "口"
+      ],
+      "answer": "家"
+    },
+    {
+      "id": "hsk-1-r05-i04",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l05-v001",
+      "options": [
+        "family, home",
+        "have, possess, there be",
+        "a measure word"
+      ],
+      "answer": "family, home"
+    },
+    {
+      "id": "hsk-1-r05-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l05-v002",
+      "options": [
+        "family, home",
+        "be",
+        "have, possess, there be"
+      ],
+      "answer": "have, possess, there be"
+    },
+    {
+      "id": "hsk-1-r05-i06",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "家",
+      "mode": "hanzi",
+      "options": [
+        "口",
+        "家",
+        "有"
+      ],
+      "answer": "家"
+    },
+    {
+      "id": "hsk-1-r05-i07",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "有",
+      "mode": "pinyin",
+      "options": [
+        "yǒu",
+        "jiā",
+        "kǒu"
+      ],
+      "answer": "yǒu"
+    },
+    {
+      "id": "hsk-1-r05-i08",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "家",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r05-i09",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "有",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r05-i10",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "口",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r05-i11",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "家",
+      "answer": "jiā"
+    },
+    {
+      "id": "hsk-1-r05-i12",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "有",
+      "answer": "yǒu"
+    },
+    {
+      "id": "hsk-1-r05-i13",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "口",
+      "answer": "kǒu"
+    },
+    {
+      "id": "hsk-1-r05-i14",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "家"
+    },
+    {
+      "id": "hsk-1-r05-i15",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "有"
+    },
+    {
+      "id": "hsk-1-r05-i16",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "口"
+    },
+    {
+      "id": "hsk-1-r05-i17",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "There are four people in my family.",
+      "tiles": [
+        "我",
+        "人",
+        "口",
+        "有",
+        "家",
+        "四"
+      ],
+      "answer": [
+        "我",
+        "家",
+        "有",
+        "四",
+        "口",
+        "人"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i18",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "我家有四口人",
+      "answer": "wǒ jiā yǒu sì kǒu rén"
+    },
+    {
+      "id": "hsk-1-r05-i19",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v004",
+      "options": [
+        "father, dad",
+        "mother, mom",
+        "elder brother"
+      ],
+      "answer": "father, dad"
+    },
+    {
+      "id": "hsk-1-r05-i20",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "爸爸＿妈妈",
+      "english": "Dad and mum",
+      "options": [
+        "几",
+        "都",
+        "和"
+      ],
+      "answer": "和"
+    },
+    {
+      "id": "hsk-1-r05-i21",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v005",
+      "options": [
+        "哥哥",
+        "妈妈",
+        "爸爸"
+      ],
+      "answer": "妈妈"
+    },
+    {
+      "id": "hsk-1-r05-i22",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v005",
+      "options": [
+        "mother, mom",
+        "father, dad",
+        "elder brother"
+      ],
+      "answer": "mother, mom"
+    },
+    {
+      "id": "hsk-1-r05-i23",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v006",
+      "options": [
+        "father, dad",
+        "younger brother",
+        "elder brother"
+      ],
+      "answer": "elder brother"
+    },
+    {
+      "id": "hsk-1-r05-i24",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v007",
+      "options": [
+        "all, both",
+        "and",
+        "have, possess, there be"
+      ],
+      "answer": "and"
+    },
+    {
+      "id": "hsk-1-r05-i25",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "爸爸",
+      "mode": "hanzi",
+      "options": [
+        "爸爸",
+        "妈妈",
+        "哥哥"
+      ],
+      "answer": "爸爸"
+    },
+    {
+      "id": "hsk-1-r05-i26",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "妈妈",
+      "mode": "pinyin",
+      "options": [
+        "bàba",
+        "gēge",
+        "māma"
+      ],
+      "answer": "māma"
+    },
+    {
+      "id": "hsk-1-r05-i27",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "和",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r05-i28",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "爸爸",
+      "answer": "bàba"
+    },
+    {
+      "id": "hsk-1-r05-i29",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "妈妈",
+      "answer": "māma"
+    },
+    {
+      "id": "hsk-1-r05-i30",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "哥哥",
+      "answer": "gēge"
+    },
+    {
+      "id": "hsk-1-r05-i31",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "和"
+    },
+    {
+      "id": "hsk-1-r05-i32",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "Dad and mum",
+      "tiles": [
+        "爸爸",
+        "妈妈",
+        "和"
+      ],
+      "answer": [
+        "爸爸",
+        "和",
+        "妈妈"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i33",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        2
+      ],
+      "wordIds": [
+        "dc2-ec1-l05-v004",
+        "dc2-ec1-l05-v005",
+        "dc2-ec1-l05-v006",
+        "dc2-ec1-l05-v025"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i34",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l05-v023",
+      "options": [
+        "elder sister",
+        "younger sister",
+        "younger brother"
+      ],
+      "answer": "elder sister"
+    },
+    {
+      "id": "hsk-1-r05-i35",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "你家有＿口人？",
+      "english": "How many people are in your family?",
+      "options": [
+        "谁",
+        "哪",
+        "几"
+      ],
+      "answer": "几"
+    },
+    {
+      "id": "hsk-1-r05-i36",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l05-v011",
+      "options": [
+        "a measure word",
+        "how many",
+        "have, possess, there be"
+      ],
+      "answer": "how many"
+    },
+    {
+      "id": "hsk-1-r05-i37",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l05-v018",
+      "options": [
+        "how much, how many",
+        "have, possess, there be",
+        "a measure word"
+      ],
+      "answer": "how much, how many"
+    },
+    {
+      "id": "hsk-1-r05-i38",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l05-v018",
+      "options": [
+        "有",
+        "家",
+        "多少"
+      ],
+      "answer": "多少"
+    },
+    {
+      "id": "hsk-1-r05-i39",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l05-v011",
+      "options": [
+        "家",
+        "几",
+        "有"
+      ],
+      "answer": "几"
+    },
+    {
+      "id": "hsk-1-r05-i40",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "多少",
+      "mode": "hanzi",
+      "options": [
+        "多少",
+        "几",
+        "什么"
+      ],
+      "answer": "多少"
+    },
+    {
+      "id": "hsk-1-r05-i41",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "几",
+      "mode": "pinyin",
+      "options": [
+        "jiā",
+        "yǒu",
+        "jǐ"
+      ],
+      "answer": "jǐ"
+    },
+    {
+      "id": "hsk-1-r05-i42",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "几",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r05-i43",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "多少",
+      "answer": "duōshao"
+    },
+    {
+      "id": "hsk-1-r05-i44",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "几",
+      "answer": "jǐ"
+    },
+    {
+      "id": "hsk-1-r05-i45",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "几"
+    },
+    {
+      "id": "hsk-1-r05-i46",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "十二",
+      "answer": "shí'èr"
+    },
+    {
+      "id": "hsk-1-r05-i47",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "二十三",
+      "answer": "èrshísān"
+    },
+    {
+      "id": "hsk-1-r05-i48",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "How many people are in your family?",
+      "tiles": [
+        "有",
+        "口",
+        "人",
+        "家",
+        "几",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "家",
+        "有",
+        "几",
+        "口",
+        "人"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i49",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "九十＿",
+      "english": "ninety-nine",
+      "options": [
+        "九",
+        "七",
+        "八"
+      ],
+      "answer": "九"
+    },
+    {
+      "id": "hsk-1-r05-i50",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l05-v019",
+      "options": [
+        "class, group, team",
+        "family, home",
+        "used before nouns without a special classifier of their own"
+      ],
+      "answer": "used before nouns without a special classifier of their own"
+    },
+    {
+      "id": "hsk-1-r05-i51",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "你们班有多少＿学生？",
+      "english": "How many students are in your class?",
+      "options": [
+        "和",
+        "个",
+        "口"
+      ],
+      "answer": "个"
+    },
+    {
+      "id": "hsk-1-r05-i52",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l05-v017",
+      "options": [
+        "班",
+        "学生",
+        "家"
+      ],
+      "answer": "班"
+    },
+    {
+      "id": "hsk-1-r05-i53",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l05-v017",
+      "options": [
+        "student",
+        "family, home",
+        "class, group, team"
+      ],
+      "answer": "class, group, team"
+    },
+    {
+      "id": "hsk-1-r05-i54",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l05-v020",
+      "options": [
+        "class, group, team",
+        "student",
+        "teacher"
+      ],
+      "answer": "student"
+    },
+    {
+      "id": "hsk-1-r05-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l05-v010",
+      "options": [
+        "college or university student",
+        "teacher",
+        "doctor, medical practitioner"
+      ],
+      "answer": "college or university student"
+    },
+    {
+      "id": "hsk-1-r05-i56",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "学生",
+      "mode": "hanzi",
+      "options": [
+        "大学生",
+        "留学生",
+        "学生"
+      ],
+      "answer": "学生"
+    },
+    {
+      "id": "hsk-1-r05-i57",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "班",
+      "mode": "pinyin",
+      "options": [
+        "gè",
+        "bān",
+        "jiā"
+      ],
+      "answer": "bān"
+    },
+    {
+      "id": "hsk-1-r05-i58",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "个",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r05-i59",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "班",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r05-i60",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "学生",
+      "answer": "xuésheng"
+    },
+    {
+      "id": "hsk-1-r05-i61",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "大学生",
+      "answer": "dàxuéshēng"
+    },
+    {
+      "id": "hsk-1-r05-i62",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "班",
+      "answer": "bān"
+    },
+    {
+      "id": "hsk-1-r05-i63",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "个"
+    },
+    {
+      "id": "hsk-1-r05-i64",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "班"
+    },
+    {
+      "id": "hsk-1-r05-i65",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "How many students are in your class?",
+      "tiles": [
+        "多少",
+        "个",
+        "学生",
+        "班",
+        "你们",
+        "有"
+      ],
+      "answer": [
+        "你们",
+        "班",
+        "有",
+        "多少",
+        "个",
+        "学生"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i66",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "我们班有两＿法国人。",
+      "english": "There are two French people in our class.",
+      "options": [
+        "几",
+        "个",
+        "口"
+      ],
+      "answer": "个"
+    },
+    {
+      "id": "hsk-1-r05-i67",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v009",
+      "options": [
+        "all, both",
+        "also, too, as well",
+        "and"
+      ],
+      "answer": "all, both"
+    },
+    {
+      "id": "hsk-1-r05-i68",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我家有＿口人。",
+      "english": "There are two people in my family.",
+      "options": [
+        "二",
+        "三",
+        "两"
+      ],
+      "answer": "两"
+    },
+    {
+      "id": "hsk-1-r05-i69",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v022",
+      "options": [
+        "四",
+        "两",
+        "三"
+      ],
+      "answer": "两"
+    },
+    {
+      "id": "hsk-1-r05-i70",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v022",
+      "options": [
+        "two",
+        "three",
+        "four"
+      ],
+      "answer": "two"
+    },
+    {
+      "id": "hsk-1-r05-i71",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v021",
+      "options": [
+        "you (plural)",
+        "they, them",
+        "we, us"
+      ],
+      "answer": "we, us"
+    },
+    {
+      "id": "hsk-1-r05-i72",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v016",
+      "options": [
+        "他们",
+        "你们",
+        "我们"
+      ],
+      "answer": "你们"
+    },
+    {
+      "id": "hsk-1-r05-i73",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l05-v016",
+      "options": [
+        "you (plural)",
+        "we, us",
+        "teacher"
+      ],
+      "answer": "you (plural)"
+    },
+    {
+      "id": "hsk-1-r05-i74",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "我们",
+      "mode": "hanzi",
+      "options": [
+        "你们",
+        "他们",
+        "我们"
+      ],
+      "answer": "我们"
+    },
+    {
+      "id": "hsk-1-r05-i75",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "都",
+      "mode": "pinyin",
+      "options": [
+        "hé",
+        "dōu",
+        "liǎng"
+      ],
+      "answer": "dōu"
+    },
+    {
+      "id": "hsk-1-r05-i76",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "两",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r05-i77",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "都",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r05-i78",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "我们",
+      "answer": "wǒmen"
+    },
+    {
+      "id": "hsk-1-r05-i79",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "你们",
+      "answer": "nǐmen"
+    },
+    {
+      "id": "hsk-1-r05-i80",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "两",
+      "answer": "liǎng"
+    },
+    {
+      "id": "hsk-1-r05-i81",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "两"
+    },
+    {
+      "id": "hsk-1-r05-i82",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "都"
+    },
+    {
+      "id": "hsk-1-r05-i83",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "We are all students.",
+      "tiles": [
+        "都",
+        "我们",
+        "是",
+        "学生"
+      ],
+      "answer": [
+        "我们",
+        "都",
+        "是",
+        "学生"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i84",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我们＿是学生。",
+      "english": "We are all students.",
+      "options": [
+        "几",
+        "都",
+        "吗"
+      ],
+      "answer": "都"
+    },
+    {
+      "id": "hsk-1-r05-i85",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我们班有＿个学生。",
+      "english": "There are two students in our class.",
+      "options": [
+        "两",
+        "二",
+        "十"
+      ],
+      "answer": "两"
+    },
+    {
+      "id": "hsk-1-r05-i86",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v015",
+      "options": [
+        "lawyer, attorney",
+        "office worker, staff member",
+        "doctor, medical practitioner"
+      ],
+      "answer": "doctor, medical practitioner"
+    },
+    {
+      "id": "hsk-1-r05-i87",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "你做什么＿？",
+      "english": "What work do you do?",
+      "options": [
+        "班",
+        "工作",
+        "家"
+      ],
+      "answer": "工作"
+    },
+    {
+      "id": "hsk-1-r05-i88",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v014",
+      "options": [
+        "律师",
+        "医生",
+        "老师"
+      ],
+      "answer": "律师"
+    },
+    {
+      "id": "hsk-1-r05-i89",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v014",
+      "options": [
+        "doctor, medical practitioner",
+        "teacher",
+        "lawyer, attorney"
+      ],
+      "answer": "lawyer, attorney"
+    },
+    {
+      "id": "hsk-1-r05-i90",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v008",
+      "options": [
+        "student",
+        "office worker, staff member",
+        "lawyer, attorney"
+      ],
+      "answer": "office worker, staff member"
+    },
+    {
+      "id": "hsk-1-r05-i91",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v012",
+      "options": [
+        "do, engage in",
+        "speak, say, talk",
+        "have, possess, there be"
+      ],
+      "answer": "do, engage in"
+    },
+    {
+      "id": "hsk-1-r05-i92",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l05-v013",
+      "options": [
+        "name, given or personal name",
+        "class, group, team",
+        "job, work, task"
+      ],
+      "answer": "job, work, task"
+    },
+    {
+      "id": "hsk-1-r05-i93",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "医生",
+      "mode": "hanzi",
+      "options": [
+        "职员",
+        "医生",
+        "律师"
+      ],
+      "answer": "医生"
+    },
+    {
+      "id": "hsk-1-r05-i94",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "律师",
+      "mode": "pinyin",
+      "options": [
+        "lǜshī",
+        "lǎoshī",
+        "yīshēng"
+      ],
+      "answer": "lǜshī"
+    },
+    {
+      "id": "hsk-1-r05-i95",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "做",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r05-i96",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "工作",
+      "answer": "gōngzuò"
+    },
+    {
+      "id": "hsk-1-r05-i97",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "职员",
+      "answer": "zhíyuán"
+    },
+    {
+      "id": "hsk-1-r05-i98",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "律师",
+      "answer": "lǜshī"
+    },
+    {
+      "id": "hsk-1-r05-i99",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "医生",
+      "answer": "yīshēng"
+    },
+    {
+      "id": "hsk-1-r05-i100",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "做"
+    },
+    {
+      "id": "hsk-1-r05-i101",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "My father is a doctor.",
+      "tiles": [
+        "医生",
+        "是",
+        "我",
+        "爸爸"
+      ],
+      "answer": [
+        "我",
+        "爸爸",
+        "是",
+        "医生"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i102",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "My mother is a lawyer.",
+      "tiles": [
+        "妈妈",
+        "我",
+        "律师",
+        "是"
+      ],
+      "answer": [
+        "我",
+        "妈妈",
+        "是",
+        "律师"
+      ]
+    },
+    {
+      "id": "hsk-1-r05-i103",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "你＿什么工作？",
+      "english": "What work do you do?",
+      "options": [
+        "做",
+        "说",
+        "叫"
+      ],
+      "answer": "做"
+    },
+    {
+      "id": "hsk-1-r05-i104",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        6
+      ],
+      "wordIds": [
+        "dc2-ec1-l05-v015",
+        "dc2-ec1-l05-v014",
+        "dc2-ec1-l05-v008",
+        "dc2-ec1-l03-v013",
+        "dc2-ec1-l05-v026"
+      ]
+    }
+  ]
+}
