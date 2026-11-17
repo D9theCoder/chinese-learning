@@ -9,9 +9,14 @@ export function starsForMisses(misses: number): Stars {
   return misses <= 0 ? 3 : misses === 1 ? 2 : 1;
 }
 
-/** Stars earned by a level run's recorded practice results. */
-export function levelStars(results: Readonly<Record<string, { result: { correct: boolean } }>>): Stars {
-  return starsForMisses(Object.values(results).filter((entry) => !entry.result.correct).length);
+/** Wrong answers among a run's recorded practice results. */
+export function missesIn(results: Readonly<Record<string, { result: { correct: boolean } }>>): number {
+  return Object.values(results).filter((entry) => !entry.result.correct).length;
+}
+
+/** Stars earned by a level run: its recorded misses plus any carried over from before a resume. */
+export function levelStars(results: Readonly<Record<string, { result: { correct: boolean } }>>, priorMisses = 0): Stars {
+  return starsForMisses(missesIn(results) + priorMisses);
 }
 
 /** Replaying keeps the best. */

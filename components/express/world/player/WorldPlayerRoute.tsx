@@ -15,6 +15,7 @@ import { isPlanetOpen } from "@/lib/express/world/progress";
 import type { PaperSession } from "@/lib/express/world/session";
 import {
   loadLevelDraft,
+  loadLevelDraftMisses,
   loadNodeAndSession,
   loadOrStartPaperSession,
 } from "@/lib/express/world/session-storage";
@@ -28,7 +29,7 @@ import { PaperPlayer } from "./PaperPlayer";
 export type WorldPlayerTarget = Extract<WorldPath, { kind: "level" | "assessment" | "boss" }>;
 
 type LoadedState =
-  | { kind: "ready-level"; nodeId: string; existingNode?: WorldNodeRecord; initialStepIndex?: number }
+  | { kind: "ready-level"; nodeId: string; existingNode?: WorldNodeRecord; initialStepIndex?: number; initialMisses?: number }
   | { kind: "ready-paper"; nodeId: string; paperSession: PaperSession }
   | { kind: "not-found"; message: string };
 
@@ -86,6 +87,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
       void loadNodeAndSession(targetNode.id).then(({ node }) => {
         if (!active) return;
         const initialStepIndex = loadLevelDraft(targetNode.id, revision);
+        const initialMisses = loadLevelDraftMisses(targetNode.id, revision);
         setLoadedState({
           key: stateKey,
           value: {
@@ -93,6 +95,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
             nodeId: targetNode.id,
             existingNode: node,
             initialStepIndex,
+            initialMisses,
           },
         });
       });
@@ -268,6 +271,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
           soundEnabled={soundEnabled}
           existingNode={settled.existingNode}
           initialStepIndex={settled.initialStepIndex}
+          initialMisses={settled.initialMisses}
           className={classNames}
         />
       ) : settled.kind === "ready-paper" ? (

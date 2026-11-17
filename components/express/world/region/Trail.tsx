@@ -57,7 +57,7 @@ export function Trail({ trail, hook }: { trail: TrailModel; hook: string }) {
             className={cn(
               "pointer-events-none absolute left-(--gxm) top-(--gym) z-10 -translate-y-full",
               geSide === "left" && "-translate-x-full",
-              "lg:left-[3%] lg:top-(--gyd) lg:translate-x-0",
+              "lg:left-[3%] lg:top-[max(var(--gyd),400px)] lg:translate-x-0",
             )}
             style={
               {

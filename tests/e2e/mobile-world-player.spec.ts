@@ -162,10 +162,10 @@ async function readWorldNode(page: Page, nodeId: string) {
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
-    const row = await new Promise<{ id: string; done?: boolean; bestScore?: number; attempts?: number } | null>((resolve) => {
+    const row = await new Promise<{ id: string; done?: boolean; stars?: number; bestScore?: number; attempts?: number } | null>((resolve) => {
       const tx = db.transaction("worldNodes", "readonly");
       const getReq = tx.objectStore("worldNodes").get(id);
-      getReq.onsuccess = () => resolve((getReq.result as { id: string; done?: boolean; bestScore?: number; attempts?: number }) ?? null);
+      getReq.onsuccess = () => resolve((getReq.result as { id: string; done?: boolean; stars?: number; bestScore?: number; attempts?: number }) ?? null);
       getReq.onerror = () => resolve(null);
     });
     db.close();

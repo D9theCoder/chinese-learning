@@ -69,10 +69,10 @@ export function pendingStep(progress: RegionProgress): Step {
 /* ---- Layout ------------------------------------------------------------- */
 
 /** Phone: a two-column zigzag climbing a tall scrolling column. `x` is a percent of the width, `y` px from the top. */
-export const PHONE_STEP = 73;
+export const PHONE_STEP = 78;
 const PHONE_BOSS: TrailPoint = { x: 38, y: 80 };
-const PHONE_BOSS_GAP = 100;
-const PHONE_BOTTOM = 60;
+const PHONE_BOSS_GAP = 96;
+const PHONE_BOTTOM = 68;
 const PHONE_RIGHT = [64, 67, 70, 66];
 const PHONE_LEFT = [28, 32, 27, 31];
 

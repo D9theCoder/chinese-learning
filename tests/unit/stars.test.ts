@@ -1,4 +1,7 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
+import { createLevelSession, restartLevelSession } from "@/lib/express/world/session";
+import { loadLevelDraft, loadLevelDraftMisses, saveLevelDraft } from "@/lib/express/world/session-storage";
 import { bestStars, levelStars, moodForStars, starsForMisses, starsOf } from "@/lib/express/world/stars";
 
 const run = (...correct: boolean[]) => Object.fromEntries(correct.map((ok, i) => [`s${i}`, { result: { correct: ok } }]));
@@ -13,6 +16,25 @@ describe("stars", () => {
     expect(levelStars(run(true, false, true))).toBe(2);
     expect(levelStars(run(false, false, true))).toBe(1);
     expect(levelStars({})).toBe(3);
+  });
+
+  it("counts misses from before a resume, so a reload cannot turn a rough run into three stars", () => {
+    expect(levelStars(run(true, true), 2)).toBe(1);
+    expect(levelStars(run(true), 1)).toBe(2);
+    expect(levelStars(run(true, false), 1)).toBe(1);
+  });
+
+  it("carries the misses through the saved draft and drops them on restart or a content change", () => {
+    saveLevelDraft("hsk-1-r01-l1", 3, "rev-a", 2);
+    expect(loadLevelDraft("hsk-1-r01-l1", "rev-a")).toBe(3);
+    expect(loadLevelDraftMisses("hsk-1-r01-l1", "rev-a")).toBe(2);
+    expect(loadLevelDraftMisses("hsk-1-r01-l1", "rev-b")).toBe(0);
+    expect(loadLevelDraftMisses("hsk-1-r01-l9", "rev-a")).toBe(0);
+    const region = { id: "hsk-1-r01", levels: [{ index: 1, title: "t", minutes: 4, steps: [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }] }], pool: [] } as never;
+    const resumed = createLevelSession({ region, planetId: "hsk-1", levelIndex: 1, initialStepIndex: 3, initialMisses: 2 });
+    expect(resumed.priorMisses).toBe(2);
+    expect(createLevelSession({ region, planetId: "hsk-1", levelIndex: 1, initialStepIndex: 0, initialMisses: 2 }).priorMisses).toBe(0);
+    expect(restartLevelSession(resumed).priorMisses).toBe(0);
   });
 
   it("keeps the best on replay", () => {

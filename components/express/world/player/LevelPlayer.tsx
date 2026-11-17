@@ -23,7 +23,7 @@ import {
   saveLevelDraft,
 } from "@/lib/express/world/session-storage";
 import { playWorldSound } from "@/lib/express/world/sound";
-import { levelStars, moodForStars } from "@/lib/express/world/stars";
+import { levelStars, missesIn, moodForStars } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
@@ -53,6 +53,7 @@ export function LevelPlayer({
   soundEnabled,
   existingNode,
   initialStepIndex,
+  initialMisses,
   className,
 }: {
   region: RegionContent;
@@ -65,6 +66,7 @@ export function LevelPlayer({
   soundEnabled: boolean;
   existingNode?: WorldNodeRecord;
   initialStepIndex?: number;
+  initialMisses?: number;
   className?: string;
 }) {
   const t = useT();
@@ -78,8 +80,10 @@ export function LevelPlayer({
       levelIndex,
       existingNode,
       initialStepIndex,
+      initialMisses,
     }),
   );
+  const misses = session.priorMisses + missesIn(session.practiceResults);
   const [draftResponses, setDraftResponses] = useState<Record<string, ItemResponse>>({});
 
   useEffect(() => {
@@ -87,13 +91,13 @@ export function LevelPlayer({
       clearLevelDraft(session.nodeId);
       return;
     }
-    saveLevelDraft(session.nodeId, session.stepIndex, session.contentRevision);
+    saveLevelDraft(session.nodeId, session.stepIndex, session.contentRevision, misses);
     void recordWorldDestination({
       href: levelHref,
       label: session.title,
       position: session.stepIndex,
     });
-  }, [session.completed, session.stepIndex, session.nodeId, session.contentRevision, session.title, levelHref]);
+  }, [session.completed, session.stepIndex, session.nodeId, session.contentRevision, session.title, levelHref, misses]);
 
   const step = session.steps[session.stepIndex];
   const practiceItem = step?.kind === "practice" ? session.poolById.get(step.itemId) : undefined;
@@ -137,7 +141,7 @@ export function LevelPlayer({
         id: next.session.nodeId,
         planetId,
         regionId: next.session.regionId,
-        stars: levelStars(next.session.practiceResults),
+        stars: levelStars(next.session.practiceResults, next.session.priorMisses),
       });
     }
   }
@@ -157,7 +161,7 @@ export function LevelPlayer({
     setSession((prev) => restartLevelSession(prev));
   }
 
-  const earned = session.completed ? levelStars(session.practiceResults) : null;
+  const earned = session.completed ? levelStars(session.practiceResults, session.priorMisses) : null;
   const earnedLine =
     earned === 3 ? t("A perfect run. Three stars!") : earned === 2 ? t("Just one miss. Two stars.") : t("Finished. Replay for more stars.");
   const mood = !currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried";
