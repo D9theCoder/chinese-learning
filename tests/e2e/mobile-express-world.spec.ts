@@ -65,15 +65,18 @@ test("World map, region path, word list, and grammar screens work interactively"
   await page.goto("/express/hsk-2/r01");
   await expect(page).toHaveURL(/\/express\/chart$/);
 
-  // 2. Region path (/express/hsk-1/r01)
+  // 2. Region (/express/hsk-1/r01): a trail of stops to the boss, Ge-chan beside the next one.
   await page.goto("/express/hsk-1/r01");
-  await expect(page.getByRole("heading", { name: "The Hello Gate" })).toBeVisible();
-  await expect(page.locator('[data-monster][data-state]')).toBeVisible();
-  await expect(page.getByText("Scored · Not counted")).toBeVisible();
-  await expect(page.getByText("Pass mark 75")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Hello Gate", level: 1 })).toBeVisible();
+  await expect(page.getByText("0 of 5 levels done. Boss not beaten.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to Lantern Haven" })).toHaveAttribute("href", "/express/hsk-1");
+  await expect(page.locator('[data-ge-chan-group] [data-sprite="ge-chan"]')).toBeVisible();
+  await expect(page.locator('a[data-stop="boss"] [data-boss-art]')).toBeVisible();
+  await expect(page.locator('a[aria-current="step"]')).toHaveAttribute("href", "/express/hsk-1/r01/l1");
+  await expect(page.locator("[data-world-screen]").getByText(/Route nodes|Pass mark|Scored · Not counted/)).toHaveCount(0);
   await expect(page.locator('a[href="/express/hsk-1/r01/l1"]')).toBeVisible();
-  await expect(page.locator('a[href="/express/hsk-1/r01/a1"]')).toBeVisible();
-  await expect(page.locator('a[href="/express/hsk-1/r01/boss"]')).toBeVisible();
+  await expect(page.locator('a[href="/express/hsk-1/r01/a1"]')).toBeAttached();
+  await expect(page.locator('a[href="/express/hsk-1/r01/boss"]')).toBeAttached();
 
   // 3. Redesigned Word list (/express/words)
   await page.goto("/express/words");
@@ -115,7 +118,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
 
   const screens = [
     ["world-map", "/express/hsk-1", "[data-lantern-star]"],
-    ["region-path", "/express/hsk-1/r01", ".world-boss-card"],
+    ["region-path", "/express/hsk-1/r01", 'a[data-stop="boss"]'],
     ["words", "/express/words", ".world-word-tile"],
     ["grammar", "/express/grammar", ".world-grammar-card"],
   ] as const;

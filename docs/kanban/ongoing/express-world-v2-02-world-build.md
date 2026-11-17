@@ -258,8 +258,11 @@ Done since: ~~Lantern star (#63)~~. ~~Landing (§3): `components/express/world/l
 
 Done since: ~~Star chart (§4): `components/express/world/chart/StarChart.tsx`, layouts and slot assignment in `lib/express/world/chart.ts`; the zoom into the current planet is a CSS scale (a direct cut under reduced motion or Celebrations off)~~.
 
-Next: 6. Region (§5). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
-8. Boss shield and reveal (§6.2). 9. Shadow duel (§6.3). 10. Word list and
+Done since: ~~HSK 1 boss art (#66, #67): the hollow paper-lantern spirit, idle, defeated and triumphant~~ (the owner has not seen the concept; boss names and taunts come with the story).
+
+Done since: ~~Region (§5): `components/express/world/region/` (`RegionScreen`, `Trail`), pure model in `lib/express/world/trail.ts`. The trail is a scrolling stage of 60px raised tiles climbing to the boss: a phone zigzag and, from 1024px, the comp's diagonal, both from the same model. The gold tile is the next stop (the saved session's, else the first level not done, else the boss), with Ge-chan beside it; the route is solid gold up to it and dashed beyond. Departures from the comp: the next stop's label is its title only (the gold tile, its ring, Ge-chan and `aria-current` already mark it); a done level shows the line "Done" until stars land (§6.1). Boss readiness is the best score of any shadow duel in the region at 75% or more (the owner's task wording, "best", over the "latest" in §6.3); it is a hint, the boss link is never disabled~~.
+
+Next: 7. Player and stars (§6.1). 8. Boss shield and reveal (§6.2). 9. Shadow duel (§6.3; the duel tile uses `BossShadow`, a desaturated boss, until it gets its own treatment). 10. Word list and
 Grammar (§7). 11. Story (§8), in parallel once the schema exists.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
 

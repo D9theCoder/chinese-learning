@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
-import { RegionPath } from "@/components/express/world/RegionPath";
+import { RegionScreen } from "@/components/express/world/region/RegionScreen";
 import { StarChart } from "@/components/express/world/chart/StarChart";
 import { Landing } from "@/components/express/world/landing/Landing";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
@@ -133,7 +133,7 @@ export default async function Page({ params, searchParams }: {
       if (world.order > totalRegions) notFound();
       return (
         <Suspense fallback={<ExpressLoading />}>
-          <RegionPath planetId={world.planetId} order={world.order} />
+          <RegionScreen planetId={world.planetId} order={world.order} />
         </Suspense>
       );
     }
