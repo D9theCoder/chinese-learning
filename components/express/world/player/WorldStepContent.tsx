@@ -10,7 +10,7 @@ import type { ItemResponse, ItemResult } from "@/lib/express/world/scoring";
 import type { WorldSoundEffect } from "@/lib/express/world/sound";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { ArtSlot } from "./ArtSlot";
+import { ArtFrame, GeChanCompanion } from "../art";
 import { WorldItemRenderer } from "./items/WorldItemRenderer";
 import { WordSpeakButton } from "./items/WordSpeakButton";
 
@@ -145,7 +145,11 @@ export function WorldStepContent({
       return (
         <div className="grid gap-2.5" data-step-kind="note">
           <div className="flex items-center gap-2.5">
-            <ArtSlot name={`${step.castId ?? "ge-chan"}:explain`} variant="companion" />
+            {!step.castId || step.castId === "ge-chan" ? (
+              <ArtFrame size="sm">
+                <GeChanCompanion mood="neutral" />
+              </ArtFrame>
+            ) : null}
             <div className="min-w-0">
               <span className="block text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
                 {cast?.name ?? t("Study note")}
@@ -199,7 +203,11 @@ export function WorldStepContent({
       return (
         <div className="grid gap-2.5" data-step-kind="funFact">
           <div className="flex items-center gap-2.5">
-            <ArtSlot name={`${step.castId ?? "ge-chan"}:fun-fact`} variant="companion" />
+            {!step.castId || step.castId === "ge-chan" ? (
+              <ArtFrame size="sm">
+                <GeChanCompanion mood="neutral" />
+              </ArtFrame>
+            ) : null}
             <div className="min-w-0">
               <span className="block text-(length:--type-micro) font-semibold uppercase tracking-wider text-muted-foreground">
                 {cast?.name ?? t("Study tip")}

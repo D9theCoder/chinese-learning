@@ -243,7 +243,7 @@ test.describe("Express world player E2E", () => {
       }
 
       await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
-      await expect(page.locator('[data-art-slot="ge-chan:cheer"]')).toBeVisible();
+      await expect(page.locator('.gechan[data-mood="cheer"]')).toBeVisible();
       await expect(page.locator('[data-slot="seal"]')).toBeVisible();
 
       const savedNode = await readWorldNode(page, `hsk-1-r01-l${level.index}`);
@@ -334,7 +334,7 @@ test.describe("Express world player E2E", () => {
     }
 
     await expect(page.getByRole("heading", { name: "Boss not defeated" })).toBeVisible();
-    await expect(page.locator('[data-art-slot="boss:hsk-1-r01:survives"]')).toBeVisible();
+    await expect(page.locator('[data-monster][data-state="triumphant"]')).toBeVisible();
     await expect(page.locator('[data-slot="seal"]')).toHaveCount(0);
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-fail.png") });
 
@@ -355,7 +355,7 @@ test.describe("Express world player E2E", () => {
     }
 
     await expect(page.getByRole("heading", { name: "Boss defeated!" })).toBeVisible();
-    await expect(page.locator('[data-art-slot="boss:hsk-1-r01:defeated"]')).toBeVisible();
+    await expect(page.locator('[data-monster][data-state="defeated"]')).toBeVisible();
     await expect(page.locator('[data-slot="seal"]')).toBeVisible();
     await expect(page.getByRole("region", { name: "Answer key" })).toBeVisible();
     await page.screenshot({ path: join(EVIDENCE_DIR, "mobile-boss-pass.png") });
