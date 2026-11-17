@@ -15,6 +15,7 @@ import type { PlanetsMapResponse } from "@/lib/express/types";
 import { assignSlots, landscapeChart, pct, portraitChart, type ChartLayout } from "@/lib/express/world/chart";
 import { isPlanetOpen } from "@/lib/express/world/progress";
 import type { Planet } from "@/lib/express/world/types";
+import { motionAllowed } from "@/lib/express/world/motion";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 
@@ -22,11 +23,6 @@ import { cn } from "cn";
 const TRAVEL_MS = 520;
 
 const ground = "relative flex-1 overflow-hidden bg-night-deep text-on-night";
-
-/** Whether the learner allows motion: not reduced, and Celebrations on. */
-function motionAllowed() {
-  return !matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.celebrations !== "off";
-}
 
 /**
  * The star chart (`/express/chart`): the travel screen between planets. Fine

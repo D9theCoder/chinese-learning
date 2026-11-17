@@ -76,9 +76,9 @@ function mockAudioContext(overrides?: Partial<AudioContextLike>) {
 }
 
 describe("Express world sound synthesiser", () => {
-  const effects: WorldSoundEffect[] = ["correct", "wrong", "levelClear", "bossHit", "bossDefeated"];
+  const effects: WorldSoundEffect[] = ["correct", "wrong", "levelClear", "bossHit", "bossDefeated", "shieldCrack", "hitPartial", "whiff", "bossSurvives"];
 
-  it("synthesises oscillators and gain envelopes for all five cues", () => {
+  it("synthesises oscillators and gain envelopes for every cue", () => {
     const mock = mockAudioContext();
     const player = createWorldSoundPlayer({ enabled: true, createContext: () => mock.ctx });
     for (const effect of effects) {

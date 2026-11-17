@@ -280,6 +280,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
           region={content}
           words={data.words}
           planetId={route.planetId}
+          planetTitle={data.planet.title}
           order={route.order}
           soundEnabled={soundEnabled}
           initialSession={settled.paperSession}

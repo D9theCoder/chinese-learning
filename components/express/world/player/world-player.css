@@ -142,3 +142,67 @@
   transform: none !important;
   transition: none !important;
 }
+
+/* The boss question card: a sheet of copybook paper on the night ground. It
+   re-declares the light tokens from base.css so the shared item renderers
+   read as they do in the app, in both app themes (the world ground is night
+   either way). Same values as :root, no new colour. */
+.world-paper {
+  --background: #f4f4f0;
+  --foreground: #1f2a44;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --primary: #1f2a44;
+  --primary-hover: #2d3c5e;
+  --primary-edge: #141c2e;
+  --primary-foreground: #ffffff;
+  --muted: #eaeae5;
+  --muted-foreground: #5c5850;
+  --border: #cfcfc8;
+  --accent: #cfe9da;
+  --accent-edge: #3f8f6b;
+  --pinyin-ink: #62517d;
+  --tone-1: #9a3546;
+  --tone-2: #315e91;
+  --tone-3: #726018;
+  --tone-4: #754b8b;
+  --info-background: #e3ecf8;
+  --info-text: #274a7c;
+  --control-border: #807b72;
+  --control-edge: #68635a;
+  --destructive: #a72d33;
+  --danger-background: #fff0ef;
+  --danger-edge: #c96a6e;
+  --error-text: #862c31;
+  --warning-background: #f9edcc;
+  --warning-text: #715019;
+  --success-background: #e1f2e6;
+  --success-edge: #3f8f6b;
+  --success-text: #235639;
+  --selected-border: #3f8f6b;
+  --vocabulary-hover: #efefeb;
+  --dialogue-border: #e2e2dc;
+  --writing-border: #807b72;
+  --writing-guide: #dcdcd6;
+  --writing-ink: #1f2a44;
+  --writing-outline: #d2d2cc;
+  --writing-highlight: #3f8f6b;
+  --focus: #1f2a44;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.world-player .world-paper :focus-visible {
+  outline-color: var(--focus);
+}
+
+.world-player .world-paper [data-slot="input"] {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--control-border);
+}
+
+/* The boss health bar drains in cinnabar, not the progress bar's gold. */
+.world-player [data-slot="progress"][data-health] > span {
+  background: var(--cinnabar);
+}

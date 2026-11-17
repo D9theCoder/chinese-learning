@@ -290,6 +290,7 @@ describe("PaperPlayer", () => {
           region={content}
           words={words}
           planetId="hsk-1"
+          planetTitle="Lantern Haven"
           order={1}
           soundEnabled={true}
           initialSession={initial}
@@ -297,10 +298,10 @@ describe("PaperPlayer", () => {
       </DevicePronunciationProvider>,
     );
 
-    expect(screen.getByText(`${initial.items.length} questions · Scored, not counted toward region clear`)).toBeTruthy();
-    expect(screen.getByText("Your score and full answer key appear together after the last question.")).toBeTruthy();
+    expect(screen.getByText(`${initial.items.length} questions. A duel with the boss's shadow, to get ready.`)).toBeTruthy();
+    expect(screen.getByText("You see your answers only at the end.")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Start assessment" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start the duel" }));
 
     for (let pos = 0; pos < initial.items.length; pos++) {
       const item = initial.items[pos];
@@ -323,18 +324,18 @@ describe("PaperPlayer", () => {
     }
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Assessment complete" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Shadow duel complete" })).toBeTruthy();
     });
     expect(screen.getByRole("region", { name: "Answer key" })).toBeTruthy();
     expect(document.querySelectorAll("[data-answer-item]")).toHaveLength(initial.items.length);
     expect(soundSpy).toHaveBeenCalledWith("levelClear", true);
 
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(screen.getByText(`1 / ${initial.items.length}`)).toBeTruthy();
+    expect(screen.getByText(`Question 1 of ${initial.items.length}`)).toBeTruthy();
     expect(screen.queryByRole("region", { name: "Answer key" })).toBeNull();
   });
 
-  it("handles boss fail (<75) with the triumphant monster and bossHit, and boss pass (>=75) with Seal, defeated art, and bossDefeated", async () => {
+  it("handles boss fail (<75) with the triumphant boss and bossSurvives, and boss pass (>=75) with Seal, defeated art, and bossDefeated", async () => {
     stubSpeechAndAudio();
     const soundSpy = vi.spyOn(soundModule, "playWorldSound");
 
@@ -363,6 +364,7 @@ describe("PaperPlayer", () => {
           region={content}
           words={words}
           planetId="hsk-1"
+          planetTitle="Lantern Haven"
           order={1}
           soundEnabled={true}
           initialSession={{ ...bossFail, position: lastIdx }}
@@ -370,9 +372,9 @@ describe("PaperPlayer", () => {
       </DevicePronunciationProvider>,
     );
 
-    expect(screen.getByText("12 questions · Pass mark 75%")).toBeTruthy();
-    expect(document.querySelector('[data-monster][data-state="idle"]')).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Challenge boss" }));
+    expect(screen.getByText("12 questions. Beat it with 75% or more.")).toBeTruthy();
+    expect(document.querySelector('[data-boss-art][data-state="idle"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Start the fight" }));
 
     answerVisibleItem(bossFail.items[lastIdx], false);
 
@@ -384,10 +386,11 @@ describe("PaperPlayer", () => {
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Boss not defeated" })).toBeTruthy();
     });
-    expect(document.querySelector('[data-monster][data-state="triumphant"]')).toBeTruthy();
-    expect(document.querySelector('.gechan[data-mood="worried"]')).toBeTruthy();
+    expect(document.querySelector('[data-boss-art][data-state="triumphant"]')).toBeTruthy();
+    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
-    expect(soundSpy).toHaveBeenCalledWith("bossHit", true);
+    expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true);
+    expect(soundSpy).toHaveBeenCalledWith("shieldCrack", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.done).not.toBe(true);
     unmount();
 
@@ -423,23 +426,24 @@ describe("PaperPlayer", () => {
           region={content}
           words={words}
           planetId="hsk-1"
+          planetTitle="Lantern Haven"
           order={1}
           soundEnabled={true}
           initialSession={{ ...bossPass, position: bossPass.items.length - 1 }}
         />
       </DevicePronunciationProvider>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Challenge boss" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start the fight" }));
     if (finalItem.type !== "handwriting") {
       answerVisibleItem(finalItem, true);
     }
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Boss defeated!" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Boss defeated" })).toBeTruthy();
     });
-    expect(document.querySelector('[data-monster][data-state="defeated"]')).toBeTruthy();
-    expect(document.querySelector('.gechan[data-mood="cheer"]')).toBeTruthy();
+    expect(document.querySelector('[data-boss-art][data-state="defeated"]')).toBeTruthy();
+    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
     expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);
