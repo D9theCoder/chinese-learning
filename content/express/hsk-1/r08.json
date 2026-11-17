@@ -1,0 +1,2187 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r08",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l08",
+  "title": "The Calendar Lanterns",
+  "hook": "One lantern for every day of the week, and today is a party day. Which day is it? Let's check the calendar!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "What's the date?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v001"
+        },
+        {
+          "id": "hsk-1-r08-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v002"
+        },
+        {
+          "id": "hsk-1-r08-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v003"
+        },
+        {
+          "id": "hsk-1-r08-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v021"
+        },
+        {
+          "id": "hsk-1-r08-s05",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l08-g01",
+          "title": "No 是 needed for dates",
+          "text": "Dates and numbers can be a sentence all by themselves, with no 是: 今天九月二十八日, \"today is the 28th of September\". To say no, add 不是: 今天不是九月二十八日. 号 (hào) is the spoken word for the day of the month and 日 (rì) is the written one, so you will hear 二十八号 and read 二十八日."
+        },
+        {
+          "id": "hsk-1-r08-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "今天几号？",
+              "pinyin": "Jīntiān jǐ hào?",
+              "english": "What is the date today?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "今天九月二十八号。",
+              "pinyin": "Jīntiān jiǔ yuè èrshíbā hào.",
+              "english": "Today is the 28th of September."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "对，今天九月二十八日。",
+              "pinyin": "Duì, jīntiān jiǔ yuè èrshíbā rì.",
+              "english": "Right, today is the 28th of September."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i01"
+        },
+        {
+          "id": "hsk-1-r08-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Days of the week",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v004"
+        },
+        {
+          "id": "hsk-1-r08-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v020"
+        },
+        {
+          "id": "hsk-1-r08-s11",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Monday to Sunday",
+          "text": "Weekdays are simply numbered: 星期一 (xīngqīyī) is Monday, 星期二 (xīngqī'èr) Tuesday, 星期三 (xīngqīsān) Wednesday, 星期四 (xīngqīsì) Thursday, 星期五 (xīngqīwǔ) Friday and 星期六 (xīngqīliù) Saturday. Sunday is the odd one out: 星期日 (xīngqīrì) in writing and 星期天 (xīngqītiān) in speech.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r08-s12",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l08-g02",
+          "title": "Big to small, then the weekday",
+          "text": "A Chinese date goes from the largest unit to the smallest: month, then day, then weekday. 九月二十八日星期五 is \"Friday, 28th September\". Ask the date with 今天几号？ and the weekday with 今天星期几？ using 几."
+        },
+        {
+          "id": "hsk-1-r08-s13",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l08-g03",
+          "title": "…, 对吗? checks what you believe",
+          "text": "To check a belief, say it and add ，对吗？ 对 (duì) means \"right, correct\": 明天星期六，对吗？ is \"Tomorrow is Saturday, right?\". Say 对 to agree and 不对 to disagree."
+        },
+        {
+          "id": "hsk-1-r08-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "今天星期几？",
+              "pinyin": "Jīntiān xīngqī jǐ?",
+              "english": "What day of the week is it today?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "今天星期五。",
+              "pinyin": "Jīntiān xīngqīwǔ.",
+              "english": "Today is Friday."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "明天星期六，对吗？",
+              "pinyin": "Míngtiān xīngqīliù, duì ma?",
+              "english": "Tomorrow is Saturday, right?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "对！明天星期六。",
+              "pinyin": "Duì! Míngtiān xīngqīliù.",
+              "english": "Right! Tomorrow is Saturday."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i21"
+        },
+        {
+          "id": "hsk-1-r08-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i22"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Birthday wishes",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v012"
+        },
+        {
+          "id": "hsk-1-r08-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v013"
+        },
+        {
+          "id": "hsk-1-r08-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v023"
+        },
+        {
+          "id": "hsk-1-r08-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v024"
+        },
+        {
+          "id": "hsk-1-r08-s21",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l08-g05",
+          "title": "的 links two nouns",
+          "text": "的 (de) joins a describing word to the noun it describes, much like 's in English: 小灯的生日 is \"Xiao Deng's birthday\" and 我的老师 is \"my teacher\". With close family or a group, 的 is often dropped: 我爸爸, 我家."
+        },
+        {
+          "id": "hsk-1-r08-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "今天是小灯的生日。",
+              "pinyin": "Jīntiān shì Xiǎodēng de shēngrì.",
+              "english": "Today is Xiao Deng's birthday."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，祝你生日快乐！",
+              "pinyin": "Xiǎodēng, zhù nǐ shēngrì kuàilè!",
+              "english": "Xiao Deng, happy birthday!"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "谢谢，我很高兴！",
+              "pinyin": "Xièxie, wǒ hěn gāoxìng!",
+              "english": "Thank you, I am very happy!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "祝你生日快乐！",
+              "pinyin": "Zhù nǐ shēngrì kuàilè!",
+              "english": "Happy birthday to you!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i42"
+        },
+        {
+          "id": "hsk-1-r08-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i43"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Gifts",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v025"
+        },
+        {
+          "id": "hsk-1-r08-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v026"
+        },
+        {
+          "id": "hsk-1-r08-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v027"
+        },
+        {
+          "id": "hsk-1-r08-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v028"
+        },
+        {
+          "id": "hsk-1-r08-s29",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v029"
+        },
+        {
+          "id": "hsk-1-r08-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，这是你的生日礼物。",
+              "pinyin": "Xiǎodēng, zhè shì nǐ de shēngrì lǐwù.",
+              "english": "Xiao Deng, this is your birthday present."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "是一本书吗？",
+              "pinyin": "Shì yì běn shū ma?",
+              "english": "Is it a book?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "一本书，还有一支笔。",
+              "pinyin": "Yì běn shū, hái yǒu yì zhī bǐ.",
+              "english": "A book, and a pen too."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "太好了，谢谢！",
+              "pinyin": "Tài hǎo le, xièxie!",
+              "english": "Great, thank you!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i60"
+        },
+        {
+          "id": "hsk-1-r08-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i61"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "After class",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v014"
+        },
+        {
+          "id": "hsk-1-r08-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v015"
+        },
+        {
+          "id": "hsk-1-r08-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v016"
+        },
+        {
+          "id": "hsk-1-r08-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v017"
+        },
+        {
+          "id": "hsk-1-r08-s37",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v018"
+        },
+        {
+          "id": "hsk-1-r08-s38",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v019"
+        },
+        {
+          "id": "hsk-1-r08-s39",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "下课以后，你准备做什么？",
+              "pinyin": "Xiàkè yǐhòu, nǐ zhǔnbèi zuò shénme?",
+              "english": "What are you planning to do after class?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我准备去超市。你呢？",
+              "pinyin": "Wǒ zhǔnbèi qù chāoshì. Nǐ ne?",
+              "english": "I plan to go to the supermarket. And you?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我想请你们吃饭。",
+              "pinyin": "Wǒ xiǎng qǐng nǐmen chī fàn.",
+              "english": "I would like to invite you all to a meal."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "太好了！",
+              "pinyin": "Tài hǎo le!",
+              "english": "Great!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i83"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "How about it?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r08-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v022"
+        },
+        {
+          "id": "hsk-1-r08-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v030"
+        },
+        {
+          "id": "hsk-1-r08-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v031"
+        },
+        {
+          "id": "hsk-1-r08-s44",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l08-v032"
+        },
+        {
+          "id": "hsk-1-r08-s45",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l08-g04",
+          "title": "怎么样 asks for an opinion",
+          "text": "To ask what someone thinks of a plan, add 怎么样 (zěnmeyàng) after it: 我们一起吃饭，怎么样？ is \"How about eating together?\". Answer 好, 好啊 or 没问题 to agree. 怎么样 also asks how something is: 你的生日怎么样？"
+        },
+        {
+          "id": "hsk-1-r08-s46",
+          "kind": "note",
+          "origin": "authored",
+          "title": "没, 问题 and 啊",
+          "text": "问题 (wèntí) is \"question\" or \"problem\", so 没问题 is \"no problem\". The 没 is the negative of 有: 没有 (méiyǒu) means \"to not have\", as in 我没有时间. At the end of a reply, 啊 (a) adds warmth and agreement: 好啊！",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r08-s47",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "星期六你有时间吗？",
+              "pinyin": "Xīngqīliù nǐ yǒu shíjiān ma?",
+              "english": "Do you have time on Saturday?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "有时间。",
+              "pinyin": "Yǒu shíjiān.",
+              "english": "Yes, I do."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我们一起吃饭，怎么样？",
+              "pinyin": "Wǒmen yìqǐ chī fàn, zěnmeyàng?",
+              "english": "How about eating together?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "好啊！没问题。",
+              "pinyin": "Hǎo a! Méi wèntí.",
+              "english": "Sounds good! No problem."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r08-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r08-i106"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r08-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l08-v001",
+      "options": [
+        "this day, today",
+        "month",
+        "(used mostly after numerals) ordinal number"
+      ],
+      "answer": "this day, today"
+    },
+    {
+      "id": "hsk-1-r08-i02",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "今天＿号？",
+      "english": "What is the date today?",
+      "options": [
+        "谁",
+        "吗",
+        "几"
+      ],
+      "answer": "几"
+    },
+    {
+      "id": "hsk-1-r08-i03",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l08-v002",
+      "options": [
+        "号",
+        "月",
+        "日"
+      ],
+      "answer": "月"
+    },
+    {
+      "id": "hsk-1-r08-i04",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l08-v002",
+      "options": [
+        "month",
+        "day",
+        "(used mostly after numerals) ordinal number"
+      ],
+      "answer": "month"
+    },
+    {
+      "id": "hsk-1-r08-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l08-v003",
+      "options": [
+        "month",
+        "(used mostly after numerals) ordinal number",
+        "day"
+      ],
+      "answer": "day"
+    },
+    {
+      "id": "hsk-1-r08-i06",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l08-v021",
+      "options": [
+        "month",
+        "(used mostly after numerals) ordinal number",
+        "day"
+      ],
+      "answer": "(used mostly after numerals) ordinal number"
+    },
+    {
+      "id": "hsk-1-r08-i07",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "今天",
+      "mode": "hanzi",
+      "options": [
+        "今天",
+        "月",
+        "号"
+      ],
+      "answer": "今天"
+    },
+    {
+      "id": "hsk-1-r08-i08",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "号",
+      "mode": "pinyin",
+      "options": [
+        "rì",
+        "yuè",
+        "hào"
+      ],
+      "answer": "hào"
+    },
+    {
+      "id": "hsk-1-r08-i09",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "月",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i10",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "日",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i11",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "号",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i12",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "今天",
+      "answer": "jīntiān"
+    },
+    {
+      "id": "hsk-1-r08-i13",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "月",
+      "answer": "yuè"
+    },
+    {
+      "id": "hsk-1-r08-i14",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "日",
+      "answer": "rì"
+    },
+    {
+      "id": "hsk-1-r08-i15",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "号",
+      "answer": "hào"
+    },
+    {
+      "id": "hsk-1-r08-i16",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "月"
+    },
+    {
+      "id": "hsk-1-r08-i17",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "日"
+    },
+    {
+      "id": "hsk-1-r08-i18",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "号"
+    },
+    {
+      "id": "hsk-1-r08-i19",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "Today is the 28th.",
+      "tiles": [
+        "二十八",
+        "今天",
+        "号"
+      ],
+      "answer": [
+        "今天",
+        "二十八",
+        "号"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i20",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "九月二十八日",
+      "answer": "jiǔ yuè èrshíbā rì"
+    },
+    {
+      "id": "hsk-1-r08-i21",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v004",
+      "options": [
+        "right, correct, true",
+        "week",
+        "month"
+      ],
+      "answer": "week"
+    },
+    {
+      "id": "hsk-1-r08-i22",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "今天星期＿？",
+      "english": "What day of the week is it today?",
+      "options": [
+        "几",
+        "谁",
+        "哪"
+      ],
+      "answer": "几"
+    },
+    {
+      "id": "hsk-1-r08-i23",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v005",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Monday"
+      ],
+      "answer": "Monday"
+    },
+    {
+      "id": "hsk-1-r08-i24",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v009",
+      "options": [
+        "Saturday",
+        "Friday",
+        "Thursday"
+      ],
+      "answer": "Friday"
+    },
+    {
+      "id": "hsk-1-r08-i25",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v011",
+      "options": [
+        "Sunday",
+        "Monday",
+        "Saturday"
+      ],
+      "answer": "Sunday"
+    },
+    {
+      "id": "hsk-1-r08-i26",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v020",
+      "options": [
+        "not, no",
+        "good, fine, nice",
+        "right, correct, true"
+      ],
+      "answer": "right, correct, true"
+    },
+    {
+      "id": "hsk-1-r08-i27",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v004",
+      "options": [
+        "日",
+        "星期",
+        "月"
+      ],
+      "answer": "星期"
+    },
+    {
+      "id": "hsk-1-r08-i28",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v020",
+      "options": [
+        "对",
+        "不",
+        "好"
+      ],
+      "answer": "对"
+    },
+    {
+      "id": "hsk-1-r08-i29",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期",
+      "mode": "pinyin",
+      "options": [
+        "yuè",
+        "rì",
+        "xīngqī"
+      ],
+      "answer": "xīngqī"
+    },
+    {
+      "id": "hsk-1-r08-i30",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期五",
+      "mode": "hanzi",
+      "options": [
+        "星期六",
+        "星期五",
+        "星期四"
+      ],
+      "answer": "星期五"
+    },
+    {
+      "id": "hsk-1-r08-i31",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "对",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i32",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期",
+      "answer": "xīngqī"
+    },
+    {
+      "id": "hsk-1-r08-i33",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期一",
+      "answer": "xīngqīyī"
+    },
+    {
+      "id": "hsk-1-r08-i34",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期三",
+      "answer": "xīngqīsān"
+    },
+    {
+      "id": "hsk-1-r08-i35",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "星期五",
+      "answer": "xīngqīwǔ"
+    },
+    {
+      "id": "hsk-1-r08-i36",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "对"
+    },
+    {
+      "id": "hsk-1-r08-i37",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "Tomorrow is Saturday, right?",
+      "tiles": [
+        "对吗",
+        "明天",
+        "星期六"
+      ],
+      "answer": [
+        "明天",
+        "星期六",
+        "对吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i38",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        2
+      ],
+      "wordIds": [
+        "dc2-ec1-l08-v005",
+        "dc2-ec1-l08-v007",
+        "dc2-ec1-l08-v009",
+        "dc2-ec1-l08-v010"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i39",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v006",
+      "options": [
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "answer": "Tuesday"
+    },
+    {
+      "id": "hsk-1-r08-i40",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v008",
+      "options": [
+        "Thursday",
+        "Tuesday",
+        "Friday"
+      ],
+      "answer": "Thursday"
+    },
+    {
+      "id": "hsk-1-r08-i41",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l08-v010",
+      "options": [
+        "Sunday",
+        "Monday",
+        "Saturday"
+      ],
+      "answer": "Saturday"
+    },
+    {
+      "id": "hsk-1-r08-i42",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v013",
+      "options": [
+        "happy, joyful",
+        "birthday",
+        "express good wishes, wish"
+      ],
+      "answer": "birthday"
+    },
+    {
+      "id": "hsk-1-r08-i43",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "小灯＿生日",
+      "english": "Xiao Deng's birthday",
+      "options": [
+        "的",
+        "和",
+        "在"
+      ],
+      "answer": "的"
+    },
+    {
+      "id": "hsk-1-r08-i44",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v012",
+      "options": [
+        "and",
+        "also, too, as well",
+        "used after an attributive word or phrase of"
+      ],
+      "answer": "used after an attributive word or phrase of"
+    },
+    {
+      "id": "hsk-1-r08-i45",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v023",
+      "options": [
+        "want to, would like to, be going to",
+        "express good wishes, wish",
+        "invite"
+      ],
+      "answer": "express good wishes, wish"
+    },
+    {
+      "id": "hsk-1-r08-i46",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v024",
+      "options": [
+        "happy, joyful",
+        "birthday",
+        "gift, present"
+      ],
+      "answer": "happy, joyful"
+    },
+    {
+      "id": "hsk-1-r08-i47",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v013",
+      "options": [
+        "快乐",
+        "祝",
+        "生日"
+      ],
+      "answer": "生日"
+    },
+    {
+      "id": "hsk-1-r08-i48",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l08-v024",
+      "options": [
+        "礼物",
+        "快乐",
+        "生日"
+      ],
+      "answer": "快乐"
+    },
+    {
+      "id": "hsk-1-r08-i49",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "生日",
+      "mode": "hanzi",
+      "options": [
+        "生日",
+        "快乐",
+        "祝"
+      ],
+      "answer": "生日"
+    },
+    {
+      "id": "hsk-1-r08-i50",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "快乐",
+      "mode": "pinyin",
+      "options": [
+        "shēngrì",
+        "lǐwù",
+        "kuàilè"
+      ],
+      "answer": "kuàilè"
+    },
+    {
+      "id": "hsk-1-r08-i51",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "祝",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i52",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "生日",
+      "answer": "shēngrì"
+    },
+    {
+      "id": "hsk-1-r08-i53",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "快乐",
+      "answer": "kuàilè"
+    },
+    {
+      "id": "hsk-1-r08-i54",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "祝"
+    },
+    {
+      "id": "hsk-1-r08-i55",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "的"
+    },
+    {
+      "id": "hsk-1-r08-i56",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "我＿你生日快乐。",
+      "english": "I wish you a happy birthday.",
+      "options": [
+        "请",
+        "去",
+        "祝"
+      ],
+      "answer": "祝"
+    },
+    {
+      "id": "hsk-1-r08-i57",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "Xiao Deng's birthday",
+      "tiles": [
+        "生日",
+        "小灯",
+        "的"
+      ],
+      "answer": [
+        "小灯",
+        "的",
+        "生日"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i58",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "Happy birthday to you!",
+      "tiles": [
+        "你",
+        "祝",
+        "快乐",
+        "生日"
+      ],
+      "answer": [
+        "祝",
+        "你",
+        "生日",
+        "快乐"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i59",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "生日快乐",
+      "answer": "shēngrì kuàilè"
+    },
+    {
+      "id": "hsk-1-r08-i60",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v025",
+      "options": [
+        "money",
+        "gift, present",
+        "birthday"
+      ],
+      "answer": "gift, present"
+    },
+    {
+      "id": "hsk-1-r08-i61",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "一＿书",
+      "english": "a book",
+      "options": [
+        "本",
+        "支",
+        "口"
+      ],
+      "answer": "本"
+    },
+    {
+      "id": "hsk-1-r08-i62",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "一＿笔",
+      "english": "a pen",
+      "options": [
+        "本",
+        "口",
+        "支"
+      ],
+      "answer": "支"
+    },
+    {
+      "id": "hsk-1-r08-i63",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v025",
+      "options": [
+        "笔",
+        "礼物",
+        "书"
+      ],
+      "answer": "礼物"
+    },
+    {
+      "id": "hsk-1-r08-i64",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v027",
+      "options": [
+        "book",
+        "pen, pencil, writing brush",
+        "gift, present"
+      ],
+      "answer": "book"
+    },
+    {
+      "id": "hsk-1-r08-i65",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v029",
+      "options": [
+        "book",
+        "money",
+        "pen, pencil, writing brush"
+      ],
+      "answer": "pen, pencil, writing brush"
+    },
+    {
+      "id": "hsk-1-r08-i66",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v026",
+      "options": [
+        "family, home",
+        "used for books, dictionaries, magazines, etc.",
+        "money"
+      ],
+      "answer": "used for books, dictionaries, magazines, etc."
+    },
+    {
+      "id": "hsk-1-r08-i67",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l08-v028",
+      "options": [
+        "used for long, slender and inflexible objects",
+        "money",
+        "family, home"
+      ],
+      "answer": "used for long, slender and inflexible objects"
+    },
+    {
+      "id": "hsk-1-r08-i68",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "礼物",
+      "mode": "hanzi",
+      "options": [
+        "生日",
+        "快乐",
+        "礼物"
+      ],
+      "answer": "礼物"
+    },
+    {
+      "id": "hsk-1-r08-i69",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "笔",
+      "mode": "pinyin",
+      "options": [
+        "běn",
+        "bǐ",
+        "shū"
+      ],
+      "answer": "bǐ"
+    },
+    {
+      "id": "hsk-1-r08-i70",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "本",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r08-i71",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "书",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r08-i72",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "支",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r08-i73",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "笔",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r08-i74",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "礼物",
+      "answer": "lǐwù"
+    },
+    {
+      "id": "hsk-1-r08-i75",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "书",
+      "answer": "shū"
+    },
+    {
+      "id": "hsk-1-r08-i76",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "笔",
+      "answer": "bǐ"
+    },
+    {
+      "id": "hsk-1-r08-i77",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "本"
+    },
+    {
+      "id": "hsk-1-r08-i78",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "书"
+    },
+    {
+      "id": "hsk-1-r08-i79",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "支"
+    },
+    {
+      "id": "hsk-1-r08-i80",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "笔"
+    },
+    {
+      "id": "hsk-1-r08-i81",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "This is your present.",
+      "tiles": [
+        "的",
+        "礼物",
+        "是",
+        "这",
+        "你"
+      ],
+      "answer": [
+        "这",
+        "是",
+        "你",
+        "的",
+        "礼物"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i82",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        4
+      ],
+      "wordIds": [
+        "dc2-ec1-l08-v027",
+        "dc2-ec1-l08-v029",
+        "dc2-ec1-l08-v025",
+        "dc2-ec1-l08-v026"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i83",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v014",
+      "options": [
+        "attend class, go to class, have class",
+        "intend, plan",
+        "finish class, class is over"
+      ],
+      "answer": "finish class, class is over"
+    },
+    {
+      "id": "hsk-1-r08-i84",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v017",
+      "options": [
+        "eat",
+        "invite",
+        "buy, purchase"
+      ],
+      "answer": "invite"
+    },
+    {
+      "id": "hsk-1-r08-i85",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我想＿你们吃饭。",
+      "english": "I would like to invite you all to a meal.",
+      "options": [
+        "请",
+        "问",
+        "在"
+      ],
+      "answer": "请"
+    },
+    {
+      "id": "hsk-1-r08-i86",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v018",
+      "options": [
+        "饭",
+        "请",
+        "吃"
+      ],
+      "answer": "吃"
+    },
+    {
+      "id": "hsk-1-r08-i87",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v015",
+      "options": [
+        "finish class, class is over",
+        "after, afterwards, later",
+        "intend, plan"
+      ],
+      "answer": "after, afterwards, later"
+    },
+    {
+      "id": "hsk-1-r08-i88",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v016",
+      "options": [
+        "intend, plan",
+        "after, afterwards, later",
+        "eat"
+      ],
+      "answer": "intend, plan"
+    },
+    {
+      "id": "hsk-1-r08-i89",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v018",
+      "options": [
+        "meal, cooked rice or other cereals",
+        "do, engage in",
+        "eat"
+      ],
+      "answer": "eat"
+    },
+    {
+      "id": "hsk-1-r08-i90",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l08-v019",
+      "options": [
+        "bread",
+        "meal, cooked rice or other cereals",
+        "eat"
+      ],
+      "answer": "meal, cooked rice or other cereals"
+    },
+    {
+      "id": "hsk-1-r08-i91",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "下课",
+      "mode": "hanzi",
+      "options": [
+        "下课",
+        "上课",
+        "以后"
+      ],
+      "answer": "下课"
+    },
+    {
+      "id": "hsk-1-r08-i92",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "准备",
+      "mode": "pinyin",
+      "options": [
+        "yǐhòu",
+        "chī",
+        "zhǔnbèi"
+      ],
+      "answer": "zhǔnbèi"
+    },
+    {
+      "id": "hsk-1-r08-i93",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "请",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r08-i94",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "吃",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r08-i95",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "饭",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r08-i96",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "下课",
+      "answer": "xià kè"
+    },
+    {
+      "id": "hsk-1-r08-i97",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "以后",
+      "answer": "yǐhòu"
+    },
+    {
+      "id": "hsk-1-r08-i98",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "准备",
+      "answer": "zhǔnbèi"
+    },
+    {
+      "id": "hsk-1-r08-i99",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "吃"
+    },
+    {
+      "id": "hsk-1-r08-i100",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "饭"
+    },
+    {
+      "id": "hsk-1-r08-i101",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "请"
+    },
+    {
+      "id": "hsk-1-r08-i102",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "What are you planning to do?",
+      "tiles": [
+        "准备",
+        "你",
+        "什么",
+        "做"
+      ],
+      "answer": [
+        "你",
+        "准备",
+        "做",
+        "什么"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i103",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "I would like to invite you to a meal.",
+      "tiles": [
+        "饭",
+        "吃",
+        "你",
+        "请",
+        "我",
+        "想"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "请",
+        "你",
+        "吃",
+        "饭"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i104",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "下课＿，我去超市。",
+      "english": "After class I am going to the supermarket.",
+      "options": [
+        "准备",
+        "饭",
+        "以后"
+      ],
+      "answer": "以后"
+    },
+    {
+      "id": "hsk-1-r08-i105",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        5
+      ],
+      "wordIds": [
+        "dc2-ec1-l08-v014",
+        "dc2-ec1-l08-v015",
+        "dc2-ec1-l08-v016",
+        "dc2-ec1-l08-v018"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i106",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v022",
+      "options": [
+        "how about",
+        "what",
+        "where"
+      ],
+      "answer": "how about"
+    },
+    {
+      "id": "hsk-1-r08-i107",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "我们一起吃饭，＿？",
+      "english": "How about eating together?",
+      "options": [
+        "几",
+        "哪儿",
+        "怎么样"
+      ],
+      "answer": "怎么样"
+    },
+    {
+      "id": "hsk-1-r08-i108",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v030",
+      "options": [
+        "used at the end of a sentence to indicate a mild suggestion",
+        "expressing agreement or compliance",
+        "used at the end of a question"
+      ],
+      "answer": "expressing agreement or compliance"
+    },
+    {
+      "id": "hsk-1-r08-i109",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v031",
+      "options": [
+        "time, (the duration of) time, (a point in) time",
+        "money",
+        "question, problem"
+      ],
+      "answer": "time, (the duration of) time, (a point in) time"
+    },
+    {
+      "id": "hsk-1-r08-i110",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v032",
+      "options": [
+        "I'm sorry, sorry, excuse me",
+        "it doesn't matter, never mind, that's all right",
+        "no problem"
+      ],
+      "answer": "no problem"
+    },
+    {
+      "id": "hsk-1-r08-i111",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v034",
+      "options": [
+        "name, given or personal name",
+        "question, problem",
+        "time, (the duration of) time, (a point in) time"
+      ],
+      "answer": "question, problem"
+    },
+    {
+      "id": "hsk-1-r08-i112",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v033",
+      "options": [
+        "not have, be without",
+        "have, possess, there be",
+        "not, no"
+      ],
+      "answer": "not have, be without"
+    },
+    {
+      "id": "hsk-1-r08-i113",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v031",
+      "options": [
+        "问题",
+        "钱",
+        "时间"
+      ],
+      "answer": "时间"
+    },
+    {
+      "id": "hsk-1-r08-i114",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l08-v022",
+      "options": [
+        "哪儿",
+        "怎么样",
+        "什么"
+      ],
+      "answer": "怎么样"
+    },
+    {
+      "id": "hsk-1-r08-i115",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "时间",
+      "mode": "hanzi",
+      "options": [
+        "时间",
+        "问题",
+        "钱"
+      ],
+      "answer": "时间"
+    },
+    {
+      "id": "hsk-1-r08-i116",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "没问题",
+      "mode": "hanzi",
+      "options": [
+        "没关系",
+        "对不起",
+        "没问题"
+      ],
+      "answer": "没问题"
+    },
+    {
+      "id": "hsk-1-r08-i117",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "怎么样",
+      "mode": "pinyin",
+      "options": [
+        "zhīdào",
+        "zěnmeyàng",
+        "shénme"
+      ],
+      "answer": "zěnmeyàng"
+    },
+    {
+      "id": "hsk-1-r08-i118",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "时间",
+      "answer": "shíjiān"
+    },
+    {
+      "id": "hsk-1-r08-i119",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "问题",
+      "answer": "wèntí"
+    },
+    {
+      "id": "hsk-1-r08-i120",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "怎么样",
+      "answer": "zěnmeyàng"
+    },
+    {
+      "id": "hsk-1-r08-i121",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "没问题",
+      "answer": "méi wèntí"
+    },
+    {
+      "id": "hsk-1-r08-i122",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "啊"
+    },
+    {
+      "id": "hsk-1-r08-i123",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "Do you have time?",
+      "tiles": [
+        "吗",
+        "时间",
+        "你",
+        "有"
+      ],
+      "answer": [
+        "你",
+        "有",
+        "时间",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r08-i124",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "How about eating together?",
+      "tiles": [
+        "一起",
+        "饭",
+        "吃",
+        "怎么样",
+        "我们"
+      ],
+      "answer": [
+        "我们",
+        "一起",
+        "吃",
+        "饭",
+        "怎么样"
+      ]
+    }
+  ]
+}
