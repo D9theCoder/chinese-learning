@@ -17,4 +17,4 @@ One line per advisor-written item: date, item, commit. Rules in
 | 2026-11-17 | Lantern Haven item 4: engraved brass ring in two halves, latitude arcs, penumbra hatching; clouds tilted -18deg | 1c49811 |
 | 2026-11-17 | Lantern Haven item 5: cloud drift, ring tick turn, lantern flicker; 60 fps at 4x CPU throttle, DPR 3, 320 and 390px in headless Chromium | d08ef9b |
 | 2026-11-17 | Armillary frame (浑仪): meridian, equator, ecliptic, pivots, glint; one layer behind the planet, no ids | d227f5e |
-| 2026-11-17 | Region lantern star (dim, current, lit): flat comp halo redrawn as a radial gradient after a render showed grey plates; lit adds a small paper lantern (departure from the comp, listed in the README) | PENDING |
+| 2026-11-17 | Region lantern star (dim, current, lit): flat comp halo redrawn as a radial gradient after a render showed grey plates; lit adds a small paper lantern (departure from the comp, listed in the README) | dbf7c7d |
