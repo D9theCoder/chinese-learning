@@ -1170,5 +1170,15 @@
   "{count} questions · Pass mark {mark}%": "{count} soal · Batas lulus {mark}%",
   "{count} questions · Scored, not counted toward region clear": "{count} soal · Dinilai, tidak dihitung untuk menuntaskan wilayah",
   "{earned} / {possible} points · Best {best}%": "{earned} / {possible} poin · Terbaik {best}%",
-  "{title} · {count} steps finished": "{title} · {count} langkah selesai"
+  "{title} · {count} steps finished": "{title} · {count} langkah selesai",
+  "Coming later": "Segera hadir",
+  "HSK {level}": "HSK {level}",
+  "HSK {level}: locked, coming later": "HSK {level}: terkunci, segera hadir",
+  "Later HSK levels": "Level HSK berikutnya",
+  "Locked": "Terkunci",
+  "{count} HSK levels available": "{count} level HSK tersedia",
+  "{count} lesson": "{count} pelajaran",
+  "{count} lessons": "{count} pelajaran",
+  "{count} level": "{count} level",
+  "{count} levels": "{count} level"
 }

@@ -41,7 +41,7 @@ The product is **EZ Chinese** (renamed from "Chinese learning" on 2026-11-15; th
 
 Make the supplied textbook corpus usable for canonical reading and lookup alongside mobile-first, interactive practice across vocabulary, grammar, dialogue, handwriting, and exercises. Success means returning to a lesson or activity and continuing study with source content and personal progress intact.
 
-**Textbook lessons (`/lessons`) is the book:** the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
+**Textbook lessons (`/lessons`) is the book:** grouped by configured HSK level (the loaded book under **HSK 1** and configured later levels as locked "coming later" entries), the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
 **Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, and **Grammar**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
