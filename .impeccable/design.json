@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-15T07:28:36Z",
+  "generatedAt": "2026-11-17T11:14:26Z",
   "title": "Design System: Chinese learning",
   "extensions": {
     "colorMeta": {
@@ -1166,11 +1166,19 @@
       "description": "On/off control for one display preference. The whole 44px row is the tap target; the thumb is a small rounded square, never a circle.",
       "html": "<label class=\"ds-switch-row\"><span class=\"ds-switch\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-switch-thumb\"></span></span><span>Pinyin</span></label>",
       "css": ".ds-switch-row{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:.875rem;font-weight:600;color:var(--foreground, #1f2a44);}.ds-switch{display:inline-flex;align-items:center;flex:none;width:42px;height:24px;padding:3px;box-sizing:border-box;border:1px solid var(--primary, #1f2a44);border-bottom:2px solid var(--primary-edge, #141c2e);border-radius:8px;background:var(--primary, #1f2a44);}.ds-switch-thumb{display:block;width:16px;height:16px;border-radius:4px;background:var(--primary-foreground, #ffffff);transform:translateX(18px);}"
+    },
+    {
+      "name": "World entry card",
+      "kind": "card",
+      "refersTo": "world-pressable",
+      "description": "A pressable card on the Express world (Word list and Grammar entries, region sectors). Deep-space card with a 3px darker bottom edge that collapses to 1px on press; identical in light and dark app themes. Square telemetry tags only, never pills.",
+      "html": "<div class=\"ds-world-stage\"><a class=\"ds-world-card\" href=\"#\" onclick=\"return false\"><span class=\"ds-world-card-title\">Word list</span><span class=\"ds-world-card-detail\">501 words, 15 regions</span></a></div>",
+      "css": ".ds-world-stage{padding:16px;background:#0b1120;border-radius:12px;}.ds-world-card{display:grid;gap:2px;min-height:44px;padding:14px 16px;border:1px solid #2a3e6b;border-bottom:3px solid #050914;border-radius:12px;background:#162340;color:#f3f6ff;text-decoration:none;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1);}.ds-world-card:hover{background:#1d2d52;border-color:#46639e;border-bottom-color:#050914;}.ds-world-card:focus-visible{outline:2px solid #7fb8ff;outline-offset:2px;}.ds-world-card-title{font-size:1.05rem;font-weight:650;}.ds-world-card-detail{font-size:.85rem;color:#b0c0de;}@media (prefers-reduced-motion:no-preference){.ds-world-card:active{border-bottom-width:1px;margin-top:2px;}}@media (prefers-reduced-motion:reduce){.ds-world-card{transition:none;}}"
     }
   ],
   "narrative": {
     "northStar": "The copybook",
-    "overview": "The interface is a practice copybook the learner fills in: Hanzi in a regular-script face, titles set one character per ruled practice cell, paper surfaces ruled in printed grid green, indigo ink, and a cinnabar seal stamped on finished work.\n\nThe copybook supplies the look; the interaction is a game. Express Learn is the single interactive surface: one step per screen on a phone, tap-first answers, one answer checked at a time with instant feedback in a bottom result band. The lesson reader is the book: canonical content in source order, paged by default, with no answer fields.",
+    "overview": "The interface is a practice copybook the learner fills in: Hanzi in a regular-script face, titles set one character per ruled practice cell, paper surfaces ruled in printed grid green, indigo ink, and a cinnabar seal stamped on finished work.\n\nThe copybook supplies the look; the interaction is a game. Express Learn is the single interactive surface, served as a space-fiction world (planets are HSK levels, regions are lessons, a boss closes each region at a pass mark of 75) that stays the same in both app themes; `config.yaml` (`express.version`) can bring back the classic hub. One step per screen on a phone, tap-first answers, and in practice levels one answer checked at a time with instant feedback in a bottom result band; assessments and bosses reveal answers only at the end. The lesson reader is the book: canonical content in source order, paged by default, with no answer fields.",
     "keyCharacteristics": [
       "Kai Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.",
       "Indigo ink, cool paper, grid-green rules and selection, cinnabar for the seal only.",

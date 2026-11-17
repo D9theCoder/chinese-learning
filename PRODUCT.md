@@ -43,7 +43,7 @@ Make the supplied textbook corpus usable for canonical reading and lookup alongs
 
 **Textbook lessons (`/lessons`) is the book:** grouped by configured HSK level (the loaded book under **HSK 1** and configured later levels as locked "coming later" entries), the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, and **Grammar**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—the **Express world** (planets, regions, levels, assessments and bosses) with **Word list** and **Grammar** beside it—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -73,7 +73,7 @@ and independent exports remain their backup mechanism.
 - Preserve canonical IDs, source section order, repeated section types, printed
   pinyin, null fields, extraction status, verification metadata, and recorded
   issues across the corpus and the `/lessons` reader (Paged by default, Full page
-  via layout toggle). Interactive **by lesson** steps in Express Learn select
+  via layout toggle). Interactive steps in Express Learn's classic runner select
   core and optional sections while preserving source-order subsequences.
 - Source content is read-only. Transcription corrections are a separate workflow.
 - Do not invent textbook pronunciations, source translations, audio, answer keys,
@@ -360,9 +360,13 @@ the defaults.
 
 Owner decisions (handoff `docs/kanban/ongoing/express-revamp-00-overview.md`,
 D1 to D10 and G1 to G9) that replace the four Express paths with one world.
-Architecture and data are implemented (stage C1); the screens that render the
-world are not built yet, so `/express` still shows the existing hub until they
-ship.
+The world is built and, since 2026-11-17, is what `/express` serves. The
+choice lives in `config.yaml` at the repository root (`express.version:
+world | legacy`; validated by the build, read once at server start): `legacy`
+brings back the classic hub and lesson runner without a code change. In the
+world version, old `/express/lessons` links redirect to the matching region,
+and the lesson reader's **Practise this** links still open that exercise in the
+classic runner.
 
 - **Hierarchy.** Planet (an HSK level) → region (a book lesson) → levels, an
   assessment after every third level, and one boss. The loaded book,
