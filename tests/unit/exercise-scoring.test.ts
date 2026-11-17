@@ -9,7 +9,6 @@ import {
   normalizeAnswer,
   normalizePinyinAnswer,
   scoreExercise,
-  transcriptSimilarity,
 } from "@/lib/exercises/scoring";
 import type { SourceObject } from "@/lib/corpus/content";
 
@@ -258,42 +257,3 @@ describe("scoring", () => {
   });
 });
 
-describe("transcript matching", () => {
-  it("measures character-level content similarity, not pronunciation", () => {
-    expect(transcriptSimilarity("我学习汉语", ["我学习汉语"])).toBe(1);
-    expect(
-      transcriptSimilarity("我学汉语", ["我学习汉语"]),
-    ).toBeGreaterThan(0.6);
-    expect(
-      transcriptSimilarity("我学习汉语", ["我学习汉语"]),
-    ).toBeGreaterThan(transcriptSimilarity("我学习汉语", ["今天天气很好"]));
-    expect(transcriptSimilarity("", ["我学习汉语"])).toBe(0);
-    expect(
-      transcriptSimilarity("我学习汉语", ["我学习汉语", "我在学习汉语"]),
-    ).toBe(1);
-  });
-
-  it("scores transcripts per item with a content estimate", () => {
-    const definition = read({
-      exercise_type: "speaking",
-      scoring: { mode: "transcript_match" },
-      items: [
-        {
-          id: "dc2-ec1-l04-ex03-i01",
-          number: 1,
-          prompt_zh: "请介绍你自己。",
-          answers: ["我学习汉语"],
-        },
-      ],
-    });
-    const score = scoreExercise(definition, {
-      "dc2-ec1-l04-ex03-i01": "我学习汉语",
-    });
-    expect(score?.score).toBe(100);
-    expect(score?.results[0].transcript).toBe("我学习汉语");
-    expect(
-      scoreExercise(definition, { "dc2-ec1-l04-ex03-i01": "今天天气很好" })
-        ?.score,
-    ).toBeLessThan(50);
-  });
-});

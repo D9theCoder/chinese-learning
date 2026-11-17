@@ -109,39 +109,6 @@ function matches(
   );
 }
 
-/** Character-level Levenshtein similarity in the closed interval [0, 1]. */
-export function transcriptSimilarity(
-  transcript: string,
-  accepted: readonly string[],
-): number {
-  const spoken = Array.from(normalizeAnswer(transcript));
-  if (!spoken.length) return 0;
-  let best = 0;
-  for (const answer of accepted) {
-    const expected = Array.from(normalizeAnswer(answer));
-    if (!expected.length) continue;
-    const distance = editDistance(spoken, expected);
-    best = Math.max(best, 1 - distance / Math.max(spoken.length, expected.length));
-  }
-  return best;
-}
-
-function editDistance(a: readonly string[], b: readonly string[]): number {
-  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
-  for (let row = 1; row <= a.length; row++) {
-    const current = [row];
-    for (let column = 1; column <= b.length; column++) {
-      current[column] = Math.min(
-        previous[column] + 1,
-        current[column - 1] + 1,
-        previous[column - 1] + (a[row - 1] === b[column - 1] ? 0 : 1),
-      );
-    }
-    previous = current;
-  }
-  return previous[b.length];
-}
-
 function asString(value: string | string[] | undefined): string {
   if (typeof value === "string") return value;
   if (Array.isArray(value)) return value.filter(Boolean).join(" ");
@@ -257,25 +224,6 @@ function tableResults(
   return results;
 }
 
-function transcriptResults(
-  definition: ExerciseDefinition,
-  responses: ExerciseResponseMap,
-): ExerciseItemResult[] {
-  return definition.items
-    .filter((item) => item.answers.length > 0)
-    .map((item) => {
-      const transcript = asString(responses[item.id]);
-      const similarity = transcriptSimilarity(transcript, item.answers);
-      return {
-        itemId: item.id,
-        correct: similarity >= 1,
-        earned: similarity,
-        max: 1,
-        transcript,
-      };
-    });
-}
-
 export function calculateScore(
   earnedPoints: number,
   maxPoints: number,
@@ -308,9 +256,6 @@ export function scoreExercise(
       break;
     case "table":
       results = tableResults(definition, responses);
-      break;
-    case "transcript_match":
-      results = transcriptResults(definition, responses);
       break;
     case "matching":
     case "exact_items":

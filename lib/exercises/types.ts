@@ -12,7 +12,6 @@ const SCORING_MODES = [
   "matching",
   "ordering",
   "table",
-  "transcript_match",
   "self_rated",
   "none",
 ] as const;
@@ -32,7 +31,7 @@ export type ExerciseItem = {
   promptZh?: string;
   promptEn?: string;
   promptPinyin?: string;
-  /** Accepted strings for one blank, cell, pair, or transcript. */
+  /** Accepted strings for one blank, cell, or pair. */
   answers: string[];
   /** Accepted alternatives per blank for multi-blank items. */
   blanks: string[][];
@@ -210,7 +209,8 @@ function inferMode(
   if (hasRowKeys(rows) || exerciseType === "table_completion") return "table";
   if (exerciseType === "sentence_rearrangement") return "ordering";
   if (exerciseType === "matching") return "matching";
-  if (exerciseType === "speaking") return "transcript_match";
+  // Speaking prompts are no longer recorded; they are answered in writing and self-rated.
+  if (exerciseType === "speaking") return "self_rated";
   if (exerciseType === "writing" || exerciseType === "other")
     return "self_rated";
   if (
@@ -239,7 +239,6 @@ function unitsAvailable(
       return items.some((item) => item.blanks.length > 0);
     case "matching":
     case "exact_items":
-    case "transcript_match":
       return items.some((item) => item.answers.length > 0);
     default:
       return false;

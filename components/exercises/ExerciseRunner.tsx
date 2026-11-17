@@ -6,11 +6,11 @@ import { readExercise } from "@/lib/exercises/types";
 import { ExerciseResponse } from "./ExerciseResponse";
 import { ScoredExercise } from "./ScoredExercise";
 import { SelfRatedExercise } from "./SelfRatedExercise";
-import { SpeakingExercise } from "./SpeakingExercise";
 
 /**
  * Dispatches per exercise type. Exercises without supplied keys keep the
- * original ungraded free-text form and its wording.
+ * original ungraded free-text form and its wording. Speaking prompts are no
+ * longer recorded: they are answered in writing and self-rated.
  */
 export function ExerciseRunner({
   exercise,
@@ -21,20 +21,9 @@ export function ExerciseRunner({
 }) {
   const definition = useMemo(() => readExercise(exercise), [exercise]);
   if (definition.scorable)
-    return definition.scoring?.mode === "transcript_match" ? (
-      <SpeakingExercise definition={definition} revision={revision} scored />
-    ) : (
-      <ScoredExercise definition={definition} revision={revision} />
-    );
-  if (definition.exerciseType === "speaking")
-    return (
-      <SpeakingExercise
-        definition={definition}
-        revision={revision}
-        scored={false}
-      />
-    );
+    return <ScoredExercise definition={definition} revision={revision} />;
   if (
+    definition.exerciseType === "speaking" ||
     definition.exerciseType === "writing" ||
     definition.exerciseType === "other" ||
     definition.scoring?.mode === "self_rated"

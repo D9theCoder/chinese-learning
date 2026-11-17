@@ -37,8 +37,12 @@ export type QuizBankChapter = {
   fill_blank: BankFillBlank[];
 };
 
-export const quizModes = ["flashcards", "fill", "choice", "listen", "match", "scramble", "tone", "speak"] as const;
+export const quizModes = ["flashcards", "fill", "choice", "listen", "match", "scramble", "tone"] as const;
 export type QuizMode = (typeof quizModes)[number];
+/** Modes a saved run may carry. "speak" (Say it) was removed; old history and backups still hold it. */
+export const storedQuizModes = [...quizModes, "speak"] as const;
+export type StoredQuizMode = (typeof storedQuizModes)[number];
+export const isQuizMode = (value: unknown): value is QuizMode => quizModes.some((mode) => mode === value);
 export const quizDifficulties = ["easy", "medium", "hard"] as const;
 export type QuizDifficulty = (typeof quizDifficulties)[number];
 export const quizLengths = [10, 20, 30] as const;
@@ -61,7 +65,7 @@ export const difficultyOf = (result: Pick<QuizResult, "difficulty">) => result.d
 /** A finished run, kept in quiz history. */
 export type QuizResult = {
   id: string;
-  mode: QuizMode;
+  mode: StoredQuizMode;
   /** Absent on runs finished before difficulty existed; see difficultyOf. */
   difficulty?: QuizDifficulty;
   chapters: number[];
@@ -155,14 +159,7 @@ export type ScrambleQuestion = {
   fromSource: boolean;
   words: QuizWord[];
 };
-export type SpeakQuestion = {
-  kind: "speak";
-  id: string;
-  lessonNumber: number;
-  difficulty: Tier;
-  word: QuizWord;
-};
-export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion | MatchQuestion | ScrambleQuestion | SpeakQuestion;
+export type QuizQuestion = FlashQuestion | ChoiceQuestion | FillQuestion | MatchQuestion | ScrambleQuestion;
 
 export type QuizDeck = {
   questions: QuizQuestion[];
@@ -194,6 +191,5 @@ export function selectionCounts(chapters: readonly QuizChapterSummary[]): Record
     match: words,
     scramble: new Set(chapters.flatMap((chapter) => chapter.scrambleSentences)).size,
     tone: new Set(chapters.flatMap((chapter) => chapter.toneWords)).size,
-    speak: words,
   };
 }

@@ -11,3 +11,64 @@
   height: auto;
   min-height: 44px;
 }
+
+/* Listening item: the play control is a raised, pressable tile in the same
+   3px-edge language as ChoiceTile and the syllable tiles (no pill). */
+.listening-play[data-slot="button"] {
+  width: 72px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  /* A gold-tinted edge keeps the tile visible on the dark theme's near-black page. */
+  --listening-edge: color-mix(in oklab, var(--gold) 35%, var(--night-deep));
+  border: 1px solid var(--listening-edge);
+  border-bottom: 4px solid var(--listening-edge);
+  border-radius: var(--radius-control);
+  background: var(--night);
+  color: var(--gold);
+  box-shadow: none;
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-bottom-width var(--motion-feedback) var(--motion-ease-out),
+    transform var(--motion-feedback) var(--motion-ease-out);
+}
+.listening-play[data-slot="button"] svg {
+  width: 30px;
+  height: 30px;
+}
+.listening-play[data-slot="button"]:hover:not(:disabled) {
+  background: var(--night-deep);
+}
+.listening-play[data-slot="button"]:active:not(:disabled) {
+  border-bottom-width: 1px;
+  transform: translateY(3px);
+}
+.listening-play[data-slot="button"]:disabled {
+  border-color: var(--control-border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+/* While the word plays, three bars rise under the speaker: one authored moment. */
+.listening-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.listening-bars span {
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .listening-bars span {
+    animation: listening-bar 0.9s var(--motion-ease-out) infinite alternate;
+  }
+  [data-playing] .listening-bars span:nth-child(2) { animation-delay: 0.15s; }
+  [data-playing] .listening-bars span:nth-child(3) { animation-delay: 0.3s; }
+}
+@keyframes listening-bar {
+  to { transform: scaleY(1); }
+}
