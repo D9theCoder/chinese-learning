@@ -10,7 +10,7 @@ const dir = resolve(root, "public/sprites/ge-chan");
 const check = process.argv.includes("--check");
 const poseCss = readFileSync(resolve(root, "components/express/world/art/ge-chan/ge-chan-pose.css"), "utf8");
 const files = {};
-for (const mood of ["neutral", "cheer"]) {
+for (const mood of ["neutral", "cheer", "worried"]) {
   files[`ge-chan-${mood}.svg`] = geChanSvgDocument("paper", mood, poseCss);
   files[`ge-chan-${mood}-night.svg`] = geChanSvgDocument("night", mood, poseCss);
 }

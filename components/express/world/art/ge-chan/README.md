@@ -44,15 +44,16 @@ trim and brush `#e3b54f`, glints `#ffd27a`, skin `#f6dcc8` with shade
 
 ## Status
 
-- **Moods:** `neutral` and `cheer`. Cheer swaps in `eyes-cheer`,
-  `mouth-cheer` and `brows-cheer` (hidden by default), raises `arm-right` with
-  the brush (rotate -118° at its pivot), flares `arm-left`, lifts the ears, and
-  on entry hops once while four gold sparkles (root coordinates, outside the
-  rim and float) twinkle. Sparkles are invisible at rest.
+- **Moods** (`data-mood`): `neutral`; `cheer` swaps in `eyes-cheer`,
+  `mouth-cheer`, `brows-cheer`, raises `arm-right` with the brush (-118°),
+  flares `arm-left`, lifts the ears, hops once on entry and twinkles four gold
+  sparkles (root coordinates, outside the rim and float; invisible at rest);
+  `worried` swaps in `eyes-worried`, `mouth-worried`, `brows-worried` and a
+  `sweat` drop, droops the ears, draws both arms in (±36°) so the hands meet
+  at the waist, and flinches once on entry (squash from the feet). The blink
+  runs in neutral and worried; cheer's eyes are drawn closed.
 
 ## Status and known defects
 
-- Done: neutral, idle animation, cheer. Next: `worried` (one advisor item).
-- Known defect (advisor to redraw): in cheer, the raised sleeve's shoulder end
-  shows as a small rounded cap over the torso near (142–148, 172–193); it is
-  only visible when zoomed far in. Not yet used by any screen.
+- Done: neutral, idle animation, cheer, worried. Not yet used by any screen;
+  the owner reviews all three moods before wiring (file 01 §4). Not yet used by any screen.

@@ -116,7 +116,7 @@ export const GE_CHAN_ARMS = `
 `;
 
 /** Head, face (blush, eyes, eyelids, mouth), front hair, brows, then the
- * cheer face parts (hidden unless the pose CSS shows them). */
+ * cheer and worried face parts (hidden unless the pose CSS shows them). */
 export const GE_CHAN_FRONT = `
 <g data-part="head">
   <path d="M64 86C62 112 82 142 120 150C158 142 178 112 176 86C176 56 152 40 120 40C88 40 64 56 64 86Z" fill="#f6dcc8" stroke="#1f2a44" stroke-width="2.6" stroke-linejoin="round"/>
@@ -177,6 +177,32 @@ export const GE_CHAN_FRONT = `
   <path d="M82 80Q92 73.5 104 78"/>
   <path d="M158 80Q148 73.5 136 78"/>
 </g>
+<g data-part="eyes-worried" display="none">
+  <path d="M80 99C85 89 103 89 108 100C107 112 101 118 93.5 118C86 118 80 110 80 99ZM160 99C155 89 137 89 132 100C133 112 139 118 146.5 118C154 118 160 110 160 99Z" fill="#ffffff"/>
+  <g fill="#3f8f6b"><ellipse cx="94" cy="108" rx="7.5" ry="9"/><ellipse cx="146" cy="108" rx="7.5" ry="9"/></g>
+  <g fill="#1f2a44">
+    <path d="M87.1 104.5A7.5 9 0 0 1 100.9 104.5ZM139.1 104.5A7.5 9 0 0 1 152.9 104.5Z"/>
+    <ellipse cx="94" cy="109" rx="2.8" ry="3.8"/><ellipse cx="146" cy="109" rx="2.8" ry="3.8"/>
+  </g>
+  <g fill="#ffffff"><circle cx="91" cy="104.5" r="2.4"/><circle cx="143" cy="104.5" r="2.4"/></g>
+  <g fill="#ffd27a"><circle cx="97" cy="113" r="1.3"/><circle cx="149" cy="113" r="1.3"/></g>
+  <g fill="none" stroke="#1f2a44" stroke-linecap="round">
+    <path d="M79 100C83 89 103 88 109 99M161 100C157 89 137 88 131 99" stroke-width="3.6"/>
+    <path d="M79 100L75 102.5M161 100L165 102.5" stroke-width="2.6"/>
+    <path d="M87 117.5Q94 120 101 117.5M139 117.5Q146 120 153 117.5" stroke-width="1.4" opacity="0.7"/>
+  </g>
+</g>
+<g data-part="mouth-worried" display="none">
+  <path d="M114 130Q117 128 120 130Q123 132 126 130Q126.5 136.5 120 136.5Q113.5 136.5 114 130Z" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g data-part="brows-worried" display="none" fill="none" stroke="#1f2a44" stroke-width="2.6" stroke-linecap="round">
+  <path d="M81 84.5Q91 80.5 103 76.5"/>
+  <path d="M159 84.5Q149 80.5 137 76.5"/>
+</g>
+<g data-part="sweat" display="none">
+  <path d="M178 52Q183 60 183 64A5 5 0 0 1 173 64Q173 60 178 52Z" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M175.8 64.5A2.4 2.4 0 0 0 178 66.8" fill="none" stroke="#8fc0a6" stroke-width="1.2" stroke-linecap="round"/>
+</g>
 `;
 
 /**
@@ -199,7 +225,7 @@ export const GE_CHAN_SPARKLES = `
 </g>
 `;
 
-export type GeChanMood = "neutral" | "cheer";
+export type GeChanMood = "neutral" | "cheer" | "worried";
 
 export type GeChanGround = "paper" | "night";
 
