@@ -1309,5 +1309,19 @@
   "{count} lesson": "{count} pelajaran",
   "{count} lessons": "{count} pelajaran",
   "{count} level": "{count} level",
-  "{count} levels": "{count} level"
+  "{count} levels": "{count} level",
+  "Every lantern on {planet} is lit!": "Semua lentera di {planet} sudah menyala!",
+  "Open the star chart": "Buka peta bintang",
+  "Pick a lantern and we start.": "Pilih sebuah lentera, lalu kita mulai.",
+  "Start": "Mulai",
+  "The star chart did not load": "Peta bintang tidak termuat",
+  "{done} of {total} levels done": "{done} dari {total} level selesai",
+  "{lit} of {total} lanterns lit": "{lit} dari {total} lentera menyala",
+  "{title}, boss": "{title}, bos",
+  "{title}, current region, {done} of {total} levels done": "{title}, wilayah saat ini, {done} dari {total} level selesai",
+  "{title}, lantern lit": "{title}, lentera menyala",
+  "{title}, level {index}": "{title}, level {index}",
+  "{title}, not started": "{title}, belum dimulai",
+  "{title}, open the star chart": "{title}, buka peta bintang",
+  "{title}, shadow duel {index}": "{title}, duel bayangan {index}"
 }

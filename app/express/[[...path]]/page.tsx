@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { RegionPath } from "@/components/express/world/RegionPath";
 import { WorldMap } from "@/components/express/world/WorldMap";
+import { Landing } from "@/components/express/world/landing/Landing";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
@@ -97,7 +98,7 @@ export default async function Page({ params, searchParams }: {
   const entry = resolveExpressEntry(express.version, path, Boolean((await searchParams).item), firstPublishedPlanetId);
   if (entry.kind === "redirect") redirect(entry.href);
   if (entry.kind === "map") {
-    return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={entry.planetId} isHome /></Suspense>;
+    return <Suspense fallback={<ExpressLoading />}><Landing planetId={entry.planetId} /></Suspense>;
   }
   if (isWorldPlayerPath(path)) {
     const world = parseWorldPath(path);
@@ -113,6 +114,9 @@ export default async function Page({ params, searchParams }: {
   if (world) {
     const planet = planetFile.planets.find((entry) => entry.id === world.planetId);
     if (!planet) notFound();
+    if (world.kind === "planet" && planet.status === "published") {
+      return <Suspense fallback={<ExpressLoading />}><Landing planetId={world.planetId} /></Suspense>;
+    }
     if (world.kind === "planet" || planet.status === "locked") {
       return <Suspense fallback={<ExpressLoading />}><WorldMap planetId={world.planetId} /></Suspense>;
     }

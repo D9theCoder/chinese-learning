@@ -14,7 +14,7 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await nav.getByRole("link", { name: "Learn", exact: true }).click();
   await page.getByRole("navigation", { name: "Learn activities" }).getByRole("link", { name: /Express Learn/ }).click();
   // config.yaml serves the Express world at /express.
-  await expect(page.locator(".express-world h1")).toBeVisible();
+  await expect(page.locator("[data-world-screen] h1")).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
 
   await nav.getByRole("link", { name: "Practice", exact: true }).click();

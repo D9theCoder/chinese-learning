@@ -31,25 +31,23 @@ test("World map, region path, word list, and grammar screens work interactively"
     if (!isCancelledPrefetch(error.message)) errors.push(error.message);
   });
 
-  // 1. World map (/express/hsk-1)
+  // 1. Landing (/express/hsk-1): the constellation, Ge-chan, Continue and the corner controls.
   await page.goto("/express/hsk-1");
-  await expect(page.getByRole("heading", { name: "Lantern Haven" })).toBeVisible();
-  await expect(page.locator(".world-sector-card")).toHaveCount(15);
-  await expect(page.locator(".world-orbit-tier")).toHaveCount(3);
-  await expect(page.getByRole("img", { name: "Lantern Haven planet emblem" })).toBeVisible();
-  await expect(page.locator('.gechan[data-mood="neutral"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lantern Haven", level: 1 })).toBeAttached();
+  await expect(page.locator("[data-lantern-star]")).toHaveCount(15);
+  await expect(page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ })).toBeVisible();
+  await expect(page.getByText("0 of 15 lanterns lit")).toBeVisible();
+  await expect(page.locator('[data-sprite="ge-chan"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Start/ })).toHaveAttribute("href", "/express/hsk-1/r01/l1");
+  await expect(page.getByRole("link", { name: /current region/ })).toHaveCount(1);
 
-  // Locked planet is focusable and explains without navigating away.
-  const lockedHsk2 = page.getByRole("button", { name: /HSK 2.*locked/i });
-  await lockedHsk2.focus();
-  await expect(lockedHsk2).toBeFocused();
-  await lockedHsk2.click({ force: true });
-  await expect(page).toHaveURL(/\/express\/hsk-1$/);
-  await expect(page.getByRole("status").filter({ hasText: /HSK 2/ })).toBeVisible();
+  // The planet's own header chrome is gone: only the main navigation remains.
+  await expect(page.locator('header[class*="min-h-[76px]"]')).toHaveCount(0);
+  await expect(page.locator(".tutor-launcher")).toHaveCount(0);
 
-  // Entry cards are plainly visible on the map page.
-  await expect(page.getByRole("link", { name: /^Word list/ })).toHaveAttribute("href", "/express/words");
-  await expect(page.getByRole("link", { name: /^Grammar/ })).toHaveAttribute("href", "/express/grammar");
+  // Word list and Grammar are icon buttons with names.
+  await expect(page.getByRole("link", { name: "Word list" })).toHaveAttribute("href", "/express/words");
+  await expect(page.getByRole("link", { name: "Grammar" })).toHaveAttribute("href", "/express/grammar");
 
   // Locked planet URL cannot be entered.
   await page.goto("/express/hsk-2/r01");
@@ -105,7 +103,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
   await mkdir("test-results/evidence/stage-c2-screens", { recursive: true });
 
   const screens = [
-    ["world-map", "/express/hsk-1", ".world-sector-card"],
+    ["world-map", "/express/hsk-1", "[data-lantern-star]"],
     ["region-path", "/express/hsk-1/r01", ".world-boss-card"],
     ["words", "/express/words", ".world-word-tile"],
     ["grammar", "/express/grammar", ".world-grammar-card"],
@@ -122,9 +120,9 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
         await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
         const scrollOk = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
         expect(scrollOk, `${name} overflow check at ${width}px (${theme})`).toBe(true);
-        const selectCount = await page.locator(".express-world select").count();
+        const selectCount = await page.locator("[data-world-screen] select").count();
         expect(selectCount, `${name} must not contain native select`).toBe(0);
-        const pillCount = await page.locator(".express-world .rounded-full").count();
+        const pillCount = await page.locator("[data-world-screen] .rounded-full:not(a)").count();
         expect(pillCount, `${name} must not contain pills`).toBe(0);
         await page.screenshot({
           path: `test-results/evidence/stage-c2-screens/${name}-${width}-${theme}.png`,

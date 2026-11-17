@@ -246,7 +246,9 @@ world screen is mounted); `WorldBackButton` and the raised world controls are in
 `night-hairline`, `night-control-edge`, `night-bar`, `night-accent`, `star-dim`,
 `boss-ground`, `quiz-cinnabar-deep`, `cinnabar-bright`.
 
-Next: 4. Landing (§3). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
+Done since: ~~Lantern star (#63)~~. ~~Landing (§3): `components/express/world/landing/` (`Landing`, `Constellation`), pure model in `lib/express/world/landing.ts`~~.
+
+Next: 5. Star chart (§4). 5. Star chart (§4). 6. Region (§5). 7. Player and stars (§6.1).
 8. Boss shield and reveal (§6.2). 9. Shadow duel (§6.3). 10. Word list and
 Grammar (§7). 11. Story (§8), in parallel once the schema exists.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
