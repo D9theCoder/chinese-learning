@@ -102,7 +102,8 @@ function readSelection(): string {
   }
 }
 
-export function TutorProvider({ children }: { children: ReactNode }) {
+/** `disabled` (Express world screens) closes the tutor and ignores its shortcut. */
+export function TutorProvider({ children, disabled = false }: { children: ReactNode; disabled?: boolean }) {
   const prefs = useSyncExternalStore(subscribePrefs, readPrefs, () => defaultPrefs);
   const providers = useLiveQuery(() => tutorDb.providers.orderBy("createdAt").toArray());
   const threads = useLiveQuery(() => tutorDb.threads.orderBy("updatedAt").reverse().toArray());
@@ -133,14 +134,17 @@ export function TutorProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key === "/") {
+      if (!disabled && (event.ctrlKey || event.metaKey) && event.key === "/") {
         event.preventDefault();
         setOpen(!open);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen]);
+  }, [open, setOpen, disabled]);
+  useEffect(() => {
+    if (disabled) setOpenState(false);
+  }, [disabled]);
 
   useEffect(() => () => controller.current?.abort(), []);
 

@@ -32,6 +32,7 @@
 @import "./styles/tutor.css";
 @import "./styles/theme.css";
 @import "../components/quiz/quiz.css";
+@import "../components/express/world/world-chrome.css";
 @import "../components/express/world/world.css";
 @import "../components/express/world/player/world-player.css";
 

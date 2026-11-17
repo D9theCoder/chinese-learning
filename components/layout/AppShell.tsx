@@ -13,6 +13,7 @@ import { Tutor } from "@/components/tutor/Tutor";
 import { TutorProvider } from "@/components/tutor/TutorProvider";
 import { tutorEnabled } from "@/lib/tutor/enabled";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { isWorldScreenPath } from "@/lib/express/routes";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import {
   desktopDestinations,
@@ -45,22 +46,25 @@ function useChromeSize(header: RefObject<HTMLElement | null>, nav: RefObject<HTM
   }, [header, nav]);
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, expressVersion }: { children: ReactNode; expressVersion: "world" | "legacy" }) {
   const pathname = usePathname();
+  // World screens show only the main navigation (world-chrome.css restyles it);
+  // the header and the tutor are not rendered at all.
+  const worldScreen = isWorldScreenPath(pathname, expressVersion);
   const t = useT();
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   useChromeSize(header, nav);
   const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
-    <TutorProvider>
+    <TutorProvider disabled={worldScreen}>
       <a
         className="fixed top-2 left-3 z-[100] bg-surface p-3 -translate-y-[150%] focus:translate-y-0"
         href="#main"
       >
         {t("Skip to content")}
       </a>
-      <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:min-h-[64px] md:gap-5 md:py-3 md:px-[max(28px,calc((100vw_-_1280px)/2))]">
+      {worldScreen ? null : <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:min-h-[64px] md:gap-5 md:py-3 md:px-[max(28px,calc((100vw_-_1280px)/2))]">
         <Link href="/" className={headerBarClass} aria-label={t("{name}, home", { name: brandName })}>
           <BrandMark size={36} ground="night" />
           <BrandWordmark ground="night" />
@@ -85,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="max-xs:hidden md:sr-only">{t("Settings")}</span>
           </HeaderSettingsLink>
         </div>
-      </header>
+      </header>}
       <div className="app-layout m-auto flex max-w-[1320px]">
         <SlidingGroup as="nav" className="desktop-nav" aria-label={t("Main navigation")}>
           {desktopDestinations.map((item) => (
@@ -104,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <p>{t("Your learning records stay on this device.")}</p>
         </SlidingGroup>
         <PreferenceAttributes />
-        <main id="main" className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
+        <main id="main" data-world-screen={worldScreen ? "" : undefined} className="main-content w-full min-w-0 [overflow-wrap:anywhere]">
           {children}
         </main>
       </div>
@@ -116,7 +120,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         ))}
       </SlidingGroup>
-      {tutorEnabled ? <Tutor /> : null}
+      {tutorEnabled && !worldScreen ? <Tutor /> : null}
     </TutorProvider>
   );
 }

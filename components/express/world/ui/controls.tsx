@@ -1,0 +1,68 @@
+import Link from "next/link";
+import type { ComponentProps } from "react";
+import { Icon } from "@/components/layout/Icon";
+import { Button } from "@/components/ui/button";
+import type { IconName } from "@/lib/ui/icon-name";
+import { cn } from "cn";
+
+/**
+ * The raised controls of the Express world (DESIGN.md "Express world v2").
+ * Anything pressable on a world screen is one of these: a 12px-cornered tile
+ * with a 3px bottom edge that collapses to 1px when pressed. Colours come from
+ * the world palette (the same in both app themes), never from `--world-*`.
+ */
+export type WorldTone = "night" | "paper" | "cinnabar" | "gold";
+export type WorldSize = "default" | "icon" | "large";
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-(--radius-control) border-b-[3px] font-[650] no-underline " +
+  "select-none transition-[border-bottom-width,transform] duration-100 active:translate-y-0.5 active:border-b-[1px] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-[3px]";
+const tones: Record<WorldTone, string> = {
+  night: "bg-night text-on-night border-night-control-edge hover:bg-night",
+  paper: "bg-on-night text-night-deep border-on-night-edge hover:bg-on-night",
+  cinnabar: "bg-cinnabar text-on-night border-quiz-cinnabar-deep hover:bg-cinnabar",
+  gold: "bg-gold text-night-deep border-gold-deep hover:bg-gold",
+};
+const sizes: Record<WorldSize, string> = {
+  default: "h-auto min-h-11 px-4 text-(length:--type-label)",
+  icon: "size-11 p-0",
+  large: "h-auto min-h-14 px-5 text-(length:--type-body)",
+};
+
+export function worldControlClass(tone: WorldTone = "night", size: WorldSize = "default", className?: string) {
+  return cn(base, tones[tone], sizes[size], className);
+}
+
+type LinkProps = Omit<ComponentProps<typeof Link>, "tone"> & { tone?: WorldTone; size?: WorldSize };
+type ButtonProps = Omit<ComponentProps<"button">, "tone"> & { tone?: WorldTone; size?: WorldSize };
+
+/** A raised control that navigates. */
+export function WorldLink({ tone, size, className, ...props }: LinkProps) {
+  return <Link data-icon-host="" className={worldControlClass(tone, size, className)} {...props} />;
+}
+
+/** A raised control that acts. */
+export function WorldButton({ tone, size, className, ...props }: ButtonProps) {
+  return <Button className={worldControlClass(tone, size, className)} {...props} />;
+}
+
+/**
+ * The back control every world screen carries at its top left: a 44px raised
+ * night tile with a chevron and an accessible name ("Back to Lantern Haven").
+ * In a boss fight use `leave`: an X named "Leave the fight".
+ */
+export function WorldBackButton({
+  href,
+  label,
+  leave = false,
+  className,
+  ...props
+}: Omit<LinkProps, "tone" | "size" | "children" | "aria-label"> & { label: string; leave?: boolean }) {
+  const icon: IconName = leave ? "close" : "previous";
+  return (
+    <WorldLink href={href} size="icon" aria-label={label} className={className} {...props}>
+      <Icon name={icon} />
+    </WorldLink>
+  );
+}
