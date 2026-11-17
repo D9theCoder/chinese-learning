@@ -201,7 +201,7 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
                       tabIndex={0}
                       aria-label={t("HSK {level}: locked, coming later", { level: level.hskLevel })}
                       data-locked-level={level.id}
-                      className="flex min-h-[72px] items-center justify-between gap-4 rounded-(--radius) border border-dashed border-border bg-muted px-[22px] py-4"
+                      className="flex min-h-[72px] items-center gap-4 rounded-(--radius) border border-dashed border-border bg-muted px-[22px] py-4"
                     >
                       <div className="grid min-w-0 gap-0.5">
                         <span className="text-(length:--type-subheading) font-[650] text-foreground tabular-nums">
@@ -211,9 +211,6 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
                           {t("Coming later")}
                         </span>
                       </div>
-                      <span className="flex-none rounded-(--radius-cell) border border-border bg-surface px-2.5 py-1 text-(length:--type-micro) font-semibold uppercase tracking-[0.04em] text-muted-foreground">
-                        {t("Locked")}
-                      </span>
                     </li>
                   ))}
                 </ul>

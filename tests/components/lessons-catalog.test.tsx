@@ -141,7 +141,7 @@ describe("LessonsHero and LessonCatalog with HSK grouping", () => {
     expect(lockedHsk2.getAttribute("tabindex")).toBe("0");
     expect(within(lockedHsk2).getByText("HSK 2")).toBeTruthy();
     expect(within(lockedHsk2).getByText("Coming later")).toBeTruthy();
-    expect(within(lockedHsk2).getByText("Locked")).toBeTruthy();
+    expect(within(lockedHsk2).queryByText("Locked")).toBeNull();
     expect(lockedHsk2.className).not.toContain("rounded-full");
 
     lockedHsk2.focus();
