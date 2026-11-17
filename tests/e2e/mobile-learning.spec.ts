@@ -72,7 +72,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await mkdir(".impeccable/review", { recursive: true });
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await expectRevealed(page);
   // Two exclusive options are a segmented control, operable by keyboard.
   const size = page.getByRole("group", { name: "Chinese text size" });
@@ -539,7 +539,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     "Added to your vocabulary review.",
   );
   const exported = page.waitForEvent("download");
-  await page.goto("/settings");
+  await page.goto("/settings?section=data");
   await expectRevealed(page);
   await page.getByRole("button", { name: "Export backup" }).click();
   const file = await exported;

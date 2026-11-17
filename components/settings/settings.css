@@ -1,38 +1,66 @@
 /* Styles owned by components/settings. */
 
 .settings-title { margin-bottom: 16px; }
-/* Phones: the section list is a chip row that scrolls to each group. */
+/* Phones: a plain list of section names; one section opens at a time and its
+   name lives in the URL (?section=). From 760px every section shows in order
+   and the list and back control are not rendered. */
 .settings-sections ul {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  gap: 8px;
   margin: 0 0 16px;
-  padding: 0 0 4px;
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .settings-sections a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 14px;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 16px;
   border-radius: var(--radius-control);
-  background: var(--muted);
+  background: var(--surface);
   color: var(--primary);
-  font-size: var(--type-label);
+  font-size: var(--type-body);
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
 }
-.settings-sections a:hover { background: var(--accent); }
+.settings-sections a > span { flex: 1 1 auto; min-width: 0; }
+.settings-sections a > svg:last-child { flex: none; color: var(--muted-foreground); }
+.settings-sections a:focus-visible,
+.settings-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.settings-groups > .settings-back + * { margin-top: 0; }
+@media (max-width: 759px) {
+  .settings-groups > * { margin-top: 0; }
+  .settings-layout[data-section="list"] .settings-groups,
+  .settings-layout:not([data-section="list"]) .settings-sections { display: none; }
+  .settings-layout[data-section="reading"] .settings-groups > :not(.settings-back, #reading),
+  .settings-layout[data-section="study"] .settings-groups > :not(.settings-back, #study),
+  .settings-layout[data-section="sound"] .settings-groups > :not(.settings-back, #sound),
+  .settings-layout[data-section="appearance"] .settings-groups > :not(.settings-back, #appearance),
+  .settings-layout[data-section="tutor"] .settings-groups > :not(.settings-back, #tutor),
+  .settings-layout[data-section="data"] .settings-groups > :not(.settings-back, #data) { display: none; }
+}
+@media (min-width: 760px) {
+  .settings-sections,
+  .settings-back { display: none; }
+}
 .settings-groups > section { scroll-margin-top: 16px; }
 .settings-groups > * + * { margin-top: 16px; }
 
 /* From 1040px the groups sit in two columns (Reading beside Study, so both
-   fit the first screen), with the section list as a chip row above them. */
+   fit the first screen). */
 @media (min-width: 1040px) {
   .settings-title { margin-bottom: 12px; }
-  .settings-sections ul { margin-bottom: 14px; }
   .settings-groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

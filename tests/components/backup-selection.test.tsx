@@ -4,6 +4,10 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { SettingsPage } from "@/components/settings/SettingsPage";
 import { previewBackup } from "@/lib/backup/backup";
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("@/lib/backup/backup", async (original) => ({
   ...(await original<object>()),
   parseBackup: (input: string) => JSON.parse(input),

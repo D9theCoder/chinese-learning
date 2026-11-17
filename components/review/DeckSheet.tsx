@@ -71,7 +71,7 @@ export function DeckSheet({
             <p className="deck-sheet-note">
               <T>Review already fills itself from your study, so adding by hand is optional.</T>{" "}
               <Button asChild variant="link" className="deck-sheet-link">
-                <Link href="/settings#study">
+                <Link href="/settings?section=study">
                   <T>Smart queue setting</T>
                 </Link>
               </Button>
