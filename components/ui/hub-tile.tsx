@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRightIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { useInkCarve, type InkCarveParts } from "@/components/ui/ink-carve";
+import type { CardArea } from "@/components/ui/list-card";
 
 /** Baked outlines of one two-character mark; see hub-glyphs.generated.ts. */
 export type HubGlyph = {
@@ -28,6 +29,8 @@ type HubTileProps = {
   featured?: boolean;
   /** Lights the mark gold when something here is waiting for the learner. */
   attention?: boolean;
+  /** Optional area accent for paper copybook tiles. */
+  area?: CardArea;
   className?: string;
 };
 
@@ -209,6 +212,7 @@ function HubTile({
   glyph,
   featured = false,
   attention = false,
+  area,
   className,
 }: HubTileProps) {
   const { parts, setSurface: setTile, bind } = useInkParts();
@@ -238,6 +242,7 @@ function HubTile({
     ref: setTile,
     className: ["hub-tile", className].filter(Boolean).join(" "),
     "data-attention": attention ? "" : undefined,
+    "data-area": area,
     ...handlers,
   };
   return featured ? (
