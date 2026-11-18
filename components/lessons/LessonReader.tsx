@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
@@ -33,6 +33,7 @@ import {
   findSlideForSection,
   type LessonSlide,
 } from "./lesson-slides";
+import { expressUrl } from "@/lib/express/routes";
 import { useLessonProgress } from "./use-lesson-progress";
 import {
   useResumeProgress,
@@ -49,7 +50,7 @@ const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
 const readerPagerClass =
-  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 rounded-(--radius) bg-card p-4 max-[1099px]:pr-18";
+  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-(--radius) bg-card p-3 md:gap-y-4 md:p-4 max-[1099px]:pr-18 sticky z-10 bottom-[calc(var(--chrome-nav,0px)+8px)] md:bottom-3";
 
 function containsTranslation(
   value: unknown,
@@ -185,6 +186,26 @@ function LessonReaderContent({
   );
   const currentSlide = slides[currentSlideIndex];
   const lastSlide = currentSlideIndex >= slides.length - 1;
+  // B9: the last slide offers the next lesson. The lesson list is server-only, so
+  // read the Express lesson summaries (a missing lesson is not a status code on
+  // the lesson page itself) once the reader is at the end; offline or at the
+  // final lesson the pager keeps "Back to lessons".
+  const nextLessonNumber = Number(lesson.lesson_number) + 1;
+  const [nextLessonKnown, setNextLessonKnown] = useState<{ number: number; exists: boolean } | null>(null);
+  useEffect(() => {
+    if (!lastSlide || layout !== "paged") return;
+    const controller = new AbortController();
+    fetch(expressUrl({ kind: "lessons" }), { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { data?: { lessons?: { lessonNumber: number }[] } } | null) =>
+        setNextLessonKnown({ number: nextLessonNumber, exists: Boolean(body?.data?.lessons?.some((entry) => entry.lessonNumber === nextLessonNumber)) }),
+      )
+      .catch(() => {
+        if (!controller.signal.aborted) setNextLessonKnown({ number: nextLessonNumber, exists: false });
+      });
+    return () => controller.abort();
+  }, [lastSlide, layout, nextLessonNumber]);
+  const hasNextLesson = nextLessonKnown?.number === nextLessonNumber && nextLessonKnown.exists;
 
   async function saveSection(id: string, complete = false) {
     setActiveSectionId(id);
@@ -405,7 +426,7 @@ function LessonReaderContent({
           {layout === "paged" && slides.length > 0 ? (
             <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
               <Progress
-                className="basis-full"
+                className="basis-full max-md:hidden"
                 aria-label={t("Position in this lesson")}
                 value={currentSlideIndex + 1}
                 max={slides.length}
@@ -413,13 +434,14 @@ function LessonReaderContent({
               <Button
                 type="button"
                 variant="secondary"
+                className="max-md:flex-auto"
                 disabled={currentSlideIndex <= 0}
                 onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
               >
                 <Icon name="previous" />
                 <T>Previous</T>
               </Button>
-              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums" aria-live="polite">
+              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-md:order-first max-md:basis-full" aria-live="polite">
                 <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
                   {"Slide {current} of {total}"}
                 </T>
@@ -429,14 +451,21 @@ function LessonReaderContent({
                   <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
                 </span>
               </p>
-              {lastSlide ? (
-                <Button asChild variant="secondary">
+              {lastSlide && hasNextLesson ? (
+                <Button asChild className="max-md:flex-auto">
+                  <Link href={`/lessons/${nextLessonNumber}`}>
+                    <T>Next lesson</T>
+                    <Icon name="next" />
+                  </Link>
+                </Button>
+              ) : lastSlide ? (
+                <Button asChild variant="secondary" className="max-md:flex-auto">
                   <Link href="/lessons">
                     <T>Back to lessons</T>
                   </Link>
                 </Button>
               ) : (
-                <Button type="button" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
+                <Button type="button" className="max-md:flex-auto" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
                   <T>Next</T>
                   <Icon name="next" />
                 </Button>
