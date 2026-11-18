@@ -44,5 +44,11 @@ tilt).
 ## Status
 
 Live: `PlanetView` renders it on the landing and the star chart (the v1 planet
-art was removed). The WebP export (§9 alternative A) waits until the
-owner agrees the fidelity.
+art was removed). The WebP export (§9 alternative A) is in place for all six
+planets: `npm run planets:export` renders each resting picture in headless
+Chromium to `public/planets/hsk-N.webp` (360px, alpha) and records the source
+hash in `public/planets/planets.json`; `--check` (and
+`tests/unit/planet-webp.test.ts`) fail when a drawing changed without a
+re-export. `PlanetView still` shows the WebP; only the focused planet on the
+star chart is the live SVG. Locked planets are dark discs by design (the approved comp),
+so HSK 2 to 6 art shows once a planet opens.
