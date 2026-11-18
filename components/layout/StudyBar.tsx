@@ -169,13 +169,17 @@ export function TodayStrip() {
       ) : null}
       {lesson ? (
         <li>
-          <Link href={lesson.href} className="today-chip" data-icon-host="" title={t("Continue Lesson {number}", { number: lesson.number })}>
+          <Link
+            href={lesson.href}
+            className="today-chip"
+            data-icon-host=""
+            aria-label={lesson.title ? `${t("Continue Lesson {number}", { number: lesson.number })} · ${lesson.title}` : t("Continue Lesson {number}", { number: lesson.number })}
+          >
             <Icon name="book" size={18} />
             <span className="today-label today-continue">
-              <span className="sr-only">{t("Continue Lesson {number}", { number: lesson.number })}</span>
-              <span aria-hidden="true">{`L${lesson.number}`}</span>
+              <span>{`L${lesson.number}`}</span>
               {lesson.title ? (
-                <span className="today-lesson-title" lang="zh-Hans" aria-hidden="true">
+                <span className="today-lesson-title" lang="zh-Hans">
                   {" · "}
                   {lesson.title}
                 </span>

@@ -31,7 +31,7 @@ export function PracticeGoal() {
       <div className="min-w-0 flex-[1_1_220px]">
         <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
           {summary.goalMet ? <CheckIcon aria-hidden="true" className="size-[18px] text-gold" /> : null}
-          {summary.goalMet ? t("Daily goal met") : `${summary.goal - summary.today} more to reach today's goal`}
+          {summary.goalMet ? t("Daily goal met") : t("{count} more to reach today's goal", { count: summary.goal - summary.today })}
         </p>
         <Progress
           cells
