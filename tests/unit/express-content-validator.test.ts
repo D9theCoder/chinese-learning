@@ -135,9 +135,10 @@ describe("Express content validator", () => {
       expect(withStory(() => {}).errors).toEqual([]);
     });
 
-    it("does not require a story until the rule says so, and then does", () => {
+    it("requires a story in every region while the rule is on", () => {
       expect(check(() => {}).errors).toEqual([]);
-      expect(check((inputs) => { inputs.rules = { ...inputs.rules, storyRequired: true }; }).errors.join()).toMatch(/story beats are required/);
+      expect(check((inputs, region) => { delete region.story; inputs.rules = { ...inputs.rules, storyRequired: true }; }).errors.join()).toMatch(/story beats are required/);
+      expect(check((inputs, region) => { delete region.story; inputs.rules = { ...inputs.rules, storyRequired: false }; }).errors).toEqual([]);
     });
 
     it("rejects an incomplete story, a Han boss name and a multi-line taunt", () => {

@@ -1673,5 +1673,13 @@
       ],
       "answer": "比较"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Golden Sheaf",
+      "taunt": "Fifteen lanterns, one gate, and me at the very top. Tell me what you can do, and I will tell you whether you may pass."
+    },
+    "afterWin": "Every lantern on Lantern Haven is lit, from the first gate to the last meadow. You can ask, you can help, and you can find your way. The whole Haven is glowing for you.",
+    "afterLoss": "The last gate is not going anywhere, and neither am I. Even the tallest lantern was lit one small flame at a time. Rest, and come back when you want to try again."
+  }
 }

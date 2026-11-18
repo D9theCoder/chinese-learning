@@ -1721,5 +1721,13 @@
       ],
       "answer": "(mostly used in the negative) need, have to"
     }
-  ]
+  ],
+  "story": {
+    "boss": {
+      "name": "The Lamplight Herald",
+      "taunt": "Every keeper in this quarter tells me their day before lunch. Go on, then. Where do you eat, and what do you like?"
+    },
+    "afterWin": "You said what you 喜欢 and where you eat, and the whole quarter nodded along. Every lamp over a door is burning steady now.",
+    "afterLoss": "Nobody's day is tidy on the first telling. The crier will happily listen again, and the lamps are in no rush. Come back and tell it your way."
+  }
 }
