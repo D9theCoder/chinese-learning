@@ -121,6 +121,7 @@ export function RevealView({
           max={100}
           valueText={`${healthPercent}%`}
           data-health=""
+          className="h-2.5! rounded-(--radius-cell)! border! border-quiz-cinnabar-deep! bg-boss-ground!"
         />
       </div>
 
