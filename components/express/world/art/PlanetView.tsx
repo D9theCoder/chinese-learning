@@ -19,13 +19,20 @@ const PLANET_ART: Record<string, ComponentType<PlanetArtProps>> = {
 };
 
 /**
- * A planet's v2 art by planet id. `still` holds the planet at rest (thumbnails:
- * only the focused planet is live). Returns null for a planet without art, so a
- * caller draws its own stand-in.
+ * A planet's v2 art by planet id. The live SVG (animated) is for the focused
+ * planet; `still` shows its pre-rendered resting WebP instead (the star chart's
+ * other planets and thumbnails; `npm run planets:export`, spec §9 alternative
+ * A). Returns null for a planet without art, so a caller draws its own stand-in.
  */
-export function PlanetView({ planetId, still = false, ...props }: { planetId: string; still?: boolean } & PlanetArtProps) {
+export function PlanetView({ planetId, still = false, className, style }: { planetId: string; still?: boolean } & Pick<PlanetArtProps, "className" | "style">) {
   const Art = PLANET_ART[planetId];
-  return Art ? <Art data-still={still ? "" : undefined} {...props} /> : null;
+  if (!Art) return null;
+  if (still) {
+    // A fixed, pre-sized asset: next/image's optimiser would add nothing.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={`/planets/${planetId}.webp`} alt="" aria-hidden="true" width={360} height={360} decoding="async" draggable={false} className={className} style={style} />;
+  }
+  return <Art className={className} style={style} />;
 }
 
 export const hasPlanetArt = (planetId: string) => planetId in PLANET_ART;

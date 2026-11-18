@@ -158,7 +158,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     style={{ ...place, width: pct(layout.frame, layout.width), aspectRatio: "1" }}
                   >
                     <ArmillaryFrame className="absolute inset-0 size-full overflow-visible" />
-                    <PlanetView planetId={planet.id} className="absolute top-1/2 left-1/2 w-[64%] -translate-1/2" />
+                    <PlanetView planetId={planet.id} still={!isCurrent} className="absolute top-1/2 left-1/2 w-[64%] -translate-1/2" />
                   </Link>
                 ) : (
                   <Button

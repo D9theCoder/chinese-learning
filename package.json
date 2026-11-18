@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "corpus:check": "node scripts/check-corpus.mjs && node scripts/validate-express-content.mjs",
     "sprites:export": "node scripts/export-sprites.mjs",
+    "planets:export": "node scripts/export-planets.mjs",
     "config:check": "node scripts/check-app-config.mjs",
     "express:content": "node scripts/validate-express-content.mjs",
     "quiz:check": "node scripts/check-quiz-bank.mjs",
