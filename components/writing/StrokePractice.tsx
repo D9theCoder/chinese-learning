@@ -418,11 +418,11 @@ export default function StrokePractice({
         {allowEnrollment && sourceItemId && revision ? (
           <Button
             variant="secondary"
-            aria-label={t("Add to writing review")}
-            title={t("Add to writing review")}
+            aria-label={t("Add to review for this character")}
+            title={t("Add to review for this character")}
             onClick={() => void enroll()}
           >
-            <T>Review</T>
+            <T>Add to review</T>
           </Button>
         ) : null}
       </div>
