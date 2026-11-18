@@ -61,6 +61,8 @@ describe("settings sections", () => {
       const label = document.querySelector<HTMLLabelElement>(`label[for="${id}"]`);
       expect(label).toBeTruthy();
       expect(control.className).toContain("after:-inset-y-[10px]");
+      expect(control.className).toContain("focus-visible:[outline:3px_solid_var(--focus)]!");
+      expect(control.className).toContain("focus-visible:outline-offset-4!");
     }
     const first = switches[0]!;
     const initial = first.getAttribute("aria-checked");
