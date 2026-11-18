@@ -107,7 +107,7 @@ export function SectionVoiceButton({ section, sectionAudio }: { section: Section
   if (!combinedHanzi) return null;
   const listenId = `listening:${section.id}:${controlId}`;
   const active = speech.state.active === listenId;
-  const label = active ? t("Stop device voice") : t("Play this section (device voice)");
+  const label = t("Play this section (device voice)");
   return (
     <Button
       type="button"
