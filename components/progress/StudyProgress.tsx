@@ -93,7 +93,7 @@ export function StudyActions({
           onClick={() => void toggle("studied")}
         >
           <CheckIcon size={16} aria-hidden="true" />
-          {mark?.studied ? t("Studied · undo") : t("Mark studied")}
+          {t("Mark studied")}
         </Button>
       )}
       <Button

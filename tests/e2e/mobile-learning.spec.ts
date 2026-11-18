@@ -573,7 +573,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
   await expect(
     page
       .locator("#dc2-ec1-l04-s03")
-      .getByRole("button", { name: "Studied · undo", exact: true }),
+      .getByRole("button", { name: "Mark studied", exact: true, pressed: true }),
   ).toBeVisible();
 });
 
@@ -777,7 +777,7 @@ test("resume reveals saved reference and optional positions without losing core 
   await closeReaderView(page);
   const studied = page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Mark studied", exact: true });
   await studied.click();
-  await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l15-s01").getByRole("button", { name: "Mark studied", exact: true, pressed: true })).toBeVisible();
   await setReaderLayout(page, "Full page");
   const mapTrigger = page.getByRole("button", { name: "Open section map" });
   const map = page.getByRole("dialog", { name: "Lesson sections" });

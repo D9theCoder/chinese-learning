@@ -109,7 +109,7 @@ test("Review smart queue auto-adds cards with reasons and supports undo and disa
   await page.goto("/lessons/1");
   await expectRevealed(page);
   await page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Mark studied", exact: true }).click();
-  await expect(page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Mark studied", exact: true, pressed: true })).toBeVisible();
 
   await page.goto("/review");
   await expectRevealed(page);

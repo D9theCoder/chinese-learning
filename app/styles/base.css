@@ -1142,7 +1142,7 @@ p {
 }
 [data-slot="input-group"] input[data-slot="input-group-control"] {
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   padding: 10px 12px;
   border: 0;
   border-radius: 0;
@@ -1229,7 +1229,7 @@ p {
 .pronunciation-columns .writing-cue { white-space: normal; }
 .sentence-writing > summary { min-height: 44px; cursor: pointer; padding: 10px 0; }
 .character-picker-grid .character-picker-option.study-state { background: var(--state-background); color: var(--state-foreground); }
-.character-picker-grid .character-picker-option[aria-selected="true"] { outline: 2px solid var(--selected-border); outline-offset: -2px; }
+.character-picker-grid .character-picker-option[aria-selected="true"]:not(:focus-visible) { outline: 2px solid var(--selected-border); outline-offset: -2px; }
 .character-picker-grid .character-picker-option.study-flagged { border-color: var(--destructive); }
 .reader-section-title h2 { flex: 1 1 200px; }
 .reader-layout > .reader { min-width: 0; }

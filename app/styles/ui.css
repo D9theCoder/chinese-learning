@@ -250,8 +250,8 @@
   border-bottom-color: var(--primary-edge);
 }
 [data-slot="switch"]:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 [data-slot="switch"]:disabled {
   cursor: default;
@@ -455,7 +455,7 @@
   }
 }
 .hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
-.hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.hub-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .hub-tile[data-featured]:focus-visible { outline-color: var(--glow); outline-offset: -6px; }
 .hub-tile[data-featured][data-ink]:focus-visible { outline-color: var(--primary); }
 .hub-tile > :is(.hub-title, .hub-description, .hub-detail) { position: relative; z-index: 2; }
