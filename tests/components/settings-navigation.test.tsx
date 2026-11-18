@@ -60,7 +60,8 @@ describe("settings sections", () => {
       expect(id).toBeTruthy();
       const label = document.querySelector<HTMLLabelElement>(`label[for="${id}"]`);
       expect(label).toBeTruthy();
-      expect(control.className).toContain("after:-inset-y-[10px]");
+      expect(control.className).toContain("after:-inset-x-[2px]");
+      expect(control.className).toContain("after:-inset-y-[12px]");
       expect(control.className).toContain("focus-visible:[outline:3px_solid_var(--focus)]!");
       expect(control.className).toContain("focus-visible:outline-offset-4!");
     }

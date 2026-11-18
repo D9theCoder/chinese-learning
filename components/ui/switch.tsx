@@ -13,7 +13,7 @@ function Switch({
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        "relative after:content-[''] after:absolute after:-inset-x-[1px] after:-inset-y-[10px] focus-visible:[outline:3px_solid_var(--focus)]! focus-visible:outline-offset-4!",
+        "relative after:content-[''] after:absolute after:-inset-x-[2px] after:-inset-y-[12px] focus-visible:[outline:3px_solid_var(--focus)]! focus-visible:outline-offset-4!",
         className,
       )}
       {...props}
