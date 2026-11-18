@@ -261,7 +261,7 @@ function ListenPrompt({
           <T>Checking device pronunciation…</T>
         </p>
       ) : (
-        <PronunciationNotice />
+        <PronunciationNotice required />
       )}
     </div>
   );
