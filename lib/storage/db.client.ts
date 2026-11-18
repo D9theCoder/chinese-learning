@@ -118,6 +118,7 @@ export type QuizSession = {
   id: "current";
   state: QuizGameState;
   updatedAt: string;
+  ownerId?: string;
 };
 /** Progress on one stop of an Express region (a level, an assessment or the boss). */
 export type WorldNodeRecord = {
