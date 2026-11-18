@@ -103,7 +103,7 @@ export const quizStageFinishClass = cn(quizStageClass, "items-stretch text-cente
 export const quizTileColumnClass = "grid content-start gap-2.5";
 
 export const quizTileClass =
-  "min-h-14 justify-start gap-2 py-2 px-3 text-left whitespace-normal data-[picked=true]:border-(color:--quiz-gold) data-[picked=true]:bg-(color:--quiz-paper-hover) data-[picked=true]:[box-shadow:0_0_0_2px_var(--quiz-gold)]";
+  "min-h-14 justify-start gap-2 py-2 px-3 text-left whitespace-normal data-[picked=true]:border-(color:--quiz-gold) data-[picked=true]:bg-(color:--quiz-paper-hover) data-[picked=true]:outline-2 data-[picked=true]:outline-(color:--quiz-gold) data-[picked=true]:-outline-offset-2";
 
 export const quizScrambleRowClass =
   "flex flex-wrap items-center justify-center gap-2 min-h-17 py-2.5 px-3 rounded-(--radius) border-2 border-dashed border-(color:--quiz-on-night-muted)";

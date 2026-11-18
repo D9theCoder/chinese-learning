@@ -181,7 +181,7 @@ export function PaperPlayer({
         <section className="world-player-stage justify-items-center text-center">
           <div className="relative grid justify-items-center">
             <BossStage shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
-            <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60 shadow-[0_0_0_1px_var(--night)]" />
+            <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60" />
           </div>
           <div className="grid gap-1">
             <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
