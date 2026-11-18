@@ -104,11 +104,11 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
 });
 
 async function drawing(page: Page, context: BrowserContext) {
-  // Wait for voice discovery before capturing fixed touch coordinates.
+  // The speaker control renders with the surface; capture touch coordinates after it.
   await expect.poll(async () =>
     await page.getByRole("button", {
       name: "Device pronunciation: 习", exact: true,
-    }).isEnabled() || await page.locator(".express-audio-note").isVisible(),
+    }).isVisible(),
   ).toBe(true);
   const geometry = await (await page.request.get("/hanzi-data/习.json")).json();
   const surface = page.locator(".writer-target svg");

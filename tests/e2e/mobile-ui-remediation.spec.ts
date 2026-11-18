@@ -85,8 +85,8 @@ test("whole first material fits above navigation with either speech fixture", as
         await page.goto(path);
         await expect(page.locator(selector).first()).toBeVisible();
         const audioNote = page.locator(".express-audio-note");
-        if (available) await expect(audioNote).toHaveCount(0);
-        else await expect(audioNote).toContainText("Unavailable");
+        // Browsing material shows no passive voice notice; only listening practice does.
+        await expect(audioNote).toHaveCount(0);
         const item = await page.locator(selector).first().boundingBox();
         const nav = await page.locator(".bottom-nav").boundingBox();
         measurements.push({ name, path, width, height: 844, font: "regular", speech: available ? "available fixture" : "unavailable fixture", scroll: await page.evaluate(() => scrollY), item, nav });

@@ -26,11 +26,11 @@ async function drawCharacter(
   context: BrowserContext,
   character: string,
 ) {
-  // Voice discovery can insert a notice above the canvas after 1.2 seconds.
+  // The speaker control renders with the surface; capture touch coordinates after it.
   await expect.poll(async () =>
     await page.getByRole("button", {
       name: `Device pronunciation: ${character}`, exact: true,
-    }).isEnabled() || await page.locator(".express-audio-note").isVisible(),
+    }).isVisible(),
   ).toBe(true);
   const data = await (
     await page.request.get(`/hanzi-data/${encodeURIComponent(character)}.json`)
