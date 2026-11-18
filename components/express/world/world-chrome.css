@@ -50,6 +50,8 @@
 
 /* Desktop: the 205px left rail, full height with its hairline. */
 @media (min-width: 760px) {
+  /* The world frame is full-bleed, so the rail always starts at x=0 (layout.css centres it on wide screens). */
+  :root:has([data-world-screen]) { --rail-width: 205px; }
   :root:has([data-world-screen]) .main-content {
     padding: 0;
   }

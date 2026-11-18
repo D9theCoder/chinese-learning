@@ -485,7 +485,7 @@ test("touch quiz, separate writing review, rapid switching, and unsupported geom
         attempt.totalStrokes === 3,
     ),
   ).toBe(true);
-  await page.getByRole("button", { name: "Add to writing review" }).click();
+  await page.getByRole("button", { name: "Add to review for this character" }).click();
   await expect(page.locator(".practice-feedback")).toContainText(
     "separate writing review",
   );

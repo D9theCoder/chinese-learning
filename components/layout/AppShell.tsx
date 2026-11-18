@@ -29,7 +29,7 @@ function HeaderSettingsLink({ className, ...props }: ComponentProps<typeof Link>
 }
 
 const headerBarClass =
-  "brand flex min-h-11 min-w-0 items-center gap-3 font-[650] text-(length:--type-brand) no-underline";
+  "brand flex min-h-[44px] min-w-0 items-center gap-[12px] font-[650] text-(length:--type-brand) no-underline";
 /** Publishes the header and bottom-nav heights as --chrome-top and --chrome-nav,
  * so full-height views (the quiz stage, the docked tutor) line up with them at any text size. */
 function useChromeSize(header: RefObject<HTMLElement | null>, nav: RefObject<HTMLElement | null>) {
@@ -64,7 +64,7 @@ export function AppShell({ children, expressVersion }: { children: ReactNode; ex
       >
         {t("Skip to content")}
       </a>
-      {worldScreen ? null : <header ref={header} className="flex min-h-[76px] items-center justify-between gap-3 bg-night px-6 py-4 text-on-night md:min-h-[64px] md:gap-5 md:py-3 md:px-[max(28px,calc((100vw_-_1280px)/2))]">
+      {worldScreen ? null : <header ref={header} className="flex min-h-[76px] items-center justify-between gap-[12px] bg-night px-[24px] py-[16px] text-on-night md:min-h-[64px] md:gap-[20px] md:py-[12px] md:px-[max(28px,calc((100vw_-_1280px)/2))]">
         <Link href="/" className={headerBarClass} aria-label={t("{name}, home", { name: brandName })}>
           <BrandMark size={36} ground="night" />
           <BrandWordmark ground="night" />

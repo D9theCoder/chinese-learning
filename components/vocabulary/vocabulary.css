@@ -25,6 +25,10 @@
 }
 .search-toolbar > [data-slot="tabs"] { flex: 1 1 auto; }
 .search-result-tabs { justify-content: flex-start; }
+/* C1: each result tab is a real 44px target (the shared segmented option is 40px). */
+/* `!important` because the shared segmented rule in ui.css (S1's) outranks any selector this
+   file may write without restating `[data-segmented]`, which the ownership check forbids. */
+.search-result-tabs [role="tab"] { min-height: 44px !important; }
 .search-tab-count {
   margin-left: 6px;
   font-variant-numeric: tabular-nums;

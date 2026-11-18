@@ -30,8 +30,8 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
     if (!point) return;
     // Centre the star in the space between the corner controls and Ge-chan's group.
     const bottom = box.parentElement?.querySelector<HTMLElement>("[data-landing-bottom]")?.offsetHeight ?? 260;
-    const top = 96;
-    box.scrollTop = Math.max(0, point.y - (top + (box.clientHeight - bottom - top) * 0.45));
+    // The scroller starts below the corner chip, so the star centres in what is left.
+    box.scrollTop = Math.max(0, point.y - (box.clientHeight - bottom) * 0.45);
   }, [phone.points, currentIndex, regions.length]);
 
   // Only the region to continue and the lantern lit last carry a visible name; the rest show theirs on hover or focus.
@@ -50,7 +50,7 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
         : t("{title}, not started", { title: region.title });
 
   return (
-    <div ref={scroller} className="absolute inset-0 scroll-pt-24 scroll-pb-80 overflow-y-auto overscroll-contain [scrollbar-width:none] lg:overflow-hidden">
+    <div ref={scroller} className="absolute inset-x-0 top-24 bottom-0 scroll-pb-80 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_28px)] lg:inset-0 lg:overflow-hidden lg:[mask-image:none]">
       <div className="relative h-(--ph) w-full lg:h-full" style={{ "--ph": `${phone.height}px` } as CSSProperties}>
         <svg aria-hidden="true" focusable="false" viewBox={`0 0 100 ${phone.height}`} preserveAspectRatio="none" className="absolute inset-0 size-full lg:hidden">
           <Route points={phone.points} litSegments={litSegments} />

@@ -303,7 +303,10 @@ export default function StrokePractice({
     resumeQuiz.current = () => {
       startQuiz();
       setFeedback(
-        `Stroke interrupted. Continue with stroke ${attempt.completedStrokes + 1} of ${data.total}; no mistake added.`,
+        t("Stroke interrupted. Continue with stroke {next} of {total}; no mistake added.", {
+          next: attempt.completedStrokes + 1,
+          total: data.total,
+        }),
       );
     };
     startQuiz();
@@ -320,7 +323,7 @@ export default function StrokePractice({
         className={cn(writingCanvasClass, "writing-canvas")}
         role="group"
         aria-label={
-          blind && !answerVisible ? t("Writing surface for recall") : `Writing surface for ${character}`
+          blind && !answerVisible ? t("Writing surface for recall") : t("Writing surface for {character}", { character })
         }
         aria-describedby="writing-feedback"
       >
@@ -390,7 +393,7 @@ export default function StrokePractice({
           variant="secondary"
           disabled={!ready || (blind && !answerVisible)}
           aria-pressed={outline}
-          aria-label={`Outline: ${outline ? "shown" : "hidden"}`}
+          aria-label={outline ? t("Outline: shown") : t("Outline: hidden")}
           onClick={() => {
             if (!outline) session.current?.hint();
             if (outline) void writer.current?.hideOutline();
@@ -415,11 +418,11 @@ export default function StrokePractice({
         {allowEnrollment && sourceItemId && revision ? (
           <Button
             variant="secondary"
-            aria-label={t("Add to writing review")}
-            title={t("Add to writing review")}
+            aria-label={t("Add to review for this character")}
+            title={t("Add to review for this character")}
             onClick={() => void enroll()}
           >
-            <T>Review</T>
+            <T>Add to review</T>
           </Button>
         ) : null}
       </div>

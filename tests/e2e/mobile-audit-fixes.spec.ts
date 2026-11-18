@@ -90,7 +90,8 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
             expect(link.textRight).toBeLessThanOrEqual(link.right + 0.5);
             expect(link.right).toBeLessThanOrEqual(width + 0.5);
           }
-          expect(new Set(result.navigation.map((link) => link.top)).size).toBe(scale === 1 ? 1 : 2);
+          // B4: the five tabs stay on one row at any text size (DESIGN.md formerly let them wrap).
+          expect(new Set(result.navigation.map((link) => link.top)).size).toBe(1);
           if (route === "/lessons/15") {
             const toggle = await page.getByRole("button", { name: "Open section map" }).boundingBox();
             const bounds = await nav.boundingBox();

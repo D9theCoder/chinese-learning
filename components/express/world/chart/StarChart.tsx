@@ -179,9 +179,10 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     traveling && "opacity-0",
                   )}
                   style={{
-                    left: place.left,
+                    // A label stays 12 units inside the screen edge (Moon Archive sat flush at x=0).
+                    left: isCurrent ? place.left : pct(Math.min(Math.max(spot.x, Math.min(128, layout.width - 24) / 2 + 12), layout.width - Math.min(128, layout.width - 24) / 2 - 12), layout.width),
                     top: pct(spot.y + labelOffset, layout.height),
-                    ...(isCurrent ? {} : { width: pct(Math.min(128, spot.x * 2, (layout.width - spot.x) * 2), layout.width) }),
+                    ...(isCurrent ? {} : { width: pct(Math.min(128, layout.width - 24), layout.width) }),
                   }}
                   aria-hidden="true"
                 >
