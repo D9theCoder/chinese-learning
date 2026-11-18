@@ -173,7 +173,9 @@
   background: rgb(255 255 255 / 0.08);
   color: var(--on-night);
 }
-.study-bar-search [data-slot="input-group"] input { text-overflow: ellipsis; }
+/* 44px touch target (DESIGN.md): the group and its field share one height. */
+.study-bar-search [data-slot="input-group"] { height: 44px; }
+.study-bar-search [data-slot="input-group"] input { height: 100%; text-overflow: ellipsis; }
 .study-bar-search [data-slot="input-group"] input::placeholder { color: var(--on-night-muted); }
 .study-bar-search [data-slot="input-group"] [data-slot="input-group-addon"] { color: var(--on-night-muted); }
 .study-bar-search [data-slot="input-group"] .key-hint { border-color: rgb(255 255 255 / 0.28); color: var(--on-night-muted); }
