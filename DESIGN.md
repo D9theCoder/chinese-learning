@@ -326,9 +326,9 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 
 **Printed rules and corner grids.** `rule` (`#8fc0a6`, dark `#2f5a47`) outlines copybook practice cells; `rule-guide` (`#c4dfd0`, dark `#234536`) draws the dashed centre guides inside a cell. Clickable cards use `card-paper-rule` to paint a faint 20px copybook grid faded out across the lower-right corner (`radial-gradient` to the card background) so text contrast stays unchanged in both themes. Both are decorative copybook print: anything that must meet 3:1 still uses `control-border`.
 
-**Cinnabar and area accents.** `cinnabar` (`#c8423b`, dark `#e2665e`) stamps finished work via `Seal` and accents the Review area (`area-review`), never errors. Gold (`gold`, `gold-deep`, `glow`) scores the quiz, rewards, saved hub attention, and brush marks; in the Express world it is also the linework (orbits, the route, lit lanterns, level stars, the boss shield). Stage A10 adds subtle area-accent tokens (`area-lessons` grid-green, `area-review` cinnabar, `area-quiz` night ink / paper-warm `#e8e5df` dark, `area-writing` ink, `area-saved` warm gold) used only as an icon cell or faded corner wash — never a top accent rule or a full saturated card fill.
+**Cinnabar and area accents.** `cinnabar` (`#c8423b`, dark `#e2665e`) stamps finished work via `Seal`, accents the Review area (`area-review`), and colours streak flames (the writing day streak), never errors. Gold (`gold`, `gold-deep`, `glow`) scores the quiz, rewards, saved hub attention, and brush marks; in the Express world it is also the linework (orbits, the route, lit lanterns, level stars, the boss shield). Stage A10 adds subtle area-accent tokens (`area-lessons` grid-green, `area-review` cinnabar, `area-quiz` night ink / paper-warm `#e8e5df` dark, `area-writing` ink, `area-saved` warm gold) used only as an icon cell or faded corner wash — never a top accent rule or a full saturated card fill.
 
-**The Selection Rule.** Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability.
+**The Selection Rule.** Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability. Navigation and quiz modes and chapters are the one sanctioned exception: they use a filled `primary` indicator (see Selection under Quiz), and segmented controls use a raised thumb with a `primary` label. In every theme the selected option is the highest-emphasis state in its group: its face is at least 1.5:1 against the idle face or track, and in the dark theme it is never darker than the idle option (a `surface`-coloured thumb or chip on a darker or equal track fails this).
 
 ## Typography
 
@@ -415,8 +415,8 @@ CI with no design check. The owner's review found:
 - Tag soup (`HSK 1`, `Open`, `Locked`, `0 of 15 cleared`, `Region 1 · L1`,
   `8 steps · 4 min`) and jargon ("Route nodes", "Star chart · Planets",
   "Command Deck"); uppercase eyebrows ("NEW WORD", "THE HELLO GATE").
-- Gradient background washes, a blue and purple palette, too many card
-  borders, and planets too minimal.
+- Gradient background washes, a blue-to-purple gradient palette on backgrounds
+  or buttons, too many card borders, and planets too minimal.
 - Word list and Grammar opened with two back buttons, a description, a notice
   and a filter card before any content.
 
@@ -444,8 +444,10 @@ CI with no design check. The owner's review found:
   seals; grid green (`accent` `#cfe9da`, `leaf` `#3f8f6b`) for selection and
   Ge-chan's name; unvisited stars `star-dim` (`#4a5470`); the dark navigation's
   divider `night-hairline` (`#26304a`); the boss tile and health track
-  `boss-ground` (`#2a1416`). **No blue or purple on any UI surface, no new
-  colour tokens beyond these, no gradient washes.** Gradients and hues are
+  `boss-ground` (`#2a1416`). **No blue or purple backgrounds or button fills (the
+  saturated blue-to-purple look of generic AI gradients), no new colour tokens
+  beyond these, no gradient washes.** Blue and purple text, such as pinyin and
+  tone colours, is allowed. Gradients and hues are
   allowed inside illustrations only (planets, Ge-chan, bosses), for light and
   shade: the planets are drawn in their own hues (see Art and motion).
 - **No tags, no eyebrows, no jargon.** Status is an object's shape or light
@@ -1109,7 +1111,7 @@ Requested by the owner.
 - **Dark theme.** `lib/ui/theme.ts` resolves Light, Dark or Match device; an inline
   pre-paint script sets `<html data-theme>` so nothing flashes. The choice is a
   per-device convenience in `localStorage`, not a learner record. Dark tokens (retinted on 2026-11-15 for night study) keep the ink, paper, and grid identity: background `#141311`, surface `#1d1c19`, primary `#e8e5df` with `#141311` primary-foreground, night `#1e2538` with a faint edge (`night-deep` `#101521`), rule `#2f5a47`, accent `#1a3d2c`, cinnabar `#e2665e`; the quiz overrides its paper and
-  answer tokens. Night panels and the header use `night` in both
+  answer tokens. **Dark pressable edges.** A darker bottom edge cannot show on near-black faces (`#1d1c19` with a `#0a0908` edge measures 1.17:1), so in the dark theme each `--*-edge` token is a lighter tone of its control's own colour, at least 1.5:1 against the face it sits under; secondary buttons use `control-edge`, never the faint `border`. The light theme keeps the darker edge. **Dark quiz paper.** The quiz paper keeps its teal hue but is lifted in lightness so it stands off the night stage by at least 1.5:1; it is a static panel, so it takes no border and no 3px edge. Text on it stays at 4.5:1. Night panels and the header use `night` in both
   themes so their light text stays readable.
 - **Theme switch.** The header carries a 58×33 sky window (an illustration, not an
   icon): to dark, the sun sinks behind the front cloud bank, the sky deepens, the
@@ -1240,7 +1242,7 @@ the previous build.
 
 ### Don't:
 
-- **Don't** build an Express world screen from memory of the removed v1: build it from the approved comp and the "Express world v2" section. No blue or purple on UI surfaces (the planet illustrations are the exception), gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon ("Command Deck", "Route nodes", "Region 1", "L1"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.
+- **Don't** build an Express world screen from memory of the removed v1: build it from the approved comp and the "Express world v2" section. No blue or purple backgrounds or button fills, meaning the saturated blue-to-purple AI-gradient look (the planet illustrations are the exception; blue and purple text such as pinyin and tone colours is allowed), gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon ("Command Deck", "Route nodes", "Region 1", "L1"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.
 - **Don't** merge a world screen on green CI alone; compare its 390px and 1280px renders with the comp first.
 
 - **Don't** make a modal, sheet or dialog scroll. Its content must fit the viewport in every state: compact the layout, size media to the height left over (for example `max-width: calc(85dvh - …)`), and hide secondary content while a task is in progress. Scrolling inside a dialog is a layout defect, not a fallback.

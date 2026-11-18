@@ -1,0 +1,712 @@
+{
+  "expressWorldDom": [
+    {
+      "theme": "light",
+      "vp": "d",
+      "route": "/express/hsk-1/r01",
+      "shot": "d-light-express_hsk_1_r01.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Hello Gate",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/l1",
+      "shot": "d-light-express_hsk_1_r01_l1.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 0,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/a1",
+      "shot": "d-light-express_hsk_1_r01_a1.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Shadow duel 1",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/boss",
+      "shot": "d-light-express_hsk_1_r01_boss.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Gate Lantern",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "d",
+      "route": "/express/chart",
+      "shot": "d-light-express_chart.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Star chart",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "m",
+      "route": "/express/hsk-1/r01",
+      "shot": "m-light-express_hsk_1_r01.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Hello Gate",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/l1",
+      "shot": "m-light-express_hsk_1_r01_l1.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 0,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/a1",
+      "shot": "m-light-express_hsk_1_r01_a1.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Shadow duel 1",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/boss",
+      "shot": "m-light-express_hsk_1_r01_boss.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Gate Lantern",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "light",
+      "vp": "m",
+      "route": "/express/chart",
+      "shot": "m-light-express_chart.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Star chart",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "d",
+      "route": "/express/hsk-1/r01",
+      "shot": "d-dark-express_hsk_1_r01.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Hello Gate",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/l1",
+      "shot": "d-dark-express_hsk_1_r01_l1.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 0,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/a1",
+      "shot": "d-dark-express_hsk_1_r01_a1.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Shadow duel 1",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "d",
+      "route": "/express/hsk-1/r01/boss",
+      "shot": "d-dark-express_hsk_1_r01_boss.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Gate Lantern",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "d",
+      "route": "/express/chart",
+      "shot": "d-dark-express_chart.png",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Star chart",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "m",
+      "route": "/express/hsk-1/r01",
+      "shot": "m-dark-express_hsk_1_r01.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Hello Gate",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/l1",
+      "shot": "m-dark-express_hsk_1_r01_l1.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 0,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/a1",
+      "shot": "m-dark-express_hsk_1_r01_a1.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Shadow duel 1",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "m",
+      "route": "/express/hsk-1/r01/boss",
+      "shot": "m-dark-express_hsk_1_r01_boss.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "The Gate Lantern",
+          "fs": "30px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    },
+    {
+      "theme": "dark",
+      "vp": "m",
+      "route": "/express/chart",
+      "shot": "m-dark-express_chart.png",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": -10,
+      "scrollHeight": 844,
+      "h1Count": 1,
+      "mains": 1,
+      "bodyFs": "16px",
+      "headings": [
+        {
+          "lvl": 1,
+          "txt": "Star chart",
+          "fs": "22px"
+        }
+      ],
+      "small44": [],
+      "missingNames": [],
+      "focusableNonControls": []
+    }
+  ],
+  "expressWorldDetect": [
+    {
+      "theme": "light",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1313,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "route": "/express/hsk-1/r01",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1313,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/l1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 3,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "route": "/express/hsk-1/r01/l1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 3,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/a1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 661,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "route": "/express/hsk-1/r01/a1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 661,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/boss",
+      "exitCode": 2,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1815,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "route": "/express/hsk-1/r01/boss",
+      "exitCode": 2,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1816,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "1280x800",
+      "route": "/express/chart",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1307,
+      "err": ""
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "route": "/express/chart",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1307,
+      "err": ""
+    },
+    {
+      "theme": "dark",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1313,
+      "err": ""
+    },
+    {
+      "theme": "dark",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/l1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 3,
+      "err": ""
+    },
+    {
+      "theme": "dark",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/a1",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 661,
+      "err": ""
+    },
+    {
+      "theme": "dark",
+      "vp": "1280x800",
+      "route": "/express/hsk-1/r01/boss",
+      "exitCode": 2,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1815,
+      "err": ""
+    },
+    {
+      "theme": "dark",
+      "vp": "1280x800",
+      "route": "/express/chart",
+      "exitCode": 0,
+      "count": 0,
+      "findings": [],
+      "rawLen": 1307,
+      "err": ""
+    }
+  ],
+  "extraChecks": {
+    "appShellChromeTop": {
+      "chromeTopOnExpress": "0px",
+      "chromeTopAfterNav": "0px",
+      "headerRect": {
+        "top": 0,
+        "bottom": 68,
+        "h": 68
+      },
+      "mainTop": 68
+    },
+    "quizResult_light": {
+      "scrollH": 844,
+      "innerH": 844,
+      "bandRect": {
+        "top": 230,
+        "bottom": 383,
+        "h": 153
+      }
+    },
+    "quizResult_dark": {
+      "scrollH": 844,
+      "innerH": 844,
+      "bandRect": {
+        "top": 230,
+        "bottom": 383,
+        "h": 153
+      }
+    },
+    "writingTouchAction": [
+      {
+        "w": 208,
+        "h": 208,
+        "touchAction": "auto",
+        "parentTouchAction": "auto"
+      }
+    ],
+    "settingsMobileSwitches": [
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      },
+      {
+        "name": "",
+        "w": 0,
+        "h": 0,
+        "beforeW": "auto",
+        "beforeH": "auto",
+        "parentTag": "DIV"
+      }
+    ],
+    "bossInteractive": {
+      "buttons": [
+        "Skip to content",
+        "Home",
+        "Lessons",
+        "Express Learn",
+        "Writing",
+        "Review",
+        "Vocabulary",
+        "Quiz",
+        "Settings",
+        "",
+        "",
+        "Next"
+      ]
+    }
+  }
+}

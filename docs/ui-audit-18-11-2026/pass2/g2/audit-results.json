@@ -1,0 +1,7469 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 2279,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 4518,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 2: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 3: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 4: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 5: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 6: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        }
+      ],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 3381,
+      "landmarks": {
+        "mains": 1,
+        "headers": 2,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Slide navigation",
+            "visible": true
+          },
+          {
+            "label": "Section quick navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Skip to content",
+          "tag": "A",
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(244, 244, 240)",
+          "bg": "rgb(255,255,255)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 12013,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "All 50",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 83,
+          "h": 40,
+          "hitW": 83,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Vocabulary 2",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 143,
+          "h": 40,
+          "hitW": 143,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Grammar 10",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 138,
+          "h": 40,
+          "hitW": 138,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Sentences 38",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 146,
+          "h": 40,
+          "hitW": 146,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [
+        {
+          "role": "tablist",
+          "cls": "group/tabs-list inline-flex w-fit items-cente",
+          "scrollW": 525,
+          "clientW": 302
+        }
+      ],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/writing",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/review",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 1047,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/quiz",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 1077,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "All",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 1: Hello",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 2: Which Country Are You fr",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 3: What's Your Name",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 4: Do You Study French",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 5: How Many People Are Ther",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 6: How Much Is Half a Kilog",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 7: Where Is the Bank of Chi",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 8: What's the Date Today",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 9: What's Your Plan for Tod",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 10: Are You Busy This Sunda",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 11: I Eat at the School Can",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 12: What Would You Like, Te",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 13: I Have Moved to a New P",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 14: I Bought a Sweater",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 15: Can College Students Ha",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [
+        {
+          "role": "group",
+          "cls": "quiz-modes",
+          "scrollW": 1051,
+          "clientW": 354
+        }
+      ],
+      "contrastFailures": [
+        {
+          "text": "你",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 3,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 26,
+          "fontWeight": 450
+        },
+        {
+          "text": "好",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 17,
+          "fontWeight": 450
+        },
+        {
+          "text": "呢",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "很",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "吗",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "说",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "听",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "读",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "人",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "水",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "火",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "fire",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "man",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "water",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "们",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 17,
+          "fontWeight": 450
+        },
+        {
+          "text": "Medium",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        },
+        {
+          "text": "5, relaxed",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/settings",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Settings sections",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/practice",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Practice activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/words",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 48599,
+      "landmarks": {
+        "mains": 1,
+        "headers": 16,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 29284,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/1",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/boss",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/offline",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/nope-404",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/learn",
+      "vp": "m",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 900,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Learn activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 1306,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Home",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 3630,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 2: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 3: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 4: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 5: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 6: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        }
+      ],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Lessons",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 2110,
+      "landmarks": {
+        "mains": 1,
+        "headers": 2,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Slide navigation",
+            "visible": true
+          },
+          {
+            "label": "Section quick navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Lessons",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Skip to content",
+          "tag": "A",
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(244, 244, 240)",
+          "bg": "rgb(255,255,255)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 9324,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "All 50",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 83,
+          "h": 40,
+          "hitW": 83,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Vocabulary 2",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 143,
+          "h": 40,
+          "hitW": 143,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Grammar 10",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 138,
+          "h": 40,
+          "hitW": 138,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Sentences 38",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 146,
+          "h": 40,
+          "hitW": 146,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Vocabulary",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/writing",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Writing",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/review",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 841,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Review",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/quiz",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "All",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 1: Hello",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 2: Which Country Are You fr",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 3: What's Your Name",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 4: Do You Study French",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 5: How Many People Are Ther",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 6: How Much Is Half a Kilog",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 7: Where Is the Bank of Chi",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 8: What's the Date Today",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 9: What's Your Plan for Tod",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 10: Are You Busy This Sunda",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 11: I Eat at the School Can",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 12: What Would You Like, Te",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 13: I Have Moved to a New P",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 14: I Bought a Sweater",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 15: Can College Students Ha",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Quiz",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "text": "你",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 3,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 26,
+          "fontWeight": 450
+        },
+        {
+          "text": "好",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 17,
+          "fontWeight": 450
+        },
+        {
+          "text": "呢",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "很",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "吗",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "说",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "听",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "读",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 14,
+          "fontWeight": 450
+        },
+        {
+          "text": "人",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "水",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "火",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 12,
+          "fontWeight": 450
+        },
+        {
+          "text": "fire",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "man",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "water",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 9,
+          "fontWeight": 600
+        },
+        {
+          "text": "们",
+          "tag": "text",
+          "cls": "[object SVGAnimatedString]",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(31,42,68)",
+          "fontSize": 17,
+          "fontWeight": 450
+        },
+        {
+          "text": "Medium",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        },
+        {
+          "text": "5, relaxed",
+          "tag": "BUTTON",
+          "cls": "inline-flex shrink-0 items-center justify-center g",
+          "ratio": 1.28,
+          "threshold": 4.5,
+          "fg": "rgb(31, 42, 68)",
+          "bg": "rgb(49,59,83)",
+          "fontSize": 14,
+          "fontWeight": 650
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/settings",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 2139,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Settings sections",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Show pinyin",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Show meanings",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Tone colours in pinyin",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Open lessons where I left off",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Review fills itself",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Ge-chan notes",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Play a word when its sheet opens",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Sound effects",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Choose a backup to restore",
+          "cls": "h-9 w-full min-w-0 rounded-md border border-i",
+          "w": 26,
+          "h": 44,
+          "hitW": 26,
+          "hitH": 44,
+          "under24": false
+        }
+      ],
+      "clippedControls": [
+        {
+          "tag": "INPUT",
+          "name": "Choose a backup to restore",
+          "scrollW": 209,
+          "clientW": 24
+        }
+      ],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Settings",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/practice",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Practice activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/words",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 45896,
+      "landmarks": {
+        "mains": 1,
+        "headers": 16,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 23548,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/1",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/boss",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(244,244,240)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/offline",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/nope-404",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/learn",
+      "vp": "d",
+      "theme": "light",
+      "domTheme": "light",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Learn activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 2281,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Review",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Add vocabulary to review when you want t",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        {
+          "text": "Quiz",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Play a round on the chapters you choose.",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        {
+          "text": "Flagged material",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Return to what you saved for later.",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 4520,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 2: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 3: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 4: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 5: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 6: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        }
+      ],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 3381,
+      "landmarks": {
+        "mains": 1,
+        "headers": 2,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Slide navigation",
+            "visible": true
+          },
+          {
+            "label": "Section quick navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Skip to content",
+          "tag": "A",
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(244, 244, 240)",
+          "bg": "rgb(255,255,255)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 12013,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "All 50",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 83,
+          "h": 40,
+          "hitW": 83,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Vocabulary 2",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 143,
+          "h": 40,
+          "hitW": 143,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Grammar 10",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 138,
+          "h": 40,
+          "hitW": 138,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Sentences 38",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 146,
+          "h": 40,
+          "hitW": 146,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [
+        {
+          "role": "tablist",
+          "cls": "group/tabs-list inline-flex w-fit items-cente",
+          "scrollW": 525,
+          "clientW": 302
+        }
+      ],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/writing",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/review",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 1049,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/quiz",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 1079,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "All",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 1: Hello",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 2: Which Country Are You fr",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 3: What's Your Name",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 4: Do You Study French",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 5: How Many People Are Ther",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 6: How Much Is Half a Kilog",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 7: Where Is the Bank of Chi",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 8: What's the Date Today",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 9: What's Your Plan for Tod",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 10: Are You Busy This Sunda",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 11: I Eat at the School Can",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 12: What Would You Like, Te",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 13: I Have Moved to a New P",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 14: I Bought a Sweater",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 15: Can College Students Ha",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [
+        {
+          "role": "group",
+          "cls": "quiz-modes",
+          "scrollW": 1051,
+          "clientW": 354
+        }
+      ],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/settings",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Settings sections",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/practice",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Practice activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/words",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 48599,
+      "landmarks": {
+        "mains": 1,
+        "headers": 16,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 29284,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/1",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/boss",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/offline",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/nope-404",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 844,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/learn",
+      "vp": "m",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 390,
+      "vh": 844,
+      "overflowX": 0,
+      "scrollHeight": 900,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": false
+          },
+          {
+            "label": "Learn activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": true
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 1306,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Home",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "text": "Review",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Add vocabulary to review when you want t",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        {
+          "text": "Quiz",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Play a round on the chapters you choose.",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        {
+          "text": "Flagged material",
+          "tag": "SPAN",
+          "cls": "hub-title",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 22,
+          "fontWeight": 650
+        },
+        {
+          "text": "Return to what you saved for later.",
+          "tag": "SPAN",
+          "cls": "hub-description",
+          "ratio": 1.07,
+          "threshold": 4.5,
+          "fg": "rgb(16, 21, 33)",
+          "bg": "rgb(29,28,25)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 3632,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 2: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 3: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 4: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 5: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        },
+        {
+          "tag": "LI",
+          "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+          "name": "HSK 6: locked, coming later",
+          "dataAttrs": "data-locked-level"
+        }
+      ],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Lessons",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 2110,
+      "landmarks": {
+        "mains": 1,
+        "headers": 2,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Slide navigation",
+            "visible": true
+          },
+          {
+            "label": "Section quick navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Lessons",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Skip to content",
+          "tag": "A",
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+          "ratio": 1.1,
+          "threshold": 4.5,
+          "fg": "rgb(244, 244, 240)",
+          "bg": "rgb(255,255,255)",
+          "fontSize": 16,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 9324,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "All 50",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 83,
+          "h": 40,
+          "hitW": 83,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Vocabulary 2",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 143,
+          "h": 40,
+          "hitW": 143,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Grammar 10",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 138,
+          "h": 40,
+          "hitW": 138,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "tab",
+          "name": "Sentences 38",
+          "cls": "relative inline-flex h-[calc(100%-1px)] flex-",
+          "w": 146,
+          "h": 40,
+          "hitW": 146,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Vocabulary",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/writing",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Writing",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/review",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 843,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Review",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/quiz",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "All",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 1: Hello",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 2: Which Country Are You fr",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 3: What's Your Name",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 4: Do You Study French",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 5: How Many People Are Ther",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 6: How Much Is Half a Kilog",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 7: Where Is the Bank of Chi",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 8: What's the Date Today",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 9: What's Your Plan for Tod",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 10: Are You Busy This Sunda",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 11: I Eat at the School Can",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 12: What Would You Like, Te",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 13: I Have Moved to a New P",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 14: I Bought a Sweater",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Chapter 15: Can College Students Ha",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 44,
+          "h": 40,
+          "hitW": 44,
+          "hitH": 40,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Quiz",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/settings",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 2139,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Settings sections",
+            "visible": false
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Show pinyin",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Show meanings",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Tone colours in pinyin",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Open lessons where I left off",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Review fills itself",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Ge-chan notes",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Play a word when its sheet opens",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": "switch",
+          "name": "Sound effects",
+          "cls": "",
+          "w": 42,
+          "h": 24,
+          "hitW": 42,
+          "hitH": 24,
+          "under24": false
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Choose a backup to restore",
+          "cls": "h-9 w-full min-w-0 rounded-md border border-i",
+          "w": 26,
+          "h": 44,
+          "hitW": 26,
+          "hitH": 44,
+          "under24": false
+        }
+      ],
+      "clippedControls": [
+        {
+          "tag": "INPUT",
+          "name": "Choose a backup to restore",
+          "scrollW": 209,
+          "clientW": 24
+        }
+      ],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Settings",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/practice",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Practice activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/words",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 45896,
+      "landmarks": {
+        "mains": 1,
+        "headers": 16,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 23548,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "name": "Filters",
+          "cls": "inline-flex shrink-0 items-center justify-cen",
+          "w": 36,
+          "h": 36,
+          "hitW": 36,
+          "hitH": 36,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/1",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/express/hsk-1/1/boss",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [
+        {
+          "text": "Express Learn",
+          "tag": "A",
+          "cls": "",
+          "ratio": 1,
+          "threshold": 4.5,
+          "fg": "rgb(20, 19, 17)",
+          "bg": "rgb(20,19,17)",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/offline",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/nope-404",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    },
+    {
+      "route": "/learn",
+      "vp": "d",
+      "theme": "dark",
+      "domTheme": "dark",
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": -10,
+      "scrollHeight": 800,
+      "landmarks": {
+        "mains": 1,
+        "headers": 1,
+        "navs": [
+          {
+            "label": "Main navigation",
+            "visible": true
+          },
+          {
+            "label": "Learn activities",
+            "visible": true
+          },
+          {
+            "label": "Mobile navigation",
+            "visible": false
+          }
+        ]
+      },
+      "h1Count": 1,
+      "headingSkips": [],
+      "missingNames": [],
+      "focusableNonControls": [],
+      "smallTargets": [
+        {
+          "tag": "INPUT",
+          "role": null,
+          "name": "Search words, grammar, sentences",
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+          "w": 460,
+          "h": 37,
+          "hitW": 460,
+          "hitH": 37,
+          "under24": false
+        }
+      ],
+      "clippedControls": [],
+      "clippedContainers": [],
+      "contrastFailures": [],
+      "unlabeledScrollRegions": [],
+      "unlabeledImages": []
+    }
+  ],
+  "zoom200": [
+    {
+      "route": "/",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/lessons",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/express",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 301,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/writing",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/review",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/quiz",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/settings",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/practice",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/express/words",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "m",
+      "overflowX": 0,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 118,
+      "headerScrollW": 390
+    },
+    {
+      "route": "/",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/lessons",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/lessons/1",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/express",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 228,
+      "headerScrollW": 1065
+    },
+    {
+      "route": "/vocabulary?q=%E4%BD%A0",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/writing",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/review",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/quiz",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/settings",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/practice",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/express/words",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    },
+    {
+      "route": "/express/grammar",
+      "vp": "d",
+      "overflowX": -10,
+      "clipped": [],
+      "navH": 0,
+      "headerH": 122,
+      "headerScrollW": 1270
+    }
+  ],
+  "reducedMotion": [
+    {
+      "route": "/",
+      "nonZeroCount": 20,
+      "sample": [
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        }
+      ]
+    },
+    {
+      "route": "/lessons/1",
+      "nonZeroCount": 20,
+      "sample": [
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        }
+      ]
+    },
+    {
+      "route": "/express",
+      "nonZeroCount": 0,
+      "sample": []
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "nonZeroCount": 20,
+      "sample": [
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        }
+      ]
+    },
+    {
+      "route": "/writing",
+      "nonZeroCount": 20,
+      "sample": [
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        }
+      ]
+    },
+    {
+      "route": "/quiz",
+      "nonZeroCount": 20,
+      "sample": [
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        },
+        {
+          "type": "trans",
+          "dur": "0.001s",
+          "prop": "none",
+          "cls": "[object SVGAnimatedString]"
+        }
+      ]
+    }
+  ],
+  "interactiveStates": [
+    {
+      "state": "quiz-play-desktop",
+      "theme": "light",
+      "innerH": 800,
+      "docScrollH": 800,
+      "stageH": 688,
+      "overflowY": 0,
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 2,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 0,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Quiz",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "star-chart-desktop",
+      "theme": "light",
+      "url": "http://127.0.0.1:3122/express/chart",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Skip to content",
+            "tag": "A",
+            "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(244, 244, 240)",
+            "bg": "rgb(255,255,255)",
+            "fontSize": 16,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "review-deck-desktop",
+      "theme": "light",
+      "h": 640,
+      "scrollH": 640,
+      "clientH": 640,
+      "scrolls": false
+    },
+    {
+      "state": "quiz-mobile",
+      "theme": "light",
+      "quizSetupOverlap": {
+        "barBottom": 776,
+        "navTop": null,
+        "overlapPx": null
+      }
+    },
+    {
+      "state": "settings-study-mobile",
+      "theme": "light",
+      "a11y": {
+        "vw": 390,
+        "vh": 844,
+        "overflowX": 0,
+        "scrollHeight": 996,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": false
+            },
+            {
+              "label": "Settings sections",
+              "visible": false
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": true
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "role": "switch",
+            "name": "Review fills itself",
+            "cls": "",
+            "w": 42,
+            "h": 24,
+            "hitW": 42,
+            "hitH": 24,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": "switch",
+            "name": "Ge-chan notes",
+            "cls": "",
+            "w": 42,
+            "h": 24,
+            "hitW": 42,
+            "hitH": 24,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "vocab-sheet-390x667",
+      "theme": "light",
+      "clientH": 567,
+      "scrollH": 611,
+      "scrolls": true,
+      "radius": "0px"
+    },
+    {
+      "state": "review-deck-390x667",
+      "theme": "light",
+      "clientH": 587,
+      "scrollH": 913,
+      "scrolls": true
+    },
+    {
+      "state": "quiz-play-desktop",
+      "theme": "dark",
+      "innerH": 800,
+      "docScrollH": 800,
+      "stageH": 688,
+      "overflowY": 0,
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 2,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 0,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Quiz",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(20, 19, 17)",
+            "bg": "rgb(20,19,17)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "star-chart-desktop",
+      "theme": "dark",
+      "url": "http://127.0.0.1:3122/express/chart",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Skip to content",
+            "tag": "A",
+            "cls": "fixed top-2 left-3 z-[100] bg-surface p-3 -transla",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(244, 244, 240)",
+            "bg": "rgb(255,255,255)",
+            "fontSize": 16,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "review-deck-desktop",
+      "theme": "dark",
+      "h": 640,
+      "scrollH": 640,
+      "clientH": 640,
+      "scrolls": false
+    },
+    {
+      "state": "quiz-mobile",
+      "theme": "dark",
+      "quizSetupOverlap": {
+        "barBottom": 776,
+        "navTop": null,
+        "overlapPx": null
+      }
+    },
+    {
+      "state": "settings-study-mobile",
+      "theme": "dark",
+      "a11y": {
+        "vw": 390,
+        "vh": 844,
+        "overflowX": 0,
+        "scrollHeight": 996,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": false
+            },
+            {
+              "label": "Settings sections",
+              "visible": false
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": true
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "BUTTON",
+            "role": "switch",
+            "name": "Review fills itself",
+            "cls": "",
+            "w": 42,
+            "h": 24,
+            "hitW": 42,
+            "hitH": 24,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": "switch",
+            "name": "Ge-chan notes",
+            "cls": "",
+            "w": 42,
+            "h": 24,
+            "hitW": 42,
+            "hitH": 24,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "state": "vocab-sheet-390x667",
+      "theme": "dark",
+      "clientH": 567,
+      "scrollH": 611,
+      "scrolls": true,
+      "radius": "0px"
+    },
+    {
+      "state": "review-deck-390x667",
+      "theme": "dark",
+      "clientH": 587,
+      "scrollH": 913,
+      "scrolls": true
+    }
+  ],
+  "keyboardPass": [
+    {
+      "route": "/",
+      "tabs": [
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-",
+          "text": "Skip to content",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "brand flex min-h-11 min-w-0 items-center",
+          "text": "EZ Chinese, home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-",
+          "text": "Search words, grammar, sentenc",
+          "outline": "3px none rgb(244, 244, 240)",
+          "offset": "4px"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "cls": "inline-flex shrink-0 items-center justif",
+          "text": "Dark theme",
+          "outline": "2px solid rgb(255, 210, 122)",
+          "offset": "2px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Lessons",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Express Learn",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Writing",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Review",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Vocabulary",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Quiz",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Settings",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        }
+      ]
+    },
+    {
+      "route": "/lessons",
+      "tabs": [
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-",
+          "text": "Skip to content",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "brand flex min-h-11 min-w-0 items-center",
+          "text": "EZ Chinese, home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-",
+          "text": "Search words, grammar, sentenc",
+          "outline": "3px none rgb(244, 244, 240)",
+          "offset": "4px"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "cls": "inline-flex shrink-0 items-center justif",
+          "text": "Dark theme",
+          "outline": "2px solid rgb(255, 210, 122)",
+          "offset": "2px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Lessons",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Express Learn",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Writing",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Review",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Vocabulary",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Quiz",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Settings",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        }
+      ]
+    },
+    {
+      "route": "/express/hsk-1/1",
+      "tabs": [
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "fixed top-2 left-3 z-[100] bg-surface p-",
+          "text": "Skip to content",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "brand flex min-h-11 min-w-0 items-center",
+          "text": "EZ Chinese, home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "cls": "h-9 w-full min-w-0 border-input px-3 py-",
+          "text": "Search words, grammar, sentenc",
+          "outline": "3px none rgb(244, 244, 240)",
+          "offset": "4px"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "cls": "inline-flex shrink-0 items-center justif",
+          "text": "Dark theme",
+          "outline": "2px solid rgb(255, 210, 122)",
+          "offset": "2px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Home",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Lessons",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Express Learn",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Writing",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Review",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Vocabulary",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Quiz",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "cls": "",
+          "text": "Settings",
+          "outline": "3px solid rgb(50, 111, 228)",
+          "offset": "4px"
+        }
+      ]
+    },
+    {
+      "shortcut": "/",
+      "focusedAfterSlash": {
+        "tag": "INPUT",
+        "type": "search",
+        "placeholder": "Search words, grammar, sentences"
+      }
+    }
+  ],
+  "seededStates": [
+    {
+      "route": "/",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 1306,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Home",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "route": "/lessons",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 3678,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [
+          {
+            "tag": "LI",
+            "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+            "name": "HSK 2: locked, coming later",
+            "dataAttrs": "data-locked-level"
+          },
+          {
+            "tag": "LI",
+            "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+            "name": "HSK 3: locked, coming later",
+            "dataAttrs": "data-locked-level"
+          },
+          {
+            "tag": "LI",
+            "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+            "name": "HSK 4: locked, coming later",
+            "dataAttrs": "data-locked-level"
+          },
+          {
+            "tag": "LI",
+            "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+            "name": "HSK 5: locked, coming later",
+            "dataAttrs": "data-locked-level"
+          },
+          {
+            "tag": "LI",
+            "cls": "flex min-h-[72px] items-center gap-4 rounded-(--ra",
+            "name": "HSK 6: locked, coming later",
+            "dataAttrs": "data-locked-level"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Lessons",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "route": "/writing",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Writing",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "route": "/review",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 1595,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "All cards",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 102,
+            "h": 40,
+            "hitW": 102,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Recognition",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 129,
+            "h": 40,
+            "hitW": 129,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Writing",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 92,
+            "h": 40,
+            "hitW": 92,
+            "hitH": 40,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Review",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    },
+    {
+      "route": "/quiz",
+      "a11y": {
+        "vw": 1280,
+        "vh": 800,
+        "overflowX": -10,
+        "scrollHeight": 800,
+        "landmarks": {
+          "mains": 1,
+          "headers": 1,
+          "navs": [
+            {
+              "label": "Main navigation",
+              "visible": true
+            },
+            {
+              "label": "Mobile navigation",
+              "visible": false
+            }
+          ]
+        },
+        "h1Count": 1,
+        "headingSkips": [],
+        "missingNames": [],
+        "focusableNonControls": [],
+        "smallTargets": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "name": "Search words, grammar, sentences",
+            "cls": "h-9 w-full min-w-0 border-input px-3 py-1 tex",
+            "w": 460,
+            "h": 37,
+            "hitW": 460,
+            "hitH": 37,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "All",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 1: Hello",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 2: Which Country Are You fr",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 3: What's Your Name",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 4: Do You Study French",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 5: How Many People Are Ther",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 6: How Much Is Half a Kilog",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 7: Where Is the Bank of Chi",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 8: What's the Date Today",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 9: What's Your Plan for Tod",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 10: Are You Busy This Sunda",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 11: I Eat at the School Can",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 12: What Would You Like, Te",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 13: I Have Moved to a New P",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 14: I Bought a Sweater",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "name": "Chapter 15: Can College Students Ha",
+            "cls": "inline-flex shrink-0 items-center justify-cen",
+            "w": 44,
+            "h": 40,
+            "hitW": 44,
+            "hitH": 40,
+            "under24": false
+          }
+        ],
+        "clippedControls": [],
+        "clippedContainers": [],
+        "contrastFailures": [
+          {
+            "text": "Quiz",
+            "tag": "A",
+            "cls": "",
+            "ratio": 1.1,
+            "threshold": 4.5,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(244,244,240)",
+            "fontSize": 14,
+            "fontWeight": 400
+          },
+          {
+            "text": "你",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 3,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 26,
+            "fontWeight": 450
+          },
+          {
+            "text": "好",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 17,
+            "fontWeight": 450
+          },
+          {
+            "text": "呢",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "很",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "吗",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "说",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "听",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "读",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 14,
+            "fontWeight": 450
+          },
+          {
+            "text": "人",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 12,
+            "fontWeight": 450
+          },
+          {
+            "text": "水",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 12,
+            "fontWeight": 450
+          },
+          {
+            "text": "火",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 12,
+            "fontWeight": 450
+          },
+          {
+            "text": "fire",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 9,
+            "fontWeight": 600
+          },
+          {
+            "text": "man",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 9,
+            "fontWeight": 600
+          },
+          {
+            "text": "water",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 9,
+            "fontWeight": 600
+          },
+          {
+            "text": "们",
+            "tag": "text",
+            "cls": "[object SVGAnimatedString]",
+            "ratio": 1,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(31,42,68)",
+            "fontSize": 17,
+            "fontWeight": 450
+          },
+          {
+            "text": "Medium",
+            "tag": "BUTTON",
+            "cls": "inline-flex shrink-0 items-center justify-center g",
+            "ratio": 1.28,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(49,59,83)",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          {
+            "text": "10",
+            "tag": "BUTTON",
+            "cls": "inline-flex shrink-0 items-center justify-center g",
+            "ratio": 1.28,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(49,59,83)",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          {
+            "text": "5, relaxed",
+            "tag": "BUTTON",
+            "cls": "inline-flex shrink-0 items-center justify-center g",
+            "ratio": 1.28,
+            "threshold": 4.5,
+            "fg": "rgb(31, 42, 68)",
+            "bg": "rgb(49,59,83)",
+            "fontSize": 14,
+            "fontWeight": 650
+          }
+        ],
+        "unlabeledScrollRegions": [],
+        "unlabeledImages": []
+      }
+    }
+  ]
+}
