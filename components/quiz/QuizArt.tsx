@@ -3,18 +3,34 @@ import { forwardRef, useId } from "react";
 import type { QuizMode } from "@/lib/quiz/types";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
+import { useQuizMotionReduced } from "./use-prefers-reduced-motion";
 
-const finishBurstClass =
-  "opacity-0 [animation:finish-burst_2.6s_var(--motion-ease-out)_infinite] motion-reduce:opacity-100";
+const finishBurstClass = (reduced: boolean) =>
+  cn(
+    reduced
+      ? "opacity-100"
+      : "opacity-0 [animation:finish-burst_2.6s_var(--motion-ease-out)_infinite] motion-reduce:opacity-100",
+  );
 
-const finishLanternOutClass =
-  "[transform-origin:160px_0] [animation:lantern-sway_4s_ease-in-out_infinite_alternate]";
+const finishLanternOutClass = (reduced: boolean) =>
+  cn(
+    "[transform-origin:160px_0]",
+    !reduced && "[animation:lantern-sway_4s_ease-in-out_infinite_alternate]",
+  );
 
-const finishSmokeClass =
-  "[fill:none] [stroke:rgb(255_255_255_/_0.4)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:60] [stroke-dashoffset:60] [animation:finish-smoke_2.7s_ease-out_infinite] motion-reduce:[stroke-dashoffset:0] motion-reduce:opacity-60";
+const finishSmokeClass = (reduced: boolean) =>
+  cn(
+    "[fill:none] [stroke:rgb(255_255_255_/_0.4)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:60]",
+    reduced
+      ? "[stroke-dashoffset:0] opacity-60"
+      : "[stroke-dashoffset:60] [animation:finish-smoke_2.7s_ease-out_infinite] motion-reduce:[stroke-dashoffset:0] motion-reduce:opacity-60",
+  );
 
-const finishSwayClass =
-  "[transform-origin:20px_0] [animation:lantern-sway_3s_ease-in-out_infinite_alternate]";
+const finishSwayClass = (reduced: boolean) =>
+  cn(
+    "[transform-origin:20px_0]",
+    !reduced && "[animation:lantern-sway_3s_ease-in-out_infinite_alternate]",
+  );
 
 const flameBodyClass =
   "[transform-box:fill-box] [transform-origin:50%_100%] [transform:scale(0.55)] [transition:transform_360ms_var(--quiz-ease-spring)]";
@@ -26,8 +42,11 @@ const fuseCordClass =
 
 const fuseNotchClass = "[stroke:rgb(255_255_255_/_0.25)] [stroke-width:1] [stroke-dasharray:2_2]";
 
-const lanternGlowClass =
-  "[fill:var(--quiz-glow)] [opacity:0.55] [mix-blend-mode:screen] [animation:lantern-flicker_2.6s_ease-in-out_infinite] [transition:opacity_500ms_ease]";
+const lanternGlowClass = (reduced: boolean) =>
+  cn(
+    "[fill:var(--quiz-glow)] [opacity:0.55] [mix-blend-mode:screen] [transition:opacity_500ms_ease]",
+    !reduced && "[animation:lantern-flicker_2.6s_ease-in-out_infinite]",
+  );
 
 const lanternPaperClass = "[fill:var(--quiz-cinnabar)] [transition:fill_700ms_var(--motion-ease-out)]";
 
@@ -42,11 +61,17 @@ const quizFlameClass = "w-7.5 h-9.5 overflow-visible data-[level=3]:[--flame-sca
 
 const quizFuseClass = "flex-[0_1_240px] min-w-0 h-auto [aspect-ratio:200_/_26] overflow-visible";
 
-const quizLanternClass =
-  "w-7.5 h-[45px] overflow-visible [transform-origin:50%_0] [animation:lantern-sway_3.2s_ease-in-out_infinite_alternate] data-[lit=false]:[animation:lantern-drop_700ms_var(--motion-ease-out)_both] max-xs:w-6.5 max-xs:h-[39px] md:w-8.5 md:h-[51px] [@media_(max-height:_760px)]:w-6 [@media_(max-height:_760px)]:h-9";
+const quizLanternClass = (reduced: boolean) =>
+  cn(
+    "w-7.5 h-[45px] overflow-visible [transform-origin:50%_0] max-xs:w-6.5 max-xs:h-[39px] md:w-8.5 md:h-[51px] [@media_(max-height:_760px)]:w-6 [@media_(max-height:_760px)]:h-9",
+    !reduced && "[animation:lantern-sway_3.2s_ease-in-out_infinite_alternate] data-[lit=false]:[animation:lantern-drop_700ms_var(--motion-ease-out)_both]",
+  );
 
-const quizSealClass =
-  "absolute top-2.5 right-3 w-15.5 h-15.5 [transform:rotate(-9deg)] [animation:seal-stamp_460ms_var(--motion-ease-out)] pointer-events-none";
+const quizSealClass = (reduced: boolean) =>
+  cn(
+    "absolute top-2.5 right-3 w-15.5 h-15.5 [transform:rotate(-9deg)] pointer-events-none",
+    !reduced && "[animation:seal-stamp_460ms_var(--motion-ease-out)]",
+  );
 
 const sealGlyphClass = "[fill:var(--quiz-paper)] [font-size:32px] font-bold [font-family:var(--font-ui)]";
 
@@ -57,13 +82,14 @@ const sealGlyphClass = "[fill:var(--quiz-paper)] [font-size:32px] font-bold [fon
 
 /** One health point. Changing `lit` plays the snuff or relight transition. */
 export function Lantern({ lit, index }: { lit: boolean; index: number }) {
+  const reduced = useQuizMotionReduced();
   return (
     <svg
-      className={cn(quizLanternClass, "quiz-lantern")}
+      className={cn(quizLanternClass(reduced), "quiz-lantern")}
       data-lit={lit}
       viewBox="0 0 40 60"
       aria-hidden="true"
-      style={{ animationDelay: `${index * -0.45}s` }}
+      style={reduced ? undefined : { animationDelay: `${index * -0.45}s` }}
     >
       <line x1="20" y1="0" x2="20" y2="7" className="[stroke:var(--quiz-gold-deep)] [stroke-width:1.4]" />
       <g className="lantern-body">
@@ -76,7 +102,7 @@ export function Lantern({ lit, index }: { lit: boolean; index: number }) {
           className="[fill:var(--quiz-gold)] [transition:fill_600ms_ease] lantern-cap"
         />
         <ellipse cx="20" cy="26" rx="15" ry="16" className={cn(lanternPaperClass, "lantern-paper")} />
-        <ellipse cx="20" cy="26" rx="8.5" ry="11.5" className={cn(lanternGlowClass, "lantern-glow")} />
+        <ellipse cx="20" cy="26" rx="8.5" ry="11.5" className={cn(lanternGlowClass(reduced), "lantern-glow")} />
         <ellipse cx="20" cy="26" rx="9.5" ry="16" className={cn(lanternRibClass, "lantern-rib")} />
         <ellipse cx="20" cy="26" rx="3.5" ry="16" className={cn(lanternRibClass, "lantern-rib")} />
         <rect
@@ -100,8 +126,9 @@ export function Lantern({ lit, index }: { lit: boolean; index: number }) {
 /** The cinnabar seal stamped on a correct answer: 好, "good". */
 export function SealStamp() {
   const texture = useId();
+  const reduced = useQuizMotionReduced();
   return (
-    <svg className={quizSealClass} viewBox="0 0 64 64" aria-hidden="true">
+    <svg className={quizSealClass(reduced)} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <filter id={texture} x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7" />
@@ -482,6 +509,7 @@ export function ModeArt({ mode }: { mode: QuizMode }) {
 
 /** Finish scene: lanterns rise over fireworks, or the last one goes out. */
 export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
+  const reduced = useQuizMotionReduced();
   if (outcome === "out")
     return (
       <svg
@@ -490,7 +518,7 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
         viewBox="0 0 320 150"
         aria-hidden="true"
       >
-        <g className={cn(finishLanternOutClass, "finish-lantern-out")}>
+        <g className={cn(finishLanternOutClass(reduced), "finish-lantern-out")}>
           <line
             x1="160"
             y1="0"
@@ -525,8 +553,8 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
         {[0, 1, 2].map((wisp) => (
           <path
             key={wisp}
-            className={finishSmokeClass}
-            style={{ animationDelay: `${wisp * 0.9}s` }}
+            className={finishSmokeClass(reduced)}
+            style={reduced ? undefined : { animationDelay: `${wisp * 0.9}s` }}
             d={`M${154 + wisp * 6} 46c-8-10 8-16 0-26s6-14 0-22`}
           />
         ))}
@@ -546,9 +574,13 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
       ].map((burst) => (
         <g
           key={burst.x}
-          className={cn(finishBurstClass, "finish-burst")}
+          className={cn(finishBurstClass(reduced), "finish-burst")}
           data-color={burst.color}
-          style={{ animationDelay: `${burst.delay}s`, transformOrigin: `${burst.x}px ${burst.y}px` }}
+          style={
+            reduced
+              ? { transformOrigin: `${burst.x}px ${burst.y}px` }
+              : { animationDelay: `${burst.delay}s`, transformOrigin: `${burst.x}px ${burst.y}px` }
+          }
         >
           {Array.from({ length: 10 }, (_, ray) => {
             const angle = (ray / 10) * Math.PI * 2;
@@ -571,13 +603,13 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
       ].map((lantern) => (
         <g
           key={lantern.x}
-          className="[animation:finish-rise_2.2s_var(--motion-ease-out)_both]"
-          style={{ animationDelay: `${lantern.delay}s` }}
+          className={reduced ? undefined : "[animation:finish-rise_2.2s_var(--motion-ease-out)_both]"}
+          style={reduced ? undefined : { animationDelay: `${lantern.delay}s` }}
         >
           <g
             transform={`translate(${lantern.x - 20 * lantern.scale} ${78 - 30 * lantern.scale}) scale(${lantern.scale})`}
           >
-            <g className={finishSwayClass} style={{ animationDelay: `${lantern.delay * -3}s` }}>
+            <g className={finishSwayClass(reduced)} style={reduced ? undefined : { animationDelay: `${lantern.delay * -3}s` }}>
               <rect
                 x="13"
                 y="6"
@@ -587,7 +619,7 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
                 className="[fill:var(--quiz-gold)] [transition:fill_600ms_ease] lantern-cap"
               />
               <ellipse cx="20" cy="26" rx="15" ry="16" className={cn(lanternPaperClass, "lantern-paper")} />
-              <ellipse cx="20" cy="26" rx="8.5" ry="11.5" className={cn(lanternGlowClass, "lantern-glow")} />
+              <ellipse cx="20" cy="26" rx="8.5" ry="11.5" className={cn(lanternGlowClass(reduced), "lantern-glow")} />
               <ellipse cx="20" cy="26" rx="9.5" ry="16" className={cn(lanternRibClass, "lantern-rib")} />
               <rect
                 x="14"
