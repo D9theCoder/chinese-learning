@@ -180,6 +180,20 @@
 .night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
   color: var(--on-night);
 }
+/* Default size: 40px options inside the track, with a pseudo hit area that makes
+   each tab a 44px target without moving the visuals. The toolbar size below
+   overrides the inset. */
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
+  position: relative;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"])::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  /* The shared tabs trigger carries a 2px-high after: utility (an underline
+     hook); without this the pseudo box would be 2px tall, not 44px. */
+  height: auto;
+}
 /* The Selection Rule in dark: the selected thumb is the highest-emphasis state,
    never darker than its track. A surface-coloured thumb on the muted track
    measures 1.1:1, so the dark thumb lifts toward primary (2.2:1 on the muted
