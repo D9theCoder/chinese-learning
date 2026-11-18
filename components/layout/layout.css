@@ -195,3 +195,8 @@
   .today-goal-count { display: inline; }
   .today-chip { padding: 0 8px; gap: 5px; }
 }
+
+/* Floating menus sit above the sheet (51) at the documented 60. Overrides the
+   registry's z-50 utility from here because the shadcn source stays untouched. */
+[data-slot="select-content"],
+[data-slot="popover-content"] { z-index: 60; }

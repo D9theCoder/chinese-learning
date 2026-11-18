@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
 import { object, text, strings, characters, records, type SourceObject } from "@/lib/corpus/content";
 import { Icon } from "@/components/layout/Icon";
 import { db } from "@/lib/storage/db.client";
@@ -28,6 +28,7 @@ import { T } from "@/components/ui/T";
 import { lessonSourceHref } from "@/lib/corpus/ids";
 import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import { VocabularyExamples } from "@/components/source/VocabularyExamples";
+import { useCompactSheet, useSheetOverflow, useTrimmedExamples, wordSheetClass, wordSheetCloseClass, wordSheetWritingClass } from "@/components/source/sheet-layout";
 
 function DockTitle({ className, ...props }: ComponentProps<"h2">) {
   return <h2 className={className} {...props} />;
@@ -36,16 +37,8 @@ function DockDescription({ className, ...props }: ComponentProps<"p">) {
   return <p className={cn("m-0", className)} {...props} />;
 }
 
-const sheetCloseClass =
-  "absolute right-4 top-4 min-w-11 min-h-11 border-0 bg-transparent text-primary inline-flex items-center justify-center p-0";
-
-const sheetWritingClass = "mt-1 grid [grid-template-columns:repeat(6,_minmax(0,_1fr))] gap-1.5";
-
 const vocabularyEntryClass =
   "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0";
-
-const vocabularySheetClass =
-  "fixed bottom-0 left-0 right-0 bg-card z-[51] pt-7.5 pb-[max(32px,_env(safe-area-inset-bottom))] px-6 rounded-none max-h-[85dvh] overflow-auto [animation:sheet-in_var(--motion-sheet-enter)_var(--motion-ease-out)_both] block border-0 [box-shadow:none] data-[state=closed]:[animation-name:sheet-out] data-[state=closed]:[animation-duration:var(--motion-sheet-exit)] data-[state=closed]:[animation-timing-function:var(--motion-ease-in)] data-[state=closed]:pointer-events-none md:bottom-7.5 md:mx-auto md:w-[min(500px,_calc(100vw_-_48px))] md:rounded-(--radius)";
 
 const vocabularyStackedClass = "flex items-center gap-2 border-b border-b-vocabulary-border last:border-b-0";
 
@@ -111,8 +104,23 @@ function VocabularyRows({
   // Writing practice opens inside the sheet; it belongs to one word and ends with it.
   const [practice, setPractice] = useState<{ id: string; character: string } | null>(null);
   const practiceCharacter = practice && practice.id === String(selected?.id) ? practice.character : null;
+  // Short phones page the sheet (word, examples, lessons) rather than scroll it.
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const sheetOverflow = useSheetOverflow(sheetRef, String(selected?.id ?? ""), !docked && !practiceCharacter);
+  const compactViewport = useCompactSheet();
+  const compact = (compactViewport || sheetOverflow) && !docked;
+  const [sheetPage, setSheetPage] = useState<{ id: string; page: "examples" | "lessons" } | null>(null);
+  const page = compact && sheetPage && sheetPage.id === String(selected?.id) ? sheetPage.page : "word";
+  const trimExamples = useTrimmedExamples(sheetRef, page === "examples", String(selected?.id ?? ""));
+  const [exampleCount, setExampleCount] = useState<{ id: string; count: number } | null>(null);
+  const examplesAvailable = exampleCount?.id === String(selected?.id) ? exampleCount.count : 0;
+  const reportExamples = useCallback(
+    (count: number) => setExampleCount({ id: String(selected?.id), count }),
+    [selected?.id],
+  );
   function setSelected(entry: SourceObject | null) {
     setPractice(null);
+    setSheetPage(null);
     const id = entry?.id === undefined ? null : String(entry.id);
     if (controlled) onSelectedChange(id);
     else setOpenId(id);
@@ -254,11 +262,13 @@ function VocabularyRows({
           <SoundButton id={`vocabulary-sheet:${selected?.id}`} hanzi={String(selected?.hanzi)} />
         )}
       </div>
-      <p className="meaning m-0">
-        {text(object(selected?.definitions).en) ?? t("Meaning not supplied in the source.")}
-      </p>
+      {page === "word" ? (
+        <p className="meaning m-0">
+          {text(object(selected?.definitions).en) ?? t("Meaning not supplied in the source.")}
+        </p>
+      ) : null}
       {practiceCharacter ? (
-        <div className={cn(sheetWritingClass, "sheet-writing")}>
+        <div className={wordSheetWritingClass}>
           <Button variant="ghost" autoFocus onClick={() => setPractice(null)}>
             <Icon name="back" />
             <T>Back to word</T>
@@ -272,50 +282,78 @@ function VocabularyRows({
         </div>
       ) : (
         <>
+          {page !== "word" ? (
+            <Button variant="ghost" className="-mt-2" autoFocus onClick={() => setSheetPage(null)}>
+              <Icon name="back" />
+              <T>Back to word</T>
+            </Button>
+          ) : null}
           {text(selected?.hanzi) ? (
             <VocabularyExamples
               hanzi={String(selected?.hanzi)}
               lessonNumber={selectedLessonNumber}
               pronunciation={Boolean(pronunciation)}
+              hidden={compact && page !== "examples"}
+              tight={compact}
+              limit={trimExamples ? 1 : undefined}
+              onCount={reportExamples}
             />
           ) : null}
-          <div className="mt-6 sheet-practice">
-            <h3><T>Practice one character</T></h3>
-            <div className="flex items-center flex-wrap gap-y-2 gap-x-3 sheet-practice-row">
-              <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
-              <CharacterPracticeLinks
-                word={text(selected?.hanzi) ?? ""}
-                sourceId={text(selected?.id)}
-                returnTo={returnTo}
-                onPractice={(character) => setPractice({ id: String(selected?.id), character })}
-              />
-            </div>
-          </div>
-          <div className="sheet-actions">
-            {text(selected?.id) ? (
-              <Button variant="secondary" onClick={enroll}>
-                <T>Add to vocabulary review</T>
-              </Button>
-            ) : (
-              <p className="small muted m-0">
-                <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
-              </p>
-            )}
-            {selectedLessonHref ? (
-              <Button asChild variant="secondary">
-                <Link href={selectedLessonHref} prefetch={false} data-icon-host="">
-                  <Icon name="book" size={18} />
-                  <T>See in lesson</T>
-                </Link>
-              </Button>
-            ) : null}
-          </div>
-          {notice ? (
-            <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
-              {notice.text}
-            </Alert>
+          {page === "word" ? (
+            <>
+              <div className="mt-6 sheet-practice">
+                <h3><T>Practice one character</T></h3>
+                <div className="flex items-center flex-wrap gap-y-2 gap-x-3 sheet-practice-row">
+                  <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
+                  <CharacterPracticeLinks
+                    word={text(selected?.hanzi) ?? ""}
+                    sourceId={text(selected?.id)}
+                    returnTo={returnTo}
+                    onPractice={(character) => setPractice({ id: String(selected?.id), character })}
+                  />
+                </div>
+              </div>
+              <div className="sheet-actions">
+                {text(selected?.id) ? (
+                  <Button variant="secondary" onClick={enroll}>
+                    <T>Add to vocabulary review</T>
+                  </Button>
+                ) : (
+                  <p className="small muted m-0">
+                    <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
+                  </p>
+                )}
+                {selectedLessonHref ? (
+                  <Button asChild variant="secondary">
+                    <Link href={selectedLessonHref} prefetch={false} data-icon-host="">
+                      <Icon name="book" size={18} />
+                      <T>See in lesson</T>
+                    </Link>
+                  </Button>
+                ) : null}
+              </div>
+              {notice ? (
+                <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
+                  {notice.text}
+                </Alert>
+              ) : null}
+              {compact ? (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {examplesAvailable > 0 ? (
+                    <Button variant="ghost" onClick={() => setSheetPage({ id: String(selected?.id), page: "examples" })}>
+                      <T>Examples</T>
+                    </Button>
+                  ) : null}
+                  {records(selected?.source_occurrences).length > 1 ? (
+                    <Button variant="ghost" onClick={() => setSheetPage({ id: String(selected?.id), page: "lessons" })}>
+                      <T>In your lessons</T>
+                    </Button>
+                  ) : null}
+                </div>
+              ) : null}
+            </>
           ) : null}
-          {records(selected?.source_occurrences).length > 1 ? (
+          {records(selected?.source_occurrences).length > 1 && (!compact || page === "lessons") ? (
             <div className="vocabulary-occurrences">
               <h3><T>In your lessons</T></h3>
               {records(selected?.source_occurrences).map((occurrence) => {
@@ -341,7 +379,7 @@ function VocabularyRows({
           ) : null}
         </>
       )}
-      {practiceCharacter ? null : (
+      {practiceCharacter || page !== "word" ? null : (
         <SourceDetails
           source={object(selected?.source)}
           verification={object(selected?.verification)}
@@ -481,7 +519,8 @@ function VocabularyRows({
       >
         <SheetContent
           side="bottom"
-          className={cn(vocabularySheetClass, "vocabulary-sheet")}
+          ref={sheetRef}
+          className={cn(wordSheetClass, "vocabulary-sheet")}
           showCloseButton={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -494,7 +533,7 @@ function VocabularyRows({
             <Button
               variant="ghost"
               size="icon"
-              className={cn(sheetCloseClass, "sheet-close")}
+              className={cn(wordSheetCloseClass, "sheet-close")}
               aria-label={t("Close vocabulary")}
             >
               <Icon name="close" />

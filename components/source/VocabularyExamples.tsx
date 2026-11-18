@@ -42,10 +42,21 @@ export function VocabularyExamples({
   hanzi,
   lessonNumber,
   pronunciation,
+  hidden = false,
+  tight = false,
+  limit = exampleLimit,
+  onCount,
 }: {
   hanzi: string;
   lessonNumber: number | undefined;
   pronunciation: boolean;
+  /** Keep loading and report the count, but draw nothing (the short-phone sheet pages examples). */
+  hidden?: boolean;
+  /** Less space above the heading (the short-phone examples page). */
+  tight?: boolean;
+  /** At most this many examples are drawn (the count reported is unaffected). */
+  limit?: number;
+  onCount?: (count: number) => void;
 }) {
   const [loaded, setLoaded] = useState<{ key: string; examples: SourceObject[] } | null>(null);
   const key = `${hanzi}:${lessonNumber ?? ""}`;
@@ -66,14 +77,18 @@ export function VocabularyExamples({
     return () => controller.abort();
   }, [hanzi, lessonNumber, key]);
   const examples = loaded?.key === key ? loaded.examples : [];
-  if (!examples.length) return null;
+  const count = loaded?.key === key ? examples.length : null;
+  useEffect(() => {
+    if (count !== null) onCount?.(count);
+  }, [count, onCount]);
+  if (hidden || !examples.length) return null;
   return (
-    <section className="vocab-examples mt-5" aria-labelledby="vocab-examples-heading">
+    <section className={tight ? "vocab-examples mt-2" : "vocab-examples mt-5"} aria-labelledby="vocab-examples-heading">
       <h3 id="vocab-examples-heading" className="mt-0 mb-2">
         <T>Examples</T>
       </h3>
       <ul className="m-0 p-0 list-none grid gap-3">
-        {examples.map((sentence) => {
+        {examples.slice(0, limit).map((sentence) => {
           const line = String(sentence.hanzi);
           const pinyin = text(sentence.pinyin);
           const translation = text(sentence.learning_translation);
