@@ -12,7 +12,10 @@ function Switch({
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
-      className={cn(className)}
+      className={cn(
+        "relative after:content-[''] after:absolute after:-inset-x-[2px] after:-inset-y-[12px] focus-visible:[outline:3px_solid_var(--focus)]! focus-visible:outline-offset-4!",
+        className,
+      )}
       {...props}
     >
       <SwitchPrimitive.Thumb data-slot="switch-thumb" />

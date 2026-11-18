@@ -27,6 +27,8 @@ import { PronunciationNotice, SoundButton } from "@/components/pronunciation/Pro
 import { CharacterPracticeLinks, StudyActions, WritingBadge } from "@/components/progress/StudyProgress";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { VocabularyExamples } from "@/components/source/VocabularyExamples";
+import { useCompactSheet, useSheetOverflow, useTrimmedExamples, wordSheetClass, wordSheetCloseClass, wordSheetWritingClass } from "@/components/source/sheet-layout";
+import { cn } from "cn";
 import { StrokePractice } from "@/components/writing/StrokePracticeLazy";
 import { characters, object, records, strings, text } from "@/lib/corpus/content";
 import { lessonSourceHref } from "@/lib/corpus/ids";
@@ -90,6 +92,13 @@ export function ExpressWorldWords() {
   const [sheetPracticeChar, setSheetPracticeChar] = useState<string | null>(null);
   const [enrollNotice, setEnrollNotice] = useState<{ text: string; failed: boolean } | null>(null);
   const sheetTriggerRef = useRef<HTMLButtonElement | null>(null);
+  // The word sheet pages (word, examples) instead of scrolling when it is too tall.
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const [examplesPage, setExamplesPage] = useState(false);
+  const [exampleCount, setExampleCount] = useState(0);
+  const sheetOverflow = useSheetOverflow(sheetRef, selectedEntry?.locator.itemId ?? "", Boolean(selectedEntry) && !sheetPracticeChar);
+  const compactSheet = useCompactSheet() || sheetOverflow;
+  const trimExamples = useTrimmedExamples(sheetRef, compactSheet && examplesPage, selectedEntry?.locator.itemId ?? "");
 
   const nodeRecords = useMemo(() => indexNodes(worldNodes ?? []), [worldNodes]);
 
@@ -184,6 +193,8 @@ export function ExpressWorldWords() {
     sheetTriggerRef.current = trigger;
     setSheetPracticeChar(null);
     setEnrollNotice(null);
+    setExamplesPage(false);
+    setExampleCount(0);
     setSelectedEntry(entry);
   }
 
@@ -233,7 +244,7 @@ export function ExpressWorldWords() {
   if (resource.error) {
     return (
       <>
-        <PageHeading title={t("Word list")} back={{ href: "/express/hsk-1", label: t("Back") }} compact />
+        <PageHeading title={t("Word list")} back={{ href: "/express", label: t("Back") }} compact />
         <StudyAlert variant="error">
           <p><T>{resource.error}</T></p>
           <Button variant="secondary" onClick={resource.retry}>
@@ -328,7 +339,7 @@ export function ExpressWorldWords() {
                 <SelectTrigger id="word-go-to">
                   <SelectValue placeholder={t("A region")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper">
                   {filteredRegions.map((region) => (
                     <SelectItem key={region.id} value={String(region.order)}>
                       {region.title ?? t("Region {order}", { order: region.order })}
@@ -513,13 +524,13 @@ export function ExpressWorldWords() {
           }
         }}
       >
-        <SheetContent side="bottom" showCloseButton={false}>
+        <SheetContent side="bottom" ref={sheetRef} className={cn(wordSheetClass, "vocabulary-sheet")} showCloseButton={false}>
           <SheetClose asChild>
             <Button
               variant="ghost"
               size="icon"
               aria-label={t("Close details")}
-              className="absolute right-4 top-4"
+              className={cn(wordSheetCloseClass, "sheet-close")}
             >
               <CloseIcon size={18} aria-hidden="true" />
             </Button>
@@ -553,13 +564,15 @@ export function ExpressWorldWords() {
                 ) : null}
               </div>
 
-              <p className="meaning m-0">
-                {selectedMeaning ?? t("Meaning not supplied in the source.")}
-              </p>
+              {compactSheet && examplesPage ? null : (
+                <p className="meaning m-0">
+                  {selectedMeaning ?? t("Meaning not supplied in the source.")}
+                </p>
+              )}
 
               {sheetPracticeChar ? (
-                <div className="mt-4 grid gap-3">
-                  <Button variant="ghost" onClick={() => setSheetPracticeChar(null)} className="w-fit">
+                <div className={wordSheetWritingClass}>
+                  <Button variant="ghost" onClick={() => setSheetPracticeChar(null)}>
                     <ArrowLeftIcon size={16} aria-hidden="true" />
                     <T>Back to word</T>
                   </Button>
@@ -572,15 +585,27 @@ export function ExpressWorldWords() {
                 </div>
               ) : (
                 <>
+                  {compactSheet && examplesPage ? (
+                    <Button variant="ghost" className="-mt-2 w-fit" autoFocus onClick={() => setExamplesPage(false)}>
+                      <ArrowLeftIcon size={16} aria-hidden="true" />
+                      <T>Back to word</T>
+                    </Button>
+                  ) : null}
                   {text(selectedEntry.record.hanzi) ? (
                     <VocabularyExamples
                       hanzi={selectedHanzi}
                       lessonNumber={selectedEntry.locator.lessonNumber}
                       pronunciation
+                      hidden={compactSheet && !examplesPage}
+                      tight={compactSheet}
+                      limit={trimExamples ? 1 : undefined}
+                      onCount={setExampleCount}
                     />
                   ) : null}
+                  {compactSheet && examplesPage ? null : (
+                    <>
 
-                  <div className="mt-6 grid gap-2">
+                  <div className={cn("grid gap-2", compactSheet ? "mt-3" : "mt-6")}>
                     <h3 className="m-0 text-(length:--type-section)"><T>Practice one character</T></h3>
                     <div className="flex items-center flex-wrap gap-y-2 gap-x-3">
                       <WritingBadge status={getWordWritingStatus(selectedHanzi, writing.progress)} />
@@ -593,7 +618,7 @@ export function ExpressWorldWords() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <div className={cn("flex flex-wrap items-center gap-2", compactSheet ? "mt-3" : "mt-4")}>
                     <Button variant="secondary" onClick={() => void enrollSelected()}>
                       <T>Add to vocabulary review</T>
                     </Button>
@@ -607,7 +632,7 @@ export function ExpressWorldWords() {
                     ) : null}
                   </div>
 
-                  <div className="mt-4">
+                  <div className={compactSheet ? "mt-2" : "mt-4"}>
                     <StudyActions
                       id={selectedId}
                       label={selectedHanzi}
@@ -625,12 +650,20 @@ export function ExpressWorldWords() {
                       {enrollNotice.text}
                     </StudyAlert>
                   ) : null}
-
+                  {compactSheet && exampleCount > 0 ? (
+                    <div className="mt-1">
+                      <Button variant="ghost" onClick={() => setExamplesPage(true)}>
+                        <T>Examples</T>
+                      </Button>
+                    </div>
+                  ) : null}
                   <SourceDetails
                     source={selectedEntry.source}
                     verification={selectedEntry.verification}
                     id={selectedId}
                   />
+                    </>
+                  )}
                 </>
               )}
             </>

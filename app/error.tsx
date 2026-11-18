@@ -6,7 +6,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
   return (
     <StudyEmpty mascot>
       <h1><T>This page could not be opened</T></h1>
-      <p><T>Check that your textbook files are available, then try again.</T></p>
+      <p><T>This study content could not be opened right now. Try reloading the page.</T></p>
       <Button onClick={reset}><T>Try again</T></Button>
     </StudyEmpty>
   );

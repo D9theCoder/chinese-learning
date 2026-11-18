@@ -9,6 +9,7 @@ import { difficultyLabels, quizText } from "@/lib/quiz/labels";
 import type { ChoiceQuestion, FillQuestion, QuizConfig, QuizQuestion } from "@/lib/quiz/types";
 import { cn } from "cn";
 import { SealStamp } from "./QuizArt";
+import { useQuizMotionReduced } from "./use-prefers-reduced-motion";
 import {
   quizBlankClass,
   quizCardMetaClass,
@@ -45,9 +46,10 @@ export function QuestionCard({
   onPlay: () => void;
 }) {
   const t = useT();
+  const motionReduced = useQuizMotionReduced();
   return (
     <section
-      className={cn(quizCardPaperClass, "quiz-paper")}
+      className={cn(quizCardPaperClass(motionReduced), "quiz-paper")}
       data-result={feedback ? (feedback.correct ? "correct" : "wrong") : undefined}
       aria-labelledby="quiz-question"
     >
@@ -84,6 +86,7 @@ export function QuestionBody({
   onPlay: () => void;
 }) {
   const t = useT();
+  const motionReduced = useQuizMotionReduced();
   if (question.kind === "flash")
     return (
       <div className="[perspective:1100px] quiz-flash" data-flipped={state.flipped}>
@@ -93,7 +96,7 @@ export function QuestionBody({
             : t("What is {hanzi}? Recall its pinyin and meaning.", { hanzi: question.word.hanzi })}
         </h2>
         <div
-          className={cn(quizFlashInnerClass, "quiz-flash-inner")}
+          className={cn(quizFlashInnerClass(motionReduced), "quiz-flash-inner")}
           onClick={state.flipped ? undefined : flip}
           aria-hidden="true"
         >
@@ -134,7 +137,7 @@ export function QuestionBody({
         <p className={quizSentenceClass} lang="zh-Hans">
           {question.before}
           <span
-            className={cn(quizBlankClass, "quiz-blank")}
+            className={cn(quizBlankClass(motionReduced), "quiz-blank")}
             data-state={feedback ? (feedback.correct ? "correct" : "wrong") : "open"}
           >
             {feedback ? (
@@ -261,7 +264,7 @@ function ListenPrompt({
           <T>Checking device pronunciation…</T>
         </p>
       ) : (
-        <PronunciationNotice />
+        <PronunciationNotice required />
       )}
     </div>
   );

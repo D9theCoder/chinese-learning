@@ -137,7 +137,7 @@ function ListeningItemBody({
             {t("Checking device pronunciation…")}
           </p>
         ) : (
-          <PronunciationNotice />
+          <PronunciationNotice required />
         )}
       </div>
       <div className="grid grid-cols-2 gap-2.5" role="group" aria-label={t("Answers")}>

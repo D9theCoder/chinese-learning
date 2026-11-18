@@ -62,11 +62,40 @@
 .bottom-nav {
   --slide-bg: var(--accent);
   --slide-radius: var(--radius-control);
+  /* B4: five tabs stay on one row at any text size. The label follows the
+     learner's text size up to what a fifth of the phone width can hold, then
+     stops growing, so the labels never wrap or overlap. */
+  flex-wrap: nowrap;
+}
+.bottom-nav a {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: min(var(--type-micro), 3.4vw);
+}
+.bottom-nav a span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.main-content {
+  /* B5: whatever the bottom bar's real height, the last control ends above it. */
+  padding-bottom: max(calc(7.5rem + env(safe-area-inset-bottom)), calc(var(--chrome-nav, 0px) + 24px));
 }
 .main-content:has(> .writing-page) {
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--chrome-nav, 5rem) + 16px);
+}
+/* B5: while a checked-answer band is up (about 135px on a phone), the exercise's
+   Previous and Next stay scrollable above it. */
+.main-content:not([data-world-screen]):has([data-slot="result-band"]) {
+  padding-bottom: calc(var(--chrome-nav, 0px) + 11rem);
 }
 @media (min-width: 760px) {
+/* The rail's width, published so fixed bars (ResultBand) can stay clear of it. The
+   1320px frame is centred, so on wide screens the rail starts that far in. */
+:root { --rail-width: calc(205px + max(0px, (100vw - 1320px) / 2)); }
+/* B7: the checked-answer band spans the content column, not the rail beneath it.
+   Raised specificity so it outranks ui.css's `left: 0` without touching that file. */
+:root [data-slot="result-band"] { left: var(--rail-width, 0px); }
 .main-content:has(> .writing-page) { padding-bottom: 12px; }
 .main-content {
     padding: 40px 36px 60px;
@@ -111,9 +140,13 @@
 .brand-wordmark {
   min-width: 0;
   overflow-wrap: normal;
-  font-size: var(--type-brand);
+  /* Follows the text size up to what the phone header can hold beside its buttons. */
+  font-size: min(var(--type-brand), 5.2vw);
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  /* B4: at 200% text the name wraps onto two lines inside its own column
+     instead of running under the search and theme buttons. */
+  white-space: normal;
+  line-height: 1.15;
 }
 .brand-wordmark-ez { font-weight: 750; color: var(--selected-border); }
 .brand-wordmark-name { font-weight: 600; color: var(--primary); }
@@ -140,7 +173,9 @@
   background: rgb(255 255 255 / 0.08);
   color: var(--on-night);
 }
-.study-bar-search [data-slot="input-group"] input { text-overflow: ellipsis; }
+/* 44px touch target (DESIGN.md): the group and its field share one height. */
+.study-bar-search [data-slot="input-group"] { height: 44px; }
+.study-bar-search [data-slot="input-group"] input { height: 100%; text-overflow: ellipsis; }
 .study-bar-search [data-slot="input-group"] input::placeholder { color: var(--on-night-muted); }
 .study-bar-search [data-slot="input-group"] [data-slot="input-group-addon"] { color: var(--on-night-muted); }
 .study-bar-search [data-slot="input-group"] .key-hint { border-color: rgb(255 255 255 / 0.28); color: var(--on-night-muted); }
@@ -148,10 +183,9 @@
   border-color: var(--header-grid);
   background: var(--surface);
   color: var(--foreground);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--header-grid) 40%, transparent);
+  box-shadow: none;
 }
 .study-bar-search [data-slot="input-group"]:focus-within :is([data-slot="input-group-addon"], input::placeholder) { color: var(--muted-foreground); }
-.study-bar-search [data-slot="input-group"]:has(input:focus-visible) { outline-color: var(--glow); }
 .today-strip {
   display: flex;
   flex: none;
@@ -176,7 +210,6 @@
   transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
 .today-chip:hover { background: rgb(255 255 255 / 0.1); }
-.today-chip:focus-visible { outline-color: var(--glow); }
 .today-chip svg { color: var(--header-grid); flex: none; }
 .today-count { font-variant-numeric: tabular-nums; }
 .today-label { color: var(--on-night-muted); font-weight: 500; }
@@ -194,4 +227,14 @@
   .today-chip .today-goal { display: none; }
   .today-goal-count { display: inline; }
   .today-chip { padding: 0 8px; gap: 5px; }
+}
+
+/* Floating menus sit above the sheet (51) at the documented 60. Overrides the
+   registry's z-50 utility from here because the shadcn source stays untouched. */
+[data-slot="select-content"],
+[data-slot="popover-content"] { z-index: 60; }
+
+/* A select list never grows into the fixed bottom bar. */
+[data-slot="select-content"] {
+  max-height: min(320px, calc(var(--radix-select-content-available-height) - var(--chrome-nav, 0px)));
 }

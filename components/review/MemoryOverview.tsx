@@ -29,7 +29,7 @@ export function MemoryOverview({
     <section aria-labelledby="memory-title" className="mt-9">
       <h2 id="memory-title"><T>Your memory</T></h2>
       <div
-        className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-muted"
+        className="mt-3 flex h-3.5 overflow-hidden rounded-(--radius-control) bg-muted"
         role="img"
         aria-label={stages.map((item) => `${counts[item.stage]} ${t(item.label).toLowerCase()}`).join(", ")}
       >

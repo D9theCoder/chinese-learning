@@ -65,7 +65,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
   const fuse = useRef<SVGSVGElement>(null);
   // Listen and pick starts its speed-bonus clock on the first play, not on arrival.
   const [heardKey, setHeardKey] = useState("");
-  const { ready, storageError, best } = useQuizSession({ config, deck, href, state, dispatch });
+  const { ready, storageError, tabConflict, takeOver, best } = useQuizSession({ config, deck, href, state, dispatch });
 
   // Each question starts its speed-bonus clock and takes focus for screen readers.
   const questionKey = `${state.index}:${question?.id ?? ""}`;
@@ -209,6 +209,20 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
         reduced={reduced}
         fuse={fuse}
       />
+
+      {tabConflict ? (
+        <StudyAlert variant="warning">
+          <p><T>Another tab opened or updated this quiz. Saving is paused here so progress is not overwritten.</T></p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" size="sm" variant="secondary" onClick={takeOver}>
+              <T>Take over here</T>
+            </Button>
+            <Button asChild size="sm" variant="ghost">
+              <Link href="/quiz"><T>Change quiz setup</T></Link>
+            </Button>
+          </div>
+        </StudyAlert>
+      ) : null}
 
       <QuestionCard
         key={questionKey}

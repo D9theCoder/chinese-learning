@@ -35,7 +35,10 @@ describe("SlidingGroup", () => {
       </Tabs>,
     );
     expect(container.querySelectorAll('[data-slot="slide-indicator"]')).toHaveLength(1);
-    expect(screen.getByRole("tab", { name: "A" }).getAttribute("data-state")).toBe("active");
+    const activeTab = screen.getByRole("tab", { name: "A" });
+    expect(activeTab.getAttribute("data-state")).toBe("active");
+    expect(activeTab.className).not.toContain("focus-visible:ring-");
+    expect(activeTab.className).not.toContain("focus-visible:outline-1");
   });
 });
 

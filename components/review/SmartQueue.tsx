@@ -19,7 +19,7 @@ const reasonLabels: Record<QueueReason, string> = {
 /** Keeps review supplied without manual enrollment: on arrival it tops the
  * waiting pile up from the learner's own study and says what it added and why.
  * Every addition can be taken back, and the whole behaviour can be turned off. */
-export function SmartQueue({ onChange }: { onChange: () => void }) {
+export function SmartQueue({ onChange, hideIntro = false }: { onChange: () => void; hideIntro?: boolean }) {
   const t = useT();
   const [enabled, setEnabled] = useState(true);
   const [fill, setFill] = useState<QueueFill | null>(null);
@@ -81,9 +81,11 @@ export function SmartQueue({ onChange }: { onChange: () => void }) {
         </StudyAlert>
       ) : null}
       <p className="m-0 flex flex-wrap items-center gap-x-2 text-(length:--type-label) text-muted-foreground">
-        <SparklesIcon aria-hidden="true" className="size-[16px]" />
+        <SparklesIcon aria-hidden="true" className="size-4 shrink-0" />
         {enabled
-          ? t("Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study.")
+          ? hideIntro
+            ? t("Auto-add from study")
+            : t("Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study.")
           : t("Automatic cards are off. Only cards you add yourself are reviewed.")}
         <Button type="button" variant="link" aria-pressed={enabled} onClick={toggle}>
           {enabled ? t("Turn off") : t("Turn on")}

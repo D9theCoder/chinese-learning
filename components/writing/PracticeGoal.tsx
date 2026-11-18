@@ -31,7 +31,7 @@ export function PracticeGoal() {
       <div className="min-w-0 flex-[1_1_220px]">
         <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
           {summary.goalMet ? <CheckIcon aria-hidden="true" className="size-[18px] text-gold" /> : null}
-          {summary.goalMet ? t("Daily goal met") : `${summary.goal - summary.today} more to reach today's goal`}
+          {summary.goalMet ? t("Daily goal met") : t("{count} more to reach today's goal", { count: summary.goal - summary.today })}
         </p>
         <Progress
           cells
@@ -41,7 +41,8 @@ export function PracticeGoal() {
           max={summary.goal}
           complete={summary.goalMet}
         />
-        <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted">
+        {/* On a phone the line above and the cells already say it; keep it for screen readers. */}
+        <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted max-md:sr-only">
           <T params={{ today: summary.today, goal: summary.goal }}>{"{today} of {goal} characters today"}</T>
         </p>
       </div>

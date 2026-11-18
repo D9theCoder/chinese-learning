@@ -129,7 +129,7 @@ html.reader-smooth-scroll {
   flex: none;
 }
 .phonetic-tile-letter {
-  font-size: 1.3rem;
+  font-size: var(--type-title-compact);
   font-weight: 650;
   line-height: 1.1;
   overflow-wrap: normal;

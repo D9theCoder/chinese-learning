@@ -1,0 +1,50 @@
+FAIL m-light-vocab-sheet-from-lesson: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#dc2-ec1-l01-s02 button:has-text("你")').first()
+
+OK m-light-world-words-sheet
+FAIL m-light-select-menu-open: TimeoutError: page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('.character-picker-lesson') to be visible
+
+OK m-light-world-words-select-open
+OK m-light-quiz-play-answered
+OK m-light-home-other-activity
+OK m-light-world-level-practice
+FAIL d-light-vocab-sheet-from-lesson: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#dc2-ec1-l01-s02 button:has-text("你")').first()
+
+OK d-light-world-words-sheet
+FAIL d-light-select-menu-open: TimeoutError: page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('.character-picker-lesson') to be visible
+
+OK d-light-world-words-select-open
+OK d-light-quiz-play-answered
+OK d-light-home-other-activity
+OK d-light-world-level-practice
+FAIL m-dark-vocab-sheet-from-lesson: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#dc2-ec1-l01-s02 button:has-text("你")').first()
+
+OK m-dark-world-words-sheet
+FAIL m-dark-select-menu-open: TimeoutError: page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('.character-picker-lesson') to be visible
+
+OK m-dark-world-words-select-open
+OK m-dark-quiz-play-answered
+OK m-dark-home-other-activity
+FAIL d-dark-vocab-sheet-from-lesson: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#dc2-ec1-l01-s02 button:has-text("你")').first()
+
+OK d-dark-world-words-sheet
+FAIL d-dark-select-menu-open: TimeoutError: page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('.character-picker-lesson') to be visible
+
+OK d-dark-world-words-select-open
+OK d-dark-quiz-play-answered
+OK d-dark-home-other-activity

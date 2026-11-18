@@ -180,6 +180,31 @@
 .night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
   color: var(--on-night);
 }
+/* Default size: 40px options inside the track, with a pseudo hit area that makes
+   each tab a 44px target without moving the visuals. The toolbar size below
+   overrides the inset. */
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
+  position: relative;
+}
+[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"])::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  /* The shared tabs trigger carries a 2px-high after: utility (an underline
+     hook); without this the pseudo box would be 2px tall, not 44px. */
+  height: auto;
+}
+/* The Selection Rule in dark: the selected thumb is the highest-emphasis state,
+   never darker than its track. A surface-coloured thumb on the muted track
+   measures 1.1:1, so the dark thumb lifts toward primary (2.2:1 on the muted
+   track, 1.7:1 on the night-panel track) and takes the light primary-edge. */
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]) {
+  --slide-bg: color-mix(in srgb, var(--surface) 70%, var(--primary));
+}
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]) > .slide-indicator,
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]):not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  box-shadow: inset 0 -2px 0 var(--primary-edge);
+}
 /* Toolbar size: 36px visual height inside a 44px hit area. */
 [data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) { padding: 3px; }
 [data-segmented][data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {
@@ -225,8 +250,8 @@
   border-bottom-color: var(--primary-edge);
 }
 [data-slot="switch"]:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 [data-slot="switch"]:disabled {
   cursor: default;
@@ -430,7 +455,7 @@
   }
 }
 .hub-tile[data-featured] { justify-content: flex-end; min-height: 368px; padding: 224px 28px 28px; }
-.hub-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.hub-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .hub-tile[data-featured]:focus-visible { outline-color: var(--glow); outline-offset: -6px; }
 .hub-tile[data-featured][data-ink]:focus-visible { outline-color: var(--primary); }
 .hub-tile > :is(.hub-title, .hub-description, .hub-detail) { position: relative; z-index: 2; }
@@ -744,6 +769,13 @@
   line-height: 1.5;
   color: var(--foreground);
 }
+/* Dark: the quiet buttons of a band keep a surface face, which is the same
+   value as the band (1.1:1). They take the lifted face of the selected thumb
+   (2.3:1 on the danger band) with its light edge. */
+:root[data-theme="dark"]:not(:has([data-world-screen])) .result-band-actions [data-slot="button"]:is([data-variant="secondary"], [data-variant="outline"]) {
+  background: color-mix(in srgb, var(--surface) 70%, var(--primary));
+  border-color: var(--primary-edge);
+}
 .result-band-actions {
   display: flex;
   flex-wrap: wrap;
@@ -863,9 +895,9 @@
   min-width: 24px;
   height: 24px;
   padding: 0 6px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-inner);
   background: var(--muted);
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: var(--type-micro);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

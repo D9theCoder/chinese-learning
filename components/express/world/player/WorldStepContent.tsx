@@ -90,7 +90,7 @@ export function WorldStepContent({
             return (
               <div key={`${step.id}-${index}`} className="grid gap-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-(length:--type-label) font-semibold text-gold">
+                  <span className="text-(length:--type-label) font-semibold text-success-text">
                     {speaker?.name ?? line.castId}
                   </span>
                   {available ? (

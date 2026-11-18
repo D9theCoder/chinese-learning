@@ -109,7 +109,7 @@ test("Review smart queue auto-adds cards with reasons and supports undo and disa
   await page.goto("/lessons/1");
   await expectRevealed(page);
   await page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Mark studied", exact: true }).click();
-  await expect(page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Studied · undo", exact: true })).toBeVisible();
+  await expect(page.locator("#dc2-ec1-l01-s01").getByRole("button", { name: "Mark studied", exact: true, pressed: true })).toBeVisible();
 
   await page.goto("/review");
   await expectRevealed(page);
@@ -182,6 +182,9 @@ test("Vocabulary search merges gongzuo into one row showing multiple senses and 
   await row.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  // A sheet taller than its viewport pages instead of scrolling; the lessons live one page in.
+  const lessonsPage = dialog.getByRole("button", { name: "In your lessons", exact: true });
+  if (await lessonsPage.count()) await lessonsPage.click();
   await expect(dialog.locator(".vocabulary-occurrences a")).toHaveCount(2);
 });
 

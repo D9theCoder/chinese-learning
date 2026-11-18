@@ -60,7 +60,7 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
           <GeChanSprite ground="night" mood="neutral" className="aspect-[2/3] h-[clamp(150px,30dvh,260px)] w-auto" />
         ) : null}
         <div className="grid max-w-md gap-2 text-center" aria-live="polite">
-          <p className="m-0 text-(length:--type-label) font-semibold text-gold">{line.name}</p>
+          <p className="m-0 text-(length:--type-label) font-semibold text-on-night-muted">{line.name}</p>
           <p className="m-0 rounded-2xl bg-on-night px-4 py-3.5 text-(length:--type-body) leading-snug text-night">{line.text}</p>
         </div>
       </div>

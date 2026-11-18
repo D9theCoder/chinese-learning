@@ -51,13 +51,24 @@ test("search groups repeated words and keeps their original lesson links", async
   await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toHaveCount(1);
   await page.getByRole("button", { name: /^你们, .*open details$/ }).click();
   const occurrences = page.locator(".vocabulary-occurrences a");
+  // A sheet too short for everything pages its content; the lessons are one tap away then.
+  const openLessons = async () => {
+    // Examples load after the sheet opens and can flip it to paged, so wait for them first.
+    await expect(page.getByText("Examples", { exact: true }).first()).toBeVisible();
+    const pager = page.getByRole("button", { name: "In your lessons", exact: true });
+    if (await pager.count()) await pager.click();
+  };
+  await openLessons();
   await expect(occurrences).toHaveCount(2);
   for (const [index, lesson] of [1, 5].entries()) {
     await occurrences.nth(index).click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(`/lessons/${lesson}`);
     await expect(page.locator("[data-source-target] .zh").first()).toHaveText("你们");
     await expect(page.locator("[data-source-target]")).toBeInViewport();
-    if (index === 0) await page.goBack();
+    if (index === 0) {
+      await page.goBack();
+      await openLessons();
+    }
   }
 });
 
@@ -86,7 +97,7 @@ test("section study and flags survive reload and support quick return", async ({
   await expect(page.getByRole("heading", { name: "HSK 1", exact: true })).toBeVisible();
   const lockedHsk2 = page.getByLabel("HSK 2: locked, coming later");
   await expect(lockedHsk2).toBeVisible();
-  await expect(lockedHsk2).toHaveAttribute("tabindex", "0");
+  await expect(lockedHsk2).not.toHaveAttribute("tabindex", "0");
   await expect(page.getByRole("link", { name: /HSK 2/ })).toHaveCount(0);
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 section studied");
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 flagged");

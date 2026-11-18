@@ -40,7 +40,7 @@ export function Trail({ trail, hook }: { trail: TrailModel; hook: string }) {
   const stageVars: Vars = { "--hm": `${trail.phone.height}px`, "--hd": `${trail.desktop.height}px` };
 
   return (
-    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]">
+    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_20px,black_calc(100%-20px),transparent)] lg:[mask-image:none]">
       <div className="relative h-(--hm) w-full lg:h-(--hd)" style={stageVars}>
         <Route layout={trail.phone} trail={trail} className="lg:hidden" />
         <Route layout={trail.desktop} trail={trail} className="hidden lg:block" />

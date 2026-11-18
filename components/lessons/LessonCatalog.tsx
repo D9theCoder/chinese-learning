@@ -198,7 +198,6 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
                   {run.levels.map((level) => (
                     <li
                       key={level.id}
-                      tabIndex={0}
                       aria-label={t("HSK {level}: locked, coming later", { level: level.hskLevel })}
                       data-locked-level={level.id}
                       className="flex min-h-[72px] items-center gap-4 rounded-(--radius) border border-dashed border-border bg-muted px-[22px] py-4"

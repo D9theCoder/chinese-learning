@@ -66,6 +66,25 @@ describe("icon set", () => {
     }
     expect(css).toContain('data-celebrations="off"');
   });
+
+  it("renders SettingsIcon as a geared wheel with one punched accent and open axle bore", () => {
+    const { container } = render(<icons.SettingsIcon size={16} />);
+    const svg = container.querySelector('svg[data-icon="settings"]')!;
+    expect(svg).toBeTruthy();
+    expect(svg.getAttribute("width")).toBe("16");
+    expect(svg.getAttribute("height")).toBe("16");
+    const gear = svg.querySelector('g[data-part="gear"]')!;
+    expect(gear).toBeTruthy();
+    const accent = gear.querySelector('path[fill="var(--icon-accent)"]')!;
+    expect(accent.getAttribute("stroke")).toBe("none");
+    expect(accent.getAttribute("fill-rule")).toBe("evenodd");
+    const strokedPaths = [...gear.querySelectorAll("path")].filter(
+      (node) => node.getAttribute("fill") !== "var(--icon-accent)",
+    );
+    expect(strokedPaths).toHaveLength(1);
+    expect(strokedPaths[0]?.getAttribute("d")?.trim().endsWith("Z")).toBe(true);
+    expect(gear.querySelector('circle[cx="12"][cy="12"]')).toBeTruthy();
+  });
 });
 
 describe("Icon", () => {

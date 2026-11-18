@@ -240,7 +240,13 @@ function HubTile({
   const shared = {
     href,
     ref: setTile,
-    className: ["hub-tile", className].filter(Boolean).join(" "),
+    className: [
+      "hub-tile",
+      !featured ? "focus-visible:[outline:3px_solid_var(--focus)]! focus-visible:outline-offset-4!" : "",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" "),
     "data-attention": attention ? "" : undefined,
     "data-area": area,
     ...handlers,

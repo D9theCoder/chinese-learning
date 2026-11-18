@@ -60,7 +60,7 @@ export function ScrambleItem({
       </div>
 
       <div
-        className="flex min-h-14 flex-wrap items-center justify-center gap-2 rounded-(--radius) border border-border bg-surface/70 p-2.5"
+        className="flex min-h-14 flex-wrap items-center justify-center gap-2 rounded-(--radius) bg-surface p-2.5"
         role="group"
         aria-label={t("Your sentence")}
       >

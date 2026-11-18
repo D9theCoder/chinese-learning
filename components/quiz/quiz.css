@@ -2,11 +2,16 @@
    night stage lit by paper lanterns. Colors extend the existing teal, mint,
    and tone-red family; motion respects the global reduced-motion block. */
 
-/* Dark theme: paper becomes a dark card on the night stage; feedback keeps
-   its cinnabar and mint meaning at dark-ground contrast. */
+/* Dark theme: paper becomes a lifted teal card on the night stage (1.5:1 against
+   --night, DESIGN.md "Dark quiz paper"; a static panel, so no border and no 3px
+   edge); feedback keeps its cinnabar and mint meaning at dark-ground contrast.
+   Supporting text on the paper uses the on-night muted ink (4.9:1 on it; the
+   usual dark muted ink measures 4.2:1 there). */
 :root[data-theme="dark"] :is(.quiz-setup, .quiz-stage) {
-  --quiz-paper: #142a2e;
-  --quiz-paper-hover: #1b3539;
+  --quiz-paper: #28464b;
+  --quiz-paper-hover: #2e5056;
+  --muted-foreground: var(--on-night-muted);
+  --quiz-edge: var(--night-deep);
   --quiz-correct-border: #5fae92;
   --quiz-wrong-bg: #3b1e21;
   --quiz-wrong-text: #f6a9ac;
@@ -121,12 +126,14 @@
 .quiz-loadout-row .quiz-loadout-label { min-width: 72px; }
 .quiz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .quiz-chip[data-slot="button"] {
+  position: relative;
   min-width: 44px;
   min-height: 40px;
   padding: 0 10px;
   border: 0;
   border-radius: var(--radius-inner);
   background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 -2px 0 var(--night-deep);
   color: var(--on-night);
   font-size: var(--type-label);
   font-weight: 600;
@@ -134,8 +141,16 @@
   cursor: pointer;
   transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
+/* A 44px hit area around the 40px chip; the visual height is unchanged. */
+.quiz-chip[data-slot="button"]::after { content: ""; position: absolute; inset: -2px 0; }
 .quiz-chip[data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); }
 .quiz-chip[data-slot="button"][aria-pressed="true"] { background: var(--surface); color: var(--primary); box-shadow: inset 0 -2px 0 var(--control-edge); }
+/* Dark: a surface chip is darker than the idle chip, so the selected chip lifts
+   toward primary like the segmented thumb (1.7:1 on the idle chip) with a light edge. */
+:root[data-theme="dark"] .quiz-chip[data-slot="button"][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--surface) 70%, var(--primary));
+  box-shadow: inset 0 -2px 0 var(--primary-edge);
+}
 .quiz-status { margin: 0 0 10px; color: var(--on-night-muted); }
 .quiz-start .quiz-start-button[data-slot="button"] { min-height: 48px; font-size: var(--type-subheading); }
 
@@ -299,6 +314,9 @@
 .quiz-mode-art .art-pitch { fill: var(--quiz-gold); }
 .quiz-mode-art .art-gap { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .quiz-mode-art .art-tile { fill: var(--quiz-gold); }
+/* Dark: the foreground ink is off-white, which sits on the gold tile at 1.5:1;
+   night ink holds 9:1 there. */
+:root[data-theme="dark"] .quiz-mode-art .art-tile + .art-glyph { fill: var(--quiz-night-deep); }
 .quiz-mode-art .art-flip { transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-flip-back { transform: scaleX(0); }
 .quiz-mode-art .art-glyph-pinyin { font-size: 19px; fill: var(--primary); }
@@ -717,9 +735,12 @@
   .quiz-flash[data-flipped="true"] .quiz-flash-front { visibility: hidden; }
 }
 
-.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; }
-.quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); }
-.quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); }
+.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; border-bottom: 3px solid var(--control-edge); }
+.quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); border-bottom-color: var(--danger-edge); }
+.quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); border-bottom-color: var(--accent-edge); }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-stage .quiz-rate[data-slot="button"]:active:not(:disabled) { border-bottom-width: 1px; padding-top: 12px; }
+}
 .quiz-stage .quiz-rate[data-rate="missed"]:hover { background: var(--quiz-missed-hover); }
 .quiz-stage .quiz-rate[data-rate="knew"]:hover { background: var(--quiz-knew-hover); }
 
@@ -730,8 +751,9 @@
   justify-content: flex-start;
   gap: 12px;
   min-height: 58px;
-  padding: 10px 14px 10px 10px;
-  border: 1.5px solid transparent;
+  padding: 10px 14px 8px 10px;
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--quiz-edge, var(--control-edge));
   border-radius: var(--radius-control);
   background: var(--quiz-paper);
   color: var(--foreground);
@@ -745,7 +767,12 @@
     opacity 300ms ease;
 }
 .quiz-stage .quiz-choice[data-slot="button"]:hover:not(:disabled) { background: var(--quiz-paper-hover); border-color: var(--quiz-gold); }
-.quiz-stage .quiz-choice[data-slot="button"]:active:not(:disabled) { transform: scale(0.98); }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-stage .quiz-choice[data-slot="button"]:active:not(:disabled) {
+    border-bottom-width: 1px;
+    padding-top: 12px;
+  }
+}
 .quiz-choices[data-lang="zh"] .quiz-choice-text { font-size: var(--type-chinese-compact); font-weight: 450; letter-spacing: 0.03em; }
 
 .quiz-stage .quiz-choice[data-slot="button"]:disabled { opacity: 1; cursor: default; }
@@ -753,7 +780,7 @@
 .quiz-stage .quiz-match .quiz-choice[data-result="wrong"], .quiz-stage .quiz-scramble .quiz-choice[data-result="wrong"] { animation: card-shake 420ms ease-in-out; }
 .quiz-stage .quiz-choice[data-result="idle"] { opacity: 0.45 !important; }
 .quiz-stage .quiz-choice[data-result="correct"] { background: var(--accent); border-color: var(--quiz-correct-border); color: var(--primary); animation: choice-correct 480ms var(--quiz-ease-spring); }
-.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--quiz-correct-border); color: #ffffff; }
+.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--area-lessons-edge); color: #ffffff; }
 .quiz-stage .quiz-choice[data-result="wrong"] { background: var(--quiz-wrong-bg); border-color: var(--quiz-cinnabar); color: var(--quiz-wrong-text); }
 .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { background: var(--quiz-cinnabar); color: #ffffff; }
 
@@ -771,6 +798,9 @@
 .quiz-feedback[data-correct="false"] h2 { color: var(--error-text); }
 .quiz-feedback h2 svg { width: 22px; height: 22px; flex: none; }
 .quiz-feedback .quiz-primary { margin-top: 12px; }
+/* The stage scrolls, so a long explanation would push the next action below the fold:
+   pin it to the stage's bottom edge (it sits in flow when everything fits). */
+.quiz-feedback .quiz-primary[data-slot="button"] { position: sticky; bottom: 8px; z-index: 3; }
 @keyframes feedback-rise { from { opacity: 0.4; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 @keyframes reward-burst { to { box-shadow: 0 0 0 14px rgb(227 181 79 / 0); } }
@@ -887,3 +917,30 @@
   color: var(--on-night);
 }
 .quiz-loadout .quiz-help[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); color: var(--on-night); }
+
+/* Key badges (1 to 4): 4.5:1 text on their well in both themes, nested-in-control
+   8px corners (DESIGN.md radius scale). */
+.quiz-stage .quiz-choice-key { border-radius: var(--radius-inner); background: var(--muted); color: var(--foreground); }
+/* Dark: white on the lighter result colours measures 2.6:1 and 3.3:1, so the
+   result badges take night ink (6.4:1 and 5.1:1). */
+:root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--quiz-correct-border); color: var(--night-deep); }
+:root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { color: var(--night-deep); }
+
+/* "Celebrations off" mutes the quiz's rewards the same way the Express world does:
+   lantern glow and smoke, shield arcs, reward meter, flames, answer bursts and the
+   mode-art hover loops hold their resting picture. */
+:root[data-celebrations="off"] :is(
+  .quiz-lantern[data-lit] .lantern-glow,
+  .quiz-lantern[data-lit] .lantern-smoke,
+  .quiz-shield-arc path,
+  .quiz-reward-meter span[data-filled="true"],
+  .quiz-flame[data-level] .flame-body,
+  .quiz-blank ins,
+  .quiz-choice[data-result="correct"],
+  .quiz-match .quiz-choice[data-result="wrong"],
+  .quiz-choice[data-split],
+  .quiz-mode-art,
+  .quiz-mode-art *
+) {
+  animation: none;
+}

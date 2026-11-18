@@ -11,6 +11,7 @@ import type { QuizConfig, QuizQuestion } from "@/lib/quiz/types";
 import { cn } from "cn";
 import { ComboFlame, Lantern } from "./QuizArt";
 import { BonusTimer, Solution } from "./QuizParts";
+import { useQuizMotionReduced } from "./use-prefers-reduced-motion";
 import {
   quizComboValueClass,
   quizFeedbackPaperClass,
@@ -57,6 +58,7 @@ export function QuizHud({
   fuse: React.RefObject<SVGSVGElement | null>;
 }) {
   const t = useT();
+  const motionReduced = useQuizMotionReduced();
   return (
     <>
       <header className={quizHudClass}>
@@ -83,8 +85,8 @@ export function QuizHud({
         </div>
         <p className={quizScoreClass} aria-label={t("Score {score}", { score: state.score })}>
           <span className="tabular-nums quiz-number">{state.score.toLocaleString("en")}</span>
-          {feedback?.correct ? (
-            <span className={quizPointsPopClass} key={state.answers.length} aria-hidden="true">
+          {feedback?.correct && !motionReduced ? (
+            <span className={quizPointsPopClass(motionReduced)} key={state.answers.length} aria-hidden="true">
               +{feedback.points}
             </span>
           ) : null}
@@ -158,9 +160,10 @@ export function QuizFeedback({
   onNext: () => void;
 }) {
   const t = useT();
+  const motionReduced = useQuizMotionReduced();
   return (
     <section
-      className={cn(quizFeedbackPaperClass, "quiz-feedback quiz-paper")}
+      className={cn(quizFeedbackPaperClass(motionReduced), "quiz-feedback quiz-paper")}
       data-correct={feedback.correct}
       aria-labelledby="quiz-feedback-title"
     >
@@ -186,7 +189,7 @@ export function QuizFeedback({
       </h2>
       {feedback.reward ? (
         <p className={quizRewardClass}>
-          <span className={quizRewardBurstClass} aria-hidden="true" />
+          <span className={quizRewardBurstClass(motionReduced)} aria-hidden="true" />
           <T params={{ count: rewardEvery }}>{"{count} in a row:"}</T> <T>{rewardText[feedback.reward]}</T>
         </p>
       ) : null}

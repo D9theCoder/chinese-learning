@@ -156,7 +156,7 @@ export function VoiceSetting() {
           onClick={() => speech.current?.speak("voice-test", sample)}
         >
           {speaking ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
-          {speaking ? t("Stop") : t("Play a test sentence")}
+          {t("Play a test sentence")}
         </Button>
       </SettingRow>
       {test?.status === "error" || test?.status === "unavailable" || test?.status === "unsupported" ? (

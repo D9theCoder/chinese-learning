@@ -22,6 +22,7 @@ import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { FloatingFunFact } from "@/components/express/FloatingFunFact";
+import { PageHeading } from "@/components/navigation/PageHeading";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
@@ -76,19 +77,16 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     return (
       <StudyEmpty>
         <h1>{t("Your study space")}</h1>
-        <p>{t("Your lessons could not be loaded. Check that the textbook files are connected, then reload.")}</p>
+        <p>{t("Your lessons could not be loaded right now. Check your connection and try reloading.")}</p>
       </StudyEmpty>
     );
   return (
     <>
-      <div className="mb-[30px]">
-        <h1>{t("Your study space")}</h1>
-        <p className="text-muted-foreground">{t("Read at your pace. Practice what you learn.")}</p>
-      </div>
+      <PageHeading title={t("Your study space")} description={t("Read at your pace. Practice what you learn.")} />
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
           ref={setHeroSurface}
-          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-28 mb-7 lg:mb-0 lg:p-9 lg:pt-24"
+          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-40 md:pt-44 mb-7 lg:mb-0 lg:p-9 lg:pt-24"
           {...heroHandlers}
         >
           <InkLayers glyph={studyMark} bind={heroBind} />

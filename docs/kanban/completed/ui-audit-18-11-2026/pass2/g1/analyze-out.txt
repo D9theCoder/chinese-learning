@@ -1,0 +1,460 @@
+=== SWEEP: OVERFLOW X > 0 ===
+
+=== SWEEP: SMALL TOUCH TARGETS (<44px) SUMMARY ===
+  [d] BUTTON 42x24px '' -> /settings
+  [d] BUTTON 44x30px '10' -> /quiz, /settings
+  [d] BUTTON 44x30px '20' -> /quiz, /settings
+  [d] BUTTON 44x30px '3' -> /settings
+  [d] BUTTON 87x30px '3, strict' -> /quiz, /settings
+  [d] BUTTON 44x30px '30' -> /quiz, /settings
+  [d] BUTTON 44x30px '5' -> /settings
+  [d] BUTTON 105x30px '5, relaxed' -> /quiz, /settings
+  [d] BUTTON 44x40px 'All' -> /quiz
+  [d] BUTTON 83x40px 'All 50' -> /vocabulary?q=你
+  [d] BUTTON 167x30px 'Bahasa Indonesia' -> /settings
+  [d] BUTTON 44x40px 'Chapter 10: Are You Busy This Sunda' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 11: I Eat at the School Can' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 12: What Would You Like, Te' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 13: I Have Moved to a New P' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 14: I Bought a Sweater' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 15: Can College Students Ha' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 1: Hello' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 2: Which Country Are You fr' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 3: What's Your Name' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 4: Do You Study French' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 5: How Many People Are Ther' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 6: How Much Is Half a Kilog' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 7: Where Is the Bank of Chi' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 8: What's the Date Today' -> /quiz
+  [d] BUTTON 44x40px 'Chapter 9: What's Your Plan for Tod' -> /quiz
+  [d] BUTTON 62x30px 'Dark' -> /settings
+  [d] BUTTON 62x30px 'Easy' -> /quiz, /settings
+  [d] BUTTON 83x30px 'English' -> /settings
+  [d] BUTTON 36x36px 'Filters' -> /express/grammar, /express/words
+  [d] BUTTON 53x30px 'Full' -> /settings
+  [d] BUTTON 98x30px 'Full page' -> /settings
+  [d] BUTTON 138x40px 'Grammar 10' -> /vocabulary?q=你
+  [d] BUTTON 63x30px 'Hard' -> /quiz, /settings
+  [d] BUTTON 78x30px 'Higher' -> /settings
+  [d] BUTTON 77x30px 'Larger' -> /settings
+  [d] BUTTON 66x30px 'Light' -> /settings
+  [d] BUTTON 73x30px 'Lower' -> /settings
+  [d] BUTTON 131x30px 'Match device' -> /settings
+  [d] BUTTON 89x30px 'Medium' -> /quiz, /settings
+  [d] BUTTON 85x30px 'Natural' -> /settings
+  [d] BUTTON 83x30px 'Normal' -> /settings
+  [d] BUTTON 48x30px 'Off' -> /settings
+  [d] BUTTON 74x30px 'Paged' -> /settings
+  [d] BUTTON 68x30px 'Quiet' -> /settings
+  [d] BUTTON 87x30px 'Regular' -> /settings
+  [d] BUTTON 89x30px 'Relaxed' -> /settings
+  [d] BUTTON 146x40px 'Sentences 38' -> /vocabulary?q=你
+  [d] BUTTON 62x30px 'Slow' -> /settings
+  [d] BUTTON 71x30px 'Study' -> /settings
+  [d] BUTTON 76x30px 'Subtle' -> /settings
+  [d] BUTTON 143x40px 'Vocabulary 2' -> /vocabulary?q=你
+  [d] INPUT 26x44px 'Choose a backup to restore' -> /settings
+  [d] INPUT 460x37px 'Search words, grammar, sentences' -> /, /express/grammar, /express/words, /lessons, /lessons/1 (+5 more)
+  [m] BUTTON 44x30px '10' -> /quiz
+  [m] BUTTON 44x30px '20' -> /quiz
+  [m] BUTTON 87x30px '3, strict' -> /quiz
+  [m] BUTTON 44x30px '30' -> /quiz
+  [m] BUTTON 105x30px '5, relaxed' -> /quiz
+  [m] BUTTON 44x40px 'All' -> /quiz
+  [m] BUTTON 83x40px 'All 50' -> /vocabulary?q=你
+  [m] BUTTON 44x40px 'Chapter 10: Are You Busy This Sunda' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 11: I Eat at the School Can' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 12: What Would You Like, Te' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 13: I Have Moved to a New P' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 14: I Bought a Sweater' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 15: Can College Students Ha' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 1: Hello' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 2: Which Country Are You fr' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 3: What's Your Name' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 4: Do You Study French' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 5: How Many People Are Ther' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 6: How Much Is Half a Kilog' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 7: Where Is the Bank of Chi' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 8: What's the Date Today' -> /quiz
+  [m] BUTTON 44x40px 'Chapter 9: What's Your Plan for Tod' -> /quiz
+  [m] BUTTON 62x30px 'Easy' -> /quiz
+  [m] BUTTON 36x36px 'Filters' -> /express/grammar, /express/words
+  [m] BUTTON 138x40px 'Grammar 10' -> /vocabulary?q=你
+  [m] BUTTON 63x30px 'Hard' -> /quiz
+  [m] BUTTON 89x30px 'Medium' -> /quiz
+  [m] BUTTON 146x40px 'Sentences 38' -> /vocabulary?q=你
+  [m] BUTTON 143x40px 'Vocabulary 2' -> /vocabulary?q=你
+
+=== STATES: OVERFLOW X > 0 ===
+
+=== STATES: SMALL TARGETS (<44px) ===
+  [m-light-vocab-search-detail] BUTTON 83x40px 'All 50' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-search-detail] BUTTON 143x40px 'Vocabulary 2' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-search-detail] BUTTON 138x40px 'Grammar 10' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-search-detail] BUTTON 146x40px 'Sentences 38' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-sheet-short-phone-667] BUTTON 83x40px 'All 11' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-sheet-short-phone-667] BUTTON 143x40px 'Vocabulary 1' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-sheet-short-phone-667] BUTTON 129x40px 'Grammar 1' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-vocab-sheet-short-phone-667] BUTTON 137x40px 'Sentences 9' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-settings-reading] BUTTON 74x30px 'Paged' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-reading] BUTTON 98x30px 'Full page' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-reading] BUTTON 42x24px '' cls=''
+  [m-light-settings-reading] BUTTON 87x30px 'Regular' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-reading] BUTTON 77x30px 'Larger' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 44x30px '3' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 44x30px '5' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 44x30px '10' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 62x30px 'Easy' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 89x30px 'Medium' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 63x30px 'Hard' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 44x30px '20' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 44x30px '30' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 105x30px '5, relaxed' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-settings-study] BUTTON 87x30px '3, strict' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-writing-character-picker] INPUT 196x42px 'Search characters' cls='h-9 w-full min-w-0 border-input px-3 py-1 text-bas'
+  [m-light-world-words-select] BUTTON 36x36px 'Filters' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-world-words-select] BUTTON 145x40px 'All (501)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-world-words-select] BUTTON 169x40px 'Flagged (1)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-world-words-select] BUTTON 316x40px 'Cleared regions (1)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'All' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 1: Hello' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 2: Which Country Are You fr' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 3: What's Your Name' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 4: Do You Study French' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 5: How Many People Are Ther' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 6: How Much Is Half a Kilog' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 7: Where Is the Bank of Chi' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 8: What's the Date Today' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 9: What's Your Plan for Tod' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 10: Are You Busy This Sunda' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 11: I Eat at the School Can' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 12: What Would You Like, Te' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 13: I Have Moved to a New P' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 14: I Bought a Sweater' cls='inline-flex shrink-0 items-center justify-center g'
+  [m-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 15: Can College Students Ha' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-seeded-home] INPUT 460x37px 'Search words, grammar, sentences' cls='h-9 w-full min-w-0 border-input px-3 py-1 text-bas'
+  [d-light-vocab-search-detail] BUTTON 83x40px 'All 50' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-vocab-search-detail] BUTTON 143x40px 'Vocabulary 2' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-vocab-search-detail] BUTTON 138x40px 'Grammar 10' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-vocab-search-detail] BUTTON 146x40px 'Sentences 38' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-settings-overview] BUTTON 74x30px 'Paged' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 98x30px 'Full page' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 42x24px '' cls=''
+  [d-light-settings-overview] BUTTON 87x30px 'Regular' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 77x30px 'Larger' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 44x30px '3' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 44x30px '5' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 44x30px '10' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 62x30px 'Easy' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 89x30px 'Medium' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 63x30px 'Hard' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 44x30px '20' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 44x30px '30' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 105x30px '5, relaxed' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 87x30px '3, strict' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 62x30px 'Slow' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 71x30px 'Study' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 89x30px 'Relaxed' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 85x30px 'Natural' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 73x30px 'Lower' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 83x30px 'Normal' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 78x30px 'Higher' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 68x30px 'Quiet' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 53x30px 'Full' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 131x30px 'Match device' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 66x30px 'Light' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 62x30px 'Dark' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 83x30px 'English' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 167x30px 'Bahasa Indonesia' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 76x30px 'Subtle' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] BUTTON 48x30px 'Off' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-settings-overview] INPUT 26x44px 'Choose a backup to restore' cls='h-9 w-full min-w-0 rounded-md border border-input '
+  [d-light-writing-character-picker] INPUT 230x42px 'Search characters' cls='h-9 w-full min-w-0 border-input px-3 py-1 text-bas'
+  [d-light-world-words-select] BUTTON 36x36px 'Filters' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-world-words-select] BUTTON 146x40px 'All (501)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-world-words-select] BUTTON 170x40px 'Flagged (1)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-world-words-select] BUTTON 318x40px 'Cleared regions (1)' cls='relative inline-flex h-[calc(100%-1px)] flex-1 ite'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'All' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 1: Hello' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 2: Which Country Are You fr' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 3: What's Your Name' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 4: Do You Study French' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 5: How Many People Are Ther' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 6: How Much Is Half a Kilog' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 7: Where Is the Bank of Chi' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 8: What's the Date Today' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 9: What's Your Plan for Tod' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 10: Are You Busy This Sunda' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 11: I Eat at the School Can' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 12: What Would You Like, Te' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 13: I Have Moved to a New P' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 14: I Bought a Sweater' cls='inline-flex shrink-0 items-center justify-center g'
+  [d-light-quiz-setup-seeded] BUTTON 44x40px 'Chapter 15: Can College Students Ha' cls='inline-flex shrink-0 items-center justify-center g'
+
+=== STATES: SHEETS & POPOVERS & SELECTS ===
+  [m-light-vocab-search-detail] slot=sheet-content 390x611 top=233 bottom=844 r=0px overY=auto scrollH=611 clientH=611
+  [m-light-vocab-sheet-short-phone-667] slot=sheet-content 390x567 top=100 bottom=667 r=0px overY=auto scrollH=828 clientH=567
+  [m-light-writing-character-picker] slot=popover-content 366x398 top=434 bottom=832 r=16px overY=auto scrollH=396 clientH=396
+  [m-light-world-words-select] slot=popover-content 358x326 top=261 bottom=587 r=16px overY=visible scrollH=324 clientH=324
+  [d-light-writing-character-picker] slot=popover-content 400x415 top=373 bottom=788 r=16px overY=auto scrollH=413 clientH=413
+  [d-light-world-words-select] slot=popover-content 360x326 top=259 bottom=585 r=16px overY=visible scrollH=324 clientH=324
+  [m-dark-vocab-search-detail] slot=sheet-content 390x611 top=233 bottom=844 r=0px overY=auto scrollH=611 clientH=611
+  [m-dark-vocab-sheet-short-phone-667] slot=sheet-content 390x567 top=100 bottom=667 r=0px overY=auto scrollH=828 clientH=567
+  [m-dark-writing-character-picker] slot=popover-content 366x396 top=436 bottom=832 r=16px overY=auto scrollH=394 clientH=394
+  [m-dark-world-words-select] slot=popover-content 358x326 top=261 bottom=587 r=16px overY=visible scrollH=324 clientH=324
+  [d-dark-writing-character-picker] slot=popover-content 400x390 top=398 bottom=788 r=16px overY=auto scrollH=388 clientH=388
+  [d-dark-world-words-select] slot=popover-content 360x326 top=259 bottom=585 r=16px overY=visible scrollH=324 clientH=324
+
+=== STATES: CHOICES & RESULT BANDS & SEGMENTED ===
+  [m-light-vocab-search-detail] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All50'
+  [m-light-vocab-search-detail] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Vocabulary2'
+  [m-light-vocab-search-detail] SEG state='inactive' 138x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Grammar10'
+  [m-light-vocab-search-detail] SEG state='inactive' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Sentences38'
+  [m-light-vocab-sheet-short-phone-667] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All11'
+  [m-light-vocab-sheet-short-phone-667] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Vocabulary1'
+  [m-light-vocab-sheet-short-phone-667] SEG state='inactive' 129x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Grammar1'
+  [m-light-vocab-sheet-short-phone-667] SEG state='inactive' 137x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Sentences9'
+  [m-light-settings-reading] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [m-light-settings-reading] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [m-light-settings-reading] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [m-light-settings-reading] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [m-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3'
+  [m-light-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [m-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='10'
+  [m-light-settings-study] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Easy'
+  [m-light-settings-study] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [m-light-settings-study] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Hard'
+  [m-light-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [m-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='20'
+  [m-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='30'
+  [m-light-settings-study] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [m-light-settings-study] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3, strict'
+  [m-light-settings-toast] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [m-light-settings-toast] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [m-light-settings-toast] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [m-light-settings-toast] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [m-light-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-incorrect] RESULT-BAND state='incorrect' 390x135 top=640 bottom=775 r=0px bg=rgb(255, 240, 239) bt=2px rgb(167, 45, 51) bb=0px rgb(134, 44, 49)
+  [m-light-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-light-result-band-correct] RESULT-BAND state='correct' 390x112 top=663 bottom=775 r=0px bg=rgb(225, 242, 230) bt=2px rgb(63, 143, 107) bb=0px rgb(35, 86, 57)
+  [m-light-world-words-select] SEG state='active' 145x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All (501)'
+  [m-light-world-words-select] SEG state='inactive' 169x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Flagged (1)'
+  [m-light-world-words-select] SEG state='inactive' 316x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Cleared regions (1)'
+  [m-light-quiz-setup-seeded] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Easy'
+  [m-light-quiz-setup-seeded] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [m-light-quiz-setup-seeded] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Hard'
+  [m-light-quiz-setup-seeded] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [m-light-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='20'
+  [m-light-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='30'
+  [m-light-quiz-setup-seeded] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [m-light-quiz-setup-seeded] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='3, strict'
+  [d-light-vocab-search-detail] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All50'
+  [d-light-vocab-search-detail] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Vocabulary2'
+  [d-light-vocab-search-detail] SEG state='inactive' 138x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Grammar10'
+  [d-light-vocab-search-detail] SEG state='inactive' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Sentences38'
+  [d-light-settings-overview] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-light-settings-overview] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [d-light-settings-overview] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-light-settings-overview] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [d-light-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3'
+  [d-light-settings-overview] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-light-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='10'
+  [d-light-settings-overview] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Easy'
+  [d-light-settings-overview] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-light-settings-overview] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Hard'
+  [d-light-settings-overview] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-light-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='20'
+  [d-light-settings-reading] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-light-settings-reading] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [d-light-settings-reading] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-light-settings-reading] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [d-light-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3'
+  [d-light-settings-reading] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-light-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='10'
+  [d-light-settings-reading] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Easy'
+  [d-light-settings-reading] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-light-settings-reading] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Hard'
+  [d-light-settings-reading] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-light-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='20'
+  [d-light-settings-study] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-light-settings-study] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [d-light-settings-study] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-light-settings-study] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [d-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3'
+  [d-light-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='10'
+  [d-light-settings-study] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Easy'
+  [d-light-settings-study] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-light-settings-study] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Hard'
+  [d-light-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-light-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='20'
+  [d-light-settings-toast] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-light-settings-toast] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Full page'
+  [d-light-settings-toast] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-light-settings-toast] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Larger'
+  [d-light-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='3'
+  [d-light-settings-toast] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-light-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='10'
+  [d-light-settings-toast] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Easy'
+  [d-light-settings-toast] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-light-settings-toast] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Hard'
+  [d-light-settings-toast] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-light-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='20'
+  [d-light-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-incorrect] RESULT-BAND state='incorrect' 1270x81 top=719 bottom=800 r=0px bg=rgb(255, 240, 239) bt=2px rgb(167, 45, 51) bb=0px rgb(134, 44, 49)
+  [d-light-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-light-result-band-correct] RESULT-BAND state='correct' 1270x80 top=720 bottom=800 r=0px bg=rgb(225, 242, 230) bt=2px rgb(63, 143, 107) bb=0px rgb(35, 86, 57)
+  [d-light-world-words-select] SEG state='active' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All (501)'
+  [d-light-world-words-select] SEG state='inactive' 170x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Flagged (1)'
+  [d-light-world-words-select] SEG state='inactive' 318x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(92, 88, 80) bt=0px rgb(92, 88, 80) bb=0px rgb(92, 88, 80) text='Cleared regions (1)'
+  [d-light-quiz-setup-seeded] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Easy'
+  [d-light-quiz-setup-seeded] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-light-quiz-setup-seeded] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Hard'
+  [d-light-quiz-setup-seeded] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-light-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='20'
+  [d-light-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='30'
+  [d-light-quiz-setup-seeded] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(31, 42, 68) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [d-light-quiz-setup-seeded] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='3, strict'
+  [m-dark-vocab-search-detail] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All50'
+  [m-dark-vocab-search-detail] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Vocabulary2'
+  [m-dark-vocab-search-detail] SEG state='inactive' 138x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Grammar10'
+  [m-dark-vocab-search-detail] SEG state='inactive' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Sentences38'
+  [m-dark-vocab-sheet-short-phone-667] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All11'
+  [m-dark-vocab-sheet-short-phone-667] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Vocabulary1'
+  [m-dark-vocab-sheet-short-phone-667] SEG state='inactive' 129x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Grammar1'
+  [m-dark-vocab-sheet-short-phone-667] SEG state='inactive' 137x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Sentences9'
+  [m-dark-settings-reading] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [m-dark-settings-reading] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [m-dark-settings-reading] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [m-dark-settings-reading] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [m-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3'
+  [m-dark-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [m-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='10'
+  [m-dark-settings-study] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Easy'
+  [m-dark-settings-study] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [m-dark-settings-study] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Hard'
+  [m-dark-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [m-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='20'
+  [m-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='30'
+  [m-dark-settings-study] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [m-dark-settings-study] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3, strict'
+  [m-dark-settings-toast] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [m-dark-settings-toast] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [m-dark-settings-toast] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [m-dark-settings-toast] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [m-dark-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-choice-selected] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-incorrect] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-incorrect] RESULT-BAND state='incorrect' 390x135 top=640 bottom=775 r=0px bg=rgb(59, 30, 33) bt=2px rgb(240, 134, 138) bb=0px rgb(246, 169, 172)
+  [m-dark-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-correct] CHOICE state='default' 298x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [m-dark-result-band-correct] RESULT-BAND state='correct' 390x112 top=663 bottom=775 r=0px bg=rgb(22, 53, 42) bt=2px rgb(95, 181, 140) bb=0px rgb(163, 220, 184)
+  [m-dark-world-boss-fight] CHOICE state='default' 158x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-dark-world-boss-fight] CHOICE state='default' 158x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-dark-world-boss-fight] CHOICE state='default' 158x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [m-dark-world-words-select] SEG state='active' 145x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All (501)'
+  [m-dark-world-words-select] SEG state='inactive' 169x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Flagged (1)'
+  [m-dark-world-words-select] SEG state='inactive' 316x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Cleared regions (1)'
+  [m-dark-quiz-setup-seeded] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Easy'
+  [m-dark-quiz-setup-seeded] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [m-dark-quiz-setup-seeded] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Hard'
+  [m-dark-quiz-setup-seeded] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [m-dark-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='20'
+  [m-dark-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='30'
+  [m-dark-quiz-setup-seeded] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [m-dark-quiz-setup-seeded] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='3, strict'
+  [d-dark-vocab-search-detail] SEG state='active' 83x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All50'
+  [d-dark-vocab-search-detail] SEG state='inactive' 143x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Vocabulary2'
+  [d-dark-vocab-search-detail] SEG state='inactive' 138x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Grammar10'
+  [d-dark-vocab-search-detail] SEG state='inactive' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Sentences38'
+  [d-dark-settings-overview] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-dark-settings-overview] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [d-dark-settings-overview] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-dark-settings-overview] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [d-dark-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3'
+  [d-dark-settings-overview] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-dark-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='10'
+  [d-dark-settings-overview] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Easy'
+  [d-dark-settings-overview] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-dark-settings-overview] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Hard'
+  [d-dark-settings-overview] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-dark-settings-overview] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='20'
+  [d-dark-settings-reading] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-dark-settings-reading] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [d-dark-settings-reading] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-dark-settings-reading] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [d-dark-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3'
+  [d-dark-settings-reading] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-dark-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='10'
+  [d-dark-settings-reading] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Easy'
+  [d-dark-settings-reading] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-dark-settings-reading] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Hard'
+  [d-dark-settings-reading] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-dark-settings-reading] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='20'
+  [d-dark-settings-study] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-dark-settings-study] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [d-dark-settings-study] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-dark-settings-study] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [d-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3'
+  [d-dark-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='10'
+  [d-dark-settings-study] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Easy'
+  [d-dark-settings-study] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-dark-settings-study] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Hard'
+  [d-dark-settings-study] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-dark-settings-study] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='20'
+  [d-dark-settings-toast] SEG state='true' 74x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Paged'
+  [d-dark-settings-toast] SEG state='false' 98x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Full page'
+  [d-dark-settings-toast] SEG state='true' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Regular'
+  [d-dark-settings-toast] SEG state='false' 77x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Larger'
+  [d-dark-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='3'
+  [d-dark-settings-toast] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5'
+  [d-dark-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='10'
+  [d-dark-settings-toast] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Easy'
+  [d-dark-settings-toast] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-dark-settings-toast] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Hard'
+  [d-dark-settings-toast] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-dark-settings-toast] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='20'
+  [d-dark-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-choice-selected] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-incorrect] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-incorrect] RESULT-BAND state='incorrect' 1270x81 top=719 bottom=800 r=0px bg=rgb(59, 30, 33) bt=2px rgb(240, 134, 138) bb=0px rgb(246, 169, 172)
+  [d-dark-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-correct] CHOICE state='default' 402x46 r=12px bg=rgb(29, 28, 25) color=rgb(232, 229, 223) bt=1px rgb(136, 131, 120) bb=3px rgb(10, 9, 8)
+  [d-dark-result-band-correct] RESULT-BAND state='correct' 1270x80 top=720 bottom=800 r=0px bg=rgb(22, 53, 42) bt=2px rgb(95, 181, 140) bb=0px rgb(163, 220, 184)
+  [d-dark-world-boss-fight] CHOICE state='default' 339x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-dark-world-boss-fight] CHOICE state='default' 339x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-dark-world-boss-fight] CHOICE state='default' 339x45 r=12px bg=rgb(255, 255, 255) color=rgb(31, 42, 68) bt=1px rgb(128, 123, 114) bb=3px rgb(104, 99, 90)
+  [d-dark-world-words-select] SEG state='active' 146x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='All (501)'
+  [d-dark-world-words-select] SEG state='inactive' 170x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Flagged (1)'
+  [d-dark-world-words-select] SEG state='inactive' 318x40 r=8px bg=rgba(0, 0, 0, 0) color=rgb(172, 168, 158) bt=0px rgb(172, 168, 158) bb=0px rgb(172, 168, 158) text='Cleared regions (1)'
+  [d-dark-quiz-setup-seeded] SEG state='false' 62x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Easy'
+  [d-dark-quiz-setup-seeded] SEG state='true' 89x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='Medium'
+  [d-dark-quiz-setup-seeded] SEG state='false' 63x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='Hard'
+  [d-dark-quiz-setup-seeded] SEG state='true' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='10'
+  [d-dark-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='20'
+  [d-dark-quiz-setup-seeded] SEG state='false' 44x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='30'
+  [d-dark-quiz-setup-seeded] SEG state='true' 105x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(232, 229, 223) bt=0px rgba(0, 0, 0, 0) bb=0px rgba(0, 0, 0, 0) text='5, relaxed'
+  [d-dark-quiz-setup-seeded] SEG state='false' 87x30 r=8px bg=rgba(0, 0, 0, 0) color=rgb(184, 180, 171) bt=0px rgb(184, 180, 171) bb=0px rgb(184, 180, 171) text='3, strict'
