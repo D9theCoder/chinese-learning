@@ -199,7 +199,7 @@ function CharacterGrid({
                   aria-describedby={`${id}-${choice.character}-status`}
                   tabIndex={index === tabIndex ? 0 : -1}
                   variant="outline"
-                  className={`${studyState()} [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] character-picker-option study-state${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
+                  className={`${studyState()} [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] character-picker-option study-state focus-visible:[outline:3px_solid_var(--focus)]! focus-visible:outline-offset-4!${marks[`character:${choice.character}`]?.flagged ? " study-flagged" : ""}`}
                   data-state={progress[choice.character] ?? "neutral"}
                   onFocus={() => setFocused(choice.character)}
                   onClick={() => onChoose(choice)}
@@ -324,6 +324,7 @@ export function CharacterPicker({
             <InputGroup>
               <InputGroupInput
                 id={`${id}-search`}
+                className="min-h-11!"
                 aria-label={t("Search characters")}
                 ref={search}
                 type="search"

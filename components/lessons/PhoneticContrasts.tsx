@@ -61,7 +61,7 @@ function ContrastRow({ word }: { word: string }) {
             className={chipClass}
             disabled={!speech}
             aria-pressed={active}
-            aria-label={t(active ? "Stop {syllable}" : "Play {syllable}", { syllable })}
+            aria-label={t("Play {syllable}", { syllable })}
             onClick={() => speech?.playRecording(`${id}:${position}`, sample.src)}
           >
             <span><PinyinText>{syllable}</PinyinText></span>
@@ -75,7 +75,7 @@ function ContrastRow({ word }: { word: string }) {
           className="size-[44px]"
           disabled={!speech}
           aria-pressed={pairActive}
-          aria-label={t(pairActive ? "Stop {first} then {second}" : "Play {first} then {second}", { first, second })}
+          aria-label={t("Play {first} then {second}", { first, second })}
           onClick={() => speech?.playRecording(`${id}:pair`, [samples[0]!.src, samples[1]!.src])}
         >
           {pairActive ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}

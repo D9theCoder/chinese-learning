@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkIcon } from "@/components/icons";
+import { BookmarkIcon, CheckIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import type { LearningTranslations } from "@/lib/learning/translations";
@@ -125,7 +125,8 @@ export function LessonSection({
             aria-pressed={studied}
             onClick={() => onSaveSection(section.id, true)}
           >
-            {studied ? t("Studied · undo") : t("Mark studied")}
+            {studied ? <CheckIcon aria-hidden="true" /> : null}
+            {t("Mark studied")}
           </Button>
           <Button
             variant={flagged ? "secondary" : "ghost"}
@@ -135,8 +136,8 @@ export function LessonSection({
             disabled={marksLoading || marksError || pendingFlagId !== null}
             onClick={() => onToggleFlag(section.id)}
           >
-            <BookmarkIcon aria-hidden="true" />
-            {flagged ? t("Remove flag") : t("Flag for later")}
+            <BookmarkIcon aria-hidden="true" fill={flagged ? "currentColor" : "none"} />
+            {t("Flag for later")}
           </Button>
         </div>
         <SourceDetails

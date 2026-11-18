@@ -324,11 +324,11 @@ export function SettingsPage() {
                 onChange={(value) => save("readerLayout", value)}
               />
             </SettingRow>
-            <SettingRow label={t("Show pinyin")} hint={t("Printed pinyin above or beside the Chinese.")} labelId="setting-pinyin">
-              <Switch aria-labelledby="setting-pinyin" checked={preferences?.pinyin !== false} onCheckedChange={(checked) => save("pinyin", checked)} />
+            <SettingRow label={t("Show pinyin")} hint={t("Printed pinyin above or beside the Chinese.")} labelId="setting-pinyin" htmlFor="setting-pinyin-control">
+              <Switch id="setting-pinyin-control" checked={preferences?.pinyin !== false} onCheckedChange={(checked) => save("pinyin", checked)} />
             </SettingRow>
-            <SettingRow label={t("Show meanings")} hint={t("English meanings and explanations.")} labelId="setting-meanings">
-              <Switch aria-labelledby="setting-meanings" checked={preferences?.meanings !== false} onCheckedChange={(checked) => save("meanings", checked)} />
+            <SettingRow label={t("Show meanings")} hint={t("English meanings and explanations.")} labelId="setting-meanings" htmlFor="setting-meanings-control">
+              <Switch id="setting-meanings-control" checked={preferences?.meanings !== false} onCheckedChange={(checked) => save("meanings", checked)} />
             </SettingRow>
             <SettingRow label={t("Chinese text size")} labelId="setting-size">
               <Segmented
@@ -338,18 +338,18 @@ export function SettingsPage() {
                 onChange={(value) => save("fontSize", value)}
               />
             </SettingRow>
-            <SettingRow label={t("Tone colours in pinyin")} hint={t("Colour each syllable by its printed tone mark.")} labelId="setting-tones">
-              <Switch aria-labelledby="setting-tones" checked={preferences?.toneColors !== false} onCheckedChange={(checked) => save("toneColors", checked)} />
+            <SettingRow label={t("Tone colours in pinyin")} hint={t("Colour each syllable by its printed tone mark.")} labelId="setting-tones" htmlFor="setting-tones-control">
+              <Switch id="setting-tones-control" checked={preferences?.toneColors !== false} onCheckedChange={(checked) => save("toneColors", checked)} />
             </SettingRow>
-            <SettingRow label={t("Open lessons where I left off")} hint={t("Continue links return to the last section you studied.")} labelId="setting-resume">
-              <Switch aria-labelledby="setting-resume" checked={preferences?.resumeLessons !== false} onCheckedChange={(checked) => save("resumeLessons", checked)} />
+            <SettingRow label={t("Open lessons where I left off")} hint={t("Continue links return to the last section you studied.")} labelId="setting-resume" htmlFor="setting-resume-control">
+              <Switch id="setting-resume-control" checked={preferences?.resumeLessons !== false} onCheckedChange={(checked) => save("resumeLessons", checked)} />
             </SettingRow>
           </SettingGroup>
 
           <SettingGroup id="study" title={t("Study")}>
-            <SettingRow label={t("Review fills itself")} hint={t("Quiz misses, flags and writing mistakes join review.")} labelId="setting-queue">
+            <SettingRow label={t("Review fills itself")} hint={t("Quiz misses, flags and writing mistakes join review.")} labelId="setting-queue" htmlFor="setting-queue-control">
               <Switch
-                aria-labelledby="setting-queue"
+                id="setting-queue-control"
                 checked={autoQueue}
                 onCheckedChange={(checked) => {
                   setAutoQueueEnabled(checked);
@@ -367,18 +367,18 @@ export function SettingsPage() {
               />
             </SettingRow>
             <QuizDefaults onSaved={() => setMessage("Saved.", false)} onFailed={() => setMessage("Preference could not be saved.")} />
-            <SettingRow label={t("Ge-chan notes")} hint={t("Fun fact, study tips and quiz clues from Ge-chan.")} labelId="setting-funfact">
-              <Switch aria-labelledby="setting-funfact" checked={preferences?.funFact !== false} onCheckedChange={(checked) => save("funFact", checked)} />
+            <SettingRow label={t("Ge-chan notes")} hint={t("Fun fact, study tips and quiz clues from Ge-chan.")} labelId="setting-funfact" htmlFor="setting-funfact-control">
+              <Switch id="setting-funfact-control" checked={preferences?.funFact !== false} onCheckedChange={(checked) => save("funFact", checked)} />
             </SettingRow>
           </SettingGroup>
 
           <SettingGroup id="sound" title={t("Sound")}>
             <VoiceSetting />
-            <SettingRow label={t("Play a word when its sheet opens")} hint={t("Uses the device voice above.")} labelId="setting-autoplay">
-              <Switch aria-labelledby="setting-autoplay" checked={preferences?.autoPlayWord === true} onCheckedChange={(checked) => save("autoPlayWord", checked)} />
+            <SettingRow label={t("Play a word when its sheet opens")} hint={t("Uses the device voice above.")} labelId="setting-autoplay" htmlFor="setting-autoplay-control">
+              <Switch id="setting-autoplay-control" checked={preferences?.autoPlayWord === true} onCheckedChange={(checked) => save("autoPlayWord", checked)} />
             </SettingRow>
-            <SettingRow label={t("Sound effects")} hint={t("Synthesised chimes and cues in Express Learn.")} labelId="setting-sound-effects">
-              <Switch aria-labelledby="setting-sound-effects" checked={preferences?.soundEffects !== false} onCheckedChange={(checked) => save("soundEffects", checked)} />
+            <SettingRow label={t("Sound effects")} hint={t("Synthesised chimes and cues in Express Learn.")} labelId="setting-sound-effects" htmlFor="setting-sound-effects-control">
+              <Switch id="setting-sound-effects-control" checked={preferences?.soundEffects !== false} onCheckedChange={(checked) => save("soundEffects", checked)} />
             </SettingRow>
             <AudioCredits />
           </SettingGroup>

@@ -27,6 +27,8 @@ describe("Bubble", () => {
     expect(screen.getByText("Two third tones shift the first to a second tone in speech.")).toBeTruthy();
 
     const close = screen.getByRole("button", { name: "Close study tip" });
+    expect(close.getAttribute("data-slot")).toBe("button");
+    expect(close.hasAttribute("data-bubble-close")).toBe(true);
     fireEvent.click(close);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByText(/Two third tones/)).toBeNull();

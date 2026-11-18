@@ -135,6 +135,7 @@ function mapLinks() {
 describe("lesson reader canonical book & layout", () => {
   it("shows Paged (default) and Full page controls without Learning / Original source toggle", () => {
     renderReader();
+    expect(screen.getByRole("heading", { level: 1 }).className).toContain("text-(length:--type-lesson-title)");
     openView();
     expect(screen.queryByRole("button", { name: "Learning" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Original source" })).toBeNull();
@@ -179,8 +180,13 @@ describe("lesson reader canonical book & layout", () => {
     const view = renderReader();
     expect(speak).not.toHaveBeenCalled();
     expect(screen.queryByText(/Textbook recording not bundled/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Play this section (device voice)" }));
+    const voiceBtn = screen.getByRole("button", { name: "Play this section (device voice)" });
+    expect(voiceBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(voiceBtn);
     expect(speak).toHaveBeenCalledOnce();
+    expect(
+      screen.getByRole("button", { name: "Play this section (device voice)" }).getAttribute("aria-pressed"),
+    ).toBe("true");
     view.unmount();
 
     vi.stubGlobal("speechSynthesis", {
@@ -241,7 +247,9 @@ describe("lesson reader layout switch", () => {
     const third = document.getElementById("dc2-ec1-l01-s03")!;
     // Marking a section studied in Full page makes it the section being read.
     fireEvent.click(within(third).getByRole("button", { name: "Mark studied" }));
-    await waitFor(() => expect(within(third).getByRole("button", { name: /Studied/ })).toBeTruthy());
+    await waitFor(() =>
+      expect(within(third).getByRole("button", { name: "Mark studied" }).getAttribute("aria-pressed")).toBe("true"),
+    );
     if (!screen.queryByRole("button", { name: "Paged" })) openView();
     fireEvent.click(screen.getByRole("button", { name: "Paged" }));
     await waitFor(() => expect(document.getElementById("dc2-ec1-l01-s03")?.hasAttribute("hidden")).toBe(false));
@@ -270,15 +278,20 @@ describe("lesson reader progress & resume", () => {
     await waitFor(() =>
       expect(mapLinks()[0].getAttribute("aria-label")).not.toContain("Loading status"),
     );
-    fireEvent.click(within(section).getByRole("button", { name: "Mark studied" }));
+    const studyBtn = within(section).getByRole("button", { name: "Mark studied" });
+    expect(studyBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(studyBtn);
     await waitFor(() =>
-      expect(within(section).getByRole("button", { name: "Studied · undo" })).toBeTruthy(),
+      expect(within(section).getByRole("button", { name: "Mark studied" }).getAttribute("aria-pressed")).toBe("true"),
     );
     expect((await db.lessonProgress.get(lesson.id))?.completedSectionIds).toEqual(["dc2-ec1-l01-s01"]);
-    fireEvent.click(within(section).getByRole("button", { name: "Flag for later" }));
+    const flagBtn = within(section).getByRole("button", { name: "Flag for later" });
+    expect(flagBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(flagBtn);
     await waitFor(async () =>
       expect((await db.studyMarks.get("dc2-ec1-l01-s01"))?.flagged).toBe(true),
     );
+    expect(within(section).getByRole("button", { name: "Flag for later" }).getAttribute("aria-pressed")).toBe("true");
     expect(
       (await db.lessonProgress.get(lesson.id))?.completedSectionIds,
     ).toEqual(["dc2-ec1-l01-s01"]);

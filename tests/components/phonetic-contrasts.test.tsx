@@ -43,7 +43,10 @@ describe("PhoneticContrasts", () => {
     vi.stubGlobal("speechSynthesis", undefined);
     const players = media();
     view();
-    fireEvent.click(screen.getByRole("button", { name: "Play ju then zhu" }));
+    const pairButton = screen.getByRole("button", { name: "Play ju then zhu" });
+    expect(pairButton.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(pairButton);
+    expect(screen.getByRole("button", { name: "Play ju then zhu" }).getAttribute("aria-pressed")).toBe("true");
     expect(players.map((p) => p.src)).toEqual(["/phonetics/syllables/ju1.mp3"]);
     players[0].onended?.();
     expect(players.map((p) => p.src)).toEqual(["/phonetics/syllables/ju1.mp3", "/phonetics/syllables/zhu1.mp3"]);

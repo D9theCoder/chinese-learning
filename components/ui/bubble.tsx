@@ -85,7 +85,7 @@ export function Bubble({
             type="button"
             variant="ghost"
             size="icon"
-            data-slot="bubble-close"
+            data-bubble-close=""
             className="bubble-close"
             aria-label={t("Close study tip")}
             onClick={dismiss}

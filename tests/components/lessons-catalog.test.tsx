@@ -90,7 +90,7 @@ describe("buildLessonLevels", () => {
 });
 
 describe("LessonsHero and LessonCatalog with HSK grouping", () => {
-  it("groups HSK 1 with progress/resume, renders appendices, and keeps locked HSK 2 focusable and non-link", async () => {
+  it("groups HSK 1 with progress/resume, renders appendices, and keeps locked HSK 2 non-focusable and non-link", async () => {
     await db.lessonProgress.put({
       lessonId: "dc2-ec1-l01",
       lessonNumber: 1,
@@ -138,14 +138,15 @@ describe("LessonsHero and LessonCatalog with HSK grouping", () => {
 
     const lockedHsk2 = screen.getByLabelText("HSK 2: locked, coming later");
     expect(lockedHsk2.tagName).toBe("LI");
-    expect(lockedHsk2.getAttribute("tabindex")).toBe("0");
+    expect(lockedHsk2.getAttribute("tabindex")).toBeNull();
+    expect(lockedHsk2.tabIndex).toBe(-1);
     expect(within(lockedHsk2).getByText("HSK 2")).toBeTruthy();
     expect(within(lockedHsk2).getByText("Coming later")).toBeTruthy();
     expect(within(lockedHsk2).queryByText("Locked")).toBeNull();
     expect(lockedHsk2.className).not.toContain("rounded-full");
 
     lockedHsk2.focus();
-    expect(document.activeElement).toBe(lockedHsk2);
+    expect(document.activeElement).not.toBe(lockedHsk2);
   });
 
   it("preserves flat lesson rendering when lessons prop is passed without levels", async () => {
