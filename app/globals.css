@@ -12,7 +12,6 @@
 @import "../components/lessons/lessons.css";
 @import "../components/source/source.css";
 @import "../components/express/express.css";
-@import "../components/express/world/art/world-art.css";
 @import "../components/express/world/art/ge-chan/ge-chan-pose.css";
 @import "../components/express/world/art/ge-chan/ge-chan-sprite.css";
 @import "../components/express/world/art/planets/hsk-1/lantern-haven.css";
@@ -38,7 +37,6 @@
 @import "./styles/theme.css";
 @import "../components/quiz/quiz.css";
 @import "../components/express/world/world-chrome.css";
-@import "../components/express/world/world.css";
 @import "../components/express/world/player/world-player.css";
 
 /* Registry `dark:` utilities follow the app theme, not only the OS setting. */
