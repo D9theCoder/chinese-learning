@@ -40,10 +40,10 @@ const DEFS = `<defs>
     <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="P-air" gradientUnits="userSpaceOnUse" cx="150" cy="148" r="134">
-    <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
-    <stop offset="0.715" stop-color="#cfe9da" stop-opacity="0.46"/>
-    <stop offset="0.86" stop-color="#8fc0a6" stop-opacity="0.16"/>
-    <stop offset="1" stop-color="#8fc0a6" stop-opacity="0"/>
+    <stop offset="0.68" stop-color="#f3e6bd" stop-opacity="0"/>
+    <stop offset="0.715" stop-color="#f3e6bd" stop-opacity="0.46"/>
+    <stop offset="0.86" stop-color="#ecd08a" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#ecd08a" stop-opacity="0"/>
   </radialGradient>
 </defs>`;
 
@@ -70,7 +70,7 @@ const RING_BACK = `<g data-part="ring" data-side="back" transform="translate(160
 /** Behind the sphere: offset glow (thick toward the light) and a fine outline. */
 const ATMOSPHERE = `<g data-part="atmosphere">
   <circle cx="150" cy="148" r="134" fill="url(#P-air)"/>
-  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#8fc0a6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#ecd08a" stroke-opacity="0.5" stroke-width="1.5"/>
 </g>`;
 
 const SPHERE = `<g data-part="sphere" clip-path="url(#P-clip)">
