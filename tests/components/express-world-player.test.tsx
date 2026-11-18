@@ -9,6 +9,7 @@ import { DevicePronunciationProvider } from "@/components/pronunciation/Pronunci
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
 import type { ItemResponse } from "@/lib/express/world/scoring";
 import { createPaperSession, setPaperResponse } from "@/lib/express/world/session";
+import * as worldSessionStorage from "@/lib/express/world/session-storage";
 import * as soundModule from "@/lib/express/world/sound";
 import type { CastMember, RegionResponse, RegionWord } from "@/lib/express/world/types";
 import { db } from "@/lib/storage/db.client";
@@ -508,5 +509,56 @@ describe("WorldPlayerRoute offline fallback", () => {
     await waitFor(() => {
       expect(screen.getByText(content.levels[0].title)).toBeTruthy();
     });
+  });
+
+  it("surfaces retryable errors when persisting progress or submitting fails", async () => {
+    stubSpeechAndAudio();
+    const initial = createPaperSession({
+      region: content,
+      planetId: "hsk-1",
+      kind: "assessment",
+      afterLevel: 3,
+      seed: "save-err-seed",
+    });
+    const lastIdx = initial.items.length - 1;
+    let filled = initial;
+    for (let i = 0; i < lastIdx; i++) {
+      filled = setPaperResponse(filled, initial.items[i].id, rightResponse(initial.items[i]));
+    }
+    const persistSpy = vi
+      .spyOn(worldSessionStorage, "persistPaperProgress")
+      .mockRejectedValueOnce(new Error("quota"))
+      .mockResolvedValue(undefined);
+    const submitSpy = vi
+      .spyOn(worldSessionStorage, "submitPaperAttempt")
+      .mockRejectedValueOnce(new Error("write blocked"));
+
+    render(
+      <DevicePronunciationProvider scope="paper-save-err">
+        <PaperPlayer
+          region={content}
+          words={words}
+          planetId="hsk-1"
+          planetTitle="Lantern Haven"
+          order={1}
+          soundEnabled={true}
+          initialSession={{ ...filled, position: lastIdx }}
+        />
+      </DevicePronunciationProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Start the duel" }));
+    answerVisibleItem(initial.items[lastIdx], true);
+    expect(await screen.findByText("Could not save your progress on this device.")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() => {
+      expect(screen.queryByText("Could not save your progress on this device.")).toBeNull();
+    });
+    expect(persistSpy).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(await screen.findByText("Could not save your answers on this device.")).toBeTruthy();
+    expect(submitSpy).toHaveBeenCalledOnce();
   });
 });

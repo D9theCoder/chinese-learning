@@ -439,20 +439,32 @@ function resolveInitialSelection(allBlocks: LessonSectionBlock[], itemParam: str
 }
 
 /** Interactive step-by-step lesson runner inside Express Learn. */
-export function ExpressLessonRunner({ lessonNumber }: { lessonNumber: number }) {
+export function ExpressLessonRunner({
+  lessonNumber,
+  expressVersion = "legacy",
+}: {
+  lessonNumber: number;
+  expressVersion?: "world" | "legacy";
+}) {
   const t = useT();
   const searchParams = useSearchParams();
   const itemParam = searchParams.get("item");
   const resource = useResource<ExpressLessonDetail>(
     expressUrl({ kind: "lessonDetail", lessonNumber }),
   );
+  const back =
+    expressVersion === "world"
+      ? itemParam
+        ? { href: `/lessons/${lessonNumber}`, label: t("Lesson {number}", { number: lessonNumber }) }
+        : { href: "/express", label: t("Express Learn") }
+      : { href: "/express/lessons", label: t("By lesson") };
 
   if (resource.error) {
     return (
       <>
         <PageHeading
           title={t("Lesson {number}", { number: lessonNumber })}
-          back={{ href: "/express/lessons", label: t("By lesson") }}
+          back={back}
         />
         <Failure message={resource.error} retry={resource.retry} />
       </>
@@ -463,7 +475,7 @@ export function ExpressLessonRunner({ lessonNumber }: { lessonNumber: number }) 
       <>
         <PageHeading
           title={t("Lesson {number}", { number: lessonNumber })}
-          back={{ href: "/express/lessons", label: t("By lesson") }}
+          back={back}
         />
         <ExpressLoading />
       </>
@@ -475,6 +487,7 @@ export function ExpressLessonRunner({ lessonNumber }: { lessonNumber: number }) 
       key={`${resource.value.data.lesson.id}:${itemParam ?? ""}`}
       detail={resource.value.data}
       itemParam={itemParam}
+      back={back}
     />
   );
 }
@@ -482,9 +495,11 @@ export function ExpressLessonRunner({ lessonNumber }: { lessonNumber: number }) 
 function LessonRunnerLoaded({
   detail,
   itemParam,
+  back,
 }: {
   detail: ExpressLessonDetail;
   itemParam: string | null;
+  back: { href: string; label: string };
 }) {
   const t = useT();
   const pathname = usePathname();
@@ -616,7 +631,7 @@ function LessonRunnerLoaded({
             </span>
           </span>
         }
-        back={{ href: "/express/lessons", label: t("By lesson") }}
+        back={back}
       />
 
       <PronunciationNotice />

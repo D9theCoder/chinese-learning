@@ -33,10 +33,10 @@ export async function generateMetadata({ params, searchParams }: {
         return {
           title: content
             ? `${content.title} · ${planet.title} · Express Learn`
-            : `Region ${world.order} · ${planet.title} · Express Learn`,
+            : `Chapter ${world.order} · ${planet.title} · Express Learn`,
         };
       } catch {
-        return { title: `Region ${world.order} · ${planet.title} · Express Learn` };
+        return { title: `Chapter ${world.order} · ${planet.title} · Express Learn` };
       }
     }
   }
@@ -140,5 +140,5 @@ export default async function Page({ params, searchParams }: {
     notFound();
   }
   if (!isExpressPagePath(path)) notFound();
-  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;
+  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} expressVersion={express.version} /></Suspense>;
 }

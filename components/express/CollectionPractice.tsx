@@ -174,7 +174,7 @@ export default function CollectionPractice({
     );
   if (!session || !resolved)
     return (
-      <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
+      <Card className="block gap-0 px-6 my-5 mb-6.5 collection-practice">
         <h2><T>Start a fresh practice session</T></h2>
         <p>
           {session
@@ -196,7 +196,7 @@ export default function CollectionPractice({
   if (!current) {
     const again = session.answers.filter((answer) => answer === "again").length;
     return (
-      <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
+      <Card className="block gap-0 px-6 my-5 mb-6.5 collection-practice">
         <h2 ref={heading} tabIndex={-1}>
           <T>Practice session complete</T>
         </h2>
@@ -221,7 +221,7 @@ export default function CollectionPractice({
   }
   const hanzi = text(current.record.hanzi) ?? text(current.record.topic_zh);
   return (
-    <Card className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 my-5 collection-practice">
+    <Card className="block gap-0 px-6 my-5 mb-6.5 collection-practice">
       <SessionHeading>
         <h2 ref={heading} tabIndex={-1}>
           <T>Entry</T> {index + 1} of {session.entryIds.length}

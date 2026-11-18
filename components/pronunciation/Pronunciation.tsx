@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { SpeakerIcon, StopIcon } from "@/components/icons";
+import Link from "next/link";
+import { CloseIcon, SpeakerIcon, StopIcon } from "@/components/icons";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ChoiceTile } from "@/components/ui/choice-tile";
@@ -152,10 +153,15 @@ const shortStatus: Record<SpeechState["status"], string> = {
   unavailable: "Unavailable",
   error: "Failed",
 };
-export function PronunciationNotice() {
+export function PronunciationNotice({ required = false }: { required?: boolean }) {
+  const t = useT();
   const speech = useContext(SpeechContext);
+  const [dismissed, setDismissed] = useState(false);
   const status = speech?.state.status ?? "loading_voices";
-  if (status !== "unsupported" && status !== "unavailable" && status !== "error") return null;
+  if (dismissed) return null;
+  if (status !== "error" && (!required || (status !== "unsupported" && status !== "unavailable"))) {
+    return null;
+  }
   const unavailable = !speech?.state.available;
   const failed = status === "error";
   return (
@@ -175,11 +181,24 @@ export function PronunciationNotice() {
               {speech?.state.message}
             </p>
           )}
-          <Button variant="link" onClick={() => speech?.recheck()}>
-            <T>Recheck voices</T>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="link" onClick={() => speech?.recheck()}>
+              <T>Recheck voices</T>
+            </Button>
+            <Button asChild variant="link">
+              <Link href="/settings#sound"><T>Voice settings</T></Link>
+            </Button>
+          </div>
         </details>
       )}
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={t("Dismiss pronunciation notice")}
+        onClick={() => setDismissed(true)}
+      >
+        <CloseIcon aria-hidden="true" />
+      </Button>
     </div>
   );
 }

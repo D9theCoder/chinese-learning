@@ -15,6 +15,7 @@ import { AddMissedToReview } from "@/components/quiz/AddMissedToReview";
 import { Confetti } from "@/components/writing/Confetti";
 import { FinishScene } from "./QuizArt";
 import { WordLine } from "./QuizParts";
+import { useQuizMotionReduced } from "./use-prefers-reduced-motion";
 import {
   quizBestBadgeClass,
   quizBestMarkClass,
@@ -44,11 +45,12 @@ export function QuizResults({
   const router = useRouter();
   const summary = summarize(state);
   const revisit = missedWords(state, deck);
+  const motionReduced = useQuizMotionReduced();
   // A cleared quiz fires the corner cannons once, when the results arrive.
   const [celebrate, setCelebrate] = useState(summary.outcome === "cleared");
   return (
     <div className={cn(quizStageFinishClass, "quiz-stage")} data-outcome={summary.outcome}>
-      {celebrate ? <Confetti tier="cannons" onDone={() => setCelebrate(false)} /> : null}
+      {celebrate && !motionReduced ? <Confetti tier="cannons" onDone={() => setCelebrate(false)} /> : null}
       <FinishScene outcome={summary.outcome} />
       <div className="quiz-finish-copy">
         <h1 tabIndex={-1} ref={heading}>
@@ -69,7 +71,7 @@ export function QuizResults({
         </h2>
         {best?.isNew ? (
           <p className={quizBestBadgeClass}>
-            <span className={quizBestMarkClass} aria-hidden="true">
+            <span className={quizBestMarkClass(motionReduced)} aria-hidden="true">
               最
             </span>
             <T params={{ mode: modeLabels[config.mode], difficulty: difficultyLabels[config.difficulty] }} translate={["mode", "difficulty"]}>{"New personal best for {mode} on {difficulty}"}</T>

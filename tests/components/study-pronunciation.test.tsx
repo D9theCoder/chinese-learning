@@ -97,18 +97,24 @@ describe("pronunciation in Lessons and Writing", () => {
     expect(heading.contains(screen.getByRole("button", { name: "Device pronunciation: 您好" }))).toBe(false);
   });
 
-  it("shows the notice only without a local Mandarin voice, and then keeps playback disabled", () => {
+  it("hides the unavailable notice passively, shows it when required, and lets learners dismiss it", () => {
     speech();
     const view = render(<DevicePronunciationProvider scope="ready"><PronunciationNotice /></DevicePronunciationProvider>);
     expect(screen.queryByText("Device pronunciation")).toBeNull();
     view.unmount();
     speech([{ ...local, localService: false }]);
-    render(<DevicePronunciationProvider scope="unavailable"><PronunciationNotice /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
+    const passive = render(<DevicePronunciationProvider scope="unavailable-passive"><PronunciationNotice /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
+    expect(screen.queryByText("Device pronunciation")).toBeNull();
+    expect((screen.getByRole("button", { name: "Device pronunciation: 学" }) as HTMLButtonElement).disabled).toBe(true);
+    passive.unmount();
+    render(<DevicePronunciationProvider scope="unavailable-required"><PronunciationNotice required /><SoundButton id="character" hanzi="学" /></DevicePronunciationProvider>);
     expect(screen.getByText("Device pronunciation")).toBeTruthy();
     expect(screen.getByText(/· Unavailable/)).toBeTruthy();
-    expect((screen.getByRole("button", { name: "Device pronunciation: 学" }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByText("Voice setup"));
     expect(screen.getByText(/Install or enable a local Mandarin voice/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Voice settings" }).getAttribute("href")).toBe("/settings#sound");
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss pronunciation notice" }));
+    expect(screen.queryByText("Device pronunciation")).toBeNull();
   });
 
   it("speaks the selected writing character and source word, and stops on selection", async () => {

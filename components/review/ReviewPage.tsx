@@ -1,6 +1,5 @@
 "use client";
 import { useCallback, useState } from "react";
-import Link from "next/link";
 import { CircleCheckIcon, DeckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
@@ -96,7 +95,7 @@ export function ReviewPage({
           ) : null
         }
       />
-      {cards ? <SmartQueue onChange={refresh} /> : null}
+      {cards ? <SmartQueue onChange={refresh} hideIntro={!cards.length} /> : null}
       {cards?.length ? (
         <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
           <div className="grid gap-2">
@@ -215,16 +214,21 @@ export function ReviewPage({
             <StudyEmpty mascot>
               <h2>{cards?.length ? t("No cards of this type") : t("No review cards yet")}</h2>
               <p>
-                <T>Review fills itself as you study. You can also add a whole chapter from Deck, or a single entry from its detail sheet in any word list.</T>
+                {cards?.length ? (
+                  <T>Show all card types, or add another chapter from Deck.</T>
+                ) : (
+                  <T>Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study. You can also add a chapter now.</T>
+                )}
               </p>
-              <div className="flex flex-wrap justify-center gap-3">
+              {cards?.length ? (
+                <Button variant="secondary" onClick={() => changeFilter("all")}>
+                  <T>Show all cards</T>
+                </Button>
+              ) : (
                 <Button variant="secondary" onClick={() => openDeck("add")}>
                   <T>Add a chapter</T>
                 </Button>
-                <Button asChild variant="ghost">
-                  <Link href="/vocabulary"><T>Explore vocabulary</T></Link>
-                </Button>
-              </div>
+              )}
             </StudyEmpty>
           ) : summary?.paused === scoped.length ? (
             <StudyEmpty>
@@ -239,7 +243,7 @@ export function ReviewPage({
               <h2 className="flex items-center justify-center flex-wrap gap-2">
                 <CircleCheckIcon
                   aria-hidden="true"
-                  className="flex-none w-[1.35rem] h-[1.35rem] text-success-text"
+                  className="flex-none size-5 text-success-text"
                 />
                 <T>All caught up</T>
               </h2>

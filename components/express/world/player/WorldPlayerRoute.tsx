@@ -31,7 +31,8 @@ export type WorldPlayerTarget = Extract<WorldPath, { kind: "level" | "assessment
 type LoadedState =
   | { kind: "ready-level"; nodeId: string; existingNode?: WorldNodeRecord; initialStepIndex?: number; initialMisses?: number }
   | { kind: "ready-paper"; nodeId: string; paperSession: PaperSession }
-  | { kind: "not-found"; message: string };
+  | { kind: "not-found"; message: string }
+  | { kind: "load-error"; message: string };
 
 export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
   const t = useT();
@@ -43,9 +44,10 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
 
   const data = resource.value?.data;
   const content = data?.content ?? null;
+  const [reloadCount, setReloadCount] = useState(0);
   const [loadedState, setLoadedState] = useState<{ key: string; value: LoadedState } | null>(null);
 
-  const stateKey = content ? `${routeKey}:${content.id}` : routeKey;
+  const stateKey = content ? `${routeKey}:${content.id}:${reloadCount}` : `${routeKey}:${reloadCount}`;
 
   useEffect(() => {
     if (!data || !isPlanetOpen(data.planet)) return;
@@ -84,21 +86,29 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
         };
       }
       const revision = data.contentRevision ?? contentRevision(content);
-      void loadNodeAndSession(targetNode.id).then(({ node }) => {
-        if (!active) return;
-        const initialStepIndex = loadLevelDraft(targetNode.id, revision);
-        const initialMisses = loadLevelDraftMisses(targetNode.id, revision);
-        setLoadedState({
-          key: stateKey,
-          value: {
-            kind: "ready-level",
-            nodeId: targetNode.id,
-            existingNode: node,
-            initialStepIndex,
-            initialMisses,
-          },
+      void loadNodeAndSession(targetNode.id)
+        .then(({ node }) => {
+          if (!active) return;
+          const initialStepIndex = loadLevelDraft(targetNode.id, revision);
+          const initialMisses = loadLevelDraftMisses(targetNode.id, revision);
+          setLoadedState({
+            key: stateKey,
+            value: {
+              kind: "ready-level",
+              nodeId: targetNode.id,
+              existingNode: node,
+              initialStepIndex,
+              initialMisses,
+            },
+          });
+        })
+        .catch(() => {
+          if (!active) return;
+          setLoadedState({
+            key: stateKey,
+            value: { kind: "load-error", message: "Could not load your saved progress on this device." },
+          });
         });
-      });
       return () => {
         active = false;
       };
@@ -129,17 +139,25 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
       planetId: route.planetId,
       kind: route.kind,
       afterLevel,
-    }).then((paperSession) => {
-      if (!active) return;
-      setLoadedState({
-        key: stateKey,
-        value: {
-          kind: "ready-paper",
-          nodeId: paperSession.nodeId,
-          paperSession,
-        },
+    })
+      .then((paperSession) => {
+        if (!active) return;
+        setLoadedState({
+          key: stateKey,
+          value: {
+            kind: "ready-paper",
+            nodeId: paperSession.nodeId,
+            paperSession,
+          },
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+        setLoadedState({
+          key: stateKey,
+          value: { kind: "load-error", message: "Could not load your saved progress on this device." },
+        });
       });
-    });
 
     return () => {
       active = false;
@@ -228,6 +246,33 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
         <Skeleton className="h-10 w-full" />
         <Skeleton className="h-44 w-full" />
         <Skeleton className="h-11 w-full" />
+      </div>
+    );
+  }
+
+  if (settled.kind === "load-error") {
+    return (
+      <div className={cn("world-player", classNames)} data-world-screen="error">
+        <header className="world-player-header">
+          <Button asChild variant="ghost" size="icon">
+            <Link href={regionHref} aria-label={t("Back to region")}>
+              <CloseIcon aria-hidden="true" />
+            </Link>
+          </Button>
+        </header>
+        <section className="world-player-stage">
+          <StudyAlert variant="error">
+            <p className="m-0">{t(settled.message)}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={() => setReloadCount((c) => c + 1)}>
+                {t("Retry")}
+              </Button>
+              <Button asChild variant="ghost">
+                <Link href={regionHref}>{t("Back to region")}</Link>
+              </Button>
+            </div>
+          </StudyAlert>
+        </section>
       </div>
     );
   }

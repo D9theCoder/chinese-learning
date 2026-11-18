@@ -25,11 +25,17 @@ const expressHubMenuClass = "grid gap-3.5 mb-6.5 md:grid-cols-2";
 
 const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
 
-export function ExpressPage({ path }: { path: string[] }) {
+export function ExpressPage({
+  path,
+  expressVersion = "legacy",
+}: {
+  path: string[];
+  expressVersion?: "world" | "legacy";
+}) {
   if (path[0] === "flagged" && path.length === 1) return <FlaggedMaterial />;
   if (path[0] === "words" && path.length === 1) return <ExpressWorldWordsPage />;
   if (path[0] === "grammar" && path.length === 1) return <ExpressWorldGrammarPage />;
-  return <ExpressCatalogPage path={path} />;
+  return <ExpressCatalogPage path={path} expressVersion={expressVersion} />;
 }
 
 function ExpressWorldWordsPage() {
@@ -54,7 +60,13 @@ function ExpressWorldGrammarPage() {
   );
 }
 
-function ExpressCatalogPage({ path }: { path: string[] }) {
+function ExpressCatalogPage({
+  path,
+  expressVersion,
+}: {
+  path: string[];
+  expressVersion: "world" | "legacy";
+}) {
   const t = useT();
   const overview = useResource<ExpressOverview>(expressUrl({ kind: "overview" }));
   useScrollMemory(Boolean(overview.value && path.length <= 1));
@@ -69,13 +81,21 @@ function ExpressCatalogPage({ path }: { path: string[] }) {
       ) : !overview.value ? (
         <ExpressLoading />
       ) : (
-        <ExpressSurface path={path} overview={overview.value.data} />
+        <ExpressSurface path={path} overview={overview.value.data} expressVersion={expressVersion} />
       )}
     </div>
   );
 }
 
-function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressOverview }) {
+function ExpressSurface({
+  path,
+  overview,
+  expressVersion,
+}: {
+  path: string[];
+  overview: ExpressOverview;
+  expressVersion: "world" | "legacy";
+}) {
   const t = useT();
   if (!path.length) {
     const chapterCount = overview.books.reduce((sum, book) => sum + book.chapters.length, 0);
@@ -126,14 +146,21 @@ function ExpressSurface({ path, overview }: { path: string[]; overview: ExpressO
     if (!Number.isInteger(lessonNumber) || lessonNumber <= 0) {
       return (
         <>
-          <PageHeading title={t("By lesson")} back={{ href: "/express/lessons", label: t("By lesson") }} />
+          <PageHeading
+            title={t("By lesson")}
+            back={
+              expressVersion === "world"
+                ? { href: "/express", label: t("Express Learn") }
+                : { href: "/express/lessons", label: t("By lesson") }
+            }
+          />
           <Failure message={t("That lesson could not be found.")} />
         </>
       );
     }
     return (
       <PronunciationProvider>
-        <ExpressLessonRunner lessonNumber={lessonNumber} />
+        <ExpressLessonRunner lessonNumber={lessonNumber} expressVersion={expressVersion} />
       </PronunciationProvider>
     );
   }

@@ -37,6 +37,8 @@ describe("review states", () => {
   it("distinguishes no enrollment from caught up", async () => {
     const { unmount } = render(<ReviewPage />);
     expect(await screen.findByText("No review cards yet")).toBeTruthy();
+    expect(document.body.textContent?.match(/fills itself/gi) ?? []).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: "Explore vocabulary" })).toBeNull();
     unmount();
     await db.reviewCards.add(reviewCard("future", NOW + 86_400_000));
     render(<ReviewPage />);

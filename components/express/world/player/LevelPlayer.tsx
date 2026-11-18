@@ -172,7 +172,11 @@ export function LevelPlayer({
         <WorldBackButton href={regionHref} leave label={t("Close level and return to region")} />
         <div className="world-player-progress">
           <div className="world-player-progress-meta">
-            <span className="truncate font-semibold text-foreground">{session.title}</span>
+            {session.completed ? (
+              <span className="truncate font-semibold text-foreground">{session.title}</span>
+            ) : (
+              <h1 className="m-0 truncate text-(length:--type-label) font-semibold text-foreground">{session.title}</h1>
+            )}
             <span className="shrink-0 text-muted-foreground tabular-nums">
               {session.completed ? session.steps.length : session.stepIndex + 1} / {session.steps.length}
             </span>

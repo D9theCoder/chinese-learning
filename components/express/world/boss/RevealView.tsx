@@ -121,6 +121,7 @@ export function RevealView({
           max={100}
           valueText={`${healthPercent}%`}
           data-health=""
+          className="h-2.5! rounded-(--radius-cell)! border! border-quiz-cinnabar-deep! bg-boss-ground!"
         />
       </div>
 
@@ -132,7 +133,9 @@ export function RevealView({
           </div>
           <p className="m-0 text-(length:--type-body)">{scoreLine}</p>
         </div>
-      ) : null}
+      ) : (
+        <h1 className="sr-only">{duel ? t("Checking shadow duel answers") : t("Checking boss answers")}</h1>
+      )}
 
       <ol aria-label={t("Answers played back")} className="m-0 min-h-36 list-none rounded-2xl bg-night px-4 py-1" hidden={reveal.done}>
         {steps.slice(Math.max(0, reveal.shown - PLAYBACK_ROWS), reveal.shown).map((step) => {
