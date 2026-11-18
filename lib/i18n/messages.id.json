@@ -1391,5 +1391,7 @@
   "Showing {shown} of {total} grammar points": "Menampilkan {shown} dari {total} poin tata bahasa",
   "Showing {shown} of {total} words": "Menampilkan {shown} dari {total} kata",
   "Arrival": "Kedatangan",
-  "Begin": "Mulai"
+  "Begin": "Mulai",
+  "Checking boss answers": "Memeriksa jawaban bos",
+  "Checking shadow duel answers": "Memeriksa jawaban duel bayangan"
 }

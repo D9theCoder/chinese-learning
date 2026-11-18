@@ -173,7 +173,11 @@ export function PaperPlayer({
           leave={phase === "active"}
           label={phase === "active" ? t("Leave the fight") : t("Back to region")}
         />
-        <p className="m-0 truncate text-center text-(length:--type-label) font-semibold tabular-nums">{heading}</p>
+        {phase === "active" ? (
+          <h1 className="m-0 truncate text-center text-(length:--type-label) font-semibold tabular-nums">{heading}</h1>
+        ) : (
+          <p className="m-0 truncate text-center text-(length:--type-label) font-semibold tabular-nums">{heading}</p>
+        )}
         <span aria-hidden="true" />
       </header>
 
