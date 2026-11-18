@@ -33,6 +33,7 @@ async function freezeAndShot(page, name) {
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function getFocusRing(page, locator) {
   // Trigger keyboard focus-visible using Tab after focusing previous or via keyboard navigation,
   // or check computed style while keyboard-focused.

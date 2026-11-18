@@ -6,7 +6,7 @@ export const BASE = process.env.BASE ?? "http://127.0.0.1:3132";
 export const OUT = process.env.OUT ?? "/tmp/ui-fix-s2";
 
 /** Opens a seeded page. opts: { w, h, theme, zoom (px root font size), seed, quiet (suppress Ge-chan) }. */
-export async function open(browser, { w = 390, h = 844, theme = "light", zoom = 0, seed = true, quiet = true, funFact = false } = {}) {
+export async function open(browser, { w = 390, h = 844, theme = "light", zoom = 0, seed = true, quiet = true } = {}) {
   const mobile = w < 760;
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: mobile, isMobile: mobile });
   await ctx.addInitScript(({ t, quiet }) => {

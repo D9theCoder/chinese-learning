@@ -44,3 +44,5 @@ at 390x667, 390x844, 1280x800: scrollHeight against clientHeight), `rebuild.sh` 
 - C1: the search tabs use `min-height: 44px !important` in vocabulary.css, because ui.css's segmented rule outranks anything this file may write.
 - Select lists in other files (MaterialToolbar, settings, review, tutor) still use item-aligned placement and can reach the bottom bar; `components/ui/select.tsx` defaults to it and is registry-locked (G1).
 - E5 scroll cue: the trail and constellation fade at their scroll edges (mask). Express Grammar's hard-coded Back (ExpressWorldGrammar.tsx, G2) is unchanged.
+
+> The one-off `probe*.mjs` scripts named above were removed after the numbers were recorded; `harness.mjs`, `seed.mjs`, `shots.mjs` and the worst-case scripts remain.
