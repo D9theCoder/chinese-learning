@@ -181,7 +181,7 @@
   border-color: var(--header-grid);
   background: var(--surface);
   color: var(--foreground);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--header-grid) 40%, transparent);
+  box-shadow: none;
 }
 .study-bar-search [data-slot="input-group"]:focus-within :is([data-slot="input-group-addon"], input::placeholder) { color: var(--muted-foreground); }
 .today-strip {
