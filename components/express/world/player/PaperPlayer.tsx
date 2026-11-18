@@ -206,7 +206,7 @@ export function PaperPlayer({
                 {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
               </p>
             ) : session.resetDueToContentChange ? (
-              <p className="m-0 text-gold">{t("This region changed since your last try, so a new paper is ready.")}</p>
+              <p className="m-0 text-on-night-muted">{t("This region changed since your last try, so a new paper is ready.")}</p>
             ) : null}
           </div>
           <div className="flex items-end justify-center gap-1 [@media(max-height:700px)]:hidden">

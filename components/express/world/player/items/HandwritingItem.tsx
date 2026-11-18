@@ -227,7 +227,7 @@ export function HandwritingItem({
       </div>
 
       {alreadyRecordedDeferred ? (
-        <div className="grid justify-items-center gap-2 rounded-(--radius) border border-border bg-surface px-5 py-4 text-center">
+        <div className="grid justify-items-center gap-2 rounded-(--radius) bg-surface px-5 py-4 text-center">
           <p className="m-0 text-(length:--type-body) font-medium">
             {t("Character recorded")}
           </p>
