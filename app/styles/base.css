@@ -1237,6 +1237,9 @@ p {
 /* Raised edge only (Stage A10): the 3px bottom edge of a pressable control,
    collapsing while pressed; the cell keeps its flat fill. */
 .lesson-map-link { border-bottom: 3px solid var(--control-edge); }
+/* The base focus offset (4px) would put the ring outside the 4px padding of the
+   scrolling grid and clip it; 3px plus a 1px offset fits exactly. */
+.lesson-map-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .lesson-map-link[data-state="perfect"] { border-bottom-color: var(--success-edge); }
 @media (prefers-reduced-motion: no-preference) {
   .lesson-map-link:active { border-bottom-width: 1px; }
