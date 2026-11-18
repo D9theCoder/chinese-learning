@@ -92,7 +92,7 @@ export function ReviewCardPanel({
   }, [busy, choices, onRate, recall, revealed]);
   return (
     <Card
-      className="block gap-0 bg-card rounded-(--radius) p-6 mb-6.5 review-card"
+      className="block gap-0 px-6 mb-6.5 review-card"
       data-state={revealed ? "revealed" : "front"}
     >
       <SessionHeading>

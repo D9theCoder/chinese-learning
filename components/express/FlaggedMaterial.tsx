@@ -8,12 +8,12 @@ import { db } from "@/lib/storage/db.client";
 import { toggleStudyMark } from "@/lib/progress/study-marks";
 import { flagGroups, type FlaggedEntry } from "@/lib/progress/flagged";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
+import { PageHeading } from "@/components/navigation/PageHeading";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
@@ -80,18 +80,11 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
   return (
     <>
       {embedded ? null : (
-        <>
-          <Button asChild variant="link">
-            <Link href="/express">
-              <Icon name="back" />
-              <T>Express Learn</T>
-            </Link>
-          </Button>
-          <div className="page-intro">
-            <h1><T>Flagged material</T></h1>
-            <p><T>Everything you saved for later, across your textbook and practice.</T></p>
-          </div>
-        </>
+        <PageHeading
+          title={<T>Flagged material</T>}
+          description={<T>Everything you saved for later, across your textbook and practice.</T>}
+          back={{ href: "/express", label: t("Express Learn") }}
+        />
       )}
       {removal.status === "failed" ? (
         <StudyAlert variant="error">{t("The flag could not be removed. Check browser storage and retry.")}</StudyAlert>

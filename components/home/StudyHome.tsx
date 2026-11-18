@@ -22,6 +22,7 @@ import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { FloatingFunFact } from "@/components/express/FloatingFunFact";
+import { PageHeading } from "@/components/navigation/PageHeading";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
@@ -81,10 +82,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     );
   return (
     <>
-      <div className="mb-[30px]">
-        <h1>{t("Your study space")}</h1>
-        <p className="text-muted-foreground">{t("Read at your pace. Practice what you learn.")}</p>
-      </div>
+      <PageHeading title={t("Your study space")} description={t("Read at your pace. Practice what you learn.")} />
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
           ref={setHeroSurface}

@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { ChevronRightIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/layout/Icon";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -24,8 +23,6 @@ const expressMenuIconClass = "shrink-0 text-primary w-11 h-11 grid place-items-c
 export const expressMenuCopyClass = "flex flex-1 min-w-0 flex-col items-start gap-[3px] [overflow-wrap:anywhere]";
 
 export const expressMenuTitleClass = "text-(length:--type-section) font-[650] leading-[1.4] text-primary";
-
-const expressWayfindingClass = "flex items-center justify-between flex-wrap gap-y-1 gap-x-3 m-0 max-md:gap-1";
 
 export function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
   return <Card className={cn("data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-xs:data-[slot=card]:[--express-menu-inset:18px]", className)} {...props} />;
@@ -97,33 +94,4 @@ export function MenuRow({
   );
 }
 
-export function PageHeading({
-  title,
-  description,
-  back,
-  compact = false,
-}: {
-  title: string;
-  description?: ReactNode;
-  back?: { href: string; label: string };
-  compact?: boolean;
-}) {
-  return (
-    <>
-      {back && (
-        <div className={expressWayfindingClass}>
-          <Button asChild variant="link">
-            <Link href={back.href}>
-              <Icon name="back" />
-              {back.label}
-            </Link>
-          </Button>
-        </div>
-      )}
-      <div className={cn(compact ? "mb-1.5" : "mb-7.5 max-md:mb-3.5", "page-intro express-intro")}>
-        <h1 className={compact ? "mb-1" : undefined} lang={/\p{Script=Han}/u.test(title) ? "zh-Hans" : undefined}>{title}</h1>
-        {description && <p className={compact ? "mb-0" : undefined}>{description}</p>}
-      </div>
-    </>
-  );
-}
+export { PageHeading } from "@/components/navigation/PageHeading";

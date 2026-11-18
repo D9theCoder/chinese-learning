@@ -6,9 +6,11 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { DiceIcon, PlayIcon, StarIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { Bubble } from "@/components/ui/bubble";
 import { Icon } from "@/components/layout/Icon";
+import { PageHeading } from "@/components/navigation/PageHeading";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import { ModeArt } from "./QuizArt";
 import { db } from "@/lib/storage/db.client";
@@ -36,18 +38,6 @@ import { cn } from "cn";
 import { quizTokensClass } from "./quiz-classes";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
-
-const panelQuizResumeClass =
-  "flex gap-y-3 gap-x-5 bg-card rounded-(--radius) p-6 mb-6.5 flex-wrap items-center justify-between";
-
-
-
-
-
-
-
-
-
 
 const quizSetupClass = cn(quizTokensClass, "max-w-270");
 
@@ -224,12 +214,14 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     <div className={cn(quizSetupClass, "quiz-setup")}>
       <div className="quiz-loadout-layout">
         <div className="quiz-setup-main min-w-0">
-          <div className="mb-3 page-intro">
-            <h1><T>Quiz</T></h1>
-          </div>
+          <PageHeading title={<T>Quiz</T>} className="mb-3" />
 
           {savedState && savedState.phase !== "finished" && savedMode ? (
-            <section className={cn(panelQuizResumeClass, "quiz-resume")} aria-labelledby="quiz-resume-title">
+            <Card
+              role="region"
+              className="flex-row flex-wrap items-center justify-between gap-y-3 gap-x-5 px-6 mb-6.5 quiz-resume"
+              aria-labelledby="quiz-resume-title"
+            >
               <div>
                 <h2 id="quiz-resume-title"><T>Continue your quiz</T></h2>
                 <p className="small muted">
@@ -250,7 +242,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                   <T>Discard</T>
                 </Button>
               </div>
-            </section>
+            </Card>
           ) : null}
 
           <section aria-labelledby="quiz-mode-title" className="quiz-games">
