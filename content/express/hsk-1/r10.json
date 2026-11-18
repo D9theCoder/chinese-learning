@@ -1,0 +1,1565 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r10",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l10",
+  "title": "Westwind Meadow",
+  "hook": "Beyond the Haven's gate lies a green meadow of hills, streams and tea houses. Pack a little water, take a deep breath and go for a walk!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "A park in the city",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v001"
+        },
+        {
+          "id": "hsk-1-r10-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v002"
+        },
+        {
+          "id": "hsk-1-r10-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v003"
+        },
+        {
+          "id": "hsk-1-r10-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v008"
+        },
+        {
+          "id": "hsk-1-r10-s05",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这个城市有公园吗？",
+              "pinyin": "Zhège chéngshì yǒu gōngyuán ma?",
+              "english": "Is there a park in this city?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "有，公园在那里！",
+              "pinyin": "Yǒu, gōngyuán zài nàli!",
+              "english": "Yes, the park is over there!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s06",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i01"
+        },
+        {
+          "id": "hsk-1-r10-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i02"
+        },
+        {
+          "id": "hsk-1-r10-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i03"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Hills, water, trees, flowers",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v004"
+        },
+        {
+          "id": "hsk-1-r10-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v005"
+        },
+        {
+          "id": "hsk-1-r10-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v006"
+        },
+        {
+          "id": "hsk-1-r10-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v007"
+        },
+        {
+          "id": "hsk-1-r10-s13",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l10-g01",
+          "title": "No 是 before an adjective",
+          "text": "In a Chinese sentence, an adjective can be the predicate all by itself, so there is no 是: 风景很漂亮 means The scenery is beautiful. Add 很 or 非常 before the adjective to sound natural."
+        },
+        {
+          "id": "hsk-1-r10-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "这儿有山，有水，有树，也有花。",
+              "pinyin": "Zhèr yǒu shān, yǒu shuǐ, yǒu shù, yě yǒu huā.",
+              "english": "Here there are hills, water, trees, and flowers too."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "这儿的风景很漂亮！",
+              "pinyin": "Zhèr de fēngjǐng hěn piàoliang!",
+              "english": "The scenery here is very beautiful!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i04"
+        },
+        {
+          "id": "hsk-1-r10-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i05"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Fresh air",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v009"
+        },
+        {
+          "id": "hsk-1-r10-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v010"
+        },
+        {
+          "id": "hsk-1-r10-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v011"
+        },
+        {
+          "id": "hsk-1-r10-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v015"
+        },
+        {
+          "id": "hsk-1-r10-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这儿的空气非常新鲜！",
+              "pinyin": "Zhèr de kōngqì fēicháng xīnxiān!",
+              "english": "The air here is really fresh!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "对，我们呼吸一下。",
+              "pinyin": "Duì, wǒmen hūxī yíxià.",
+              "english": "Yes, let us breathe for a moment."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s22",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "In many Chinese cities, parks are full of people early in the morning, doing taiji, dancing, playing music and chatting.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r10-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i06"
+        },
+        {
+          "id": "hsk-1-r10-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i07"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Busy or not?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v013"
+        },
+        {
+          "id": "hsk-1-r10-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v026"
+        },
+        {
+          "id": "hsk-1-r10-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v017"
+        },
+        {
+          "id": "hsk-1-r10-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v022"
+        },
+        {
+          "id": "hsk-1-r10-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l10-g02",
+          "title": "Ask with A not A",
+          "text": "To ask a yes or no question, say the adjective, then 不, then the adjective again: 你忙不忙？ means Are you busy? Answer with 忙 or 不忙. Do not add 吗 to this kind of question."
+        },
+        {
+          "id": "hsk-1-r10-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你这个星期天忙不忙？",
+              "pinyin": "Nǐ zhège xīngqītiān máng bu máng?",
+              "english": "Are you busy this Sunday?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我不忙。你呢？",
+              "pinyin": "Wǒ bù máng. Nǐ ne?",
+              "english": "I am not busy. And you?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我很累，我想休息。",
+              "pinyin": "Wǒ hěn lèi, wǒ xiǎng xiūxi.",
+              "english": "I am tired and I want to rest."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i08"
+        },
+        {
+          "id": "hsk-1-r10-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i09"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Climb and rest",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v014"
+        },
+        {
+          "id": "hsk-1-r10-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v024"
+        },
+        {
+          "id": "hsk-1-r10-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v019"
+        },
+        {
+          "id": "hsk-1-r10-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v023"
+        },
+        {
+          "id": "hsk-1-r10-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l10-g03",
+          "title": "A short try with 一下",
+          "text": "Put 一下 after a verb to say you do it briefly, or just to try. 休息一下 means rest for a moment. It also makes a suggestion sound softer: 我们休息一下吧。"
+        },
+        {
+          "id": "hsk-1-r10-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我们爬山，好不好？",
+              "pinyin": "Wǒmen pá shān, hǎo bu hǎo?",
+              "english": "Shall we climb the hill?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "好！我们先爬山，然后休息一下。",
+              "pinyin": "Hǎo! Wǒmen xiān pá shān, ránhòu xiūxi yíxià.",
+              "english": "Good! First we climb, then we rest for a moment."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i10"
+        },
+        {
+          "id": "hsk-1-r10-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i11"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Tea with everyone",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r10-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v027"
+        },
+        {
+          "id": "hsk-1-r10-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v028"
+        },
+        {
+          "id": "hsk-1-r10-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l10-v021"
+        },
+        {
+          "id": "hsk-1-r10-s44",
+          "kind": "note",
+          "origin": "authored",
+          "title": "A soft r at the end",
+          "text": "In 一点儿 the last syllable ends in a soft r sound, written -r in pinyin: yìdiǎnr. It is common in Beijing speech and it belongs to the printed pinyin of the word.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r10-s45",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l10-g04",
+          "title": "A little with 一点儿",
+          "text": "一点儿 means a little or a bit. Put it before a noun: 喝一点儿水 means drink a little water. It is a small amount, not a number."
+        },
+        {
+          "id": "hsk-1-r10-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我听说西山公园有一个茶馆。",
+              "pinyin": "Wǒ tīngshuō Xīshān Gōngyuán yǒu yí ge cháguǎn.",
+              "english": "I heard that Xishan Park has a teahouse."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "大家都累了，我们去那里喝一点儿水吧。",
+              "pinyin": "Dàjiā dōu lèi le, wǒmen qù nàli hē yìdiǎnr shuǐ ba.",
+              "english": "Everyone is tired, so let us go there and drink a little water."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r10-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i12"
+        },
+        {
+          "id": "hsk-1-r10-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r10-i13"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r10-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v001",
+      "options": [
+        "breathe",
+        "city",
+        "hear of, be told"
+      ],
+      "answer": "city"
+    },
+    {
+      "id": "hsk-1-r10-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "公园",
+      "mode": "hanzi",
+      "options": [
+        "公园",
+        "听说",
+        "休息"
+      ],
+      "answer": "公园"
+    },
+    {
+      "id": "hsk-1-r10-i03",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v008",
+      "options": [
+        "风景",
+        "新鲜",
+        "便宜"
+      ],
+      "answer": "风景"
+    },
+    {
+      "id": "hsk-1-r10-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v004",
+      "options": [
+        "hill, mountain",
+        "look for, try to find, want to see",
+        "small, little, petty, minor"
+      ],
+      "answer": "hill, mountain"
+    },
+    {
+      "id": "hsk-1-r10-i05",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "花",
+      "mode": "hanzi",
+      "options": [
+        "累",
+        "花",
+        "山"
+      ],
+      "answer": "花"
+    },
+    {
+      "id": "hsk-1-r10-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v011",
+      "options": [
+        "city",
+        "park",
+        "air, atmosphere"
+      ],
+      "answer": "air, atmosphere"
+    },
+    {
+      "id": "hsk-1-r10-i07",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "这儿的空气非常＿！",
+      "english": "The air here is really fresh!",
+      "options": [
+        "累",
+        "忙",
+        "新鲜"
+      ],
+      "answer": "新鲜"
+    },
+    {
+      "id": "hsk-1-r10-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v022",
+      "options": [
+        "thirsty",
+        "tired",
+        "look for, try to find, want to see"
+      ],
+      "answer": "tired"
+    },
+    {
+      "id": "hsk-1-r10-i09",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "你忙＿忙？",
+      "english": "Are you busy?",
+      "options": [
+        "不",
+        "很",
+        "没"
+      ],
+      "answer": "不"
+    },
+    {
+      "id": "hsk-1-r10-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "First we climb, then we rest.",
+      "tiles": [
+        "休息",
+        "先",
+        "然后",
+        "我们",
+        "爬山"
+      ],
+      "answer": [
+        "我们",
+        "先",
+        "爬山",
+        "然后",
+        "休息"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i11",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我们休息＿吧。",
+      "english": "Let us rest for a moment.",
+      "options": [
+        "一下",
+        "非常",
+        "一点儿"
+      ],
+      "answer": "一下"
+    },
+    {
+      "id": "hsk-1-r10-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v020",
+        "dc2-ec1-l10-v027",
+        "dc2-ec1-l10-v028",
+        "dc2-ec1-l10-v021"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我喝一点儿＿。",
+      "english": "I drink a little water.",
+      "options": [
+        "水",
+        "树",
+        "累"
+      ],
+      "answer": "水"
+    },
+    {
+      "id": "hsk-1-r10-i14",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "山",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r10-i15",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "水",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r10-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "树",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r10-i17",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "花",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r10-i18",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "多",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r10-i19",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "小",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r10-i20",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "忙",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r10-i21",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "累",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r10-i22",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "喝",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r10-i23",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "找",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r10-i24",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "山"
+    },
+    {
+      "id": "hsk-1-r10-i25",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "水"
+    },
+    {
+      "id": "hsk-1-r10-i26",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "花"
+    },
+    {
+      "id": "hsk-1-r10-i27",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "树"
+    },
+    {
+      "id": "hsk-1-r10-i28",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "小"
+    },
+    {
+      "id": "hsk-1-r10-i29",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "多"
+    },
+    {
+      "id": "hsk-1-r10-i30",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "忙"
+    },
+    {
+      "id": "hsk-1-r10-i31",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "累"
+    },
+    {
+      "id": "hsk-1-r10-i32",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "喝"
+    },
+    {
+      "id": "hsk-1-r10-i33",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "找"
+    },
+    {
+      "id": "hsk-1-r10-i34",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "公园",
+      "answer": "gōngyuán"
+    },
+    {
+      "id": "hsk-1-r10-i35",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "那里",
+      "answer": "nàli"
+    },
+    {
+      "id": "hsk-1-r10-i36",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "花",
+      "answer": "huā"
+    },
+    {
+      "id": "hsk-1-r10-i37",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "空气",
+      "answer": "kōngqì"
+    },
+    {
+      "id": "hsk-1-r10-i38",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "新鲜",
+      "answer": "xīnxiān"
+    },
+    {
+      "id": "hsk-1-r10-i39",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "忙",
+      "answer": "máng"
+    },
+    {
+      "id": "hsk-1-r10-i40",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "休息",
+      "answer": "xiūxi"
+    },
+    {
+      "id": "hsk-1-r10-i41",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "茶馆",
+      "answer": "cháguǎn"
+    },
+    {
+      "id": "hsk-1-r10-i42",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "城市",
+      "mode": "pinyin",
+      "options": [
+        "pá shān",
+        "chéngshì",
+        "yíxià"
+      ],
+      "answer": "chéngshì"
+    },
+    {
+      "id": "hsk-1-r10-i43",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "漂亮",
+      "mode": "pinyin",
+      "options": [
+        "hūxī",
+        "tīngshuō",
+        "piàoliang"
+      ],
+      "answer": "piàoliang"
+    },
+    {
+      "id": "hsk-1-r10-i44",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "爬山",
+      "mode": "pinyin",
+      "options": [
+        "gōngyuán",
+        "pá shān",
+        "piàoliang"
+      ],
+      "answer": "pá shān"
+    },
+    {
+      "id": "hsk-1-r10-i45",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "大家",
+      "mode": "pinyin",
+      "options": [
+        "piàoliang",
+        "dàjiā",
+        "chūfā"
+      ],
+      "answer": "dàjiā"
+    },
+    {
+      "id": "hsk-1-r10-i46",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "呼吸",
+      "mode": "pinyin",
+      "options": [
+        "dàjiā",
+        "hūxī",
+        "tīngshuō"
+      ],
+      "answer": "hūxī"
+    },
+    {
+      "id": "hsk-1-r10-i47",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v001",
+        "dc2-ec1-l10-v002",
+        "dc2-ec1-l10-v003",
+        "dc2-ec1-l10-v008"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i48",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v004",
+        "dc2-ec1-l10-v005",
+        "dc2-ec1-l10-v006",
+        "dc2-ec1-l10-v007"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i49",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v009",
+        "dc2-ec1-l10-v010",
+        "dc2-ec1-l10-v011",
+        "dc2-ec1-l10-v015"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i50",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v013",
+        "dc2-ec1-l10-v026",
+        "dc2-ec1-l10-v017",
+        "dc2-ec1-l10-v022"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i51",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l10-v014",
+        "dc2-ec1-l10-v024",
+        "dc2-ec1-l10-v019",
+        "dc2-ec1-l10-v023"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i52",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "风景＿漂亮。",
+      "english": "The scenery is very beautiful.",
+      "options": [
+        "非常",
+        "一下",
+        "一点儿"
+      ],
+      "answer": "非常"
+    },
+    {
+      "id": "hsk-1-r10-i53",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我很＿，想休息。",
+      "english": "I am very tired and want to rest.",
+      "options": [
+        "累",
+        "公园",
+        "城市"
+      ],
+      "answer": "累"
+    },
+    {
+      "id": "hsk-1-r10-i54",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "Let us rest for a moment.",
+      "tiles": [
+        "一下",
+        "我们",
+        "吧",
+        "休息"
+      ],
+      "answer": [
+        "我们",
+        "休息",
+        "一下",
+        "吧"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i55",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "scramble",
+      "english": "The scenery is very beautiful.",
+      "tiles": [
+        "漂亮",
+        "风景",
+        "非常"
+      ],
+      "answer": [
+        "风景",
+        "非常",
+        "漂亮"
+      ]
+    },
+    {
+      "id": "hsk-1-r10-i56",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我们去茶馆＿水吧。",
+      "english": "Let us go to the teahouse for some water.",
+      "options": [
+        "喝",
+        "累",
+        "找"
+      ],
+      "answer": "喝"
+    },
+    {
+      "id": "hsk-1-r10-i57",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "城市",
+      "mode": "hanzi",
+      "options": [
+        "城市",
+        "漂亮",
+        "觉得"
+      ],
+      "answer": "城市"
+    },
+    {
+      "id": "hsk-1-r10-i58",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v002",
+      "options": [
+        "空气",
+        "一下",
+        "公园"
+      ],
+      "answer": "公园"
+    },
+    {
+      "id": "hsk-1-r10-i59",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v003",
+      "options": [
+        "that place, there",
+        "park",
+        "used after a verb to indicate one action or one try"
+      ],
+      "answer": "that place, there"
+    },
+    {
+      "id": "hsk-1-r10-i60",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "山",
+      "mode": "hanzi",
+      "options": [
+        "山",
+        "喝",
+        "冷"
+      ],
+      "answer": "山"
+    },
+    {
+      "id": "hsk-1-r10-i61",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v005",
+      "options": [
+        "热",
+        "树",
+        "水"
+      ],
+      "answer": "水"
+    },
+    {
+      "id": "hsk-1-r10-i62",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v006",
+      "options": [
+        "tree",
+        "thirsty",
+        "flower, blossom, bloom"
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "hsk-1-r10-i63",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v009",
+      "options": [
+        "very much",
+        "scenery, landscape",
+        "city"
+      ],
+      "answer": "very much"
+    },
+    {
+      "id": "hsk-1-r10-i64",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "漂亮",
+      "mode": "hanzi",
+      "options": [
+        "漂亮",
+        "便宜",
+        "公园"
+      ],
+      "answer": "漂亮"
+    },
+    {
+      "id": "hsk-1-r10-i65",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v011",
+      "options": [
+        "觉得",
+        "空气",
+        "新鲜"
+      ],
+      "answer": "空气"
+    },
+    {
+      "id": "hsk-1-r10-i66",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v015",
+      "options": [
+        "breathe",
+        "all, everybody, everyone",
+        "city"
+      ],
+      "answer": "breathe"
+    },
+    {
+      "id": "hsk-1-r10-i67",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v012",
+      "options": [
+        "fresh",
+        "teahouse",
+        "beautiful"
+      ],
+      "answer": "fresh"
+    },
+    {
+      "id": "hsk-1-r10-i68",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "多",
+      "mode": "hanzi",
+      "options": [
+        "多",
+        "累",
+        "花"
+      ],
+      "answer": "多"
+    },
+    {
+      "id": "hsk-1-r10-i69",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v026",
+      "options": [
+        "忙",
+        "水",
+        "小"
+      ],
+      "answer": "小"
+    },
+    {
+      "id": "hsk-1-r10-i70",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v017",
+      "options": [
+        "累",
+        "花",
+        "忙"
+      ],
+      "answer": "忙"
+    },
+    {
+      "id": "hsk-1-r10-i71",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "累",
+      "mode": "hanzi",
+      "options": [
+        "贵",
+        "饿",
+        "累"
+      ],
+      "answer": "累"
+    },
+    {
+      "id": "hsk-1-r10-i72",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v014",
+      "options": [
+        "新鲜",
+        "出发",
+        "爬山"
+      ],
+      "answer": "爬山"
+    },
+    {
+      "id": "hsk-1-r10-i73",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v024",
+      "options": [
+        "set out, set off, start off",
+        "take a breather, have a rest",
+        "air, atmosphere"
+      ],
+      "answer": "take a breather, have a rest"
+    },
+    {
+      "id": "hsk-1-r10-i74",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "出发",
+      "mode": "hanzi",
+      "options": [
+        "风景",
+        "呼吸",
+        "出发"
+      ],
+      "answer": "出发"
+    },
+    {
+      "id": "hsk-1-r10-i75",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v023",
+      "options": [
+        "一下",
+        "风景",
+        "觉得"
+      ],
+      "answer": "觉得"
+    },
+    {
+      "id": "hsk-1-r10-i76",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "一下",
+      "mode": "hanzi",
+      "options": [
+        "空气",
+        "一下",
+        "出发"
+      ],
+      "answer": "一下"
+    },
+    {
+      "id": "hsk-1-r10-i77",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v027",
+      "options": [
+        "teahouse",
+        "climb a mountain",
+        "fresh"
+      ],
+      "answer": "teahouse"
+    },
+    {
+      "id": "hsk-1-r10-i78",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "喝",
+      "mode": "hanzi",
+      "options": [
+        "渴",
+        "找",
+        "喝"
+      ],
+      "answer": "喝"
+    },
+    {
+      "id": "hsk-1-r10-i79",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v021",
+      "options": [
+        "fresh",
+        "all, everybody, everyone",
+        "cheap"
+      ],
+      "answer": "all, everybody, everyone"
+    },
+    {
+      "id": "hsk-1-r10-i80",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l10-v018",
+      "options": [
+        "teahouse",
+        "hear of, be told",
+        "park"
+      ],
+      "answer": "hear of, be told"
+    },
+    {
+      "id": "hsk-1-r10-i81",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v020",
+      "options": [
+        "找",
+        "忙",
+        "贵"
+      ],
+      "answer": "找"
+    },
+    {
+      "id": "hsk-1-r10-i82",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l10-v029",
+      "options": [
+        "体育馆",
+        "星期三",
+        "一点儿"
+      ],
+      "answer": "一点儿"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Meadow Breeze",
+      "taunt": "Breathe in, little wanderer. The hills are mine, and they are in no hurry to let you pass."
+    },
+    "afterWin": "Hills, water, trees and flowers: you could name the 山 and the 花 without stopping to think. The meadow opened like one long breath.",
+    "afterLoss": "A hill is climbed one step at a time, and resting is part of the walk. Nothing here is spoiled by a wrong turn. The meadow will keep the path warm for you."
+  }
+}

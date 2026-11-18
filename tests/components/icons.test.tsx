@@ -12,6 +12,7 @@ afterEach(cleanup);
 const everyName: Record<IconName, true> = {
   home: true, book: true, pen: true, review: true, settings: true, arrow: true, back: true,
   close: true, search: true, filters: true, previous: true, next: true, express: true, quiz: true,
+  wordlist: true, grammar: true,
 };
 
 describe("IconBase", () => {

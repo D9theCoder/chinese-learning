@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { DiceIcon, PlayIcon, StarIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
@@ -16,8 +16,7 @@ import { readPreference, savePreference } from "@/lib/storage/preferences";
 import { quizHref } from "@/lib/quiz/deck";
 import { createDeviceSpeech } from "@/lib/express/speech";
 import { readVoiceSettings } from "@/lib/express/voice-settings";
-import { checkSpeechCapability } from "@/lib/speech/availability";
-import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsSpeech, needsVoice, newSeed } from "@/lib/quiz/labels";
+import { chapterLabel, difficultyHints, difficultyLabels, lengthLabels, modeDescriptions, modeLabels, needsVoice, newSeed } from "@/lib/quiz/labels";
 import { basePointsByDifficulty } from "@/lib/quiz/game";
 import {
   defaultDifficulty,
@@ -25,6 +24,7 @@ import {
   quizDifficulties,
   quizLengths,
   quizLives,
+  isQuizMode,
   quizModes,
   selectionCounts,
   type QuizChapterSummary,
@@ -76,24 +76,6 @@ function useMandarinVoice() {
   return status;
 }
 
-const emptySubscribe = () => () => {};
-
-function readSpeechSnapshot(): string {
-  const cap = checkSpeechCapability();
-  return cap.available ? "ready:" : `missing:${cap.reason ?? ""}`;
-}
-
-/** Passive capability check for Say it (microphone + on-device speech recognition). */
-function useSpeechSupport() {
-  const snapshot = useSyncExternalStore(emptySubscribe, readSpeechSnapshot, () => "checking:");
-  return useMemo(() => {
-    const colon = snapshot.indexOf(":");
-    const status = snapshot.slice(0, colon) as "checking" | "ready" | "missing";
-    const rawReason = snapshot.slice(colon + 1);
-    return { status, reason: rawReason || null };
-  }, [snapshot]);
-}
-
 export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const { t, language } = useLanguage();
   const router = useRouter();
@@ -108,7 +90,6 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   });
   const [starting, setStarting] = useState(false);
   const voice = useMandarinVoice();
-  const speechSupport = useSpeechSupport();
 
   // Restore the last setup used on this device; ignore anything stale.
   useEffect(() => {
@@ -142,7 +123,10 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   }, []);
   const results = useLiveQuery(async () => {
     try {
-      return await db.quizResults.orderBy("finishedAt").reverse().toArray();
+      // Runs finished in the retired Say it mode stay stored but are not listed.
+      return (await db.quizResults.orderBy("finishedAt").reverse().toArray()).filter(
+        (result): result is QuizResult & { mode: QuizMode } => isQuizMode(result.mode),
+      );
     } catch {
       return null;
     }
@@ -169,7 +153,6 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   const counts = selectionCounts(chapters.filter((chapter) => selected.includes(chapter.lessonNumber)));
   const available = counts[setup.mode];
   const voiceless = needsVoice(setup.mode) && voice !== "ready";
-  const speechless = needsSpeech(setup.mode) && speechSupport.status !== "ready";
   const update = (patch: Partial<Setup>) => setSetup((current) => ({ ...current, ...patch }));
   function toggleChapter(lesson: number) {
     update({
@@ -183,7 +166,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     else toggleChapter(lesson);
   }
   /** Loads a finished run's game and options into the loadout. */
-  function playAgain(result: QuizResult) {
+  function playAgain(result: QuizResult & { mode: QuizMode }) {
     const all = result.chapters.length === mounted.length && mounted.length > 1;
     const chaptersKnown = result.chapters.filter((chapter) => mounted.includes(chapter));
     setSetup((current) => ({
@@ -204,7 +187,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     update({ scope: "chapters", chapters: picked.sort((a, b) => a - b) });
   }
   function start() {
-    if (!selected.length || !available || voiceless || speechless) return;
+    if (!selected.length || !available || voiceless) return;
     setStarting(true);
     void savePreference("quiz-setup", JSON.stringify(setup)).catch(() => undefined);
     router.push(
@@ -220,20 +203,16 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
   }
 
   const savedState = session?.state;
-  const savedMode = savedState
-    ? (new URLSearchParams(savedState.key.split("?")[1]).get("mode") as QuizMode | null)
-    : null;
-  const blocked = !selected.length || !available || voiceless || speechless;
+  // A run saved in a retired mode (Say it) cannot resume, so it is not offered.
+  const rawSavedMode = savedState ? new URLSearchParams(savedState.key.split("?")[1]).get("mode") : null;
+  const savedMode = isQuizMode(rawSavedMode) ? rawSavedMode : null;
+  const blocked = !selected.length || !available || voiceless;
   const status =
     needsVoice(setup.mode) && voice === "checking"
       ? t("Checking for a Mandarin voice on this device…")
       : voiceless
         ? t("{mode} needs a local Mandarin voice. Install or enable one in your device settings, then reload this page.", { mode: t(modeLabels[setup.mode]) })
-        : needsSpeech(setup.mode) && speechSupport.status === "checking"
-          ? t("Checking microphone and speech recognition support…")
-          : speechless
-            ? t(speechSupport.reason ?? "Microphone recording and on-device speech recognition are not available in this browser.")
-            : !selected.length
+        : !selected.length
               ? t("Choose at least one chapter.")
               : !available
                 ? t("{chapters} has no {mode} questions yet.", { chapters: chapterLabel(selected, setup.scope === "all", t), mode: t(modeLabels[setup.mode]) })
@@ -281,9 +260,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 const warning =
                   needsVoice(mode) && voice === "missing"
                     ? t("Needs a Mandarin voice")
-                    : needsSpeech(mode) && speechSupport.status === "missing"
-                      ? t("Needs mic and speech recognition")
-                      : null;
+                    : null;
                 return (
                   <Button
                     key={mode}

@@ -19,11 +19,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
       case "lessons": data = await service.lessons(options.book); break;
       case "lessonDetail": data = await service.lessonDetail(resource.lessonNumber, options.book); break;
       case "words": data = await service.words(options); break;
+      case "worldWords": data = await service.worldWords(); break;
       case "grammar": data = await service.grammar(options); break;
       case "grammarIndex": data = await service.grammarIndex(options.book); break;
+      case "worldGrammar": data = await service.worldGrammar(options.book); break;
       case "grammarDetail": data = await service.grammarDetail(options.book ?? "", resource.category, resource.id); break;
-      case "courseTopics": data = service.courseTopics(resource.course); break;
-      case "topicEntries": data = await service.topicEntries(resource.course, resource.topic, options); break;
+      case "planets": data = await service.planetsMap(); break;
+      case "region": data = await service.region(resource.planetId, resource.order); break;
     }
     const browse = data as { available?: number; entries?: unknown[]; next_cursor?: string | null };
     return corpusJson(service.envelope(data, {

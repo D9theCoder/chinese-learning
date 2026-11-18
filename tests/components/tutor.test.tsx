@@ -58,7 +58,7 @@ describe("tutor panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
     const panel = await screen.findByRole("complementary", { name: "Chinese tutor" });
     expect(await within(panel).findByText("Connect a model to start")).toBeTruthy();
-    expect(within(panel).getByRole("link", { name: "Set up the tutor" }).getAttribute("href")).toBe("/settings#tutor");
+    expect(within(panel).getByRole("link", { name: "Set up the tutor" }).getAttribute("href")).toBe("/settings?section=tutor");
   });
 
   it("streams a reply with its reasoning and sends only the sealed credential", async () => {
@@ -170,6 +170,17 @@ describe("tutor panel", () => {
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("renders the composer without a microphone or voice input control", async () => {
+    await addProvider();
+    renderTutor();
+    fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
+    const panel = await screen.findByRole("complementary", { name: "Chinese tutor" });
+    expect(await within(panel).findByRole("textbox", { name: "Message the tutor" })).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "Attach images" })).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "Send" })).toBeTruthy();
+    expect(within(panel).queryByRole("button", { name: /voice input|microphone/i })).toBeNull();
+  });
 });
 
 describe("tutor settings", () => {
@@ -192,5 +203,25 @@ describe("tutor settings", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeTruthy();
     expect(await tutorDb.providers.count()).toBe(0);
+  });
+});
+
+describe("tutor on Express world screens", () => {
+  it("ignores Ctrl+/ and reads as closed while disabled", async () => {
+    const { rerender } = render(
+      <TutorProvider>
+        <Tutor />
+      </TutorProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open the Chinese tutor" }));
+    expect(await screen.findByRole("complementary", { name: "Chinese tutor" })).toBeTruthy();
+    rerender(
+      <TutorProvider disabled>
+        <Tutor />
+      </TutorProvider>,
+    );
+    expect(screen.queryByRole("complementary", { name: "Chinese tutor" })).toBeNull();
+    fireEvent.keyDown(window, { key: "/", ctrlKey: true });
+    expect(screen.queryByRole("complementary", { name: "Chinese tutor" })).toBeNull();
   });
 });

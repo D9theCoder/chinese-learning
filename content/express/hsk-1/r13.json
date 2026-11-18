@@ -1,0 +1,1782 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r13",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l13",
+  "title": "Moonbridge Lane",
+  "hook": "Ge-chan has been hunting for a place of their own. Cross Moonbridge Lane, compare the flats and say what has already happened!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Looking for a place",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v001"
+        },
+        {
+          "id": "hsk-1-r13-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v003"
+        },
+        {
+          "id": "hsk-1-r13-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v010"
+        },
+        {
+          "id": "hsk-1-r13-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v011"
+        },
+        {
+          "id": "hsk-1-r13-s05",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你想租房子吗？",
+              "pinyin": "Nǐ xiǎng zū fángzi ma?",
+              "english": "Do you want to rent a place?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "对，我想租一套房子。",
+              "pinyin": "Duì, wǒ xiǎng zū yí tào fángzi.",
+              "english": "Yes, I want to rent a flat."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "房租贵不贵？",
+              "pinyin": "Fángzū guì bu guì?",
+              "english": "Is the rent expensive?"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s06",
+          "kind": "note",
+          "origin": "authored",
+          "title": "套 counts a set",
+          "text": "套 (tào) is the word for a set. A flat with its rooms counts as one set, so we say 一套房子. You say 一套 for other things that come as a set, too.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r13-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i01"
+        },
+        {
+          "id": "hsk-1-r13-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Near and far",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v007"
+        },
+        {
+          "id": "hsk-1-r13-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v008"
+        },
+        {
+          "id": "hsk-1-r13-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v019"
+        },
+        {
+          "id": "hsk-1-r13-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v020"
+        },
+        {
+          "id": "hsk-1-r13-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "这套房子在公司旁边，很方便。",
+              "pinyin": "Zhè tào fángzi zài gōngsī pángbiān, hěn fāngbiàn.",
+              "english": "This flat is next to the company, so it is very convenient."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "离学校远不远？",
+              "pinyin": "Lí xuéxiào yuǎn bu yuǎn?",
+              "english": "Is it far from the school?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "不远，你看行吗？",
+              "pinyin": "Bù yuǎn, nǐ kàn xíng ma?",
+              "english": "Not far. Do you think it will do?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "行！",
+              "pinyin": "Xíng!",
+              "english": "Yes, it will do!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s14",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i03"
+        },
+        {
+          "id": "hsk-1-r13-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i04"
+        },
+        {
+          "id": "hsk-1-r13-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i05"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "How is it?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v021"
+        },
+        {
+          "id": "hsk-1-r13-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v022"
+        },
+        {
+          "id": "hsk-1-r13-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v006"
+        },
+        {
+          "id": "hsk-1-r13-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v009"
+        },
+        {
+          "id": "hsk-1-r13-s21",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l13-g03",
+          "title": "怎么样 asks for an opinion",
+          "text": "怎么样 (zěnmeyàng) asks how something is: 这套房子怎么样？ means How is this flat? Answer with a feeling or an adjective, such as 很大 or 很不错."
+        },
+        {
+          "id": "hsk-1-r13-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这套房子怎么样？",
+              "pinyin": "Zhè tào fángzi zěnmeyàng?",
+              "english": "How is this flat?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "那是一套大房子，很不错。",
+              "pinyin": "Nà shì yí tào dà fángzi, hěn búcuò.",
+              "english": "That is a big flat, and quite good."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "走路去公司远不远？",
+              "pinyin": "Zǒu lù qù gōngsī yuǎn bu yuǎn?",
+              "english": "Is it far to walk to the company?"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i06"
+        },
+        {
+          "id": "hsk-1-r13-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i07"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Already moved",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v005"
+        },
+        {
+          "id": "hsk-1-r13-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v017"
+        },
+        {
+          "id": "hsk-1-r13-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v024"
+        },
+        {
+          "id": "hsk-1-r13-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v016"
+        },
+        {
+          "id": "hsk-1-r13-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l13-g02",
+          "title": "了 says it has happened",
+          "text": "了 (le) at the end of a sentence says something has happened or changed. 已经 (already) often comes with it: 我已经搬家了 means I have already moved. To say it did not happen, use 没有 and drop 了: 我没有搬家."
+        },
+        {
+          "id": "hsk-1-r13-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你已经搬家了吗？",
+              "pinyin": "Nǐ yǐjīng bān jiā le ma?",
+              "english": "Have you already moved?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "已经搬家了！我昨天搬家了。",
+              "pinyin": "Yǐjīng bān jiā le! Wǒ zuótiān bān jiā le.",
+              "english": "I have already moved! I moved yesterday."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你的同屋搬家了吗？",
+              "pinyin": "Nǐ de tóngwū bān jiā le ma?",
+              "english": "Has your roommate moved?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "他没有搬家。",
+              "pinyin": "Tā méiyǒu bān jiā.",
+              "english": "He has not moved."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i08"
+        },
+        {
+          "id": "hsk-1-r13-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i09"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Again and again",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v014"
+        },
+        {
+          "id": "hsk-1-r13-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v025"
+        },
+        {
+          "id": "hsk-1-r13-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v012"
+        },
+        {
+          "id": "hsk-1-r13-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v013"
+        },
+        {
+          "id": "hsk-1-r13-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l13-g01",
+          "title": "又 for a repeated action",
+          "text": "又 (yòu) says an action happened again. Use it for things that already took place: 他又去看房子了 means He went to look at flats again. It usually ends with 了."
+        },
+        {
+          "id": "hsk-1-r13-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "他上个星期又去看房子了。",
+              "pinyin": "Tā shàng ge xīngqī yòu qù kàn fángzi le.",
+              "english": "He went to look at flats again last week."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "他每天都去看！",
+              "pinyin": "Tā měi tiān dōu qù kàn!",
+              "english": "He goes to look every day!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "最后他租了那套大房子。",
+              "pinyin": "Zuìhòu tā zū le nà tào dà fángzi.",
+              "english": "In the end he rented that big flat."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i10"
+        },
+        {
+          "id": "hsk-1-r13-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i11"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Housewarming treat",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r13-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v015"
+        },
+        {
+          "id": "hsk-1-r13-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v018"
+        },
+        {
+          "id": "hsk-1-r13-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l13-v027"
+        },
+        {
+          "id": "hsk-1-r13-s44",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "请客 (qǐng kè) means to treat guests. When someone moves into a new home, it is common to invite friends for a meal.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r13-s45",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l13-g04",
+          "title": "怎么 asks how come",
+          "text": "Before a verb, 怎么 (zěnme) asks how come, often with a hint of surprise: 你怎么没来？ means How come you did not come? It asks about the reason for something that has or has not happened."
+        },
+        {
+          "id": "hsk-1-r13-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "他昨天请客，你怎么没来？",
+              "pinyin": "Tā zuótiān qǐng kè, nǐ zěnme méi lái?",
+              "english": "He treated everyone yesterday. How come you did not come?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "对不起，我生病了。",
+              "pinyin": "Duìbuqǐ, wǒ shēng bìng le.",
+              "english": "Sorry, I was ill."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "没关系！你对这套房子满意吗？",
+              "pinyin": "Méi guānxi! Nǐ duì zhè tào fángzi mǎnyì ma?",
+              "english": "No problem! Are you satisfied with this flat?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "很满意，我父母下个星期来玩儿。",
+              "pinyin": "Hěn mǎnyì, wǒ fùmǔ xià ge xīngqī lái wánr.",
+              "english": "Very satisfied. My parents are coming to visit next week."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r13-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i12"
+        },
+        {
+          "id": "hsk-1-r13-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r13-i13"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r13-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v001",
+      "options": [
+        "far, faraway",
+        "used at the end of a sentence to indicate sth. has happened or occurred",
+        "rent, hire, lease"
+      ],
+      "answer": "rent, hire, lease"
+    },
+    {
+      "id": "hsk-1-r13-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "贵",
+      "mode": "hanzi",
+      "options": [
+        "那",
+        "行",
+        "贵"
+      ],
+      "answer": "贵"
+    },
+    {
+      "id": "hsk-1-r13-i03",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v019",
+      "options": [
+        "far, faraway",
+        "preceding, previous",
+        "from, away from"
+      ],
+      "answer": "from, away from"
+    },
+    {
+      "id": "hsk-1-r13-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v020",
+      "options": [
+        "来",
+        "远",
+        "租"
+      ],
+      "answer": "远"
+    },
+    {
+      "id": "hsk-1-r13-i05",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "公司＿学校不远。",
+      "english": "The company is not far from the school.",
+      "options": [
+        "来",
+        "走",
+        "离"
+      ],
+      "answer": "离"
+    },
+    {
+      "id": "hsk-1-r13-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v022",
+      "options": [
+        "road, way",
+        "big, large",
+        "be all right, will do"
+      ],
+      "answer": "road, way"
+    },
+    {
+      "id": "hsk-1-r13-i07",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "走",
+      "mode": "hanzi",
+      "options": [
+        "了",
+        "行",
+        "走"
+      ],
+      "answer": "走"
+    },
+    {
+      "id": "hsk-1-r13-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v017",
+      "options": [
+        "already",
+        "not yet",
+        "house, building"
+      ],
+      "answer": "already"
+    },
+    {
+      "id": "hsk-1-r13-i09",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我＿搬家了。",
+      "english": "I have already moved.",
+      "options": [
+        "房租",
+        "已经",
+        "旁边"
+      ],
+      "answer": "已经"
+    },
+    {
+      "id": "hsk-1-r13-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v014",
+      "options": [
+        "again",
+        "that",
+        "used for books, rooms, furniture, etc., set, suit, suite"
+      ],
+      "answer": "again"
+    },
+    {
+      "id": "hsk-1-r13-i11",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v025",
+      "options": [
+        "房子",
+        "昨天",
+        "感冒"
+      ],
+      "answer": "昨天"
+    },
+    {
+      "id": "hsk-1-r13-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v026",
+      "options": [
+        "rent, charge for renting a house, room or an apartment, etc.",
+        "treat sb. (to a dinner, performance, etc.), entertain guests",
+        "be satisfied, be pleased"
+      ],
+      "answer": "treat sb. (to a dinner, performance, etc.), entertain guests"
+    },
+    {
+      "id": "hsk-1-r13-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "你＿没来？",
+      "english": "How come you did not come?",
+      "options": [
+        "怎么",
+        "每",
+        "已经"
+      ],
+      "answer": "怎么"
+    },
+    {
+      "id": "hsk-1-r13-i14",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "租",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r13-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "套",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r13-i16",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "贵",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r13-i17",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "离",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r13-i18",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "走",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r13-i19",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "路",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r13-i20",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "大",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r13-i21",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "又",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r13-i22",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "每",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r13-i23",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "来",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r13-i24",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "租"
+    },
+    {
+      "id": "hsk-1-r13-i25",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "贵"
+    },
+    {
+      "id": "hsk-1-r13-i26",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "离"
+    },
+    {
+      "id": "hsk-1-r13-i27",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "行"
+    },
+    {
+      "id": "hsk-1-r13-i28",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "走"
+    },
+    {
+      "id": "hsk-1-r13-i29",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "路"
+    },
+    {
+      "id": "hsk-1-r13-i30",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "大"
+    },
+    {
+      "id": "hsk-1-r13-i31",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "那"
+    },
+    {
+      "id": "hsk-1-r13-i32",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "又"
+    },
+    {
+      "id": "hsk-1-r13-i33",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "每"
+    },
+    {
+      "id": "hsk-1-r13-i34",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "来"
+    },
+    {
+      "id": "hsk-1-r13-i35",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "房子",
+      "answer": "fángzi"
+    },
+    {
+      "id": "hsk-1-r13-i36",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "房租",
+      "answer": "fángzū"
+    },
+    {
+      "id": "hsk-1-r13-i37",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "旁边",
+      "answer": "pángbiān"
+    },
+    {
+      "id": "hsk-1-r13-i38",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "方便",
+      "answer": "fāngbiàn"
+    },
+    {
+      "id": "hsk-1-r13-i39",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "路",
+      "answer": "lù"
+    },
+    {
+      "id": "hsk-1-r13-i40",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "搬家",
+      "answer": "bān jiā"
+    },
+    {
+      "id": "hsk-1-r13-i41",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "已经",
+      "answer": "yǐjīng"
+    },
+    {
+      "id": "hsk-1-r13-i42",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "昨天",
+      "answer": "zuótiān"
+    },
+    {
+      "id": "hsk-1-r13-i43",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "满意",
+      "answer": "mǎnyì"
+    },
+    {
+      "id": "hsk-1-r13-i44",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "父母",
+      "answer": "fùmǔ"
+    },
+    {
+      "id": "hsk-1-r13-i45",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "房子",
+      "mode": "pinyin",
+      "options": [
+        "huàn qián",
+        "fāngbiàn",
+        "fángzi"
+      ],
+      "answer": "fángzi"
+    },
+    {
+      "id": "hsk-1-r13-i46",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "方便",
+      "mode": "pinyin",
+      "options": [
+        "búcuò",
+        "fāngbiàn",
+        "zuìhòu"
+      ],
+      "answer": "fāngbiàn"
+    },
+    {
+      "id": "hsk-1-r13-i47",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "走",
+      "mode": "pinyin",
+      "options": [
+        "zū",
+        "zǒu",
+        "xíng"
+      ],
+      "answer": "zǒu"
+    },
+    {
+      "id": "hsk-1-r13-i48",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "搬家",
+      "mode": "pinyin",
+      "options": [
+        "bān jiā",
+        "fāngbiàn",
+        "méiyǒu"
+      ],
+      "answer": "bān jiā"
+    },
+    {
+      "id": "hsk-1-r13-i49",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "最后",
+      "mode": "pinyin",
+      "options": [
+        "zuìhòu",
+        "pángbiān",
+        "fángzi"
+      ],
+      "answer": "zuìhòu"
+    },
+    {
+      "id": "hsk-1-r13-i50",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "请客",
+      "mode": "pinyin",
+      "options": [
+        "qǐng kè",
+        "zuótiān",
+        "shēng bìng"
+      ],
+      "answer": "qǐng kè"
+    },
+    {
+      "id": "hsk-1-r13-i51",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v001",
+        "dc2-ec1-l13-v003",
+        "dc2-ec1-l13-v010",
+        "dc2-ec1-l13-v011"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i52",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v007",
+        "dc2-ec1-l13-v008",
+        "dc2-ec1-l13-v019",
+        "dc2-ec1-l13-v020"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i53",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v021",
+        "dc2-ec1-l13-v022",
+        "dc2-ec1-l13-v006",
+        "dc2-ec1-l13-v009"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i54",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v005",
+        "dc2-ec1-l13-v017",
+        "dc2-ec1-l13-v024",
+        "dc2-ec1-l13-v016"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i55",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v014",
+        "dc2-ec1-l13-v025",
+        "dc2-ec1-l13-v012",
+        "dc2-ec1-l13-v013"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i56",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l13-v015",
+        "dc2-ec1-l13-v018",
+        "dc2-ec1-l13-v026",
+        "dc2-ec1-l13-v028"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i57",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "我想租一＿房子。",
+      "english": "I want to rent a flat.",
+      "options": [
+        "杯",
+        "路",
+        "套"
+      ],
+      "answer": "套"
+    },
+    {
+      "id": "hsk-1-r13-i58",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "这套房子很＿。",
+      "english": "This flat is very convenient.",
+      "options": [
+        "房租",
+        "方便",
+        "搬家"
+      ],
+      "answer": "方便"
+    },
+    {
+      "id": "hsk-1-r13-i59",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "那套房子很＿。",
+      "english": "That flat is very big.",
+      "options": [
+        "大",
+        "来",
+        "走"
+      ],
+      "answer": "大"
+    },
+    {
+      "id": "hsk-1-r13-i60",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "他没有＿。",
+      "english": "He has not moved.",
+      "options": [
+        "旁边",
+        "搬家",
+        "房租"
+      ],
+      "answer": "搬家"
+    },
+    {
+      "id": "hsk-1-r13-i61",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "＿他租了那套房子。",
+      "english": "In the end he rented that flat.",
+      "options": [
+        "已经",
+        "每",
+        "最后"
+      ],
+      "answer": "最后"
+    },
+    {
+      "id": "hsk-1-r13-i62",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我对这套房子很＿。",
+      "english": "I am very satisfied with this flat.",
+      "options": [
+        "方便",
+        "远",
+        "满意"
+      ],
+      "answer": "满意"
+    },
+    {
+      "id": "hsk-1-r13-i63",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "scramble",
+      "english": "Is it far to walk to the company?",
+      "tiles": [
+        "公司",
+        "远不远",
+        "去",
+        "走路"
+      ],
+      "answer": [
+        "走路",
+        "去",
+        "公司",
+        "远不远"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i64",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "scramble",
+      "english": "I have already moved.",
+      "tiles": [
+        "搬家",
+        "我",
+        "了",
+        "已经"
+      ],
+      "answer": [
+        "我",
+        "已经",
+        "搬家",
+        "了"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i65",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "How come you did not come?",
+      "tiles": [
+        "你",
+        "怎么",
+        "来",
+        "没"
+      ],
+      "answer": [
+        "你",
+        "怎么",
+        "没",
+        "来"
+      ]
+    },
+    {
+      "id": "hsk-1-r13-i66",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "租",
+      "mode": "hanzi",
+      "options": [
+        "走",
+        "了",
+        "租"
+      ],
+      "answer": "租"
+    },
+    {
+      "id": "hsk-1-r13-i67",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v003",
+      "options": [
+        "yesterday",
+        "not bad, pretty good",
+        "house, building"
+      ],
+      "answer": "house, building"
+    },
+    {
+      "id": "hsk-1-r13-i68",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "房租",
+      "mode": "hanzi",
+      "options": [
+        "不错",
+        "父母",
+        "房租"
+      ],
+      "answer": "房租"
+    },
+    {
+      "id": "hsk-1-r13-i69",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v011",
+      "options": [
+        "远",
+        "行",
+        "贵"
+      ],
+      "answer": "贵"
+    },
+    {
+      "id": "hsk-1-r13-i70",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v002",
+      "options": [
+        "套",
+        "离",
+        "每"
+      ],
+      "answer": "套"
+    },
+    {
+      "id": "hsk-1-r13-i71",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "旁边",
+      "mode": "hanzi",
+      "options": [
+        "房子",
+        "昨天",
+        "旁边"
+      ],
+      "answer": "旁边"
+    },
+    {
+      "id": "hsk-1-r13-i72",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v008",
+      "options": [
+        "方便",
+        "请客",
+        "没有"
+      ],
+      "answer": "方便"
+    },
+    {
+      "id": "hsk-1-r13-i73",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "离",
+      "mode": "hanzi",
+      "options": [
+        "走",
+        "离",
+        "那"
+      ],
+      "answer": "离"
+    },
+    {
+      "id": "hsk-1-r13-i74",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v023",
+      "options": [
+        "走",
+        "上",
+        "行"
+      ],
+      "answer": "行"
+    },
+    {
+      "id": "hsk-1-r13-i75",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v021",
+      "options": [
+        "walk, go",
+        "again",
+        "come"
+      ],
+      "answer": "walk, go"
+    },
+    {
+      "id": "hsk-1-r13-i76",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "路",
+      "mode": "hanzi",
+      "options": [
+        "离",
+        "远",
+        "路"
+      ],
+      "answer": "路"
+    },
+    {
+      "id": "hsk-1-r13-i77",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v006",
+      "options": [
+        "come",
+        "that",
+        "big, large"
+      ],
+      "answer": "that"
+    },
+    {
+      "id": "hsk-1-r13-i78",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v009",
+      "options": [
+        "far, faraway",
+        "big, large",
+        "be all right, will do"
+      ],
+      "answer": "big, large"
+    },
+    {
+      "id": "hsk-1-r13-i79",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v005",
+      "options": [
+        "又",
+        "路",
+        "了"
+      ],
+      "answer": "了"
+    },
+    {
+      "id": "hsk-1-r13-i80",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v017",
+      "options": [
+        "搬家",
+        "已经",
+        "方便"
+      ],
+      "answer": "已经"
+    },
+    {
+      "id": "hsk-1-r13-i81",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v024",
+      "options": [
+        "convenient",
+        "not yet",
+        "move (house)"
+      ],
+      "answer": "not yet"
+    },
+    {
+      "id": "hsk-1-r13-i82",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "搬家",
+      "mode": "hanzi",
+      "options": [
+        "已经",
+        "搬家",
+        "不错"
+      ],
+      "answer": "搬家"
+    },
+    {
+      "id": "hsk-1-r13-i83",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v014",
+      "options": [
+        "了",
+        "又",
+        "那"
+      ],
+      "answer": "又"
+    },
+    {
+      "id": "hsk-1-r13-i84",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "昨天",
+      "mode": "hanzi",
+      "options": [
+        "昨天",
+        "旁边",
+        "怎么"
+      ],
+      "answer": "昨天"
+    },
+    {
+      "id": "hsk-1-r13-i85",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v012",
+      "options": [
+        "be all right, will do",
+        "again",
+        "every, each"
+      ],
+      "answer": "every, each"
+    },
+    {
+      "id": "hsk-1-r13-i86",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "最后",
+      "mode": "hanzi",
+      "options": [
+        "方便",
+        "最后",
+        "旁边"
+      ],
+      "answer": "最后"
+    },
+    {
+      "id": "hsk-1-r13-i87",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "上",
+      "mode": "hanzi",
+      "options": [
+        "大",
+        "上",
+        "走"
+      ],
+      "answer": "上"
+    },
+    {
+      "id": "hsk-1-r13-i88",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v015",
+      "options": [
+        "final, last",
+        "move (house)",
+        "be satisfied, be pleased"
+      ],
+      "answer": "be satisfied, be pleased"
+    },
+    {
+      "id": "hsk-1-r13-i89",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v018",
+      "options": [
+        "not bad, pretty good",
+        "treat sb. (to a dinner, performance, etc.), entertain guests",
+        "parents, father and mother"
+      ],
+      "answer": "not bad, pretty good"
+    },
+    {
+      "id": "hsk-1-r13-i90",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v026",
+      "options": [
+        "请客",
+        "玩儿",
+        "感冒"
+      ],
+      "answer": "请客"
+    },
+    {
+      "id": "hsk-1-r13-i91",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v027",
+      "options": [
+        "parents, father and mother",
+        "used to inquire about nature, condition, cause, etc.",
+        "yesterday"
+      ],
+      "answer": "used to inquire about nature, condition, cause, etc."
+    },
+    {
+      "id": "hsk-1-r13-i92",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "父母",
+      "mode": "hanzi",
+      "options": [
+        "最后",
+        "不错",
+        "父母"
+      ],
+      "answer": "父母"
+    },
+    {
+      "id": "hsk-1-r13-i93",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l13-v029",
+      "options": [
+        "来",
+        "套",
+        "了"
+      ],
+      "answer": "来"
+    },
+    {
+      "id": "hsk-1-r13-i94",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l13-v030",
+      "options": [
+        "play, have fun",
+        "be satisfied, be pleased",
+        "final, last"
+      ],
+      "answer": "play, have fun"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Moonbridge Landlord",
+      "taunt": "Every house on this lane has been rented and rented again. Mine is the finest, and I am not sure you can afford the words."
+    },
+    "afterWin": "You said 已经搬家了 and told the whole story of the big flat without losing the thread. The key is yours now, and the lane is quiet at last.",
+    "afterLoss": "Renting takes a few looks before the right door opens. A muddled answer costs nothing here. The lane keeps its lights on, and the landlord keeps the key for you."
+  }
+}

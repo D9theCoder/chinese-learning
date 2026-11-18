@@ -91,7 +91,7 @@ describe("source section coverage", () => {
     ).toBeTruthy();
   });
 
-  it("gives each Lesson 15 exercise table scroll region a unique accessible name", async () => {
+  it("renders Lesson 15 fill-in items as practice cards without table regions", async () => {
     const lesson: LessonCorpus = JSON.parse(
       await readFile("books/dc2-ec1/lessons/l15.json", "utf8"),
     );
@@ -103,10 +103,10 @@ describe("source section coverage", () => {
         revision={"a".repeat(64)}
       />,
     );
-    const labels = screen
-      .getAllByRole("region")
-      .map((node) => node.getAttribute("aria-label"));
-    expect(labels.length).toBeGreaterThanOrEqual(3);
+    // Number/prompt lists are not tabular, so they render as practice cards rather than tables.
+    expect(document.querySelectorAll("ol.exercise-cards").length).toBeGreaterThanOrEqual(3);
+    expect(document.querySelectorAll("table").length).toBe(0);
+    const labels = screen.queryAllByRole("region").map((node) => node.getAttribute("aria-label"));
     expect(new Set(labels).size).toBe(labels.length);
     expect(document.querySelectorAll('[id="source-dc2-ec1-l15-ex01"]').length).toBe(1);
     expect(document.querySelectorAll('[id="source-dc2-ec1-l15-ex03"]').length).toBe(1);

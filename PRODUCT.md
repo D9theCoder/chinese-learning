@@ -41,9 +41,9 @@ The product is **EZ Chinese** (renamed from "Chinese learning" on 2026-11-15; th
 
 Make the supplied textbook corpus usable for canonical reading and lookup alongside mobile-first, interactive practice across vocabulary, grammar, dialogue, handwriting, and exercises. Success means returning to a lesson or activity and continuing study with source content and personal progress intact.
 
-**Textbook lessons (`/lessons`) is the book:** the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
+**Textbook lessons (`/lessons`) is the book:** grouped by configured HSK level (the loaded book under **HSK 1** and configured later levels as locked "coming later" entries), the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—covering **by lesson**, **Word list**, **Grammar**, and **Specialized HSK topics**—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—the **Express world** (planets, regions, levels, assessments and bosses) with **Word list** and **Grammar** beside it—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
 
 ## Positioning
 
@@ -73,7 +73,7 @@ and independent exports remain their backup mechanism.
 - Preserve canonical IDs, source section order, repeated section types, printed
   pinyin, null fields, extraction status, verification metadata, and recorded
   issues across the corpus and the `/lessons` reader (Paged by default, Full page
-  via layout toggle). Interactive **by lesson** steps in Express Learn select
+  via layout toggle). Interactive steps in Express Learn's classic runner select
   core and optional sections while preserving source-order subsequences.
 - Source content is read-only. Transcription corrections are a separate workflow.
 - Do not invent textbook pronunciations, source translations, audio, answer keys,
@@ -195,28 +195,18 @@ baseline validation is recorded in
   practice. Categories are reviewed app metadata attached to canonical grammar
   IDs; explanations, examples, and tables resolve from source records. A category
   must not imply the textbook explicitly used that classification.
-- **Specialized HSK topics:** level-grouped, curated textbook selections
-  stepped sequentially with device pronunciation and a recap. HSK 1
-  initially offers the requested Personal information, Social, Objects, Numbers,
-  Time, Places, and Food topics, plus corpus-supported extensions described in
-  the plan. A curated **40 essential sentences** collection targets 40 distinct,
-  useful source sentences. Publish that exact title only after selection,
-  provenance, context, and distinctness checks pass. Never manufacture sentences
-  or pad a collection to meet the target.
-- **Curated topics only:** confirmed by the owner on 2026-10-14. Everyone sees
-  the same reviewed collections. Adaptive recommendations, personalized sentence
-  generation, favorite-topic management, and a new learner profile are outside
-  the first release.
-- HSK labels identify app study collections. Each collection records its book
-  coverage and alignment status. Official HSK alignment remains unverified until
-  a named syllabus and item mapping are reviewed; current HSK 1 must not absorb
-  every textbook item automatically. Word list and Grammar retain full textbook
+- HSK labels identify app planets, each listing the books it covers. Official
+  HSK alignment remains unverified until a named syllabus and item mapping are
+  reviewed; the loaded book is kept as it teaches (D1), and the app records no
+  alignment flag. Word list and Grammar retain full textbook
   coverage independently of the selected HSK collection.
-- HSK 2, HSK 3, and later levels are configuration-driven future collections.
-  Show configured unavailable levels as Upcoming with no invented counts or
-  sample lessons. Make them available only after their corpus and curation pass
+- HSK 2 and later levels are configuration-driven planets (see the Express
+  world below). Show configured unavailable levels as locked with no invented
+  counts or sample lessons. Make them available only after their corpus and curation pass
   the same validation. Never relabel current records to populate a future level.
-- All Chinese learning material resolves to canonical corpus records. Curated
+- In Word list, Grammar and the Lessons reader, all Chinese learning material
+  resolves to canonical corpus records (the Express world below is the owner's
+  scoped exception). Curated
   titles, category assignments, ordering, and eligibility decisions live in
   separate app metadata containing source references, not copied learning text.
   Reuse existing English aids with documented provenance and source-English
@@ -230,12 +220,11 @@ baseline validation is recorded in
   client adapter; it requires no JS library or backend speech service. Prefer
   a local Mandarin voice and report unavailable voices clearly. Printed pinyin
   remains authoritative; synthesis is not verified textbook audio and may differ
-  on polyphonic characters. Speaking practice may record audio locally for
-  playback and self-rating; recordings never leave the device and are not saved
-  with attempts. Automatic transcript comparison is used only where the browser
-  offers on-device Mandarin recognition, is labeled a content match, and never
-  claims pronunciation or tone accuracy. No cloud recognizer fallback is used;
-  remote speech providers remain a future decision.
+  on polyphonic characters. The app has no speaking or recording exercises:
+  on-device recognition is missing in many browsers, so pronunciation is
+  practised by listening (Listen and pick, tone listening, listening items) and
+  never graded from the learner's voice. No feature—including the AI tutor—uses
+  the microphone; remote speech providers remain a future decision.
 - Previously loaded Search and Express responses can be reused from device cache.
   Uncached source material and lesson pages still require the private server.
   Express browsing does not mark lessons complete or enroll review cards automatically; existing
@@ -367,6 +356,76 @@ Celebrations (Full, Subtle, Off; the device's reduced-motion setting always
 wins). Each is a backed-up preference with a default; older backups restore to
 the defaults.
 
+## Express world, 2026-11-17
+
+Owner decisions (handoff `docs/kanban/completed/express-revamp-17-11-2026/express-revamp-00-overview.md`,
+D1 to D10 and G1 to G9) that replace the four Express paths with one world.
+The world is built and, since 2026-11-17, is what `/express` serves. The
+choice lives in `config.yaml` at the repository root (`express.version:
+world | legacy`; validated by the build, read once at server start): `legacy`
+brings back the classic hub and lesson runner without a code change. In the
+world version, old `/express/lessons` links redirect to the matching region,
+and the lesson reader's **Practise this** links still open that exercise in the
+classic runner.
+
+- **Hierarchy.** Planet (an HSK level) → region (a book lesson) → levels, an
+  assessment after every third level, and one boss. The loaded book,
+  *Developing Chinese (2nd Ed.) Elementary Comprehensive Course 1*, is the HSK 1
+  planet and its 15 lessons are its 15 regions. Planets are configuration
+  (`lib/express/world/planets.json`): HSK 2 and later are locked, have no books
+  and no content, and a later official, legally obtained book is mounted by
+  configuration and authored content only. The syllabus size (HSK 3.0 or the
+  older six levels) is undecided and is the length of that list.
+- **No forced order.** Every region and level of a published planet is open;
+  replaying is always allowed; there is no placement test.
+- **Express may diverge from the book; the Lessons reader may not.** In Express
+  only, the owner is the author: example sentences, tone practice, character
+  names, fun facts, grammar explanations and exercises may be newly written.
+  The **vocabulary** taught stays the book's, and nothing may cross planets.
+  Authored text is labelled `"origin": "authored"` and shown as app-written,
+  never as textbook text; records quoting the book carry `"origin": "source"`
+  and the canonical id. The Lessons reader, Word list, Grammar pages and the
+  corpus keep the source-fidelity rules above unchanged. No external reviewer
+  checks authored Chinese for now. Ge-chan is the protagonist and a small app
+  cast (`content/express/cast.json`) replaces the book's characters in Express.
+- **Vocabulary scope.** A region's authored text and items may use only words
+  taught in its own lesson or an earlier lesson of the same planet, plus its
+  cast names and an explicit per-region allowlist. `npm run corpus:check` (and
+  so `npm run build`) enforces this with `scripts/validate-express-content.mjs`,
+  together with answer keys, node structure, boss and assessment pool size and
+  cast references.
+- **Scoring.** Every item in an assessment or boss is scored; levels use the
+  same items with feedback and no grade. Items are worth 1 point; a match-pairs
+  set is one point earned only when every pair is right; a handwritten
+  character is 1 point scaled by its stroke mistakes (0 → 100%, 1 → 80%,
+  2 → 70%, 3 → 60%, 4 or more → 0%), taking the mistake count of the writing
+  checker (hints do not add mistakes there, so they do not here). Score =
+  round(100 × earned / possible). There is no speaking item anywhere.
+- **Boss and progress.** The boss pass mark is 75 on the displayed (rounded)
+  score; below it the region shows "Boss not defeated" and may be retried
+  without limit. A region is cleared by a best boss score of 75 or more and a
+  planet is complete when every region is cleared. A level is done when its last
+  step is reached. An assessment shows its answer key after scoring, keeps only
+  its best score and never counts toward progress. Boss and assessment papers
+  are drawn with a stored seed from a pool larger than one paper, so a resume
+  shows the same paper and a retry a new one. Lifelines are deferred.
+- **Storage.** Express world progress lives in IndexedDB version 9
+  (`worldNodes`, `worldAttempts`, and the device-only `worldSessions`); nodes
+  and finished attempts are in backups and older backups import unchanged.
+  Express progress is separate from Lessons progress (`lessonProgress`).
+- **Offline and sound.** The region API (`/api/corpus/express/regions/…`) keeps
+  `Cache-Control: private, no-store` and stays excluded from Service Worker
+  runtime caching (`app/sw.ts`); once fetched online, the client reuses the
+  existing bounded `sourceCache` IndexedDB cache for up to seven days
+  (invalidated by corpus or content revision and clearable in Settings).
+  Uncached regions or document reloads offline show a connection/offline notice
+  with Retry. Handwriting items still read stroke geometry from served assets;
+  if stroke data fails offline in a cached region, levels offer Retry and
+  assessments/bosses also allow skipping the item for zero points so the rest
+  of the paper remains submittable. Synthesised Web Audio sound effects (with a
+  Settings toggle) run on answer feedback, level clear, boss hit, and boss
+  defeat regardless of reduced-motion preferences unless toggled off.
+
 ## Product Principles
 
 Owner-directed copy cleanup on 2026-10-15 removes repetitive disclaimer blocks
@@ -397,7 +456,7 @@ unavailable or failed. Recording notices render only for playback errors.
   answer fields or scoring; exercises link out with **Practise this**; listening
   sections offer labelled device pronunciation). Express Learn (`/express`)
   absorbs the Learning view as its **by lesson** path and hosts all stepped,
-  checked, stamped, or scored learning alongside Word list, Grammar, and Topics,
+  checked, stamped, or scored learning alongside Word list and Grammar,
   linked back with **See in lesson** and preserving `lessonProgress`.
 - Review enrolls automatically from the learner's own records (quiz misses,
   flags, handwriting mistakes, studied lessons), with a visible explanation, an
@@ -409,6 +468,34 @@ unavailable or failed. Recording notices render only for playback errors.
   `#f4f4f0`, grid green, cinnabar seal) and role-based corners (`0px` cells and
   seals, `8px` surfaces, `12px` pressable controls with a collapsing 3px bottom
   edge); see DESIGN.md.
+
+## Owner-directed removals, 2026-11-17
+
+Learner-facing surfaces hide these textbook items in the rendering layer
+(`lib/lessons/hidden-sections.ts`); the canonical corpus, IDs and indexes are
+unchanged, and printed exercise numbers are not renumbered.
+
+- **Tone drills:** the three four-tone chants (`dc2-ec1-l01-pe02`,
+  `dc2-ec1-l02-pe02`, `dc2-ec1-l03-pe02`) are hidden from the Lessons reader
+  (Paged and Full page), its minimap and counts, and the Express by-lesson
+  runner. The rest of each phonetics exercise section stays.
+- **Pair and group work:** no activity that needs two or more people is shown
+  (partner spelling, "ask each other", small-group Q&A, and the partner
+  "Dialogue practice" exercise `dc2-ec1-l04-ex07`). Solo-usable drills from
+  the textbook's in-class activity sections stay as ordinary **Practice**
+  sections; the "class activity" name no longer appears in the UI. The
+  vocabulary category "Classroom expression" is unchanged. Per-item decisions
+  live in `lib/lessons/hidden-sections.ts`.
+- **Specialized HSK topics:** the Topics path, its curated collections (including
+  the 40 essential sentences), the topic data and every code dependency are gone:
+  Express routes and API, the Express hub tile, Review topic-sentence queueing
+  and the Home description. `/express/topics/*` redirects permanently to
+  `/express`. Old backups that hold topic practice sessions or topic study
+  destinations still import; saved places inside topics are ignored by Home, and
+  sentence review cards already created from topics stay as ordinary sentence
+  cards. Flagged had no topic category, so it is unchanged, and the tutor prompt
+  only mentions HSK preparation in general, so it is unchanged. The earlier
+  "Specialized HSK topics" and "Curated topics only" statements are withdrawn.
 
 ## Accessibility & Inclusion
 

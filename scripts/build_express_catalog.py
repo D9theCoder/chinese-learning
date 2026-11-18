@@ -3,8 +3,6 @@
 import argparse
 import hashlib
 import json
-import re
-import unicodedata
 from pathlib import Path
 
 import jsonschema
@@ -52,7 +50,7 @@ def build(root, app_root):
     schema_path = app_root / "lib/express/curation/schema.json"
     schema = json.loads(schema_path.read_bytes())
     metadata = {}
-    for name in ["courses", "grammar", "topics"]:
+    for name in ["grammar"]:
         value = json.loads((schema_path.parent / f"{name}.json").read_bytes())
         jsonschema.validate(value, {**schema, "$ref": f"#/$defs/{name}"})
         metadata[name] = value
@@ -97,47 +95,15 @@ def build(root, app_root):
         if kinds.get(key) != "grammar" or key in assigned:
             raise ValueError("Invalid or duplicate grammar assignment")
         assigned.add(key)
-    courses = {course["id"]: course for course in metadata["courses"]}
-    if len(courses) != len(metadata["courses"]):
-        raise ValueError("Duplicate course ID")
+    planets_path = app_root / "lib/express/world/planets.json"
+    planets = json.loads(planets_path.read_bytes())
+    jsonschema.validate(planets, json.loads((app_root / "schemas/express-planets.schema.json").read_bytes()))
+    if len({planet["id"] for planet in planets["planets"]}) != len(planets["planets"]):
+        raise ValueError("Duplicate planet ID")
     mounted = {book["id"] for book in books}
-    for course in courses.values():
-        if not set(course["bookIds"]).issubset(mounted):
-            raise ValueError("Course references an unmounted book")
-    topic_ids = set()
-    for topic in metadata["topics"]:
-        course = courses.get(topic["courseId"])
-        key = (topic["courseId"], topic["id"])
-        if not course or key in topic_ids:
-            raise ValueError("Invalid or duplicate topic")
-        topic_ids.add(key)
-        if topic["status"] == "published" and course["status"] != "published":
-            raise ValueError("An upcoming course cannot publish material")
-        if topic["id"] == "essentials" and topic["status"] == "published" and topic.get("targetCount") != 40:
-            raise ValueError("Published essentials must declare their 40-sentence target")
-        seen, utterances = set(), set()
-        for entry in topic["entries"]:
-            entry_key = (entry["bookId"], entry["itemId"])
-            if entry_key not in source or entry_key in seen:
-                raise ValueError("Unresolved or duplicate topic entry")
-            if entry["bookId"] not in course["bookIds"]:
-                raise ValueError("Topic escapes its course coverage")
-            seen.add(entry_key)
-            for context_id in entry.get("contextIds", []):
-                if (entry["bookId"], context_id) not in source:
-                    raise ValueError("Unresolved context")
-            if topic.get("targetCount") == 40:
-                item = source[entry_key]
-                if kinds[entry_key] != "sentence" or not item.get("pinyin"):
-                    raise ValueError("Essentials require source sentences with printed pinyin")
-                normalized = re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", item["hanzi"]))
-                if normalized in utterances:
-                    raise ValueError("Duplicate essential utterance")
-                utterances.add(normalized)
-        if topic["status"] == "published" and topic.get("targetCount") == 40 and len(utterances) != 40:
-            raise ValueError("Published essentials require exactly 40 distinct utterances")
-        if topic["status"] == "published" and not seen:
-            raise ValueError("Published topics cannot be empty")
+    for planet in planets["planets"]:
+        if not set(planet["bookIds"]).issubset(mounted):
+            raise ValueError("Planet references an unmounted book")
     app_files = [schema_path, *sorted(path for path in schema_path.parent.glob("*.json") if path.name != "id.json"),
                  app_root / "scripts/build_express_catalog.py",
                  app_root / "lib/learning/translations.ts",

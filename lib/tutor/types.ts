@@ -105,13 +105,11 @@ export const limits = {
   imageChars: 600_000,
   imagesSent: 6,
   sealedChars: 16_000,
-  audioChars: 14_000_000,
   /** Request bodies each route accepts, in bytes. */
   body: {
     credentials: 16_000,
     models: 32_000,
     poll: 4_000,
     chat: 4_200_000,
-    transcribe: 14_100_000,
   },
 } as const;

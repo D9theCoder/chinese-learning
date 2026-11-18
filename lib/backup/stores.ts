@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isStudyPath } from "@/lib/navigation/study-destination";
 import { isStudyMarkId } from "@/lib/progress/ids";
-import { quizDifficulties, quizModes } from "@/lib/quiz/types";
+import { quizDifficulties, storedQuizModes } from "@/lib/quiz/types";
 import { backupPreferenceIds } from "@/lib/storage/preferences";
 import { isCanonicalId } from "@/lib/corpus/ids";
 import { isHanzi } from "@/lib/corpus/content";
@@ -76,6 +76,16 @@ const exerciseItemResult = z
     transcript: z.string().max(10000).optional(),
   })
   .strict();
+
+const worldId = z.string().regex(/^[a-z0-9][a-z0-9-]*$/u).max(100);
+const worldResponse = z.union([
+  z.string().max(1000),
+  z.number().finite(),
+  z.array(z.string().max(100)).max(20),
+  z.record(z.string().max(100), z.string().max(100)),
+  z.object({ mistakes: numeric.max(1000), completed: z.boolean() }).strict(),
+  z.null(),
+]);
 
 const schemas = {
   lessonProgress: z
@@ -205,7 +215,7 @@ const schemas = {
   // Finished quiz runs only; an unfinished run stays on this device.
   quizResults: z.object({
     id: z.string().min(1).max(100),
-    mode: z.enum(quizModes),
+    mode: z.enum(storedQuizModes),
     difficulty: z.enum(quizDifficulties).optional(),
     chapters: z.array(z.number().int().min(1).max(99)).min(1).max(99),
     length: z.number().int().min(1).max(100),
@@ -218,6 +228,42 @@ const schemas = {
     missedWordIds: z.array(canonicalId).max(100),
     finishedAt: timestamp,
   }).strict(),
+  // Express world progress. The kinds, not any particular planet or region, are fixed here.
+  worldNodes: z.object({
+    id: worldId,
+    planetId: worldId,
+    regionId: worldId,
+    kind: z.enum(["level", "assessment", "boss"]),
+    done: z.boolean().optional(),
+    stars: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+    bestScore: z.number().int().min(0).max(100).optional(),
+    attempts: z.number().int().min(0).max(1_000_000),
+    updatedAt: timestamp,
+  }).strict().refine((value) => (value.kind === "level" ? value.bestScore === undefined : value.done === undefined && value.stars === undefined)),
+  // Finished attempts only; the paper in progress stays on this device.
+  worldAttempts: z.object({
+    id: z.uuid(),
+    nodeId: worldId,
+    regionId: worldId,
+    planetId: worldId,
+    kind: z.enum(["assessment", "boss"]),
+    seed: z.string().min(1).max(200),
+    contentRevision: z.string().min(1).max(64),
+    itemIds: z.array(worldId).min(1).max(100),
+    responses: z.record(worldId, worldResponse),
+    results: z.array(z.object({
+      itemId: worldId,
+      correct: z.boolean(),
+      earnedUnits: numeric.max(1000),
+      maxUnits: numeric.max(1000),
+    }).strict()).max(100),
+    earnedUnits: numeric.max(100_000),
+    maxUnits: numeric.max(100_000),
+    score: z.number().int().min(0).max(100),
+    passed: z.boolean().optional(),
+    modifiers: z.record(z.string().max(60), z.union([z.string().max(200), z.number().finite(), z.boolean()])).optional(),
+    finishedAt: timestamp,
+  }).strict().refine((value) => value.earnedUnits <= value.maxUnits),
 };
 
 type Store = {
@@ -244,6 +290,8 @@ export const learnerStores = {
   reviewSessions: { schema: schemas.reviewSessions, optional: true },
   studyMarks: { schema: schemas.studyMarks, optional: true, changedAt: ["updatedAt"] },
   quizResults: { schema: schemas.quizResults, optional: true, changedAt: ["finishedAt"] },
+  worldNodes: { schema: schemas.worldNodes, optional: true, changedAt: ["updatedAt"] },
+  worldAttempts: { schema: schemas.worldAttempts, optional: true, changedAt: ["finishedAt"] },
 } satisfies Record<string, Store>;
 
 export type LearnerStore = keyof typeof learnerStores;

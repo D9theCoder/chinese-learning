@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r12",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l12",
+  "title": "Teahouse Terrace",
+  "hook": "On the terrace above the Haven, clubs for every taste are signing up new members. Pick your hobbies, choose your tea and join in!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Choose your classes",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v001"
+        },
+        {
+          "id": "hsk-1-r12-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v004"
+        },
+        {
+          "id": "hsk-1-r12-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v002"
+        },
+        {
+          "id": "hsk-1-r12-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v011"
+        },
+        {
+          "id": "hsk-1-r12-s05",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这个学期你选几门课？",
+              "pinyin": "Zhège xuéqī nǐ xuǎn jǐ mén kè?",
+              "english": "How many courses are you taking this term?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我选三门课。",
+              "pinyin": "Wǒ xuǎn sān mén kè.",
+              "english": "I am taking three courses."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "好，去报名吧。",
+              "pinyin": "Hǎo, qù bào míng ba.",
+              "english": "Good, go and sign up."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s06",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i01"
+        },
+        {
+          "id": "hsk-1-r12-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i02"
+        },
+        {
+          "id": "hsk-1-r12-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i03"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "What are you into?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v003"
+        },
+        {
+          "id": "hsk-1-r12-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v008"
+        },
+        {
+          "id": "hsk-1-r12-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v018"
+        },
+        {
+          "id": "hsk-1-r12-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v006"
+        },
+        {
+          "id": "hsk-1-r12-s13",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l12-g01",
+          "title": "对 + topic + 感兴趣",
+          "text": "对 (duì) introduces the topic you care about. 对 + topic + 感兴趣 means be interested in it: 我对书法很感兴趣 means I am very interested in calligraphy. Put 很 before 感兴趣 for very."
+        },
+        {
+          "id": "hsk-1-r12-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你有什么爱好？",
+              "pinyin": "Nǐ yǒu shénme àihào?",
+              "english": "What are your hobbies?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我对书法很感兴趣。",
+              "pinyin": "Wǒ duì shūfǎ hěn gǎn xìngqù.",
+              "english": "I am very interested in calligraphy."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i04"
+        },
+        {
+          "id": "hsk-1-r12-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i05"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Kick, run, move",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v015"
+        },
+        {
+          "id": "hsk-1-r12-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v016"
+        },
+        {
+          "id": "hsk-1-r12-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v019"
+        },
+        {
+          "id": "hsk-1-r12-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v020"
+        },
+        {
+          "id": "hsk-1-r12-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你喜欢什么运动？",
+              "pinyin": "Nǐ xǐhuan shénme yùndòng?",
+              "english": "What sports do you like?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我喜欢跑步，也喜欢踢足球。",
+              "pinyin": "Wǒ xǐhuan pǎo bù, yě xǐhuan tī zúqiú.",
+              "english": "I like running, and I like playing football too."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "运动对身体很好。",
+              "pinyin": "Yùndòng duì shēntǐ hěn hǎo.",
+              "english": "Exercise is good for your health."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i06"
+        },
+        {
+          "id": "hsk-1-r12-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i07"
+        },
+        {
+          "id": "hsk-1-r12-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i08"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Balls and bikes",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v021"
+        },
+        {
+          "id": "hsk-1-r12-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v022"
+        },
+        {
+          "id": "hsk-1-r12-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v024"
+        },
+        {
+          "id": "hsk-1-r12-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v025"
+        },
+        {
+          "id": "hsk-1-r12-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l12-g02",
+          "title": "呢 asks \"and you?\"",
+          "text": "After a noun or a short topic, 呢 (ne) asks and what about...? Say something, then turn the question back: 我喜欢打篮球，你呢？ means I like playing basketball, and you?"
+        },
+        {
+          "id": "hsk-1-r12-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我喜欢打篮球，你呢？",
+              "pinyin": "Wǒ xǐhuan dǎ lánqiú, nǐ ne?",
+              "english": "I like playing basketball, and you?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我喜欢骑自行车。",
+              "pinyin": "Wǒ xǐhuan qí zìxíngchē.",
+              "english": "I like riding a bike."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我最喜欢跑步。",
+              "pinyin": "Wǒ zuì xǐhuan pǎo bù.",
+              "english": "I like running best."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i09"
+        },
+        {
+          "id": "hsk-1-r12-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i10"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Tea or coffee?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v027"
+        },
+        {
+          "id": "hsk-1-r12-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v029"
+        },
+        {
+          "id": "hsk-1-r12-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v030"
+        },
+        {
+          "id": "hsk-1-r12-s36",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "红茶 literally means red tea. Chinese names tea by the colour of the drink, while English names black tea by the colour of the dried leaves.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r12-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l12-g03",
+          "title": "还是 means or",
+          "text": "还是 (háishi) joins two choices in a question: 你要红茶还是咖啡？ means Do you want black tea or coffee? Offer both choices and do not add 吗."
+        },
+        {
+          "id": "hsk-1-r12-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你要红茶还是咖啡？",
+              "pinyin": "Nǐ yào hóngchá háishi kāfēi?",
+              "english": "Do you want black tea or coffee?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我要一杯绿茶。",
+              "pinyin": "Wǒ yào yì bēi lǜchá.",
+              "english": "I would like a cup of green tea."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i11"
+        },
+        {
+          "id": "hsk-1-r12-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i12"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Sign up for taiji",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r12-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v007"
+        },
+        {
+          "id": "hsk-1-r12-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v009"
+        },
+        {
+          "id": "hsk-1-r12-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v010"
+        },
+        {
+          "id": "hsk-1-r12-s44",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l12-v023"
+        },
+        {
+          "id": "hsk-1-r12-s45",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你对太极拳感兴趣吗？",
+              "pinyin": "Nǐ duì tàijíquán gǎn xìngqù ma?",
+              "english": "Are you interested in taijiquan?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "对，我最感兴趣！",
+              "pinyin": "Duì, wǒ zuì gǎn xìngqù!",
+              "english": "Yes, I am the most interested!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "没错儿，下个星期我们一起报名吧。",
+              "pinyin": "Méi cuòr, xià ge xīngqī wǒmen yìqǐ bào míng ba.",
+              "english": "Exactly. Next week let us sign up together."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r12-s46",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Taijiquan is practised slowly, and many people do it together in parks in the early morning.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r12-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i13"
+        },
+        {
+          "id": "hsk-1-r12-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r12-i14"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r12-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v002",
+      "options": [
+        "course, subject",
+        "used for fields of study or technical training",
+        "play (a game)"
+      ],
+      "answer": "used for fields of study or technical training"
+    },
+    {
+      "id": "hsk-1-r12-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "课",
+      "mode": "hanzi",
+      "options": [
+        "骑",
+        "踢",
+        "课"
+      ],
+      "answer": "课"
+    },
+    {
+      "id": "hsk-1-r12-i03",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "这个学期我选三＿课。",
+      "english": "This term I am taking three courses.",
+      "options": [
+        "门",
+        "位",
+        "杯"
+      ],
+      "answer": "门"
+    },
+    {
+      "id": "hsk-1-r12-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v003",
+      "options": [
+        "sports, athletics, exercise",
+        "enter one's name, sign up",
+        "interest"
+      ],
+      "answer": "interest"
+    },
+    {
+      "id": "hsk-1-r12-i05",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "我＿书法很感兴趣。",
+      "english": "I am very interested in calligraphy.",
+      "options": [
+        "对",
+        "最",
+        "下"
+      ],
+      "answer": "对"
+    },
+    {
+      "id": "hsk-1-r12-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v019",
+      "options": [
+        "cup",
+        "kick, play (football)",
+        "used for fields of study or technical training"
+      ],
+      "answer": "kick, play (football)"
+    },
+    {
+      "id": "hsk-1-r12-i07",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "足球",
+      "mode": "hanzi",
+      "options": [
+        "唱歌",
+        "足球",
+        "报名"
+      ],
+      "answer": "足球"
+    },
+    {
+      "id": "hsk-1-r12-i08",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "我喜欢＿足球。",
+      "english": "I like playing football.",
+      "options": [
+        "骑",
+        "选",
+        "踢"
+      ],
+      "answer": "踢"
+    },
+    {
+      "id": "hsk-1-r12-i09",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v024",
+      "options": [
+        "骑",
+        "选",
+        "门"
+      ],
+      "answer": "骑"
+    },
+    {
+      "id": "hsk-1-r12-i10",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我喜欢＿篮球。",
+      "english": "I like playing basketball.",
+      "options": [
+        "打",
+        "骑",
+        "选"
+      ],
+      "answer": "打"
+    },
+    {
+      "id": "hsk-1-r12-i11",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v012",
+      "options": [
+        "or",
+        "black tea",
+        "enter one's name, sign up"
+      ],
+      "answer": "or"
+    },
+    {
+      "id": "hsk-1-r12-i12",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "你要红茶＿咖啡？",
+      "english": "Do you want black tea or coffee?",
+      "options": [
+        "最",
+        "还是",
+        "可是"
+      ],
+      "answer": "还是"
+    },
+    {
+      "id": "hsk-1-r12-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v009",
+      "options": [
+        "sing",
+        "tennis",
+        "but, yet, however"
+      ],
+      "answer": "but, yet, however"
+    },
+    {
+      "id": "hsk-1-r12-i14",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我很忙，＿我对太极拳感兴趣。",
+      "english": "I am busy, but I am interested in taijiquan.",
+      "options": [
+        "还是",
+        "可是",
+        "一样"
+      ],
+      "answer": "可是"
+    },
+    {
+      "id": "hsk-1-r12-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "门",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r12-i16",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "课",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r12-i17",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "选",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r12-i18",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "对",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r12-i19",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "踢",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r12-i20",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "打",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r12-i21",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "骑",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r12-i22",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "最",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r12-i23",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "杯",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r12-i24",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "位",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r12-i25",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "下",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r12-i26",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "门"
+    },
+    {
+      "id": "hsk-1-r12-i27",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "课"
+    },
+    {
+      "id": "hsk-1-r12-i28",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "选"
+    },
+    {
+      "id": "hsk-1-r12-i29",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "对"
+    },
+    {
+      "id": "hsk-1-r12-i30",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "踢"
+    },
+    {
+      "id": "hsk-1-r12-i31",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "打"
+    },
+    {
+      "id": "hsk-1-r12-i32",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "骑"
+    },
+    {
+      "id": "hsk-1-r12-i33",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "最"
+    },
+    {
+      "id": "hsk-1-r12-i34",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "杯"
+    },
+    {
+      "id": "hsk-1-r12-i35",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "下"
+    },
+    {
+      "id": "hsk-1-r12-i36",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "位"
+    },
+    {
+      "id": "hsk-1-r12-i37",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "学期",
+      "answer": "xuéqī"
+    },
+    {
+      "id": "hsk-1-r12-i38",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "报名",
+      "answer": "bào míng"
+    },
+    {
+      "id": "hsk-1-r12-i39",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "书法",
+      "answer": "shūfǎ"
+    },
+    {
+      "id": "hsk-1-r12-i40",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "爱好",
+      "answer": "àihào"
+    },
+    {
+      "id": "hsk-1-r12-i41",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "运动",
+      "answer": "yùndòng"
+    },
+    {
+      "id": "hsk-1-r12-i42",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "自行车",
+      "answer": "zìxíngchē"
+    },
+    {
+      "id": "hsk-1-r12-i43",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "咖啡",
+      "answer": "kāfēi"
+    },
+    {
+      "id": "hsk-1-r12-i44",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "红茶",
+      "answer": "hóngchá"
+    },
+    {
+      "id": "hsk-1-r12-i45",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "太极拳",
+      "answer": "tàijíquán"
+    },
+    {
+      "id": "hsk-1-r12-i46",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "学期",
+      "mode": "pinyin",
+      "options": [
+        "pǎo bù",
+        "xuéqī",
+        "shēntǐ"
+      ],
+      "answer": "xuéqī"
+    },
+    {
+      "id": "hsk-1-r12-i47",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "爱好",
+      "mode": "pinyin",
+      "options": [
+        "àihào",
+        "shūfǎ",
+        "pǎo bù"
+      ],
+      "answer": "àihào"
+    },
+    {
+      "id": "hsk-1-r12-i48",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "身体",
+      "mode": "pinyin",
+      "options": [
+        "shēntǐ",
+        "páiqiú",
+        "hóngchá"
+      ],
+      "answer": "shēntǐ"
+    },
+    {
+      "id": "hsk-1-r12-i49",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "篮球",
+      "mode": "pinyin",
+      "options": [
+        "kāfēi",
+        "lánqiú",
+        "páiqiú"
+      ],
+      "answer": "lánqiú"
+    },
+    {
+      "id": "hsk-1-r12-i50",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "绿茶",
+      "mode": "pinyin",
+      "options": [
+        "wǎngqiú",
+        "lǜchá",
+        "pǎo bù"
+      ],
+      "answer": "lǜchá"
+    },
+    {
+      "id": "hsk-1-r12-i51",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "太极拳",
+      "mode": "pinyin",
+      "options": [
+        "yǔmáoqiú",
+        "tàijíquán",
+        "pīngpāngqiú"
+      ],
+      "answer": "tàijíquán"
+    },
+    {
+      "id": "hsk-1-r12-i52",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l12-v001",
+        "dc2-ec1-l12-v004",
+        "dc2-ec1-l12-v002",
+        "dc2-ec1-l12-v011"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i53",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l12-v003",
+        "dc2-ec1-l12-v008",
+        "dc2-ec1-l12-v018",
+        "dc2-ec1-l12-v006"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i54",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l12-v015",
+        "dc2-ec1-l12-v016",
+        "dc2-ec1-l12-v019",
+        "dc2-ec1-l12-v020"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i55",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l12-v021",
+        "dc2-ec1-l12-v022",
+        "dc2-ec1-l12-v024",
+        "dc2-ec1-l12-v025"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i56",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l12-v027",
+        "dc2-ec1-l12-v029",
+        "dc2-ec1-l12-v030",
+        "dc2-ec1-l12-v031"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i57",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "运动对＿很好。",
+      "english": "Exercise is good for your health.",
+      "options": [
+        "身体",
+        "学期",
+        "书法"
+      ],
+      "answer": "身体"
+    },
+    {
+      "id": "hsk-1-r12-i58",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我最喜欢＿自行车。",
+      "english": "I like riding a bike best.",
+      "options": [
+        "踢",
+        "骑",
+        "选"
+      ],
+      "answer": "骑"
+    },
+    {
+      "id": "hsk-1-r12-i59",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我要一＿绿茶。",
+      "english": "I would like a cup of green tea.",
+      "options": [
+        "门",
+        "杯",
+        "位"
+      ],
+      "answer": "杯"
+    },
+    {
+      "id": "hsk-1-r12-i60",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我和你的爱好＿。",
+      "english": "My hobby is the same as yours.",
+      "options": [
+        "可是",
+        "还是",
+        "一样"
+      ],
+      "answer": "一样"
+    },
+    {
+      "id": "hsk-1-r12-i61",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "scramble",
+      "english": "I am very interested in calligraphy.",
+      "tiles": [
+        "很",
+        "对书法",
+        "感兴趣",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "对书法",
+        "很",
+        "感兴趣"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i62",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "scramble",
+      "english": "I like playing football.",
+      "tiles": [
+        "喜欢",
+        "踢",
+        "足球",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "喜欢",
+        "踢",
+        "足球"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i63",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "Let us sign up together.",
+      "tiles": [
+        "报名",
+        "一起",
+        "我们",
+        "吧"
+      ],
+      "answer": [
+        "我们",
+        "一起",
+        "报名",
+        "吧"
+      ]
+    },
+    {
+      "id": "hsk-1-r12-i64",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "学期",
+      "mode": "hanzi",
+      "options": [
+        "运动",
+        "学期",
+        "一样"
+      ],
+      "answer": "学期"
+    },
+    {
+      "id": "hsk-1-r12-i65",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v002",
+      "options": [
+        "门",
+        "打",
+        "杯"
+      ],
+      "answer": "门"
+    },
+    {
+      "id": "hsk-1-r12-i66",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v011",
+      "options": [
+        "对",
+        "骑",
+        "选"
+      ],
+      "answer": "选"
+    },
+    {
+      "id": "hsk-1-r12-i67",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v026",
+      "options": [
+        "足球",
+        "咖啡",
+        "报名"
+      ],
+      "answer": "报名"
+    },
+    {
+      "id": "hsk-1-r12-i68",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v008",
+      "options": [
+        "感兴趣",
+        "羽毛球",
+        "乒乓球"
+      ],
+      "answer": "感兴趣"
+    },
+    {
+      "id": "hsk-1-r12-i69",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v018",
+      "options": [
+        "black tea",
+        "basketball",
+        "hobby"
+      ],
+      "answer": "hobby"
+    },
+    {
+      "id": "hsk-1-r12-i70",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v005",
+      "options": [
+        "门",
+        "踢",
+        "对"
+      ],
+      "answer": "对"
+    },
+    {
+      "id": "hsk-1-r12-i71",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v006",
+      "options": [
+        "coffee",
+        "body, health",
+        "calligraphy"
+      ],
+      "answer": "calligraphy"
+    },
+    {
+      "id": "hsk-1-r12-i72",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v015",
+      "options": [
+        "sports, athletics, exercise",
+        "term, semester",
+        "dance"
+      ],
+      "answer": "sports, athletics, exercise"
+    },
+    {
+      "id": "hsk-1-r12-i73",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "跑步",
+      "mode": "hanzi",
+      "options": [
+        "跑步",
+        "兴趣",
+        "绿茶"
+      ],
+      "answer": "跑步"
+    },
+    {
+      "id": "hsk-1-r12-i74",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "踢",
+      "mode": "hanzi",
+      "options": [
+        "最",
+        "踢",
+        "对"
+      ],
+      "answer": "踢"
+    },
+    {
+      "id": "hsk-1-r12-i75",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v020",
+      "options": [
+        "爱好",
+        "足球",
+        "可是"
+      ],
+      "answer": "足球"
+    },
+    {
+      "id": "hsk-1-r12-i76",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v017",
+      "options": [
+        "身体",
+        "跑步",
+        "学期"
+      ],
+      "answer": "身体"
+    },
+    {
+      "id": "hsk-1-r12-i77",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v021",
+      "options": [
+        "select, choose",
+        "play (a game)",
+        "cup"
+      ],
+      "answer": "play (a game)"
+    },
+    {
+      "id": "hsk-1-r12-i78",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "篮球",
+      "mode": "hanzi",
+      "options": [
+        "排球",
+        "网球",
+        "篮球"
+      ],
+      "answer": "篮球"
+    },
+    {
+      "id": "hsk-1-r12-i79",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v024",
+      "options": [
+        "next",
+        "ride (an animal or a bicycle)",
+        "used in deferential reference to people"
+      ],
+      "answer": "ride (an animal or a bicycle)"
+    },
+    {
+      "id": "hsk-1-r12-i80",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "自行车",
+      "mode": "hanzi",
+      "options": [
+        "自行车",
+        "没错儿",
+        "太极拳"
+      ],
+      "answer": "自行车"
+    },
+    {
+      "id": "hsk-1-r12-i81",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v023",
+      "options": [
+        "踢",
+        "最",
+        "课"
+      ],
+      "answer": "最"
+    },
+    {
+      "id": "hsk-1-r12-i82",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v027",
+      "options": [
+        "coffee",
+        "dance",
+        "basketball"
+      ],
+      "answer": "coffee"
+    },
+    {
+      "id": "hsk-1-r12-i83",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v029",
+      "options": [
+        "一样",
+        "红茶",
+        "身体"
+      ],
+      "answer": "红茶"
+    },
+    {
+      "id": "hsk-1-r12-i84",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l12-v030",
+      "options": [
+        "term, semester",
+        "green tea",
+        "calligraphy"
+      ],
+      "answer": "green tea"
+    },
+    {
+      "id": "hsk-1-r12-i85",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "杯",
+      "mode": "hanzi",
+      "options": [
+        "下",
+        "杯",
+        "打"
+      ],
+      "answer": "杯"
+    },
+    {
+      "id": "hsk-1-r12-i86",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "太极拳",
+      "mode": "hanzi",
+      "options": [
+        "感兴趣",
+        "太极拳",
+        "自行车"
+      ],
+      "answer": "太极拳"
+    },
+    {
+      "id": "hsk-1-r12-i87",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "一样",
+      "mode": "hanzi",
+      "options": [
+        "跑步",
+        "足球",
+        "一样"
+      ],
+      "answer": "一样"
+    },
+    {
+      "id": "hsk-1-r12-i88",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "位",
+      "mode": "hanzi",
+      "options": [
+        "位",
+        "对",
+        "课"
+      ],
+      "answer": "位"
+    },
+    {
+      "id": "hsk-1-r12-i89",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l12-v032",
+      "options": [
+        "没错儿",
+        "自行车",
+        "羽毛球"
+      ],
+      "answer": "没错儿"
+    },
+    {
+      "id": "hsk-1-r12-i90",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "下",
+      "mode": "hanzi",
+      "options": [
+        "踢",
+        "选",
+        "下"
+      ],
+      "answer": "下"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Hobby Recruiter",
+      "taunt": "Sign here, sign there, sign everywhere! Everyone on this terrace joins something. What are you interested in?"
+    },
+    "afterWin": "You told the terrace your 爱好 and what you are interested in, and three clubs are already arguing over you. The tea is green, the terrace is loud, and every seat is taken.",
+    "afterLoss": "A hobby is not a test, and a club can wait a week. Nothing on this terrace closes early. Sit with a cup of tea and tell the clubs again when you like."
+  }
+}

@@ -5,6 +5,7 @@ import { getRepository } from "@/lib/corpus/repository.server";
 import { LessonReader } from "@/components/lessons/LessonReader";
 import { getLessonTranslations } from "@/lib/learning/translations";
 import { parseLessonNumber } from "@/lib/corpus/ids";
+import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 
 export const dynamic = "force-dynamic";
 
@@ -13,9 +14,9 @@ const readLesson = cache(async (lessonNumber: string) => {
   const number = parseLessonNumber(lessonNumber);
   if (number === null) notFound();
   const repository = await getRepository();
-  const lesson = await repository.getLesson(number, language);
-  if (!lesson) notFound();
-  return { repository, lesson, language };
+  const source = await repository.getLesson(number, language);
+  if (!source) notFound();
+  return { repository, lesson: withoutHiddenContent(source, language), language };
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ lessonNumber: string }> }) {

@@ -1,35 +1,23 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ClipboardEvent, KeyboardEvent } from "react";
-import { ArrowUpIcon, CloseIcon, ImagePlusIcon, LoaderIcon, MicIcon, StopIcon } from "@/components/icons";
+import { ArrowUpIcon, CloseIcon, ImagePlusIcon, StopIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { transcribe } from "@/lib/tutor/client";
-import { bytesToBase64, canDictate, startDictation, type Dictation, type DictationProgress } from "@/lib/tutor/dictation.client";
 import { acceptedImageTypes, ImageInputError, imageSrc, prepareImage } from "@/lib/tutor/images.client";
 import { limits, type ImagePart } from "@/lib/tutor/types";
 import { useTutor } from "./TutorProvider";
 
-type Voice = { state: "idle" } | { state: "recording"; session: Dictation } | { state: "processing"; progress: DictationProgress };
-
-/** Joins dictated text to what is typed, with a space only where both sides are not Chinese. */
-function joinDictated(current: string, spoken: string) {
-  if (!current || !spoken) return current + spoken;
-  const cjk = /[\u3000-\u9fff\uff00-\uffef]/;
-  return /\s$/.test(current) || cjk.test(current.at(-1)!) || cjk.test(spoken[0]) ? current + spoken : `${current} ${spoken}`;
-}
-
-/** Text, image and voice input. Enter sends; Shift+Enter adds a line; an
+/** Text and image input. Enter sends; Shift+Enter adds a line; an
  * active input-method composition (pinyin typing) never sends. */
 export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFiles?: (register: (files: FileList | File[]) => void) => void }) {
   const t = useT();
-  const { send, stop, status, activeCredential, open } = useTutor();
+  const { send, stop, status, open } = useTutor();
   const [text, setText] = useState("");
   const [images, setImages] = useState<ImagePart[]>([]);
   const [problem, setProblem] = useState("");
-  const [voice, setVoice] = useState<Voice>({ state: "idle" });
   const input = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const streaming = status === "streaming";
@@ -69,7 +57,6 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
 
   function submit() {
     if (disabled || streaming) return;
-    if (voice.state === "recording") voice.session.cancel();
     const message = text.trim();
     if (!message && !images.length) return;
     void send(message, images);
@@ -93,50 +80,6 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
     }
   }
 
-  const provider = activeCredential();
-  const canTranscribe = !!provider && (provider.protocol === "openai-chat" || provider.protocol === "openai-responses");
-  const voiceAvailable = typeof window !== "undefined" && canDictate();
-
-  async function toggleVoice() {
-    setProblem("");
-    if (voice.state === "recording") {
-      const { session } = voice;
-      setVoice({ state: "processing", progress: { phase: "transcribing" } });
-      try {
-        const spoken = await session.finish((progress) => setVoice({ state: "processing", progress }));
-        if (spoken) setText((current) => joinDictated(current, spoken));
-        else setProblem(t("No speech was heard. Try again closer to the microphone."));
-      } catch {
-        setProblem(t("The recording could not be transcribed."));
-      } finally {
-        setVoice({ state: "idle" });
-        input.current?.focus();
-      }
-      return;
-    }
-    if (voice.state !== "idle") return;
-    try {
-      const remote = canTranscribe
-        ? async (wav: Uint8Array) => (await transcribe(provider!.credential, bytesToBase64(wav), "audio/wav")).text
-        : undefined;
-      setVoice({ state: "recording", session: await startDictation(remote) });
-    } catch {
-      setProblem(t("Microphone access is blocked. Allow it in the browser's site settings."));
-    }
-  }
-
-  useEffect(
-    () => () => {
-      if (voice.state === "recording") voice.session.cancel();
-    },
-    [voice],
-  );
-
-  const voiceStatus = (progress: DictationProgress) =>
-    progress.phase === "loading"
-      ? t("Downloading the speech model… {percent}%", { percent: Math.round(progress.fraction * 100) })
-      : t("Transcribing…");
-  const listening = voice.state === "recording";
   const shown = text;
   return (
     <div className="border-t border-border bg-surface px-3 pt-2.5 pb-3">
@@ -164,13 +107,13 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
           {problem}
         </p>
       ) : null}
-      <div className="tutor-field rounded-(--radius) border border-control-border bg-surface" data-listening={listening || undefined}>
+      <div className="tutor-field rounded-(--radius) border border-control-border bg-surface">
         <Textarea
           ref={input}
           className="tutor-input"
           rows={1}
           value={shown}
-          placeholder={listening ? t("Listening…") : voice.state === "processing" ? voiceStatus(voice.progress) : t("Ask about Chinese, or paste homework")}
+          placeholder={t("Ask about Chinese, or paste homework")}
           aria-label={t("Message the tutor")}
           disabled={disabled}
           onChange={(event) => {
@@ -202,19 +145,6 @@ export function TutorComposer({ disabled, onFiles }: { disabled: boolean; onFile
             onClick={() => fileInput.current?.click()}
           >
             <ImagePlusIcon aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="tutor-tool"
-            data-active={listening || undefined}
-            aria-pressed={listening}
-            aria-label={listening ? t("Stop voice input") : t("Voice input")}
-            title={voiceAvailable ? undefined : t("Voice input needs microphone access, which this browser does not offer here.")}
-            disabled={disabled || !voiceAvailable || voice.state === "processing"}
-            onClick={() => void toggleVoice()}
-          >
-            {voice.state === "processing" ? <LoaderIcon aria-hidden="true" className="animate-spin" /> : <MicIcon aria-hidden="true" />}
           </Button>
           {streaming ? (
             <Button size="icon" className="tutor-send ml-auto" aria-label={t("Stop reply")} onClick={stop}>

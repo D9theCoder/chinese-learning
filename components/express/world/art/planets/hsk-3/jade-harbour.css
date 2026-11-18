@@ -1,0 +1,41 @@
+/* Jade Harbour (HSK 3 planet): motion only. The markup in parts.ts is the
+ * resting picture; under reduced motion or Celebrations off nothing here runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .planet-jade-harbour:not([data-still]) [data-part="cirrus-drift"] {
+    animation: jade-harbour-cirrus-drift 150s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-jade-harbour:not([data-still]) [data-part="ring-ticks"] path {
+    animation: jade-harbour-ring-turn 30s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-jade-harbour:not([data-still]) [data-part="lamp"] {
+    animation-name: jade-harbour-glow;
+    animation-duration: calc(3.6s + var(--i, 0) * 0.31s);
+    animation-delay: calc(var(--i, 0) * -0.9s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-jade-harbour:not([data-still]) [data-part="beam"] {
+    transform-origin: 0 0;
+    animation: jade-harbour-beam-sweep 16s linear infinite;
+  }
+}
+
+@keyframes jade-harbour-cirrus-drift {
+  to { transform: translateX(240px); }
+}
+
+@keyframes jade-harbour-ring-turn {
+  to { stroke-dashoffset: -20px; }
+}
+
+@keyframes jade-harbour-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes jade-harbour-beam-sweep {
+  to { transform: rotate(360deg); }
+}

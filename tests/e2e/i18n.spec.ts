@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { gotoSettled } from "./support";
 
 test("interface switches to Indonesian and persists across pages", async ({ page }) => {
-  await page.goto("/settings");
+  await page.goto("/settings?section=appearance");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
@@ -11,7 +11,7 @@ test("interface switches to Indonesian and persists across pages", async ({ page
   await gotoSettled(page, "/quiz");
   await expect(page.getByRole("navigation", { name: "Navigasi utama" }).or(
     page.getByRole("navigation", { name: "Navigasi ponsel" }))).toBeVisible();
-  await page.goto("/settings");
+  await page.goto("/settings?section=appearance");
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

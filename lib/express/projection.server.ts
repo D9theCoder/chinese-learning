@@ -7,6 +7,7 @@ import { getLessonTranslations } from "@/lib/learning/translations";
 import { memoize } from "@/lib/corpus/helpers";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
 import { buildLearningPlan } from "@/lib/lessons/curation";
+import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 import { sourceLink } from "./source-link";
 import {
   categoryLabels,
@@ -20,9 +21,20 @@ import {
   type GrammarIndexResponse,
   type LearningEntry,
   type Locator,
-  type Topic,
+  type PlanetRegionSummary,
+  type PlanetsMapResponse,
+  type WorldGrammarPoint,
+  type WorldGrammarResponse,
+  type WorldWordsRegion,
+  type WorldWordsResponse,
 } from "./types";
 import type { ExpressSource } from "./catalog.server";
+import planetFile from "./world/planets.json";
+import { readCast, readRegionContent, wordIdsOf, type CastMember } from "./world/content.server";
+import { buildPlanets, regionNodes } from "./world/planets";
+import { contentRevision } from "./world/papers";
+import type { RegionContent } from "./world/items";
+import type { Planet, PlanetConfig, RegionRef, RegionResponse, RegionWord, WorldNode } from "./world/types";
 
 export class ExpressRequestError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -43,16 +55,11 @@ export function parseBrowse(params: URLSearchParams): BrowseOptions {
 }
 
 /** Curated titles, descriptions and rationales in another language; keys are
- * `course/<id>/title`, `topic/<id>/<field or itemId>` and `grammar/<pointId>`. */
+ * `planet/<id>/title` and `grammar/<pointId>`. */
 function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Record<string, string>>) {
   if (Object.keys(strings).length === 0) return catalog;
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
-    courses: catalog.courses.map((course) => ({ ...course,
-      title: pick(`course/${course.id}/title`, course.title), coverage: pick(`course/${course.id}/coverage`, course.coverage) })),
-    topics: catalog.topics.map((topic) => ({ ...topic,
-      title: pick(`topic/${topic.id}/title`, topic.title), description: pick(`topic/${topic.id}/description`, topic.description),
-      entries: topic.entries.map((entry) => ({ ...entry, rationale: pick(`topic/${topic.id}/${entry.itemId}`, entry.rationale) })) })),
     grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
 }
 
@@ -132,10 +139,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       return { id: book.id, title: text(repo.book.title.en) ?? text(repo.book.title.zh) ?? book.id, chapters };
     }));
     return { books, categories: grammarCategories.map((id) => ({ id, title: categoryLabels[id], count: catalog.grammar.filter((item) => item.category === id).length })),
-      courses: [...catalog.courses].sort((a, b) => a.level - b.level).map((course) => {
-        const topics = publishedTopics(course.id);
-        return { ...course, topicCount: topics.length, entryCount: new Set(topics.flatMap((topic) => topic.entries.map((entry) => `${entry.bookId}:${entry.itemId}`))).size };
-      }), coverage: catalog.coverage };
+      coverage: catalog.coverage };
   }
   async function lessons(bookId?: string): Promise<ExpressLessonsList> {
     const book = requireBook(bookId ?? catalog.books[0]?.id);
@@ -143,8 +147,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
     const chapters = [...book.chapters].sort((a, b) => a.lessonNumber - b.lessonNumber);
     const summaries: ExpressLessonSummary[] = await Promise.all(
       chapters.map(async (chapter) => {
-        const lesson = await repo.getLesson(chapter.lessonNumber, language);
-        if (!lesson) throw new ExpressRequestError("This lesson is unavailable.", 404);
+        const stored = await repo.getLesson(chapter.lessonNumber, language);
+        if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
+        const lesson = withoutHiddenContent(stored, language);
         const plan = buildLearningPlan(lesson);
         const coreSectionIds = plan.core.map((item) => item.section.id);
         const optionalSectionIds = plan.optional.map((item) => item.section.id);
@@ -179,8 +184,9 @@ export async function createExpressService(source: ExpressSource, language: Lang
       throw new ExpressRequestError("This lesson is unavailable.", 404);
     }
     const repo = await source.repository(book.id);
-    const lesson = await repo.getLesson(lessonNumber, language);
-    if (!lesson) throw new ExpressRequestError("This lesson is unavailable.", 404);
+    const stored = await repo.getLesson(lessonNumber, language);
+    if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
+    const lesson = withoutHiddenContent(stored, language);
     const plan = buildLearningPlan(lesson);
     const translations = getLessonTranslations(lesson.id, language);
     const sourceLinks: Record<string, string> = {};
@@ -194,17 +200,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       sourceLinks,
     };
   }
-  function publishedTopics(courseId: string) {
-    return catalog.topics.filter((topic) => topic.courseId === courseId && topic.status === "published").sort((a, b) => a.order - b.order);
-  }
-  function courseTopics(courseId: string) {
-    const course = catalog.courses.find((course) => course.id === courseId);
-    if (!course) throw new ExpressRequestError("This course is unavailable.", 404);
-    return { course, topics: course.status === "published" ? publishedTopics(courseId).map(({ entries, ...topic }) => ({ ...topic,
-      count: entries.length, sentenceCount: entries.filter((entry) => locatorFor(entry.bookId, entry.itemId).kind === "sentence").length,
-      wordCount: entries.filter((entry) => locatorFor(entry.bookId, entry.itemId).kind === "word").length })) : [] };
-  }
-  async function paginate(locators: Locator[], options: BrowseOptions, scope: string, topic?: Topic): Promise<BrowsePage> {
+  async function paginate(locators: Locator[], options: BrowseOptions, scope: string): Promise<BrowsePage> {
     let entries = await Promise.all(locators.map(project));
     if (options.query) {
       const q = options.query.toLocaleLowerCase();
@@ -239,10 +235,6 @@ export async function createExpressService(source: ExpressSource, language: Lang
       } catch { throw new ExpressRequestError("This list changed or its position is invalid. Refresh to start again.", 409); }
     }
     const page = entries.slice(offset, offset + options.limit);
-    if (topic) await Promise.all(page.map(async (entry) => {
-      const reference = topic.entries.find((ref) => ref.bookId === entry.locator.bookId && ref.itemId === entry.locator.itemId);
-      entry.context = await Promise.all((reference?.contextIds ?? []).map((id) => project(locatorFor(entry.locator.bookId, id))));
-    }));
     return { entries: page, available: entries.length, next_cursor: offset + page.length < entries.length
       ? Buffer.from(JSON.stringify({ binding, offset: offset + page.length })).toString("base64url") : null };
   }
@@ -315,15 +307,233 @@ export async function createExpressService(source: ExpressSource, language: Lang
     if (!catalog.grammar.some((item) => item.bookId === book && item.category === category && item.pointId === pointId)) throw new ExpressRequestError("This grammar point is unavailable in this category.", 404);
     return project(locatorFor(book, pointId));
   }
-  async function topicEntries(courseId: string, topicId: string, options: BrowseOptions) {
-    const { course } = courseTopics(courseId);
-    const topic = catalog.topics.find((topic) => topic.courseId === courseId && topic.id === topicId && topic.status === "published");
-    if (course.status !== "published" || !topic) throw new ExpressRequestError("This topic is not available yet.", 404);
-    return paginate(topic.entries.map((entry) => locatorFor(entry.bookId, entry.itemId)), options, `${courseId}/${topicId}`, topic);
+  const planetStrings: Record<string, string> = await source.curation(language);
+  /** Planets in HSK order with their derived regions; titles localised like other curated strings. */
+  async function planets(): Promise<Planet[]> {
+    return buildPlanets(planetFile.planets as PlanetConfig[], catalog.books).map((planet) => ({
+      ...planet,
+      title: Object.hasOwn(planetStrings, `planet/${planet.id}/title`) ? planetStrings[`planet/${planet.id}/title`] : planet.title,
+    }));
+  }
+  /** One region: authored content joined with the book's vocabulary records. */
+  async function region(planetId: string, order: number): Promise<RegionResponse> {
+    const planet = (await planets()).find((entry) => entry.id === planetId);
+    if (!planet) throw new ExpressRequestError("This planet is unavailable.", 404);
+    if (planet.status === "locked") throw new ExpressRequestError("This planet is locked.", 403);
+    const ref = planet.regions.find((entry) => entry.order === order);
+    if (!ref) throw new ExpressRequestError("This region is unavailable.", 404);
+    const summary = { id: planet.id, hskLevel: planet.hskLevel, title: planet.title, status: planet.status, artId: planet.artId };
+    const content = await readRegionContent(planet.id, ref.order);
+    if (!content) return { planet: summary, region: { ...ref, title: null, hook: null }, status: "coming-soon", nodes: [], content: null, contentRevision: null, cast: [], words: {} };
+    if (content.lessonId !== ref.lessonId) throw new Error("Authored region content is for a different lesson");
+    const words: Record<string, RegionWord> = {};
+    for (const id of wordIdsOf(content)) {
+      const entry = await project(locatorFor(ref.bookId, id));
+      words[id] = { id, hanzi: text(entry.record.hanzi) ?? null, pinyin: text(entry.record.pinyin) ?? null,
+        meaning: entry.english.text, sourceHref: entry.sourceHref, audio: "device-voice" };
+    }
+    const cast = (await readCast()).filter((member) => content.castIds.includes(member.id));
+    return { planet: summary, region: { ...ref, title: content.title, hook: content.hook }, status: "authored",
+      nodes: regionNodes(content.id, content.levels.length), content, contentRevision: contentRevision(content), cast, words };
+  }
+  async function planetsMap(): Promise<PlanetsMapResponse> {
+    const allPlanets = await planets();
+    const bookById = new Map(catalog.books.map((book) => [book.id, book]));
+    const grammarAssignmentsByBook = new Map<string, Set<string>>();
+    for (const item of catalog.grammar) {
+      let set = grammarAssignmentsByBook.get(item.bookId);
+      if (!set) {
+        set = new Set();
+        grammarAssignmentsByBook.set(item.bookId, set);
+      }
+      set.add(item.pointId);
+    }
+    const castById = new Map((await readCast()).map((member) => [member.id, member.name]));
+    const regionSummaries: Record<string, PlanetRegionSummary> = {};
+    const repoCache = new Map<string, Awaited<ReturnType<typeof source.repository>>>();
+    for (const planet of allPlanets) {
+      if (planet.status !== "published") continue;
+      await Promise.all(
+        planet.regions.map(async (ref) => {
+          const content = await readRegionContent(planet.id, ref.order);
+          const nodes = content ? regionNodes(content.id, content.levels.length) : [];
+          const chapter = bookById.get(ref.bookId)?.chapters.find((item) => item.lessonNumber === ref.lessonNumber);
+          let repo = repoCache.get(ref.bookId);
+          if (!repo) {
+            repo = await source.repository(ref.bookId);
+            repoCache.set(ref.bookId, repo);
+          }
+          const lesson = await repo.getLesson(ref.lessonNumber, language);
+          const assignedIds = grammarAssignmentsByBook.get(ref.bookId);
+          const grammarCount = assignedIds
+            ? catalog.records.filter(
+                (item) =>
+                  item.bookId === ref.bookId &&
+                  item.lessonNumber === ref.lessonNumber &&
+                  item.kind === "grammar" &&
+                  assignedIds.has(item.itemId),
+              ).length
+            : 0;
+          regionSummaries[ref.id] = {
+            id: ref.id,
+            planetId: planet.id,
+            order: ref.order,
+            lessonNumber: ref.lessonNumber,
+            lessonId: ref.lessonId,
+            bookId: ref.bookId,
+            title: content?.title ?? null,
+            hook: content?.hook ?? null,
+            status: content ? "authored" : "coming-soon",
+            levelCount: content ? content.levels.length : 0,
+            assessmentCount: nodes.filter((node) => node.kind === "assessment").length,
+            nodes,
+            wordCount: chapter?.wordCount ?? 0,
+            grammarCount,
+            lessonTitle: lesson ? object(lesson.title) : {},
+            arrival: content?.story?.arrival?.map((line) => ({ speaker: line.speaker, name: castById.get(line.speaker) ?? line.speaker, text: line.text })) ?? null,
+          };
+        }),
+      );
+    }
+    return { planets: allPlanets, regionSummaries, coverage: catalog.coverage };
+  }
+  async function worldWords(): Promise<WorldWordsResponse> {
+    const allPlanets = await planets();
+    const activePlanet = allPlanets.find((planet) => planet.status === "published") ?? allPlanets[0];
+    if (!activePlanet) throw new ExpressRequestError("No published planet is available.", 404);
+    const repoCache = new Map<string, Awaited<ReturnType<typeof source.repository>>>();
+    const wordLocatorsByLesson = new Map<string, Locator[]>();
+    for (const locator of catalog.records) {
+      if (locator.kind !== "word") continue;
+      const key = `${locator.bookId}:${locator.lessonNumber}`;
+      const list = wordLocatorsByLesson.get(key) ?? [];
+      list.push(locator);
+      wordLocatorsByLesson.set(key, list);
+    }
+    const regions: WorldWordsRegion[] = await Promise.all(
+      activePlanet.regions.map(async (ref) => {
+        const content = await readRegionContent(activePlanet.id, ref.order);
+        let repo = repoCache.get(ref.bookId);
+        if (!repo) {
+          repo = await source.repository(ref.bookId);
+          repoCache.set(ref.bookId, repo);
+        }
+        const lesson = await repo.getLesson(ref.lessonNumber, language);
+        const locators = [...(wordLocatorsByLesson.get(`${ref.bookId}:${ref.lessonNumber}`) ?? [])].sort(
+          (a, b) => a.sectionOrder - b.sectionOrder || a.order - b.order,
+        );
+        const entries = await Promise.all(locators.map(project));
+        const groups: { id: string; title: string; entries: LearningEntry[] }[] = [];
+        for (const entry of entries) {
+          const last = groups[groups.length - 1];
+          if (!last || last.id !== entry.locator.sectionId) {
+            groups.push({ id: entry.locator.sectionId, title: entry.group, entries: [entry] });
+          } else {
+            last.entries.push(entry);
+          }
+        }
+        return {
+          id: ref.id,
+          planetId: activePlanet.id,
+          order: ref.order,
+          lessonNumber: ref.lessonNumber,
+          lessonId: ref.lessonId,
+          bookId: ref.bookId,
+          title: content?.title ?? null,
+          lessonTitle: lesson ? object(lesson.title) : {},
+          wordCount: entries.length,
+          groups,
+        };
+      }),
+    );
+    const totalWords = regions.reduce((sum, region) => sum + region.wordCount, 0);
+    return { planetId: activePlanet.id, planetTitle: activePlanet.title, regions, totalWords };
+  }
+  async function worldGrammar(bookId?: string): Promise<WorldGrammarResponse> {
+    const book = requireBook(bookId ?? catalog.books[0]?.id);
+    const allPlanets = await planets();
+    const activePlanet =
+      allPlanets.find((planet) => planet.status === "published" && planet.bookIds.includes(book.id)) ??
+      allPlanets.find((planet) => planet.status === "published") ??
+      allPlanets[0];
+    if (!activePlanet) throw new ExpressRequestError("No published planet is available.", 404);
+
+    const regionByLessonId = new Map<string, { regionId: string; order: number; title: string | null }>();
+    await Promise.all(
+      activePlanet.regions.map(async (ref) => {
+        const content = await readRegionContent(activePlanet.id, ref.order);
+        regionByLessonId.set(ref.lessonId, {
+          regionId: ref.id,
+          order: ref.order,
+          title: content?.title ?? null,
+        });
+      }),
+    );
+
+    const assignmentsById = new Map(
+      catalog.grammar
+        .filter((item) => item.bookId === book.id)
+        .map((item) => [item.pointId, item]),
+    );
+    const grammarLocators = catalog.records.filter(
+      (item) => item.bookId === book.id && item.kind === "grammar" && assignmentsById.has(item.itemId),
+    );
+    const projected = await Promise.all(grammarLocators.map(project));
+    const pointsByCategory = new Map<typeof grammarCategories[number], WorldGrammarPoint[]>(
+      grammarCategories.map((category) => [category, []]),
+    );
+
+    for (const entry of projected) {
+      const assignment = assignmentsById.get(entry.locator.itemId);
+      if (!assignment) continue;
+      const topicEn = text(entry.record.topic_en);
+      const topicIsPinyin = Boolean(topicEn && hasToneMarks(topicEn));
+      const rawGloss = !topicIsPinyin && topicEn ? topicEn : entry.english.text;
+      const gloss = rawGloss
+        ? rawGloss.split(/(?<=[.!?])\s+/u)[0] ?? rawGloss
+        : null;
+      const glossProvenance =
+        !topicIsPinyin && topicEn
+          ? "source"
+          : entry.english.text
+            ? entry.english.provenance
+            : "unavailable";
+      const regionInfo = regionByLessonId.get(entry.locator.lessonId);
+      pointsByCategory.get(assignment.category)!.push({
+        bookId: book.id,
+        pointId: assignment.pointId,
+        category: assignment.category,
+        pattern: text(entry.record.topic_zh) ?? assignment.pointId,
+        gloss,
+        glossProvenance,
+        lessonNumber: entry.locator.lessonNumber,
+        lessonId: entry.locator.lessonId,
+        sectionId: entry.locator.sectionId,
+        rationale: assignment.rationale,
+        sourceHref: entry.sourceHref,
+        entry,
+        planetId: activePlanet.id,
+        regionId: regionInfo?.regionId ?? null,
+        regionOrder: regionInfo?.order ?? null,
+        regionTitle: regionInfo?.title ?? null,
+      });
+    }
+
+    return {
+      bookId: book.id,
+      planetId: activePlanet.id,
+      planetTitle: activePlanet.title,
+      groups: grammarCategories.map((category) => ({
+        id: category,
+        title: categoryLabels[category],
+        points: pointsByCategory.get(category) ?? [],
+      })),
+      unclassified: catalog.coverage.unclassified,
+    };
   }
   function envelope<T>(data: T, coverage: Record<string, unknown> = {}) {
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, grammar, grammarIndex, grammarDetail, courseTopics, topicEntries, envelope };
+  return { overview, lessons, lessonDetail, words, worldWords, grammar, grammarIndex, worldGrammar, grammarDetail, planets, planetsMap, region, envelope };
 }

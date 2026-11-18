@@ -4,6 +4,8 @@ import Dexie, { type EntityTable } from "dexie";
 import type { Card, ReviewLog } from "ts-fsrs";
 import type { QuizGameState } from "@/lib/quiz/game";
 import type { QuizResult } from "@/lib/quiz/types";
+import type { Paper } from "@/lib/express/world/papers";
+import type { ItemResponse, ItemResult } from "@/lib/express/world/scoring";
 
 export type LessonProgress = {
   lessonId: string;
@@ -117,6 +119,56 @@ export type QuizSession = {
   state: QuizGameState;
   updatedAt: string;
 };
+/** Progress on one stop of an Express region (a level, an assessment or the boss). */
+export type WorldNodeRecord = {
+  /** The node id, for example `hsk-1-r01-l2`. */
+  id: string;
+  planetId: string;
+  regionId: string;
+  kind: "level" | "assessment" | "boss";
+  /** Levels only: the learner reached the last step. Stays true on replay. */
+  done?: boolean;
+  /** Levels only: the best run's stars, 1 to 3 (1 finished, 2 at most one miss, 3 perfect). */
+  stars?: 1 | 2 | 3;
+  /** Assessments and bosses: the best score so far, in whole percent. */
+  bestScore?: number;
+  /** Levels finished or papers submitted. */
+  attempts: number;
+  updatedAt: string;
+};
+/** One submitted assessment or boss paper, with the answer key's raw material. */
+export type WorldAttempt = {
+  id: string;
+  nodeId: string;
+  regionId: string;
+  planetId: string;
+  kind: "assessment" | "boss";
+  seed: string;
+  contentRevision: string;
+  itemIds: string[];
+  responses: Record<string, ItemResponse>;
+  results: ItemResult[];
+  earnedUnits: number;
+  maxUnits: number;
+  /** Whole percent (G9). */
+  score: number;
+  /** Bosses only: score at or above the pass mark when it was taken. */
+  passed?: boolean;
+  /** Seam for lifelines (G5): nothing writes it yet. */
+  modifiers?: Record<string, string | number | boolean>;
+  finishedAt: string;
+};
+/** The one assessment or boss paper in progress. Device-only, like quizSessions. */
+export type WorldSession = {
+  id: "current";
+  nodeId: string;
+  paper: Paper;
+  responses: Record<string, ItemResponse>;
+  /** Index of the item being answered. */
+  position: number;
+  startedAt: string;
+  updatedAt: string;
+};
 export type DeviceState = {
   id: "backup";
   lastExportAt?: string;
@@ -137,6 +189,9 @@ export class LearningDatabase extends Dexie {
   deviceState!: EntityTable<DeviceState, "id">;
   quizResults!: EntityTable<QuizResult, "id">;
   quizSessions!: EntityTable<QuizSession, "id">;
+  worldNodes!: EntityTable<WorldNodeRecord, "id">;
+  worldAttempts!: EntityTable<WorldAttempt, "id">;
+  worldSessions!: EntityTable<WorldSession, "id">;
 
   constructor(name = "chinese-learning-v1") {
     super(name);
@@ -197,6 +252,29 @@ export class LearningDatabase extends Dexie {
       quizResults: "&id,finishedAt",
       quizSessions: "&id",
     });
+    // Version 9 adds the Express world: per-node progress, finished assessment
+    // and boss attempts, and the one resumable paper. Learner records may be
+    // wiped for Express (D10), so there is nothing to migrate: lessonProgress,
+    // which the Lessons reader still owns, is untouched.
+    this.version(9)
+      .stores({
+        worldNodes: "&id,regionId,planetId,updatedAt",
+        worldAttempts: "&id,nodeId,finishedAt",
+        worldSessions: "&id",
+      })
+      // Specialized HSK topics are gone, so their saved practice rows are dead.
+      .upgrade((transaction) =>
+        transaction.table("collectionPractice").filter((row) => /^\/express\/topics(?:[/?#]|$)/u.test(String(row.id))).delete(),
+      );
+    // Version 10 gives levels stars. The field is not indexed, so no store changes;
+    // a level finished before stars existed keeps one star for finishing.
+    this.version(10)
+      .stores({})
+      .upgrade((transaction) =>
+        transaction.table("worldNodes").toCollection().modify((row) => {
+          if (row.kind === "level" && row.done === true && row.stars === undefined) row.stars = 1;
+        }),
+      );
   }
 }
 

@@ -51,7 +51,7 @@ export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
         </div>
         <div className={noticeActionsClass}>
           <Button asChild>
-            <Link href="/settings#backups">{t("Export a backup")}</Link>
+            <Link href="/settings?section=data#backups">{t("Export a backup")}</Link>
           </Button>
           <Button
             variant="ghost"

@@ -102,12 +102,16 @@ function readSelection(): string {
   }
 }
 
-export function TutorProvider({ children }: { children: ReactNode }) {
+/** `disabled` (Express world screens) closes the tutor and ignores its shortcut. */
+export function TutorProvider({ children, disabled = false }: { children: ReactNode; disabled?: boolean }) {
   const prefs = useSyncExternalStore(subscribePrefs, readPrefs, () => defaultPrefs);
   const providers = useLiveQuery(() => tutorDb.providers.orderBy("createdAt").toArray());
   const threads = useLiveQuery(() => tutorDb.threads.orderBy("updatedAt").reverse().toArray());
   const pathname = usePathname();
-  const [open, setOpenState] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  // A disabled tutor (a world screen) closes, so it does not reopen when the learner leaves.
+  if (disabled && openState) setOpenState(false);
+  const open = openState && !disabled;
   const [threadId, setThreadId] = useState<string | null>(null);
   const [live, setLive] = useState<TutorMessage | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -133,14 +137,15 @@ export function TutorProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key === "/") {
+      if (!disabled && (event.ctrlKey || event.metaKey) && event.key === "/") {
         event.preventDefault();
         setOpen(!open);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen]);
+  }, [open, setOpen, disabled]);
+
 
   useEffect(() => () => controller.current?.abort(), []);
 

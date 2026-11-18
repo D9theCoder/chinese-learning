@@ -13,7 +13,7 @@ async function connectProvider(page: Page) {
   await page.route("**/api/tutor/models", (route) =>
     route.fulfill({ json: { models: [{ id: "gpt-5.5", label: "GPT-5.5" }, { id: "gpt-5.4-mini" }] } }),
   );
-  await page.goto("/settings#tutor");
+  await page.goto("/settings?section=tutor");
   await page.getByRole("button", { name: "Add an API provider" }).click();
   await page.getByLabel("Endpoint URL").fill("https://api.example.com/v1");
   await page.getByLabel("API key").fill(apiKey);

@@ -1,0 +1,1733 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r11",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l11",
+  "title": "Lamplight Quarter",
+  "hook": "Where do the lantern-keepers live, work and have lunch? Walk through the Quarter's dorms, canteens and workshops, and learn to talk about your own day.",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "allow": [
+    "谢"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Home sweet dorm",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v003"
+        },
+        {
+          "id": "hsk-1-r11-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v026"
+        },
+        {
+          "id": "hsk-1-r11-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v001"
+        },
+        {
+          "id": "hsk-1-r11-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v037"
+        },
+        {
+          "id": "hsk-1-r11-s05",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l11-g01",
+          "title": "在 comes before the verb",
+          "text": "在 (zài) means at or in. Put 在 and the place before the verb: 他在宿舍看书 means He reads in the dorm. The place comes after 在 and before the action."
+        },
+        {
+          "id": "hsk-1-r11-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你的同屋在宿舍吗？",
+              "pinyin": "Nǐ de tóngwū zài sùshè ma?",
+              "english": "Is your roommate in the dorm?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "在，他在房间。",
+              "pinyin": "Zài, tā zài fángjiān.",
+              "english": "Yes, he is in the room."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i01"
+        },
+        {
+          "id": "hsk-1-r11-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Lunch at the canteen",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v002"
+        },
+        {
+          "id": "hsk-1-r11-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v013"
+        },
+        {
+          "id": "hsk-1-r11-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v014"
+        },
+        {
+          "id": "hsk-1-r11-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v018"
+        },
+        {
+          "id": "hsk-1-r11-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你在哪儿吃饭？",
+              "pinyin": "Nǐ zài nǎr chī fàn?",
+              "english": "Where do you eat?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我在学校食堂吃饭。",
+              "pinyin": "Wǒ zài xuéxiào shítáng chī fàn.",
+              "english": "I eat in the school canteen."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "食堂的菜多不多？",
+              "pinyin": "Shítáng de cài duō bu duō?",
+              "english": "Does the canteen have many dishes?"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s14",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Many Chinese school canteens serve breakfast, lunch and dinner, so students can eat there all day.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r11-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i03"
+        },
+        {
+          "id": "hsk-1-r11-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i04"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "From morning to evening",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v005"
+        },
+        {
+          "id": "hsk-1-r11-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v006"
+        },
+        {
+          "id": "hsk-1-r11-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v010"
+        },
+        {
+          "id": "hsk-1-r11-s20",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l11-g02",
+          "title": "从……到……",
+          "text": "从 (cóng) marks the start and 到 (dào) marks the end: 从早上八点到下午五点 means from 8 a.m. to 5 p.m. It works for time, and for places too."
+        },
+        {
+          "id": "hsk-1-r11-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你爸爸在哪儿工作？",
+              "pinyin": "Nǐ bàba zài nǎr gōngzuò?",
+              "english": "Where does your father work?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "他在一家公司工作，从早上八点到下午五点上班。",
+              "pinyin": "Tā zài yì jiā gōngsī gōngzuò, cóng zǎoshang bā diǎn dào xiàwǔ wǔ diǎn shàng bān.",
+              "english": "He works at a company, from 8 a.m. to 5 p.m."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i05"
+        },
+        {
+          "id": "hsk-1-r11-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i06"
+        },
+        {
+          "id": "hsk-1-r11-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i07"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Weekdays and weekends",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v012"
+        },
+        {
+          "id": "hsk-1-r11-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v011"
+        },
+        {
+          "id": "hsk-1-r11-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v031"
+        },
+        {
+          "id": "hsk-1-r11-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v016"
+        },
+        {
+          "id": "hsk-1-r11-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l11-g03",
+          "title": "Time, then place, then action",
+          "text": "When a sentence has both a time and a place, put the time first, then the place, then the verb: 平时我在学校食堂吃饭. Both come before the verb, and the time word goes first."
+        },
+        {
+          "id": "hsk-1-r11-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "周末你一般做什么？",
+              "pinyin": "Zhōumò nǐ yìbān zuò shénme?",
+              "english": "What do you usually do at the weekend?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "周末我一般在宿舍听音乐。",
+              "pinyin": "Zhōumò wǒ yìbān zài sùshè tīng yīnyuè.",
+              "english": "At the weekend I usually listen to music in the dorm."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i08"
+        },
+        {
+          "id": "hsk-1-r11-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i09"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "What do you like?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v029"
+        },
+        {
+          "id": "hsk-1-r11-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v033"
+        },
+        {
+          "id": "hsk-1-r11-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v019"
+        },
+        {
+          "id": "hsk-1-r11-s36",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "You can also answer 谢谢 with 不客气 (búkèqi). Both mean you are welcome, and 不客气 is the one you will hear most often.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r11-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l11-g05",
+          "title": "不用谢",
+          "text": "不用谢 (búyòng xiè) is a polite reply to 谢谢. It means You are welcome, or No need to thank me. 不用 on its own means there is no need to, as in 不用买."
+        },
+        {
+          "id": "hsk-1-r11-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你喜欢做什么？",
+              "pinyin": "Nǐ xǐhuan zuò shénme?",
+              "english": "What do you like to do?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我喜欢画画儿，也喜欢聊天儿。",
+              "pinyin": "Wǒ xǐhuan huà huàr, yě xǐhuan liáo tiānr.",
+              "english": "I like to draw pictures, and I like to chat too."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "吃饭的时候，我喜欢听音乐。",
+              "pinyin": "Chī fàn de shíhou, wǒ xǐhuan tīng yīnyuè.",
+              "english": "When I eat, I like to listen to music."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i10"
+        },
+        {
+          "id": "hsk-1-r11-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i11"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Numbers and tidy rooms",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r11-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v021"
+        },
+        {
+          "id": "hsk-1-r11-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v022"
+        },
+        {
+          "id": "hsk-1-r11-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v036"
+        },
+        {
+          "id": "hsk-1-r11-s44",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l11-v017"
+        },
+        {
+          "id": "hsk-1-r11-s45",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l11-g04",
+          "title": "Reading numbers",
+          "text": "Phone and room numbers are read one digit at a time. In a number, 一 is usually said yāo, so it cannot be mixed up with 七 (qī). Say 一三二 as yāo sān èr."
+        },
+        {
+          "id": "hsk-1-r11-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你的手机号码是多少？",
+              "pinyin": "Nǐ de shǒujī hàomǎ shì duōshao?",
+              "english": "What is your phone number?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我的号码是一三二六一二三一九四八。",
+              "pinyin": "Wǒ de hàomǎ shì yāo sān èr liù yāo èr sān yāo jiǔ sì bā.",
+              "english": "My number is 1 3 2 6 1 2 3 1 9 4 8."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你的房间不用收拾吗？",
+              "pinyin": "Nǐ de fángjiān búyòng shōushi ma?",
+              "english": "Does your room not need tidying?"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r11-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i12"
+        },
+        {
+          "id": "hsk-1-r11-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r11-i13"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r11-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v026",
+      "options": [
+        "dormitory",
+        "telephone",
+        "motor vehicle, car, auto"
+      ],
+      "answer": "dormitory"
+    },
+    {
+      "id": "hsk-1-r11-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "房间",
+      "mode": "hanzi",
+      "options": [
+        "汽车",
+        "号码",
+        "房间"
+      ],
+      "answer": "房间"
+    },
+    {
+      "id": "hsk-1-r11-i03",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v014",
+      "options": [
+        "drawing, painting, picture",
+        "company, corporation",
+        "canteen, cafeteria"
+      ],
+      "answer": "canteen, cafeteria"
+    },
+    {
+      "id": "hsk-1-r11-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v013",
+      "options": [
+        "收拾",
+        "不用",
+        "学校"
+      ],
+      "answer": "学校"
+    },
+    {
+      "id": "hsk-1-r11-i05",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v007",
+      "options": [
+        "Italian (language)",
+        "Xishan (West Mountain) Park",
+        "from...to / till..."
+      ],
+      "answer": "from...to / till..."
+    },
+    {
+      "id": "hsk-1-r11-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v006",
+      "options": [
+        "company, corporation",
+        "work",
+        "need not, no need to"
+      ],
+      "answer": "work"
+    },
+    {
+      "id": "hsk-1-r11-i07",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "他＿早上八点到下午五点上班。",
+      "english": "He works from 8 a.m. to 5 p.m.",
+      "options": [
+        "在",
+        "再",
+        "从"
+      ],
+      "answer": "从"
+    },
+    {
+      "id": "hsk-1-r11-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "scramble",
+      "english": "I eat in the school canteen.",
+      "tiles": [
+        "学校食堂",
+        "我",
+        "在",
+        "吃饭"
+      ],
+      "answer": [
+        "我",
+        "在",
+        "学校食堂",
+        "吃饭"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i09",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v012",
+      "options": [
+        "need not, no need to",
+        "ordinary times, normal times",
+        "music"
+      ],
+      "answer": "ordinary times, normal times"
+    },
+    {
+      "id": "hsk-1-r11-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v029",
+      "options": [
+        "school, educational institution",
+        "like, love, be fond of",
+        "dormitory"
+      ],
+      "answer": "like, love, be fond of"
+    },
+    {
+      "id": "hsk-1-r11-i11",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "音乐",
+      "mode": "hanzi",
+      "options": [
+        "音乐",
+        "上班",
+        "收拾"
+      ],
+      "answer": "音乐"
+    },
+    {
+      "id": "hsk-1-r11-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v022",
+      "options": [
+        "music",
+        "general, ordinary, usual",
+        "number"
+      ],
+      "answer": "number"
+    },
+    {
+      "id": "hsk-1-r11-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v036",
+      "options": [
+        "学校",
+        "收拾",
+        "宿舍"
+      ],
+      "answer": "收拾"
+    },
+    {
+      "id": "hsk-1-r11-i14",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v015",
+      "options": [
+        "when, while",
+        "Spanish (language)",
+        "Italian (people)"
+      ],
+      "answer": "when, while"
+    },
+    {
+      "id": "hsk-1-r11-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "家",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r11-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "在",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r11-i17",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "从",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r11-i18",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "到",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r11-i19",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "菜",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r11-i20",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "听",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r11-i21",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "tone-listen",
+      "hanzi": "画",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r11-i22",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "用",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r11-i23",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "家"
+    },
+    {
+      "id": "hsk-1-r11-i24",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "在"
+    },
+    {
+      "id": "hsk-1-r11-i25",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "菜"
+    },
+    {
+      "id": "hsk-1-r11-i26",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "从"
+    },
+    {
+      "id": "hsk-1-r11-i27",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "到"
+    },
+    {
+      "id": "hsk-1-r11-i28",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "听"
+    },
+    {
+      "id": "hsk-1-r11-i29",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "handwriting",
+      "character": "画"
+    },
+    {
+      "id": "hsk-1-r11-i30",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "用"
+    },
+    {
+      "id": "hsk-1-r11-i31",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "干"
+    },
+    {
+      "id": "hsk-1-r11-i32",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "宿舍",
+      "answer": "sùshè"
+    },
+    {
+      "id": "hsk-1-r11-i33",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "房间",
+      "answer": "fángjiān"
+    },
+    {
+      "id": "hsk-1-r11-i34",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "食堂",
+      "answer": "shítáng"
+    },
+    {
+      "id": "hsk-1-r11-i35",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "公司",
+      "answer": "gōngsī"
+    },
+    {
+      "id": "hsk-1-r11-i36",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "上班",
+      "answer": "shàng bān"
+    },
+    {
+      "id": "hsk-1-r11-i37",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "周末",
+      "answer": "zhōumò"
+    },
+    {
+      "id": "hsk-1-r11-i38",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "音乐",
+      "answer": "yīnyuè"
+    },
+    {
+      "id": "hsk-1-r11-i39",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "手机",
+      "answer": "shǒujī"
+    },
+    {
+      "id": "hsk-1-r11-i40",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "号码",
+      "answer": "hàomǎ"
+    },
+    {
+      "id": "hsk-1-r11-i41",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "宿舍",
+      "mode": "pinyin",
+      "options": [
+        "sùshè",
+        "shōushi",
+        "shíhou"
+      ],
+      "answer": "sùshè"
+    },
+    {
+      "id": "hsk-1-r11-i42",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "学校",
+      "mode": "pinyin",
+      "options": [
+        "gōngsī",
+        "Shànghǎi",
+        "xuéxiào"
+      ],
+      "answer": "xuéxiào"
+    },
+    {
+      "id": "hsk-1-r11-i43",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "工作",
+      "mode": "pinyin",
+      "options": [
+        "gōngzuò",
+        "xǐhuan",
+        "Shànghǎi"
+      ],
+      "answer": "gōngzuò"
+    },
+    {
+      "id": "hsk-1-r11-i44",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "平时",
+      "mode": "pinyin",
+      "options": [
+        "Nánjīng",
+        "huàr",
+        "píngshí"
+      ],
+      "answer": "píngshí"
+    },
+    {
+      "id": "hsk-1-r11-i45",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "喜欢",
+      "mode": "pinyin",
+      "options": [
+        "Shànghǎi",
+        "xǐhuan",
+        "zuò fàn"
+      ],
+      "answer": "xǐhuan"
+    },
+    {
+      "id": "hsk-1-r11-i46",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "收拾",
+      "mode": "pinyin",
+      "options": [
+        "zhōumò",
+        "shàng bān",
+        "shōushi"
+      ],
+      "answer": "shōushi"
+    },
+    {
+      "id": "hsk-1-r11-i47",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v003",
+        "dc2-ec1-l11-v026",
+        "dc2-ec1-l11-v001",
+        "dc2-ec1-l11-v037"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i48",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v013",
+        "dc2-ec1-l11-v014",
+        "dc2-ec1-l11-v018",
+        "dc2-ec1-l11-v020"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i49",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v005",
+        "dc2-ec1-l11-v006",
+        "dc2-ec1-l11-v010",
+        "dc2-ec1-l11-v004"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i50",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v012",
+        "dc2-ec1-l11-v011",
+        "dc2-ec1-l11-v031",
+        "dc2-ec1-l11-v016"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i51",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v029",
+        "dc2-ec1-l11-v033",
+        "dc2-ec1-l11-v019",
+        "dc2-ec1-l11-v027"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i52",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l11-v021",
+        "dc2-ec1-l11-v022",
+        "dc2-ec1-l11-v036",
+        "dc2-ec1-l11-v017"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i53",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "他＿宿舍看书。",
+      "english": "He reads in the dorm.",
+      "options": [
+        "用",
+        "在",
+        "再"
+      ],
+      "answer": "在"
+    },
+    {
+      "id": "hsk-1-r11-i54",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "我在学校＿吃饭。",
+      "english": "I eat in the school canteen.",
+      "options": [
+        "公司",
+        "食堂",
+        "号码"
+      ],
+      "answer": "食堂"
+    },
+    {
+      "id": "hsk-1-r11-i55",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "＿我在学校食堂吃饭。",
+      "english": "Usually I eat in the school canteen.",
+      "options": [
+        "平时",
+        "公司",
+        "房间"
+      ],
+      "answer": "平时"
+    },
+    {
+      "id": "hsk-1-r11-i56",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我喜欢＿音乐。",
+      "english": "I like listening to music.",
+      "options": [
+        "找",
+        "听",
+        "干"
+      ],
+      "answer": "听"
+    },
+    {
+      "id": "hsk-1-r11-i57",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我的手机＿是一三二六一二三一九四八。",
+      "english": "My phone number is 1 3 2 6 1 2 3 1 9 4 8.",
+      "options": [
+        "号码",
+        "食堂",
+        "宿舍"
+      ],
+      "answer": "号码"
+    },
+    {
+      "id": "hsk-1-r11-i58",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "scramble",
+      "english": "He works at a company.",
+      "tiles": [
+        "在公司",
+        "工作",
+        "他"
+      ],
+      "answer": [
+        "他",
+        "在公司",
+        "工作"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i59",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "I like to chat.",
+      "tiles": [
+        "聊天儿",
+        "我",
+        "喜欢"
+      ],
+      "answer": [
+        "我",
+        "喜欢",
+        "聊天儿"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i60",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "Don't you need to tidy the room?",
+      "tiles": [
+        "你",
+        "房间",
+        "不用",
+        "收拾",
+        "吗"
+      ],
+      "answer": [
+        "你",
+        "不用",
+        "收拾",
+        "房间",
+        "吗"
+      ]
+    },
+    {
+      "id": "hsk-1-r11-i61",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v003",
+      "options": [
+        "used for families or business establishments",
+        "listen, hear",
+        "do, work"
+      ],
+      "answer": "used for families or business establishments"
+    },
+    {
+      "id": "hsk-1-r11-i62",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v026",
+      "options": [
+        "宿舍",
+        "食堂",
+        "南京"
+      ],
+      "answer": "宿舍"
+    },
+    {
+      "id": "hsk-1-r11-i63",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "同屋",
+      "mode": "hanzi",
+      "options": [
+        "号码",
+        "喜欢",
+        "同屋"
+      ],
+      "answer": "同屋"
+    },
+    {
+      "id": "hsk-1-r11-i64",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v002",
+      "options": [
+        "从",
+        "画",
+        "在"
+      ],
+      "answer": "在"
+    },
+    {
+      "id": "hsk-1-r11-i65",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "学校",
+      "mode": "hanzi",
+      "options": [
+        "学校",
+        "时候",
+        "电话"
+      ],
+      "answer": "学校"
+    },
+    {
+      "id": "hsk-1-r11-i66",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v014",
+      "options": [
+        "汽车",
+        "南京",
+        "食堂"
+      ],
+      "answer": "食堂"
+    },
+    {
+      "id": "hsk-1-r11-i67",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v018",
+      "options": [
+        "dish, course",
+        "listen, hear",
+        "used for families or business establishments"
+      ],
+      "answer": "dish, course"
+    },
+    {
+      "id": "hsk-1-r11-i68",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v020",
+      "options": [
+        "同屋",
+        "公司",
+        "晚饭"
+      ],
+      "answer": "晚饭"
+    },
+    {
+      "id": "hsk-1-r11-i69",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v005",
+      "options": [
+        "晚饭",
+        "公司",
+        "汽车"
+      ],
+      "answer": "公司"
+    },
+    {
+      "id": "hsk-1-r11-i70",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "上班",
+      "mode": "hanzi",
+      "options": [
+        "上班",
+        "号码",
+        "电话"
+      ],
+      "answer": "上班"
+    },
+    {
+      "id": "hsk-1-r11-i71",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v008",
+      "options": [
+        "到",
+        "在",
+        "从"
+      ],
+      "answer": "从"
+    },
+    {
+      "id": "hsk-1-r11-i72",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v009",
+      "options": [
+        "from, since",
+        "used for families or business establishments",
+        "up until, up to, by"
+      ],
+      "answer": "up until, up to, by"
+    },
+    {
+      "id": "hsk-1-r11-i73",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "汽车",
+      "mode": "hanzi",
+      "options": [
+        "汽车",
+        "同屋",
+        "北京"
+      ],
+      "answer": "汽车"
+    },
+    {
+      "id": "hsk-1-r11-i74",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v011",
+      "options": [
+        "平时",
+        "周末",
+        "工作"
+      ],
+      "answer": "周末"
+    },
+    {
+      "id": "hsk-1-r11-i75",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "一般",
+      "mode": "hanzi",
+      "options": [
+        "手机",
+        "电话",
+        "一般"
+      ],
+      "answer": "一般"
+    },
+    {
+      "id": "hsk-1-r11-i76",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "时候",
+      "mode": "hanzi",
+      "options": [
+        "食堂",
+        "房间",
+        "时候"
+      ],
+      "answer": "时候"
+    },
+    {
+      "id": "hsk-1-r11-i77",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v029",
+      "options": [
+        "宿舍",
+        "喜欢",
+        "同屋"
+      ],
+      "answer": "喜欢"
+    },
+    {
+      "id": "hsk-1-r11-i78",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v033",
+      "options": [
+        "go to work, be on duty",
+        "music",
+        "school, educational institution"
+      ],
+      "answer": "music"
+    },
+    {
+      "id": "hsk-1-r11-i79",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "聊天儿",
+      "mode": "hanzi",
+      "options": [
+        "一块儿",
+        "聊天儿",
+        "中国画"
+      ],
+      "answer": "聊天儿"
+    },
+    {
+      "id": "hsk-1-r11-i80",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v027",
+      "options": [
+        "dish, course",
+        "draw, paint",
+        "at, in, on (a place)"
+      ],
+      "answer": "draw, paint"
+    },
+    {
+      "id": "hsk-1-r11-i81",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "画儿",
+      "mode": "hanzi",
+      "options": [
+        "画儿",
+        "平时",
+        "东西"
+      ],
+      "answer": "画儿"
+    },
+    {
+      "id": "hsk-1-r11-i82",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v030",
+      "options": [
+        "traditional Chinese painting",
+        "chat",
+        "together, in company"
+      ],
+      "answer": "traditional Chinese painting"
+    },
+    {
+      "id": "hsk-1-r11-i83",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v032",
+      "options": [
+        "听",
+        "在",
+        "到"
+      ],
+      "answer": "听"
+    },
+    {
+      "id": "hsk-1-r11-i84",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v035",
+      "options": [
+        "聊天儿",
+        "一块儿",
+        "中国画"
+      ],
+      "answer": "一块儿"
+    },
+    {
+      "id": "hsk-1-r11-i85",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v021",
+      "options": [
+        "music",
+        "mobile phone, cell phone",
+        "telephone"
+      ],
+      "answer": "mobile phone, cell phone"
+    },
+    {
+      "id": "hsk-1-r11-i86",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "号码",
+      "mode": "hanzi",
+      "options": [
+        "收拾",
+        "号码",
+        "东西"
+      ],
+      "answer": "号码"
+    },
+    {
+      "id": "hsk-1-r11-i87",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v036",
+      "options": [
+        "mobile phone, cell phone",
+        "Shanghai (city)",
+        "put in order, tidy up, clear away"
+      ],
+      "answer": "put in order, tidy up, clear away"
+    },
+    {
+      "id": "hsk-1-r11-i88",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v017",
+      "options": [
+        "晚饭",
+        "东西",
+        "做饭"
+      ],
+      "answer": "做饭"
+    },
+    {
+      "id": "hsk-1-r11-i89",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "东西",
+      "mode": "hanzi",
+      "options": [
+        "手机",
+        "喜欢",
+        "东西"
+      ],
+      "answer": "东西"
+    },
+    {
+      "id": "hsk-1-r11-i90",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l11-v023",
+      "options": [
+        "不用",
+        "平时",
+        "音乐"
+      ],
+      "answer": "不用"
+    },
+    {
+      "id": "hsk-1-r11-i91",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l11-v024",
+      "options": [
+        "draw, paint",
+        "(mostly used in the negative) need, have to",
+        "dish, course"
+      ],
+      "answer": "(mostly used in the negative) need, have to"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Lamplight Herald",
+      "taunt": "Every keeper in this quarter tells me their day before lunch. Go on, then. Where do you eat, and what do you like?"
+    },
+    "afterWin": "You said what you 喜欢 and where you eat, and the whole quarter nodded along. Every lamp over a door is burning steady now.",
+    "afterLoss": "Nobody's day is tidy on the first telling. The crier will happily listen again, and the lamps are in no rush. Come back and tell it your way."
+  }
+}

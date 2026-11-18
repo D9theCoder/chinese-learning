@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { expectRevealed, openReaderView, setReaderLayout, waitForLearnerDatabase, closeReaderView, searchFor } from "./support";
 
 async function openStorage(page: Page) {
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).toBeVisible();
   await waitForLearnerDatabase(page);
 }

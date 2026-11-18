@@ -143,3 +143,30 @@ test("picker keeps offscreen keyboard focus and reaches the entire source invent
   await expect(trigger).toHaveText(inventory.at(-1)!.character);
   await expect(trigger).toBeFocused();
 });
+
+test("settings open one section at a time on a phone and keep it in the URL", async ({ page }) => {
+  await page.goto("/settings");
+  const list = page.getByRole("navigation", { name: "Settings sections" });
+  await expect(list.getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("heading", { level: 2, name: "Study" })).toBeHidden();
+  await list.getByRole("link", { name: "Study" }).click();
+  await expect(page).toHaveURL(/\/settings\?section=study$/);
+  await expect(page.getByRole("heading", { level: 2, name: "Study" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 2, name: "Reading" })).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 2, name: "Study" })).toBeVisible();
+  await page.getByRole("link", { name: "All settings" }).click();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(list.getByRole("link", { name: "Study" })).toBeFocused();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 2, name: "Study" })).toBeVisible();
+});
+
+test("settings show every section on desktop without a list", async ({ browser, baseURL }) => {
+  const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await desktop.goto(`${baseURL}/settings`);
+  await expect(desktop.getByRole("navigation", { name: "Settings sections" })).toBeHidden();
+  for (const name of ["Reading", "Study", "Sound", "Appearance", "Data"])
+    await expect(desktop.getByRole("heading", { level: 2, name })).toBeVisible();
+  await desktop.close();
+});

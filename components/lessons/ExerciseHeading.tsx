@@ -28,7 +28,7 @@ export function ExerciseHeading({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h4";
   return (
-    <div className="exercise-heading mb-3 grid gap-1">
+    <div className="exercise-heading mb-2 grid gap-1">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {number !== undefined ? (
           <span className="exercise-number hanzi-cells" aria-hidden="true">

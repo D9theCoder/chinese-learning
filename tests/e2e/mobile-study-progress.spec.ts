@@ -5,25 +5,44 @@ import { mkdir } from "node:fs/promises";
 async function draw(page: Page, context: BrowserContext, character: string, wrong = false) {
   const geometry = await (await page.request.get(`/hanzi-data/${encodeURIComponent(character)}.json`)).json();
   const surface = page.locator(".writer-target svg");
+  const feedback = page.locator(".practice-feedback");
   await surface.scrollIntoViewIfNeeded();
-  const box = await surface.boundingBox();
-  if (!box) throw new Error("Writing surface missing");
+  // The writer attaches its pointer handlers after its first paint; strokes sent earlier are dropped.
+  await expect(feedback).toContainText("Draw the first stroke.");
   const cdp = await context.newCDPSession(page);
-  const scale = (box.width - 48) / 1024;
+  const frame = () => page.waitForTimeout(16);
+  /** The surface's box, measured when the stroke is sent so a late layout shift cannot offset it. */
+  async function measure() {
+    await surface.scrollIntoViewIfNeeded();
+    const box = await surface.boundingBox();
+    if (!box) throw new Error("Writing surface missing");
+    return box;
+  }
   async function stroke(points: { x: number; y: number; id: number }[]) {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [points[0]] });
-    for (const point of points.slice(1)) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point] });
+    await frame();
+    for (const point of points.slice(1)) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point] });
+      await frame();
+    }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await frame();
   }
   if (wrong) {
-    await stroke([{ x: box.x + 30, y: box.y + 30, id: 1 }, { x: box.x + box.width - 30, y: box.y + box.height - 30, id: 1 }]);
-    await expect(page.locator(".practice-feedback")).toContainText("mistake");
+    // A stroke that lands before the quiz is listening leaves the prompt unchanged, so repeat only then.
+    await expect(async () => {
+      const box = await measure();
+      await stroke([{ x: box.x + 30, y: box.y + 30, id: 1 }, { x: box.x + box.width - 30, y: box.y + box.height - 30, id: 1 }]);
+      await expect(feedback).toContainText("mistake", { timeout: 1500 });
+    }).toPass({ timeout: 15000 });
   }
   for (const median of geometry.medians as number[][][]) {
+    const box = await measure();
+    const scale = (box.width - 48) / 1024;
     await stroke(median.map(([x, y]) => ({ x: box.x + 24 + x * scale, y: box.y + 24 + (900 - y) * scale, id: 1 })));
   }
   await cdp.detach();
-  await expect(page.locator(".practice-feedback")).toContainText("Practice saved.");
+  await expect(feedback).toContainText("Practice saved.");
 }
 
 test("search groups repeated words and keeps their original lesson links", async ({ page }) => {
@@ -64,6 +83,11 @@ test("section study and flags survive reload and support quick return", async ({
   await jump.click();
   await expect(page).toHaveURL(new RegExp(`#${id}$`));
   await page.goto("/lessons");
+  await expect(page.getByRole("heading", { name: "HSK 1", exact: true })).toBeVisible();
+  const lockedHsk2 = page.getByLabel("HSK 2: locked, coming later");
+  await expect(lockedHsk2).toBeVisible();
+  await expect(lockedHsk2).toHaveAttribute("tabindex", "0");
+  await expect(page.getByRole("link", { name: /HSK 2/ })).toHaveCount(0);
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 section studied");
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 flagged");
 });

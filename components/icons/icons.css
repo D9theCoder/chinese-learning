@@ -92,12 +92,22 @@
     [data-icon="external-link"],
     [data-icon="loader"],
     [data-icon="check"],
-    [data-icon="circle-check"]
+    [data-icon="circle-check"],
+    [data-icon="word-list"],
+    [data-icon="grammar"]
   )
   [data-part="body"] {
   --gesture: none;
 }
 
+[data-icon="word-list"] [data-part="tones"] {
+  --nx: 0px;
+  --ny: -1.5px;
+  --gesture: icon-nudge 0.4s ease-out;
+}
+[data-icon="grammar"] [data-part="tile"] {
+  --gesture: icon-drop 0.45s ease-out;
+}
 [data-icon="home"] [data-part="door"] {
   transform-origin: left center;
   --gesture: icon-door 0.45s ease-out;

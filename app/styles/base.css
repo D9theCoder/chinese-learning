@@ -82,6 +82,20 @@
   --glow: #ffd27a;
   --cinnabar: #c8423b;
 
+  /* Area accents & paper surface detail for interactive cards. */
+  --card-paper-rule: rgb(143 192 166 / 0.28);
+  --area-lessons: #3f8f6b;
+  --area-lessons-edge: #2a6148;
+  --area-lessons-tint: rgb(63 143 107 / 0.08);
+  --area-review: #c8423b;
+  --area-review-tint: rgb(200 66 59 / 0.08);
+  --area-quiz: #1f2a44;
+  --area-quiz-tint: rgb(31 42 68 / 0.06);
+  --area-writing: #1f2a44;
+  --area-writing-tint: rgb(31 42 68 / 0.06);
+  --area-saved: #9a6e18;
+  --area-saved-tint: rgb(154 110 24 / 0.08);
+
   /* Typography: one Chinese-capable UI stack and the semantic roles in
      DESIGN.md. Values stay in rem so browser text scaling and the saved
      font-large preference keep working. */
@@ -126,7 +140,7 @@
    contrast floor (4.5:1, tone colors included on dark-green selection).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
-:root[data-theme="dark"] {
+:root[data-theme="dark"]:not(:has([data-world-screen])) {
   color-scheme: dark;
   --background: #141311;
   --foreground: #e8e5df;
@@ -182,6 +196,18 @@
   --on-night-edge: #b8b4ab;
   --night-edge: rgb(255 255 255 / 0.1);
   --cinnabar: #e2665e;
+  --card-paper-rule: rgb(95 181 140 / 0.14);
+  --area-lessons: #5fb58c;
+  --area-lessons-edge: #0e2419;
+  --area-lessons-tint: rgb(95 181 140 / 0.10);
+  --area-review: #e2665e;
+  --area-review-tint: rgb(226 102 94 / 0.11);
+  --area-quiz: #e8e5df;
+  --area-quiz-tint: rgb(232 229 223 / 0.08);
+  --area-writing: #e8e5df;
+  --area-writing-tint: rgb(232 229 223 / 0.08);
+  --area-saved: #e3b54f;
+  --area-saved-tint: rgb(227 181 79 / 0.10);
 }
 @layer components {
 * {
@@ -580,7 +606,7 @@ p {
   margin-bottom: 0;
 }
 [data-slot="badge"] {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-inner);
   box-shadow: none;
   max-width: 100%;
   white-space: normal;
@@ -890,11 +916,6 @@ p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.phonetics-content .source-field[data-source-field="initials"] .source-list,
-.phonetics-content .source-field[data-source-field="finals"] .source-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 8px 16px;
-}
 .source-group {
   margin: 18px 0;
 }
@@ -1001,9 +1022,6 @@ p {
 .sheet-writing .practice-controls > [data-slot="button"] { grid-column: span 3; order: 5; padding-inline: 8px; }
 .sheet-writing:has(.practice-controls > :nth-child(3)) .practice-controls > [data-slot="button"] { grid-column: span 2; }
 .vocabulary-sheet:has(.sheet-writing) .meaning { margin: 0 0 4px; }
-.sheet-practice h3 {
-  margin: 0 0 8px;
-}
 .sheet-close svg {
   width: 22px;
   height: 22px;
@@ -1205,6 +1223,13 @@ p {
 .reader-section-title h2 { flex: 1 1 200px; }
 .reader-layout > .reader { min-width: 0; }
 .lesson-map-heading h2 { font-size: var(--type-subheading); margin: 0; }
+/* Raised edge only (Stage A10): the 3px bottom edge of a pressable control,
+   collapsing while pressed; the cell keeps its flat fill. */
+.lesson-map-link { border-bottom: 3px solid var(--control-edge); }
+.lesson-map-link[data-state="perfect"] { border-bottom-color: var(--success-edge); }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-map-link:active { border-bottom-width: 1px; }
+}
 .lesson-map-link.study-flagged { background: var(--surface); color: var(--foreground); }
 .lesson-map-link.study-flagged[data-state="perfect"] {
   background: var(--success-background);
@@ -1375,6 +1400,7 @@ details[open] > *:not(summary) {
 .reader .vocab-row > svg {
     grid-column: 4;
     grid-row: 1;
+    align-self: center;
   }
 .reader .vocab-row > span {
     min-width: 0;
@@ -1385,19 +1411,15 @@ details[open] > *:not(summary) {
   }
 .phonetics-content .source-group,
   .phonetics-content .source-fields {
-    margin: 12px 0;
+    margin: 8px 0;
   }
 .phonetics-content h3 {
-    margin: 16px 0 8px;
+    margin: 12px 0 6px;
   }
 .phonetics-content .source-group[data-source-field="exercises"] > .source-group > .source-fields {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
-  }
-.phonetics-content .source-list {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 8px 16px;
   }
 .phonetics-content .source-field[data-source-field="contrasts"] > h3 {
     padding-bottom: 0;

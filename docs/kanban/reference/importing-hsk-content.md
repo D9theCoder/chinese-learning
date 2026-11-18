@@ -14,17 +14,17 @@ below before the import can be accepted across the application.
 
 | Goal | Files to change | Current support |
 | --- | --- | --- |
-| Organize records already in the corpus under HSK 2 or another level | `lib/express/curation/courses.json`, `topics.json`, and optionally `grammar.json`; regenerate the Express catalog | Supported with reviewed references; no new source JSON needed |
+| Organize records already in the corpus under HSK 2 or another level | `lib/express/world/planets.json`, and optionally `grammar.json`; regenerate the Express catalog | Supported with reviewed references; no new source JSON needed |
 | Add another textbook or volume with new words, grammar, and sentences | New `books/<book-id>/` files, manifest registration, source evidence, generated outputs, and curation | Express discovery exists; indexing, validation, and other application paths need changes |
-| Claim verified alignment with a particular HSK syllabus | A reviewed syllabus-to-record mapping and a separately designed metadata contract | Not supported by the current curation contract, which requires `alignment: "unverified"` |
+| Claim verified alignment with a particular HSK syllabus | A reviewed syllabus-to-record mapping and a separately designed metadata contract | Not supported: the planet config records no alignment, and no syllabus mapping exists |
 
 The mounted source is *Developing Chinese (2nd Edition) Elementary Comprehensive
 Course 1*, ID `dc2-ec1`. It contains 15 lessons and a partial appendix, with 501
 vocabulary, 54 grammar, and 334 sentence index records. It is not *HSK Standard
 Course 1*, and its metadata does not declare an HSK level or syllabus version.
 
-HSK 1 is currently an app-curated published collection. HSK 2 and HSK 3 are
-configured as `upcoming`; HSK 4 and later require new course entries. A level
+HSK 1 is currently the published planet. HSK 2 to 6 are configured as
+`locked`; further levels need new planet entries. A level
 label does not establish official alignment. Record the intended syllabus or
 textbook edition in the import's review notes, and keep uncertainty explicit.
 
@@ -57,9 +57,9 @@ generated/
 reports/                              # Source inventory and extraction evidence
 lib/express/curation/
   schema.json
-  courses.json                        # HSK level -> covered source books
+lib/express/world/
+  planets.json                        # HSK planet -> mounted source books
   grammar.json                        # Grammar ID -> reviewed category
-  topics.json                         # Course/topic -> canonical item IDs
 ```
 
 The corpus root defaults to this checkout. A separate private corpus can be
@@ -133,7 +133,7 @@ together; changing the version alone does not add compatibility.
 
 Do not add an `hsk_level` field to manifest book references or book metadata:
 their schemas reject undeclared properties. HSK organization belongs in the
-app's course curation layer.
+app's planet configuration.
 
 ## 5. Create `books/<book-id>/book.json`
 
@@ -541,41 +541,32 @@ For an Express-only rollout, document exactly which source and learner actions
 are supported. Do not enable actions that cannot persist or survive backup.
 For full application support, complete the relevant rows above and verify them.
 
-## 9. Configure HSK courses, grammar categories, and topics
+## 9. Configure HSK courses and grammar categories
+
+> Specialized HSK topics (`topics.json`) were removed on 2026-11-17. Ignore any
+> remaining mention of topics below; only planets and grammar are configured.
 
 Curation follows [lib/express/curation/schema.json](../../../lib/express/curation/schema.json).
-All three data files contain **top-level arrays**. Append or edit objects within
+`grammar.json` contains a **top-level array**. Append or edit objects within
 those arrays; do not replace existing collections. Store canonical IDs and
 editorial metadata here, without copying Chinese, pinyin, or translations.
 
-### Course: `courses.json`
+### Planet: `lib/express/world/planets.json`
 
-For a new book, keep its course upcoming during preparation:
+Each planet is one HSK level. Its regions derive from the lessons of its
+`bookIds`, in order, so mounting a book needs no component change. Keep a new
+planet `locked` with `bookIds: []` until its book, authored content
+(`content/express/<planet>/`) and validation are ready:
 
 ```json
-{
-  "id": "hsk-2-curated",
-  "level": 2,
-  "title": "HSK 2 Curated",
-  "status": "upcoming",
-  "bookIds": ["hsk2-course"],
-  "alignment": "unverified",
-  "coverage": "REPLACE WITH REVIEWED SOURCE COVERAGE AND ALIGNMENT LIMITS"
-}
+{ "id": "hsk-2", "hskLevel": 2, "title": "Bamboo Reach", "status": "locked", "bookIds": [], "artId": "planet-hsk-2" }
 ```
 
-This example becomes resolvable only after `hsk2-course` is registered. Before
-then, retain `bookIds: []`. For an HSK 2 grouping drawn entirely from the
-existing corpus, use `bookIds: ["dc2-ec1"]` and describe that actual scope.
-
-Edit the existing HSK 2/3 course objects instead of adding duplicate IDs. Add HSK
-4 and later using a distinct ID, corresponding numeric `level`, and accurate
-coverage. The schema has no upper HSK level bound, but that is a technical
-permission, not a syllabus assertion. Course ordering is numeric.
-
-Only set `status: "published"` when reviewed collections are ready. The schema
-requires `alignment: "unverified"`; `verified` or `official` will fail validation.
-Course IDs must be unique, and all `bookIds` must refer to mounted books.
+To publish it, register the book in `manifest.json`, set `bookIds: ["hsk2-course"]`
+and `status: "published"`, then rebuild the Express catalog. The catalog builder
+rejects a planet that references an unmounted book. The schema has no upper HSK
+level bound, but that is a technical permission, not a syllabus assertion.
+Planet IDs must be unique and follow `hsk-<n>`.
 
 ### Grammar assignment: `grammar.json`
 
@@ -596,51 +587,6 @@ Categories are `word`, `phrase`, and `sentence`. The referenced point must exist
 and resolve as grammar; duplicate assignments fail. Unassigned points count as
 `unclassified` and do not appear in the three grammar category lists. A course
 entry alone does not classify grammar.
-
-### Topic: `topics.json`
-
-This draft references illustrative new IDs that must first exist in source JSON:
-
-```json
-{
-  "id": "daily-routines",
-  "courseId": "hsk-2-curated",
-  "title": "Daily routines",
-  "description": "REPLACE WITH THE REVIEWED SCOPE OF THIS COLLECTION",
-  "order": 1,
-  "status": "draft",
-  "entries": [
-    {
-      "bookId": "hsk2-course",
-      "itemId": "hsk2-course-l01-v001",
-      "rationale": "REPLACE WITH WHY THIS SOURCE WORD FITS THE TOPIC"
-    },
-    {
-      "bookId": "hsk2-course",
-      "itemId": "hsk2-course-l01-t002",
-      "contextIds": ["hsk2-course-l01-t001"],
-      "rationale": "REPLACE WITH WHY THIS SENTENCE AND CONTEXT FIT"
-    }
-  ]
-}
-```
-
-Even draft references must resolve. `contextIds` must exist in the same book.
-Entries must belong to a book in the course's `bookIds`; duplicate entries within
-a topic fail. Topic IDs are unique within a course. The same canonical record
-may be referenced by different topics without duplicating source content.
-
-Set both course and reviewed topics to `published` when ready. A published
-topic cannot belong to an upcoming course and cannot be empty. Draft topics
-remain hidden. Topics follow their numeric `order`; entries follow their curated
-array order, so preserve source context deliberately.
-
-The special published topic ID `essentials` requires `targetCount: 40` and
-exactly 40 distinct source sentences with supplied pinyin and distinct normalized
-utterances. Review usable meaning and context as well; the generator does not
-prove translation quality or standalone usability. Do not pad a partial
-collection. Use another topic ID with an honest title and actual count until it
-meets that contract. See [Express curation](express-curation.md).
 
 ## 10. Regenerate derived files in the right order
 
@@ -759,8 +705,7 @@ In the running application, verify:
    ordering and supplied Chinese/pinyin/meanings intact.
 2. Grammar assignments appear under the correct book and category. Counts
    distinguish imported records, curated selections, and unclassified grammar.
-3. Upcoming courses and draft topics remain unavailable; published HSK topics
-   resolve every entry and its context without fabricated material.
+3. Upcoming courses remain unavailable.
 4. Any available Original source link opens the correct book and section.
 5. New-source search, character practice, flags, studied state, explicit review
    enrollment, and backup/restore work for the actions enabled by the rollout.
@@ -788,7 +733,7 @@ any of those acceptance results.
 | Express catalog integrity/revision error | Rebuild after source, schemas, indexes, curation, or aid modules changed; check the mount and catalog paths |
 | Unresolved topic or grammar reference | Check exact book/item IDs, course `bookIds`, and the source record's discoverable fields; drafts are validated too |
 | New grammar is counted but absent from a category | Add a reviewed `grammar.json` assignment; inspect `unclassified` coverage |
-| HSK 2 still says Upcoming | Publish the reviewed course and nonempty topics, regenerate the catalog, and restart |
+| HSK 2 still says Upcoming | Publish the reviewed course, regenerate the catalog, and restart |
 | New source has no Original source link | Non-`dc2-ec1` links intentionally return null until book-aware reader routing exists |
 | New records display but flags or backup restore fail | Review fixed-prefix ID validation and lesson-number limits in progress/storage; presentation alone does not establish persistence support |
 | New character has no writing data | Check multi-book asset discovery and the licensed inventory; some characters may remain unsupported |
@@ -800,7 +745,7 @@ any of those acceptance results.
 - [ ] Source IDs, ordering, pinyin, nulls, partial coverage, and anomalies preserved.
 - [ ] Nested content matches actual consumer formats; every indexed reference resolves.
 - [ ] New-book compatibility work completed for every enabled application action.
-- [ ] HSK course coverage and alignment limits stated accurately.
+- [ ] HSK planet book coverage stated accurately; no alignment claimed.
 - [ ] Grammar assignments and topic/context references reviewed; drafts remain hidden.
 - [ ] Indexes, necessary types/geometry, and Express catalog generated in order.
 - [ ] Relevant automated checks and learner-record round trips verified.

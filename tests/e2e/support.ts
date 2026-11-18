@@ -117,3 +117,8 @@ export async function searchFor(page: Page, term: string) {
   await field.fill(term);
   await field.press("Enter");
 }
+
+/** The Lantern Haven arrival scene shows once on a first visit; tests that start at the landing skip it. */
+export async function markArrivalSeen(page: Page) {
+  await page.addInitScript(() => window.localStorage.setItem("express-arrival-seen:hsk-1", "1"));
+}

@@ -1,0 +1,2043 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r06",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l06",
+  "title": "The Lantern Market",
+  "hook": "Stalls piled with fruit, bread and shiny gadgets! I have coins in my pocket. What shall we buy?",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "I want to buy",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v001"
+        },
+        {
+          "id": "hsk-1-r06-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v002"
+        },
+        {
+          "id": "hsk-1-r06-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v016"
+        },
+        {
+          "id": "hsk-1-r06-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v014"
+        },
+        {
+          "id": "hsk-1-r06-s05",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l06-g01",
+          "title": "想 + verb: would like to",
+          "text": "想 (xiǎng) goes before a verb and means \"would like to\" or \"plan to\": 我想买书 is \"I would like to buy a book\". 要 (yào) is stronger, \"want\" or \"need\", and goes straight before a thing: 我要手机. 需要 (xūyào) means \"to need\": 我需要书."
+        },
+        {
+          "id": "hsk-1-r06-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你想买什么？",
+              "pinyin": "Nǐ xiǎng mǎi shénme?",
+              "english": "What would you like to buy?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我想买手机。",
+              "pinyin": "Wǒ xiǎng mǎi shǒujī.",
+              "english": "I would like to buy a mobile phone."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你需要书吗？",
+              "pinyin": "Nǐ xūyào shū ma?",
+              "english": "Do you need a book?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我不需要书，我要手机。",
+              "pinyin": "Wǒ bù xūyào shū, wǒ yào shǒujī.",
+              "english": "I do not need a book. I want a phone."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i01"
+        },
+        {
+          "id": "hsk-1-r06-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Fruit and bread",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v023"
+        },
+        {
+          "id": "hsk-1-r06-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v025"
+        },
+        {
+          "id": "hsk-1-r06-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v017"
+        },
+        {
+          "id": "hsk-1-r06-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v024"
+        },
+        {
+          "id": "hsk-1-r06-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我想买香蕉和苹果。",
+              "pinyin": "Wǒ xiǎng mǎi xiāngjiāo hé píngguǒ.",
+              "english": "I would like to buy bananas and apples."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "要几斤？",
+              "pinyin": "Yào jǐ jīn?",
+              "english": "How many jin?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "香蕉要两斤，苹果要三斤。",
+              "pinyin": "Xiāngjiāo yào liǎng jīn, píngguǒ yào sān jīn.",
+              "english": "Two jin of bananas and three jin of apples."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我要面包。",
+              "pinyin": "Wǒ yào miànbāo.",
+              "english": "I want bread."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s14",
+          "kind": "note",
+          "origin": "authored",
+          "title": "斤 is a unit of weight",
+          "text": "斤 (jīn) is the everyday weight unit in Chinese markets, half a kilogram, about 500 grams. Fruit is sold by the 斤, so 两斤香蕉 is a kilogram of bananas. Remember: before a measure word, \"two\" is 两, not 二.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r06-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i20"
+        },
+        {
+          "id": "hsk-1-r06-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i21"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "This kind",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v019"
+        },
+        {
+          "id": "hsk-1-r06-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v018"
+        },
+        {
+          "id": "hsk-1-r06-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v026"
+        },
+        {
+          "id": "hsk-1-r06-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v013"
+        },
+        {
+          "id": "hsk-1-r06-s21",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v015"
+        },
+        {
+          "id": "hsk-1-r06-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "这种苹果很好。",
+              "pinyin": "Zhè zhǒng píngguǒ hěn hǎo.",
+              "english": "This kind of apple is very good."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我要三斤。再买两斤，一共五斤。",
+              "pinyin": "Wǒ yào sān jīn. Zài mǎi liǎng jīn, yígòng wǔ jīn.",
+              "english": "I want three jin. And two more, five jin in all."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "好，一共五斤。",
+              "pinyin": "Hǎo, yígòng wǔ jīn.",
+              "english": "Good, five jin in all."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i35"
+        },
+        {
+          "id": "hsk-1-r06-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i36"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "How much?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v010"
+        },
+        {
+          "id": "hsk-1-r06-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v009"
+        },
+        {
+          "id": "hsk-1-r06-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v027"
+        },
+        {
+          "id": "hsk-1-r06-s28",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l06-g03",
+          "title": "Money: 块 and 毛",
+          "text": "In speech, the main unit of Chinese money is the 块 (kuài), and the 毛 (máo) is a tenth of a 块. So 五毛 is half a 块. Say 三块 for 3, 三块五 for 3.5 and 十七块 for 17. When the last unit is obvious you can drop it: 八块五 means eight and a half."
+        },
+        {
+          "id": "hsk-1-r06-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l06-g04",
+          "title": "Asking the price",
+          "text": "To ask a price per unit, put the item first: 香蕉多少钱一斤？ means \"How much are bananas per jin?\". Reply with the price and the unit: 五块一斤. To ask for the total, say 一共多少钱？"
+        },
+        {
+          "id": "hsk-1-r06-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "香蕉多少钱一斤？",
+              "pinyin": "Xiāngjiāo duōshao qián yì jīn?",
+              "english": "How much are bananas per jin?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "五块一斤。",
+              "pinyin": "Wǔ kuài yì jīn.",
+              "english": "Five kuai a jin."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "苹果呢？",
+              "pinyin": "Píngguǒ ne?",
+              "english": "And apples?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "八块五一斤。",
+              "pinyin": "Bā kuài wǔ yì jīn.",
+              "english": "Eight and a half a jin."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我要两斤苹果，一共多少钱？",
+              "pinyin": "Wǒ yào liǎng jīn píngguǒ, yígòng duōshao qián?",
+              "english": "I want two jin of apples. How much in all?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "十七块。",
+              "pinyin": "Shíqī kuài.",
+              "english": "Seventeen kuai."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i55"
+        },
+        {
+          "id": "hsk-1-r06-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i56"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Hundreds and thanks",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v008"
+        },
+        {
+          "id": "hsk-1-r06-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v012"
+        },
+        {
+          "id": "hsk-1-r06-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v020"
+        },
+        {
+          "id": "hsk-1-r06-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v021"
+        },
+        {
+          "id": "hsk-1-r06-s37",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l06-g02",
+          "title": "Numbers above 100",
+          "text": "百 (bǎi) is a hundred and 千 (qiān) is a thousand. Put the digit first: 三百, 五千. For 200 and 2000 say 两百 and 两千, with 两. A zero in the middle is spoken: 一百零五 is 105. The last unit can be dropped: 一百二 means 120."
+        },
+        {
+          "id": "hsk-1-r06-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "这个多少钱？",
+              "pinyin": "Zhè ge duōshao qián?",
+              "english": "How much is this one?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "一百二十块。",
+              "pinyin": "Yì bǎi èrshí kuài.",
+              "english": "A hundred and twenty kuai."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "谢谢！",
+              "pinyin": "Xièxie!",
+              "english": "Thank you!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "不客气。",
+              "pinyin": "Bú kèqi.",
+              "english": "You're welcome."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s39",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "客气 (kèqi) means \"polite, standing on ceremony\". So 不客气 is literally \"don't stand on ceremony\", which is how you say \"you're welcome\". Friends and family often say it to each other, too.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r06-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i74"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Machines",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r06-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v006"
+        },
+        {
+          "id": "hsk-1-r06-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v003"
+        },
+        {
+          "id": "hsk-1-r06-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v011"
+        },
+        {
+          "id": "hsk-1-r06-s44",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l06-v007"
+        },
+        {
+          "id": "hsk-1-r06-s45",
+          "kind": "note",
+          "origin": "authored",
+          "title": "电子词典 and its parts",
+          "text": "电子词典 (diànzǐ cídiǎn) is an electronic dictionary. It is built from 电子 (diànzǐ), \"electronic\", and 词典 (cídiǎn), \"dictionary\". 电脑 (diànnǎo) is a computer. Machines take 台 (tái), as in 一台电脑. 部 (bù) counts phones and dictionaries: 一部手机.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r06-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "我想买电子词典，也想买电脑。",
+              "pinyin": "Wǒ xiǎng mǎi diànzǐ cídiǎn, yě xiǎng mǎi diànnǎo.",
+              "english": "I would like to buy an electronic dictionary and a computer."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "电子词典五百块一部，电脑三千块一台。",
+              "pinyin": "Diànzǐ cídiǎn wǔbǎi kuài yí bù, diànnǎo sānqiān kuài yì tái.",
+              "english": "The electronic dictionary is five hundred kuai each, and the computer is three thousand."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我要一部电子词典。",
+              "pinyin": "Wǒ yào yí bù diànzǐ cídiǎn.",
+              "english": "I'll take one electronic dictionary."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r06-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i94"
+        },
+        {
+          "id": "hsk-1-r06-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r06-i95"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r06-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l06-v001",
+      "options": [
+        "want to, would like to, be going to",
+        "buy, purchase",
+        "money"
+      ],
+      "answer": "want to, would like to, be going to"
+    },
+    {
+      "id": "hsk-1-r06-i02",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "我＿买书。",
+      "english": "I would like to buy a book.",
+      "options": [
+        "吗",
+        "和",
+        "想"
+      ],
+      "answer": "想"
+    },
+    {
+      "id": "hsk-1-r06-i03",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l06-v002",
+      "options": [
+        "要",
+        "买",
+        "想"
+      ],
+      "answer": "买"
+    },
+    {
+      "id": "hsk-1-r06-i04",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l06-v002",
+      "options": [
+        "buy, purchase",
+        "want to, would like to, be going to",
+        "want, need"
+      ],
+      "answer": "buy, purchase"
+    },
+    {
+      "id": "hsk-1-r06-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l06-v016",
+      "options": [
+        "buy, purchase",
+        "unit of weight (= 1/2 kilogram)",
+        "want, need"
+      ],
+      "answer": "want, need"
+    },
+    {
+      "id": "hsk-1-r06-i06",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l06-v014",
+      "options": [
+        "this",
+        "need",
+        "money"
+      ],
+      "answer": "need"
+    },
+    {
+      "id": "hsk-1-r06-i07",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "想",
+      "mode": "hanzi",
+      "options": [
+        "想",
+        "买",
+        "要"
+      ],
+      "answer": "想"
+    },
+    {
+      "id": "hsk-1-r06-i08",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "需要",
+      "mode": "pinyin",
+      "options": [
+        "xiǎng",
+        "mǎi",
+        "xūyào"
+      ],
+      "answer": "xūyào"
+    },
+    {
+      "id": "hsk-1-r06-i09",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "想",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r06-i10",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "买",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r06-i11",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "要",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r06-i12",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "想",
+      "answer": "xiǎng"
+    },
+    {
+      "id": "hsk-1-r06-i13",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "买",
+      "answer": "mǎi"
+    },
+    {
+      "id": "hsk-1-r06-i14",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "需要",
+      "answer": "xūyào"
+    },
+    {
+      "id": "hsk-1-r06-i15",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "想"
+    },
+    {
+      "id": "hsk-1-r06-i16",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "买"
+    },
+    {
+      "id": "hsk-1-r06-i17",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "要"
+    },
+    {
+      "id": "hsk-1-r06-i18",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "I would like to buy a book.",
+      "tiles": [
+        "买",
+        "我",
+        "书",
+        "想"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "买",
+        "书"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i19",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "我＿一斤香蕉。",
+      "english": "I want a jin of bananas.",
+      "options": [
+        "要",
+        "想",
+        "和"
+      ],
+      "answer": "要"
+    },
+    {
+      "id": "hsk-1-r06-i20",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l06-v023",
+      "options": [
+        "apple",
+        "bread",
+        "banana"
+      ],
+      "answer": "banana"
+    },
+    {
+      "id": "hsk-1-r06-i21",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l06-v025",
+      "options": [
+        "面包",
+        "苹果",
+        "香蕉"
+      ],
+      "answer": "苹果"
+    },
+    {
+      "id": "hsk-1-r06-i22",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l06-v025",
+      "options": [
+        "apple",
+        "banana",
+        "bread"
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "hsk-1-r06-i23",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l06-v017",
+      "options": [
+        "apple",
+        "banana",
+        "bread"
+      ],
+      "answer": "bread"
+    },
+    {
+      "id": "hsk-1-r06-i24",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l06-v024",
+      "options": [
+        "used before nouns without a special classifier of their own",
+        "unit of weight (= 1/2 kilogram)",
+        "a measure word"
+      ],
+      "answer": "unit of weight (= 1/2 kilogram)"
+    },
+    {
+      "id": "hsk-1-r06-i25",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "香蕉",
+      "mode": "hanzi",
+      "options": [
+        "香蕉",
+        "苹果",
+        "面包"
+      ],
+      "answer": "香蕉"
+    },
+    {
+      "id": "hsk-1-r06-i26",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "苹果",
+      "mode": "pinyin",
+      "options": [
+        "xiāngjiāo",
+        "miànbāo",
+        "píngguǒ"
+      ],
+      "answer": "píngguǒ"
+    },
+    {
+      "id": "hsk-1-r06-i27",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "斤",
+      "mode": "pinyin",
+      "options": [
+        "kǒu",
+        "jīn",
+        "jiā"
+      ],
+      "answer": "jīn"
+    },
+    {
+      "id": "hsk-1-r06-i28",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "斤",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r06-i29",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "香蕉",
+      "answer": "xiāngjiāo"
+    },
+    {
+      "id": "hsk-1-r06-i30",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "苹果",
+      "answer": "píngguǒ"
+    },
+    {
+      "id": "hsk-1-r06-i31",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "面包",
+      "answer": "miànbāo"
+    },
+    {
+      "id": "hsk-1-r06-i32",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "斤"
+    },
+    {
+      "id": "hsk-1-r06-i33",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "I would like to buy bread.",
+      "tiles": [
+        "想",
+        "买",
+        "我",
+        "面包"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "买",
+        "面包"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i34",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        2
+      ],
+      "wordIds": [
+        "dc2-ec1-l06-v023",
+        "dc2-ec1-l06-v025",
+        "dc2-ec1-l06-v017",
+        "dc2-ec1-l06-v024"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i35",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v015",
+      "options": [
+        "teacher",
+        "doctor, medical practitioner",
+        "attendant, shop assistant"
+      ],
+      "answer": "attendant, shop assistant"
+    },
+    {
+      "id": "hsk-1-r06-i36",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "这＿苹果很好。",
+      "english": "This kind of apple is very good.",
+      "options": [
+        "块",
+        "种",
+        "台"
+      ],
+      "answer": "种"
+    },
+    {
+      "id": "hsk-1-r06-i37",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v019",
+      "options": [
+        "this",
+        "once more, again, one more time",
+        "kind, sort, type, variety"
+      ],
+      "answer": "this"
+    },
+    {
+      "id": "hsk-1-r06-i38",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v026",
+      "options": [
+        "这",
+        "种",
+        "再"
+      ],
+      "answer": "再"
+    },
+    {
+      "id": "hsk-1-r06-i39",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v026",
+      "options": [
+        "also, too, as well",
+        "once more, again, one more time",
+        "this"
+      ],
+      "answer": "once more, again, one more time"
+    },
+    {
+      "id": "hsk-1-r06-i40",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v018",
+      "options": [
+        "kind, sort, type, variety",
+        "used for certain machinery or apparatus",
+        "used for books, films, machines, vehicles, etc."
+      ],
+      "answer": "kind, sort, type, variety"
+    },
+    {
+      "id": "hsk-1-r06-i41",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l06-v013",
+      "options": [
+        "together",
+        "once more, again, one more time",
+        "altogether, in all"
+      ],
+      "answer": "altogether, in all"
+    },
+    {
+      "id": "hsk-1-r06-i42",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "营业员",
+      "mode": "hanzi",
+      "options": [
+        "大学生",
+        "营业员",
+        "留学生"
+      ],
+      "answer": "营业员"
+    },
+    {
+      "id": "hsk-1-r06-i43",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "一共",
+      "mode": "pinyin",
+      "options": [
+        "yígòng",
+        "yìqǐ",
+        "zài"
+      ],
+      "answer": "yígòng"
+    },
+    {
+      "id": "hsk-1-r06-i44",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "这",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r06-i45",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "再",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r06-i46",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "种",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r06-i47",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "一共",
+      "answer": "yígòng"
+    },
+    {
+      "id": "hsk-1-r06-i48",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "营业员",
+      "answer": "yíngyèyuán"
+    },
+    {
+      "id": "hsk-1-r06-i49",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "这"
+    },
+    {
+      "id": "hsk-1-r06-i50",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "再"
+    },
+    {
+      "id": "hsk-1-r06-i51",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "种"
+    },
+    {
+      "id": "hsk-1-r06-i52",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "This kind of apple is very good.",
+      "tiles": [
+        "这",
+        "苹果",
+        "种",
+        "好",
+        "很"
+      ],
+      "answer": [
+        "这",
+        "种",
+        "苹果",
+        "很",
+        "好"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i53",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "我要三斤，＿买两斤。",
+      "english": "I want three jin, and two more.",
+      "options": [
+        "和",
+        "都",
+        "再"
+      ],
+      "answer": "再"
+    },
+    {
+      "id": "hsk-1-r06-i54",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "＿五斤。",
+      "english": "Five jin in all.",
+      "options": [
+        "都",
+        "一共",
+        "一起"
+      ],
+      "answer": "一共"
+    },
+    {
+      "id": "hsk-1-r06-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l06-v010",
+      "options": [
+        "money",
+        "unit of weight (= 1/2 kilogram)",
+        "this"
+      ],
+      "answer": "money"
+    },
+    {
+      "id": "hsk-1-r06-i56",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "香蕉多少＿一斤？",
+      "english": "How much are bananas per jin?",
+      "options": [
+        "种",
+        "台",
+        "钱"
+      ],
+      "answer": "钱"
+    },
+    {
+      "id": "hsk-1-r06-i57",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l06-v009",
+      "options": [
+        "used for certain machinery or apparatus",
+        "unit of money (equivalent to yuan)",
+        "this"
+      ],
+      "answer": "unit of money (equivalent to yuan)"
+    },
+    {
+      "id": "hsk-1-r06-i58",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l06-v027",
+      "options": [
+        "a fractional money unit in China (= 1/10 yuan)",
+        "this",
+        "used for certain machinery or apparatus"
+      ],
+      "answer": "a fractional money unit in China (= 1/10 yuan)"
+    },
+    {
+      "id": "hsk-1-r06-i59",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l06-v010",
+      "options": [
+        "斤",
+        "台",
+        "钱"
+      ],
+      "answer": "钱"
+    },
+    {
+      "id": "hsk-1-r06-i60",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l06-v009",
+      "options": [
+        "台",
+        "块",
+        "这"
+      ],
+      "answer": "块"
+    },
+    {
+      "id": "hsk-1-r06-i61",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "钱",
+      "mode": "hanzi",
+      "options": [
+        "钱",
+        "块",
+        "毛"
+      ],
+      "answer": "钱"
+    },
+    {
+      "id": "hsk-1-r06-i62",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "毛",
+      "mode": "pinyin",
+      "options": [
+        "kuài",
+        "qián",
+        "máo"
+      ],
+      "answer": "máo"
+    },
+    {
+      "id": "hsk-1-r06-i63",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "钱",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r06-i64",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "块",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r06-i65",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "毛",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r06-i66",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "钱",
+      "answer": "qián"
+    },
+    {
+      "id": "hsk-1-r06-i67",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "块",
+      "answer": "kuài"
+    },
+    {
+      "id": "hsk-1-r06-i68",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "毛",
+      "answer": "máo"
+    },
+    {
+      "id": "hsk-1-r06-i69",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "钱"
+    },
+    {
+      "id": "hsk-1-r06-i70",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "块"
+    },
+    {
+      "id": "hsk-1-r06-i71",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "毛"
+    },
+    {
+      "id": "hsk-1-r06-i72",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "五＿一斤。",
+      "english": "Five kuai a jin.",
+      "options": [
+        "部",
+        "块",
+        "台"
+      ],
+      "answer": "块"
+    },
+    {
+      "id": "hsk-1-r06-i73",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "How much is it in all?",
+      "tiles": [
+        "钱",
+        "一共",
+        "多少"
+      ],
+      "answer": [
+        "一共",
+        "多少",
+        "钱"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i74",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v008",
+      "options": [
+        "thousand",
+        "ten",
+        "hundred"
+      ],
+      "answer": "hundred"
+    },
+    {
+      "id": "hsk-1-r06-i75",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "A: 谢谢！ B: ＿。",
+      "english": "A: Thank you! B: You're welcome.",
+      "options": [
+        "几",
+        "不客气",
+        "请问"
+      ],
+      "answer": "不客气"
+    },
+    {
+      "id": "hsk-1-r06-i76",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v012",
+      "options": [
+        "thousand",
+        "hundred",
+        "ten"
+      ],
+      "answer": "thousand"
+    },
+    {
+      "id": "hsk-1-r06-i77",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v008",
+      "options": [
+        "千",
+        "十",
+        "百"
+      ],
+      "answer": "百"
+    },
+    {
+      "id": "hsk-1-r06-i78",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v012",
+      "options": [
+        "毛",
+        "千",
+        "百"
+      ],
+      "answer": "千"
+    },
+    {
+      "id": "hsk-1-r06-i79",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v020",
+      "options": [
+        "thank, be grateful",
+        "you're welcome",
+        "once more, again, one more time"
+      ],
+      "answer": "thank, be grateful"
+    },
+    {
+      "id": "hsk-1-r06-i80",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v021",
+      "options": [
+        "thank, be grateful",
+        "excuse me, may I ask",
+        "you're welcome"
+      ],
+      "answer": "you're welcome"
+    },
+    {
+      "id": "hsk-1-r06-i81",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "百",
+      "mode": "pinyin",
+      "options": [
+        "bā",
+        "bǎi",
+        "qiān"
+      ],
+      "answer": "bǎi"
+    },
+    {
+      "id": "hsk-1-r06-i82",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "谢谢",
+      "mode": "hanzi",
+      "options": [
+        "谢谢",
+        "不客气",
+        "请问"
+      ],
+      "answer": "谢谢"
+    },
+    {
+      "id": "hsk-1-r06-i83",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "百",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r06-i84",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "千",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r06-i85",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "谢谢",
+      "answer": "xièxie"
+    },
+    {
+      "id": "hsk-1-r06-i86",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "不客气",
+      "answer": "bú kèqi"
+    },
+    {
+      "id": "hsk-1-r06-i87",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "百"
+    },
+    {
+      "id": "hsk-1-r06-i88",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "千"
+    },
+    {
+      "id": "hsk-1-r06-i89",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "三＿块",
+      "english": "three hundred kuai",
+      "options": [
+        "毛",
+        "斤",
+        "百"
+      ],
+      "answer": "百"
+    },
+    {
+      "id": "hsk-1-r06-i90",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "两＿块",
+      "english": "two thousand kuai",
+      "options": [
+        "斤",
+        "千",
+        "毛"
+      ],
+      "answer": "千"
+    },
+    {
+      "id": "hsk-1-r06-i91",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "三百",
+      "answer": "sānbǎi"
+    },
+    {
+      "id": "hsk-1-r06-i92",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v022",
+      "options": [
+        "you're welcome",
+        "thank, be grateful",
+        "polite, courteous"
+      ],
+      "answer": "polite, courteous"
+    },
+    {
+      "id": "hsk-1-r06-i93",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l06-v022",
+      "options": [
+        "不客气",
+        "客气",
+        "谢谢"
+      ],
+      "answer": "客气"
+    },
+    {
+      "id": "hsk-1-r06-i94",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v006",
+      "options": [
+        "computer",
+        "electronic dictionary",
+        "cell phone"
+      ],
+      "answer": "computer"
+    },
+    {
+      "id": "hsk-1-r06-i95",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "我想买一＿电脑。",
+      "english": "I would like to buy a computer.",
+      "options": [
+        "块",
+        "斤",
+        "台"
+      ],
+      "answer": "台"
+    },
+    {
+      "id": "hsk-1-r06-i96",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v003",
+      "options": [
+        "book",
+        "electronic dictionary",
+        "computer"
+      ],
+      "answer": "electronic dictionary"
+    },
+    {
+      "id": "hsk-1-r06-i97",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v006",
+      "options": [
+        "电脑",
+        "手机",
+        "电子词典"
+      ],
+      "answer": "电脑"
+    },
+    {
+      "id": "hsk-1-r06-i98",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v003",
+      "options": [
+        "电脑",
+        "手机",
+        "电子词典"
+      ],
+      "answer": "电子词典"
+    },
+    {
+      "id": "hsk-1-r06-i99",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v011",
+      "options": [
+        "unit of weight (= 1/2 kilogram)",
+        "used for certain machinery or apparatus",
+        "money"
+      ],
+      "answer": "used for certain machinery or apparatus"
+    },
+    {
+      "id": "hsk-1-r06-i100",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v007",
+      "options": [
+        "used for books, films, machines, vehicles, etc.",
+        "money",
+        "unit of weight (= 1/2 kilogram)"
+      ],
+      "answer": "used for books, films, machines, vehicles, etc."
+    },
+    {
+      "id": "hsk-1-r06-i101",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "电脑",
+      "mode": "hanzi",
+      "options": [
+        "手机",
+        "电子词典",
+        "电脑"
+      ],
+      "answer": "电脑"
+    },
+    {
+      "id": "hsk-1-r06-i102",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "电子词典",
+      "mode": "pinyin",
+      "options": [
+        "shǒujī",
+        "diànzǐ cídiǎn",
+        "diànnǎo"
+      ],
+      "answer": "diànzǐ cídiǎn"
+    },
+    {
+      "id": "hsk-1-r06-i103",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "台",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r06-i104",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "部",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r06-i105",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "电脑",
+      "answer": "diànnǎo"
+    },
+    {
+      "id": "hsk-1-r06-i106",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "电子词典",
+      "answer": "diànzǐ cídiǎn"
+    },
+    {
+      "id": "hsk-1-r06-i107",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "手机",
+      "answer": "shǒujī"
+    },
+    {
+      "id": "hsk-1-r06-i108",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "台"
+    },
+    {
+      "id": "hsk-1-r06-i109",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "部"
+    },
+    {
+      "id": "hsk-1-r06-i110",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "我想买一＿手机。",
+      "english": "I would like to buy a mobile phone.",
+      "options": [
+        "块",
+        "斤",
+        "部"
+      ],
+      "answer": "部"
+    },
+    {
+      "id": "hsk-1-r06-i111",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "I would like to buy a computer.",
+      "tiles": [
+        "我",
+        "电脑",
+        "想",
+        "买"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "买",
+        "电脑"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i112",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        6
+      ],
+      "wordIds": [
+        "dc2-ec1-l06-v006",
+        "dc2-ec1-l06-v003",
+        "dc2-ec1-l06-v029",
+        "dc2-ec1-l06-v028"
+      ]
+    },
+    {
+      "id": "hsk-1-r06-i113",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v004",
+      "options": [
+        "computer",
+        "dictionary",
+        "electron"
+      ],
+      "answer": "electron"
+    },
+    {
+      "id": "hsk-1-r06-i114",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l06-v005",
+      "options": [
+        "book",
+        "dictionary",
+        "electron"
+      ],
+      "answer": "dictionary"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Haggling Stallkeeper",
+      "taunt": "Coins, coins, shiny coins! Everything here is for sale, if you can count what it costs."
+    },
+    "afterWin": "Your 多少钱 came out clear, and your coins added up on the first try. Every stall in the market is open to you, and the change is exact.",
+    "afterLoss": "The market is in no hurry to close. Every price gets easier the second time you ask. Bring your coins back whenever you like, and we will practise the sums again."
+  }
+}

@@ -57,19 +57,6 @@ const mockOverview: ExpressOverview = {
     { id: "phrase", title: "Phrase grammar", count: 0 },
     { id: "sentence", title: "Sentence grammar", count: 0 },
   ],
-  courses: [
-    {
-      id: "hsk-1-curated",
-      level: 1,
-      title: "HSK 1",
-      status: "published",
-      bookIds: ["dc2-ec1"],
-      alignment: "unverified",
-      coverage: "Core HSK 1",
-      topicCount: 1,
-      entryCount: 2,
-    },
-  ],
   coverage: { words: 4, grammar: 1, unclassified: 0 },
 };
 

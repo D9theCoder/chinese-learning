@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "npm run ui:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
+    "build": "npm run ui:check && npm run config:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "lint": "npm run ui:check && eslint .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -18,7 +18,11 @@
     "ui:check": "npm run ui:registry:check && npm run ui:foundation:check && npm run ui:ownership:check",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "corpus:check": "node scripts/check-corpus.mjs",
+    "corpus:check": "node scripts/check-corpus.mjs && node scripts/validate-express-content.mjs",
+    "sprites:export": "node scripts/export-sprites.mjs",
+    "planets:export": "node scripts/export-planets.mjs",
+    "config:check": "node scripts/check-app-config.mjs",
+    "express:content": "node scripts/validate-express-content.mjs",
     "quiz:check": "node scripts/check-quiz-bank.mjs",
     "i18n:check": "python3 scripts/i18n_corpus.py check",
     "express:build": "python3 scripts/build_express_catalog.py --output generated/express-catalog.json",
@@ -40,7 +44,7 @@
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "16.4.6",
     "fake-indexeddb": "6.2.5",
     "fontkit": "2.0.4",
     "hanzi-writer-data": "2.0.1",
@@ -54,7 +58,6 @@
     "vitest": "5.0.4"
   },
   "dependencies": {
-    "@huggingface/transformers": "4.3.2",
     "@serwist/next": "9.5.13",
     "ajv": "8.20.0",
     "class-variance-authority": "0.7.1",
@@ -62,7 +65,7 @@
     "dexie": "4.4.6",
     "dexie-react-hooks": "4.4.0",
     "hanzi-writer": "3.7.3",
-    "next": "16.4.4",
+    "next": "16.4.6",
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -71,6 +74,7 @@
     "server-only": "0.0.1",
     "three": "0.187.0",
     "ts-fsrs": "5.4.2",
+    "yaml": "2.8.1",
     "zod": "4.6.7"
   },
   "overrides": {

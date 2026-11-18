@@ -1,0 +1,1575 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r09",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l09",
+  "title": "Clocktower Cove",
+  "hook": "The lanterns of the cove light up one by one as the day goes by. Learn to tell the time and plan your day, from the first yawn to the last goodbye!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "allow": [
+    "来"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Up with the lanterns",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v001"
+        },
+        {
+          "id": "hsk-1-r09-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v002"
+        },
+        {
+          "id": "hsk-1-r09-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v003"
+        },
+        {
+          "id": "hsk-1-r09-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v004"
+        },
+        {
+          "id": "hsk-1-r09-s05",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你每天几点起床？",
+              "pinyin": "Nǐ měi tiān jǐ diǎn qǐ chuáng?",
+              "english": "What time do you get up every day?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我每天七点半起床。",
+              "pinyin": "Wǒ měi tiān qī diǎn bàn qǐ chuáng.",
+              "english": "I get up at half past seven every day."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s06",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Chinese does not say a.m. or p.m. after the time. Words such as 上午 (morning) and 下午 (afternoon) go in front: 下午三点 is three o'clock in the afternoon.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r09-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i01"
+        },
+        {
+          "id": "hsk-1-r09-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "First this, then that",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v008"
+        },
+        {
+          "id": "hsk-1-r09-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v005"
+        },
+        {
+          "id": "hsk-1-r09-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v007"
+        },
+        {
+          "id": "hsk-1-r09-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v006"
+        },
+        {
+          "id": "hsk-1-r09-s13",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l09-g01",
+          "title": "先……，然后……",
+          "text": "先 (xiān) means first and 然后 (ránhòu) means and then. Put 先 before the first action and 然后 before the second one: 先洗澡，然后吃早饭 is first take a bath, then eat breakfast."
+        },
+        {
+          "id": "hsk-1-r09-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你早上先做什么？",
+              "pinyin": "Nǐ zǎoshang xiān zuò shénme?",
+              "english": "What do you do first in the morning?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我先洗澡，然后吃早饭。",
+              "pinyin": "Wǒ xiān xǐ zǎo, ránhòu chī zǎofàn.",
+              "english": "First I take a bath, then I eat breakfast."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i03"
+        },
+        {
+          "id": "hsk-1-r09-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i04"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Quarter past, quarter to",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v019"
+        },
+        {
+          "id": "hsk-1-r09-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v010"
+        },
+        {
+          "id": "hsk-1-r09-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v009"
+        },
+        {
+          "id": "hsk-1-r09-s20",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l09-g04",
+          "title": "Telling the time",
+          "text": "Say the hour with 点, then add 半 for half past or 一刻 for a quarter past: 四点一刻 is 4:15. For a quarter to, use 差: 差一刻五点 is a quarter to five. Ask 现在几点？ to find out the time."
+        },
+        {
+          "id": "hsk-1-r09-s21",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "现在几点？",
+              "pinyin": "Xiànzài jǐ diǎn?",
+              "english": "What time is it now?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "现在差一刻八点。",
+              "pinyin": "Xiànzài chà yí kè bā diǎn.",
+              "english": "It is a quarter to eight."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "啊，我八点上课！",
+              "pinyin": "Ā, wǒ bā diǎn shàng kè!",
+              "english": "Oh, I have class at eight!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i05"
+        },
+        {
+          "id": "hsk-1-r09-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i06"
+        },
+        {
+          "id": "hsk-1-r09-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i07"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Morning, afternoon, evening",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v027"
+        },
+        {
+          "id": "hsk-1-r09-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v013"
+        },
+        {
+          "id": "hsk-1-r09-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v015"
+        },
+        {
+          "id": "hsk-1-r09-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v011"
+        },
+        {
+          "id": "hsk-1-r09-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l09-g03",
+          "title": "Time words come first",
+          "text": "Words for time, such as 上午, 下午, 晚上 and 明天, go before the verb: 我下午上课 means I have class in the afternoon. If there is a subject, it stays first: 我明天看电影."
+        },
+        {
+          "id": "hsk-1-r09-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "上午我们在教室说英文。",
+              "pinyin": "Shàngwǔ wǒmen zài jiàoshì shuō Yīngwén.",
+              "english": "In the morning we speak English in the classroom."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "下午呢？",
+              "pinyin": "Xiàwǔ ne?",
+              "english": "And the afternoon?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "下午我们不上课，我们看电影。",
+              "pinyin": "Xiàwǔ wǒmen bú shàng kè, wǒmen kàn diànyǐng.",
+              "english": "In the afternoon we have no class; we watch a film."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i08"
+        },
+        {
+          "id": "hsk-1-r09-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i09"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Quiet evenings",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v012"
+        },
+        {
+          "id": "hsk-1-r09-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v014"
+        },
+        {
+          "id": "hsk-1-r09-s35",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v016"
+        },
+        {
+          "id": "hsk-1-r09-s36",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v017"
+        },
+        {
+          "id": "hsk-1-r09-s37",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v018"
+        },
+        {
+          "id": "hsk-1-r09-s38",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你晚上常常做什么？",
+              "pinyin": "Nǐ wǎnshang chángcháng zuò shénme?",
+              "english": "What do you often do in the evening?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我常常看电视，有时候上网。",
+              "pinyin": "Wǒ chángcháng kàn diànshì, yǒushíhou shàng wǎng.",
+              "english": "I often watch TV, and sometimes I go online."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i10"
+        },
+        {
+          "id": "hsk-1-r09-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i11"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Plans with a friend",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r09-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v026"
+        },
+        {
+          "id": "hsk-1-r09-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v028"
+        },
+        {
+          "id": "hsk-1-r09-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l09-v029"
+        },
+        {
+          "id": "hsk-1-r09-s44",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "再见 (zàijiàn) is made of the words for again and see, so it really means see you again.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r09-s45",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l09-g02",
+          "title": "Going to do something",
+          "text": "To say you go somewhere in order to do something, put the place after 去, then the action: 我去教室上网. 来 (lái) works the same way when you come to a place. It is good for plans too: 我去买东西 means I am going shopping."
+        },
+        {
+          "id": "hsk-1-r09-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你明天有什么安排？",
+              "pinyin": "Nǐ míngtiān yǒu shénme ānpái?",
+              "english": "What are your plans for tomorrow?"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我明天去教室上网，然后和朋友见面。",
+              "pinyin": "Wǒ míngtiān qù jiàoshì shàng wǎng, ránhòu hé péngyou jiàn miàn.",
+              "english": "Tomorrow I will go to the classroom to go online, and then meet a friend."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "好，再见！",
+              "pinyin": "Hǎo, zàijiàn!",
+              "english": "Good, goodbye!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r09-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i12"
+        },
+        {
+          "id": "hsk-1-r09-s48",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r09-i13"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r09-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v002",
+      "options": [
+        "door, gate",
+        "half",
+        "o'clock"
+      ],
+      "answer": "o'clock"
+    },
+    {
+      "id": "hsk-1-r09-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "起床",
+      "mode": "hanzi",
+      "options": [
+        "现在",
+        "起床",
+        "然后"
+      ],
+      "answer": "起床"
+    },
+    {
+      "id": "hsk-1-r09-i03",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "scramble",
+      "english": "First take a bath, then eat breakfast.",
+      "tiles": [
+        "吃",
+        "洗澡",
+        "早饭",
+        "先",
+        "然后"
+      ],
+      "answer": [
+        "先",
+        "洗澡",
+        "然后",
+        "吃",
+        "早饭"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i04",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v007",
+      "options": [
+        "英文",
+        "再见",
+        "然后"
+      ],
+      "answer": "然后"
+    },
+    {
+      "id": "hsk-1-r09-i05",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v009",
+      "options": [
+        "be less than, fall short of",
+        "before, earlier, first, in advance",
+        "half"
+      ],
+      "answer": "be less than, fall short of"
+    },
+    {
+      "id": "hsk-1-r09-i06",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "刻",
+      "answer": "kè"
+    },
+    {
+      "id": "hsk-1-r09-i07",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "fill-blank",
+      "sentence": "现在＿一刻八点。",
+      "english": "It is a quarter to eight.",
+      "options": [
+        "先",
+        "半",
+        "差"
+      ],
+      "answer": "差"
+    },
+    {
+      "id": "hsk-1-r09-i08",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "下午",
+      "mode": "hanzi",
+      "options": [
+        "然后",
+        "下午",
+        "上午"
+      ],
+      "answer": "下午"
+    },
+    {
+      "id": "hsk-1-r09-i09",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v027",
+      "options": [
+        "每天",
+        "明天",
+        "上午"
+      ],
+      "answer": "上午"
+    },
+    {
+      "id": "hsk-1-r09-i10",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v016",
+      "options": [
+        "go shopping",
+        "sometimes",
+        "drink coffee"
+      ],
+      "answer": "sometimes"
+    },
+    {
+      "id": "hsk-1-r09-i11",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "常常",
+      "mode": "pinyin",
+      "options": [
+        "shàng wǎng",
+        "chángcháng",
+        "xiànzài"
+      ],
+      "answer": "chángcháng"
+    },
+    {
+      "id": "hsk-1-r09-i12",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l09-v020",
+        "dc2-ec1-l09-v021",
+        "dc2-ec1-l09-v022",
+        "dc2-ec1-l09-v023"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i13",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v031",
+      "options": [
+        "goodbye, see you again",
+        "now, at present",
+        "classroom, schoolroom"
+      ],
+      "answer": "goodbye, see you again"
+    },
+    {
+      "id": "hsk-1-r09-i14",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "点",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r09-i15",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "半",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r09-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "先",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r09-i17",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "刻",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r09-i18",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "门",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r09-i19",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "开",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r09-i20",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "关",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r09-i21",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "tone-listen",
+      "hanzi": "事",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r09-i22",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "点"
+    },
+    {
+      "id": "hsk-1-r09-i23",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "handwriting",
+      "character": "半"
+    },
+    {
+      "id": "hsk-1-r09-i24",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "handwriting",
+      "character": "先"
+    },
+    {
+      "id": "hsk-1-r09-i25",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "差"
+    },
+    {
+      "id": "hsk-1-r09-i26",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "刻"
+    },
+    {
+      "id": "hsk-1-r09-i27",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "门"
+    },
+    {
+      "id": "hsk-1-r09-i28",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "开"
+    },
+    {
+      "id": "hsk-1-r09-i29",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "关"
+    },
+    {
+      "id": "hsk-1-r09-i30",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "handwriting",
+      "character": "事"
+    },
+    {
+      "id": "hsk-1-r09-i31",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "点",
+      "answer": "diǎn"
+    },
+    {
+      "id": "hsk-1-r09-i32",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "先",
+      "answer": "xiān"
+    },
+    {
+      "id": "hsk-1-r09-i33",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "现在",
+      "answer": "xiànzài"
+    },
+    {
+      "id": "hsk-1-r09-i34",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "教室",
+      "answer": "jiàoshì"
+    },
+    {
+      "id": "hsk-1-r09-i35",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "电视",
+      "answer": "diànshì"
+    },
+    {
+      "id": "hsk-1-r09-i36",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "朋友",
+      "answer": "péngyou"
+    },
+    {
+      "id": "hsk-1-r09-i37",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "现在",
+      "mode": "pinyin",
+      "options": [
+        "dǎ qiú",
+        "xiànzài",
+        "ránhòu"
+      ],
+      "answer": "xiànzài"
+    },
+    {
+      "id": "hsk-1-r09-i38",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "晚上",
+      "mode": "pinyin",
+      "options": [
+        "xǐ zǎo",
+        "wǎnshang",
+        "shuì jiào"
+      ],
+      "answer": "wǎnshang"
+    },
+    {
+      "id": "hsk-1-r09-i39",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "安排",
+      "mode": "pinyin",
+      "options": [
+        "měi tiān",
+        "jiàoshì",
+        "ānpái"
+      ],
+      "answer": "ānpái"
+    },
+    {
+      "id": "hsk-1-r09-i40",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "早饭",
+      "mode": "pinyin",
+      "options": [
+        "Yīngwén",
+        "zǎofàn",
+        "diànyǐng"
+      ],
+      "answer": "zǎofàn"
+    },
+    {
+      "id": "hsk-1-r09-i41",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "起床",
+      "mode": "pinyin",
+      "options": [
+        "wǎnshang",
+        "jiàoshì",
+        "qǐ chuáng"
+      ],
+      "answer": "qǐ chuáng"
+    },
+    {
+      "id": "hsk-1-r09-i42",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l09-v008",
+        "dc2-ec1-l09-v005",
+        "dc2-ec1-l09-v007",
+        "dc2-ec1-l09-v006"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i43",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l09-v027",
+        "dc2-ec1-l09-v013",
+        "dc2-ec1-l09-v015",
+        "dc2-ec1-l09-v011"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i44",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l09-v012",
+        "dc2-ec1-l09-v014",
+        "dc2-ec1-l09-v017",
+        "dc2-ec1-l09-v018"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i45",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "我先洗澡，＿吃早饭。",
+      "english": "First I take a bath, then I eat breakfast.",
+      "options": [
+        "现在",
+        "然后",
+        "再见"
+      ],
+      "answer": "然后"
+    },
+    {
+      "id": "hsk-1-r09-i46",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "fill-blank",
+      "sentence": "我们＿在教室上课。",
+      "english": "We have class in the classroom in the morning.",
+      "options": [
+        "上午",
+        "差",
+        "半"
+      ],
+      "answer": "上午"
+    },
+    {
+      "id": "hsk-1-r09-i47",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "我每天七点＿起床。",
+      "english": "I get up at half past seven every day.",
+      "options": [
+        "关",
+        "再见",
+        "半"
+      ],
+      "answer": "半"
+    },
+    {
+      "id": "hsk-1-r09-i48",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "我晚上＿看电视。",
+      "english": "I often watch TV in the evening.",
+      "options": [
+        "常常",
+        "半",
+        "再见"
+      ],
+      "answer": "常常"
+    },
+    {
+      "id": "hsk-1-r09-i49",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "fill-blank",
+      "sentence": "我们明天＿！",
+      "english": "See you tomorrow!",
+      "options": [
+        "英文",
+        "再见",
+        "安排"
+      ],
+      "answer": "再见"
+    },
+    {
+      "id": "hsk-1-r09-i50",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "We watch a film.",
+      "tiles": [
+        "电影",
+        "看",
+        "我们"
+      ],
+      "answer": [
+        "我们",
+        "看",
+        "电影"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i51",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "scramble",
+      "english": "I go to the classroom to go online.",
+      "tiles": [
+        "上网",
+        "去",
+        "教室",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "去",
+        "教室",
+        "上网"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i52",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "scramble",
+      "english": "What time is it now?",
+      "tiles": [
+        "几点",
+        "现在"
+      ],
+      "answer": [
+        "现在",
+        "几点"
+      ]
+    },
+    {
+      "id": "hsk-1-r09-i53",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "每天",
+      "mode": "hanzi",
+      "options": [
+        "然后",
+        "每天",
+        "英文"
+      ],
+      "answer": "每天"
+    },
+    {
+      "id": "hsk-1-r09-i54",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v002",
+      "options": [
+        "刻",
+        "点",
+        "门"
+      ],
+      "answer": "点"
+    },
+    {
+      "id": "hsk-1-r09-i55",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v003",
+      "options": [
+        "shut, close",
+        "open",
+        "half"
+      ],
+      "answer": "half"
+    },
+    {
+      "id": "hsk-1-r09-i56",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v008",
+      "options": [
+        "睡觉",
+        "朋友",
+        "早饭"
+      ],
+      "answer": "早饭"
+    },
+    {
+      "id": "hsk-1-r09-i57",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v005",
+      "options": [
+        "半",
+        "先",
+        "事"
+      ],
+      "answer": "先"
+    },
+    {
+      "id": "hsk-1-r09-i58",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "然后",
+      "mode": "hanzi",
+      "options": [
+        "上网",
+        "教室",
+        "然后"
+      ],
+      "answer": "然后"
+    },
+    {
+      "id": "hsk-1-r09-i59",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v006",
+      "options": [
+        "and then, after that",
+        "have or take a bath, take a shower",
+        "English (language)"
+      ],
+      "answer": "have or take a bath, take a shower"
+    },
+    {
+      "id": "hsk-1-r09-i60",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "现在",
+      "mode": "hanzi",
+      "options": [
+        "朋友",
+        "现在",
+        "晚上"
+      ],
+      "answer": "现在"
+    },
+    {
+      "id": "hsk-1-r09-i61",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "刻",
+      "mode": "hanzi",
+      "options": [
+        "关",
+        "刻",
+        "点"
+      ],
+      "answer": "刻"
+    },
+    {
+      "id": "hsk-1-r09-i62",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v027",
+      "options": [
+        "arrangement, plan",
+        "morning, forenoon",
+        "every day"
+      ],
+      "answer": "morning, forenoon"
+    },
+    {
+      "id": "hsk-1-r09-i63",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v015",
+      "options": [
+        "and then, after that",
+        "evening, night",
+        "friend"
+      ],
+      "answer": "evening, night"
+    },
+    {
+      "id": "hsk-1-r09-i64",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v011",
+      "options": [
+        "开始",
+        "教室",
+        "早饭"
+      ],
+      "answer": "教室"
+    },
+    {
+      "id": "hsk-1-r09-i65",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v012",
+      "options": [
+        "morning, forenoon",
+        "begin, start",
+        "arrangement, plan"
+      ],
+      "answer": "begin, start"
+    },
+    {
+      "id": "hsk-1-r09-i66",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v014",
+      "options": [
+        "见面",
+        "常常",
+        "下午"
+      ],
+      "answer": "常常"
+    },
+    {
+      "id": "hsk-1-r09-i67",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "有时候",
+      "mode": "hanzi",
+      "options": [
+        "有时候",
+        "买东西",
+        "喝咖啡"
+      ],
+      "answer": "有时候"
+    },
+    {
+      "id": "hsk-1-r09-i68",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v017",
+      "options": [
+        "电视",
+        "每天",
+        "然后"
+      ],
+      "answer": "电视"
+    },
+    {
+      "id": "hsk-1-r09-i69",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v018",
+      "options": [
+        "be on the Internet, surf the Internet",
+        "classroom, schoolroom",
+        "swim"
+      ],
+      "answer": "be on the Internet, surf the Internet"
+    },
+    {
+      "id": "hsk-1-r09-i70",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v026",
+      "options": [
+        "游泳",
+        "朋友",
+        "安排"
+      ],
+      "answer": "安排"
+    },
+    {
+      "id": "hsk-1-r09-i71",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "朋友",
+      "mode": "hanzi",
+      "options": [
+        "朋友",
+        "英文",
+        "上网"
+      ],
+      "answer": "朋友"
+    },
+    {
+      "id": "hsk-1-r09-i72",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v029",
+      "options": [
+        "见面",
+        "下午",
+        "跑步"
+      ],
+      "answer": "见面"
+    },
+    {
+      "id": "hsk-1-r09-i73",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "门",
+      "mode": "hanzi",
+      "options": [
+        "门",
+        "开",
+        "刻"
+      ],
+      "answer": "门"
+    },
+    {
+      "id": "hsk-1-r09-i74",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v020",
+      "options": [
+        "点",
+        "事",
+        "门"
+      ],
+      "answer": "事"
+    },
+    {
+      "id": "hsk-1-r09-i75",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v021",
+      "options": [
+        "open",
+        "half",
+        "before, earlier, first, in advance"
+      ],
+      "answer": "open"
+    },
+    {
+      "id": "hsk-1-r09-i76",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l09-v023",
+      "options": [
+        "关",
+        "门",
+        "点"
+      ],
+      "answer": "关"
+    },
+    {
+      "id": "hsk-1-r09-i77",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v024",
+      "options": [
+        "evening, night",
+        "begin, start",
+        "tomorrow"
+      ],
+      "answer": "tomorrow"
+    },
+    {
+      "id": "hsk-1-r09-i78",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "英文",
+      "mode": "hanzi",
+      "options": [
+        "英文",
+        "电视",
+        "每天"
+      ],
+      "answer": "英文"
+    },
+    {
+      "id": "hsk-1-r09-i79",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l09-v030",
+      "options": [
+        "film, movie",
+        "and then, after that",
+        "breakfast"
+      ],
+      "answer": "film, movie"
+    },
+    {
+      "id": "hsk-1-r09-i80",
+      "origin": "authored",
+      "levels": [
+        6
+      ],
+      "type": "listen-choose",
+      "hanzi": "再见",
+      "mode": "hanzi",
+      "options": [
+        "每天",
+        "晚上",
+        "再见"
+      ],
+      "answer": "再见"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Hour Bell",
+      "taunt": "Tick, tock, tick, tock. My bells decide when the day begins. Can you keep my time?"
+    },
+    "afterWin": "You read 七点半, then set the day in order, first this and then that. Every bell in the cove is ringing in step with you.",
+    "afterLoss": "The bells keep ringing whether or not we catch the hour. A missed time is only a time to meet again. Come back at any hour you like."
+  }
+}

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { waitForLearnerDatabase } from "./support";
 
 async function openStorage(page: Page) {
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).toBeVisible();
   // SSR renders the controls before Dexie's asynchronous upgrade completes.
   // Do not let the seeder create an empty version-1 database during hydration.
@@ -179,7 +179,7 @@ test("backup reminders dismiss, and an initiated export resets the visible basel
   await expect(page.getByText("Keep a copy of your study records")).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("Keep a copy of your study records")).toHaveCount(0);
-  await page.goto("/settings#backups");
+  await page.goto("/settings?section=data#backups");
   await expect(page.getByText("No export has been recorded on this browser.")).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export backup", exact: true }).click();

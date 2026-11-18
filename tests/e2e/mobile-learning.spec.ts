@@ -72,7 +72,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await mkdir(".impeccable/review", { recursive: true });
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await expectRevealed(page);
   // Two exclusive options are a segmented control, operable by keyboard.
   const size = page.getByRole("group", { name: "Chinese text size" });
@@ -539,7 +539,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     "Added to your vocabulary review.",
   );
   const exported = page.waitForEvent("download");
-  await page.goto("/settings");
+  await page.goto("/settings?section=data");
   await expectRevealed(page);
   await page.getByRole("button", { name: "Export backup" }).click();
   const file = await exported;
@@ -700,11 +700,11 @@ test("desktop and phone capture in one inspection batch", async ({
     });
     expect(labelsFit).toBe(true);
   }
-  await page.goto("/settings");
-  await expectRevealed(page);
+  await desktop.goto(`${baseURL}/settings`);
+  await expectRevealed(desktop);
   // On desktop Settings lives in the side navigation; the header keeps only the theme switch.
-  await expect(page.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
-  await expect(page.locator(".header-settings")).toBeHidden();
+  await expect(desktop.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
+  await expect(desktop.locator('.header-settings[href="/settings"]')).toBeHidden();
 
   await desktop.close();
 });
@@ -745,7 +745,8 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex05");
   await expect(page.getByText("Question 1 of 10", { exact: true })).toBeVisible();
 
-  await page.goto("/express/lessons/15");
+  // The world version redirects a bare /express/lessons/15; a Practise item keeps the classic runner.
+  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex03");
   await expectRevealed(page);
   await page.locator("summary", { hasText: /^Section:/ }).click();
   const optionalToggle = page.getByRole("button", { name: "Include optional", exact: true });

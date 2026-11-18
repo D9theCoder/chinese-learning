@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isCancelledPrefetch, openReaderView, closeReaderView } from "./support";
+import { isCancelledPrefetch, openReaderView, closeReaderView, markArrivalSeen } from "./support";
 import { mkdir } from "node:fs/promises";
 
 test("Express private API preserves scope, paging, availability and source provenance", async ({ request }) => {
@@ -15,26 +15,22 @@ test("Express private API preserves scope, paging, availability and source prove
   expect(first.coverage.returned).toBe(2);
   const changed = await request.get(`/api/corpus/express/words?book=dc2-ec1&lesson=5&after=${first.data.next_cursor}`);
   expect(changed.status()).toBe(409);
-  for (const suffix of ["words?book=dc2-ec1&lesson=99", "grammar/word/missing?book=dc2-ec1", "topics/unknown"])
+  for (const suffix of ["words?book=dc2-ec1&lesson=99", "grammar/word/missing?book=dc2-ec1", "topics/unknown", "topics/hsk-1-curated/essentials"])
     expect((await request.get(`/api/corpus/express/${suffix}`)).status()).toBe(404);
   expect((await request.get("/api/corpus/express/words?limit=101")).status()).toBe(400);
-  const upcoming = await (await request.get("/api/corpus/express/topics/hsk-2-curated")).json();
-  expect(upcoming.data.course.status).toBe("upcoming");
-  expect(upcoming.data.topics).toEqual([]);
-  const essentials = await (await request.get("/api/corpus/express/topics/hsk-1-curated/essentials")).json();
-  expect(essentials.data.entries).toHaveLength(40);
-  expect(essentials.data.entries[0].english.provenance).toBe("learning_aid");
-  expect(essentials.data.entries[0].record.translation ?? null).toBeNull();
 });
 
-test("Express navigation, chapter controls, source details and curated topics work on a phone", async ({ page }) => {
+test("Express navigation, chapter controls, and source details work on a phone", async ({ page }) => {
+  await markArrivalSeen(page);
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
-  await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
+  // config.yaml serves the world at /express: the first published planet's map, with no back link to itself.
+  await expect(page.locator("[data-world-screen] [data-planet='hsk-1'] h1")).toBeVisible();
+  await expect(page.locator("[data-world-screen]").getByRole("link", { name: "Express Learn", exact: true })).toHaveCount(0);
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);
   await page.getByRole("link", { name: /^Word list/ }).click();
-  await expect(page.locator(".express-menu-row")).toHaveCount(15);
+  await expect(page.locator(`section[id^="world-region-"]`)).toHaveCount(15);
   await page.getByRole("link", { name: /^Chapter 4 / }).click();
   await expect(page.getByRole("heading", { name: "Chapter 4", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /^学习, .*open details$/ })).toBeVisible();
@@ -64,7 +60,7 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await expect((await openReaderView(page)).getByRole("button", { name: "Paged", exact: true })).toHaveAttribute("aria-pressed", "true");
   await closeReaderView(page);
   await expect(page.locator("[data-source-target]")).toBeVisible();
-  await page.goto("/settings");
+  await page.goto("/settings?section=reading");
   await page.getByRole("switch", { name: "Show meanings", exact: true }).click();
   await expect(page.getByRole("switch", { name: "Show meanings", exact: true })).not.toBeChecked();
   await page.goto("/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1");
@@ -76,15 +72,6 @@ test("Express navigation, chapter controls, source details and curated topics wo
   await page.goto("/express/grammar/word/dc2-ec1-l01-g01?book=dc2-ec1");
   await expect(page.locator(".express-grammar-detail").getByText("Nín hǎo!", { exact: true })).toBeVisible();
   await expect(page.getByText("Device pronunciation", { exact: true })).toHaveCount(0);
-  await page.goto("/express/topics");
-  await expect(page.getByText("Upcoming", { exact: true })).toHaveCount(2);
-  await page.getByRole("link", { name: /^HSK 1 / }).click();
-  await expect(page.locator('main a[href^="/express/topics/hsk-1-curated/"]')).toHaveCount(13);
-  await page.getByRole("link", { name: /40 Essential Sentences/ }).click();
-  await expect(page.getByText("40 sentences", { exact: true })).toBeVisible();
-  await expect(page.getByText("Entry 1 of 40", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "List view", exact: true }).click();
-  await expect(page.locator(".express-sentence")).toHaveCount(40);
   await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
   // Search is reached from the header, not from Express pages.
   await expect(page.getByRole("link", { name: "Search source", exact: true })).toHaveCount(0);
@@ -127,6 +114,16 @@ test("Express handles unavailable source, retries, and cancels explicit device s
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
 });
 
+test("the world version redirects the classic lesson list and runner but keeps Practise links", async ({ page }) => {
+  await page.goto("/express/lessons");
+  await expect(page).toHaveURL(/\/express$/);
+  await expect(page.locator("[data-world-screen]").first()).toBeVisible();
+  await page.goto("/express/lessons/4");
+  await expect(page).toHaveURL(/\/express\/hsk-1\/r04$/);
+  await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex02");
+  await expect(page).toHaveURL(/\/express\/lessons\/4\?item=dc2-ec1-l04-ex02$/);
+});
+
 test("Express layouts fit phones, tablets and desktop with large text", async ({ browser, baseURL }) => {
   test.setTimeout(120000);
   await mkdir(".impeccable/review/express", { recursive: true });
@@ -134,11 +131,9 @@ test("Express layouts fit phones, tablets and desktop with large text", async ({
   for (const [width, height] of [[1280, 900], [390, 844], [320, 568], [760, 900], [768, 900], [820, 900]]) {
     await page.setViewportSize({ width, height });
     for (const [name, path, ready] of [
-      ["hub", "/express", ".express-hub-menu"],
+      ["world", "/express", "[data-world-screen]"],
       ["words", "/express/words/dc2-ec1/4", ".express-word-row"],
       ["grammar", "/express/grammar/sentence/dc2-ec1-l04-g01?book=dc2-ec1", ".express-grammar-detail"],
-      ["topics", "/express/topics/hsk-1-curated", 'main a[href^="/express/topics/hsk-1-curated/"]'],
-      ["sentences", "/express/topics/hsk-1-curated/essentials", "[data-study-item] .express-utterance"],
     ]) {
       await page.goto(`${baseURL}${path}`);
       await expect(page.locator(ready).first()).toBeVisible();

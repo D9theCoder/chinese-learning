@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r01",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l01",
+  "title": "The Hello Gate",
+  "hook": "Every journey starts with one word. Say 你好 and the lanterns of Lantern Haven light up!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Say hello",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r01-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v001"
+        },
+        {
+          "id": "hsk-1-r01-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v002"
+        },
+        {
+          "id": "hsk-1-r01-s03",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "english": "Hello!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "english": "Hello!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r01-s04",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Two dips in a row",
+          "text": "Both 你 (nǐ) and 好 (hǎo) are third tone: the voice dips down and comes back up. When two third tones meet, the first one rises, so 你好 sounds like ní hǎo. Write nǐ hǎo, say ní hǎo.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r01-s05",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i01"
+        },
+        {
+          "id": "hsk-1-r01-s06",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i05"
+        },
+        {
+          "id": "hsk-1-r01-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i09"
+        },
+        {
+          "id": "hsk-1-r01-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i07"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "A polite hello",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r01-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v005"
+        },
+        {
+          "id": "hsk-1-r01-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v013"
+        },
+        {
+          "id": "hsk-1-r01-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v014"
+        },
+        {
+          "id": "hsk-1-r01-s12",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l01-g01",
+          "title": "您 is the polite 你",
+          "text": "您 (nín) means the same as 你, but it is warmer and more respectful. Use it for a teacher, an elder or someone you have just met. 你们 (nǐmen) is the plural: you, all of you."
+        },
+        {
+          "id": "hsk-1-r01-s13",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "老师好！",
+              "pinyin": "Lǎoshī hǎo!",
+              "english": "Hello, teacher!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你们好！",
+              "pinyin": "Nǐmen hǎo!",
+              "english": "Hello, everyone!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r01-s14",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i10"
+        },
+        {
+          "id": "hsk-1-r01-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i12"
+        },
+        {
+          "id": "hsk-1-r01-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i17"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "One, two, five",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r01-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v009"
+        },
+        {
+          "id": "hsk-1-r01-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v010"
+        },
+        {
+          "id": "hsk-1-r01-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v011"
+        },
+        {
+          "id": "hsk-1-r01-s20",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Three different shapes of sound",
+          "text": "一 (yī) is high and flat, like holding one note. 二 (èr) drops sharply. 五 (wǔ) dips down and up.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r01-s21",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "一 is just one horizontal stroke, the simplest character there is. It is a good one to write first.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r01-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i20"
+        },
+        {
+          "id": "hsk-1-r01-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i25"
+        },
+        {
+          "id": "hsk-1-r01-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i22"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Eight and zero",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r01-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v012"
+        },
+        {
+          "id": "hsk-1-r01-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l01-v008"
+        },
+        {
+          "id": "hsk-1-r01-s27",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "一、二、五、八、零！",
+              "pinyin": "Yī, èr, wǔ, bā, líng!",
+              "english": "One, two, five, eight, zero!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "english": "Hello!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r01-s28",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Flat and rising",
+          "text": "八 (bā) is first tone, high and flat like 一. 零 (líng) is second tone and rises, as if you were asking a question.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r01-s29",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i33"
+        },
+        {
+          "id": "hsk-1-r01-s30",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i36"
+        },
+        {
+          "id": "hsk-1-r01-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i38"
+        },
+        {
+          "id": "hsk-1-r01-s32",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i34"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Hello, everyone",
+      "minutes": 5,
+      "steps": [
+        {
+          "id": "hsk-1-r01-s33",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "老师，您好！",
+              "pinyin": "Lǎoshī, nín hǎo!",
+              "english": "Teacher, hello!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你们好！",
+              "pinyin": "Nǐmen hǎo!",
+              "english": "Hello, everyone!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r01-s34",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Pick the right you",
+          "text": "Talking to one friend: 你好. To a teacher or elder: 您好. To a group: 你们好. Say the person first, then 好.",
+          "castId": "ge-chan"
+        },
+        {
+          "id": "hsk-1-r01-s35",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "A greeting in Chinese is built like a tiny sentence: the person, then 好. That is why 你好, 您好 and 老师好 all end the same way.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r01-s36",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i43"
+        },
+        {
+          "id": "hsk-1-r01-s37",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i44"
+        },
+        {
+          "id": "hsk-1-r01-s38",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i41"
+        },
+        {
+          "id": "hsk-1-r01-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i46"
+        },
+        {
+          "id": "hsk-1-r01-s40",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r01-i49"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r01-i01",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "你",
+      "mode": "hanzi",
+      "options": [
+        "你",
+        "好",
+        "您"
+      ],
+      "answer": "你"
+    },
+    {
+      "id": "hsk-1-r01-i02",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "listen-choose",
+      "hanzi": "好",
+      "mode": "pinyin",
+      "options": [
+        "nǐ",
+        "hǎo",
+        "nín"
+      ],
+      "answer": "hǎo"
+    },
+    {
+      "id": "hsk-1-r01-i03",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "你",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r01-i04",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "tone-listen",
+      "hanzi": "好",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r01-i05",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v001",
+      "options": [
+        "you (singular)",
+        "good, fine, nice",
+        "you (polite singular)"
+      ],
+      "answer": "you (singular)"
+    },
+    {
+      "id": "hsk-1-r01-i06",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l01-v002",
+      "options": [
+        "你",
+        "好",
+        "您"
+      ],
+      "answer": "好"
+    },
+    {
+      "id": "hsk-1-r01-i07",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "你",
+      "answer": "nǐ"
+    },
+    {
+      "id": "hsk-1-r01-i08",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "scramble",
+      "english": "Hello! (to one person)",
+      "tiles": [
+        "好",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "好"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i09",
+      "origin": "authored",
+      "levels": [
+        1
+      ],
+      "type": "fill-blank",
+      "sentence": "你＿！",
+      "english": "Hello!",
+      "options": [
+        "好",
+        "您",
+        "零"
+      ],
+      "answer": "好"
+    },
+    {
+      "id": "hsk-1-r01-i10",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "listen-choose",
+      "hanzi": "您",
+      "mode": "hanzi",
+      "options": [
+        "您",
+        "你",
+        "你们"
+      ],
+      "answer": "您"
+    },
+    {
+      "id": "hsk-1-r01-i11",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "tone-listen",
+      "hanzi": "您",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r01-i12",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v005",
+      "options": [
+        "you (polite singular)",
+        "you (singular)",
+        "you (plural)"
+      ],
+      "answer": "you (polite singular)"
+    },
+    {
+      "id": "hsk-1-r01-i13",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v014",
+      "options": [
+        "teacher",
+        "you (plural)",
+        "good, fine, nice"
+      ],
+      "answer": "teacher"
+    },
+    {
+      "id": "hsk-1-r01-i14",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l01-v013",
+      "options": [
+        "你们",
+        "你",
+        "您"
+      ],
+      "answer": "你们"
+    },
+    {
+      "id": "hsk-1-r01-i15",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "老师",
+      "answer": "lǎoshī"
+    },
+    {
+      "id": "hsk-1-r01-i16",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "您好",
+      "answer": "nín hǎo"
+    },
+    {
+      "id": "hsk-1-r01-i17",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "scramble",
+      "english": "Hello, teacher!",
+      "tiles": [
+        "好",
+        "老师"
+      ],
+      "answer": [
+        "老师",
+        "好"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i18",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "fill-blank",
+      "sentence": "＿好！",
+      "english": "Hello, everyone! (you all)",
+      "options": [
+        "你们",
+        "您",
+        "老师"
+      ],
+      "answer": "你们"
+    },
+    {
+      "id": "hsk-1-r01-i19",
+      "origin": "authored",
+      "levels": [
+        2
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l01-v001",
+        "dc2-ec1-l01-v005",
+        "dc2-ec1-l01-v013",
+        "dc2-ec1-l01-v014"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i20",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "五",
+      "mode": "hanzi",
+      "options": [
+        "五",
+        "一",
+        "二",
+        "八"
+      ],
+      "answer": "五"
+    },
+    {
+      "id": "hsk-1-r01-i21",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "listen-choose",
+      "hanzi": "二",
+      "mode": "pinyin",
+      "options": [
+        "yī",
+        "èr",
+        "wǔ"
+      ],
+      "answer": "èr"
+    },
+    {
+      "id": "hsk-1-r01-i22",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "二",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r01-i23",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "五",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r01-i24",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "tone-listen",
+      "hanzi": "一",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r01-i25",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v011",
+      "options": [
+        "five",
+        "one",
+        "two"
+      ],
+      "answer": "five"
+    },
+    {
+      "id": "hsk-1-r01-i26",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l01-v010",
+      "options": [
+        "一",
+        "二",
+        "五"
+      ],
+      "answer": "二"
+    },
+    {
+      "id": "hsk-1-r01-i27",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "五",
+      "answer": "wǔ"
+    },
+    {
+      "id": "hsk-1-r01-i28",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "一",
+      "answer": "yī"
+    },
+    {
+      "id": "hsk-1-r01-i29",
+      "origin": "authored",
+      "levels": [
+        3,
+        4
+      ],
+      "type": "match-pairs",
+      "wordIds": [
+        "dc2-ec1-l01-v009",
+        "dc2-ec1-l01-v010",
+        "dc2-ec1-l01-v011",
+        "dc2-ec1-l01-v012"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i30",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "一"
+    },
+    {
+      "id": "hsk-1-r01-i31",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "二"
+    },
+    {
+      "id": "hsk-1-r01-i32",
+      "origin": "authored",
+      "levels": [
+        3
+      ],
+      "type": "handwriting",
+      "character": "五"
+    },
+    {
+      "id": "hsk-1-r01-i33",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "listen-choose",
+      "hanzi": "八",
+      "mode": "hanzi",
+      "options": [
+        "八",
+        "五",
+        "零",
+        "一"
+      ],
+      "answer": "八"
+    },
+    {
+      "id": "hsk-1-r01-i34",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "八",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r01-i35",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "tone-listen",
+      "hanzi": "零",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r01-i36",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v008",
+      "options": [
+        "zero",
+        "eight",
+        "five"
+      ],
+      "answer": "zero"
+    },
+    {
+      "id": "hsk-1-r01-i37",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "reverse-choice",
+      "wordId": "dc2-ec1-l01-v012",
+      "options": [
+        "八",
+        "零",
+        "二"
+      ],
+      "answer": "八"
+    },
+    {
+      "id": "hsk-1-r01-i38",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "零",
+      "answer": "líng"
+    },
+    {
+      "id": "hsk-1-r01-i39",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "八",
+      "answer": "bā"
+    },
+    {
+      "id": "hsk-1-r01-i40",
+      "origin": "authored",
+      "levels": [
+        4
+      ],
+      "type": "handwriting",
+      "character": "八"
+    },
+    {
+      "id": "hsk-1-r01-i41",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "Hello, everyone! (you all)",
+      "tiles": [
+        "好",
+        "你们"
+      ],
+      "answer": [
+        "你们",
+        "好"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i42",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "scramble",
+      "english": "Teacher, hello! (polite)",
+      "tiles": [
+        "好",
+        "老师",
+        "您"
+      ],
+      "answer": [
+        "老师",
+        "您",
+        "好"
+      ]
+    },
+    {
+      "id": "hsk-1-r01-i43",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "fill-blank",
+      "sentence": "老师，＿好！",
+      "english": "Teacher, hello! (polite)",
+      "options": [
+        "您",
+        "八",
+        "零"
+      ],
+      "answer": "您"
+    },
+    {
+      "id": "hsk-1-r01-i44",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "您好",
+      "mode": "pinyin",
+      "options": [
+        "nín hǎo",
+        "nǐ hǎo",
+        "nǐmen hǎo"
+      ],
+      "answer": "nín hǎo"
+    },
+    {
+      "id": "hsk-1-r01-i45",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "listen-choose",
+      "hanzi": "你们好",
+      "mode": "hanzi",
+      "options": [
+        "你们好",
+        "你好",
+        "您好"
+      ],
+      "answer": "你们好"
+    },
+    {
+      "id": "hsk-1-r01-i46",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "你们好",
+      "answer": "nǐmen hǎo"
+    },
+    {
+      "id": "hsk-1-r01-i47",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "typed-pinyin",
+      "hanzi": "老师好",
+      "answer": "lǎoshī hǎo"
+    },
+    {
+      "id": "hsk-1-r01-i48",
+      "origin": "authored",
+      "levels": [
+        5
+      ],
+      "type": "meaning-choice",
+      "wordId": "dc2-ec1-l01-v013",
+      "options": [
+        "you (plural)",
+        "you (singular)",
+        "you (polite singular)"
+      ],
+      "answer": "you (plural)"
+    },
+    {
+      "id": "hsk-1-r01-i49",
+      "origin": "authored",
+      "levels": [
+        1,
+        5
+      ],
+      "type": "handwriting",
+      "character": "好"
+    },
+    {
+      "id": "hsk-1-r01-i50",
+      "origin": "authored",
+      "levels": [
+        1,
+        5
+      ],
+      "type": "handwriting",
+      "character": "你"
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Gate Lantern",
+      "taunt": "One little 你好? I have heard it a hundred times. Show me a greeting I have not met before."
+    },
+    "afterWin": "You said 你好 to one, 您好 to a teacher and 你们好 to everyone at once, and the whole gate lit up. Every lantern here knows your voice now.",
+    "afterLoss": "The gate stayed shut, and that is fine. A greeting said twice is a greeting learned. I will keep the lantern warm, and we can try the gate again whenever you like.",
+    "arrival": [
+      {
+        "speaker": "ge-chan",
+        "text": "So this is Lantern Haven! I landed right on my feet. Mostly."
+      },
+      {
+        "speaker": "xiao-deng",
+        "text": "Welcome! I am Xiao Deng, and I count every lantern at this gate. One, two... oh, so many are still dark."
+      },
+      {
+        "speaker": "ge-chan",
+        "text": "Dark? Then I will light them! How many are there?"
+      },
+      {
+        "speaker": "xiao-deng",
+        "text": "Fifteen lanes, and a guardian at the end of each. A guardian steps aside only when its words are spoken well."
+      },
+      {
+        "speaker": "a-zhu",
+        "text": "One at a time, little sprout. Say 你好 first, and the gate will answer."
+      }
+    ]
+  }
+}

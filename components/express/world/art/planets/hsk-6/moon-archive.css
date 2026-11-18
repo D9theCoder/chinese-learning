@@ -1,0 +1,53 @@
+/* Moon Archive (HSK 6 planet): motion only. The markup in parts.ts is the
+ * resting picture; under reduced motion or Celebrations off nothing here runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .planet-moon-archive:not([data-still]) [data-part="dust-drift"] {
+    animation: moon-archive-dust-drift 160s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-moon-archive:not([data-still]) [data-part="ring-ticks"] path {
+    animation: moon-archive-ring-turn 33s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-moon-archive:not([data-still]) [data-part="lamp"] {
+    animation-name: moon-archive-glow;
+    animation-duration: calc(4.4s + var(--i, 0) * 0.3s);
+    animation-delay: calc(var(--i, 0) * -0.95s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-moon-archive:not([data-still]) [data-part="sweep"] {
+    animation-name: moon-archive-sweep;
+    animation-duration: calc(22s + var(--i, 0) * 9s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-moon-archive:not([data-still]) [data-part="core"] {
+    animation: moon-archive-core 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes moon-archive-dust-drift {
+  to { transform: translateX(240px); }
+}
+
+@keyframes moon-archive-ring-turn {
+  to { stroke-dashoffset: -20px; }
+}
+
+@keyframes moon-archive-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes moon-archive-sweep {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100px; }
+}
+
+@keyframes moon-archive-core {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

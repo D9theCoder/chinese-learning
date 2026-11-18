@@ -74,7 +74,7 @@
   --color-on-night-edge: var(--on-night-edge);
   --radius-card: var(--radius);
   /* Tailwind's named radii map onto the copybook's three role steps:
-     controls (12px), surfaces (8px), and square copybook cells (0px). */
+     controls (12px), surfaces (16px), and square copybook cells (0px). */
   --radius-xs: var(--radius-control);
   --radius-sm: var(--radius-control);
   --radius-md: var(--radius-control);
@@ -84,9 +84,34 @@
   --radius-cell: 0px;
   --color-rule: var(--rule);
   --color-rule-guide: var(--rule-guide);
+  --color-card-paper-rule: var(--card-paper-rule);
+  --color-area-lessons: var(--area-lessons);
+  --color-area-lessons-edge: var(--area-lessons-edge);
+  --color-area-lessons-tint: var(--area-lessons-tint);
+  --color-area-review: var(--area-review);
+  --color-area-review-tint: var(--area-review-tint);
+  --color-area-quiz: var(--area-quiz);
+  --color-area-quiz-tint: var(--area-quiz-tint);
+  --color-area-writing: var(--area-writing);
+  --color-area-writing-tint: var(--area-writing-tint);
+  --color-area-saved: var(--area-saved);
+  --color-area-saved-tint: var(--area-saved-tint);
   --font-hanzi: var(--font-hanzi-stack);
   /* The app's responsive steps: `xs:` 420px, `md:` 760px, `lg:` 1040px. */
   --breakpoint-xs: 420px;
   --breakpoint-md: 760px;
   --breakpoint-lg: 1040px;
+}
+
+/* Express world v2 fixed colours (DESIGN.md "Express world v2"): the same in
+ * both app themes, so they are literals, not theme variables. */
+@theme static {
+  --color-night-hairline: #26304a;
+  --color-night-control-edge: #0b1120;
+  --color-night-bar: #101521;
+  --color-night-accent: #1a3d2c;
+  --color-star-dim: #4a5470;
+  --color-boss-ground: #2a1416;
+  --color-quiz-cinnabar-deep: #8f2a27;
+  --color-cinnabar-bright: #e2665e;
 }

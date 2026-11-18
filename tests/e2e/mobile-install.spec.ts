@@ -36,7 +36,7 @@ test("installation metadata works with deployment authentication and after it is
   });
 
   const protectedManifest = page.waitForResponse("**/manifest.webmanifest");
-  await page.goto("/settings");
+  await page.goto("/settings?section=data");
   await expectInstallable(page);
   expect((await protectedManifest).status()).toBe(200);
 

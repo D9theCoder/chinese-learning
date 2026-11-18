@@ -1,0 +1,208 @@
+/* Express world player (levels, shadow duels and bosses): the game's night
+   ground, edge to edge, with the world's copybook palette in both app themes
+   (DESIGN.md "Express world v2"). The tokens below are re-declared for the
+   shared controls and item renderers that read them; none is a new colour. */
+
+.world-player {
+  --background: #141c2e;
+  --surface: #1f2a44;
+  --card: #1f2a44;
+  --foreground: #f4f4f0;
+  --muted: #1f2a44;
+  --muted-foreground: #b8b4ab;
+  --border: #26304a;
+  --dialogue-border: #26304a;
+  --vocabulary-hover: #26304a;
+  --control-border: #4a5470;
+  --control-edge: #0b1120;
+  --primary: #f4f4f0;
+  --primary-hover: #f4f4f0;
+  --primary-edge: #b8b4ab;
+  --primary-foreground: #141c2e;
+  --accent: #1a3d2c;
+  --accent-edge: #0e2419;
+  --selected-border: #5fb58c;
+  --success-background: #16352a;
+  --success-edge: #0b1f18;
+  --success-text: #a3dcb8;
+  --danger-background: #3b1e21;
+  --danger-edge: #1f0e10;
+  --error-text: #f6a9ac;
+  --destructive: #f0868a;
+  --info-background: #1f2a44;
+  --info-text: #b8b4ab;
+  --warning-background: #382f14;
+  --warning-text: #ecd28d;
+  --pinyin-ink: #c1b1dc;
+  --tone-1: #f39aa8;
+  --tone-2: #97bdf0;
+  --tone-3: #dcc45f;
+  --tone-4: #d0a7e6;
+  --writing-border: #4a5470;
+  --writing-guide: #26304a;
+  --writing-ink: #f4f4f0;
+  --writing-outline: #4a5470;
+  --writing-highlight: #5fb58c;
+  --focus: #ffd27a;
+  --night: #1f2a44;
+  --night-deep: #141c2e;
+  --on-night: #f4f4f0;
+  --on-night-muted: #b8b4ab;
+  --gold: #e3b54f;
+  --gold-deep: #b4872a;
+  --glow: #ffd27a;
+  --cinnabar: #e2665e;
+  /* Bigger Hanzi on the question: the shared sizes, raised for this screen. */
+  --type-chinese-large: clamp(3.25rem, 15vw, 4.5rem);
+  --type-review: clamp(4rem, 19vw, 5.5rem);
+
+  color: var(--foreground);
+  background: var(--night-deep);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+@media (min-width: 760px) {
+  .world-player {
+    padding: 20px 32px 24px;
+  }
+  .world-player > * {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+}
+
+.world-player :focus-visible {
+  outline-color: var(--focus);
+}
+
+.world-player [data-slot="input"] {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--control-border);
+}
+
+.world-player-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.world-player-progress {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.world-player-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--type-label);
+}
+
+.world-player-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.world-player-results-stage {
+  align-content: start;
+}
+
+.world-player-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.world-player-primary-action {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 760px) {
+  .world-player-primary-action {
+    flex: 0 1 auto;
+    min-width: 160px;
+    margin-left: auto;
+  }
+}
+
+.world-writing-surface {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* The boss question card: a sheet of copybook paper on the night ground. It
+   re-declares the light tokens from base.css so the shared item renderers
+   read as they do in the app, in both app themes (the world ground is night
+   either way). Same values as :root, no new colour. */
+.world-paper {
+  --background: #f4f4f0;
+  --foreground: #1f2a44;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --primary: #1f2a44;
+  --primary-hover: #2d3c5e;
+  --primary-edge: #141c2e;
+  --primary-foreground: #ffffff;
+  --muted: #eaeae5;
+  --muted-foreground: #5c5850;
+  --border: #cfcfc8;
+  --accent: #cfe9da;
+  --accent-edge: #3f8f6b;
+  --pinyin-ink: #62517d;
+  --tone-1: #9a3546;
+  --tone-2: #315e91;
+  --tone-3: #726018;
+  --tone-4: #754b8b;
+  --info-background: #e3ecf8;
+  --info-text: #274a7c;
+  --control-border: #807b72;
+  --control-edge: #68635a;
+  --destructive: #a72d33;
+  --danger-background: #fff0ef;
+  --danger-edge: #c96a6e;
+  --error-text: #862c31;
+  --warning-background: #f9edcc;
+  --warning-text: #715019;
+  --success-background: #e1f2e6;
+  --success-edge: #3f8f6b;
+  --success-text: #235639;
+  --selected-border: #3f8f6b;
+  --vocabulary-hover: #efefeb;
+  --dialogue-border: #e2e2dc;
+  --writing-border: #807b72;
+  --writing-guide: #dcdcd6;
+  --writing-ink: #1f2a44;
+  --writing-outline: #d2d2cc;
+  --writing-highlight: #3f8f6b;
+  --focus: #1f2a44;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.world-player .world-paper :focus-visible {
+  outline-color: var(--focus);
+}
+
+.world-player .world-paper [data-slot="input"] {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--control-border);
+}
+
+/* The boss health bar drains in cinnabar, not the progress bar's gold. */
+.world-player [data-slot="progress"][data-health] > span {
+  background: var(--cinnabar);
+}

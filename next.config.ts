@@ -47,15 +47,22 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     "/*": [
       "./manifest.json",
+      "./config.yaml",
       "./books/**/*",
       "./schemas/*.json",
       "./generated/*.json",
       "./lib/express/curation/*.json",
+      "./lib/express/world/*.json",
+      "./content/express/**/*.json",
       "./lib/quiz/bank/*.json",
       "./lib/learning/translations.ts",
       "./lib/learning/translations/*.ts",
       "./scripts/build_express_catalog.py",
     ],
+  },
+  async redirects() {
+    // Specialized HSK topics were removed; old links and bookmarks land on Express Learn.
+    return [{ source: "/express/topics/:path*", destination: "/express", permanent: true }];
   },
   async headers() {
     return [
@@ -66,7 +73,7 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "same-origin" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(self), geolocation=()",
+            value: "camera=(), microphone=(), geolocation=()",
           },
         ],
       },

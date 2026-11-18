@@ -1,0 +1,35 @@
+/* Ge-chan sprite: static pose rules (pivots and moods). Embedded in the
+   static exports, so keep it free of animation. Origins are in each part's
+   drawn coordinates. */
+[data-sprite="ge-chan"] { overflow: visible; }
+[data-sprite="ge-chan"] :is([data-part="shadow"], [data-part="ear-left"], [data-part="ear-right"], [data-part="prop"], [data-part="seal-charm"], [data-part="arm-left"], [data-part="arm-right"]) {
+  transform-box: view-box;
+}
+[data-sprite="ge-chan"] [data-part="shadow"] { transform-origin: 120px 343px; }
+[data-sprite="ge-chan"] [data-part="ear-left"] { transform-origin: 87px 42px; }
+[data-sprite="ge-chan"] [data-part="ear-right"] { transform-origin: 153px 42px; }
+[data-sprite="ge-chan"] [data-part="prop"] { transform-origin: 161px 239px; }
+[data-sprite="ge-chan"] [data-part="seal-charm"] { transform-origin: 98px 224px; }
+[data-sprite="ge-chan"] [data-part="arm-left"] { transform-origin: 88px 180px; }
+[data-sprite="ge-chan"] [data-part="arm-right"] { transform-origin: 152px 180px; }
+[data-sprite="ge-chan"] [data-part="sparkle"] { transform-box: fill-box; transform-origin: center; }
+[data-sprite="ge-chan"] [data-part="figure"] { transform-box: view-box; transform-origin: 120px 340px; }
+
+/* Cheer. */
+[data-sprite="ge-chan"][data-mood="cheer"] :is([data-part="eyes"], [data-part="eyelids"], [data-part="mouth"], [data-part="brows"]) { display: none; }
+[data-sprite="ge-chan"][data-mood="cheer"] :is([data-part="eyes-cheer"], [data-part="mouth-cheer"], [data-part="brows-cheer"]) { display: inline; }
+[data-sprite="ge-chan"][data-mood="cheer"] [data-part="arm-right"] { transform: rotate(-118deg); }
+[data-sprite="ge-chan"][data-mood="cheer"] [data-part="arm-left"] { transform: rotate(6deg); }
+[data-sprite="ge-chan"][data-mood="cheer"] [data-part="ear-left"] { transform: rotate(10deg); }
+[data-sprite="ge-chan"][data-mood="cheer"] [data-part="ear-right"] { transform: rotate(-10deg); }
+
+/* Cheer: the raised sleeve's shoulder end merges into the jacket. */
+[data-sprite="ge-chan"][data-mood="cheer"] [data-part="arm-right"] > path:first-of-type { stroke: #1f2a44; }
+
+/* Worried. */
+[data-sprite="ge-chan"][data-mood="worried"] :is([data-part="eyes"], [data-part="mouth"], [data-part="brows"]) { display: none; }
+[data-sprite="ge-chan"][data-mood="worried"] :is([data-part="eyes-worried"], [data-part="mouth-worried"], [data-part="brows-worried"], [data-part="sweat"]) { display: inline; }
+[data-sprite="ge-chan"][data-mood="worried"] [data-part="arm-left"] { transform: rotate(-36deg); }
+[data-sprite="ge-chan"][data-mood="worried"] [data-part="arm-right"] { transform: rotate(36deg); }
+[data-sprite="ge-chan"][data-mood="worried"] [data-part="ear-left"] { transform: rotate(-30deg); }
+[data-sprite="ge-chan"][data-mood="worried"] [data-part="ear-right"] { transform: rotate(30deg); }

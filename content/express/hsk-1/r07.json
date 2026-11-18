@@ -1,0 +1,2177 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r07",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l07",
+  "title": "Signpost Square",
+  "hook": "A giant map, a lot of arrows, and a bank to find. Where is everything? Let's follow the signs together!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Here and there",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v004"
+        },
+        {
+          "id": "hsk-1-r07-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v005"
+        },
+        {
+          "id": "hsk-1-r07-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v034"
+        },
+        {
+          "id": "hsk-1-r07-s04",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v017"
+        },
+        {
+          "id": "hsk-1-r07-s05",
+          "kind": "note",
+          "origin": "authored",
+          "title": "在 says where something is",
+          "text": "Use 在 (zài) to say where a person or thing is: 阿竹在这儿 means \"A-zhu is here\". 这儿 (zhèr) is \"here\", 那儿 (nàr) is \"there\" and 哪儿 (nǎr) is \"where\". The little r sound at the end is a common Beijing-style ending, and it is part of these words.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r07-s06",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，阿竹在哪儿？",
+              "pinyin": "Qǐngwèn, Āzhú zài nǎr?",
+              "english": "Excuse me, where is A-zhu?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "阿竹在那儿。",
+              "pinyin": "Āzhú zài nàr.",
+              "english": "A-zhu is over there."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我在这儿！",
+              "pinyin": "Wǒ zài zhèr!",
+              "english": "I am here!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i01"
+        },
+        {
+          "id": "hsk-1-r07-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i02"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Places to learn",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v001"
+        },
+        {
+          "id": "hsk-1-r07-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v006"
+        },
+        {
+          "id": "hsk-1-r07-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v012"
+        },
+        {
+          "id": "hsk-1-r07-s12",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v011"
+        },
+        {
+          "id": "hsk-1-r07-s13",
+          "kind": "note",
+          "origin": "authored",
+          "title": "教学楼 is built from parts",
+          "text": "教学楼 (jiàoxuélóu) is a classroom building. It is made of 教学 (jiàoxué), \"to teach\", and 楼 (lóu), \"a building with floors\". Many place names work like this: a short word for the activity plus a word for the building, such as 图书馆 (túshūguǎn, library) and 体育馆 (tǐyùguǎn, gym).",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r07-s14",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，图书馆在哪儿？",
+              "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?",
+              "english": "Excuse me, where is the library?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "图书馆在这儿。教学楼在那儿。",
+              "pinyin": "Túshūguǎn zài zhèr. Jiàoxuélóu zài nàr.",
+              "english": "The library is here. The classroom building is over there."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "体育馆和运动场呢？",
+              "pinyin": "Tǐyùguǎn hé yùndòngchǎng ne?",
+              "english": "And the gym and the sports ground?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "体育馆在那儿，运动场也在那儿。",
+              "pinyin": "Tǐyùguǎn zài nàr, yùndòngchǎng yě zài nàr.",
+              "english": "The gym is over there, and the sports ground is over there too."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i16"
+        },
+        {
+          "id": "hsk-1-r07-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i17"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Around town",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v013"
+        },
+        {
+          "id": "hsk-1-r07-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v015"
+        },
+        {
+          "id": "hsk-1-r07-s19",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v018"
+        },
+        {
+          "id": "hsk-1-r07-s20",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v029"
+        },
+        {
+          "id": "hsk-1-r07-s21",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l07-g01",
+          "title": "在 or 有?",
+          "text": "There are two ways to talk about places. Thing + 在 + place says where something is: 银行在那儿, \"the bank is over there\". Place + 有 + thing says what is at a place: 那儿有一个银行, \"there is a bank over there\". Use 在 for something you already know about, and 有 to introduce something new."
+        },
+        {
+          "id": "hsk-1-r07-s22",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，这儿有银行吗？",
+              "pinyin": "Qǐngwèn, zhèr yǒu yínháng ma?",
+              "english": "Excuse me, is there a bank here?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "有，中国银行在那儿。",
+              "pinyin": "Yǒu, Zhōngguó Yínháng zài nàr.",
+              "english": "Yes, the Bank of China is over there."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "那儿有一个商店，也有一个饭馆。",
+              "pinyin": "Nàr yǒu yí gè shāngdiàn, yě yǒu yí gè fànguǎn.",
+              "english": "There is a shop over there, and also a restaurant."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i34"
+        },
+        {
+          "id": "hsk-1-r07-s24",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i35"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Which side?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v007"
+        },
+        {
+          "id": "hsk-1-r07-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v030"
+        },
+        {
+          "id": "hsk-1-r07-s27",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v032"
+        },
+        {
+          "id": "hsk-1-r07-s28",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v031"
+        },
+        {
+          "id": "hsk-1-r07-s29",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l07-g02",
+          "title": "Position words end in 边",
+          "text": "Add 边 (biān), \"side\", to a direction to make a position word: 东边 (east), 南边 (south), 西边 (west), 北边 (north), 前边 (in front), 里边 (inside), 上边 (above), 后边 (behind) and 旁边 (beside). To say where something is, put the position word after the place: 图书馆在教学楼北边, \"the library is north of the classroom building\"."
+        },
+        {
+          "id": "hsk-1-r07-s30",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，图书馆在哪儿？",
+              "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?",
+              "english": "Excuse me, where is the library?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "图书馆在教学楼北边。",
+              "pinyin": "Túshūguǎn zài jiàoxuélóu běibian.",
+              "english": "The library is north of the classroom building."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "银行呢？",
+              "pinyin": "Yínháng ne?",
+              "english": "And the bank?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "银行在图书馆前边，超市在教学楼南边。",
+              "pinyin": "Yínháng zài túshūguǎn qiánbian, chāoshì zài jiàoxuélóu nánbian.",
+              "english": "The bank is in front of the library, and the supermarket is south of the classroom building."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "这个地方很好！",
+              "pinyin": "Zhè ge dìfang hěn hǎo!",
+              "english": "This is a good place!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i51"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Let's go!",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s32",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v016"
+        },
+        {
+          "id": "hsk-1-r07-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v021"
+        },
+        {
+          "id": "hsk-1-r07-s34",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v022"
+        },
+        {
+          "id": "hsk-1-r07-s35",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l07-g04",
+          "title": "你去哪儿? asks where",
+          "text": "To ask where someone is going, put 哪儿 where the answer goes: 你去哪儿？ The answer uses the same pattern with a place: 我去超市. 哪儿 can also ask where something is, as in 银行在哪儿？ A longer way to ask is 在什么地方？"
+        },
+        {
+          "id": "hsk-1-r07-s36",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l07-g05",
+          "title": "吧 makes a suggestion",
+          "text": "吧 (ba) at the end of a sentence turns it into a friendly suggestion: 我跟你一起去吧 is \"Let me go with you\" or \"Shall we go together?\". 跟 (gēn) means \"with\": 跟你一起 is \"together with you\". 吧 is always light and short."
+        },
+        {
+          "id": "hsk-1-r07-s37",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "小灯，你去哪儿？",
+              "pinyin": "Xiǎodēng, nǐ qù nǎr?",
+              "english": "Xiao Deng, where are you going?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我去超市。",
+              "pinyin": "Wǒ qù chāoshì.",
+              "english": "I am going to the supermarket."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我跟你一起去吧。",
+              "pinyin": "Wǒ gēn nǐ yìqǐ qù ba.",
+              "english": "Let me go with you."
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "好！",
+              "pinyin": "Hǎo!",
+              "english": "Great!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s38",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i73"
+        },
+        {
+          "id": "hsk-1-r07-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i74"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Sorry, I don't know",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r07-s40",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v014"
+        },
+        {
+          "id": "hsk-1-r07-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v019"
+        },
+        {
+          "id": "hsk-1-r07-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v033"
+        },
+        {
+          "id": "hsk-1-r07-s43",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l07-v026"
+        },
+        {
+          "id": "hsk-1-r07-s44",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l07-g03",
+          "title": "还 adds more",
+          "text": "还 (hái) means \"also, in addition\" and goes before the verb: 我去超市，还去银行 is \"I am going to the supermarket, and also to the bank\". Both 还 and 也 can be translated \"also\", but 还 tends to pile one more thing on top of what you have already said."
+        },
+        {
+          "id": "hsk-1-r07-s45",
+          "kind": "note",
+          "origin": "authored",
+          "title": "Little words that help",
+          "text": "太…了 (tài … le) means \"so …!\": 太好了 is \"great!\". 就 (jiù) adds the sense of \"right there\", as in 就在那儿. When you bump into someone say 对不起 (duìbuqǐ), \"sorry\", and the answer is 没关系 (méi guānxi), \"it doesn't matter\".",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r07-s46",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，卫生间在哪儿？",
+              "pinyin": "Qǐngwèn, wèishēngjiān zài nǎr?",
+              "english": "Excuse me, where is the toilet?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "对不起，我不知道。",
+              "pinyin": "Duìbuqǐ, wǒ bù zhīdào.",
+              "english": "Sorry, I don't know."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "你看，卫生间就在那儿。",
+              "pinyin": "Nǐ kàn, wèishēngjiān jiù zài nàr.",
+              "english": "Look, the toilet is right over there."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "太好了，谢谢！",
+              "pinyin": "Tài hǎo le, xièxie!",
+              "english": "Great, thank you!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r07-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r07-i91"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r07-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l07-v004",
+      "options": [
+        "indicating where a person or thing is",
+        "have, possess, there be",
+        "go, leave, depart"
+      ],
+      "answer": "indicating where a person or thing is"
+    },
+    {
+      "id": "hsk-1-r07-i02",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "阿竹＿那儿。",
+      "english": "A-zhu is over there.",
+      "options": [
+        "有",
+        "几",
+        "在"
+      ],
+      "answer": "在"
+    },
+    {
+      "id": "hsk-1-r07-i03",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l07-v017",
+      "options": [
+        "那儿",
+        "哪儿",
+        "这儿"
+      ],
+      "answer": "哪儿"
+    },
+    {
+      "id": "hsk-1-r07-i04",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l07-v017",
+      "options": [
+        "where",
+        "here",
+        "there"
+      ],
+      "answer": "where"
+    },
+    {
+      "id": "hsk-1-r07-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l07-v005",
+      "options": [
+        "there",
+        "where",
+        "here"
+      ],
+      "answer": "here"
+    },
+    {
+      "id": "hsk-1-r07-i06",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l07-v034",
+      "options": [
+        "where",
+        "there",
+        "here"
+      ],
+      "answer": "there"
+    },
+    {
+      "id": "hsk-1-r07-i07",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "这儿",
+      "mode": "hanzi",
+      "options": [
+        "这儿",
+        "那儿",
+        "哪儿"
+      ],
+      "answer": "这儿"
+    },
+    {
+      "id": "hsk-1-r07-i08",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "那儿",
+      "mode": "pinyin",
+      "options": [
+        "zhèr",
+        "nǎr",
+        "nàr"
+      ],
+      "answer": "nàr"
+    },
+    {
+      "id": "hsk-1-r07-i09",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "在",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r07-i10",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "这儿",
+      "answer": "zhèr"
+    },
+    {
+      "id": "hsk-1-r07-i11",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "那儿",
+      "answer": "nàr"
+    },
+    {
+      "id": "hsk-1-r07-i12",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "哪儿",
+      "answer": "nǎr"
+    },
+    {
+      "id": "hsk-1-r07-i13",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "在"
+    },
+    {
+      "id": "hsk-1-r07-i14",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        1
+      ],
+      "english": "Where is A-zhu?",
+      "tiles": [
+        "在",
+        "哪儿",
+        "阿竹"
+      ],
+      "answer": [
+        "阿竹",
+        "在",
+        "哪儿"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i15",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        1
+      ],
+      "wordIds": [
+        "dc2-ec1-l07-v004",
+        "dc2-ec1-l07-v005",
+        "dc2-ec1-l07-v034",
+        "dc2-ec1-l07-v017"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i16",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v006",
+      "options": [
+        "library",
+        "gymnasium, gym",
+        "classroom building"
+      ],
+      "answer": "library"
+    },
+    {
+      "id": "hsk-1-r07-i17",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v012",
+      "options": [
+        "图书馆",
+        "运动场",
+        "体育馆"
+      ],
+      "answer": "体育馆"
+    },
+    {
+      "id": "hsk-1-r07-i18",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v001",
+      "options": [
+        "gymnasium, gym",
+        "classroom building",
+        "library"
+      ],
+      "answer": "classroom building"
+    },
+    {
+      "id": "hsk-1-r07-i19",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v011",
+      "options": [
+        "sports ground, sports venue",
+        "gymnasium, gym",
+        "library"
+      ],
+      "answer": "sports ground, sports venue"
+    },
+    {
+      "id": "hsk-1-r07-i20",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v012",
+      "options": [
+        "sports ground, sports venue",
+        "library",
+        "gymnasium, gym"
+      ],
+      "answer": "gymnasium, gym"
+    },
+    {
+      "id": "hsk-1-r07-i21",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v002",
+      "options": [
+        "attend class, go to class, have class",
+        "teach, educate",
+        "storeyed building"
+      ],
+      "answer": "teach, educate"
+    },
+    {
+      "id": "hsk-1-r07-i22",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l07-v003",
+      "options": [
+        "storeyed building",
+        "teach, educate",
+        "family, home"
+      ],
+      "answer": "storeyed building"
+    },
+    {
+      "id": "hsk-1-r07-i23",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "图书馆",
+      "mode": "hanzi",
+      "options": [
+        "体育馆",
+        "教学楼",
+        "图书馆"
+      ],
+      "answer": "图书馆"
+    },
+    {
+      "id": "hsk-1-r07-i24",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "运动场",
+      "mode": "pinyin",
+      "options": [
+        "túshūguǎn",
+        "yùndòngchǎng",
+        "tǐyùguǎn"
+      ],
+      "answer": "yùndòngchǎng"
+    },
+    {
+      "id": "hsk-1-r07-i25",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "楼",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r07-i26",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "图书馆",
+      "answer": "túshūguǎn"
+    },
+    {
+      "id": "hsk-1-r07-i27",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "体育馆",
+      "answer": "tǐyùguǎn"
+    },
+    {
+      "id": "hsk-1-r07-i28",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "运动场",
+      "answer": "yùndòngchǎng"
+    },
+    {
+      "id": "hsk-1-r07-i29",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "教学楼",
+      "answer": "jiàoxuélóu"
+    },
+    {
+      "id": "hsk-1-r07-i30",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "楼"
+    },
+    {
+      "id": "hsk-1-r07-i31",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "我想去＿看书。",
+      "english": "I would like to go to the library to read.",
+      "options": [
+        "图书馆",
+        "运动场",
+        "体育馆"
+      ],
+      "answer": "图书馆"
+    },
+    {
+      "id": "hsk-1-r07-i32",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "The library is over there.",
+      "tiles": [
+        "图书馆",
+        "那儿",
+        "在"
+      ],
+      "answer": [
+        "图书馆",
+        "在",
+        "那儿"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i33",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        2
+      ],
+      "wordIds": [
+        "dc2-ec1-l07-v001",
+        "dc2-ec1-l07-v006",
+        "dc2-ec1-l07-v012",
+        "dc2-ec1-l07-v011"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i34",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v018",
+      "options": [
+        "bank, banking house",
+        "supermarket",
+        "shop, store"
+      ],
+      "answer": "bank, banking house"
+    },
+    {
+      "id": "hsk-1-r07-i35",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "这儿＿一个超市。",
+      "english": "There is a supermarket here.",
+      "options": [
+        "在",
+        "去",
+        "有"
+      ],
+      "answer": "有"
+    },
+    {
+      "id": "hsk-1-r07-i36",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v013",
+      "options": [
+        "超市",
+        "饭馆",
+        "商店"
+      ],
+      "answer": "饭馆"
+    },
+    {
+      "id": "hsk-1-r07-i37",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v015",
+      "options": [
+        "超市",
+        "饭馆",
+        "银行"
+      ],
+      "answer": "超市"
+    },
+    {
+      "id": "hsk-1-r07-i38",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v013",
+      "options": [
+        "supermarket",
+        "bank, banking house",
+        "restaurant"
+      ],
+      "answer": "restaurant"
+    },
+    {
+      "id": "hsk-1-r07-i39",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v015",
+      "options": [
+        "restaurant",
+        "supermarket",
+        "shop, store"
+      ],
+      "answer": "supermarket"
+    },
+    {
+      "id": "hsk-1-r07-i40",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l07-v029",
+      "options": [
+        "shop, store",
+        "bank, banking house",
+        "supermarket"
+      ],
+      "answer": "shop, store"
+    },
+    {
+      "id": "hsk-1-r07-i41",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "银行",
+      "mode": "hanzi",
+      "options": [
+        "超市",
+        "商店",
+        "银行"
+      ],
+      "answer": "银行"
+    },
+    {
+      "id": "hsk-1-r07-i42",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "饭馆",
+      "mode": "pinyin",
+      "options": [
+        "yínháng",
+        "fànguǎn",
+        "chāoshì"
+      ],
+      "answer": "fànguǎn"
+    },
+    {
+      "id": "hsk-1-r07-i43",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "饭馆",
+      "answer": "fànguǎn"
+    },
+    {
+      "id": "hsk-1-r07-i44",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "超市",
+      "answer": "chāoshì"
+    },
+    {
+      "id": "hsk-1-r07-i45",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "银行",
+      "answer": "yínháng"
+    },
+    {
+      "id": "hsk-1-r07-i46",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "商店",
+      "answer": "shāngdiàn"
+    },
+    {
+      "id": "hsk-1-r07-i47",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "银行＿那儿。",
+      "english": "The bank is over there.",
+      "options": [
+        "有",
+        "几",
+        "在"
+      ],
+      "answer": "在"
+    },
+    {
+      "id": "hsk-1-r07-i48",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "There is a restaurant over there.",
+      "tiles": [
+        "饭馆",
+        "那儿",
+        "有",
+        "个",
+        "一"
+      ],
+      "answer": [
+        "那儿",
+        "有",
+        "一",
+        "个",
+        "饭馆"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i49",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "The bank is over there.",
+      "tiles": [
+        "那儿",
+        "银行",
+        "在"
+      ],
+      "answer": [
+        "银行",
+        "在",
+        "那儿"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i50",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        3
+      ],
+      "wordIds": [
+        "dc2-ec1-l07-v013",
+        "dc2-ec1-l07-v015",
+        "dc2-ec1-l07-v018",
+        "dc2-ec1-l07-v029"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i51",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v008",
+      "options": [
+        "east",
+        "north",
+        "south"
+      ],
+      "answer": "north"
+    },
+    {
+      "id": "hsk-1-r07-i52",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v031",
+      "options": [
+        "place, location",
+        "inside, interior",
+        "in front, ahead, before"
+      ],
+      "answer": "place, location"
+    },
+    {
+      "id": "hsk-1-r07-i53",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v030",
+      "options": [
+        "in front, ahead, before",
+        "east",
+        "inside, interior"
+      ],
+      "answer": "inside, interior"
+    },
+    {
+      "id": "hsk-1-r07-i54",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v032",
+      "options": [
+        "west",
+        "in front, ahead, before",
+        "inside, interior"
+      ],
+      "answer": "in front, ahead, before"
+    },
+    {
+      "id": "hsk-1-r07-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v020",
+      "options": [
+        "east",
+        "west",
+        "south"
+      ],
+      "answer": "east"
+    },
+    {
+      "id": "hsk-1-r07-i56",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v009",
+      "options": [
+        "east",
+        "north",
+        "west"
+      ],
+      "answer": "west"
+    },
+    {
+      "id": "hsk-1-r07-i57",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v010",
+      "options": [
+        "inside, interior",
+        "south",
+        "north"
+      ],
+      "answer": "south"
+    },
+    {
+      "id": "hsk-1-r07-i58",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v007",
+      "options": [
+        "side",
+        "place, location",
+        "in front, ahead, before"
+      ],
+      "answer": "side"
+    },
+    {
+      "id": "hsk-1-r07-i59",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v008",
+      "options": [
+        "南边",
+        "东边",
+        "北边"
+      ],
+      "answer": "北边"
+    },
+    {
+      "id": "hsk-1-r07-i60",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l07-v030",
+      "options": [
+        "西边",
+        "里边",
+        "前边"
+      ],
+      "answer": "里边"
+    },
+    {
+      "id": "hsk-1-r07-i61",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "北边",
+      "mode": "hanzi",
+      "options": [
+        "北边",
+        "南边",
+        "东边"
+      ],
+      "answer": "北边"
+    },
+    {
+      "id": "hsk-1-r07-i62",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "前边",
+      "mode": "pinyin",
+      "options": [
+        "lǐbian",
+        "xībian",
+        "qiánbian"
+      ],
+      "answer": "qiánbian"
+    },
+    {
+      "id": "hsk-1-r07-i63",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "北边",
+      "answer": "běibian"
+    },
+    {
+      "id": "hsk-1-r07-i64",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "南边",
+      "answer": "nánbian"
+    },
+    {
+      "id": "hsk-1-r07-i65",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "东边",
+      "answer": "dōngbian"
+    },
+    {
+      "id": "hsk-1-r07-i66",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "西边",
+      "answer": "xībian"
+    },
+    {
+      "id": "hsk-1-r07-i67",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "里边",
+      "answer": "lǐbian"
+    },
+    {
+      "id": "hsk-1-r07-i68",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "前边",
+      "answer": "qiánbian"
+    },
+    {
+      "id": "hsk-1-r07-i69",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "地方",
+      "answer": "dìfang"
+    },
+    {
+      "id": "hsk-1-r07-i70",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "The bank is in front of the library.",
+      "tiles": [
+        "银行",
+        "图书馆",
+        "前边",
+        "在"
+      ],
+      "answer": [
+        "银行",
+        "在",
+        "图书馆",
+        "前边"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i71",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "There is a library inside.",
+      "tiles": [
+        "里边",
+        "图书馆",
+        "个",
+        "有",
+        "一"
+      ],
+      "answer": [
+        "里边",
+        "有",
+        "一",
+        "个",
+        "图书馆"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i72",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        4
+      ],
+      "wordIds": [
+        "dc2-ec1-l07-v008",
+        "dc2-ec1-l07-v010",
+        "dc2-ec1-l07-v020",
+        "dc2-ec1-l07-v009"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i73",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l07-v016",
+      "options": [
+        "go, leave, depart",
+        "indicating where a person or thing is",
+        "see, look, watch"
+      ],
+      "answer": "go, leave, depart"
+    },
+    {
+      "id": "hsk-1-r07-i74",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我跟你一起去＿。",
+      "english": "Let me go with you.",
+      "options": [
+        "和",
+        "几",
+        "吧"
+      ],
+      "answer": "吧"
+    },
+    {
+      "id": "hsk-1-r07-i75",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l07-v016",
+      "options": [
+        "看",
+        "去",
+        "在"
+      ],
+      "answer": "去"
+    },
+    {
+      "id": "hsk-1-r07-i76",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l07-v021",
+      "options": [
+        "with",
+        "used at the end of a sentence to indicate a mild suggestion",
+        "and"
+      ],
+      "answer": "with"
+    },
+    {
+      "id": "hsk-1-r07-i77",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l07-v022",
+      "options": [
+        "used at the end of a question",
+        "used to form a plural number when added to a personal pronoun or a noun",
+        "used at the end of a sentence to indicate a mild suggestion"
+      ],
+      "answer": "used at the end of a sentence to indicate a mild suggestion"
+    },
+    {
+      "id": "hsk-1-r07-i78",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "去",
+      "mode": "hanzi",
+      "options": [
+        "看",
+        "去",
+        "在"
+      ],
+      "answer": "去"
+    },
+    {
+      "id": "hsk-1-r07-i79",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "跟",
+      "mode": "pinyin",
+      "options": [
+        "gēn",
+        "qù",
+        "ba"
+      ],
+      "answer": "gēn"
+    },
+    {
+      "id": "hsk-1-r07-i80",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "去",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r07-i81",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "跟",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r07-i82",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "去",
+      "answer": "qù"
+    },
+    {
+      "id": "hsk-1-r07-i83",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "跟",
+      "answer": "gēn"
+    },
+    {
+      "id": "hsk-1-r07-i84",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "去"
+    },
+    {
+      "id": "hsk-1-r07-i85",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "跟"
+    },
+    {
+      "id": "hsk-1-r07-i86",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我＿你一起去。",
+      "english": "I will go together with you.",
+      "options": [
+        "在",
+        "看",
+        "跟"
+      ],
+      "answer": "跟"
+    },
+    {
+      "id": "hsk-1-r07-i87",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "你＿哪儿？",
+      "english": "Where are you going?",
+      "options": [
+        "说",
+        "去",
+        "有"
+      ],
+      "answer": "去"
+    },
+    {
+      "id": "hsk-1-r07-i88",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "Where are you going?",
+      "tiles": [
+        "你",
+        "哪儿",
+        "去"
+      ],
+      "answer": [
+        "你",
+        "去",
+        "哪儿"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i89",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "I am going to the bank.",
+      "tiles": [
+        "银行",
+        "我",
+        "去"
+      ],
+      "answer": [
+        "我",
+        "去",
+        "银行"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i90",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "Let me go with you.",
+      "tiles": [
+        "吧",
+        "跟",
+        "我",
+        "一起",
+        "去",
+        "你"
+      ],
+      "answer": [
+        "我",
+        "跟",
+        "你",
+        "一起",
+        "去",
+        "吧"
+      ]
+    },
+    {
+      "id": "hsk-1-r07-i91",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v019",
+      "options": [
+        "know",
+        "see, look, watch",
+        "go, leave, depart"
+      ],
+      "answer": "know"
+    },
+    {
+      "id": "hsk-1-r07-i92",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "我去超市，＿去银行。",
+      "english": "I am going to the supermarket, and also to the bank.",
+      "options": [
+        "说",
+        "吗",
+        "还"
+      ],
+      "answer": "还"
+    },
+    {
+      "id": "hsk-1-r07-i93",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v014",
+      "options": [
+        "with",
+        "also, too, as well, in addition",
+        "go, leave, depart"
+      ],
+      "answer": "also, too, as well, in addition"
+    },
+    {
+      "id": "hsk-1-r07-i94",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v033",
+      "options": [
+        "see, look, watch",
+        "know",
+        "go, leave, depart"
+      ],
+      "answer": "see, look, watch"
+    },
+    {
+      "id": "hsk-1-r07-i95",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v026",
+      "options": [
+        "bank, banking house",
+        "restaurant",
+        "toilet, washroom"
+      ],
+      "answer": "toilet, washroom"
+    },
+    {
+      "id": "hsk-1-r07-i96",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v035",
+      "options": [
+        "also, too, as well, in addition",
+        "exactly, precisely",
+        "too, much too"
+      ],
+      "answer": "exactly, precisely"
+    },
+    {
+      "id": "hsk-1-r07-i97",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v023",
+      "options": [
+        "too, much too",
+        "see, look, watch",
+        "exactly, precisely"
+      ],
+      "answer": "too, much too"
+    },
+    {
+      "id": "hsk-1-r07-i98",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v024",
+      "options": [
+        "used at the end of a sentence to indicate a mild suggestion",
+        "used at the end of a question",
+        "a modal particle"
+      ],
+      "answer": "a modal particle"
+    },
+    {
+      "id": "hsk-1-r07-i99",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v027",
+      "options": [
+        "you're welcome",
+        "I'm sorry, sorry, excuse me",
+        "it doesn't matter, never mind, that's all right"
+      ],
+      "answer": "I'm sorry, sorry, excuse me"
+    },
+    {
+      "id": "hsk-1-r07-i100",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v028",
+      "options": [
+        "it doesn't matter, never mind, that's all right",
+        "I'm sorry, sorry, excuse me",
+        "thank, be grateful"
+      ],
+      "answer": "it doesn't matter, never mind, that's all right"
+    },
+    {
+      "id": "hsk-1-r07-i101",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v026",
+      "options": [
+        "银行",
+        "商店",
+        "卫生间"
+      ],
+      "answer": "卫生间"
+    },
+    {
+      "id": "hsk-1-r07-i102",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l07-v019",
+      "options": [
+        "去",
+        "知道",
+        "看"
+      ],
+      "answer": "知道"
+    },
+    {
+      "id": "hsk-1-r07-i103",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "卫生间",
+      "mode": "hanzi",
+      "options": [
+        "卫生间",
+        "银行",
+        "超市"
+      ],
+      "answer": "卫生间"
+    },
+    {
+      "id": "hsk-1-r07-i104",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "对不起",
+      "mode": "hanzi",
+      "options": [
+        "没关系",
+        "不客气",
+        "对不起"
+      ],
+      "answer": "对不起"
+    },
+    {
+      "id": "hsk-1-r07-i105",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "知道",
+      "mode": "pinyin",
+      "options": [
+        "gēn",
+        "zhīdào",
+        "kàn"
+      ],
+      "answer": "zhīdào"
+    },
+    {
+      "id": "hsk-1-r07-i106",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "看",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r07-i107",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "就",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r07-i108",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "太",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r07-i109",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "还",
+      "answerTone": 2
+    },
+    {
+      "id": "hsk-1-r07-i110",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "知道",
+      "answer": "zhīdào"
+    },
+    {
+      "id": "hsk-1-r07-i111",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "卫生间",
+      "answer": "wèishēngjiān"
+    },
+    {
+      "id": "hsk-1-r07-i112",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "对不起",
+      "answer": "duìbuqǐ"
+    },
+    {
+      "id": "hsk-1-r07-i113",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "没关系",
+      "answer": "méi guānxi"
+    },
+    {
+      "id": "hsk-1-r07-i114",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "看"
+    },
+    {
+      "id": "hsk-1-r07-i115",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "还"
+    },
+    {
+      "id": "hsk-1-r07-i116",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "太"
+    },
+    {
+      "id": "hsk-1-r07-i117",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "就"
+    },
+    {
+      "id": "hsk-1-r07-i118",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "太好＿！",
+      "english": "Great!",
+      "options": [
+        "了",
+        "吧",
+        "吗"
+      ],
+      "answer": "了"
+    },
+    {
+      "id": "hsk-1-r07-i119",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "对不起！ — ＿。",
+      "english": "Sorry! — It doesn't matter.",
+      "options": [
+        "不客气",
+        "谢谢",
+        "没关系"
+      ],
+      "answer": "没关系"
+    },
+    {
+      "id": "hsk-1-r07-i120",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        6
+      ],
+      "english": "I don't know.",
+      "tiles": [
+        "我",
+        "知道",
+        "不"
+      ],
+      "answer": [
+        "我",
+        "不",
+        "知道"
+      ]
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Signpost Sentinel",
+      "taunt": "Turn left, turn right, turn in a circle! Nobody finds their way past me without asking nicely."
+    },
+    "afterWin": "Every arrow on the square points true now, because you asked 在哪儿 and understood the answer. The whole map is honest again.",
+    "afterLoss": "Getting lost is part of finding the way, and the square has a bench for exactly this. The signs will still be here when you want another look."
+  }
+}

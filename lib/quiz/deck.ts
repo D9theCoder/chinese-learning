@@ -1,9 +1,10 @@
+import { seededRandom, shuffle } from "@/lib/random";
 import { kindLabels } from "./labels";
 import { quizTones, toneDistance, toneKey, toneLabel, tonePatterns, type Tone } from "./tones";
 import {
   defaultDifficulty, quizDifficulties, quizLengths, quizLives, quizModes,
   type ChoiceQuestion, type QuizDifficulty, type Tier, type FillQuestion, type FlashQuestion, type MatchQuestion, type QuizBankChapter, type QuizChapterSummary,
-  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion, type SpeakQuestion,
+  type QuizConfig, type QuizDeck, type QuizQuestion, type QuizWord, type ScrambleQuestion,
 } from "./types";
 
 export type QuizVocabulary = {
@@ -30,27 +31,6 @@ export type QuizSource = {
 
 const reserveSize = 3;
 
-/** Deterministic PRNG so a quiz URL rebuilds the same deck after reload. */
-function seededRandom(seed: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < seed.length; index++) hash = Math.imul(hash ^ seed.charCodeAt(index), 16777619);
-  let state = hash >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function shuffle<T>(values: readonly T[], random: () => number) {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index--) {
-    const swap = Math.floor(random() * (index + 1));
-    [result[index], result[swap]] = [result[swap], result[index]];
-  }
-  return result;
-}
 /** Shuffles options while tracking where the correct one lands. */
 function shuffleChoices(options: readonly string[], answer: number, random: () => number) {
   const order = shuffle(options.map((_, index) => index), random);
@@ -366,14 +346,6 @@ export function buildDeck(config: QuizConfig, source: QuizSource): QuizDeck {
     const taught = drillWords(source.vocabulary, Array.from({ length: Math.max(...config.chapters) }, (_, index) => index + 1));
     pool = collect(shuffle(words, random), config.length + reserveSize,
       (entry) => listenChoice(entry, words, random, config.difficulty) ?? listenChoice(entry, taught, random, config.difficulty));
-  } else if (config.mode === "speak") {
-    pool = shuffle(words, random).map((entry): SpeakQuestion => ({
-      kind: "speak",
-      id: `speak:${entry.id}`,
-      lessonNumber: entry.lesson_number,
-      difficulty: targetTier[config.difficulty],
-      word: toWord(entry),
-    }));
   } else {
     // Distractors come from the selected chapters, widening to everything
     // taught so far only when a small selection cannot supply three.

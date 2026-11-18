@@ -1,0 +1,1578 @@
+{
+  "schemaVersion": 1,
+  "origin": "authored",
+  "id": "hsk-1-r03",
+  "planetId": "hsk-1",
+  "lessonId": "dc2-ec1-l03",
+  "title": "Name Lantern Lane",
+  "hook": "Every lantern on this lane carries a name. Time to ask theirs, and to tell them mine!",
+  "castIds": [
+    "ge-chan",
+    "xiao-deng",
+    "a-zhu"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "title": "Excuse me",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s01",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v001"
+        },
+        {
+          "id": "hsk-1-r03-s02",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v002"
+        },
+        {
+          "id": "hsk-1-r03-s03",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v003"
+        },
+        {
+          "id": "hsk-1-r03-s04",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "请问，他是哪国人？",
+              "pinyin": "Qǐngwèn, tā shì nǎ guó rén?",
+              "english": "Excuse me, which country is he from?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "他是美国人。",
+              "pinyin": "Tā shì Měiguó rén.",
+              "english": "He is American."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s05",
+          "kind": "note",
+          "origin": "authored",
+          "title": "请问 starts a polite question",
+          "text": "请问 (qǐngwèn) means \"excuse me, may I ask\". It joins 请 (qǐng), \"please\", with 问 (wèn), \"to ask\". Say it first, then ask your question, and people will happily help.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r03-s06",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i01"
+        },
+        {
+          "id": "hsk-1-r03-s07",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i02"
+        },
+        {
+          "id": "hsk-1-r03-s08",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i03"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "What's your name?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s09",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v004"
+        },
+        {
+          "id": "hsk-1-r03-s10",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v005"
+        },
+        {
+          "id": "hsk-1-r03-s11",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v006"
+        },
+        {
+          "id": "hsk-1-r03-s12",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "ge-chan",
+              "hanzi": "你好，我叫格酱。你叫什么名字？",
+              "pinyin": "Nǐ hǎo, wǒ jiào Géjiàng. Nǐ jiào shénme míngzi?",
+              "english": "Hello, I am called Ge-chan. What is your name?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我叫小灯。",
+              "pinyin": "Wǒ jiào Xiǎodēng.",
+              "english": "My name is Xiao Deng."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s13",
+          "kind": "note",
+          "origin": "authored",
+          "title": "叫 + 什么 + 名字",
+          "text": "叫 (jiào) means \"to be called\": 我叫格酱 is \"I am called Ge-chan\". 什么 (shénme) means \"what\" and 名字 (míngzi) is \"name\", so 你叫什么名字？ asks \"What are you called?\". Careful with 哪 (nǎ): that one means \"which\" and goes with 国.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r03-s14",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i13"
+        },
+        {
+          "id": "hsk-1-r03-s15",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i14"
+        },
+        {
+          "id": "hsk-1-r03-s16",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i15"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "What's your surname?",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s17",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v007"
+        },
+        {
+          "id": "hsk-1-r03-s18",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v014"
+        },
+        {
+          "id": "hsk-1-r03-s19",
+          "kind": "grammar",
+          "origin": "authored",
+          "pointId": "dc2-ec1-l03-g01",
+          "title": "您贵姓? is a polite surname question",
+          "text": "贵姓 (guìxìng) is a polite way to ask for someone's family name, so 您贵姓？ is for a teacher, an elder or someone you have just met. Answer with 姓 (xìng), \"to be surnamed\", plus the family name: 我姓王。"
+        },
+        {
+          "id": "hsk-1-r03-s20",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "老师，您贵姓？",
+              "pinyin": "Lǎoshī, nín guìxìng?",
+              "english": "Teacher, what is your surname?"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我姓王。你叫什么名字？",
+              "pinyin": "Wǒ xìng Wáng. Nǐ jiào shénme míngzi?",
+              "english": "My surname is Wang. What is your name?"
+            },
+            {
+              "castId": "xiao-deng",
+              "hanzi": "我叫小灯。",
+              "pinyin": "Wǒ jiào Xiǎodēng.",
+              "english": "My name is Xiao Deng."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s21",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "In Chinese the family name comes first and the personal name second. 李 (Lǐ), 王 (Wáng) and 张 (Zhāng) are three of the most common family names in China, and each is a single character.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r03-s22",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i27"
+        },
+        {
+          "id": "hsk-1-r03-s23",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i28"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Nice to meet you",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s24",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v008"
+        },
+        {
+          "id": "hsk-1-r03-s25",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v009"
+        },
+        {
+          "id": "hsk-1-r03-s26",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v010"
+        },
+        {
+          "id": "hsk-1-r03-s27",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "a-zhu",
+              "hanzi": "你好，我叫阿竹。",
+              "pinyin": "Nǐ hǎo, wǒ jiào Āzhú.",
+              "english": "Hello, my name is A-zhu."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "你好，阿竹。认识你很高兴。",
+              "pinyin": "Nǐ hǎo, Āzhú. Rènshi nǐ hěn gāoxìng.",
+              "english": "Hello, A-zhu. Nice to meet you."
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s28",
+          "kind": "note",
+          "origin": "authored",
+          "title": "很 before the feeling",
+          "text": "很 (hěn) means \"very\" and sits right before 高兴 (gāoxìng), \"glad, happy\". In everyday speech it is often quite light, so 我很高兴 simply sounds like a complete, natural sentence. 认识 (rènshi) is \"to get to know\", which is why 认识你 means \"to meet you\".",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r03-s29",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i41"
+        },
+        {
+          "id": "hsk-1-r03-s30",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i42"
+        },
+        {
+          "id": "hsk-1-r03-s31",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i43"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Me too",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s32",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v011"
+        },
+        {
+          "id": "hsk-1-r03-s33",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v013"
+        },
+        {
+          "id": "hsk-1-r03-s34",
+          "kind": "note",
+          "origin": "authored",
+          "title": "也 comes before the verb",
+          "text": "也 (yě) means \"also\" or \"too\" and goes before the verb or the feeling word, never at the end: 我也是老师, 我也很高兴. Learners often put it last, as in English. In Chinese it sits in the middle.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r03-s35",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "阿竹，我很高兴。",
+              "pinyin": "Āzhú, wǒ hěn gāoxìng.",
+              "english": "A-zhu, I am very happy."
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "我也很高兴。",
+              "pinyin": "Wǒ yě hěn gāoxìng.",
+              "english": "I am very happy too."
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "我也很高兴！",
+              "pinyin": "Wǒ yě hěn gāoxìng!",
+              "english": "Me too!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s36",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "Students call a teacher by the family name plus 老师: 王老师 (Wáng lǎoshī) is \"Teacher Wang\". It is respectful and friendly at once, and it is used far more than the bare family name.",
+          "castId": "a-zhu"
+        },
+        {
+          "id": "hsk-1-r03-s37",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i54"
+        },
+        {
+          "id": "hsk-1-r03-s38",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i55"
+        },
+        {
+          "id": "hsk-1-r03-s39",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i56"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Six, seven, nine",
+      "minutes": 4,
+      "steps": [
+        {
+          "id": "hsk-1-r03-s40",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v016"
+        },
+        {
+          "id": "hsk-1-r03-s41",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v017"
+        },
+        {
+          "id": "hsk-1-r03-s42",
+          "kind": "word",
+          "origin": "source",
+          "wordId": "dc2-ec1-l03-v018"
+        },
+        {
+          "id": "hsk-1-r03-s43",
+          "kind": "dialogue",
+          "origin": "authored",
+          "lines": [
+            {
+              "castId": "xiao-deng",
+              "hanzi": "六，七，八，九，十！",
+              "pinyin": "Liù, qī, bā, jiǔ, shí!",
+              "english": "Six, seven, eight, nine, ten!"
+            },
+            {
+              "castId": "ge-chan",
+              "hanzi": "十，九，八，七，六！",
+              "pinyin": "Shí, jiǔ, bā, qī, liù!",
+              "english": "Ten, nine, eight, seven, six!"
+            },
+            {
+              "castId": "a-zhu",
+              "hanzi": "一，二，三，四，五！",
+              "pinyin": "Yī, èr, sān, sì, wǔ!",
+              "english": "One, two, three, four, five!"
+            }
+          ]
+        },
+        {
+          "id": "hsk-1-r03-s44",
+          "kind": "funFact",
+          "origin": "authored",
+          "text": "九 (jiǔ) sounds just like the word for \"a long time\", so nine is often seen as a lucky number. You can hear it in wishes for long-lasting happiness.",
+          "castId": "xiao-deng"
+        },
+        {
+          "id": "hsk-1-r03-s45",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i67"
+        },
+        {
+          "id": "hsk-1-r03-s46",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i68"
+        },
+        {
+          "id": "hsk-1-r03-s47",
+          "kind": "practice",
+          "origin": "authored",
+          "itemId": "hsk-1-r03-i69"
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "hsk-1-r03-i01",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l03-v001",
+      "options": [
+        "excuse me, may I ask",
+        "I, me",
+        "teacher"
+      ],
+      "answer": "excuse me, may I ask"
+    },
+    {
+      "id": "hsk-1-r03-i02",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "请问",
+      "mode": "hanzi",
+      "options": [
+        "请",
+        "问",
+        "请问"
+      ],
+      "answer": "请问"
+    },
+    {
+      "id": "hsk-1-r03-i03",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        1
+      ],
+      "sentence": "＿，你是哪国人？",
+      "english": "Excuse me, which country are you from?",
+      "options": [
+        "很",
+        "请问",
+        "也"
+      ],
+      "answer": "请问"
+    },
+    {
+      "id": "hsk-1-r03-i04",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l03-v003",
+      "options": [
+        "问",
+        "请",
+        "他"
+      ],
+      "answer": "问"
+    },
+    {
+      "id": "hsk-1-r03-i05",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        1
+      ],
+      "wordId": "dc2-ec1-l03-v003",
+      "options": [
+        "call, name",
+        "teacher",
+        "ask"
+      ],
+      "answer": "ask"
+    },
+    {
+      "id": "hsk-1-r03-i06",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "请",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r03-i07",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        1
+      ],
+      "hanzi": "问",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r03-i08",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "请问",
+      "answer": "qǐngwèn"
+    },
+    {
+      "id": "hsk-1-r03-i09",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        1
+      ],
+      "hanzi": "请",
+      "answer": "qǐng"
+    },
+    {
+      "id": "hsk-1-r03-i10",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "问"
+    },
+    {
+      "id": "hsk-1-r03-i11",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        1
+      ],
+      "character": "请"
+    },
+    {
+      "id": "hsk-1-r03-i12",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        1
+      ],
+      "hanzi": "请",
+      "mode": "pinyin",
+      "options": [
+        "wǒ",
+        "qǐng",
+        "wèn"
+      ],
+      "answer": "qǐng"
+    },
+    {
+      "id": "hsk-1-r03-i13",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l03-v005",
+      "options": [
+        "what",
+        "name, given or personal name",
+        "country, state, nation"
+      ],
+      "answer": "what"
+    },
+    {
+      "id": "hsk-1-r03-i14",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "你叫什么＿？",
+      "english": "What is your name?",
+      "options": [
+        "国",
+        "人",
+        "名字"
+      ],
+      "answer": "名字"
+    },
+    {
+      "id": "hsk-1-r03-i15",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "What is your name?",
+      "tiles": [
+        "什么",
+        "叫",
+        "你",
+        "名字"
+      ],
+      "answer": [
+        "你",
+        "叫",
+        "什么",
+        "名字"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i16",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l03-v004",
+      "options": [
+        "叫",
+        "问",
+        "请"
+      ],
+      "answer": "叫"
+    },
+    {
+      "id": "hsk-1-r03-i17",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l03-v004",
+      "options": [
+        "ask",
+        "be",
+        "call, name"
+      ],
+      "answer": "call, name"
+    },
+    {
+      "id": "hsk-1-r03-i18",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        2
+      ],
+      "wordId": "dc2-ec1-l03-v006",
+      "options": [
+        "teacher",
+        "name, given or personal name",
+        "what"
+      ],
+      "answer": "name, given or personal name"
+    },
+    {
+      "id": "hsk-1-r03-i19",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        2
+      ],
+      "sentence": "你＿什么名字？",
+      "english": "What is your name?",
+      "options": [
+        "叫",
+        "是",
+        "国"
+      ],
+      "answer": "叫"
+    },
+    {
+      "id": "hsk-1-r03-i20",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "名字",
+      "mode": "hanzi",
+      "options": [
+        "什么",
+        "老师",
+        "名字"
+      ],
+      "answer": "名字"
+    },
+    {
+      "id": "hsk-1-r03-i21",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        2
+      ],
+      "hanzi": "叫",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r03-i22",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "什么",
+      "answer": "shénme"
+    },
+    {
+      "id": "hsk-1-r03-i23",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        2
+      ],
+      "hanzi": "名字",
+      "answer": "míngzi"
+    },
+    {
+      "id": "hsk-1-r03-i24",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        2
+      ],
+      "character": "叫"
+    },
+    {
+      "id": "hsk-1-r03-i25",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        2
+      ],
+      "english": "My name is Ge-chan.",
+      "tiles": [
+        "格酱",
+        "我",
+        "叫"
+      ],
+      "answer": [
+        "我",
+        "叫",
+        "格酱"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i26",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        2
+      ],
+      "hanzi": "什么",
+      "mode": "pinyin",
+      "options": [
+        "míngzi",
+        "nǎ",
+        "shénme"
+      ],
+      "answer": "shénme"
+    },
+    {
+      "id": "hsk-1-r03-i27",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l03-v014",
+      "options": [
+        "what",
+        "your (honourable) surname",
+        "name, given or personal name"
+      ],
+      "answer": "your (honourable) surname"
+    },
+    {
+      "id": "hsk-1-r03-i28",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        3
+      ],
+      "sentence": "我＿王。",
+      "english": "My surname is Wang.",
+      "options": [
+        "姓",
+        "好",
+        "国"
+      ],
+      "answer": "姓"
+    },
+    {
+      "id": "hsk-1-r03-i29",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l03-v007",
+      "options": [
+        "叫",
+        "问",
+        "姓"
+      ],
+      "answer": "姓"
+    },
+    {
+      "id": "hsk-1-r03-i30",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        3
+      ],
+      "wordId": "dc2-ec1-l03-v007",
+      "options": [
+        "ask",
+        "be surnamed",
+        "call, name"
+      ],
+      "answer": "be surnamed"
+    },
+    {
+      "id": "hsk-1-r03-i31",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        3
+      ],
+      "hanzi": "贵姓",
+      "mode": "hanzi",
+      "options": [
+        "贵姓",
+        "名字",
+        "什么"
+      ],
+      "answer": "贵姓"
+    },
+    {
+      "id": "hsk-1-r03-i32",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        3
+      ],
+      "hanzi": "姓",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r03-i33",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "贵姓",
+      "answer": "guìxìng"
+    },
+    {
+      "id": "hsk-1-r03-i34",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "姓",
+      "answer": "xìng"
+    },
+    {
+      "id": "hsk-1-r03-i35",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "姓"
+    },
+    {
+      "id": "hsk-1-r03-i36",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        3
+      ],
+      "character": "王"
+    },
+    {
+      "id": "hsk-1-r03-i37",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "What is your surname? (polite)",
+      "tiles": [
+        "贵姓",
+        "您"
+      ],
+      "answer": [
+        "您",
+        "贵姓"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i38",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        3
+      ],
+      "english": "My surname is Wang.",
+      "tiles": [
+        "姓",
+        "王",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "姓",
+        "王"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i39",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        3
+      ],
+      "wordIds": [
+        "dc2-ec1-l03-v015",
+        "dc2-ec1-l03-v020",
+        "dc2-ec1-l03-v021",
+        "dc2-ec1-l03-v007"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i40",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        3
+      ],
+      "hanzi": "李",
+      "answer": "Lǐ"
+    },
+    {
+      "id": "hsk-1-r03-i41",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l03-v008",
+      "options": [
+        "glad, happy",
+        "ask",
+        "know, recognize"
+      ],
+      "answer": "know, recognize"
+    },
+    {
+      "id": "hsk-1-r03-i42",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l03-v010",
+      "options": [
+        "know, recognize",
+        "glad, happy",
+        "very, very much"
+      ],
+      "answer": "glad, happy"
+    },
+    {
+      "id": "hsk-1-r03-i43",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        4
+      ],
+      "sentence": "认识你，我＿高兴。",
+      "english": "Nice to meet you, I am very glad.",
+      "options": [
+        "很",
+        "请",
+        "问"
+      ],
+      "answer": "很"
+    },
+    {
+      "id": "hsk-1-r03-i44",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l03-v009",
+      "options": [
+        "也",
+        "请",
+        "很"
+      ],
+      "answer": "很"
+    },
+    {
+      "id": "hsk-1-r03-i45",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l03-v010",
+      "options": [
+        "名字",
+        "高兴",
+        "认识"
+      ],
+      "answer": "高兴"
+    },
+    {
+      "id": "hsk-1-r03-i46",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        4
+      ],
+      "wordId": "dc2-ec1-l03-v009",
+      "options": [
+        "very, very much",
+        "also, too, as well",
+        "call, name"
+      ],
+      "answer": "very, very much"
+    },
+    {
+      "id": "hsk-1-r03-i47",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "高兴",
+      "mode": "hanzi",
+      "options": [
+        "认识",
+        "名字",
+        "高兴"
+      ],
+      "answer": "高兴"
+    },
+    {
+      "id": "hsk-1-r03-i48",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        4
+      ],
+      "hanzi": "认识",
+      "mode": "pinyin",
+      "options": [
+        "shénme",
+        "rènshi",
+        "gāoxìng"
+      ],
+      "answer": "rènshi"
+    },
+    {
+      "id": "hsk-1-r03-i49",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        4
+      ],
+      "hanzi": "很",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r03-i50",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "认识",
+      "answer": "rènshi"
+    },
+    {
+      "id": "hsk-1-r03-i51",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        4
+      ],
+      "hanzi": "高兴",
+      "answer": "gāoxìng"
+    },
+    {
+      "id": "hsk-1-r03-i52",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        4
+      ],
+      "character": "很"
+    },
+    {
+      "id": "hsk-1-r03-i53",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        4
+      ],
+      "english": "I am very glad.",
+      "tiles": [
+        "高兴",
+        "我",
+        "很"
+      ],
+      "answer": [
+        "我",
+        "很",
+        "高兴"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i54",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我是老师，他＿是老师。",
+      "english": "I am a teacher and he is also a teacher.",
+      "options": [
+        "哪",
+        "也",
+        "很"
+      ],
+      "answer": "也"
+    },
+    {
+      "id": "hsk-1-r03-i55",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l03-v011",
+      "options": [
+        "also, too, as well",
+        "very, very much",
+        "be"
+      ],
+      "answer": "also, too, as well"
+    },
+    {
+      "id": "hsk-1-r03-i56",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "He is also Chinese.",
+      "tiles": [
+        "是",
+        "也",
+        "中国人",
+        "他"
+      ],
+      "answer": [
+        "他",
+        "也",
+        "是",
+        "中国人"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i57",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l03-v011",
+      "options": [
+        "是",
+        "也",
+        "很"
+      ],
+      "answer": "也"
+    },
+    {
+      "id": "hsk-1-r03-i58",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        5
+      ],
+      "wordId": "dc2-ec1-l03-v013",
+      "options": [
+        "teacher",
+        "name, given or personal name",
+        "people, human being"
+      ],
+      "answer": "teacher"
+    },
+    {
+      "id": "hsk-1-r03-i59",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "也",
+      "mode": "pinyin",
+      "options": [
+        "wǒ",
+        "tā",
+        "yě"
+      ],
+      "answer": "yě"
+    },
+    {
+      "id": "hsk-1-r03-i60",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        5
+      ],
+      "hanzi": "老师",
+      "mode": "hanzi",
+      "options": [
+        "什么",
+        "老师",
+        "名字"
+      ],
+      "answer": "老师"
+    },
+    {
+      "id": "hsk-1-r03-i61",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        5
+      ],
+      "hanzi": "也",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r03-i62",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "老师",
+      "answer": "lǎoshī"
+    },
+    {
+      "id": "hsk-1-r03-i63",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        5
+      ],
+      "hanzi": "也",
+      "answer": "yě"
+    },
+    {
+      "id": "hsk-1-r03-i64",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        5
+      ],
+      "character": "也"
+    },
+    {
+      "id": "hsk-1-r03-i65",
+      "origin": "authored",
+      "type": "scramble",
+      "levels": [
+        5
+      ],
+      "english": "I am also a teacher.",
+      "tiles": [
+        "是",
+        "我",
+        "也",
+        "老师"
+      ],
+      "answer": [
+        "我",
+        "也",
+        "是",
+        "老师"
+      ]
+    },
+    {
+      "id": "hsk-1-r03-i66",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        5
+      ],
+      "sentence": "我也＿高兴。",
+      "english": "I am very happy too.",
+      "options": [
+        "姓",
+        "很",
+        "问"
+      ],
+      "answer": "很"
+    },
+    {
+      "id": "hsk-1-r03-i67",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l03-v018",
+      "options": [
+        "nine",
+        "six",
+        "seven"
+      ],
+      "answer": "nine"
+    },
+    {
+      "id": "hsk-1-r03-i68",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l03-v017",
+      "options": [
+        "六",
+        "九",
+        "七"
+      ],
+      "answer": "七"
+    },
+    {
+      "id": "hsk-1-r03-i69",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "六",
+      "mode": "hanzi",
+      "options": [
+        "九",
+        "六",
+        "七"
+      ],
+      "answer": "六"
+    },
+    {
+      "id": "hsk-1-r03-i70",
+      "origin": "authored",
+      "type": "meaning-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l03-v016",
+      "options": [
+        "six",
+        "seven",
+        "nine"
+      ],
+      "answer": "six"
+    },
+    {
+      "id": "hsk-1-r03-i71",
+      "origin": "authored",
+      "type": "listen-choose",
+      "levels": [
+        6
+      ],
+      "hanzi": "九",
+      "mode": "pinyin",
+      "options": [
+        "liù",
+        "qī",
+        "jiǔ"
+      ],
+      "answer": "jiǔ"
+    },
+    {
+      "id": "hsk-1-r03-i72",
+      "origin": "authored",
+      "type": "reverse-choice",
+      "levels": [
+        6
+      ],
+      "wordId": "dc2-ec1-l03-v016",
+      "options": [
+        "八",
+        "六",
+        "九"
+      ],
+      "answer": "六"
+    },
+    {
+      "id": "hsk-1-r03-i73",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "六",
+      "answerTone": 4
+    },
+    {
+      "id": "hsk-1-r03-i74",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "七",
+      "answerTone": 1
+    },
+    {
+      "id": "hsk-1-r03-i75",
+      "origin": "authored",
+      "type": "tone-listen",
+      "levels": [
+        6
+      ],
+      "hanzi": "九",
+      "answerTone": 3
+    },
+    {
+      "id": "hsk-1-r03-i76",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "六",
+      "answer": "liù"
+    },
+    {
+      "id": "hsk-1-r03-i77",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "七",
+      "answer": "qī"
+    },
+    {
+      "id": "hsk-1-r03-i78",
+      "origin": "authored",
+      "type": "typed-pinyin",
+      "levels": [
+        6
+      ],
+      "hanzi": "九",
+      "answer": "jiǔ"
+    },
+    {
+      "id": "hsk-1-r03-i79",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "六"
+    },
+    {
+      "id": "hsk-1-r03-i80",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "七"
+    },
+    {
+      "id": "hsk-1-r03-i81",
+      "origin": "authored",
+      "type": "handwriting",
+      "levels": [
+        6
+      ],
+      "character": "九"
+    },
+    {
+      "id": "hsk-1-r03-i82",
+      "origin": "authored",
+      "type": "fill-blank",
+      "levels": [
+        6
+      ],
+      "sentence": "五，六，＿，八，九，十",
+      "english": "Five, six, seven, eight, nine, ten",
+      "options": [
+        "七",
+        "三",
+        "十"
+      ],
+      "answer": "七"
+    },
+    {
+      "id": "hsk-1-r03-i83",
+      "origin": "authored",
+      "type": "match-pairs",
+      "levels": [
+        6
+      ],
+      "wordIds": [
+        "dc2-ec1-l03-v016",
+        "dc2-ec1-l03-v017",
+        "dc2-ec1-l03-v018",
+        "dc2-ec1-l01-v012"
+      ]
+    }
+  ],
+  "story": {
+    "boss": {
+      "name": "The Name Collector",
+      "taunt": "Every lantern here whispers a name. I keep them all in my sleeves, and I am very good at not giving them back."
+    },
+    "afterWin": "You asked 你叫什么名字, and you answered 我叫格酱. Now every lantern on the lane is wearing its name again.",
+    "afterLoss": "Names can be slippery, and that is how they get learned. Nobody here is in a hurry. Take a breath, and ask again when you are ready."
+  }
+}

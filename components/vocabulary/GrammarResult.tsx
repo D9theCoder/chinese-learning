@@ -7,6 +7,7 @@ import { grammarDetailHref } from "@/lib/express/grammar-href";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { T } from "@/components/ui/T";
 
@@ -43,7 +44,7 @@ function ResultMeta({ entry }: { entry: SourceObject }) {
   const lesson = Number(entry.lesson_number);
   const title = text(entry.lesson_title);
   return (
-    <p className="search-result-meta">
+    <div className="search-result-meta">
       <span>
         <T params={{ number: lesson }}>{"Lesson {number}"}</T>
         {title ? (
@@ -53,11 +54,13 @@ function ResultMeta({ entry }: { entry: SourceObject }) {
           </>
         ) : null}
       </span>
-      <Link prefetch={false} href={lessonSourceHref(lesson, String(entry.id))} className="search-result-lesson" data-icon-host="">
-        <Icon name="book" size={16} />
-        <T>See in lesson</T>
-      </Link>
-    </p>
+      <Button asChild variant="secondary">
+        <Link prefetch={false} href={lessonSourceHref(lesson, String(entry.id))} data-icon-host="">
+          <Icon name="book" size={18} />
+          <T>See in lesson</T>
+        </Link>
+      </Button>
+    </div>
   );
 }
 
@@ -109,7 +112,7 @@ export function SentenceResult({ entry, term, pronunciation }: { entry: SourceOb
   const translation = text(entry.translation) ?? text(entry.learning_translation) ?? text(object(entry.definitions).en);
   return (
     <article className="search-result" data-result="sentence">
-      <div className="flex items-start gap-2">
+      <div className="search-result-sentence">
         <div className="min-w-0 flex-1">
           {hanzi ? (
             <p className="search-result-title search-result-hanzi" lang="zh-Hans">

@@ -12,6 +12,20 @@
 @import "../components/lessons/lessons.css";
 @import "../components/source/source.css";
 @import "../components/express/express.css";
+@import "../components/express/world/art/ge-chan/ge-chan-pose.css";
+@import "../components/express/world/art/ge-chan/ge-chan-sprite.css";
+@import "../components/express/world/art/planets/hsk-1/lantern-haven.css";
+@import "../components/express/world/art/planets/hsk-2/bamboo-reach.css";
+@import "../components/express/world/art/planets/hsk-3/jade-harbour.css";
+@import "../components/express/world/art/planets/hsk-4/ink-spire.css";
+@import "../components/express/world/art/planets/hsk-5/silk-meadow.css";
+@import "../components/express/world/art/planets/hsk-6/moon-archive.css";
+@import "../components/express/world/art/frames/armillary/armillary-frame.css";
+@import "../components/express/world/art/lantern-star/lantern-star.css";
+@import "../components/express/world/art/bosses/hsk-1/boss-hsk1.css";
+@import "../components/express/world/art/boss-shield/boss-shield.css";
+@import "../components/express/world/art/boss-fx/boss-fx.css";
+@import "../components/express/world/art/boss-shadow/boss-shadow.css";
 @import "../components/pronunciation/pronunciation.css";
 @import "../components/icons/icons.css";
 @import "../components/layout/layout.css";
@@ -27,6 +41,8 @@
 @import "./styles/tutor.css";
 @import "./styles/theme.css";
 @import "../components/quiz/quiz.css";
+@import "../components/express/world/world-chrome.css";
+@import "../components/express/world/player/world-player.css";
 
 /* Registry `dark:` utilities follow the app theme, not only the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -80,14 +80,37 @@
 .search-vocabulary-list .vocabulary-entry[data-selected] { background: var(--vocabulary-hover); }
 
 /* Grammar and sentence results: paper cards, no field labels, no inner frame. */
+/* Raised card (Stage A10): the same 1px border, 3px edge and ruled corner as
+   the Lessons list cards, no drop shadow. The edge collapses while the main
+   link is pressed. */
 .search-result {
+  --card-surface: var(--surface);
   display: grid;
   gap: 8px;
   padding: 16px 20px;
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--control-edge);
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--card-surface);
+  background-image:
+    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
+    repeating-linear-gradient(to left, var(--card-paper-rule) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(to top, var(--card-paper-rule) 0 1px, transparent 1px 20px),
+    radial-gradient(100% 100% at 100% 100%, var(--area-lessons-tint) 0%, transparent 72%);
+  background-position: right bottom;
+  background-size: 112px 84px;
+  background-repeat: no-repeat;
+  transition:
+    background-color var(--motion-feedback) var(--motion-ease-out),
+    border-color var(--motion-feedback) var(--motion-ease-out);
 }
-:root[data-theme="dark"] .search-result { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+.search-result:has(.search-result-main:hover) { --card-surface: var(--vocabulary-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  .search-result:has(.search-result-main:active) {
+    border-bottom-width: 1px;
+    padding-top: 18px;
+  }
+}
 .search-result-main {
   display: grid;
   gap: 4px;
@@ -115,6 +138,11 @@
 }
 .search-result-example { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .search-result-hanzi { font-family: var(--font-hanzi-stack); }
+/* A sentence's sound button is centred on the first Hanzi line, not the block. */
+.search-result-sentence { display: flex; align-items: flex-start; gap: 8px; }
+.search-result-sentence > :last-child:not(:first-child) {
+  margin-top: calc((1.4 * var(--type-title) - 44px) / 2);
+}
 .search-result-meta {
   display: flex;
   flex-wrap: wrap;
@@ -124,14 +152,6 @@
   margin: 0;
   font-size: var(--type-label);
   color: var(--muted-foreground);
-}
-.search-result-lesson {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--primary);
-  font-weight: 600;
 }
 mark.search-hit {
   padding: 0 1px;

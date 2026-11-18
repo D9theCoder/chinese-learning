@@ -195,26 +195,6 @@ export function QuestionBody({
       </div>
     );
   }
-  if (question.kind === "speak") {
-    const feedback = state.phase === "feedback" ? state.feedback : null;
-    const hidePinyin = state.phase === "question" && question.difficulty === 3;
-    return (
-      <div className="quiz-choice-question grid justify-items-center gap-2">
-        <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cn(quizPromptClass, "quiz-prompt")}>
-          <T>Say this word aloud.</T>
-        </h2>
-        <p className={cn(quizPromptZhClass, "quiz-hanzi")} lang="zh-Hans">
-          {question.word.hanzi}
-        </p>
-        {!hidePinyin || feedback ? (
-          <p className={cn(quizPromptPinyinClass, "pinyin")}>
-            <PinyinText>{question.word.pinyin}</PinyinText>
-          </p>
-        ) : null}
-        <p className="my-0 mx-auto text-center text-muted-foreground">{question.word.meaning}</p>
-      </div>
-    );
-  }
   if (question.audio) return <ListenPrompt question={question} heading={heading} onPlay={onPlay} />;
   return (
     <div className="quiz-choice-question">

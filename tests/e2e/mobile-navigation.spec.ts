@@ -13,7 +13,8 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
   await nav.getByRole("link", { name: "Learn", exact: true }).click();
   await page.getByRole("navigation", { name: "Learn activities" }).getByRole("link", { name: /Express Learn/ }).click();
-  await expect(page.getByRole("heading", { name: "Express Learn", exact: true })).toBeVisible();
+  // config.yaml serves the Express world at /express.
+  await expect(page.locator("[data-world-screen] h1")).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
 
   await nav.getByRole("link", { name: "Practice", exact: true }).click();
@@ -75,4 +76,19 @@ test("hubs reflow on narrow phones and enlarged text, with direct desktop activi
       }
     }
   }
+});
+
+test("the bottom-nav indicator hides on Settings, which has no tab, and returns on Home", async ({ page }) => {
+  const indicator = page.locator(".bottom-nav > .slide-indicator");
+  await page.goto("/settings");
+  await expect(page.locator(".bottom-nav a[aria-current]")).toHaveCount(0);
+  await expect(indicator).toBeHidden();
+  await page.goto("/");
+  await expect(indicator).toBeVisible();
+  const [nav, home, box] = await Promise.all([
+    page.locator(".bottom-nav").boundingBox(),
+    page.locator(".bottom-nav a", { hasText: "Home" }).boundingBox(),
+    indicator.boundingBox(),
+  ]);
+  expect(box && home && nav && box.x >= nav.x && box.x >= home.x && box.x + box.width <= home.x + home.width).toBe(true);
 });
