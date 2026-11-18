@@ -276,8 +276,9 @@ Done since: ~~Story wiring (§8): the region trail names the boss from `story.bo
 
 Done since: ~~Remove v1 (§12 step 10): the orbit-card map and Command Deck (`WorldMap.tsx`), `world.css` with its `--world-*` palette, the v1 planet, boss, Ge-chan, node and frame art (`art/PlanetArt`, `PlanetHsk1`, `PlanetHsk2`, `PlanetDormant`, `BossMonster`, `MonsterHsk1`, `GeChanCompanion`, `RegionNode`, `ArtFrame`, `world-art.css`) and the tests that asserted that markup. Nothing outside those files used them.~~
 
-Next: 11. Story batches for regions 11 to 15, then the flag.
-12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
+Done since: ~~A10 rollout (§10): `.search-result` (grammar and sentence results) takes the full raised card (1px border, 3px edge collapsing while the main link is pressed, ruled corner, Lessons-area tint); `.lesson-map-link` (the section map cells) takes the 3px edge only, green on studied cells. `HubRow`, static panels and the legacy Express hub are unchanged.~~
+
+Next: 11. Remaining art (§9 items): HSK 2 to 6 planets, then the planet WebP export.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.
 Gemini workers: mechanical work only (tests, wiring, migration, cleanup).
