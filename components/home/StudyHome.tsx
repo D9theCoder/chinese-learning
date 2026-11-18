@@ -86,7 +86,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
           ref={setHeroSurface}
-          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-28 mb-7 lg:mb-0 lg:p-9 lg:pt-24"
+          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-40 md:pt-44 mb-7 lg:mb-0 lg:p-9 lg:pt-24"
           {...heroHandlers}
         >
           <InkLayers glyph={studyMark} bind={heroBind} />
