@@ -11,6 +11,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 - `content/express/`: authored Express world content (region files and the cast), validated against `schemas/express-*.schema.json`; planet config and world logic live in `lib/express/world/`. Never edit `books/` for it.
 - `config.yaml`: major product decisions (currently `express.version`: `world` or `legacy`), validated against `schemas/app-config.schema.json` by `npm run config:check` (part of `npm run build`) and read once at server start; restart (rebuild in production) after changing it.
 - `scripts/`: corpus validation, retrieval, and asset generators. `public/` holds icons and licensed stroke geometry.
+- `.agents/skills/scan-materials/`: project skill that guides an AI through reading a textbook PDF and transcribing it into the corpus JSON (Codex, Antigravity and OpenCode read it here; `.claude/skills/scan-materials` is a symlink for Claude Code). Use it when importing a new book; its `check_book.py` validates one book.
 - `tests/`: unit, component, browser, and Python retrieval checks. `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
 
 ## Build, Test, and Development Commands
