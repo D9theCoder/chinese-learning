@@ -769,6 +769,13 @@
   line-height: 1.5;
   color: var(--foreground);
 }
+/* Dark: the quiet buttons of a band keep a surface face, which is the same
+   value as the band (1.1:1). They take the lifted face of the selected thumb
+   (2.3:1 on the danger band) with its light edge. */
+:root[data-theme="dark"]:not(:has([data-world-screen])) .result-band-actions [data-slot="button"]:is([data-variant="secondary"], [data-variant="outline"]) {
+  background: color-mix(in srgb, var(--surface) 70%, var(--primary));
+  border-color: var(--primary-edge);
+}
 .result-band-actions {
   display: flex;
   flex-wrap: wrap;
