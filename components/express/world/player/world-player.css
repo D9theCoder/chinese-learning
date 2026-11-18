@@ -15,7 +15,9 @@
   --border: #26304a;
   --dialogue-border: #26304a;
   --vocabulary-hover: #26304a;
-  --control-border: #4a5470;
+  /* Item boundaries on night: on-night-muted mixed into the night face, 3.1:1
+     on night and 3.7:1 on the ground (the old #4a5470 measured 1.9 and 2.3). */
+  --control-border: color-mix(in srgb, var(--on-night-muted) 55%, var(--surface));
   --control-edge: #425078;
   --primary: #f4f4f0;
   --primary-hover: #f4f4f0;
@@ -40,7 +42,7 @@
   --tone-2: #97bdf0;
   --tone-3: #dcc45f;
   --tone-4: #d0a7e6;
-  --writing-border: #4a5470;
+  --writing-border: color-mix(in srgb, var(--on-night-muted) 55%, var(--surface));
   --writing-guide: #26304a;
   --writing-ink: #f4f4f0;
   --writing-outline: #4a5470;
