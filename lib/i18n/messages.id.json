@@ -1400,5 +1400,8 @@
   "Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study. You can also add a chapter now.": "Ulasan terisi sendiri dari kesalahan kuis, tanda, kesalahan menulis, dan pelajaran yang kamu pelajari. Kamu juga bisa menambahkan bab sekarang.",
   "Show all cards": "Tampilkan semua kartu",
   "Voice settings": "Pengaturan suara",
-  "Dismiss pronunciation notice": "Tutup pemberitahuan pelafalan"
+  "Dismiss pronunciation notice": "Tutup pemberitahuan pelafalan",
+  "Could not save your progress on this device.": "Kemajuanmu tidak dapat disimpan di perangkat ini.",
+  "Could not save your answers on this device.": "Jawabanmu tidak dapat disimpan di perangkat ini.",
+  "Could not load your saved progress on this device.": "Kemajuan tersimpanmu tidak dapat dimuat di perangkat ini."
 }

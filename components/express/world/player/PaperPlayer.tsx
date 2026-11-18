@@ -5,6 +5,8 @@ import { Icon } from "@/components/layout/Icon";
 import { BossStage } from "@/components/express/world/boss/BossStage";
 import { RevealView } from "@/components/express/world/boss/RevealView";
 import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { Button } from "@/components/ui/button";
+import { StudyAlert } from "@/components/ui/study-alert";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
 import type { RegionContent } from "@/lib/express/world/items";
 import { worldHref } from "@/lib/express/routes";
@@ -63,6 +65,8 @@ export function PaperPlayer({
   const [phase, setPhase] = useState<"intro" | "active" | "result">("intro");
   const [graded, setGraded] = useState<GradedPaper | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [saveError, setSaveError] = useState<"progress" | "submit" | null>(null);
+  const [pendingSession, setPendingSession] = useState<PaperSession | null>(null);
   // The shield cracks on leaving a question forward. `cracked` is the furthest
   // question left; coming back with Previous never repairs or re-cracks it.
   const [cracked, setCracked] = useState(initialSession.position);
@@ -89,6 +93,15 @@ export function PaperPlayer({
   const currentAnswered = currentItem ? isPaperItemAnswered(currentItem, currentResponse) : false;
   const isLast = session.position >= total - 1;
 
+  function saveProgress(nextSession: PaperSession) {
+    setSaveError(null);
+    setPendingSession(null);
+    void persistPaperProgress(nextSession).catch(() => {
+      setPendingSession(nextSession);
+      setSaveError("progress");
+    });
+  }
+
   function crackTo(next: number) {
     if (next <= cracked) return;
     setCracked(next);
@@ -105,14 +118,14 @@ export function PaperPlayer({
     if (!currentItem) return;
     const nextSession = setPaperResponse(session, currentItem.id, response);
     setSession(nextSession);
-    void persistPaperProgress(nextSession).catch(() => {});
+    saveProgress(nextSession);
   }
 
   function handleMove(nextPosition: number) {
     if (nextPosition > session.position) crackTo(nextPosition);
     const nextSession = movePaperPosition(session, nextPosition);
     setSession(nextSession);
-    void persistPaperProgress(nextSession).catch(() => {});
+    saveProgress(nextSession);
     void recordWorldDestination({ href: nodeHref, label: paperTitle, position: nextSession.position });
   }
 
@@ -123,19 +136,23 @@ export function PaperPlayer({
     if (!isLast) crackTo(session.position + 1);
     const nextSession = isLast ? updated : movePaperPosition(updated, session.position + 1);
     setSession(nextSession);
-    void persistPaperProgress(nextSession).catch(() => {});
+    saveProgress(nextSession);
   }
 
   async function handleSubmit() {
     if (submitting) return;
     setSubmitting(true);
+    setSaveError(null);
     try {
       // Save the attempt before anything plays, so leaving mid-reveal loses nothing.
       const { graded: outcome } = await submitPaperAttempt(session, words);
       crackTo(total);
       setRunKey((key) => key + 1);
+      setPendingSession(null);
       setGraded(outcome);
       setPhase("result");
+    } catch {
+      setSaveError("submit");
     } finally {
       setSubmitting(false);
     }
@@ -152,7 +169,7 @@ export function PaperPlayer({
     setCracked(0);
     setFresh(null);
     setPhase("active");
-    void persistPaperProgress(nextSession).catch(() => {});
+    saveProgress(nextSession);
   }
 
   const heading =
@@ -238,6 +255,28 @@ export function PaperPlayer({
               onOfflineSkip={currentItem.type === "handwriting" ? handleOfflineSkip : undefined}
             />
           </div>
+          {saveError ? (
+            <StudyAlert variant="error">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="m-0">
+                  {saveError === "submit"
+                    ? t("Could not save your answers on this device.")
+                    : t("Could not save your progress on this device.")}
+                </p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={submitting}
+                  onClick={() => {
+                    if (saveError === "submit") void handleSubmit();
+                    else saveProgress(pendingSession ?? session);
+                  }}
+                >
+                  {t("Retry")}
+                </Button>
+              </div>
+            </StudyAlert>
+          ) : null}
         </section>
       ) : graded ? (
         <RevealView
