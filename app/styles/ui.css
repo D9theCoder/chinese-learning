@@ -888,9 +888,9 @@
   min-width: 24px;
   height: 24px;
   padding: 0 6px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-inner);
   background: var(--muted);
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: var(--type-micro);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

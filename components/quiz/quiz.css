@@ -2,11 +2,16 @@
    night stage lit by paper lanterns. Colors extend the existing teal, mint,
    and tone-red family; motion respects the global reduced-motion block. */
 
-/* Dark theme: paper becomes a dark card on the night stage; feedback keeps
-   its cinnabar and mint meaning at dark-ground contrast. */
+/* Dark theme: paper becomes a lifted teal card on the night stage (1.5:1 against
+   --night, DESIGN.md "Dark quiz paper"; a static panel, so no border and no 3px
+   edge); feedback keeps its cinnabar and mint meaning at dark-ground contrast.
+   Supporting text on the paper uses the on-night muted ink (4.9:1 on it; the
+   usual dark muted ink measures 4.2:1 there). */
 :root[data-theme="dark"] :is(.quiz-setup, .quiz-stage) {
-  --quiz-paper: #142a2e;
-  --quiz-paper-hover: #1b3539;
+  --quiz-paper: #28464b;
+  --quiz-paper-hover: #2e5056;
+  --muted-foreground: var(--on-night-muted);
+  --quiz-edge: var(--night-deep);
   --quiz-correct-border: #5fae92;
   --quiz-wrong-bg: #3b1e21;
   --quiz-wrong-text: #f6a9ac;
@@ -128,6 +133,7 @@
   border: 0;
   border-radius: var(--radius-inner);
   background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 -2px 0 var(--night-deep);
   color: var(--on-night);
   font-size: var(--type-label);
   font-weight: 600;
@@ -726,9 +732,12 @@
   .quiz-flash[data-flipped="true"] .quiz-flash-front { visibility: hidden; }
 }
 
-.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; }
-.quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); }
-.quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); }
+.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; border-bottom: 3px solid var(--control-edge); }
+.quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); border-bottom-color: var(--danger-edge); }
+.quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); border-bottom-color: var(--accent-edge); }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-stage .quiz-rate[data-slot="button"]:active:not(:disabled) { border-bottom-width: 1px; padding-top: 12px; }
+}
 .quiz-stage .quiz-rate[data-rate="missed"]:hover { background: var(--quiz-missed-hover); }
 .quiz-stage .quiz-rate[data-rate="knew"]:hover { background: var(--quiz-knew-hover); }
 
@@ -739,8 +748,9 @@
   justify-content: flex-start;
   gap: 12px;
   min-height: 58px;
-  padding: 10px 14px 10px 10px;
-  border: 1.5px solid transparent;
+  padding: 10px 14px 8px 10px;
+  border: 1px solid var(--control-border);
+  border-bottom: 3px solid var(--quiz-edge, var(--control-edge));
   border-radius: var(--radius-control);
   background: var(--quiz-paper);
   color: var(--foreground);
@@ -754,7 +764,12 @@
     opacity 300ms ease;
 }
 .quiz-stage .quiz-choice[data-slot="button"]:hover:not(:disabled) { background: var(--quiz-paper-hover); border-color: var(--quiz-gold); }
-.quiz-stage .quiz-choice[data-slot="button"]:active:not(:disabled) { transform: scale(0.98); }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-stage .quiz-choice[data-slot="button"]:active:not(:disabled) {
+    border-bottom-width: 1px;
+    padding-top: 12px;
+  }
+}
 .quiz-choices[data-lang="zh"] .quiz-choice-text { font-size: var(--type-chinese-compact); font-weight: 450; letter-spacing: 0.03em; }
 
 .quiz-stage .quiz-choice[data-slot="button"]:disabled { opacity: 1; cursor: default; }
@@ -762,7 +777,7 @@
 .quiz-stage .quiz-match .quiz-choice[data-result="wrong"], .quiz-stage .quiz-scramble .quiz-choice[data-result="wrong"] { animation: card-shake 420ms ease-in-out; }
 .quiz-stage .quiz-choice[data-result="idle"] { opacity: 0.45 !important; }
 .quiz-stage .quiz-choice[data-result="correct"] { background: var(--accent); border-color: var(--quiz-correct-border); color: var(--primary); animation: choice-correct 480ms var(--quiz-ease-spring); }
-.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--quiz-correct-border); color: #ffffff; }
+.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--area-lessons-edge); color: #ffffff; }
 .quiz-stage .quiz-choice[data-result="wrong"] { background: var(--quiz-wrong-bg); border-color: var(--quiz-cinnabar); color: var(--quiz-wrong-text); }
 .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { background: var(--quiz-cinnabar); color: #ffffff; }
 
@@ -896,3 +911,11 @@
   color: var(--on-night);
 }
 .quiz-loadout .quiz-help[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); color: var(--on-night); }
+
+/* Key badges (1 to 4): 4.5:1 text on their well in both themes, nested-in-control
+   8px corners (DESIGN.md radius scale). */
+.quiz-stage .quiz-choice-key { border-radius: var(--radius-inner); background: var(--muted); color: var(--foreground); }
+/* Dark: white on the lighter result colours measures 2.6:1 and 3.3:1, so the
+   result badges take night ink (6.4:1 and 5.1:1). */
+:root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--quiz-correct-border); color: var(--night-deep); }
+:root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { color: var(--night-deep); }
