@@ -90,6 +90,12 @@
   padding-bottom: calc(var(--chrome-nav, 0px) + 11rem);
 }
 @media (min-width: 760px) {
+/* The rail's width, published so fixed bars (ResultBand) can stay clear of it. The
+   1320px frame is centred, so on wide screens the rail starts that far in. */
+:root { --rail-width: calc(205px + max(0px, (100vw - 1320px) / 2)); }
+/* B7: the checked-answer band spans the content column, not the rail beneath it.
+   Raised specificity so it outranks ui.css's `left: 0` without touching that file. */
+:root [data-slot="result-band"] { left: var(--rail-width, 0px); }
 .main-content:has(> .writing-page) { padding-bottom: 12px; }
 .main-content {
     padding: 40px 36px 60px;
@@ -227,3 +233,8 @@
    registry's z-50 utility from here because the shadcn source stays untouched. */
 [data-slot="select-content"],
 [data-slot="popover-content"] { z-index: 60; }
+
+/* A select list never grows into the fixed bottom bar. */
+[data-slot="select-content"] {
+  max-height: min(320px, calc(var(--radix-select-content-available-height) - var(--chrome-nav, 0px)));
+}

@@ -339,7 +339,7 @@ export function ExpressWorldWords() {
                 <SelectTrigger id="word-go-to">
                   <SelectValue placeholder={t("A region")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper">
                   {filteredRegions.map((region) => (
                     <SelectItem key={region.id} value={String(region.order)}>
                       {region.title ?? t("Region {order}", { order: region.order })}
