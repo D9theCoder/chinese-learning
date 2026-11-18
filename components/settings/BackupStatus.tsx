@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { dismissBackupReminder, useBackupStatus } from "@/lib/backup/status";
 
 const noticeActionsClass =
-  "flex flex-col items-stretch justify-center gap-1.5 border-l border-border bg-background px-6 py-5 max-md:flex-row max-md:flex-wrap max-md:border-l-0 max-md:border-t max-md:px-[18px] max-md:py-3";
+  "flex flex-col items-stretch justify-center gap-1.5 border-l border-border dark:border-control-edge bg-background px-6 py-5 max-md:flex-row max-md:flex-wrap max-md:border-l-0 max-md:border-t max-md:px-[18px] max-md:py-3";
 
 export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
   const { t, language } = useLanguage();
@@ -38,7 +38,7 @@ export function BackupStatus({ reminder = false }: { reminder?: boolean }) {
   return (
     <>
       <section
-        className="my-6 grid grid-cols-1 items-stretch overflow-hidden rounded-(--radius) border border-border bg-surface md:grid-cols-[minmax(0,1fr)_auto]"
+        className="my-6 grid grid-cols-1 items-stretch overflow-hidden rounded-(--radius) border border-border dark:border-control-edge bg-surface md:grid-cols-[minmax(0,1fr)_auto]"
         role="status"
         aria-labelledby="backup-notice-title"
       >
