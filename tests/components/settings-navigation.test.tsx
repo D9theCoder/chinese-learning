@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { SettingsPage } from "@/components/settings/SettingsPage";
 
 let query = "";
@@ -49,5 +49,23 @@ describe("settings sections", () => {
     window.location.hash = "#backups";
     render(<SettingsPage />);
     expect(replace).toHaveBeenCalledWith("/settings?section=data#backups");
+  });
+
+  it("associates every setting switch with a real label element and 44px hit target", async () => {
+    render(<SettingsPage />);
+    const switches = screen.getAllByRole("switch");
+    expect(switches.length).toBeGreaterThanOrEqual(8);
+    for (const control of switches) {
+      const id = control.getAttribute("id");
+      expect(id).toBeTruthy();
+      const label = document.querySelector<HTMLLabelElement>(`label[for="${id}"]`);
+      expect(label).toBeTruthy();
+      expect(control.className).toContain("after:-inset-y-[10px]");
+    }
+    const first = switches[0]!;
+    const initial = first.getAttribute("aria-checked");
+    const firstLabel = document.querySelector<HTMLLabelElement>(`label[for="${first.getAttribute("id")}"]`)!;
+    fireEvent.click(firstLabel);
+    await waitFor(() => expect(first.getAttribute("aria-checked")).not.toBe(initial));
   });
 });

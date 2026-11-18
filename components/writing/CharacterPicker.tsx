@@ -324,6 +324,7 @@ export function CharacterPicker({
             <InputGroup>
               <InputGroupInput
                 id={`${id}-search`}
+                className="min-h-11!"
                 aria-label={t("Search characters")}
                 ref={search}
                 type="search"

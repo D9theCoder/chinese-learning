@@ -37,7 +37,7 @@ export function SettingRow({
     <div data-slot="setting-row" className={cn("setting-row", className)}>
       <div className="setting-row-text">
         {htmlFor ? (
-          <label id={labelId} htmlFor={htmlFor} className="setting-row-label">
+          <label id={labelId} htmlFor={htmlFor} className="setting-row-label cursor-pointer">
             {label}
           </label>
         ) : (
