@@ -43,6 +43,6 @@ tilt).
 
 ## Status
 
-Not wired into any screen: `PlanetArt` still renders the v1 `PlanetHsk1`
-until the comp is approved. The WebP export (§9 alternative A) waits until the
+Live: `PlanetView` renders it on the landing and the star chart (the v1 planet
+art was removed). The WebP export (§9 alternative A) waits until the
 owner agrees the fidelity.

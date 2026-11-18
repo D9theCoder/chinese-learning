@@ -274,7 +274,9 @@ Done since: ~~Word list and Grammar (§7): copybook paper pages that follow the 
 
 Done since: ~~Story wiring (§8): the region trail names the boss from `story.boss.name` ("Boss" until written), Ge-chan's line on the region screen is `afterWin` once the boss is beaten and `afterLoss` after a lost fight (else the hook), the fight intro shows the boss name and taunt and the result Ge-chan line (#72), and Lantern Haven's `arrival` scene plays once in place of the landing on a first visit (`landing/ArrivalScene.tsx`; seen flag in `localStorage` as `express-arrival-seen:<planet>`; Next, Begin, Skip the scene). The planet map summary now carries `arrival` (speakers named from the cast). Regions 1 to 5 have their story (#75); 6 to 15 are in progress, and `rules.storyRequired` flips to true when all 15 are written~~.
 
-Next: 11. Story batches for regions 6 to 15, then the flag.
+Done since: ~~Remove v1 (§12 step 10): the orbit-card map and Command Deck (`WorldMap.tsx`), `world.css` with its `--world-*` palette, the v1 planet, boss, Ge-chan, node and frame art (`art/PlanetArt`, `PlanetHsk1`, `PlanetHsk2`, `PlanetDormant`, `BossMonster`, `MonsterHsk1`, `GeChanCompanion`, `RegionNode`, `ArtFrame`, `world-art.css`) and the tests that asserted that markup. Nothing outside those files used them.~~
+
+Next: 11. Story batches for regions 11 to 15, then the flag.
 12. Remaining art (§9 items). A10 rollout (§10) can run at any time.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.
