@@ -60,7 +60,7 @@ public/sprites/ge-chan/  static exports for docs and the design system
   wrappers `float` (the idle bob) and `figure` (the night rim).
 - Each export's root carries `data-sprite="ge-chan"` and `data-mood`.
 - The art log entry goes in
-  `docs/kanban/ongoing/express-world-v2-art-log.md` (one line per advisor
+  `docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md` (one line per advisor
   item: date, item, commit).
 
 ## 3. Geometry and states

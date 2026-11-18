@@ -1,7 +1,7 @@
 # Boss reveal effects
 
 The hit, partial hit and whiff drawn over the boss while the reveal plays back
-the answers (`docs/kanban/ongoing/express-world-v2-02-world-build.md` §6.2).
+the answers (`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md` §6.2).
 Drawn by the advisor and pasted verbatim; the art log lists the commit.
 
 - `parts.ts`: `bossFxInner(kind)` for `hit`, `partial` and `miss`, viewBox

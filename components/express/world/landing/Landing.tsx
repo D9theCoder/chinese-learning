@@ -27,7 +27,7 @@ const ground = "relative flex-1 overflow-hidden bg-night-deep text-on-night";
  * The planet landing (`/express`): the planet's horizon fills the lower screen,
  * its regions are the lantern stars of a constellation above it, and Ge-chan
  * stands by one big Continue. Only the planet chip, Word list and Grammar sit
- * in the corners (docs/kanban/ongoing/express-world-v2-02-world-build.md §3).
+ * in the corners (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §3).
  */
 export function Landing({ planetId }: { planetId: string }) {
   const t = useT();

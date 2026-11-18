@@ -1,7 +1,7 @@
 # Region lantern star
 
 One star of the landing's constellation
-(`docs/kanban/ongoing/express-world-v2-02-world-build.md` §3). Drawn by the
+(`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md` §3). Drawn by the
 advisor in one item and pasted verbatim; the art log lists the commit.
 
 ## Files

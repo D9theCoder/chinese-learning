@@ -1,9 +1,9 @@
 # Lantern Haven (HSK 1 planet, v2 art)
 
 The v2 sample planet that sets the fidelity for the rest
-(`docs/kanban/ongoing/express-world-v2-02-world-build.md` §9). Drawn by the
+(`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md` §9). Drawn by the
 advisor one item per call and pasted verbatim; the art log
-(`docs/kanban/ongoing/express-world-v2-art-log.md`) lists each item's commit.
+(`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md`) lists each item's commit.
 
 ## Files
 
@@ -29,8 +29,9 @@ advisor one item per call and pasted verbatim; the art log
 | `RING_FRONT` | `ring` (`data-side="front"`), `ring-keyline`, … | Near half, with a dark keyline over land. |
 
 viewBox `0 0 320 320`; sphere centre (160,160), radius 112. Light comes from
-the upper left. Colours are literals from the copybook palette (no blue or
-purple); gradients are used inside the illustration only.
+the upper left. Colours are literals; Lantern Haven is green and gold (the other five planets
+each have their own hue, see their READMEs); gradients are used inside the
+illustration only.
 
 ## Motion
 
