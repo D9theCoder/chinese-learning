@@ -1,0 +1,43 @@
+/* Ink Spire (HSK 4 planet): motion only. The markup in parts.ts is the
+ * resting picture; under reduced motion or Celebrations off nothing here runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .planet-ink-spire:not([data-still]) [data-part="wash-drift"] {
+    animation: ink-spire-wash-drift 135s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-ink-spire:not([data-still]) [data-part="ring-ticks"] path {
+    animation: ink-spire-ring-turn 21s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-ink-spire:not([data-still]) [data-part="lamp"] {
+    animation-name: ink-spire-glow;
+    animation-duration: calc(3.9s + var(--i, 0) * 0.33s);
+    animation-delay: calc(var(--i, 0) * -1s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-ink-spire:not([data-still]) [data-part="beacon"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ink-spire-beacon 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes ink-spire-wash-drift {
+  to { transform: translateX(240px); }
+}
+
+@keyframes ink-spire-ring-turn {
+  to { stroke-dashoffset: -20px; }
+}
+
+@keyframes ink-spire-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes ink-spire-beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.5); }
+}
