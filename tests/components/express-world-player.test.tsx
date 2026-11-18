@@ -445,7 +445,7 @@ describe("PaperPlayer", () => {
     expect(document.querySelector('[data-boss-art][data-state="defeated"]')).toBeTruthy();
     expect(document.querySelector('[data-sprite="ge-chan"][data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
-    expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true);
+    await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true));
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);
   });
 });
