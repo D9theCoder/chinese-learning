@@ -208,3 +208,17 @@
 .world-player [data-slot="progress"][data-health] > span {
   background: var(--cinnabar);
 }
+
+/* Boss "Start the fight": the cinnabar tone on night ink measured 3.0:1 with the
+   dark-theme cinnabar. A world control in the cinnabar tone (matched by its
+   class token) takes the light-theme cinnabar (#c8423b) with white text
+   (4.9:1) and keeps its 3px deep-cinnabar edge. The utility sets the fill with
+   !important from the utilities layer, and for !important an earlier layer
+   wins, so the override lives in the components layer. */
+@layer components {
+  .world-player [data-slot="button"][class~="bg-cinnabar!"],
+  .world-player [data-slot="button"][class~="bg-cinnabar!"]:hover {
+    background-color: #c8423b !important;
+    color: #ffffff !important;
+  }
+}
