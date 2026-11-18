@@ -62,6 +62,20 @@
 .bottom-nav {
   --slide-bg: var(--accent);
   --slide-radius: var(--radius-control);
+  /* B4: five tabs stay on one row at any text size. The label follows the
+     learner's text size up to what a fifth of the phone width can hold, then
+     stops growing, so the labels never wrap or overlap. */
+  flex-wrap: nowrap;
+}
+.bottom-nav a {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: min(var(--type-micro), 3.4vw);
+}
+.bottom-nav a span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .main-content:has(> .writing-page) {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
@@ -111,9 +125,13 @@
 .brand-wordmark {
   min-width: 0;
   overflow-wrap: normal;
-  font-size: var(--type-brand);
+  /* Follows the text size up to what the phone header can hold beside its buttons. */
+  font-size: min(var(--type-brand), 5.2vw);
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  /* B4: at 200% text the name wraps onto two lines inside its own column
+     instead of running under the search and theme buttons. */
+  white-space: normal;
+  line-height: 1.15;
 }
 .brand-wordmark-ez { font-weight: 750; color: var(--selected-border); }
 .brand-wordmark-name { font-weight: 600; color: var(--primary); }
