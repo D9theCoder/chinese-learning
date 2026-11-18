@@ -1,8 +1,8 @@
 /**
  * Bamboo Reach (HSK 2), v2 planet art. Markup is the advisor's, pasted
  * verbatim (CLAUDE.md "Complex SVG work") from Lantern Haven's layers with a
- * pale celadon sea, one long grove continent, a river, drifting mist and a
- * jade-silver ring; `P` in each id is replaced by a per-instance prefix.
+ * cinnabar-red sea (recoloured from celadon), one long grove continent, a
+ * river, drifting mist and a rose-silver ring; `P` in each id is replaced by a per-instance prefix.
  *
  * Paint order: RING_BACK, ATMOSPHERE, SPHERE, HATCH, LAND, MIST, SHADE,
  * LAMPS, RING_FRONT. Every surface layer clips to `url(#P-clip)`.
@@ -13,15 +13,15 @@ export const BAMBOO_REACH_VIEWBOX = "0 0 320 320";
 const DEFS = `<defs>
   <clipPath id="P-clip"><circle cx="160" cy="160" r="112"/></clipPath>
   <radialGradient id="P-sea" gradientUnits="userSpaceOnUse" cx="118" cy="110" r="196">
-    <stop offset="0" stop-color="#f4f4f0"/>
-    <stop offset="0.22" stop-color="#cfe9da"/>
-    <stop offset="0.6" stop-color="#8fc0a6"/>
-    <stop offset="1" stop-color="#3f8f6b"/>
+    <stop offset="0" stop-color="#f4b3aa"/>
+    <stop offset="0.25" stop-color="#e2665e"/>
+    <stop offset="0.6" stop-color="#c8423b"/>
+    <stop offset="1" stop-color="#7a2220"/>
   </radialGradient>
   <radialGradient id="P-gloss">
     <stop offset="0" stop-color="#f4f4f0" stop-opacity="0.34"/>
-    <stop offset="0.6" stop-color="#cfe9da" stop-opacity="0.1"/>
-    <stop offset="1" stop-color="#cfe9da" stop-opacity="0"/>
+    <stop offset="0.6" stop-color="#f6d6cf" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#f6d6cf" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="P-limb" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="112">
     <stop offset="0.72" stop-color="#0e1420" stop-opacity="0"/>
@@ -35,14 +35,14 @@ const DEFS = `<defs>
   </radialGradient>
   <linearGradient id="P-rimlight" gradientUnits="userSpaceOnUse" x1="78" y1="72" x2="206" y2="214">
     <stop offset="0" stop-color="#f4f4f0" stop-opacity="0.9"/>
-    <stop offset="0.4" stop-color="#cfe9da" stop-opacity="0.4"/>
-    <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
+    <stop offset="0.4" stop-color="#f6d6cf" stop-opacity="0.4"/>
+    <stop offset="0.68" stop-color="#f6d6cf" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="P-air" gradientUnits="userSpaceOnUse" cx="150" cy="148" r="134">
-    <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
-    <stop offset="0.715" stop-color="#cfe9da" stop-opacity="0.46"/>
-    <stop offset="0.86" stop-color="#8fc0a6" stop-opacity="0.16"/>
-    <stop offset="1" stop-color="#8fc0a6" stop-opacity="0"/>
+    <stop offset="0.68" stop-color="#f6d6cf" stop-opacity="0"/>
+    <stop offset="0.715" stop-color="#f6d6cf" stop-opacity="0.46"/>
+    <stop offset="0.86" stop-color="#e29a92" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#e29a92" stop-opacity="0"/>
   </radialGradient>
 </defs>`;
 
@@ -51,14 +51,14 @@ const RING_BACK = `<g data-part="ring" data-side="back" transform="translate(160
   <defs>
     <linearGradient id="P-jade" gradientUnits="userSpaceOnUse" x1="-148" y1="-30" x2="148" y2="30">
       <stop offset="0" stop-color="#f4f4f0"/>
-      <stop offset="0.45" stop-color="#cfe9da"/>
-      <stop offset="1" stop-color="#8fc0a6"/>
+      <stop offset="0.45" stop-color="#f6d6cf"/>
+      <stop offset="1" stop-color="#e29a92"/>
     </linearGradient>
   </defs>
-  <path data-part="ring-band" d="M148 0A148 32.56 0 0 0 -148 0L-134 0A134 29.48 0 0 1 134 0Z" fill="#cfe9da" fill-opacity="0.2"/>
+  <path data-part="ring-band" d="M148 0A148 32.56 0 0 0 -148 0L-134 0A134 29.48 0 0 1 134 0Z" fill="#f6d6cf" fill-opacity="0.2"/>
   <g data-part="ring-ticks" fill="none" transform="scale(1 0.22)">
-    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#8fc0a6" stroke-width="8" stroke-dasharray="1 3"/>
-    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#cfe9da" stroke-width="12" stroke-dasharray="1.2 18.8"/>
+    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#e29a92" stroke-width="8" stroke-dasharray="1 3"/>
+    <path d="M141 0A141 141 0 0 0 -141 0" pathLength="120" stroke="#f6d6cf" stroke-width="12" stroke-dasharray="1.2 18.8"/>
   </g>
   <g data-part="ring-lines" fill="none" stroke="url(#P-jade)" stroke-width="1.6" stroke-linecap="round">
     <path d="M148 0A148 32.56 0 0 0 -148 0"/>
@@ -69,7 +69,7 @@ const RING_BACK = `<g data-part="ring" data-side="back" transform="translate(160
 /** Behind the sphere: offset glow (thick toward the light) and a fine outline. */
 const ATMOSPHERE = `<g data-part="atmosphere">
   <circle cx="150" cy="148" r="134" fill="url(#P-air)"/>
-  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#8fc0a6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#e29a92" stroke-opacity="0.5" stroke-width="1.5"/>
 </g>`;
 
 const SPHERE = `<g data-part="sphere" clip-path="url(#P-clip)">
@@ -88,7 +88,7 @@ const HATCH = `<g data-part="hatch" clip-path="url(#P-clip)" fill="none">
       </g>
     </defs>
     <use href="#P-lat" transform="translate(0 1.4)" stroke="#f4f4f0" stroke-opacity="0.5" stroke-width="0.9"/>
-    <use href="#P-lat" stroke="#173a2c" stroke-opacity="0.4" stroke-width="1.1"/>
+    <use href="#P-lat" stroke="#5a1816" stroke-opacity="0.4" stroke-width="1.1"/>
   </g>
   <g data-part="night-hatch" stroke="#0e1420" stroke-opacity="0.55" stroke-width="1">
     <circle cx="112" cy="104" r="86" stroke-opacity="0.12" stroke-width="0.6"/>
@@ -130,7 +130,7 @@ const LAND = `<g data-part="land" clip-path="url(#P-clip)">
     </g>
     <path id="P-river" d="M166 98C176 112 160 124 172 138C182 150 198 152 198 170C198 186 186 194 192 210C196 222 202 236 196 253M214 150C208 156 202 160 198 168"/>
   </defs>
-  <use data-part="shallows" href="#P-landmass" fill="none" stroke="#3f8f6b" stroke-opacity="0.24" stroke-width="7" stroke-linejoin="round"/>
+  <use data-part="shallows" href="#P-landmass" fill="none" stroke="#e2665e" stroke-opacity="0.3" stroke-width="7" stroke-linejoin="round"/>
   <use data-part="terrain" href="#P-landmass" fill="url(#P-terrain)"/>
   <g data-part="ridges" fill="#173a2c" fill-opacity="0.3">
     <path d="M138 96C146 88 164 88 176 96C186 103 190 116 182 124C172 132 152 130 142 122C134 115 132 104 138 96Z"/>
@@ -162,7 +162,7 @@ const MIST = `<g data-part="mist" clip-path="url(#P-clip)" transform="rotate(14 
       <path d="M156 230Q184 222 214 225Q232 226 242 231Q222 236 194 235Q170 235 156 230Z"/>
     </g>
     <g id="P-misttile">
-      <use data-part="mist-shadow" href="#P-bands" transform="translate(2 3)" fill="#173a2c" fill-opacity="0.2"/>
+      <use data-part="mist-shadow" href="#P-bands" transform="translate(2 3)" fill="#5a1816" fill-opacity="0.2"/>
       <use data-part="bands" href="#P-bands" fill="#f4f4f0" fill-opacity="0.66"/>
     </g>
   </defs>
@@ -209,10 +209,10 @@ const RING_FRONT = `<g data-part="ring" data-side="front" transform="translate(1
   <g data-part="ring-keyline" opacity="0.5">
     <path d="M-148 0A148 32.56 0 0 0 148 0L134 0A134 29.48 0 0 1 -134 0Z" fill="#0e1420" stroke="#0e1420" stroke-width="3" stroke-linejoin="round"/>
   </g>
-  <path data-part="ring-band" d="M-148 0A148 32.56 0 0 0 148 0L134 0A134 29.48 0 0 1 -134 0Z" fill="#cfe9da" fill-opacity="0.2"/>
+  <path data-part="ring-band" d="M-148 0A148 32.56 0 0 0 148 0L134 0A134 29.48 0 0 1 -134 0Z" fill="#f6d6cf" fill-opacity="0.2"/>
   <g data-part="ring-ticks" fill="none" transform="scale(1 0.22)">
-    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#8fc0a6" stroke-width="8" stroke-dasharray="1 3"/>
-    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#cfe9da" stroke-width="12" stroke-dasharray="1.2 18.8"/>
+    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#e29a92" stroke-width="8" stroke-dasharray="1 3"/>
+    <path d="M-141 0A141 141 0 0 0 141 0" pathLength="120" stroke="#f6d6cf" stroke-width="12" stroke-dasharray="1.2 18.8"/>
   </g>
   <g data-part="ring-lines" fill="none" stroke="url(#P-jade)" stroke-width="1.6" stroke-linecap="round">
     <path d="M-148 0A148 32.56 0 0 0 148 0"/>

@@ -1,7 +1,7 @@
 /**
  * Jade Harbour (HSK 3), v2 planet art. Markup is the advisor's, pasted
  * verbatim (CLAUDE.md "Complex SVG work") from Lantern Haven's layers with a
- * deep jade sea, a pale stone continent curled round a harbour bay, thin
+ * deep blue sea (recoloured from jade), a pale stone continent curled round a harbour bay, thin
  * drifting cirrus, a sweeping lighthouse beam and a cinnabar-bronze ring; `P`
  * in each id is replaced by a per-instance prefix.
  *
@@ -14,15 +14,15 @@ export const JADE_HARBOUR_VIEWBOX = "0 0 320 320";
 const DEFS = `<defs>
   <clipPath id="P-clip"><circle cx="160" cy="160" r="112"/></clipPath>
   <radialGradient id="P-sea" gradientUnits="userSpaceOnUse" cx="118" cy="110" r="196">
-    <stop offset="0" stop-color="#3f8f6b"/>
-    <stop offset="0.3" stop-color="#27604a"/>
-    <stop offset="0.62" stop-color="#173a2c"/>
+    <stop offset="0" stop-color="#4a7db5"/>
+    <stop offset="0.3" stop-color="#2a5a92"/>
+    <stop offset="0.62" stop-color="#12294a"/>
     <stop offset="1" stop-color="#0e1420"/>
   </radialGradient>
   <radialGradient id="P-gloss">
     <stop offset="0" stop-color="#f4f4f0" stop-opacity="0.34"/>
-    <stop offset="0.6" stop-color="#cfe9da" stop-opacity="0.1"/>
-    <stop offset="1" stop-color="#cfe9da" stop-opacity="0"/>
+    <stop offset="0.6" stop-color="#d3e4f5" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#d3e4f5" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="P-limb" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="112">
     <stop offset="0.72" stop-color="#0e1420" stop-opacity="0"/>
@@ -36,14 +36,14 @@ const DEFS = `<defs>
   </radialGradient>
   <linearGradient id="P-rimlight" gradientUnits="userSpaceOnUse" x1="78" y1="72" x2="206" y2="214">
     <stop offset="0" stop-color="#f4f4f0" stop-opacity="0.9"/>
-    <stop offset="0.4" stop-color="#cfe9da" stop-opacity="0.4"/>
-    <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
+    <stop offset="0.4" stop-color="#d3e4f5" stop-opacity="0.4"/>
+    <stop offset="0.68" stop-color="#d3e4f5" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="P-air" gradientUnits="userSpaceOnUse" cx="150" cy="148" r="134">
-    <stop offset="0.68" stop-color="#cfe9da" stop-opacity="0"/>
-    <stop offset="0.715" stop-color="#cfe9da" stop-opacity="0.46"/>
-    <stop offset="0.86" stop-color="#8fc0a6" stop-opacity="0.16"/>
-    <stop offset="1" stop-color="#8fc0a6" stop-opacity="0"/>
+    <stop offset="0.68" stop-color="#d3e4f5" stop-opacity="0"/>
+    <stop offset="0.715" stop-color="#d3e4f5" stop-opacity="0.46"/>
+    <stop offset="0.86" stop-color="#8fb4de" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#8fb4de" stop-opacity="0"/>
   </radialGradient>
 </defs>`;
 
@@ -70,7 +70,7 @@ const RING_BACK = `<g data-part="ring" data-side="back" transform="translate(160
 /** Behind the sphere: offset glow (thick toward the light) and a fine outline. */
 const ATMOSPHERE = `<g data-part="atmosphere">
   <circle cx="150" cy="148" r="134" fill="url(#P-air)"/>
-  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#8fc0a6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="160" cy="160" r="112.75" fill="none" stroke="#8fb4de" stroke-opacity="0.5" stroke-width="1.5"/>
 </g>`;
 
 const SPHERE = `<g data-part="sphere" clip-path="url(#P-clip)">
@@ -88,8 +88,8 @@ const HATCH = `<g data-part="hatch" clip-path="url(#P-clip)" fill="none">
         <path d="M-85.8 70.2A85.8 18.9 0 0 0 85.8 70.2"/>
       </g>
     </defs>
-    <use href="#P-lat" transform="translate(0 1.4)" stroke="#cfe9da" stroke-opacity="0.22" stroke-width="0.9"/>
-    <use href="#P-lat" stroke="#173a2c" stroke-opacity="0.6" stroke-width="1.1"/>
+    <use href="#P-lat" transform="translate(0 1.4)" stroke="#d3e4f5" stroke-opacity="0.22" stroke-width="0.9"/>
+    <use href="#P-lat" stroke="#12294a" stroke-opacity="0.6" stroke-width="1.1"/>
   </g>
   <g data-part="night-hatch" stroke="#0e1420" stroke-opacity="0.55" stroke-width="1">
     <circle cx="112" cy="104" r="86" stroke-opacity="0.12" stroke-width="0.6"/>
@@ -116,7 +116,7 @@ const LAND = `<g data-part="land" clip-path="url(#P-clip)">
     <linearGradient id="P-terrain" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="250" y2="240">
       <stop offset="0" stop-color="#f4f4f0"/>
       <stop offset="0.55" stop-color="#efefeb"/>
-      <stop offset="1" stop-color="#cfe9da"/>
+      <stop offset="1" stop-color="#d3e4f5"/>
     </linearGradient>
     <g id="P-landmass">
       <path d="M136 160C134 146 142 130 156 122C170 114 190 112 206 118C224 124 240 136 248 152C256 168 254 190 246 206C238 222 222 234 204 238C186 242 166 238 152 228C140 220 132 206 134 194C136 188 146 188 154 190C162 193 176 204 186 202C200 200 210 190 210 176C210 162 200 152 186 150C174 148 164 152 158 160C152 166 142 166 136 160Z"/>
@@ -125,19 +125,19 @@ const LAND = `<g data-part="land" clip-path="url(#P-clip)">
       <path d="M110 192C112 188 119 189 121 193C122 197 118 200 114 199C111 198 109 195 110 192Z"/>
     </g>
   </defs>
-  <g data-part="bay" fill="#6fb391" fill-opacity="0.55">
+  <g data-part="bay" fill="#7fb0dd" fill-opacity="0.55">
     <circle cx="184" cy="176" r="30"/>
     <ellipse cx="146" cy="176" rx="18" ry="13"/>
   </g>
-  <path data-part="waves" fill="none" stroke="#cfe9da" stroke-opacity="0.4" stroke-width="1" stroke-linecap="round" d="M62 150q5 -3 10 0M80 162q5 -3 10 0M64 178q5 -3 10 0M84 186q5 -3 10 0M76 202q5 -3 10 0M96 214q5 -3 10 0M116 236q5 -3 10 0M134 98q5 -3 10 0M176 96q5 -3 10 0M124 180q4 -2.5 8 0M168 172q5 -3 10 0M186 186q5 -3 10 0M190 164q5 -3 10 0"/>
-  <use data-part="shallows" href="#P-landmass" fill="none" stroke="#8fc0a6" stroke-opacity="0.4" stroke-width="8" stroke-linejoin="round"/>
+  <path data-part="waves" fill="none" stroke="#d3e4f5" stroke-opacity="0.4" stroke-width="1" stroke-linecap="round" d="M62 150q5 -3 10 0M80 162q5 -3 10 0M64 178q5 -3 10 0M84 186q5 -3 10 0M76 202q5 -3 10 0M96 214q5 -3 10 0M116 236q5 -3 10 0M134 98q5 -3 10 0M176 96q5 -3 10 0M124 180q4 -2.5 8 0M168 172q5 -3 10 0M186 186q5 -3 10 0M190 164q5 -3 10 0"/>
+  <use data-part="shallows" href="#P-landmass" fill="none" stroke="#8fb4de" stroke-opacity="0.4" stroke-width="8" stroke-linejoin="round"/>
   <use data-part="terrain" href="#P-landmass" fill="url(#P-terrain)"/>
-  <path data-part="terraces" fill="none" stroke="#8fc0a6" stroke-opacity="0.9" stroke-width="1.1" stroke-linecap="round" d="M162.2 144.9A38 38 0 1 1 162.2 207.1M159 132.7A50 50 0 1 1 159 219.3M234.2 147A58 58 0 0 1 213 226.2M90 122Q100 116 112 120"/>
+  <path data-part="terraces" fill="none" stroke="#8fb4de" stroke-opacity="0.9" stroke-width="1.1" stroke-linecap="round" d="M162.2 144.9A38 38 0 1 1 162.2 207.1M159 132.7A50 50 0 1 1 159 219.3M234.2 147A58 58 0 0 1 213 226.2M90 122Q100 116 112 120"/>
   <g data-part="roofs">
     <path fill="#c8423b" d="M171.2 143.5h3v3h-3zM182.5 141.5h3v3h-3zM193.8 143.5h3v3h-3zM205.8 151.2h3v3h-3zM148.5 140.5h3v3h-3zM152.5 129.5h3v3h-3zM98.5 114.5h3v3h-3z"/>
     <path fill="#b4872a" d="M171.1 132h3v3h-3zM190.1 131.2h3v3h-3zM207.7 138.5h3v3h-3zM220.6 152.5h3v3h-3z"/>
   </g>
-  <use data-part="coast" href="#P-landmass" fill="none" stroke="#173a2c" stroke-width="1.5" stroke-linejoin="round"/>
+  <use data-part="coast" href="#P-landmass" fill="none" stroke="#12294a" stroke-width="1.5" stroke-linejoin="round"/>
 </g>`;
 
 /** High thin cirrus; a 240-unit tile drawn twice for a seamless drift. */
