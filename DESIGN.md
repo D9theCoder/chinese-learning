@@ -63,7 +63,7 @@ colors:
   quiz-correct-border: "#3f8a6f"
   quiz-wrong-bg: "#fbe5e1"
   quiz-wrong-text: "#7d211d"
-  night-control-edge: "#0b1120"
+  night-control-edge: "#425078"
   night-hairline: "#26304a"
   star-dim: "#4a5470"
   boss-ground: "#2a1416"
@@ -326,9 +326,9 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 
 **Printed rules and corner grids.** `rule` (`#8fc0a6`, dark `#2f5a47`) outlines copybook practice cells; `rule-guide` (`#c4dfd0`, dark `#234536`) draws the dashed centre guides inside a cell. Clickable cards use `card-paper-rule` to paint a faint 20px copybook grid faded out across the lower-right corner (`radial-gradient` to the card background) so text contrast stays unchanged in both themes. Both are decorative copybook print: anything that must meet 3:1 still uses `control-border`.
 
-**Cinnabar and area accents.** `cinnabar` (`#c8423b`, dark `#e2665e`) stamps finished work via `Seal`, accents the Review area (`area-review`), and colours streak flames (the writing day streak), never errors. Gold (`gold`, `gold-deep`, `glow`) scores the quiz, rewards, saved hub attention, and brush marks; in the Express world it is also the linework (orbits, the route, lit lanterns, level stars, the boss shield). Stage A10 adds subtle area-accent tokens (`area-lessons` grid-green, `area-review` cinnabar, `area-quiz` night ink / paper-warm `#e8e5df` dark, `area-writing` ink, `area-saved` warm gold) used only as an icon cell or faded corner wash — never a top accent rule or a full saturated card fill.
+**Cinnabar and area accents.** `cinnabar` (`#c8423b`, dark `#e2665e`) stamps finished work via `Seal`, accents the Review area (`area-review`), and colours streak flames (the writing day streak), never errors. The seal glyph in quiz art sits on dark cinnabar at 3.04:1; it is 32px bold, so it is held to the 3:1 large-text floor rather than 4.5:1, and must stay at that size or larger. Gold (`gold`, `gold-deep`, `glow`) scores the quiz, rewards, saved hub attention, and brush marks; in the Express world it is also the linework (orbits, the route, lit lanterns, level stars, the boss shield). Stage A10 adds subtle area-accent tokens (`area-lessons` grid-green, `area-review` cinnabar, `area-quiz` night ink / paper-warm `#e8e5df` dark, `area-writing` ink, `area-saved` warm gold) used only as an icon cell or faded corner wash — never a top accent rule or a full saturated card fill.
 
-**The Selection Rule.** Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability. Navigation and quiz modes and chapters are the one sanctioned exception: they use a filled `primary` indicator (see Selection under Quiz), and segmented controls use a raised thumb with a `primary` label. In every theme the selected option is the highest-emphasis state in its group: its face is at least 1.5:1 against the idle face or track, and in the dark theme it is never darker than the idle option (a `surface`-coloured thumb or chip on a darker or equal track fails this).
+**The Selection Rule.** Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability. Navigation and quiz modes and chapters are the one sanctioned exception: they use a filled `primary` indicator (see Selection under Quiz), and segmented controls use a raised thumb with a `primary` label. In every theme the selected option is the highest-emphasis state in its group: its face is at least 1.5:1 against the idle face or track, and in the dark theme it is never darker than the idle option (a `surface`-coloured thumb or chip on a darker or equal track fails this). In the dark theme the selected thumb or chip lifts its face by mixing 30% `primary` into `surface` (`color-mix(in srgb, var(--surface) 70%, var(--primary))`); no new token is added. In the light theme the segmented thumb is `surface` on the `muted` track (about 1.2:1), so the 1.5:1 face rule is waived there and the selection is carried by the raised thumb, its 3px edge and the `primary` label instead.
 
 ## Typography
 
@@ -437,7 +437,7 @@ CI with no design check. The owner's review found:
   Haven", "Back to The Flag Bridge"); in a boss it is "Leave the fight" (✕).
 - **Our palette only, the same in both app themes.** Ground `night-deep`
   `#141c2e`; raised night controls `night` `#1f2a44` with a 3px `night-control-edge`
-  (`#0b1120`) bottom edge; text `on-night` `#f4f4f0` and `on-night-muted` `#b8b4ab`; `gold`
+  (`#425078`, lighter than the `night` face so the edge stays visible) bottom edge; text `on-night` `#f4f4f0` and `on-night-muted` `#b8b4ab`; `gold`
   `#e3b54f` / `gold-deep` `#b4872a` / `glow` `#ffd27a` for linework, orbits,
   lit lanterns, stars, the shield and the score; `cinnabar` `#c8423b` (and
   `#e2665e` on night, `#8f2a27` for its edge) for the boss, its taunt and
@@ -457,7 +457,7 @@ CI with no design check. The owner's review found:
   "Command Deck", "Route", "Telemetry".
 - **Anything pressable is a raised control; everything else is ground.** No
   outlined card grids and no card around content that is not one press target.
-  Raised night control: `#1f2a44`, `12px` corners, 3px `#0b1120` bottom edge,
+  Raised night control: `#1f2a44`, `12px` corners, 3px `#425078` bottom edge,
   collapsing to 1px on press. Primary action on night: paper-white
   (`on-night` ground, `night-deep` text, 3px `on-night-edge` `#b8b4ab`
   bottom edge).
@@ -508,7 +508,7 @@ CI with no design check. The owner's review found:
 - **Boss.** Intro: the boss art large on a faint cinnabar floor, its name and
   taunt from the story (`#e2665e` italic), "12 questions. Beat it with 75% or
   more." and "You see your answers only at the end.", Ge-chan with one line,
-  **Start the fight** (cinnabar raised button, `on-night` text). Fight: "Question
+  **Start the fight** (cinnabar raised button: the light-theme `cinnabar` `#c8423b` face with `#ffffff` text, 4.89:1, in both app themes, because `on-night` text measures only 4.43:1 there). Fight: "Question
   N of 12", the boss inside a **12-segment shield** (8-unit round `gold` arcs;
   an answered segment turns `on-night-muted` at 35% with a white crack,
   **identical for right and wrong answers**), the question on quiz paper
@@ -774,7 +774,7 @@ Review's housekeeping is one secondary "Deck · N" button in the Review hero (ou
 
 ### Navigation
 
-Desktop links pair (22px) owned icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They share one row at the default text size and wrap into additional rows when enlarged labels need room. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
+Desktop links pair (22px) owned icons with English labels. Active destinations use indigo ink (`primary`) fills and white text; inactive links use quiet ink and soft paper-grey hover. The fixed mobile bar contains Home, Learn, Practice, Review, and Search. Learn groups Textbook lessons and Express Learn; Practice groups Handwriting and Quiz. The two hubs use flat, divider-separated navigation rows with an icon, a clear label, a short explanation, and a forward affordance. Below an 18rem container width, rows place their icons above full-width text so narrow screens and enlarged text retain readable activity names. An optional Continue action restores the latest saved activity within that group using the existing study-position records; Quiz retains its own unfinished-run continuation on its setup page. Desktop navigation keeps its original links, labels, order, icons, and separator. The mobile bar’s flexible items have a 4em basis relative to their label text, a min-content width, and minimum height (48px). They always share one row: the label follows the learner's text size up to `min(0.75rem, 3.4vw)` and then stops growing, so five labels never wrap, overlap or push the bar taller at 200% text. Keep complete labels readable, derive accessible names from the visible text, and retain all five destinations. Main-content clearance and the phone section-map offset scale in rem so expanded navigation does not obscure the end of a task. Active icons get a grid-green (`accent`) backing. Mobile label text is (0.75rem) at weight (600), an observed compact exception to the body scale. Settings remains a secondary rail link and a phone header link. All destinations, including Vocabulary and Settings, use route-aware `aria-current` treatment.
 
 At enlarged text sizes, desktop labels may wrap within the fixed rail and their
 icons must not shrink. Vocabulary scope fieldsets shrink to the available
