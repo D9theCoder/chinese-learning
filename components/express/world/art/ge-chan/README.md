@@ -1,8 +1,8 @@
 # Ge-chan sprite
 
 Ge-chan's full-body, anime-style sprite for the Express world (v2). Handoff:
-`docs/kanban/ongoing/express-world-v2-01-ge-chan-sprite.md`; art log:
-`docs/kanban/ongoing/express-world-v2-art-log.md`.
+`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-01-ge-chan-sprite.md`; art log:
+`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md`.
 
 | File | What |
 | --- | --- |

@@ -1,7 +1,7 @@
 /**
  * Ge-chan's full-body sprite: the advisor-written SVG, pasted verbatim.
- * Logged in docs/kanban/ongoing/express-world-v2-art-log.md; rules in
- * docs/kanban/ongoing/express-world-v2-01-ge-chan-sprite.md.
+ * Logged in docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md; rules in
+ * docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-01-ge-chan-sprite.md.
  *
  * This file is the single source of the art. `GeChanSprite.tsx` renders it and
  * `npm run sprites:export` writes the static SVGs in public/sprites/ge-chan/.

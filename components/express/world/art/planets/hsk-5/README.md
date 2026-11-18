@@ -2,7 +2,7 @@
 
 Follows Lantern Haven's pattern (`../hsk-1/README.md`): written by the advisor,
 one item per call, pasted verbatim; the art log
-(`docs/kanban/ongoing/express-world-v2-art-log.md`) lists the commit.
+(`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md`) lists the commit.
 
 ## Files
 

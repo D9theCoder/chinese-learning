@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T13:00:00Z",
+  "generatedAt": "2026-11-18T12:00:00Z",
   "title": "Design System: Chinese learning",
   "extensions": {
     "colorMeta": {
@@ -1198,6 +1198,30 @@
       "description": "Express world v2 landing. Regions are lantern stars on a dotted route: lit (boss beaten) = glow disc with an on-night ring and a soft halo, and a solid gold line to the next star; current = on-night disc with a 3px gold ring, name and one line beneath; not started = small #4a5470 dot. Each star is a 44px named control.",
       "html": "<div class=\"ds-w-stage ds-w-sky\"><svg aria-hidden=\"true\" width=\"320\" height=\"120\" viewBox=\"0 0 320 120\"><path d=\"M40 90 Q120 40 170 60 Q230 80 290 30\" fill=\"none\" stroke=\"#b8b4ab\" stroke-opacity=\".35\" stroke-dasharray=\"2 5\"/><path d=\"M40 90 Q120 40 170 60\" fill=\"none\" stroke=\"#e3b54f\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"90\" r=\"20\" fill=\"#ffd27a\" opacity=\".16\"/><circle cx=\"40\" cy=\"90\" r=\"7\" fill=\"#ffd27a\" stroke=\"#f4f4f0\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"60\" r=\"9\" fill=\"#f4f4f0\" stroke=\"#e3b54f\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"30\" r=\"4.5\" fill=\"#4a5470\" stroke=\"#b8b4ab\"/></svg><p class=\"ds-w-cap\"><b>The Flag Bridge</b><br><span class=\"ds-w-muted\">2 of 5 levels done</span></p></div>",
       "css": ".ds-w-stage{padding:16px;background:#141c2e;color:#f4f4f0;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;}.ds-w-sky p{margin:4px 0 0 120px;font-size:.8125rem;}.ds-w-muted{color:#b8b4ab;}"
+    },
+    {
+      "name": "Planet set",
+      "kind": "illustration",
+      "refersTo": "world-planets",
+      "description": "Express world v2. The six HSK planets share one construction (a 112-radius sphere lit from the upper left, a tilted ring, land, weather, night shade, lights) and each its own hue so the star chart reads at a glance: Lantern Haven green and gold, Bamboo Reach red, Jade Harbour blue, Ink Spire parchment gold, Silk Meadow plum, Moon Archive charcoal. Hues and gradients live inside the illustrations only; UI around them stays on the night palette. The focused planet is the live SVG, the rest are pre-rendered WebPs. This preview is a flat stand-in for the art.",
+      "html": "<div class=\"ds-w-stage ds-w-planets\"><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#6fb391 0,#3f8f6b 55%,#173a2c)\"><i style=\"background:#ecd08a\"></i></span><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#f4b3aa 0,#c8423b 55%,#7a2220)\"><i style=\"background:#3f8f6b\"></i></span><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#4a7db5 0,#2a5a92 55%,#12294a)\"><i style=\"background:#efefeb\"></i></span><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#f4f4f0 0,#ecd08a 55%,#b4872a)\"><i style=\"background:#68635a\"></i></span><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#c9a6d6 0,#8a5a9e 55%,#2a1838)\"><i style=\"background:#f6dcd2\"></i></span><span class=\"ds-w-planet\" style=\"background:radial-gradient(circle at 34% 30%,#a39e94 0,#3a3732 55%,#0a0908)\"><i style=\"background:#dedad2\"></i></span></div>",
+      "css": ".ds-w-stage{display:flex;gap:12px;flex-wrap:wrap;padding:16px;background:#141c2e;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;}.ds-w-planet{position:relative;display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px #b4872a66;}.ds-w-planet i{position:absolute;left:44%;top:46%;width:34%;height:26%;border-radius:50%;opacity:.9;}"
+    },
+    {
+      "name": "Boss shield and health",
+      "kind": "custom",
+      "refersTo": "world-boss-shield",
+      "description": "Express world v2 boss fight. A ring of 12 round gold arcs around the boss, one per question; an answered segment dims to on-night-muted at 35% with a white crack, identical for right and wrong answers. The boss health bar is square, #2a1416 with a #8f2a27 border, draining in cinnabar to empty exactly at the pass mark.",
+      "html": "<div class=\"ds-w-stage\"><svg aria-hidden=\"true\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\" fill=\"none\" stroke-linecap=\"round\"><g stroke=\"#e3b54f\" stroke-width=\"5\"><path d=\"M60 8A52 52 0 0 1 78 10.6\"/><path d=\"M92 18.6A52 52 0 0 1 105 33\"/><path d=\"M110.6 42A52 52 0 0 1 112 60\"/></g><g stroke=\"#b8b4ab\" stroke-opacity=\".35\" stroke-width=\"5\"><path d=\"M110.6 78A52 52 0 0 1 105 87\"/><path d=\"M92 101.4A52 52 0 0 1 78 109.4\"/><path d=\"M60 112A52 52 0 0 1 42 109.4\"/></g><circle cx=\"60\" cy=\"60\" r=\"22\" fill=\"#2a1416\" stroke=\"#c8423b\" stroke-width=\"2\"/></svg><div class=\"ds-w-health\" role=\"img\" aria-label=\"Boss health 60%\"><span></span></div></div>",
+      "css": ".ds-w-stage{display:grid;justify-items:center;gap:12px;padding:16px;background:#141c2e;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;}.ds-w-health{width:160px;height:12px;background:#2a1416;border:2px solid #8f2a27;}.ds-w-health span{display:block;width:60%;height:100%;background:#c8423b;}"
+    },
+    {
+      "name": "Search result card",
+      "kind": "card",
+      "refersTo": "search-result",
+      "description": "Stage A10. A grammar or sentence search result is one press target: 1px control border, 3px control-edge bottom edge that collapses on press, 16px radius, a faint ruled lower-right corner with the Lessons tint, no drop shadow. The section map cells take the 3px edge only.",
+      "html": "<article class=\"ds-result\"><h3>S+V+O</h3><p>The word order of a sentence with a verbal predicate.</p></article>",
+      "css": ".ds-result{padding:16px 20px;border:1px solid #bdb8ac;border-bottom:3px solid #68635a;border-radius:16px;background:#fff linear-gradient(135deg,transparent 70%,rgba(63,143,107,.08));font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;color:#1a2233;}.ds-result h3{margin:0 0 4px;font-size:1.0625rem;}.ds-result p{margin:0;font-size:.9375rem;color:#4a4a44;}@media (prefers-reduced-motion:no-preference){.ds-result:active{border-bottom-width:1px;padding-top:18px;}}"
     }
   ],
   "narrative": {

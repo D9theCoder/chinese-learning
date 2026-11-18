@@ -1,7 +1,7 @@
 # Boss shield
 
 The ring of brass segments around the boss during a fight and a shadow duel
-(`docs/kanban/ongoing/express-world-v2-02-world-build.md` §6.2). Drawn by the
+(`docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md` §6.2). Drawn by the
 advisor and pasted verbatim; the art log lists the commit.
 
 - `parts.ts`: `bossShieldInner(count, cracked, fresh)`, viewBox `0 0 320 320`;

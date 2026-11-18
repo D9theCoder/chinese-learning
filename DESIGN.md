@@ -395,12 +395,13 @@ Phone content stays in one reading column above the safe-area-aware bottom bar (
 
 The owner approved the v2 comp on 2026-11-17:
 [Express World v2 Mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE)
-(ten screens; the spec is `docs/kanban/ongoing/express-world-v2-02-world-build.md`
-§11). Build the world screens to match it. **The v1 world as built (Stage C2:
-`components/express/world/world.css`, the `--world-*` palette, the orbit-card
-map, the Command Deck, `.world-tag`, `WorldCard`) is superseded.** It stays in
-the code only until the v2 screens replace it; never copy its colours, cards
-or layouts into new work, and delete each v1 piece in the change that replaces it.
+(ten screens; the spec is `docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md`
+§11) and the world is built to it. **The v1 world (Stage C2: `world.css`, the
+`--world-*` palette, the orbit-card map, the Command Deck, `.world-tag`,
+`WorldCard`, the v1 planet and boss art) has been removed (#79).** Never
+reintroduce its colours, cards or layouts; extend the v2 screens and art
+instead. The departures from the comp that shipped are listed in the spec's
+build order (§12).
 
 **What v1 got wrong (do not repeat).** The first world passed review on green
 CI with no design check. The owner's review found:
@@ -443,10 +444,10 @@ CI with no design check. The owner's review found:
   seals; grid green (`accent` `#cfe9da`, `leaf` `#3f8f6b`) for selection and
   Ge-chan's name; unvisited stars `star-dim` (`#4a5470`); the dark navigation's
   divider `night-hairline` (`#26304a`); the boss tile and health track
-  `boss-ground` (`#2a1416`). **No blue or purple, no new
-  `--world-*` colours, no gradient washes on any UI surface.** Gradients are
-  allowed inside illustrations only (planets, Ge-chan, bosses) for light and
-  shade.
+  `boss-ground` (`#2a1416`). **No blue or purple on any UI surface, no new
+  colour tokens beyond these, no gradient washes.** Gradients and hues are
+  allowed inside illustrations only (planets, Ge-chan, bosses), for light and
+  shade: the planets are drawn in their own hues (see Art and motion).
 - **No tags, no eyebrows, no jargon.** Status is an object's shape or light
   plus one plain sentence-case line ("2 of 5 levels done", "1 of 15 lanterns
   lit", "Coming later", "Not ready yet"). Only two names appear: the planet
@@ -477,11 +478,15 @@ CI with no design check. The owner's review found:
   thumb reach: Ge-chan (standing sprite) with one line in a paper speech
   bubble (`on-night` ground, `night` text, `16px` corners) and **Continue**,
   the paper-white primary action naming the region and level ("The Flag
-  Bridge, level 3"; "Start" on a first visit). No other cards.
+  Bridge, level 3"; "Start" on a first visit). No other cards. A planet's
+  first visit plays its **arrival scene** in place of the landing (Ge-chan and
+  the cast in a few paper speech bubbles, **Next**, **Begin**, **Skip the
+  scene**; seen once, remembered in `localStorage`).
 - **Star chart.** Full screen on `night-deep`, a sparse starfield, concentric
   orbit circles in 1px `gold` at 18–34% opacity. The current planet sits in
-  its frame (the armillary frame is owed; the comp shows plain gold rings)
-  with its name on a 1px `gold` hairline beneath and "You are here". Locked
+  its armillary frame (`ArmillaryFrame`: meridian, equator and ecliptic in
+  gold) and is the only live, animated planet; other open planets show their
+  pre-rendered WebP. Its name on a 1px `gold` hairline beneath and "You are here". Locked
   planets are dark discs (`night`, 1px `gold-deep` ring) with the name on a
   `gold-deep` hairline and "Coming later"; selecting one explains, it never
   navigates. Phone: planets on a gentle vertical orbit, all on one 390px
@@ -511,33 +516,61 @@ CI with no design check. The owner's review found:
   **Next**. Reveal: the shield gone, the defeated boss, a square `cinnabar`
   seal beside "Boss defeated" (or Ge-chan worried and "The boss survived"),
   "You scored 83%. The pass mark is 75%." (score in `gold`), the boss health
-  bar (square, `#2a1416` with a `#8f2a27` border), the answers played back as
-  rows ("Hit" in `gold`, "Miss" in `on-night-muted`, handwriting "80%, partial
-  hit"), Ge-chan cheering ("The Flag Bridge lantern is lit!"), **Back to
-  Lantern Haven** (paper-white) and **See the answer key** (raised night).
+  bar above the heading (square, `#2a1416` with a `#8f2a27` border, draining
+  in `cinnabar` to empty exactly at the pass mark), the latest three answers
+  played back as rows ("Hit" in `gold`, "Miss" in `on-night-muted`,
+  handwriting "80%, partial hit"; the list hides once the ending shows),
+  Ge-chan's `afterWin` or `afterLoss` line from the region's story, **Back to
+  region** (paper-white) and the answer key directly after it. **Skip** jumps
+  to the ending; under reduced motion or Celebrations off the ending and the
+  answer key show at once. A **shadow duel** is the same fight against the
+  boss's shadow (a dark lantern silhouette), framed as practice ("Start the
+  duel", "Shadow duel complete").
 - **Level player.** Same frame as the boss fight without the shield: bigger
   Hanzi, Ge-chan beside the question (never floating), Previous as an icon,
   one primary action at the bottom, `ResultBand` feedback.
 - **Word list and Grammar.** Not world screens: copybook paper pages that
-  follow the app theme. First screen: one back control, the title, a sticky
-  search with filters behind one control, then content.
+  follow the app theme. First screen: one back link to the planet, the title,
+  a sticky find bar (`PaperFind`: one search field, every filter behind one
+  button; the Word list's popover also holds Hide meanings and a **Go to**
+  region select), then content: region and category headings, hairline-divided
+  rows (the whole word opens the sheet, sound and flag as icons), grammar
+  points as plain sections with the inline try-it. No tags, panels, chips or
+  pills.
 
 **Art and motion.** All world art is advisor-drawn SVG, one item per call and
-per commit, logged in `docs/kanban/ongoing/express-world-v2-art-log.md`
-(CLAUDE.md "Complex SVG work"). v2 art lives in traceable folders:
-`components/express/world/art/ge-chan/` (`GeChanSprite`: `ground` `paper` |
-`night`, `mood` `neutral` | `cheer` | `worried`; use `ground="night"` on every
-world screen) and `components/express/world/art/planets/hsk-1/`
-(`PlanetLanternHaven`). Colours inside the art are palette literals, not
-`--world-*` variables. Ge-chan's mood follows the moment: neutral at rest and
-in questions, cheer on a win or 3 stars, worried on a loss, 1 star or an
-unready boss. Motion (idle float and blink, cloud drift, ring turn, lantern
-flicker, cheer hop, worried flinch) runs only under
-`prefers-reduced-motion: no-preference` and Celebrations on; the resting
-picture never shows animation-only parts (sparkles, glints, halos). Still owed:
-the boss shield and hit effects,
-the boss's shadow treatment, the HSK 2–6 planets and the bosses. Until the
-boss is drawn, the v1 monster may stand in only recoloured to cinnabar.
+per commit, logged in `docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md`
+(CLAUDE.md "Complex SVG work"). Art lives in traceable folders under
+`components/express/world/art/`, each with a README listing its parts, layers
+and motion: `ge-chan/` (`GeChanSprite`: `ground` `paper` | `night`, `mood`
+`neutral` | `cheer` | `worried`; use `ground="night"` on every world screen),
+`planets/hsk-1` to `hsk-6/`, `frames/armillary/`, `lantern-star/` (dim, current,
+lit), `bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated,
+triumphant), `boss-shield/`, `boss-fx/` (hit, partial hit, whiff) and
+`boss-shadow/`. Colours inside the art are palette literals, not variables.
+
+The six planets share one construction (a 320-unit viewBox, a sphere of radius
+112 lit from the upper left, a tilted ring, atmosphere, graticule, land,
+weather, night shade, lights) and each has its own hue so the star chart reads
+at a glance: Lantern Haven (HSK 1) green and gold, Bamboo Reach (HSK 2)
+cinnabar red with bamboo-green land, Jade Harbour (HSK 3) blue with pale stone,
+Ink Spire (HSK 4) parchment gold with grey ink-wash land, Silk Meadow (HSK 5)
+plum violet with a blush meadow, Moon Archive (HSK 6) charcoal with silver
+land. Hues and gradients are allowed inside the illustrations only. Locked
+planets are dark discs, so a planet's art appears once it opens. The SVG is the
+source; `npm run planets:export` renders each resting picture to a 360px alpha
+WebP in `public/planets/` (with a source-hash manifest that a unit test checks),
+`PlanetView still` shows the WebP, and only the focused planet runs the live,
+animated SVG.
+
+Ge-chan's mood follows the moment: neutral at rest and in questions, cheer on
+a win or 3 stars, worried on a loss, 1 star or an unready boss. Motion (idle
+float and blink, cloud, mist or dust drift, ring turn, lamp flicker, beams,
+sweeps and sheens, cheer hop, worried flinch, the shield's cracks and the
+hit effects) runs only under `prefers-reduced-motion: no-preference` and
+Celebrations on; the resting picture never shows animation-only parts
+(sparkles, glints, halos). Still owed: a boss design per HSK planet beyond
+HSK 1 (the regions of a planet share its boss).
 
 **Merge gate.** A world screen is not done on green CI. Before merging, the
 orchestrator compares the first phone screen (390px) and the desktop screen
@@ -574,7 +607,7 @@ Three shapes stay round because they are pictures, not interface: the header's s
 - **`HanziCells`** (`components/ui/hanzi-cells.tsx`, styled in `ui.css`): sets a string one character per ruled square (`--radius-cell: 0px`) with dashed centre guides. Cells share their rules, wrap as rows, and size from the font size of their container (`--cell`, 1.5em). Assistive technology reads the unbroken text once; the cells are `aria-hidden`. Used for the Home current-lesson title, lesson catalog titles, grammar patterns, and the reader title. Use it for titles and single patterns, never for running text.
 - **`Seal`** (`components/ui/seal.tsx`): a small square (`--radius-cell: 0px`) cinnabar stamp with one Kai character (完 by default), tilted -4°, pressed in over 240ms (`prefers-reduced-motion` disables the animation). It is decorative and always sits beside the status in words. It marks studied sections, lessons with studied sections, clean finished writing, filled goal cells, and correct `ResultBand` outcomes.
 - **Pressable controls (Decision 7):** `Button` (solid, secondary, outline, destructive, and gold variants) and `ChoiceTile` carry a 3px solid bottom edge in a darker tone of their own colour (`--primary-edge`, `--control-edge`, `--accent-edge`, `--danger-edge`, `--success-edge`, `--on-night-edge`), with `--radius-control` (`12px`), no drop shadow, and no pill shape. On active press (under `prefers-reduced-motion: no-preference`), the bottom edge collapses from 3px to 1px and top padding shifts 2px so adjacent layout does not jump. State never relies on the bottom edge alone: colour, icon, pressed/selected semantics, and text cues stay present.
-- **Pressable cards (`ListCard`, Home `HubTile`, quiz mode tiles and score tickets — Stage A10):** Keep the `16px` surface radius (`--radius`), minimum `44px` tap target, and `:focus-visible` ring, while gaining three shared directions: (1) V2 tactile 1px `control-border` and 3px `control-edge` bottom edge that collapses to 1px on `:active` under `prefers-reduced-motion: no-preference` with no drop shadow (started lesson `ListCard`s shift their border to `selected-border` / `area-lessons-edge`; selected quiz mode tiles keep their `night` cover fill with a `night-deep` bottom edge); (2) a small per-area identity accent (`area` prop -> `data-area`: `lessons`, `review`, `quiz`, `writing`, `saved`) painted as a tinted lower-right corner wash (no top accent rule), and (on Home `HubTile`s) a 34px copybook icon cell — never a full saturated card fill; and (3) a faint 20px ruled copybook grid (`card-paper-rule`) fading out across the lower-right `112px × 84px` corner via `radial-gradient` to the card surface color so text contrast remains unchanged in both themes. Static containers (`Card`, `NightPanel`, `BackupStatus`, `.quiz-resume`, `.quiz-loadout`) stay flat.
+- **Pressable cards (`ListCard`, Home `HubTile`, quiz mode tiles and score tickets — Stage A10):** Keep the `16px` surface radius (`--radius`), minimum `44px` tap target, and `:focus-visible` ring, while gaining three shared directions: (1) V2 tactile 1px `control-border` and 3px `control-edge` bottom edge that collapses to 1px on `:active` under `prefers-reduced-motion: no-preference` with no drop shadow (started lesson `ListCard`s shift their border to `selected-border` / `area-lessons-edge`; selected quiz mode tiles keep their `night` cover fill with a `night-deep` bottom edge); (2) a small per-area identity accent (`area` prop -> `data-area`: `lessons`, `review`, `quiz`, `writing`, `saved`) painted as a tinted lower-right corner wash (no top accent rule), and (on Home `HubTile`s) a 34px copybook icon cell — never a full saturated card fill; and (3) a faint 20px ruled copybook grid (`card-paper-rule`) fading out across the lower-right `112px × 84px` corner via `radial-gradient` to the card surface color so text contrast remains unchanged in both themes. Grammar and sentence search results (`.search-result`) take the same raised card whole, with the Lessons tint; the section map cells (`.lesson-map-link`) take the 3px edge only (green when studied). Static containers (`Card`, `NightPanel`, `BackupStatus`, `.quiz-resume`, `.quiz-loadout`) stay flat.
 - **`ChoiceTile`** (`components/ui/choice-tile.tsx`, styled in `ui.css`): pressable choice (`variant="choice"`) and word-bank tile (`variant="tile"`) primitive with `default`, `selected`, `correct`, and `incorrect` states, disabled support, optional `keyHint`, minimum 44px touch target, 3px collapsing bottom edge, and Check/X icons + `aria-description` on checked states without altering the option's accessible name.
 - **`Switch` and `SwitchField`** (`components/ui/switch.tsx`, styled in `ui.css`): the on/off control for a display preference that applies at once, such as Pinyin and Meanings in the lesson reader. The track is 42 by 24px with `--radius-inner` (`8px`) corners and a 16px thumb with 4px corners (the track radius less its inset), never a pill or a circle; it carries a 2px bottom edge (`--control-edge`, `--primary-edge` when on). Off is a `surface` track with a `primary` thumb; on is a `primary` track with a `primary-foreground` thumb that slides 18px (no slide under `prefers-reduced-motion`). `SwitchField` wraps the switch and its visible label in one `Label` row at least 44px tall, so the whole row is the tap target. Mutually exclusive choices stay segmented controls; a switch is for one independent setting.
 - **`ResultBand`** (`components/ui/result-band.tsx`, styled in `ui.css`): bottom-of-screen feedback band for a checked answer (`correct` / `incorrect` variants). Displays the outcome heading (plus `Seal` on correct), optional message slot, and primary/secondary actions in thumb reach, announces outcome + message through a `role="status"` live region, sits flat with a 2px top border, respects `env(safe-area-inset-bottom)` and `--chrome-nav` bottom navigation clearance, and animates in with a brief slide under `prefers-reduced-motion: no-preference`.
@@ -1207,7 +1240,7 @@ the previous build.
 
 ### Don't:
 
-- **Don't** build an Express world screen from memory of v1 or from `world.css`: build it from the approved comp and the "Express world v2" section. No `--world-*` colours, blue or purple, gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon ("Command Deck", "Route nodes", "Region 1", "L1"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.
+- **Don't** build an Express world screen from memory of the removed v1: build it from the approved comp and the "Express world v2" section. No blue or purple on UI surfaces (the planet illustrations are the exception), gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon ("Command Deck", "Route nodes", "Region 1", "L1"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.
 - **Don't** merge a world screen on green CI alone; compare its 390px and 1280px renders with the comp first.
 
 - **Don't** make a modal, sheet or dialog scroll. Its content must fit the viewport in every state: compact the layout, size media to the height left over (for example `max-width: calc(85dvh - …)`), and hide secondary content while a task is in progress. Scrolling inside a dialog is a layout defect, not a fallback.

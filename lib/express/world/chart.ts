@@ -1,5 +1,5 @@
 /**
- * The star chart's two compositions (docs/kanban/ongoing/express-world-v2-02-world-build.md §4):
+ * The star chart's two compositions (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §4):
  * planets sit on fine gold orbits, the current planet in its frame and the
  * others as dormant discs. Coordinates are in each stage's own box (portrait
  * 390 by 772, landscape 1075 by 800, the approved comp's content areas); the

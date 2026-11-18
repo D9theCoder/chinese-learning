@@ -234,9 +234,9 @@ for the armillary frame; the boss name and taunt are placeholders for the
 story writer; Ge-chan and the planet are still images (the real ones animate);
 a system Kai face stands in for the app's Hanzi font.
 
-Still owed with the build: `DESIGN.md`, the impeccable sidecar and the "EZ
-Chinese" design-system artifact are rewritten in the same change as the first
-world screens.
+Done with the close-out: `DESIGN.md` (the Express world v2 section), the impeccable
+sidecar and the "EZ Chinese" design-system artifact were rewritten to match what
+shipped (§12).
 
 ## 12. Build order
 
@@ -278,7 +278,17 @@ Done since: ~~Remove v1 (§12 step 10): the orbit-card map and Command Deck (`Wo
 
 Done since: ~~A10 rollout (§10): `.search-result` (grammar and sentence results) takes the full raised card (1px border, 3px edge collapsing while the main link is pressed, ruled corner, Lessons-area tint); `.lesson-map-link` (the section map cells) takes the 3px edge only, green on studied cells. `HubRow`, static panels and the legacy Express hub are unchanged.~~
 
-Next: 11. Remaining art (§9 items): HSK 2 to 6 planets, then the planet WebP export.
+Done since: ~~Story, all 15 regions: batch 3 (regions 11 to 15, #80) merged and `rules.storyRequired` is now true; the afterWin and afterLoss lines are Ge-chan's voice (r12 and r14 reworded, #84)~~.
+
+Done since: ~~Planets HSK 2 to 6 (§9), one advisor call each, Lantern Haven's pattern: Bamboo Reach (#82, recoloured red in #87), Jade Harbour (#83, recoloured blue in #87), Ink Spire (#85), Silk Meadow (#88), Moon Archive (#89, which also warms Ink Spire's atmosphere). Each planet has its own hue; violet (HSK 5) and charcoal (HSK 6) go beyond the owner's "blue or red" note and are listed for approval. `PlanetView` maps planet ids to components~~.
+
+Done since: ~~Planet WebP export (§9 alternative A, #90): `npm run planets:export` renders each resting picture to a 360px alpha WebP in `public/planets/` with a source-hash manifest (a unit test fails when a drawing changes without a re-export); `PlanetView still` shows the WebP and the star chart makes only the focused planet live. Locked planets stay dark discs (the approved comp), so HSK 2 to 6 art shows once a planet opens~~.
+
+Done since: ~~A search-tab fix found while closing out (#86): the shared segmented-trigger rule beat the scroll variant on specificity, so the tab labels wrapped one letter per line on a phone~~.
+
+Done since: ~~Close-out (§11 "still owed"): `DESIGN.md` Express world v2 section, the sidecar, the "EZ Chinese" design-system artifact, the brief, this spec and the art log updated; the v2 handoffs moved to `docs/kanban/completed/express-world-v2-18-11-2026/`~~.
+
+Left (owner): approve the HSK 1 boss concept, the boss names and taunts and the planet hues; one boss design per HSK planet beyond HSK 1 (the regions of a planet share a boss); the lifelines idea is not built; WebKit and physical-device acceptance were not run.
 
 Design and art: the Claude worker with the advisor, or the orchestrator.
 Gemini workers: mechanical work only (tests, wiring, migration, cleanup).

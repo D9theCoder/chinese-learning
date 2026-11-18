@@ -1,9 +1,9 @@
 # Express world v2: brief
 
-Date: 2026-11-17. Status: **decided (§3b); the Ge-chan sprite (#56) and the sample planet
-(#58) are approved and merged; the comp is approved
-([mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE), file 02 §11),
-so the world screens can be built** (§7, file 02 §12). Files: 00 this brief, 01 the
+Date: 2026-11-17. Status: **built and merged (closed out 2026-11-18): the decisions (§3b) were
+followed, the comp ([mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE), file 02 §11)
+was approved and every screen, art item and the story shipped (file 02 §12 lists each PR and
+the departures from the comp). Archived here with the other v2 handoffs.** Files: 00 this brief, 01 the
 Ge-chan sprite, 02 the world build spec. The first revamp's handoffs, decision log and evidence
 are in `docs/kanban/completed/express-revamp-17-11-2026/`.
 

@@ -21,7 +21,7 @@ const column = "absolute inset-0 flex min-h-0 flex-col";
 /**
  * A region (`/express/<planet>/r<NN>`): its levels and shadow duels as a trail
  * climbing to the boss, Ge-chan beside the next stop
- * (docs/kanban/ongoing/express-world-v2-02-world-build.md §5). One back control,
+ * (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §5). One back control,
  * the region's name and one plain line of progress; no cards, tags or counts.
  */
 export function RegionScreen({ planetId, order }: { planetId: string; order: number }) {

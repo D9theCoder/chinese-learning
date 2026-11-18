@@ -8,7 +8,7 @@ import { PlanetMoonArchive } from "./planets/hsk-6/PlanetMoonArchive";
 
 type PlanetArtProps = Omit<ComponentProps<"svg">, "children">;
 
-/** The v2 art for each planet, by planet id (docs/kanban/ongoing/express-world-v2-02-world-build.md §9). */
+/** The v2 art for each planet, by planet id (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §9). */
 const PLANET_ART: Record<string, ComponentType<PlanetArtProps>> = {
   "hsk-1": PlanetLanternHaven,
   "hsk-2": PlanetBambooReach,
