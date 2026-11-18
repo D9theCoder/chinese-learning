@@ -27,7 +27,7 @@
 .settings-sections a > span { flex: 1 1 auto; min-width: 0; }
 .settings-sections a > svg:last-child { flex: none; color: var(--muted-foreground); }
 .settings-sections a:focus-visible,
-.settings-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.settings-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .settings-back {
   display: inline-flex;
   align-items: center;
@@ -91,11 +91,12 @@
   background: var(--night);
   color: var(--on-night);
   font-size: var(--type-label);
-  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--night) 60%, transparent);
   translate: -50% 0;
   animation: settings-toast-in var(--motion-sheet-enter) var(--motion-ease-out) both;
 }
-.settings-toast[data-failed] { background: var(--destructive); color: #fff; }
+/* The failed toast keeps its pair on the destructive fill: primary-foreground
+   is white on the light red (6.9:1) and night ink on the dark red (7.5:1). */
+.settings-toast[data-failed] { background: var(--destructive); color: var(--primary-foreground); }
 .settings-toast [data-slot="button"] { color: inherit; }
 @media (min-width: 760px) {
   .settings-toast { bottom: 24px; }

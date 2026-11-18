@@ -136,7 +136,9 @@
 }
 /* Dark theme: night study. Warm paper charcoal grounds, lifted study surfaces,
    off-white ink for body text and primary actions, indigo-tinted cover cloth,
-   and dark copybook grid green. Every text pair keeps the light theme's
+   and dark copybook grid green. Dark pressable edges are lighter tones of their
+   control's own colour (at least 1.5:1 against the face), because a darker edge
+   cannot show on near-black faces (DESIGN.md "Dark pressable edges"). Every text pair keeps the light theme's
    contrast floor (4.5:1, tone colors included on dark-green selection).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
@@ -153,7 +155,7 @@
   --muted-foreground: #aca89e;
   --border: #35322c;
   --accent: #1a3d2c;
-  --accent-edge: #0e2419;
+  --accent-edge: #3d7a5f;
   --pinyin-ink: #c1b1dc;
   --tone-1: #f39aa8;
   --tone-2: #97bdf0;
@@ -162,16 +164,16 @@
   --info-background: #18304a;
   --info-text: #aecbf3;
   --control-border: #888378;
-  --control-edge: #0a0908;
+  --control-edge: #5a564e;
   --scrollbar-thumb: #454139;
   --destructive: #f0868a;
   --danger-background: #3b1e21;
-  --danger-edge: #1f0e10;
+  --danger-edge: #8c4a50;
   --error-text: #f6a9ac;
   --warning-background: #382f14;
   --warning-text: #ecd28d;
   --success-background: #16352a;
-  --success-edge: #0b1f18;
+  --success-edge: #2f7a5a;
   --success-text: #a3dcb8;
   --selected-border: #5fb58c;
   --vocabulary-hover: #25231f;
@@ -194,11 +196,11 @@
   --on-night: #f4f4f0;
   --on-night-muted: #b8b4ab;
   --on-night-edge: #b8b4ab;
-  --night-edge: rgb(255 255 255 / 0.1);
+  --night-edge: rgb(255 255 255 / 0.28);
   --cinnabar: #e2665e;
   --card-paper-rule: rgb(95 181 140 / 0.14);
   --area-lessons: #5fb58c;
-  --area-lessons-edge: #0e2419;
+  --area-lessons-edge: #3d7a5f;
   --area-lessons-tint: rgb(95 181 140 / 0.10);
   --area-review: #e2665e;
   --area-review-tint: rgb(226 102 94 / 0.11);
@@ -556,6 +558,15 @@ p {
   color: var(--primary);
 }
 [data-slot="button"][data-variant="outline"] {
+  border-color: var(--control-border);
+  border-bottom-color: var(--control-edge);
+}
+/* In dark the faint --border (1.3:1) hides the button, so the sides use the
+   perceivable control-border like outline buttons and clickable cards. The
+   theme prefix is :where() so feature rules (quiz tiles and their result
+   states) still outrank this one, and world screens, which look the same in
+   both themes, are excluded. */
+:where(:root[data-theme="dark"]:not(:has([data-world-screen]))) [data-slot="button"][data-variant="secondary"] {
   border-color: var(--control-border);
   border-bottom-color: var(--control-edge);
 }
@@ -1226,6 +1237,9 @@ p {
 /* Raised edge only (Stage A10): the 3px bottom edge of a pressable control,
    collapsing while pressed; the cell keeps its flat fill. */
 .lesson-map-link { border-bottom: 3px solid var(--control-edge); }
+/* The base focus offset (4px) would put the ring outside the 4px padding of the
+   scrolling grid and clip it; 3px plus a 1px offset fits exactly. */
+.lesson-map-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .lesson-map-link[data-state="perfect"] { border-bottom-color: var(--success-edge); }
 @media (prefers-reduced-motion: no-preference) {
   .lesson-map-link:active { border-bottom-width: 1px; }

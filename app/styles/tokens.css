@@ -107,7 +107,7 @@
  * both app themes, so they are literals, not theme variables. */
 @theme static {
   --color-night-hairline: #26304a;
-  --color-night-control-edge: #0b1120;
+  --color-night-control-edge: #425078;
   --color-night-bar: #101521;
   --color-night-accent: #1a3d2c;
   --color-star-dim: #4a5470;
