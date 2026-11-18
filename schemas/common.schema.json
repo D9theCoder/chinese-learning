@@ -9,7 +9,7 @@
       "required": ["source_id", "pdf_page"],
       "properties": {
         "source_id": { "type": "string" },
-        "pdf_page": { "type": "integer", "minimum": 1, "maximum": 174 },
+        "pdf_page": { "type": "integer", "minimum": 1 },
         "printed_page": { "type": ["integer", "null"], "minimum": 1 },
         "bbox": {
           "type": "array",

@@ -263,7 +263,7 @@ Rules from [lesson.schema.json](../../../schemas/lesson.schema.json):
 | --- | --- |
 | `id` | Matches `^[a-z0-9-]+-l[0-9]{2}$`; use `<book-id>-l01`, etc. |
 | `book_id`, `lesson_number`, `schema_version` | Must match the book reference and manifest |
-| `lesson_number` | Integer 1–30 under the present schema |
+| `lesson_number` | Integer 1–99 (ids and files use two digits, `lNN`) |
 | `title` | Requires `zh`; `en` and `pinyin` are optional strings |
 | `source` | Requires source ID and PDF/printed start/end pages; lesson printed ranges cannot be `null` |
 | `extraction.status` | `completed`, `in_progress`, or `verified`; optional `method` and `extracted_date` strings |
@@ -279,11 +279,11 @@ normalized coordinates `[ymin, xmin, ymax, xmax]`. The lesson section schema is
 looser about array length, so review coordinates against that intended convention
 instead of relying on schema acceptance alone.
 
-**Current limits:** lesson PDF ranges and section PDF pages are capped at 174;
-the common source-reference definition also caps PDF pages at 174. A longer
-source needs schema and validator changes. Do not reset genuine page numbers to
-fit. Sources with unnumbered lesson pages also need deliberate treatment because
-the lesson-level printed ranges require positive integers.
+**Page limits:** the schemas no longer cap PDF pages. `validate_corpus.py` checks
+that every `pdf_page`, `pdf_page_start` and `pdf_page_end` in a book lies within
+that book's own `physical_page_count`. Do not reset genuine page numbers to fit.
+Sources with unnumbered lesson pages need deliberate treatment because the
+lesson-level printed ranges require positive integers.
 
 Use IDs as permanent source identities. Existing conventions include:
 
@@ -514,17 +514,19 @@ lessons at runtime.
 
 ## 8. Complete the compatibility work for a new book
 
-**This section is required for a new-source import.** Adding a manifest entry
-alone can produce a successful check that never examined the new book.
+**This section is required for a new-source import.** The corpus tools (index
+builder, validator, Python lookup) and the schemas now discover every manifest
+book; the rows marked **Done** need no further work. The remaining rows are
+application paths that still assume `dc2-ec1`.
 
 | Area / implementation | Current behavior | Work required for a complete new-book import |
 | --- | --- | --- |
-| `scripts/build_indexes.py` | Scans `books/dc2-ec1/lessons` directly | Discover every manifest book and its referenced lessons; preserve source identities, include book identity in derived records, and support stable multi-book ordering/filtering |
-| `scripts/validate_corpus.py` | Validates the fixed book, lessons, and appendix directory; uses a 174-page bound | Discover all books and references; validate identities, counts, global IDs, actual per-source page ranges, and every derived reference |
-| Source inventory / `scripts/inspect_source.py` | Existing inventory describes one 174-page PDF; inspection script is specific to it | Preserve old evidence and add actual new-source evidence with per-source lookup; the present validator loads the inventory but does not enforce its page assignments |
-| `schemas/lesson.schema.json`, `schemas/common.schema.json` | PDF pages capped at 174; lesson count capped at 30 in the lesson schema | Review constraints for longer books or unusual pagination; keep genuine source pages and regenerate validators after changes |
+| `scripts/build_indexes.py` | **Done.** Discovers every manifest book; each entry carries `book_id`; ordering follows manifest book order, then lesson number | None; keep `tests/test_multi_book.py` passing |
+| `scripts/validate_corpus.py` | **Done.** Discovers every manifest book; checks identities, counts, global IDs, file listings against `book.json`, ID prefixes, per-book page bounds and `book_id` on every index entry | None; `reports/page-inventory.json` stays evidence for `dc2-ec1` only |
+| Source inventory / `scripts/inspect_source.py` | Existing inventory describes one PDF; inspection script is specific to it | Preserve old evidence and add actual new-source evidence with per-source lookup; the present validator loads the inventory but does not enforce its page assignments |
+| `schemas/lesson.schema.json`, `schemas/common.schema.json` | **Done.** No PDF page cap (the validator bounds pages by each book's `physical_page_count`); `lesson_number` runs 1–99 | Raise the 99 cap (and the `lNN` id pattern) only for a book that needs it; regenerate validators with `npm run corpus:types` |
 | `lib/corpus/repository.server.ts`, `repository.ts` | Default book is `dc2-ec1`; item/section lookup parses that prefix; search resolves by lesson number in the selected book | Introduce explicit book-aware selection/resolution and index filtering so two books' lesson 1 records cannot collide or resolve against the wrong source |
-| `scripts/corpus_lookup.py` | Lesson paths follow `books/<id>/lessons/lNN.json`; section/exercise lookup assumes a book ID made of two hyphen-separated parts | Resolve manifest references and stable IDs without assuming one namespace shape; verify Python retrieval for imported books too |
+| `scripts/corpus_lookup.py` | **Done.** Section and exercise lookup resolve the book from `manifest.json`, so any book ID shape works | None; index-based lookups still return entries from every book |
 | `app/lessons/[lessonNumber]/`, `app/api/corpus/` | Reader URLs omit book identity; several API ID checks require `dc2-ec1` | Add book-aware routes/API resolution where needed, retaining old links |
 | `lib/express/source-link.ts` | Original-source links are returned only for `dc2-ec1`; other books get `null` | Add a real source destination before promising reader navigation for imported books |
 | `scripts/prepare-hanzi-data.mjs`, `components/writing/WritingPage.tsx` | Asset preparation selects `dc2-ec1`; writing source acceptance also checks that prefix | Discover the imported characters and resolve source words for each book; keep unsupported geometry explicit |
@@ -608,8 +610,9 @@ curation-only changes.
 
 ### New source files
 
-**Complete section 8 first.** These are the existing command entry points; their
-current fixed-book implementations cannot validate a new book completely.
+**Complete the remaining section 8 rows first.** The two Python commands discover
+every manifest book; the app paths listed there still need work for a complete
+import.
 The two Python commands below intentionally write generated indexes and the
 validation report. Run them on an import working copy, review the outputs, and
 preserve the old extraction evidence rather than treating historical reports as
@@ -727,9 +730,9 @@ any of those acceptance results.
 | Symptom | Likely cause / next action |
 | --- | --- |
 | New book is absent from Express | Check manifest registration, book/lesson references, the selected corpus root, catalog rebuild, and server restart |
-| `corpus:check` passes but new material is absent from search | The fixed-book builder/validator may have ignored the new book; complete manifest-driven discovery before trusting the result |
+| `corpus:check` passes but new material is absent from search | Check the book is in `manifest.json` and rebuild the indexes; rebuild the Express catalog (`npm run express:build`) and restart |
 | Index differs from rebuilt index | Rebuild deliberately in the source workflow and review the diff; editing a generated index directly is not an import |
-| PDF pages above 174 or lessons above 30 fail | Review schema and validator constraints; preserve genuine source numbering |
+| A page is reported outside the book's pages, or lesson 100+ fails | Check `physical_page_count` in `book.json`; lesson numbers are capped at 99 in the lesson schema |
 | Express catalog integrity/revision error | Rebuild after source, schemas, indexes, curation, or aid modules changed; check the mount and catalog paths |
 | Unresolved topic or grammar reference | Check exact book/item IDs, course `bookIds`, and the source record's discoverable fields; drafts are validated too |
 | New grammar is counted but absent from a category | Add a reviewed `grammar.json` assignment; inspect `unclassified` coverage |

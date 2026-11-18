@@ -74,5 +74,8 @@ jobs:
       - name: Retrieval tests
         run: python tests/test_lookup.py
 
+      - name: Multi-book corpus tests
+        run: python tests/test_multi_book.py
+
       - name: Corpus validation
         run: python scripts/validate_corpus.py .

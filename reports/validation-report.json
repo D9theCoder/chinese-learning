@@ -5,6 +5,7 @@
   "summary": {
     "total_files_checked": 21,
     "schemas_validated": 5,
+    "books_count": 1,
     "lessons_count": 15,
     "appendices_count": 1,
     "total_vocabulary_items": 501,
@@ -1306,6 +1307,26 @@
       "type": "section",
       "file": "l05.json"
     },
+    "dc2-ec1-l05-ex01": {
+      "type": "exercise",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-ex02": {
+      "type": "exercise",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-ex03": {
+      "type": "exercise",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-ex04": {
+      "type": "exercise",
+      "file": "l05.json"
+    },
+    "dc2-ec1-l05-ex05": {
+      "type": "exercise",
+      "file": "l05.json"
+    },
     "dc2-ec1-l05-s13": {
       "type": "section",
       "file": "l05.json"
@@ -1636,6 +1657,30 @@
     },
     "dc2-ec1-l06-s12": {
       "type": "section",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex01": {
+      "type": "exercise",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex02": {
+      "type": "exercise",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex03": {
+      "type": "exercise",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex04": {
+      "type": "exercise",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex05": {
+      "type": "exercise",
+      "file": "l06.json"
+    },
+    "dc2-ec1-l06-ex06": {
+      "type": "exercise",
       "file": "l06.json"
     },
     "dc2-ec1-l06-s13": {
@@ -1986,6 +2031,34 @@
       "type": "section",
       "file": "l07.json"
     },
+    "dc2-ec1-l07-ex01": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex02": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex03": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex04": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex05": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex06": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
+    "dc2-ec1-l07-ex07": {
+      "type": "exercise",
+      "file": "l07.json"
+    },
     "dc2-ec1-l07-s13": {
       "type": "section",
       "file": "l07.json"
@@ -2324,6 +2397,34 @@
     },
     "dc2-ec1-l08-s12": {
       "type": "section",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex01": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex02": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex03": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex04": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex05": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex06": {
+      "type": "exercise",
+      "file": "l08.json"
+    },
+    "dc2-ec1-l08-ex07": {
+      "type": "exercise",
       "file": "l08.json"
     },
     "dc2-ec1-l08-s13": {
@@ -2670,6 +2771,34 @@
       "type": "section",
       "file": "l09.json"
     },
+    "dc2-ec1-l09-ex01": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex02": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex03": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex04": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex05": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex06": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
+    "dc2-ec1-l09-ex07": {
+      "type": "exercise",
+      "file": "l09.json"
+    },
     "dc2-ec1-l09-s13": {
       "type": "section",
       "file": "l09.json"
@@ -2944,6 +3073,38 @@
     },
     "dc2-ec1-l10-s11": {
       "type": "section",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex01": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex02": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex03": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex04": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex05": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex06": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex07": {
+      "type": "exercise",
+      "file": "l10.json"
+    },
+    "dc2-ec1-l10-ex08": {
+      "type": "exercise",
       "file": "l10.json"
     },
     "dc2-ec1-l10-s12": {
@@ -3282,6 +3443,38 @@
       "type": "section",
       "file": "l11.json"
     },
+    "dc2-ec1-l11-ex01": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex02": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex03": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex04": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex05": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex06": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex07": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
+    "dc2-ec1-l11-ex08": {
+      "type": "exercise",
+      "file": "l11.json"
+    },
     "dc2-ec1-l11-s11": {
       "type": "section",
       "file": "l11.json"
@@ -3602,6 +3795,34 @@
       "type": "section",
       "file": "l12.json"
     },
+    "dc2-ec1-l12-ex01": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex02": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex03": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex04": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex05": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex06": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
+    "dc2-ec1-l12-ex07": {
+      "type": "exercise",
+      "file": "l12.json"
+    },
     "dc2-ec1-l12-s11": {
       "type": "section",
       "file": "l12.json"
@@ -3902,6 +4123,34 @@
       "type": "section",
       "file": "l13.json"
     },
+    "dc2-ec1-l13-ex01": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex02": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex03": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex04": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex05": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex06": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
+    "dc2-ec1-l13-ex07": {
+      "type": "exercise",
+      "file": "l13.json"
+    },
     "dc2-ec1-l13-s11": {
       "type": "section",
       "file": "l13.json"
@@ -4198,6 +4447,38 @@
       "type": "section",
       "file": "l14.json"
     },
+    "dc2-ec1-l14-ex01": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex02": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex03": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex04": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex05": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex06": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex07": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
+    "dc2-ec1-l14-ex08": {
+      "type": "exercise",
+      "file": "l14.json"
+    },
     "dc2-ec1-l14-s11": {
       "type": "section",
       "file": "l14.json"
@@ -4488,6 +4769,34 @@
     },
     "dc2-ec1-l15-s10": {
       "type": "section",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex01": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex02": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex03": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex04": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex05": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex06": {
+      "type": "exercise",
+      "file": "l15.json"
+    },
+    "dc2-ec1-l15-ex07": {
+      "type": "exercise",
       "file": "l15.json"
     },
     "dc2-ec1-l15-s11": {

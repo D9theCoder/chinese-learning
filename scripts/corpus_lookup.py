@@ -7,6 +7,7 @@ Retrieves targeted items using indexes without loading the entire corpus.
 """
 
 import os
+import re
 import json
 from typing import Dict, Any, List, Optional
 
@@ -14,6 +15,24 @@ CORPUS_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 def _get_corpus_root() -> str:
     return os.environ.get("CHINESE_CORPUS_ROOT", CORPUS_ROOT)
+
+def _split_lesson_id(record_id: str) -> Optional[tuple]:
+    """Returns (book_id, lesson_number) for any ID inside a lesson, or None.
+
+    The book is found from manifest.json rather than by splitting the ID, so
+    book IDs of any shape work. The longest matching book ID wins.
+    """
+    manifest_path = os.path.join(_get_corpus_root(), "manifest.json")
+    if not os.path.exists(manifest_path):
+        return None
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        books = sorted((b["id"] for b in json.load(f).get("books", [])), key=len, reverse=True)
+    for book_id in books:
+        match = re.match(rf"^{re.escape(book_id)}-l(\d{{2}})(?:-|$)", record_id)
+        if match:
+            return book_id, int(match.group(1))
+    return None
+
 
 def get_lesson(book_id: str, lesson_number: int) -> Optional[Dict[str, Any]]:
     """
@@ -32,15 +51,10 @@ def get_section(section_id: str) -> Optional[Dict[str, Any]]:
     Retrieve a specific section by its stable ID (e.g. 'dc2-ec1-l04-s03').
     Parses lesson number directly from section_id to perform targeted lookup.
     """
-    parts = section_id.split("-")
-    if len(parts) < 3 or not parts[2].startswith("l"):
+    located = _split_lesson_id(section_id)
+    if not located:
         return None
-    book_id = f"{parts[0]}-{parts[1]}"
-    try:
-        lesson_num = int(parts[2][1:])
-    except ValueError:
-        return None
-    
+    book_id, lesson_num = located
     lesson = get_lesson(book_id, lesson_num)
     if not lesson:
         return None
@@ -115,15 +129,10 @@ def get_exercise(exercise_id: str) -> Optional[Dict[str, Any]]:
     Direct lookup of an exercise item by ID without scanning entire corpus.
     E.g. get_exercise('dc2-ec1-l04-ex02')
     """
-    parts = exercise_id.split("-")
-    if len(parts) < 3 or not parts[2].startswith("l"):
+    located = _split_lesson_id(exercise_id)
+    if not located:
         return None
-    book_id = f"{parts[0]}-{parts[1]}"
-    try:
-        lesson_num = int(parts[2][1:])
-    except ValueError:
-        return None
-    
+    book_id, lesson_num = located
     lesson = get_lesson(book_id, lesson_num)
     if not lesson:
         return None

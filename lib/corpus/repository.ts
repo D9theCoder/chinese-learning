@@ -388,7 +388,10 @@ export async function createRepository(
           (entry): entry is IndexEntry =>
             typeof entry.id === "string" &&
             typeof entry.lesson_number === "number" &&
-            typeof entry.section_id === "string",
+            typeof entry.section_id === "string" &&
+            // The generated indexes span every manifest book, but lesson numbers
+            // repeat between books: keep only this repository's book.
+            entry.book_id === book.id,
         ),
       ),
     );

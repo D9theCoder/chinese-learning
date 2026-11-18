@@ -72,7 +72,11 @@ Thumbs.db
 Desktop.ini
 *:Zone.Identifier
 
-.agents/
+# Installed agent skills stay local; project-owned skills are listed explicitly.
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/scan-materials/
 next-env.d.ts
 
 # Local AI tutor vault key (generated when CHINESE_TUTOR_VAULT_KEY is unset)
