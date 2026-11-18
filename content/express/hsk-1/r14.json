@@ -1725,7 +1725,7 @@
       "name": "The Frost Peddler",
       "taunt": "Warm sweaters, thick coats, and a chill that follows me everywhere. Shall we see whether you can bear it?"
     },
-    "afterWin": "You named the 感冒 and the warm 衣服, and the frost in my pockets melted to a puddle. Every stall is warm again, and the tea is hot.",
+    "afterWin": "You named the 感冒 and the warm 衣服, and the frost melted to a puddle at your feet. Every stall is warm again, and the tea is hot.",
     "afterLoss": "Everybody catches a chill now and then. A wrong word is no worse than a cold snap, and it passes. Wrap up warm, and come back when you feel ready."
   }
 }
