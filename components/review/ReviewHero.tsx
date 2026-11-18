@@ -47,7 +47,7 @@ export function ReviewHero({
       : state === "failed"
         ? t("Your review cards could not be read on this device.")
         : state === "empty"
-          ? t("Nothing to review yet. Study a lesson, or add a chapter from Deck, and cards are ready at once.")
+          ? t("Nothing in your review deck yet.")
           : state === "due"
             ? t(due === 1
               ? (minutes === 1 ? "{count} card is ready. A round of {round} takes about {minutes} minute." : "{count} card is ready. A round of {round} takes about {minutes} minutes.")
