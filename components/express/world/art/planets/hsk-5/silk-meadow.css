@@ -1,0 +1,42 @@
+/* Silk Meadow (HSK 5 planet): motion only. The markup in parts.ts is the
+ * resting picture; under reduced motion or Celebrations off nothing here runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-celebrations="off"]) .planet-silk-meadow:not([data-still]) [data-part="veil-drift"] {
+    animation: silk-meadow-veil-drift 140s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-silk-meadow:not([data-still]) [data-part="ring-ticks"] path {
+    animation: silk-meadow-ring-turn 27s linear infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-silk-meadow:not([data-still]) [data-part="lamp"] {
+    animation-name: silk-meadow-glow;
+    animation-duration: calc(4s + var(--i, 0) * 0.35s);
+    animation-delay: calc(var(--i, 0) * -1.05s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  :root:not([data-celebrations="off"]) .planet-silk-meadow:not([data-still]) [data-part="sheen"] {
+    animation: silk-meadow-sheen 9s linear infinite;
+    animation-delay: calc(var(--i, 0) * -3s);
+  }
+}
+
+@keyframes silk-meadow-veil-drift {
+  to { transform: translateX(240px); }
+}
+
+@keyframes silk-meadow-ring-turn {
+  to { stroke-dashoffset: -20px; }
+}
+
+@keyframes silk-meadow-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes silk-meadow-sheen {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100px; }
+}
