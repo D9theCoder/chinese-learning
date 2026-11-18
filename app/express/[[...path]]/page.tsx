@@ -140,5 +140,5 @@ export default async function Page({ params, searchParams }: {
     notFound();
   }
   if (!isExpressPagePath(path)) notFound();
-  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;
+  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} expressVersion={express.version} /></Suspense>;
 }

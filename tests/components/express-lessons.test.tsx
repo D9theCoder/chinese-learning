@@ -495,4 +495,15 @@ describe("Express By lesson path", () => {
     expect(screen.getByRole("button", { name: "Showing optional" }).getAttribute("aria-pressed")).toBe("true");
     expect(await screen.findByRole("button", { name: "Save self-rated practice" })).toBeTruthy();
   });
+
+  it("links Back to the source lesson when opened with ?item in world mode", async () => {
+    mockFetch();
+    navState.pathname = "/express/lessons/4";
+    navState.search = "item=dc2-ec1-l04-ex02";
+
+    render(<ExpressPage path={["lessons", "4"]} expressVersion="world" />);
+
+    const backLink = await screen.findByRole("link", { name: "Lesson 4" });
+    expect(backLink.getAttribute("href")).toBe("/lessons/4");
+  });
 });

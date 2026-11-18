@@ -241,8 +241,8 @@ function GrammarPointCard({
                 <T>Recall the meaning and check this pattern.</T>
               </span>
             )}
-            <Button type="button" size="sm" variant="ghost" onClick={() => setRevealedCheck((prev) => !prev)}>
-              {revealedCheck ? <T>Hide prompt</T> : <T>Reveal check</T>}
+            <Button type="button" size="sm" variant="secondary" onClick={() => setRevealedCheck((prev) => !prev)}>
+              {revealedCheck ? <T>Hide answer</T> : <T>Show answer</T>}
             </Button>
           </div>
         )}
@@ -296,7 +296,7 @@ export function ExpressWorldGrammar() {
   if (resource.error) {
     return (
       <>
-        <PageHeading title={t("Grammar")} back={{ href: "/express/hsk-1", label: t("Back") }} compact />
+        <PageHeading title={t("Grammar")} back={{ href: "/express", label: t("Express Learn") }} compact />
         <StudyAlert variant="error">
           <p><T>{resource.error}</T></p>
           <Button variant="secondary" onClick={resource.retry}>

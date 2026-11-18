@@ -305,6 +305,10 @@ describe("Express Learn hub and grammar index/detail", () => {
     expect(screen.getByText("Polite hello")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Study Hall" }).getAttribute("href")).toBe("/express/hsk-1/r04");
 
+    const showAnswerBtn = screen.getByRole("button", { name: "Show answer" });
+    fireEvent.click(showAnswerBtn);
+    expect(screen.getByRole("button", { name: "Hide answer" })).toBeTruthy();
+
     const bank = screen.getByRole("group", { name: "Word bank for S+V+O" });
     const card = bank.closest("article")!;
     for (const word of ["我", "学习", "汉语"]) {
