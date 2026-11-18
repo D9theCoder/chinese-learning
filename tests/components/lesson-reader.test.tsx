@@ -135,6 +135,7 @@ function mapLinks() {
 describe("lesson reader canonical book & layout", () => {
   it("shows Paged (default) and Full page controls without Learning / Original source toggle", () => {
     renderReader();
+    expect(screen.getByRole("heading", { level: 1 }).className).toContain("text-(length:--type-lesson-title)");
     openView();
     expect(screen.queryByRole("button", { name: "Learning" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Original source" })).toBeNull();

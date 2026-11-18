@@ -100,7 +100,7 @@ export function LessonReaderHeader({
         </Button>
         <div className="min-w-0 flex-1 grid gap-0.5 reader-title-group">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pronunciation-heading">
-            <h1 className="text-(length:--type-section) font-[450] m-0">
+            <h1 className="text-(length:--type-lesson-title) font-[450] m-0">
               <HanziCells text={lesson.title.zh} />
             </h1>
             {lesson.title.zh ? <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} /> : null}
