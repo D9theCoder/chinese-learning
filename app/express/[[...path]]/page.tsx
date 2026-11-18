@@ -33,10 +33,10 @@ export async function generateMetadata({ params, searchParams }: {
         return {
           title: content
             ? `${content.title} · ${planet.title} · Express Learn`
-            : `Region ${world.order} · ${planet.title} · Express Learn`,
+            : `Chapter ${world.order} · ${planet.title} · Express Learn`,
         };
       } catch {
-        return { title: `Region ${world.order} · ${planet.title} · Express Learn` };
+        return { title: `Chapter ${world.order} · ${planet.title} · Express Learn` };
       }
     }
   }

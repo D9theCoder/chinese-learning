@@ -12,7 +12,9 @@ const readAppendix = cache(async (appendixId: string) => {
 });
 export async function generateMetadata({ params }: { params: Promise<{ appendixId: string }> }) {
   const appendix = await readAppendix((await params).appendixId);
-  return { title: appendix.title.zh };
+  return {
+    title: appendix.title.en ? `${appendix.title.zh} · ${appendix.title.en}` : appendix.title.zh,
+  };
 }
 export default async function AppendixPage({ params }: { params: Promise<{ appendixId: string }> }) {
   const { appendixId } = await params;

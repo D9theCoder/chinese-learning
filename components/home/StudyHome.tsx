@@ -77,7 +77,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     return (
       <StudyEmpty>
         <h1>{t("Your study space")}</h1>
-        <p>{t("Your lessons could not be loaded. Check that the textbook files are connected, then reload.")}</p>
+        <p>{t("Your lessons could not be loaded right now. Check your connection and try reloading.")}</p>
       </StudyEmpty>
     );
   return (
