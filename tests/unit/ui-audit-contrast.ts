@@ -49,3 +49,16 @@ export function resolve(value: string, ...tables: Record<string, string>[]): str
   if (!/^#[0-9a-fA-F]{6}$/.test(v)) throw new Error(`not a hex colour: ${value}`);
   return v;
 }
+
+/** sRGB mix of two hex colours, `share` being the weight of `a`. */
+export function mix(a: string, b: string, share: number): string {
+  const [x, y] = [hexToRgb(a), hexToRgb(b)];
+  return `#${x.map((v, i) => Math.round(share * v + (1 - share) * y[i]).toString(16).padStart(2, "0")).join("")}`;
+}
+
+const base = read("app/styles/base.css");
+export const lightTokens = tokens(base, ":root {");
+export const darkTokens = { ...lightTokens, ...tokens(base, ':root[data-theme="dark"]:not(:has([data-world-screen]))') };
+const quizCss = read("components/quiz/quiz.css");
+export const quizDark = { ...darkTokens, ...tokens(quizCss, ':root[data-theme="dark"] :is(.quiz-setup, .quiz-stage)') };
+export const worldTokens = tokens(read("components/express/world/player/world-player.css"), ".world-player {");

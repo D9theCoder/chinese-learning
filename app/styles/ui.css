@@ -180,6 +180,17 @@
 .night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
   color: var(--on-night);
 }
+/* The Selection Rule in dark: the selected thumb is the highest-emphasis state,
+   never darker than its track. A surface-coloured thumb on the muted track
+   measures 1.1:1, so the dark thumb lifts toward primary (2.2:1 on the muted
+   track, 1.7:1 on the night-panel track) and takes the light primary-edge. */
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]) {
+  --slide-bg: color-mix(in srgb, var(--surface) 70%, var(--primary));
+}
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]) > .slide-indicator,
+:root[data-theme="dark"]:not(:has([data-world-screen])) [data-segmented]:not(.search-filters-dialog [data-segmented]):not([data-slide-ready]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  box-shadow: inset 0 -2px 0 var(--primary-edge);
+}
 /* Toolbar size: 36px visual height inside a 44px hit area. */
 [data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) { padding: 3px; }
 [data-segmented][data-segmented][data-size="sm"]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]) {

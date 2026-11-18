@@ -136,6 +136,12 @@
 }
 .quiz-chip[data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); }
 .quiz-chip[data-slot="button"][aria-pressed="true"] { background: var(--surface); color: var(--primary); box-shadow: inset 0 -2px 0 var(--control-edge); }
+/* Dark: a surface chip is darker than the idle chip, so the selected chip lifts
+   toward primary like the segmented thumb (1.7:1 on the idle chip) with a light edge. */
+:root[data-theme="dark"] .quiz-chip[data-slot="button"][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--surface) 70%, var(--primary));
+  box-shadow: inset 0 -2px 0 var(--primary-edge);
+}
 .quiz-status { margin: 0 0 10px; color: var(--on-night-muted); }
 .quiz-start .quiz-start-button[data-slot="button"] { min-height: 48px; font-size: var(--type-subheading); }
 
