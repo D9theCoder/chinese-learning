@@ -41,7 +41,8 @@ export function PracticeGoal() {
           max={summary.goal}
           complete={summary.goalMet}
         />
-        <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted">
+        {/* On a phone the line above and the cells already say it; keep it for screen readers. */}
+        <p className="mt-1.5 mb-0 text-(length:--type-label) text-on-night-muted max-md:sr-only">
           <T params={{ today: summary.today, goal: summary.goal }}>{"{today} of {goal} characters today"}</T>
         </p>
       </div>

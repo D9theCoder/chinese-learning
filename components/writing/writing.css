@@ -15,7 +15,10 @@
 .writing-page:has(.page-intro a) { --writing-return-space: 44px; }
 .writing-page .practice-nav { margin-bottom: 6px; }
 .writing-page .writing-canvas {
-  max-width: min(360px, max(210px, calc(100dvh - 700px - var(--writing-return-space, 0px))));
+  /* B8: the canvas takes what the real chrome leaves (header and bottom bar are
+     measured by the app shell), not a fixed 700px guess. The 210px floor remains
+     for very short or enlarged-text screens, which then scroll the page. */
+  max-width: min(360px, max(210px, calc(100dvh - var(--chrome-top, 76px) - var(--chrome-nav, 69px) - 440px - var(--writing-return-space, 0px))));
   margin-block: 8px;
 }
 .writing-page .practice-feedback { min-height: 2em; font-size: var(--type-label); margin-bottom: 4px; }
