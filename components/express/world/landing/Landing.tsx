@@ -133,7 +133,7 @@ export function Landing({ planetId }: { planetId: string }) {
       <div data-landing-bottom="" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end gap-1 px-4 pb-4 md:inset-x-auto md:left-1/2 md:w-[min(560px,100%)] md:-translate-x-1/2 lg:left-[max(1rem,calc(100%-588px))] lg:w-[520px] lg:translate-x-0 lg:pb-10">
         <GeChanSprite ground="night" mood={allLit ? "cheer" : "neutral"} className="-mb-1 aspect-[2/3] h-[clamp(132px,21dvh,177px)] w-auto shrink-0 lg:h-[210px]" />
         <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-3 pb-1">
-          <p className="relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-[360px]:text-(length:--type-micro) before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night md:text-(length:--type-body)">
+          <p className="relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-xs:text-(length:--type-micro) before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night md:text-(length:--type-body)">
             {line}
           </p>
           <ContinueButton target={landing.target} />

@@ -239,7 +239,7 @@ export function ReviewPage({
               <h2 className="flex items-center justify-center flex-wrap gap-2">
                 <CircleCheckIcon
                   aria-hidden="true"
-                  className="flex-none w-[1.35rem] h-[1.35rem] text-success-text"
+                  className="flex-none size-5 text-success-text"
                 />
                 <T>All caught up</T>
               </h2>

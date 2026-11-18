@@ -69,7 +69,7 @@ export function ReviewHero({
           {deck}
           {streak ? (
             <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold text-glow">
-              <FlameIcon aria-hidden="true" className="size-[18px]" />
+              <FlameIcon aria-hidden="true" size={18} />
               <T params={{ count: streak }}>{"{count}-day review streak"}</T>
             </span>
           ) : null}

@@ -43,7 +43,7 @@ const quizFlameClass = "w-7.5 h-9.5 overflow-visible data-[level=3]:[--flame-sca
 const quizFuseClass = "flex-[0_1_240px] min-w-0 h-auto [aspect-ratio:200_/_26] overflow-visible";
 
 const quizLanternClass =
-  "w-7.5 h-[45px] overflow-visible [transform-origin:50%_0] [animation:lantern-sway_3.2s_ease-in-out_infinite_alternate] data-[lit=false]:[animation:lantern-drop_700ms_var(--motion-ease-out)_both] max-[420px]:w-6.5 max-[420px]:h-[39px] md:w-8.5 md:h-[51px] [@media_(max-height:_760px)]:w-6 [@media_(max-height:_760px)]:h-9";
+  "w-7.5 h-[45px] overflow-visible [transform-origin:50%_0] [animation:lantern-sway_3.2s_ease-in-out_infinite_alternate] data-[lit=false]:[animation:lantern-drop_700ms_var(--motion-ease-out)_both] max-xs:w-6.5 max-xs:h-[39px] md:w-8.5 md:h-[51px] [@media_(max-height:_760px)]:w-6 [@media_(max-height:_760px)]:h-9";
 
 const quizSealClass =
   "absolute top-2.5 right-3 w-15.5 h-15.5 [transform:rotate(-9deg)] [animation:seal-stamp_460ms_var(--motion-ease-out)] pointer-events-none";

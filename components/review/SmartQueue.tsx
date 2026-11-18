@@ -81,7 +81,7 @@ export function SmartQueue({ onChange }: { onChange: () => void }) {
         </StudyAlert>
       ) : null}
       <p className="m-0 flex flex-wrap items-center gap-x-2 text-(length:--type-label) text-muted-foreground">
-        <SparklesIcon aria-hidden="true" className="size-[16px]" />
+        <SparklesIcon aria-hidden="true" className="size-4 shrink-0" />
         {enabled
           ? t("Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study.")
           : t("Automatic cards are off. Only cards you add yourself are reviewed.")}
