@@ -314,6 +314,9 @@
 .quiz-mode-art .art-pitch { fill: var(--quiz-gold); }
 .quiz-mode-art .art-gap { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .quiz-mode-art .art-tile { fill: var(--quiz-gold); }
+/* Dark: the foreground ink is off-white, which sits on the gold tile at 1.5:1;
+   night ink holds 9:1 there. */
+:root[data-theme="dark"] .quiz-mode-art .art-tile + .art-glyph { fill: var(--quiz-night-deep); }
 .quiz-mode-art .art-flip { transform-box: fill-box; transform-origin: center; }
 .quiz-mode-art .art-flip-back { transform: scaleX(0); }
 .quiz-mode-art .art-glyph-pinyin { font-size: 19px; fill: var(--primary); }
