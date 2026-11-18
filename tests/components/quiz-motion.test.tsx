@@ -26,7 +26,7 @@ const question1: ChoiceQuestion = {
   explanation: null,
   words: [word1],
 };
-const config: QuizConfig = { mode: "choice", difficulty: "medium", chapters: [1], length: 1, lives: 5, seed: "motion-test" };
+const config: QuizConfig = { mode: "choice", difficulty: "medium", chapters: [1], length: 10, lives: 5, seed: "motion-test" };
 const deck: QuizDeck = { questions: [question1], reserve: [] };
 
 function stubMatchMedia(reduced: boolean) {

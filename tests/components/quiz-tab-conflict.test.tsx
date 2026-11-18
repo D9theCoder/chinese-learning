@@ -33,7 +33,7 @@ const question2: ChoiceQuestion = {
   answer: 1,
   words: [word2],
 };
-const config: QuizConfig = { mode: "choice", difficulty: "medium", chapters: [1], length: 2, lives: 5, seed: "tab-test" };
+const config: QuizConfig = { mode: "choice", difficulty: "medium", chapters: [1], length: 10, lives: 5, seed: "tab-test" };
 const deck: QuizDeck = { questions: [question1, question2], reserve: [] };
 
 const listeners = new Set<FakeChannel>();
