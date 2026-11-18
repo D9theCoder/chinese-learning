@@ -922,3 +922,22 @@
    result badges take night ink (6.4:1 and 5.1:1). */
 :root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--quiz-correct-border); color: var(--night-deep); }
 :root[data-theme="dark"] .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { color: var(--night-deep); }
+
+/* "Celebrations off" mutes the quiz's rewards the same way the Express world does:
+   lantern glow and smoke, shield arcs, reward meter, flames, answer bursts and the
+   mode-art hover loops hold their resting picture. */
+:root[data-celebrations="off"] :is(
+  .quiz-lantern[data-lit] .lantern-glow,
+  .quiz-lantern[data-lit] .lantern-smoke,
+  .quiz-shield-arc path,
+  .quiz-reward-meter span[data-filled="true"],
+  .quiz-flame[data-level] .flame-body,
+  .quiz-blank ins,
+  .quiz-choice[data-result="correct"],
+  .quiz-match .quiz-choice[data-result="wrong"],
+  .quiz-choice[data-split],
+  .quiz-mode-art,
+  .quiz-mode-art *
+) {
+  animation: none;
+}

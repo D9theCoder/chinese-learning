@@ -22,7 +22,7 @@
   /* A gold-tinted edge keeps the tile visible on the dark theme's near-black page. */
   --listening-edge: color-mix(in oklab, var(--gold) 35%, var(--night-deep));
   border: 1px solid var(--listening-edge);
-  border-bottom: 4px solid var(--listening-edge);
+  border-bottom: 3px solid var(--listening-edge);
   border-radius: var(--radius-control);
   background: var(--night);
   color: var(--gold);
