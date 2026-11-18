@@ -3,6 +3,8 @@
    (DESIGN.md "Express world v2"). The tokens below are re-declared for the
    shared controls and item renderers that read them; none is a new colour. */
 
+/* Edges on the night ground are lighter than their faces (at least 1.5:1), the
+   same rule as the dark theme, so the 3px raised edge reads. */
 .world-player {
   --background: #141c2e;
   --surface: #1f2a44;
@@ -14,19 +16,19 @@
   --dialogue-border: #26304a;
   --vocabulary-hover: #26304a;
   --control-border: #4a5470;
-  --control-edge: #0b1120;
+  --control-edge: #425078;
   --primary: #f4f4f0;
   --primary-hover: #f4f4f0;
   --primary-edge: #b8b4ab;
   --primary-foreground: #141c2e;
   --accent: #1a3d2c;
-  --accent-edge: #0e2419;
+  --accent-edge: #3d7a5f;
   --selected-border: #5fb58c;
   --success-background: #16352a;
-  --success-edge: #0b1f18;
+  --success-edge: #2f7a5a;
   --success-text: #a3dcb8;
   --danger-background: #3b1e21;
-  --danger-edge: #1f0e10;
+  --danger-edge: #8c4a50;
   --error-text: #f6a9ac;
   --destructive: #f0868a;
   --info-background: #1f2a44;
