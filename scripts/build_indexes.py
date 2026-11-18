@@ -6,6 +6,9 @@ Generates deterministic, sorted indexes from canonical corpus files:
 - generated/grammar-index.json
 - generated/sentence-index.json
 
+Books are discovered from manifest.json (in manifest order); every index entry
+carries the `book_id` it came from. The indexes are written for the whole corpus.
+
 Idempotent: running multiple times on unchanged corpus produces identical output.
 """
 
@@ -19,22 +22,32 @@ def nfc(text):
         return None
     return unicodedata.normalize('NFC', text)
 
+def read_json(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def book_lessons(corpus_root):
+    """Yields (book_order, lesson) for every lesson of every manifest book."""
+    manifest = read_json(os.path.join(corpus_root, "manifest.json"))
+    for book_order, ref in enumerate(manifest["books"]):
+        lessons_dir = os.path.join(os.path.dirname(os.path.join(corpus_root, ref["path"])), "lessons")
+        for fname in sorted(f for f in os.listdir(lessons_dir) if f.endswith(".json")):
+            yield book_order, read_json(os.path.join(lessons_dir, fname))
+
+
 def build_indexes(corpus_root):
-    lessons_dir = os.path.join(corpus_root, "books/dc2-ec1/lessons")
     generated_dir = os.path.join(corpus_root, "generated")
     os.makedirs(generated_dir, exist_ok=True)
 
-    lesson_files = sorted([f for f in os.listdir(lessons_dir) if f.endswith(".json")])
-    
     vocab_entries = []
     grammar_entries = []
     sentence_entries = []
+    book_order_of = {}
 
-    for fname in lesson_files:
-        fpath = os.path.join(lessons_dir, fname)
-        with open(fpath, "r", encoding="utf-8") as f:
-            lesson = json.load(f)
-        
+    for book_order, lesson in book_lessons(corpus_root):
+        book_id = lesson["book_id"]
+        book_order_of[book_id] = book_order
         lesson_id = lesson["id"]
         lesson_num = lesson["lesson_number"]
         lesson_title = lesson["title"]["zh"]
@@ -55,6 +68,7 @@ def build_indexes(corpus_root):
                         "part_of_speech": entry.get("part_of_speech", []),
                         "definitions": entry.get("definitions", {}),
                         "group": entry.get("group", "main"),
+                        "book_id": book_id,
                         "lesson_id": lesson_id,
                         "lesson_number": lesson_num,
                         "lesson_title": lesson_title,
@@ -82,6 +96,7 @@ def build_indexes(corpus_root):
                                 "pinyin": ex.get("pinyin"),
                                 "translation": ex.get("translation"),
                                 "speaker": None,
+                                "book_id": book_id,
                                 "lesson_id": lesson_id,
                                 "lesson_number": lesson_num,
                                 "lesson_title": lesson_title,
@@ -96,6 +111,7 @@ def build_indexes(corpus_root):
                         "explanation_en": point.get("explanation_en"),
                         "table": point.get("table"),
                         "examples": examples,
+                        "book_id": book_id,
                         "lesson_id": lesson_id,
                         "lesson_number": lesson_num,
                         "lesson_title": lesson_title,
@@ -115,6 +131,7 @@ def build_indexes(corpus_root):
                         "pinyin": line.get("pinyin"),
                         "speaker": line.get("speaker"),
                         "translation": line.get("translation"),
+                        "book_id": book_id,
                         "lesson_id": lesson_id,
                         "lesson_number": lesson_num,
                         "lesson_title": lesson_title,
@@ -130,6 +147,7 @@ def build_indexes(corpus_root):
                             "pinyin": q.get("question_pinyin"),
                             "speaker": None,
                             "translation": None,
+                            "book_id": book_id,
                             "lesson_id": lesson_id,
                             "lesson_number": lesson_num,
                             "lesson_title": lesson_title,
@@ -149,6 +167,7 @@ def build_indexes(corpus_root):
                             "pinyin": exp.get("pinyin"),
                             "translation": exp.get("english"),
                             "speaker": None,
+                            "book_id": book_id,
                             "lesson_id": lesson_id,
                             "lesson_number": lesson_num,
                             "lesson_title": lesson_title,
@@ -156,10 +175,11 @@ def build_indexes(corpus_root):
                             "source": sec_source
                         })
 
-    # Sort deterministically
-    vocab_entries.sort(key=lambda x: (x["hanzi"], x["pinyin"], x["id"]))
-    grammar_entries.sort(key=lambda x: (x["lesson_number"], x["id"]))
-    sentence_entries.sort(key=lambda x: (x["lesson_number"], x["id"]))
+    # Sort deterministically: manifest book order, then lesson number
+    # pinyin may be null where the source prints none; None cannot be compared with str
+    vocab_entries.sort(key=lambda x: (x["hanzi"], x["pinyin"] or "", x["id"]))
+    grammar_entries.sort(key=lambda x: (book_order_of[x["book_id"]], x["lesson_number"], x["id"]))
+    sentence_entries.sort(key=lambda x: (book_order_of[x["book_id"]], x["lesson_number"], x["id"]))
 
     vocab_file = os.path.join(generated_dir, "vocabulary-index.json")
     with open(vocab_file, "w", encoding="utf-8") as f:
