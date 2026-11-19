@@ -73,6 +73,26 @@ colors:
   quiz-fuse-cord: "#c9b98f"
   quiz-spark: "#fff3c4"
   quiz-burst-cinnabar: "#e36a5c"
+  sky-day-top: "#8fd0dc"
+  sky-day-bottom: "#dcf2ee"
+  sky-night-top: "#051a21"
+  sky-night-bottom: "#174d55"
+  sky-sun-core: "#ffe28a"
+  sky-sun-edge: "#ffc04a"
+  sky-sun-halo: "#ffe9a8"
+  sky-sun-rays: "#ffd979"
+  sky-glow: "#fff4c9"
+  sky-warmth: "#fff1bf"
+  sky-warmth-edge: "#ffeab0"
+  sky-sparkle: "#fff7d6"
+  sky-dust: "#dfeee9"
+  sky-moon: "#eef6f3"
+  sky-moon-crater: "#d3e3df"
+  sky-bird: "#2f6670"
+  sky-cloud-back: "#e9f7f4"
+  sky-cloud-front: "#ffffff"
+  sky-cloud-back-night: "#1d4c54"
+  sky-cloud-front-night: "#2b5d65"
   night-control-edge: "#425078"
   night-hairline: "#26304a"
   star-dim: "#4a5470"
@@ -120,6 +140,7 @@ rounded:
   inner: "8px"
   surface: "16px"
   control: "12px"
+  round: "999px"
 spacing:
   "4": "4px"
   "6": "6px"
@@ -610,7 +631,7 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
-Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The literal `999px` radius, listed in the `rounded` scale as `round` (2026-11-19), is a documented value rather than a CSS variable. It is written only in stylesheets, so `scripts/check-ui-foundation.mjs`, which rejects literal pixel radii in class names and inline styles, does not see it, and it has exactly two uses: the sky theme switch's button (`.theme-toggle`, transparent, with a 44px minimum target around the 58×33 sky window) and the quiz's 96px play button (`.quiz-listen-play`, a circle). No other button, chip, tag or card takes it. (`rounded-full` is separate and unaffected: the Express landing constellation's node buttons, `Constellation.tsx`, use it.) The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
 
@@ -1148,7 +1169,21 @@ Requested by the owner.
   switch keeps animating live. Settings offers the same preference as a segmented
   **Appearance** control. Choosing the device's own theme from the header returns
   to Match device.
-- **Quiz mode art.** The seven game tiles share one `120:72` window (`.quiz-mode-window`, `aspect-ratio`) holding a `viewBox="0 0 120 72"` illustration, so every tile is the same size whatever its label. Each illustration rests as a calm, centred picture and tells one 3.2 second story while its tile is hovered, focused or chosen: Flash cards fan, flip and stamp a seal; Fill in the blanks tries a wrong tile then drops the right one in; Multiple choice moves a cursor from a wrong answer to the right one; Listen and pick plays equaliser bars to the heard tile; Pair lanterns ties two pairs and lights the lantern; Sentence scramble hops tiles into their slots and underlines the sentence; Tone lantern glides a lantern along the third-tone contour. Anything that appears only during the story (seals, sparkles, halos, rings) is hidden at rest, because the history tickets show the resting picture. Motion animates `transform`, `opacity`, `fill`, `stroke` and `stroke-dashoffset` only, and reduced motion leaves the art at rest.
+  **Sky palette (2026-11-19).** The switch's scene is an illustration with its own
+  colours, deliberately outside the UI palette: they never colour text, controls or
+  surfaces. They are literals in `components/layout/ThemeToggle.tsx` (gradient stops)
+  and `app/styles/theme.css` (fills), recorded as the `sky-*` frontmatter colours: the
+  day sky `sky-day-top` to `sky-day-bottom`, the night sky `sky-night-top` to
+  `sky-night-bottom`, the sun `sky-sun-core` to `sky-sun-edge` with `sky-sun-halo` and
+  `sky-sun-rays`, the stars' glow `sky-glow`, the sun's warmth wash `sky-warmth` fading to
+  `sky-warmth-edge`, `sky-sparkle` (the stars' sparkle and the shooting star's tail),
+  `sky-dust`, the moon `sky-moon` with `sky-moon-crater`, `sky-bird`, and the cloud
+  banks `sky-cloud-back` and `sky-cloud-front`. Only the two cloud banks change with
+  the theme: in the dark theme they take `sky-cloud-back-night` and
+  `sky-cloud-front-night`; every other scene colour is the same in both themes. Pure
+  white (`#fff`) in the cloud wisp gradient and the black and white mask fills in
+  `ThemeToggle.tsx` are drawing values, not palette colours.
+- **Quiz mode art.** The seven game tiles share one `120:72` window (`.quiz-mode-window`, `aspect-ratio`) holding a `viewBox="0 0 120 72"` illustration, so every tile is the same size whatever its label. Each illustration rests as a calm, centred picture and tells one 3.2 second story while its tile is hovered, focused or chosen: Flash cards fan, flip and stamp a seal; Fill in the blanks tries a wrong tile then drops the right one in; Multiple choice moves a cursor from a wrong answer to the right one; Listen and pick plays equaliser bars to the heard tile; Pair lanterns ties two pairs and lights the lantern; Sentence scramble hops tiles into their slots and underlines the sentence; Tone lantern glides a lantern along the third-tone contour. Anything that appears only during the story (seals, sparkles, halos, rings) is hidden at rest, because the history tickets show the resting picture. Motion animates `transform`, `opacity`, `fill`, `stroke` and `stroke-dashoffset` only, and reduced motion leaves the art at rest. Text inside the art (`.art-glyph` 26px, `.art-glyph-small` 17px, `.art-glyph-tiny` 12px, `.art-glyph-pinyin` 19px, `.art-word` 8.5px) is sized in SVG user units of that 120×72 viewBox, not CSS pixels, so it scales with the tile and is exempt from the interface type ramp; it is decorative, since the tile's accessible name carries the mode.
 - **Listening item.** `components/exercises/ListeningItem.tsx` is the one reusable listening question outside the quiz: a raised 72×64 play tile in the same 3px-edge pressable language as `ChoiceTile` (night face, gold speaker, gold-tinted edge so it holds on the dark theme; three bars rise while it plays, still under reduced motion; bundled recording for bare pinyin, device voice for Hanzi, never autoplay), three or four `ChoiceTile`s with 1–4 key hints, and a `ResultBand` that appears on the first pick and locks the item. A correct pick is worth one point (`lib/exercises/listening.ts`, which also builds distinct, seeded options and the tone-listening variant: hear a syllable, pick its tones). It never shows the heard text before the answer, and with no Mandarin voice it disables playback and shows the device-pronunciation notice.
 - **Listen and pick.** The quiz's fourth game plays a word through device
   pronunciation and offers four Hanzi whose toned pinyin all differ. The card holds
