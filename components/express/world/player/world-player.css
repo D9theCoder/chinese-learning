@@ -22,6 +22,9 @@
   --primary: #f4f4f0;
   --primary-hover: #f4f4f0;
   --primary-edge: #b8b4ab;
+  --action: #f4f4f0;
+  --action-hover: #f4f4f0;
+  --action-edge: #b8b4ab;
   --primary-foreground: #141c2e;
   --accent: #1a3d2c;
   --accent-edge: #3d7a5f;
@@ -159,6 +162,9 @@
   --primary: #1f2a44;
   --primary-hover: #2d3c5e;
   --primary-edge: #141c2e;
+  --action: #1a686d;
+  --action-hover: #217a80;
+  --action-edge: #12494e;
   --primary-foreground: #ffffff;
   --muted: #eaeae5;
   --muted-foreground: #5c5850;

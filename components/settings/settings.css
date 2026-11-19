@@ -86,7 +86,7 @@
   align-items: center;
   gap: 8px;
   max-width: calc(100vw - 32px);
-  padding: 6px 6px 6px 16px;
+  padding: 12px 16px;
   border-radius: var(--radius-control);
   background: var(--night);
   color: var(--on-night);
@@ -97,7 +97,9 @@
 /* The failed toast keeps its pair on the destructive fill: primary-foreground
    is white on the light red (6.9:1) and night ink on the dark red (7.5:1). */
 .settings-toast[data-failed] { background: var(--destructive); color: var(--primary-foreground); }
+.settings-toast[data-failed] { padding: 6px 6px 6px 16px; }
 .settings-toast [data-slot="button"] { color: inherit; }
+.settings-toast [data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); color: inherit; }
 @media (min-width: 760px) {
   .settings-toast { bottom: 24px; }
 }

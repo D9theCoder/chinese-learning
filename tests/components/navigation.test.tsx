@@ -16,18 +16,18 @@ beforeEach(async () => { await db.studyDestinations.clear(); });
 
 describe("grouped mobile navigation", () => {
   it.each([
-    ["/", "Home"], ["/learn", "Learn"], ["/lessons/4", "Learn"],
-    ["/appendices/dc2-ec1-app-lp01", "Learn"],
-    ["/express/words/dc2-ec1/4", "Learn"],
+    ["/", "Home"], ["/learn", null], ["/lessons/4", "Lessons"],
+    ["/appendices/dc2-ec1-app-lp01", "Lessons"],
+    ["/express/words/dc2-ec1/4", "Express"],
     ["/practice", "Practice"], ["/writing", "Practice"],
     ["/quiz", "Practice"], ["/quiz/play", "Practice"],
-    ["/review", "Review"], ["/vocabulary", "Search"],
+    ["/review", "Review"], ["/vocabulary", null],
   ])("keeps one parent selected on %s", (pathname, label) => {
     route.pathname = pathname;
     render(<AppShell expressVersion="world"><h1>Study</h1></AppShell>);
     const nav = within(screen.getByRole("navigation", { name: "Mobile navigation" }));
-    expect(nav.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Learn", "Practice", "Review", "Search"]);
-    expect(nav.getByRole("link", { current: "page" }).textContent).toBe(label);
+    expect(nav.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Lessons", "Express", "Practice", "Review"]);
+    expect(nav.queryAllByRole("link", { current: "page" }).map((link) => link.textContent)).toEqual(label ? [label] : []);
     const desktop = within(screen.getByRole("navigation", { name: "Main navigation" }));
     expect(desktop.queryAllByRole("link", { current: "page" })).toHaveLength(["/learn", "/practice"].includes(pathname) ? 0 : 1);
     expect(desktop.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([

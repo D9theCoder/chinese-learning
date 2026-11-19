@@ -21,9 +21,9 @@ export type HubGlyph = {
 type HubTileProps = {
   href: string;
   title: string;
-  description: React.ReactNode;
+  description?: React.ReactNode;
   detail?: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   /** Decorative calligraphic mark; the link is named by `title`. */
   glyph: HubGlyph;
   featured?: boolean;
@@ -220,11 +220,11 @@ function HubTile({
   const words = (
     <>
       <span className="hub-title">
-        <span className="hub-icon">{icon}</span>
+        {icon ? <span className="hub-icon">{icon}</span> : null}
         {title}
         <ChevronRightIcon className="hub-chevron" aria-hidden="true" />
       </span>
-      <span className="hub-description">{description}</span>
+      {description ? <span className="hub-description">{description}</span> : null}
       {detail ? <span className="hub-detail">{detail}</span> : null}
     </>
   );

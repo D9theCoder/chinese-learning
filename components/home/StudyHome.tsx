@@ -17,8 +17,6 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { exploreWindow } from "@/lib/learning/explore";
 import { summarizeReviewCards } from "@/lib/review/summary";
 import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
-import { BackupStatus } from "@/components/settings/BackupStatus";
-import { BookmarkIcon, QuizIcon, ReviewIcon } from "@/components/icons";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { FloatingFunFact } from "@/components/express/FloatingFunFact";
@@ -60,19 +58,6 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       : undefined) ??
     lessons.find((lesson) => lesson.id === progress?.lessonId) ??
     lessons[0];
-  const reviewNote =
-    reviewCards === null
-      ? t("Saved review cards could not be read. Open review to retry.")
-      : review
-        ? review.due.length
-          ? t(review.due.length === 1 ? "{count} enrolled card is due." : "{count} enrolled cards are due.", { count: review.due.length })
-          : review.enrolled
-            ? review.paused === review.enrolled
-              ? t("{count} enrolled. All cards are paused.", { count: review.enrolled })
-              : t("{count} enrolled. All caught up for now.", { count: review.enrolled }) +
-                (review.paused ? " " + t("{count} paused.", { count: review.paused }) : "")
-            : t("Add vocabulary to review when you want to revisit it.")
-        : t("Checking your review cards...");
   if (!current)
     return (
       <StudyEmpty>
@@ -82,7 +67,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
     );
   return (
     <>
-      <PageHeading title={t("Your study space")} description={t("Read at your pace. Practice what you learn.")} />
+      <PageHeading title={t("Your study space")} />
       <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
         <NightPanel
           ref={setHeroSurface}
@@ -174,30 +159,22 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
           area="review"
           href="/review"
           title={t("Review")}
-          icon={<ReviewIcon aria-hidden="true" />}
           glyph={reviewMark}
           attention={Boolean(review?.due.length)}
-          description={reviewNote}
-          detail={review?.due.length ? t("{count} due", { count: review.due.length }) : undefined}
         />
         <HubTile
           area="quiz"
           href="/quiz"
           title={t("Quiz")}
-          icon={<QuizIcon aria-hidden="true" />}
           glyph={quizMark}
-          description={t("Play a round on the chapters you choose.")}
         />
         <HubTile
           area="saved"
           href="/express/flagged"
           title={t("Flagged material")}
-          icon={<BookmarkIcon aria-hidden="true" />}
           glyph={savedMark}
-          description={t("Return to what you saved for later.")}
         />
       </div>
-      <BackupStatus reminder />
       <FloatingFunFact />
     </>
   );

@@ -50,7 +50,7 @@ const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
 const readerPagerClass =
-  "mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-(--radius) bg-card p-3 md:gap-y-4 md:p-4 max-[1099px]:pr-18 sticky z-10 bottom-[calc(var(--chrome-nav,0px)+8px)] md:bottom-3";
+  "mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-background pb-3 max-[1099px]:pr-18 sticky z-10 bottom-(--chrome-nav,0px) md:bottom-0";
 
 function containsTranslation(
   value: unknown,
@@ -426,7 +426,7 @@ function LessonReaderContent({
           {layout === "paged" && slides.length > 0 ? (
             <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
               <Progress
-                className="basis-full max-md:hidden"
+                className="order-first mb-1 basis-full max-[1099px]:-mr-18 max-[1099px]:basis-[calc(100%+4.5rem)]"
                 aria-label={t("Position in this lesson")}
                 value={currentSlideIndex + 1}
                 max={slides.length}
@@ -441,12 +441,12 @@ function LessonReaderContent({
                 <Icon name="previous" />
                 <T>Previous</T>
               </Button>
-              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-md:order-first max-md:basis-full" aria-live="polite">
+              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-md:order-first max-md:basis-full md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
                 <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
                   {"Slide {current} of {total}"}
                 </T>
                 {/* The minimap states progress on wide screens; phones read it here. */}
-                <span className="min-[1100px]:hidden">
+                <span className="min-[1100px]:hidden md:block">
                   {" · "}
                   <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
                 </span>

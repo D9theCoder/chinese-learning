@@ -68,8 +68,3 @@ export function useBackupStatus() {
 export async function recordExportInitiated(at: string, database: LearningDatabase = db) {
   await database.deviceState.put({ id: "backup", lastExportAt: at });
 }
-
-export async function dismissBackupReminder() {
-  const state = await db.deviceState.get("backup");
-  await db.deviceState.put({ ...state, id: "backup", dismissedUntil: new Date(Date.now() + WEEK).toISOString() });
-}

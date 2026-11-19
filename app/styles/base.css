@@ -16,6 +16,9 @@
   --surface: #ffffff;
   --primary: #1f2a44;
   --primary-hover: #2d3c5e;
+  --action: #1a686d;
+  --action-hover: #217a80;
+  --action-edge: #12494e;
   --primary-edge: #141c2e;
   --primary-foreground: #ffffff;
   --muted: #eaeae5;
@@ -83,7 +86,6 @@
   --cinnabar: #c8423b;
 
   /* Area accents & paper surface detail for interactive cards. */
-  --card-paper-rule: rgb(143 192 166 / 0.28);
   --area-lessons: #3f8f6b;
   --area-lessons-edge: #2a6148;
   --area-lessons-tint: rgb(63 143 107 / 0.08);
@@ -149,6 +151,9 @@
   --surface: #1d1c19;
   --primary: #e8e5df;
   --primary-hover: #ffffff;
+  --action: #e8e5df;
+  --action-hover: #ffffff;
+  --action-edge: #a8a399;
   --primary-edge: #a8a399;
   --primary-foreground: #141311;
   --muted: #26241f;
@@ -198,7 +203,6 @@
   --on-night-edge: #b8b4ab;
   --night-edge: rgb(255 255 255 / 0.28);
   --cinnabar: #e2665e;
-  --card-paper-rule: rgb(95 181 140 / 0.14);
   --area-lessons: #5fb58c;
   --area-lessons-edge: #3d7a5f;
   --area-lessons-tint: rgb(95 181 140 / 0.10);
@@ -543,12 +547,13 @@ p {
   }
 }
 [data-slot="button"][data-variant="default"] {
-  background: var(--primary);
-  border-color: var(--primary-edge);
+  background: var(--action);
+  border-color: var(--action);
+  border-bottom-color: var(--action-edge);
   color: var(--primary-foreground);
 }
 [data-slot="button"][data-variant="default"]:hover {
-  background: var(--primary-hover);
+  background: var(--action-hover);
 }
 [data-slot="button"][data-variant="secondary"],
 [data-slot="button"][data-variant="outline"] {

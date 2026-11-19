@@ -13,7 +13,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { db } from "@/lib/storage/db.client";
 import { routes } from "@/lib/navigation/routes";
 import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
-import { matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
+import { learnHubDestination, matchesDestination, mobileDestinations } from "@/lib/navigation/destinations";
 
 const hubs = {
   learn: {
@@ -66,7 +66,7 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
   const hub = hubs[kind];
   const recent = useLiveQuery(async () => {
     try {
-      const group = mobileDestinations.find((item) => item.href === routes[kind])!;
+      const group = [learnHubDestination, ...mobileDestinations].find((item) => item.href === routes[kind])!;
       const saved = await db.studyDestinations.orderBy("updatedAt").reverse().toArray();
       return (
         saved.find(

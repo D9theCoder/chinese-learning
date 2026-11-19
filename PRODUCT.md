@@ -285,9 +285,10 @@ for older exports. The design and implementation contract is documented in
 
 On desktop (from 760px) the header is a study bar: global search, a Today strip (reviews due, today's writing goal, continue the lesson being read) and Settings, beside the brand. Navigation stays in the rail. Each Today counter reads existing records and stays hidden until it has something to say.
 
-Owner-authorized on 2026-11-03. The five phone tabs are Home, Learn, Practice,
-Review, and Search. Learn groups Textbook lessons and Express Learn; Practice
-groups Handwriting and Quiz. Search opens the existing source vocabulary lookup.
+Owner-authorized on 2026-11-03. The five phone tabs are Home, Lessons, Express,
+Practice and Review (owner change 2026-11-19: Search left the bar because the
+header carries it; Learn is no longer a tab). Practice groups Handwriting and
+Quiz. Search opens the existing source vocabulary lookup from the header.
 The hubs preserve direct activity entry and offer continuation from the existing
 saved study-position records. The Quiz setup retains its unfinished-run resume.
 Home keeps its current continuation and Quiz shortcut. Grouping entry points

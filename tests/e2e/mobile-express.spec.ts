@@ -72,11 +72,9 @@ test("Express navigation, chapter controls, and source details work on a phone",
   await page.goto("/express/grammar/word/dc2-ec1-l01-g01?book=dc2-ec1");
   await expect(page.locator(".express-grammar-detail").getByText("Nín hǎo!", { exact: true })).toBeVisible();
   await expect(page.getByText("Device pronunciation", { exact: true })).toHaveCount(0);
-  await expect(page.locator('.bottom-nav a[href="/learn"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('.bottom-nav a[href="/express"]')).toHaveAttribute("aria-current", "page");
   // Search is reached from the header, not from Express pages.
   await expect(page.getByRole("link", { name: "Search source", exact: true })).toHaveCount(0);
-  await page.locator(".bottom-nav").getByRole("link", { name: "Search", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Search the textbook" })).toBeAttached();
   expect(errors).toEqual([]);
 });
 

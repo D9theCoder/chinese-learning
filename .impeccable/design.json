@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-18T12:00:00Z",
+  "generatedAt": "2026-11-19T01:17:08Z",
   "title": "Design System: Chinese learning",
   "extensions": {
     "colorMeta": {
@@ -532,16 +532,16 @@
       "sheet-overlay": {
         "role": "neutral",
         "displayName": "Translucent Ink Overlay",
-        "canonical": "#092e3670",
+        "canonical": "#141c2e70",
         "tonalRamp": [
-          "oklch(15% 0.00714 215.26)",
-          "oklch(27% 0.02426 215.26)",
-          "oklch(38% 0.03996 215.26)",
-          "oklch(49% 0.04281 215.26)",
-          "oklch(61% 0.04281 215.26)",
-          "oklch(72% 0.04281 215.26)",
-          "oklch(84% 0.02740 215.26)",
-          "oklch(95% 0.00856 215.26)"
+          "oklch(15% 0.00620 265.31)",
+          "oklch(27% 0.02105 265.31)",
+          "oklch(38% 0.03463 265.31)",
+          "oklch(49% 0.03712 265.31)",
+          "oklch(61% 0.03712 265.31)",
+          "oklch(72% 0.03712 265.31)",
+          "oklch(84% 0.02376 265.31)",
+          "oklch(95% 0.00742 265.31)"
         ]
       },
       "dialogue-border": {
@@ -622,46 +622,46 @@
       "quiz-night-deep": {
         "role": "tertiary",
         "displayName": "Deep Night Indigo",
-        "canonical": "#0c3034",
+        "canonical": "#141c2e",
         "tonalRamp": [
-          "oklch(15% 0.00678 205.53)",
-          "oklch(27% 0.02304 205.53)",
-          "oklch(38% 0.03794 205.53)",
-          "oklch(49% 0.04065 205.53)",
-          "oklch(61% 0.04065 205.53)",
-          "oklch(72% 0.04065 205.53)",
-          "oklch(84% 0.02602 205.53)",
-          "oklch(95% 0.00813 205.53)"
+          "oklch(15% 0.00620 265.31)",
+          "oklch(27% 0.02105 265.31)",
+          "oklch(38% 0.03463 265.31)",
+          "oklch(49% 0.03712 265.31)",
+          "oklch(61% 0.03712 265.31)",
+          "oklch(72% 0.03712 265.31)",
+          "oklch(84% 0.02376 265.31)",
+          "oklch(95% 0.00742 265.31)"
         ]
       },
       "quiz-on-night": {
         "role": "tertiary",
         "displayName": "Moonlit Text",
-        "canonical": "#eef6f3",
+        "canonical": "#f4f4f0",
         "tonalRamp": [
-          "oklch(15% 0.00156 171.80)",
-          "oklch(27% 0.00529 171.80)",
-          "oklch(38% 0.00872 171.80)",
-          "oklch(49% 0.00934 171.80)",
-          "oklch(61% 0.00934 171.80)",
-          "oklch(72% 0.00934 171.80)",
-          "oklch(84% 0.00598 171.80)",
-          "oklch(95% 0.00187 171.80)"
+          "oklch(15% 0.00088 106.50)",
+          "oklch(27% 0.00300 106.50)",
+          "oklch(38% 0.00494 106.50)",
+          "oklch(49% 0.00530 106.50)",
+          "oklch(61% 0.00530 106.50)",
+          "oklch(72% 0.00530 106.50)",
+          "oklch(84% 0.00339 106.50)",
+          "oklch(95% 0.00106 106.50)"
         ]
       },
       "quiz-on-night-muted": {
         "role": "tertiary",
         "displayName": "Moonlit Muted Text",
-        "canonical": "#a9c6c1",
+        "canonical": "#b8b4ab",
         "tonalRamp": [
-          "oklch(15% 0.00534 183.97)",
-          "oklch(27% 0.01815 183.97)",
-          "oklch(38% 0.02989 183.97)",
-          "oklch(49% 0.03203 183.97)",
-          "oklch(61% 0.03203 183.97)",
-          "oklch(72% 0.03203 183.97)",
-          "oklch(84% 0.02050 183.97)",
-          "oklch(95% 0.00641 183.97)"
+          "oklch(15% 0.00224 86.84)",
+          "oklch(27% 0.00759 86.84)",
+          "oklch(38% 0.01249 86.84)",
+          "oklch(49% 0.01339 86.84)",
+          "oklch(61% 0.01339 86.84)",
+          "oklch(72% 0.01339 86.84)",
+          "oklch(84% 0.00857 86.84)",
+          "oklch(95% 0.00268 86.84)"
         ]
       },
       "quiz-cinnabar": {
@@ -932,6 +932,636 @@
           "oklch(72% 0.05030 265.90)",
           "oklch(84% 0.03219 265.90)",
           "oklch(95% 0.01006 265.90)"
+        ]
+      },
+      "selected-border": {
+        "role": "neutral",
+        "displayName": "Selected Border",
+        "canonical": "#3f8f6b",
+        "tonalRamp": [
+          "oklch(15% 0.01620 161.75)",
+          "oklch(27% 0.05501 161.75)",
+          "oklch(38% 0.09052 161.75)",
+          "oklch(49% 0.09702 161.75)",
+          "oklch(61% 0.09702 161.75)",
+          "oklch(72% 0.09702 161.75)",
+          "oklch(84% 0.06209 161.75)",
+          "oklch(95% 0.01940 161.75)"
+        ]
+      },
+      "rule-guide": {
+        "role": "neutral",
+        "displayName": "Rule Guide",
+        "canonical": "#c4dfd0",
+        "tonalRamp": [
+          "oklch(15% 0.00588 161.33)",
+          "oklch(27% 0.01996 161.33)",
+          "oklch(38% 0.03284 161.33)",
+          "oklch(49% 0.03520 161.33)",
+          "oklch(61% 0.03520 161.33)",
+          "oklch(72% 0.03520 161.33)",
+          "oklch(84% 0.02253 161.33)",
+          "oklch(95% 0.00704 161.33)"
+        ]
+      },
+      "area-lessons": {
+        "role": "area-accent",
+        "displayName": "Area Lessons",
+        "canonical": "#3f8f6b",
+        "tonalRamp": [
+          "oklch(15% 0.01620 161.75)",
+          "oklch(27% 0.05501 161.75)",
+          "oklch(38% 0.09052 161.75)",
+          "oklch(49% 0.09702 161.75)",
+          "oklch(61% 0.09702 161.75)",
+          "oklch(72% 0.09702 161.75)",
+          "oklch(84% 0.06209 161.75)",
+          "oklch(95% 0.01940 161.75)"
+        ]
+      },
+      "area-lessons-edge": {
+        "role": "area-accent",
+        "displayName": "Area Lessons Edge",
+        "canonical": "#2a6148",
+        "tonalRamp": [
+          "oklch(15% 0.01204 161.72)",
+          "oklch(27% 0.04088 161.72)",
+          "oklch(38% 0.06726 161.72)",
+          "oklch(49% 0.07209 161.72)",
+          "oklch(61% 0.07209 161.72)",
+          "oklch(72% 0.07209 161.72)",
+          "oklch(84% 0.04614 161.72)",
+          "oklch(95% 0.01442 161.72)"
+        ]
+      },
+      "area-review": {
+        "role": "area-accent",
+        "displayName": "Area Review",
+        "canonical": "#c8423b",
+        "tonalRamp": [
+          "oklch(15% 0.02863 26.99)",
+          "oklch(27% 0.09720 26.99)",
+          "oklch(38% 0.15994 26.99)",
+          "oklch(49% 0.17142 26.99)",
+          "oklch(61% 0.17142 26.99)",
+          "oklch(72% 0.17142 26.99)",
+          "oklch(84% 0.10970 26.99)",
+          "oklch(95% 0.03428 26.99)"
+        ]
+      },
+      "area-quiz": {
+        "role": "area-accent",
+        "displayName": "Area Quiz",
+        "canonical": "#1f2a44",
+        "tonalRamp": [
+          "oklch(15% 0.00840 265.90)",
+          "oklch(27% 0.02852 265.90)",
+          "oklch(38% 0.04693 265.90)",
+          "oklch(49% 0.05030 265.90)",
+          "oklch(61% 0.05030 265.90)",
+          "oklch(72% 0.05030 265.90)",
+          "oklch(84% 0.03219 265.90)",
+          "oklch(95% 0.01006 265.90)"
+        ]
+      },
+      "area-writing": {
+        "role": "area-accent",
+        "displayName": "Area Writing",
+        "canonical": "#1f2a44",
+        "tonalRamp": [
+          "oklch(15% 0.00840 265.90)",
+          "oklch(27% 0.02852 265.90)",
+          "oklch(38% 0.04693 265.90)",
+          "oklch(49% 0.05030 265.90)",
+          "oklch(61% 0.05030 265.90)",
+          "oklch(72% 0.05030 265.90)",
+          "oklch(84% 0.03219 265.90)",
+          "oklch(95% 0.01006 265.90)"
+        ]
+      },
+      "area-saved": {
+        "role": "area-accent",
+        "displayName": "Area Saved",
+        "canonical": "#9a6e18",
+        "tonalRamp": [
+          "oklch(15% 0.01842 78.53)",
+          "oklch(27% 0.06253 78.53)",
+          "oklch(38% 0.10289 78.53)",
+          "oklch(49% 0.11028 78.53)",
+          "oklch(61% 0.11028 78.53)",
+          "oklch(72% 0.11028 78.53)",
+          "oklch(84% 0.07057 78.53)",
+          "oklch(95% 0.02206 78.53)"
+        ]
+      },
+      "quiz-paper-hover": {
+        "role": "quiz",
+        "displayName": "Quiz Paper Hover",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(27% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(49% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(72% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "quiz-missed-hover": {
+        "role": "quiz",
+        "displayName": "Quiz Missed Hover",
+        "canonical": "#f6d3cd",
+        "tonalRamp": [
+          "oklch(15% 0.00673 29.37)",
+          "oklch(27% 0.02284 29.37)",
+          "oklch(38% 0.03759 29.37)",
+          "oklch(49% 0.04029 29.37)",
+          "oklch(61% 0.04029 29.37)",
+          "oklch(72% 0.04029 29.37)",
+          "oklch(84% 0.02578 29.37)",
+          "oklch(95% 0.00806 29.37)"
+        ]
+      },
+      "quiz-knew-hover": {
+        "role": "quiz",
+        "displayName": "Quiz Knew Hover",
+        "canonical": "#a3dbc6",
+        "tonalRamp": [
+          "oklch(15% 0.01080 169.64)",
+          "oklch(27% 0.03667 169.64)",
+          "oklch(38% 0.06033 169.64)",
+          "oklch(49% 0.06467 169.64)",
+          "oklch(61% 0.06467 169.64)",
+          "oklch(72% 0.06467 169.64)",
+          "oklch(84% 0.04138 169.64)",
+          "oklch(95% 0.01293 169.64)"
+        ]
+      },
+      "quiz-lantern-unlit": {
+        "role": "quiz",
+        "displayName": "Quiz Lantern Unlit",
+        "canonical": "#3d5a5c",
+        "tonalRamp": [
+          "oklch(15% 0.00576 201.41)",
+          "oklch(27% 0.01955 201.41)",
+          "oklch(38% 0.03217 201.41)",
+          "oklch(49% 0.03448 201.41)",
+          "oklch(61% 0.03448 201.41)",
+          "oklch(72% 0.03448 201.41)",
+          "oklch(84% 0.02207 201.41)",
+          "oklch(95% 0.00690 201.41)"
+        ]
+      },
+      "quiz-flame-hot": {
+        "role": "quiz",
+        "displayName": "Quiz Flame Hot",
+        "canonical": "#e0603a",
+        "tonalRamp": [
+          "oklch(15% 0.02819 37.06)",
+          "oklch(27% 0.09570 37.06)",
+          "oklch(38% 0.15748 37.06)",
+          "oklch(49% 0.16879 37.06)",
+          "oklch(61% 0.16879 37.06)",
+          "oklch(72% 0.16879 37.06)",
+          "oklch(84% 0.10802 37.06)",
+          "oklch(95% 0.03376 37.06)"
+        ]
+      },
+      "quiz-flame-ember": {
+        "role": "quiz",
+        "displayName": "Quiz Flame Ember",
+        "canonical": "#6f8584",
+        "tonalRamp": [
+          "oklch(15% 0.00425 193.11)",
+          "oklch(27% 0.01444 193.11)",
+          "oklch(38% 0.02375 193.11)",
+          "oklch(49% 0.02546 193.11)",
+          "oklch(61% 0.02546 193.11)",
+          "oklch(72% 0.02546 193.11)",
+          "oklch(84% 0.01629 193.11)",
+          "oklch(95% 0.00509 193.11)"
+        ]
+      },
+      "quiz-flame-ember-core": {
+        "role": "quiz",
+        "displayName": "Quiz Flame Ember Core",
+        "canonical": "#a9c6c1",
+        "tonalRamp": [
+          "oklch(15% 0.00535 183.97)",
+          "oklch(27% 0.01816 183.97)",
+          "oklch(38% 0.02989 183.97)",
+          "oklch(49% 0.03203 183.97)",
+          "oklch(61% 0.03203 183.97)",
+          "oklch(72% 0.03203 183.97)",
+          "oklch(84% 0.02050 183.97)",
+          "oklch(95% 0.00641 183.97)"
+        ]
+      },
+      "quiz-fuse-cord": {
+        "role": "quiz",
+        "displayName": "Quiz Fuse Cord",
+        "canonical": "#c9b98f",
+        "tonalRamp": [
+          "oklch(15% 0.00988 89.64)",
+          "oklch(27% 0.03356 89.64)",
+          "oklch(38% 0.05522 89.64)",
+          "oklch(49% 0.05919 89.64)",
+          "oklch(61% 0.05919 89.64)",
+          "oklch(72% 0.05919 89.64)",
+          "oklch(84% 0.03788 89.64)",
+          "oklch(95% 0.01184 89.64)"
+        ]
+      },
+      "quiz-spark": {
+        "role": "quiz",
+        "displayName": "Quiz Spark",
+        "canonical": "#fff3c4",
+        "tonalRamp": [
+          "oklch(15% 0.01033 95.40)",
+          "oklch(27% 0.03508 95.40)",
+          "oklch(38% 0.05773 95.40)",
+          "oklch(49% 0.06187 95.40)",
+          "oklch(61% 0.06187 95.40)",
+          "oklch(72% 0.06187 95.40)",
+          "oklch(84% 0.03960 95.40)",
+          "oklch(95% 0.01237 95.40)"
+        ]
+      },
+      "quiz-burst-cinnabar": {
+        "role": "quiz",
+        "displayName": "Quiz Burst Cinnabar",
+        "canonical": "#e36a5c",
+        "tonalRamp": [
+          "oklch(15% 0.02565 28.55)",
+          "oklch(27% 0.08710 28.55)",
+          "oklch(38% 0.14332 28.55)",
+          "oklch(49% 0.15362 28.55)",
+          "oklch(61% 0.15362 28.55)",
+          "oklch(72% 0.15362 28.55)",
+          "oklch(84% 0.09831 28.55)",
+          "oklch(95% 0.03072 28.55)"
+        ]
+      },
+      "sky-day-top": {
+        "role": "illustration",
+        "displayName": "Sky Day Top",
+        "canonical": "#8fd0dc",
+        "tonalRamp": [
+          "oklch(15% 0.01132 210.32)",
+          "oklch(27% 0.03844 210.32)",
+          "oklch(38% 0.06325 210.32)",
+          "oklch(49% 0.06779 210.32)",
+          "oklch(61% 0.06779 210.32)",
+          "oklch(72% 0.06779 210.32)",
+          "oklch(84% 0.04338 210.32)",
+          "oklch(95% 0.01356 210.32)"
+        ]
+      },
+      "sky-day-bottom": {
+        "role": "illustration",
+        "displayName": "Sky Day Bottom",
+        "canonical": "#dcf2ee",
+        "tonalRamp": [
+          "oklch(15% 0.00396 183.73)",
+          "oklch(27% 0.01345 183.73)",
+          "oklch(38% 0.02213 183.73)",
+          "oklch(49% 0.02372 183.73)",
+          "oklch(61% 0.02372 183.73)",
+          "oklch(72% 0.02372 183.73)",
+          "oklch(84% 0.01518 183.73)",
+          "oklch(95% 0.00474 183.73)"
+        ]
+      },
+      "sky-night-top": {
+        "role": "illustration",
+        "displayName": "Sky Night Top",
+        "canonical": "#051a21",
+        "tonalRamp": [
+          "oklch(15% 0.00510 222.44)",
+          "oklch(27% 0.01733 222.44)",
+          "oklch(38% 0.02851 222.44)",
+          "oklch(49% 0.03056 222.44)",
+          "oklch(61% 0.03056 222.44)",
+          "oklch(72% 0.03056 222.44)",
+          "oklch(84% 0.01955 222.44)",
+          "oklch(95% 0.00611 222.44)"
+        ]
+      },
+      "sky-night-bottom": {
+        "role": "illustration",
+        "displayName": "Sky Night Bottom",
+        "canonical": "#174d55",
+        "tonalRamp": [
+          "oklch(15% 0.00946 209.01)",
+          "oklch(27% 0.03211 209.01)",
+          "oklch(38% 0.05283 209.01)",
+          "oklch(49% 0.05663 209.01)",
+          "oklch(61% 0.05663 209.01)",
+          "oklch(72% 0.05663 209.01)",
+          "oklch(84% 0.03624 209.01)",
+          "oklch(95% 0.01133 209.01)"
+        ]
+      },
+      "sky-sun-core": {
+        "role": "illustration",
+        "displayName": "Sky Sun Core",
+        "canonical": "#ffe28a",
+        "tonalRamp": [
+          "oklch(15% 0.01876 91.78)",
+          "oklch(27% 0.06370 91.78)",
+          "oklch(38% 0.10482 91.78)",
+          "oklch(49% 0.11235 91.78)",
+          "oklch(61% 0.11235 91.78)",
+          "oklch(72% 0.11235 91.78)",
+          "oklch(84% 0.07190 91.78)",
+          "oklch(95% 0.02247 91.78)"
+        ]
+      },
+      "sky-sun-edge": {
+        "role": "illustration",
+        "displayName": "Sky Sun Edge",
+        "canonical": "#ffc04a",
+        "tonalRamp": [
+          "oklch(15% 0.02479 79.65)",
+          "oklch(27% 0.08418 79.65)",
+          "oklch(38% 0.13852 79.65)",
+          "oklch(49% 0.14847 79.65)",
+          "oklch(61% 0.14847 79.65)",
+          "oklch(72% 0.14847 79.65)",
+          "oklch(84% 0.09501 79.65)",
+          "oklch(95% 0.02969 79.65)"
+        ]
+      },
+      "sky-sun-halo": {
+        "role": "illustration",
+        "displayName": "Sky Sun Halo",
+        "canonical": "#ffe9a8",
+        "tonalRamp": [
+          "oklch(15% 0.01431 91.56)",
+          "oklch(27% 0.04857 91.56)",
+          "oklch(38% 0.07993 91.56)",
+          "oklch(49% 0.08567 91.56)",
+          "oklch(61% 0.08567 91.56)",
+          "oklch(72% 0.08567 91.56)",
+          "oklch(84% 0.05482 91.56)",
+          "oklch(95% 0.01713 91.56)"
+        ]
+      },
+      "sky-sun-rays": {
+        "role": "illustration",
+        "displayName": "Sky Sun Rays",
+        "canonical": "#ffd979",
+        "tonalRamp": [
+          "oklch(15% 0.02049 88.27)",
+          "oklch(27% 0.06958 88.27)",
+          "oklch(38% 0.11450 88.27)",
+          "oklch(49% 0.12272 88.27)",
+          "oklch(61% 0.12272 88.27)",
+          "oklch(72% 0.12272 88.27)",
+          "oklch(84% 0.07853 88.27)",
+          "oklch(95% 0.02454 88.27)"
+        ]
+      },
+      "sky-glow": {
+        "role": "illustration",
+        "displayName": "Sky Glow",
+        "canonical": "#fff4c9",
+        "tonalRamp": [
+          "oklch(15% 0.00948 95.34)",
+          "oklch(27% 0.03219 95.34)",
+          "oklch(38% 0.05297 95.34)",
+          "oklch(49% 0.05677 95.34)",
+          "oklch(61% 0.05677 95.34)",
+          "oklch(72% 0.05677 95.34)",
+          "oklch(84% 0.03633 95.34)",
+          "oklch(95% 0.01135 95.34)"
+        ]
+      },
+      "sky-warmth": {
+        "role": "illustration",
+        "displayName": "Sky Warmth",
+        "canonical": "#fff1bf",
+        "tonalRamp": [
+          "oklch(15% 0.01102 94.27)",
+          "oklch(27% 0.03741 94.27)",
+          "oklch(38% 0.06156 94.27)",
+          "oklch(49% 0.06598 94.27)",
+          "oklch(61% 0.06598 94.27)",
+          "oklch(72% 0.06598 94.27)",
+          "oklch(84% 0.04222 94.27)",
+          "oklch(95% 0.01320 94.27)"
+        ]
+      },
+      "sky-warmth-edge": {
+        "role": "illustration",
+        "displayName": "Sky Warmth Edge",
+        "canonical": "#ffeab0",
+        "tonalRamp": [
+          "oklch(15% 0.01293 90.49)",
+          "oklch(27% 0.04389 90.49)",
+          "oklch(38% 0.07222 90.49)",
+          "oklch(49% 0.07741 90.49)",
+          "oklch(61% 0.07741 90.49)",
+          "oklch(72% 0.07741 90.49)",
+          "oklch(84% 0.04954 90.49)",
+          "oklch(95% 0.01548 90.49)"
+        ]
+      },
+      "sky-sparkle": {
+        "role": "illustration",
+        "displayName": "Sky Sparkle",
+        "canonical": "#fff7d6",
+        "tonalRamp": [
+          "oklch(15% 0.00730 95.85)",
+          "oklch(27% 0.02480 95.85)",
+          "oklch(38% 0.04081 95.85)",
+          "oklch(49% 0.04374 95.85)",
+          "oklch(61% 0.04374 95.85)",
+          "oklch(72% 0.04374 95.85)",
+          "oklch(84% 0.02799 95.85)",
+          "oklch(95% 0.00875 95.85)"
+        ]
+      },
+      "sky-dust": {
+        "role": "illustration",
+        "displayName": "Sky Dust",
+        "canonical": "#dfeee9",
+        "tonalRamp": [
+          "oklch(15% 0.00288 174.04)",
+          "oklch(27% 0.00977 174.04)",
+          "oklch(38% 0.01608 174.04)",
+          "oklch(49% 0.01723 174.04)",
+          "oklch(61% 0.01723 174.04)",
+          "oklch(72% 0.01723 174.04)",
+          "oklch(84% 0.01103 174.04)",
+          "oklch(95% 0.00345 174.04)"
+        ]
+      },
+      "sky-moon": {
+        "role": "illustration",
+        "displayName": "Sky Moon",
+        "canonical": "#eef6f3",
+        "tonalRamp": [
+          "oklch(15% 0.00156 171.80)",
+          "oklch(27% 0.00530 171.80)",
+          "oklch(38% 0.00871 171.80)",
+          "oklch(49% 0.00934 171.80)",
+          "oklch(61% 0.00934 171.80)",
+          "oklch(72% 0.00934 171.80)",
+          "oklch(84% 0.00598 171.80)",
+          "oklch(95% 0.00187 171.80)"
+        ]
+      },
+      "sky-moon-crater": {
+        "role": "illustration",
+        "displayName": "Sky Moon Crater",
+        "canonical": "#d3e3df",
+        "tonalRamp": [
+          "oklch(15% 0.00299 179.29)",
+          "oklch(27% 0.01015 179.29)",
+          "oklch(38% 0.01671 179.29)",
+          "oklch(49% 0.01791 179.29)",
+          "oklch(61% 0.01791 179.29)",
+          "oklch(72% 0.01791 179.29)",
+          "oklch(84% 0.01146 179.29)",
+          "oklch(95% 0.00358 179.29)"
+        ]
+      },
+      "sky-bird": {
+        "role": "illustration",
+        "displayName": "Sky Bird",
+        "canonical": "#2f6670",
+        "tonalRamp": [
+          "oklch(15% 0.01000 211.01)",
+          "oklch(27% 0.03395 211.01)",
+          "oklch(38% 0.05586 211.01)",
+          "oklch(49% 0.05988 211.01)",
+          "oklch(61% 0.05988 211.01)",
+          "oklch(72% 0.05988 211.01)",
+          "oklch(84% 0.03832 211.01)",
+          "oklch(95% 0.01198 211.01)"
+        ]
+      },
+      "sky-cloud-back": {
+        "role": "illustration",
+        "displayName": "Sky Cloud Back",
+        "canonical": "#e9f7f4",
+        "tonalRamp": [
+          "oklch(15% 0.00255 181.78)",
+          "oklch(27% 0.00866 181.78)",
+          "oklch(38% 0.01425 181.78)",
+          "oklch(49% 0.01527 181.78)",
+          "oklch(61% 0.01527 181.78)",
+          "oklch(72% 0.01527 181.78)",
+          "oklch(84% 0.00977 181.78)",
+          "oklch(95% 0.00305 181.78)"
+        ]
+      },
+      "sky-cloud-front": {
+        "role": "illustration",
+        "displayName": "Sky Cloud Front",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(27% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(49% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(72% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "sky-cloud-back-night": {
+        "role": "illustration",
+        "displayName": "Sky Cloud Back Night",
+        "canonical": "#1d4c54",
+        "tonalRamp": [
+          "oklch(15% 0.00870 210.38)",
+          "oklch(27% 0.02955 210.38)",
+          "oklch(38% 0.04863 210.38)",
+          "oklch(49% 0.05212 210.38)",
+          "oklch(61% 0.05212 210.38)",
+          "oklch(72% 0.05212 210.38)",
+          "oklch(84% 0.03336 210.38)",
+          "oklch(95% 0.01042 210.38)"
+        ]
+      },
+      "sky-cloud-front-night": {
+        "role": "illustration",
+        "displayName": "Sky Cloud Front Night",
+        "canonical": "#2b5d65",
+        "tonalRamp": [
+          "oklch(15% 0.00920 209.16)",
+          "oklch(27% 0.03124 209.16)",
+          "oklch(38% 0.05141 209.16)",
+          "oklch(49% 0.05510 209.16)",
+          "oklch(61% 0.05510 209.16)",
+          "oklch(72% 0.05510 209.16)",
+          "oklch(84% 0.03526 209.16)",
+          "oklch(95% 0.01102 209.16)"
+        ]
+      },
+      "night-control-edge": {
+        "role": "neutral",
+        "displayName": "Night Control Edge",
+        "canonical": "#425078",
+        "tonalRamp": [
+          "oklch(15% 0.01147 268.75)",
+          "oklch(27% 0.03895 268.75)",
+          "oklch(38% 0.06410 268.75)",
+          "oklch(49% 0.06870 268.75)",
+          "oklch(61% 0.06870 268.75)",
+          "oklch(72% 0.06870 268.75)",
+          "oklch(84% 0.04397 268.75)",
+          "oklch(95% 0.01374 268.75)"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#26304a",
+        "tonalRamp": [
+          "oklch(15% 0.00817 267.49)",
+          "oklch(27% 0.02774 267.49)",
+          "oklch(38% 0.04564 267.49)",
+          "oklch(49% 0.04892 267.49)",
+          "oklch(61% 0.04892 267.49)",
+          "oklch(72% 0.04892 267.49)",
+          "oklch(84% 0.03131 267.49)",
+          "oklch(95% 0.00978 267.49)"
+        ]
+      },
+      "star-dim": {
+        "role": "neutral",
+        "displayName": "Star Dim",
+        "canonical": "#4a5470",
+        "tonalRamp": [
+          "oklch(15% 0.00799 269.20)",
+          "oklch(27% 0.02713 269.20)",
+          "oklch(38% 0.04464 269.20)",
+          "oklch(49% 0.04784 269.20)",
+          "oklch(61% 0.04784 269.20)",
+          "oklch(72% 0.04784 269.20)",
+          "oklch(84% 0.03062 269.20)",
+          "oklch(95% 0.00957 269.20)"
+        ]
+      },
+      "boss-ground": {
+        "role": "neutral",
+        "displayName": "Boss Ground",
+        "canonical": "#2a1416",
+        "tonalRamp": [
+          "oklch(15% 0.00605 14.59)",
+          "oklch(27% 0.02054 14.59)",
+          "oklch(38% 0.03381 14.59)",
+          "oklch(49% 0.03623 14.59)",
+          "oklch(61% 0.03623 14.59)",
+          "oklch(72% 0.03623 14.59)",
+          "oklch(84% 0.02319 14.59)",
+          "oklch(95% 0.00725 14.59)"
         ]
       }
     },
@@ -1226,23 +1856,19 @@
   ],
   "narrative": {
     "northStar": "The copybook",
-    "overview": "The interface is a practice copybook the learner fills in: Hanzi in a regular-script face, titles set one character per ruled practice cell, paper surfaces ruled in printed grid green, indigo ink, and a cinnabar seal stamped on finished work.\n\nThe copybook supplies the look; the interaction is a game. Express Learn is the single interactive surface, served as a game world (planets are HSK levels, regions are lessons, a boss closes each region at a pass mark of 75) that stays the same in both app themes, rebuilt as v2 from the approved comp (https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE) in the copybook palette on night grounds; `config.yaml` (`express.version`) can bring back the classic hub. One step per screen on a phone, tap-first answers, and in practice levels one answer checked at a time with instant feedback in a bottom result band; assessments and bosses reveal answers only at the end. The lesson reader is the book: canonical content in source order, paged by default, with no answer fields.",
+    "overview": "The interface is a practice copybook the learner fills in. Hanzi are set in a regular-script (Kai) face, the model a learner copies, and titles sit one character per ruled practice cell with dashed centre guides. Static paper panels remain flat rounded sheets (`16px`) with no outline, while clickable cards adopt the tactile V2 language (`control-border`, 3px darker bottom edge, an area-coloured icon in a square practice cell, and a faint copybook grid faded into the lower-right corner), practice cells and seals stay square (`0px`), and pressable controls use `12px` corners with a 3px bottom edge. Finished work is stamped with a cinnabar seal. The world lends type, palette, density and that one signature move; layout, navigation and controls stay standard so the app remains a working tool.\n\nThe spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a phone (desktop is the adaptation); not imposing (one small thing to do at a time, no walls of fields or pages of blanks); and fun like a game rather than a digital book on interactive surfaces. Tapping, choosing and instant feedback beat typing into boxes and scrolling long pages. The system gives the current study task one clear primary action and uses explicit text for availability and partial content.",
     "keyCharacteristics": [
-      "Kai Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.",
-      "Indigo ink, cool paper, grid-green rules and selection, cinnabar for the seal only.",
-      "Corners by role: 0px copybook artefacts, 8px surfaces, 12px pressable controls.",
-      "Pressable controls carry a solid 3px bottom edge; surfaces stay flat with no shadows.",
-      "One step per screen, one answer checked at a time, reduced motion respected."
+      "Kai-script Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.",
+      "Three-step radius scale by role: copybook artefacts at `0px`, surfaces at `16px`, pressable controls at `12px` (shapes nested inside a control at `8px`).",
+      "Indigo ink (`#1f2a44`) as cover cloth and ink, printed grid green rules (`rule`), light grid-green selection (`accent`), cinnabar for seals.",
+      "English controls with visible source and availability labels.",
+      "Flat static paper panels without outlines, alongside raised 3px-edge clickable cards (with subtle area accents and corner copybook grids), pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.",
+      "Brief state changes (press-down on tap, seal stamp, step slide) that respect reduced motion."
     ],
     "rules": [
       {
         "name": "The Selection Rule",
-        "body": "Use grid green for selection and indigo ink for the task's primary action; retain text labels for status and availability.",
-        "section": "colors"
-      },
-      {
-        "name": "The Seal Rule",
-        "body": "Cinnabar marks finished work through the seal and is never an error colour.",
+        "body": "Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability. Navigation and quiz modes and chapters are the one sanctioned exception: they use a filled `primary` indicator (see Selection under Quiz), and segmented controls use a raised thumb with a `primary` label. In every theme the selected option is the highest-emphasis state in its group: its face is at least 1.5:1 against the idle face or track, and in the dark theme it is never darker than the idle option (a `surface`-coloured thumb or chip on a darker or equal track fails this). In the dark theme the selected thumb or chip lifts its face by mixing 30% `primary` into `surface` (`color-mix(in srgb, var(--surface) 70%, var(--primary))`); no new token is added. In the light theme the segmented thumb is `surface` on the `muted` track (about 1.2:1), so the 1.5:1 face rule is waived there and the selection is carried by the raised thumb, its 3px edge and the `primary` label instead.",
         "section": "colors"
       },
       {
@@ -1251,34 +1877,39 @@
         "section": "typography"
       },
       {
-        "name": "The Role Radius Rule",
-        "body": "Practice cells, seals and ruled lines stay square; surfaces take 8px; pressable controls take 12px. Nothing is a pill.",
-        "section": "shapes"
-      },
-      {
         "name": "The Flat Surface Rule",
-        "body": "Separate surfaces with tone, spacing and rules; the only depth is the solid bottom edge of a pressable control.",
+        "body": "Static paper panels and reading sections remain flat and unbordered, separated by tone, spacing, and printed rules with zero drop shadows. Clickable cards adopt the tactile V2 3px pressable edge, an area-coloured icon in a square practice cell, and a faint lower-right copybook grid.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep Hanzi and original printed pinyin visually adjacent, with pinyin never rewritten.",
-      "Do use indigo ink for the current task's primary action and grid green for selection.",
-      "Do route answers through ChoiceTile, checked answers through ResultBand, and app-authored tips through Bubble with its Study tip attribution.",
-      "Do check one answer at a time and keep unattempted answers hidden.",
-      "Do preserve visible focus, 44px targets, and reduced motion behavior.",
-      "Do keep the lesson reader canonical: source order, no answer fields, no scoring.",
-      "Do use themed shadcn primitives for shared UI and Lucide for interface icons."
+      "**Do** build Express world screens edge to edge on `night-deep` with our palette, one job per screen, status as shape or light plus one plain line, and only the main navigation, exactly as the approved comp shows.",
+      "**Do** keep generous Hanzi and original printed pinyin visually adjacent.",
+      "**Do** use indigo ink (`primary`) for the current task's primary action and grid-green (`accent`) for selection.",
+      "**Do** retain English controls, Chinese language attributes, and explicit availability labels.",
+      "**Do** preserve visible focus, 44px touch targets, and reduced motion behavior.",
+      "**Do** use flat paper surfaces with `16px` corners and no outline for static panels, raised 3px-edge pressable surfaces with `16px` corners for clickable cards, pressable controls with `12px` corners and a 3px darker bottom edge, and square (`0px`) copybook cells and seals.",
+      "**Do** set Hanzi titles in `HanziCells` and mark finished work with a `Seal` beside its words.",
+      "**Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.",
+      "**Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and the owned icon set in `components/icons/` for interface icons.",
+      "**Do** keep interactive steps one small task at a time on mobile, with tap/choose controls and thumb-reach feedback (`ResultBand`).",
+      "**Do** style feature code with Tailwind utilities, named constants or shared components, following the Tailwind v4 implementation rules above."
     ],
     "donts": [
-      "Don't fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.",
-      "Don't present extraction status as learner progress or independent transcription verification.",
-      "Don't present a page of blanks or a worksheet form; one small step at a time.",
-      "Don't add drop shadows or pill shapes, or round the practice cells and seals.",
-      "Don't use cinnabar for errors or gold outside scoring.",
-      "Don't recreate standard controls per feature or introduce hand-authored interface icon paths; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.",
-      "Don't use the quiz game palette or spring motion outside `/quiz`.",
-      "Don't autoplay audio or present the device voice as a textbook recording."
+      "**Don't** build an Express world screen from memory of the removed v1: build it from the approved comp and the \"Express world v2\" section. No blue or purple backgrounds or button fills, meaning the saturated blue-to-purple AI-gradient look (the planet illustrations are the exception; blue and purple text such as pinyin and tone colours is allowed), gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon (\"Command Deck\", \"Route nodes\", \"Region 1\", \"L1\"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.",
+      "**Don't** merge a world screen on green CI alone; compare its 390px and 1280px renders with the comp first.",
+      "**Don't** make a modal, sheet or dialog scroll. Its content must fit the viewport in every state: compact the layout, size media to the height left over (for example `max-width: calc(85dvh - …)`), and hide secondary content while a task is in progress. Scrolling inside a dialog is a layout defect, not a fallback.",
+      "**Don't** fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.",
+      "**Don't** present extraction status as learner progress or independent transcription verification.",
+      "**Don't** replace the source-backed study task with a gamified metric grid or leave interactive exercises as multi-field paper worksheets.",
+      "**Don't** add decorative drop shadows or saturated full-card fills to cards, or use pill shapes on pressable buttons or tiles.",
+      "**Don't** exceed the radius scale (`0px` cells/seals, `16px` surfaces, `12px` controls, `8px` nested inside controls), outline a container in `rule` green, write a literal pixel radius, use cinnabar for errors (cinnabar is reserved for seals, `area-review` and the Express world's boss), or add gold outside scoring, saved-area accent, hub marks and the Express world's linework.",
+      "**Don't** put running text or pinyin in practice cells, and don't let a seal stand in for a status that is not also written in words.",
+      "**Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.",
+      "**Don't** recreate standard controls per feature or draw interface icons outside `components/icons/`; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.",
+      "**Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented above. The shared night and gold tokens are not restricted.",
+      "**Don't** mark a component migration complete while its layout and interaction findings remain unresolved.",
+      "**Don't** write `text-(--var)` for sizes, arbitrary `text-[..]` sizes, `m--N` negative margins, `[&_x]:` child selectors in feature code, literal pixel radii, or long repeated class strings; and don't trust a utility that unlayered CSS also styles without checking the computed result."
     ]
   }
 }

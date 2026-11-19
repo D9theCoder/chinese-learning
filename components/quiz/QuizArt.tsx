@@ -38,7 +38,7 @@ const flameBodyClass =
 const fuseBurntClass = "[fill:none] [stroke:var(--quiz-night)] [stroke-width:4] [stroke-linecap:round]";
 
 const fuseCordClass =
-  "[fill:none] [stroke:#c9b98f] [stroke-width:2.4] [stroke-linecap:round] [stroke-dasharray:2.5_1.2]";
+  "[fill:none] [stroke:var(--quiz-fuse-cord)] [stroke-width:2.4] [stroke-linecap:round] [stroke-dasharray:2.5_1.2]";
 
 const fuseNotchClass = "[stroke:rgb(255_255_255_/_0.25)] [stroke-width:1] [stroke-dasharray:2_2]";
 
@@ -165,11 +165,11 @@ export function ComboFlame({ level }: { level: 1 | 2 | 3 }) {
     >
       <g className={cn(flameBodyClass, "flame-body")}>
         <path
-          className="[fill:#6f8584] [transition:fill_300ms_ease] flame-outer"
+          className="[fill:var(--quiz-flame-ember)] [transition:fill_300ms_ease] flame-outer"
           d="M16 2c2 7 11 11 11 22a11 11 0 0 1-22 0c0-6 3-8 5-12 1 3 2 5 4 6-1-6 0-11 2-16z"
         />
         <path
-          className="[fill:#a9c6c1] [transition:fill_300ms_ease] flame-inner"
+          className="[fill:var(--quiz-flame-ember-core)] [transition:fill_300ms_ease] flame-inner"
           d="M16 17c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3 0-5 0-8z"
         />
       </g>

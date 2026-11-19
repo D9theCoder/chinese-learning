@@ -15,6 +15,7 @@ const pairs: [string, string][] = [
   ["success-edge", "success-background"],
   ["area-lessons-edge", "surface"],
   ["primary-edge", "primary"],
+  ["action-edge", "action"],
 ];
 
 describe("A1: dark pressable edges", () => {

@@ -99,7 +99,7 @@ export function GeChan({
                 <Heading eyebrow={eyebrow} attribution={attribution} title={title} hanzi={hanzi} pinyin={pinyin} />
               </Button>
             ) : (
-              <div className="fun-fact-toggle grid justify-items-start gap-0.5 py-2.5 pr-11 pl-3">
+              <div className="fun-fact-toggle grid justify-items-start gap-0.5 py-2.5 pr-13 pl-3">
                 <Heading eyebrow={eyebrow} attribution={attribution} title={title} hanzi={hanzi} pinyin={pinyin} />
               </div>
             )}
