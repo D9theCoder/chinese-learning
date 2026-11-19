@@ -515,9 +515,11 @@ export function SettingsPage() {
           role={message.failed ? "alert" : "status"}
         >
           {t(message.key, message.params)}
-          <Button variant="ghost" size="icon" aria-label={t("Dismiss")} onClick={() => setMessageText(null)}>
-            <Icon name="close" size={18} />
-          </Button>
+          {message.failed ? (
+            <Button variant="ghost" size="icon" aria-label={t("Dismiss")} onClick={() => setMessageText(null)}>
+              <Icon name="close" size={18} />
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </div>
