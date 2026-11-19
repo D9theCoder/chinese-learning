@@ -221,3 +221,21 @@ html.reader-smooth-scroll {
   border-radius: var(--radius-control);
   background: var(--surface);
 }
+
+/* Inline textbook exercise practice tray inside the lesson paper sheet. */
+.exercise-practice-tray {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background: var(--muted);
+}
+.exercise-practice-tray [data-slot="textarea"],
+.exercise-practice-tray [data-slot="input"],
+.exercise-practice-tray [data-slot="select-trigger"] {
+  background: var(--surface);
+}
+@media (max-width: 479px) {
+  .exercise-practice-tray {
+    padding: 14px;
+  }
+}

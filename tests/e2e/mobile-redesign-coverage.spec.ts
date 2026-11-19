@@ -188,53 +188,46 @@ test("Vocabulary search merges gongzuo into one row showing multiple senses and 
   await expect(dialog.locator(".vocabulary-occurrences a")).toHaveCount(2);
 });
 
-test("Express by-lesson prompt checking does not reveal answers for unattempted prompts, and Practise this / See in lesson link both ways", async ({ page }) => {
+test("lesson exercises practise inline without revealing answers for unattempted prompts", async ({ page }) => {
   await page.goto("/lessons/4#source-dc2-ec1-l04-ex02");
   await expectRevealed(page);
 
-  // Practise this links from canonical reader into Express by-lesson exercise step.
   const ex2Card = page.locator("#source-dc2-ec1-l04-ex02");
   await expect(ex2Card).toBeVisible();
-  const practiseLink = ex2Card.getByRole("link", { name: "Practise this" });
-  expect(await practiseLink.getAttribute("href")).toBe("/express/lessons/4?item=dc2-ec1-l04-ex02");
-  await practiseLink.click();
+  const practiseButton = ex2Card.getByRole("button", { name: /^Practise this/ });
+  await practiseButton.click();
 
-  await expect(page).toHaveURL(/\/express\/lessons\/4\?item=dc2-ec1-l04-ex02$/);
-  await expect(page.getByRole("heading", { name: "Exercise 2", exact: true })).toBeVisible();
-  await expect(page.getByText("Question 1 of 8", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/lessons\/4#source-dc2-ec1-l04-ex02$/);
+  await expect(ex2Card.getByText("Question 1 of 8", { exact: true })).toBeVisible();
 
   // Check Q1 with a wrong answer: reveals ONLY Q1 accepted answer ("呢 ne"), not other prompts.
-  await page.getByRole("radio", { name: "谁 shéi", exact: true }).click();
-  await page.getByRole("button", { name: "Check answer", exact: true }).click();
-  const band = page.getByRole("status").filter({ hasText: "Answer:" });
+  await ex2Card.getByRole("radio", { name: "谁 shéi", exact: true }).click();
+  await ex2Card.getByRole("button", { name: "Check answer", exact: true }).click();
+  const band = ex2Card.getByRole("status").filter({ hasText: "Answer:" });
   await expect(band).toBeVisible();
   await expect(band).toContainText("Answer: 呢 ne");
   await expect(band).not.toContainText("什么 shénme");
   await expect(band).not.toContainText("哪 nǎ");
 
   // Moving to Q2 clears ResultBand and leaves Q2 unrevealed.
-  await page.getByRole("button", { name: "Next question", exact: true }).click();
-  await expect(page.getByText("Question 2 of 8", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Check answer", exact: true })).toBeDisabled();
+  await ex2Card.getByRole("button", { name: "Next question", exact: true }).click();
+  await expect(ex2Card.getByText("Question 2 of 8", { exact: true })).toBeVisible();
+  await expect(ex2Card.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
+  await expect(ex2Card.getByRole("button", { name: "Check answer", exact: true })).toBeDisabled();
 
   // Check Q3 correctly: ResultBand confirms Q3 without leaking Q4's answer ("哪 nǎ").
-  await page.locator(".exercise-scored").getByRole("button", { name: "Next", exact: true }).click();
-  await expect(page.getByText("Question 3 of 8", { exact: true })).toBeVisible();
-  await page.getByRole("radio", { name: "谁 shéi", exact: true }).click();
-  await page.getByRole("button", { name: "Check answer", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: /Correct/ })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Next question", exact: true }).click();
-  await expect(page.getByText("Question 4 of 8", { exact: true })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: /Correct|Answer:/ })).toHaveCount(0);
+  await ex2Card.locator(".exercise-scored").getByRole("button", { name: "Next", exact: true }).click();
+  await expect(ex2Card.getByText("Question 3 of 8", { exact: true })).toBeVisible();
+  await ex2Card.getByRole("radio", { name: "谁 shéi", exact: true }).click();
+  await ex2Card.getByRole("button", { name: "Check answer", exact: true }).click();
+  await expect(ex2Card.getByRole("status").filter({ hasText: /Correct/ })).toBeVisible();
+  await expect(ex2Card.getByRole("status").filter({ hasText: "Answer:" })).toHaveCount(0);
+  await ex2Card.getByRole("button", { name: "Next question", exact: true }).click();
+  await expect(ex2Card.getByText("Question 4 of 8", { exact: true })).toBeVisible();
+  await expect(ex2Card.getByRole("status").filter({ hasText: /Correct|Answer:/ })).toHaveCount(0);
 
-  // See in lesson navigates back to the canonical book and highlights Exercise 2.
-  const seeInLesson = page.getByRole("link", { name: "See in lesson", exact: true });
-  expect(await seeInLesson.getAttribute("href")).toBe("/lessons/4?view=source#source-dc2-ec1-l04-ex02");
-  await seeInLesson.click();
-  await expect(page).toHaveURL(/\/lessons\/4\?view=source#source-dc2-ec1-l04-ex02$/);
-  await expect(page.locator("#source-dc2-ec1-l04-ex02")).toBeVisible();
-  await expect(page.locator("#source-dc2-ec1-l04-ex02")).toHaveAttribute("data-source-target", "");
-  await expect(page.locator("#source-dc2-ec1-l04-ex02")).toBeInViewport();
+  // Toggling back returns to the printed exercise view in place.
+  await ex2Card.getByRole("button", { name: /^Show printed/ }).click();
+  await expect(ex2Card.getByRole("button", { name: /^Practise this/ })).toBeVisible();
+  await expect(ex2Card.getByText("Question 4 of 8", { exact: true })).toHaveCount(0);
 });

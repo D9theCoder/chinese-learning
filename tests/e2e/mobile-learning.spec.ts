@@ -272,7 +272,7 @@ test("scored responses are immutable once saved", async ({
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
-  await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex02");
+  await page.goto("/lessons/4?practice=dc2-ec1-l04-ex02#source-dc2-ec1-l04-ex02");
   await expectRevealed(page);
   await expect(page.getByText("Question 1 of 8", { exact: true })).toBeVisible();
   const check = page.getByRole("button", { name: "Check answer", exact: true });
@@ -363,9 +363,8 @@ test("scored responses are immutable once saved", async ({
   expect(itemResults.every((result) => result.correct)).toBe(true);
 
   // The score is practice feedback; it does not mark the section studied.
-  await page.locator("details summary").filter({ hasText: /^Section:/ }).click();
   await expect(
-    page.getByRole("button", { name: "Mark section studied", exact: true }),
+    page.getByRole("button", { name: "Mark studied", exact: true }),
   ).toHaveAttribute("aria-pressed", "false");
   const progress = (await records(page, "lessonProgress")).find(
     (record) => record.lessonId === "dc2-ec1-l04",
@@ -421,7 +420,7 @@ test("ungraded personal responses persist across reloads", async ({
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
-  await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex03");
+  await page.goto("/lessons/4?practice=dc2-ec1-l04-ex03#source-dc2-ec1-l04-ex03");
   await expectRevealed(page);
   // Exercises without supplied keys keep the ungraded personal-response path.
   await expect(
@@ -730,32 +729,27 @@ test("curated learning keeps usable material, labeled English, and complete sour
   await expect(exerciseSection).toContainText("听读辨调");
   await expect(exerciseSection.getByRole("heading", { name: /^[1-7]\. / })).toHaveCount(7);
   await expect(exerciseSection.getByRole("heading", { name: /^1\. / })).toBeVisible();
-  await expect(exerciseSection.getByRole("link", { name: "Practise this" })).toHaveCount(7);
+  await expect(exerciseSection.getByRole("button", { name: /^Practise this/ })).toHaveCount(7);
   // The record the server hands out stays canonical: learning aids never reach it.
   const canonical = await (await page.request.get("/api/corpus/items/dc2-ec1-l15-t001")).json();
   expect(canonical.data.id).toBe("dc2-ec1-l15-t001");
   expect(canonical.data.translation).toBeUndefined();
 
-  // Interactive exercises and optional practice live in Express by-lesson.
-  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex03");
+  // Interactive and self-rated textbook exercises practise inline on the lesson page.
+  await page.goto("/lessons/15?practice=dc2-ec1-l15-ex03#source-dc2-ec1-l15-ex03");
   await expectRevealed(page);
-  await expect(page.getByText("Question 1 of 10", { exact: true })).toBeVisible();
-  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex04");
-  await expect(page.getByText("Question 1 of 8", { exact: true })).toBeVisible();
-  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex05");
-  await expect(page.getByText("Question 1 of 10", { exact: true })).toBeVisible();
+  await expect(page.locator("#source-dc2-ec1-l15-ex03").getByText("Question 1 of 10", { exact: true })).toBeVisible();
+  await page.goto("/lessons/15?practice=dc2-ec1-l15-ex04#source-dc2-ec1-l15-ex04");
+  await expect(page.locator("#source-dc2-ec1-l15-ex04").getByText("Question 1 of 8", { exact: true })).toBeVisible();
+  await page.goto("/lessons/15?practice=dc2-ec1-l15-ex05#source-dc2-ec1-l15-ex05");
+  await expect(page.locator("#source-dc2-ec1-l15-ex05").getByText("Question 1 of 10", { exact: true })).toBeVisible();
 
-  // The world version redirects a bare /express/lessons/15; a Practise item keeps the classic runner.
-  await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex03");
-  await expectRevealed(page);
-  await page.locator("summary", { hasText: /^Section:/ }).click();
-  const optionalToggle = page.getByRole("button", { name: "Include optional", exact: true });
-  await expect(optionalToggle).toHaveAttribute("aria-pressed", "false");
-  await optionalToggle.click();
-  await expect(page.getByRole("button", { name: "Showing optional", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Retired /express/lessons/15?item=... redirects straight to inline practice on the lesson page.
   await page.goto("/express/lessons/15?item=dc2-ec1-l15-ex07");
-  await expect(page.getByText("说一说，写一写")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Save self-rated practice", exact: true })).toBeVisible();
+  await expectRevealed(page);
+  await expect(page).toHaveURL(/\/lessons\/15\?practice=dc2-ec1-l15-ex07#source-dc2-ec1-l15-ex07$/);
+  await expect(page.locator("#source-dc2-ec1-l15-ex07")).toContainText("说一说，写一写");
+  await expect(page.locator("#source-dc2-ec1-l15-ex07").getByRole("button", { name: "Save self-rated practice", exact: true })).toBeVisible();
 
   await page.goto("/lessons/6#dc2-ec1-l06-s10");
   await expectRevealed(page);

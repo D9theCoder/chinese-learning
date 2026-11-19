@@ -46,11 +46,11 @@ function useChromeSize(header: RefObject<HTMLElement | null>, nav: RefObject<HTM
   }, [header, nav]);
 }
 
-export function AppShell({ children, expressVersion }: { children: ReactNode; expressVersion: "world" | "legacy" }) {
+export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   // World screens show only the main navigation (world-chrome.css restyles it);
   // the header and the tutor are not rendered at all.
-  const worldScreen = isWorldScreenPath(pathname, expressVersion);
+  const worldScreen = isWorldScreenPath(pathname);
   const t = useT();
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);

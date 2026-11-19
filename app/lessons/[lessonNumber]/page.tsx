@@ -31,14 +31,18 @@ export default async function LessonPage({
 }) {
   const { lessonNumber } = await params;
   const { repository, lesson, language } = await readLesson(lessonNumber);
-  const envelope = await repository.envelope(lesson, {
-    extraction_status: lesson.extraction.status,
-  });
+  const [envelope, nextLesson] = await Promise.all([
+    repository.envelope(lesson, {
+      extraction_status: lesson.extraction.status,
+    }),
+    repository.getLesson(Number(lesson.lesson_number) + 1, language),
+  ]);
   return (
     <LessonReader
       lesson={lesson}
       revision={envelope.corpus_revision}
       translations={getLessonTranslations(lesson.id, language)}
+      hasNextLesson={Boolean(nextLesson)}
     />
   );
 }

@@ -6,9 +6,6 @@
   max-width: 900px;
   min-width: 0;
 }
-.express-upcoming .express-menu-title {
-  color: var(--muted-foreground);
-}
 .express-controls [data-slot="select-value"] {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -26,13 +23,6 @@
 @media (max-width: 759px) {
 .collection-practice-options [data-slot="select-trigger"] { width: 100%; }
 }
-
-/* ---- Express hub: four doors into the material ----------------------------
-   A featured night tile (By lesson) beside three light tiles in a 2x2 grid on
-   wider screens. Each carries its bilingual label as a large mark. Marks are
-   decorative; the link name is the English title. */
-
-.express-hub-menu ~ [data-slot="button"] { margin-right: 18px; }
 
 
 /* Ge-chan (components/express/GeChan.tsx): a paper note carried by the

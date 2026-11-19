@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "npm run ui:check && npm run config:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
+    "build": "npm run ui:check && npm run corpus:check && npm run i18n:check && npm run quiz:check && next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "lint": "npm run ui:check && eslint .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -21,7 +21,6 @@
     "corpus:check": "node scripts/check-corpus.mjs && node scripts/validate-express-content.mjs",
     "sprites:export": "node scripts/export-sprites.mjs",
     "planets:export": "node scripts/export-planets.mjs",
-    "config:check": "node scripts/check-app-config.mjs",
     "express:content": "node scripts/validate-express-content.mjs",
     "quiz:check": "node scripts/check-quiz-bank.mjs",
     "i18n:check": "python3 scripts/i18n_corpus.py check",

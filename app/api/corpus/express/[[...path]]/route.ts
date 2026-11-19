@@ -16,8 +16,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
     let data: unknown;
     switch (resource.kind) {
       case "overview": data = await service.overview(); break;
-      case "lessons": data = await service.lessons(options.book); break;
-      case "lessonDetail": data = await service.lessonDetail(resource.lessonNumber, options.book); break;
       case "words": data = await service.words(options); break;
       case "worldWords": data = await service.worldWords(); break;
       case "grammar": data = await service.grammar(options); break;

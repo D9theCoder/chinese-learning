@@ -10,7 +10,7 @@ test("five mobile tabs reach their destinations and keep their parent selected",
   await expect(page.getByRole("heading", { name: "Your lessons", exact: true })).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Lessons");
   await nav.getByRole("link", { name: "Express", exact: true }).click();
-  // config.yaml serves the Express world at /express.
+  // /express serves the Express world.
   await expect(page.locator("[data-world-screen] h1")).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Express");
 

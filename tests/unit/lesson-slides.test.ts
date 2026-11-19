@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import { mapLegacyViewMode } from "@/lib/storage/preferences";
 import { buildLessonSlides, findSlideForFragment } from "@/components/lessons/lesson-slides";
-import { practiseHref } from "@/components/lessons/practise-link";
 
 describe("reader layout preference mapping", () => {
   it("maps legacy view modes and defaults to paged", () => {
@@ -12,12 +11,6 @@ describe("reader layout preference mapping", () => {
     expect(mapLegacyViewMode("paged")).toBe("paged");
     expect(mapLegacyViewMode("source")).toBe("full");
     expect(mapLegacyViewMode("full")).toBe("full");
-  });
-
-  it("builds canonical Practise this links for lesson exercises", () => {
-    expect(practiseHref(4, "dc2-ec1-l04-ex01")).toBe(
-      "/express/lessons/4?item=dc2-ec1-l04-ex01",
-    );
   });
 });
 

@@ -8,7 +8,7 @@ vi.mock("@/lib/express/world/content.server", async (importOriginal) => {
 import { loadCatalog } from "@/lib/express/catalog.server";
 import { createExpressService, ExpressRequestError } from "@/lib/express/projection.server";
 import { createRepository } from "@/lib/corpus/repository";
-import { expressUrl, isExpressPagePath, isWorldPlayerPath, parseExpressResource, parseWorldPath, worldHref, type WorldPath } from "@/lib/express/routes";
+import { expressUrl, isExpressPagePath, isWorldPlayerPath, parseExpressResource, parseWorldPath, resolveExpressEntry, worldHref, type WorldPath } from "@/lib/express/routes";
 
 describe("world page paths", () => {
   const cases: [string[], WorldPath | null][] = [
@@ -34,10 +34,32 @@ describe("world page paths", () => {
     expect(parseWorldPath(path)).toEqual(expected);
     if (expected) expect(worldHref(expected).split("/").slice(2)).toEqual(path);
   });
-  it("leaves the existing page branches alone", () => {
+  it("accepts only active paper Express branches in isExpressPagePath", () => {
     expect(isExpressPagePath(["hsk-1", "r01"])).toBe(false);
-    expect(isExpressPagePath(["lessons", "4"])).toBe(true);
-    expect(isExpressPagePath([])).toBe(true);
+    expect(isExpressPagePath(["lessons", "4"])).toBe(false);
+    expect(isExpressPagePath([])).toBe(false);
+    expect(isExpressPagePath(["words"])).toBe(true);
+    expect(isExpressPagePath(["words", "dc2-ec1", "4"])).toBe(true);
+    expect(isExpressPagePath(["grammar"])).toBe(true);
+    expect(isExpressPagePath(["grammar", "sentence", "dc2-ec1-l04-g01"])).toBe(true);
+    expect(isExpressPagePath(["flagged"])).toBe(true);
+  });
+  it("resolves /express to the first published planet and redirects retired /express/lessons bookmarks", () => {
+    expect(resolveExpressEntry([], null, "hsk-1")).toEqual({ kind: "map", planetId: "hsk-1" });
+    expect(resolveExpressEntry(["lessons"], null, "hsk-1")).toEqual({ kind: "redirect", href: "/express" });
+    expect(resolveExpressEntry(["lessons", "4"], null, "hsk-1")).toEqual({ kind: "redirect", href: "/express/hsk-1/r04" });
+    expect(resolveExpressEntry(["lessons", "15"], null, "hsk-1")).toEqual({ kind: "redirect", href: "/express/hsk-1/r15" });
+    expect(resolveExpressEntry(["lessons", "4"], "dc2-ec1-l04-ex02", "hsk-1")).toEqual({
+      kind: "redirect",
+      href: "/lessons/4?practice=dc2-ec1-l04-ex02#source-dc2-ec1-l04-ex02",
+    });
+    expect(resolveExpressEntry(["lessons", "4"], "../evil", "hsk-1")).toEqual({
+      kind: "redirect",
+      href: "/express/hsk-1/r04",
+    });
+    for (const path of [["words"], ["grammar"], ["flagged"], ["hsk-1"], ["hsk-1", "r01", "l1"], ["lessons", "x"], ["nope"]]) {
+      expect(resolveExpressEntry(path, null, "hsk-1")).toEqual({ kind: "page" });
+    }
   });
   it("recognises player routes without claiming planet or region screens", () => {
     expect(isWorldPlayerPath(["hsk-1"])).toBe(false);

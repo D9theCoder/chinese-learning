@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
@@ -33,7 +33,6 @@ import {
   findSlideForSection,
   type LessonSlide,
 } from "./lesson-slides";
-import { expressUrl } from "@/lib/express/routes";
 import { useLessonProgress } from "./use-lesson-progress";
 import {
   useResumeProgress,
@@ -73,16 +72,20 @@ function LessonReaderContent({
   lesson,
   revision,
   translations,
+  hasNextLesson = false,
 }: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
+  hasNextLesson?: boolean;
 }) {
   const t = useT();
   const tStable = useStableT();
   const [message, setMessage] = useState("");
   const [layoutOverride, setLayoutOverride] = useState<ReaderLayout | null>(null);
-  const routeQuery = useSearchParams().toString();
+  const searchParams = useSearchParams();
+  const routeQuery = searchParams.toString();
+  const practiceId = searchParams.get("practice");
   const [pendingFlagId, setPendingFlagId] = useState<string | null>(null);
   const preferences = useReadingPreferences();
   const layout: ReaderLayout = layoutOverride ?? preferences?.readerLayout ?? "paged";
@@ -139,6 +142,7 @@ function LessonReaderContent({
     activeSlideId,
     onSelectSlide: selectSlide,
     routeQuery,
+    practiceId,
     reader,
   });
   useReaderSmoothScroll();
@@ -186,26 +190,7 @@ function LessonReaderContent({
   );
   const currentSlide = slides[currentSlideIndex];
   const lastSlide = currentSlideIndex >= slides.length - 1;
-  // B9: the last slide offers the next lesson. The lesson list is server-only, so
-  // read the Express lesson summaries (a missing lesson is not a status code on
-  // the lesson page itself) once the reader is at the end; offline or at the
-  // final lesson the pager keeps "Back to lessons".
   const nextLessonNumber = Number(lesson.lesson_number) + 1;
-  const [nextLessonKnown, setNextLessonKnown] = useState<{ number: number; exists: boolean } | null>(null);
-  useEffect(() => {
-    if (!lastSlide || layout !== "paged") return;
-    const controller = new AbortController();
-    fetch(expressUrl({ kind: "lessons" }), { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: { data?: { lessons?: { lessonNumber: number }[] } } | null) =>
-        setNextLessonKnown({ number: nextLessonNumber, exists: Boolean(body?.data?.lessons?.some((entry) => entry.lessonNumber === nextLessonNumber)) }),
-      )
-      .catch(() => {
-        if (!controller.signal.aborted) setNextLessonKnown({ number: nextLessonNumber, exists: false });
-      });
-    return () => controller.abort();
-  }, [lastSlide, layout, nextLessonNumber]);
-  const hasNextLesson = nextLessonKnown?.number === nextLessonNumber && nextLessonKnown.exists;
 
   async function saveSection(id: string, complete = false) {
     setActiveSectionId(id);
@@ -357,6 +342,7 @@ function LessonReaderContent({
       marksLoading={marksLoading}
       marksError={Boolean(marksError)}
       pendingFlagId={pendingFlagId}
+      practiceId={practiceId}
       onSaveSection={(id, complete) => void saveSection(id, complete)}
       onToggleFlag={(id) => void toggleFlag(id)}
     />
@@ -376,6 +362,7 @@ function LessonReaderContent({
       marksLoading={marksLoading}
       marksError={Boolean(marksError)}
       pendingFlagId={pendingFlagId}
+      practiceId={practiceId}
       onSaveSection={(id, complete) => void saveSection(id, complete)}
       onToggleFlag={(id) => void toggleFlag(id)}
     />
@@ -504,6 +491,7 @@ export function LessonReader(props: {
   lesson: LessonCorpus;
   revision: string;
   translations: LearningTranslations;
+  hasNextLesson?: boolean;
 }) {
   return <LessonReaderContent key={props.lesson.id} {...props} />;
 }

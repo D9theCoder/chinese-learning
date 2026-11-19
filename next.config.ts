@@ -47,7 +47,6 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     "/*": [
       "./manifest.json",
-      "./config.yaml",
       "./books/**/*",
       "./schemas/*.json",
       "./generated/*.json",

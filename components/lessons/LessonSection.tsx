@@ -37,6 +37,7 @@ export function LessonSection({
   marksLoading,
   marksError,
   pendingFlagId,
+  practiceId,
   onSaveSection,
   onToggleFlag,
 }: {
@@ -56,6 +57,7 @@ export function LessonSection({
   marksLoading: boolean;
   marksError: boolean;
   pendingFlagId: string | null;
+  practiceId?: string | null;
   onSaveSection: (id: string, complete?: boolean) => void;
   onToggleFlag: (id: string) => void;
 }) {
@@ -113,6 +115,8 @@ export function LessonSection({
         revision={revision}
         translations={translations}
         returnTo={returnTo}
+        sectionHidden={hidden}
+        practiceId={practiceId}
       />
       <div className={cn(sectionActionsClass, "section-actions")}>
         <div className="flex flex-wrap items-center gap-3">
