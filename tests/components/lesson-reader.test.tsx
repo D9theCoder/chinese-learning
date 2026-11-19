@@ -93,6 +93,7 @@ beforeEach(async () => {
   await db.studyMarks.clear();
   await db.studyDestinations.clear();
   await db.preferences.clear();
+  await db.exerciseAttempts.clear();
   scrolled = [];
   vi.stubGlobal("ResizeObserver", class {
     observe() {}
@@ -119,8 +120,15 @@ afterEach(() => {
   delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
 });
 
-function renderReader() {
-  return render(<LessonReader lesson={lesson} revision={revision} translations={{}} />);
+function renderReader(options?: { hasNextLesson?: boolean }) {
+  return render(
+    <LessonReader
+      lesson={lesson}
+      revision={revision}
+      translations={{}}
+      hasNextLesson={options?.hasNextLesson}
+    />,
+  );
 }
 
 /** Layout and display switches live behind the reader's View button. */
@@ -200,16 +208,43 @@ describe("lesson reader canonical book & layout", () => {
     expect(screen.queryByRole("button", { name: "Play this section (device voice)" })).toBeNull();
   });
 
-  it("renders exercises as printed without answer inputs and links to Express Learn", () => {
+  it("renders exercises as printed by default and practises inline without redirecting to Express", async () => {
     renderReader();
     fireEvent.click(screen.getByRole("link", { name: /3\. Exercises/ }));
     const section = document.getElementById("dc2-ec1-l01-s03")!;
     expect(within(section).getByText("Complete the dialogue.")).toBeTruthy();
     expect(within(section).queryByRole("textbox")).toBeNull();
     expect(within(section).queryByRole("button", { name: /Check/ })).toBeNull();
-    expect(within(section).getByRole("link", { name: /^Practise this/ }).getAttribute("href")).toBe(
-      "/express/lessons/1?item=dc2-ec1-l01-ex01",
-    );
+    expect(within(section).queryByRole("link", { name: /^Practise this/ })).toBeNull();
+
+    const practiseBtn = within(section).getByRole("button", { name: /^Practise this/ });
+    expect(practiseBtn.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(practiseBtn);
+
+    const input = await within(section).findByRole("textbox");
+    expect(within(section).getByRole("button", { name: /^Show printed/ }).getAttribute("aria-expanded")).toBe("true");
+    fireEvent.change(input, { target: { value: "你好" } });
+    fireEvent.click(within(section).getByRole("button", { name: "Check answer" }));
+    expect(await within(section).findByText("Correct")).toBeTruthy();
+
+    fireEvent.click(within(section).getByRole("button", { name: /^Show printed/ }));
+    expect(within(section).queryByRole("textbox")).toBeNull();
+    expect(within(section).getByRole("button", { name: /^Practise this/ })).toBeTruthy();
+  });
+
+  it("opens the named exercise in practice mode when ?practice=<id> is in the URL", async () => {
+    window.history.replaceState(null, "", "/lessons/1?practice=dc2-ec1-l01-ex01#source-dc2-ec1-l01-ex01");
+    renderReader();
+    const section = document.getElementById("dc2-ec1-l01-s03")!;
+    await waitFor(() => expect(section.hasAttribute("hidden")).toBe(false));
+    expect(await within(section).findByRole("textbox")).toBeTruthy();
+    expect(within(section).getByRole("button", { name: /^Show printed/ })).toBeTruthy();
+  });
+
+  it("offers Next lesson on the last slide when hasNextLesson is true", () => {
+    renderReader({ hasNextLesson: true });
+    fireEvent.click(screen.getByRole("link", { name: /10\. Not supplied/ }));
+    expect(screen.getByRole("link", { name: "Next lesson" }).getAttribute("href")).toBe("/lessons/2");
   });
 
   it("updates the URL fragment when jumping from the section map in both layouts", async () => {
@@ -291,7 +326,9 @@ describe("lesson reader progress & resume", () => {
     await waitFor(async () =>
       expect((await db.studyMarks.get("dc2-ec1-l01-s01"))?.flagged).toBe(true),
     );
-    expect(within(section).getByRole("button", { name: "Flag for later" }).getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() =>
+      expect(within(section).getByRole("button", { name: "Flag for later" }).getAttribute("aria-pressed")).toBe("true"),
+    );
     expect(
       (await db.lessonProgress.get(lesson.id))?.completedSectionIds,
     ).toEqual(["dc2-ec1-l01-s01"]);

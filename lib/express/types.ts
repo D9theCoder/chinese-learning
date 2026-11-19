@@ -1,7 +1,4 @@
 import type { SourceObject } from "@/lib/corpus/content";
-import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
-import type { LessonLearningPlan } from "@/lib/lessons/curation";
-import type { LearningTranslations } from "@/lib/learning/translations";
 
 export const grammarCategories = ["word", "phrase", "sentence"] as const;
 export type GrammarCategory = (typeof grammarCategories)[number];
@@ -28,30 +25,6 @@ export type ExpressOverview = {
   books: { id: string; title: string; chapters: Chapter[] }[];
   categories: { id: GrammarCategory; title: string; count: number }[];
   coverage: ExpressCatalog["coverage"];
-};
-export type ExpressLessonSummary = {
-  bookId: string;
-  lessonNumber: number;
-  lessonId: string;
-  title: SourceObject;
-  coreSectionIds: string[];
-  optionalSectionIds: string[];
-  wordCount: number;
-  exerciseCount: number;
-  grammarCount: number;
-};
-export type ExpressLessonsList = {
-  bookId: string;
-  bookTitle: string;
-  lessons: ExpressLessonSummary[];
-};
-export type ExpressLessonDetail = {
-  bookId: string;
-  lesson: LessonCorpus;
-  plan: LessonLearningPlan;
-  translations: LearningTranslations;
-  revision: string;
-  sourceLinks: Record<string, string>;
 };
 export type GrammarIndexPoint = {
   bookId: string;

@@ -361,13 +361,13 @@ the defaults.
 
 Owner decisions (handoff `docs/kanban/completed/express-revamp-17-11-2026/express-revamp-00-overview.md`,
 D1 to D10 and G1 to G9) that replace the four Express paths with one world.
-The world is built and, since 2026-11-17, is what `/express` serves. The
-choice lives in `config.yaml` at the repository root (`express.version:
-world | legacy`; validated by the build, read once at server start): `legacy`
-brings back the classic hub and lesson runner without a code change. In the
-world version, old `/express/lessons` links redirect to the matching region,
-and the lesson reader's **Practise this** links still open that exercise in the
-classic runner.
+The world is what `/express` serves; the earlier classic hub, lesson runner,
+and `config.yaml` switch have been retired. Old `/express/lessons` bookmarks
+redirect to `/express` or the matching region (`/express/hsk-1/rNN`), while
+`/express/lessons/N?item=<id>` redirects to the lesson reader with that
+exercise opened for practice (`/lessons/N?practice=<id>#source-<id>`). In the
+lesson reader, each textbook exercise stays on the lesson page and toggles
+interactive practice inline via **Practise this**.
 
 - **Hierarchy.** Planet (an HSK level) → region (a book lesson) → levels, an
   assessment after every third level, and one boss. The loaded book,

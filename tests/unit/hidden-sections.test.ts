@@ -1,7 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import { createRepository } from "@/lib/corpus/repository";
-import { buildLearningPlan } from "@/lib/lessons/curation";
 import {
   HIDDEN_ACTIVITIES,
   HIDDEN_EXERCISES,
@@ -60,19 +59,11 @@ describe("hidden lesson content", () => {
     expect(numbers).not.toContain(2);
   });
 
-  it("shrinks Express exercise counts and slide counts", () => {
+  it("shrinks lesson slide counts and exercise counts", () => {
     const l1 = lessons[0];
     const slides = (lesson: LessonCorpus) => buildLessonSlides(lesson.sections).length;
     expect(slides(withoutHiddenContent(l1))).toBeLessThan(slides(l1));
-    const count = (lesson: LessonCorpus) =>
-      [...buildLearningPlan(lesson).core, ...buildLearningPlan(lesson).optional].reduce(
-        (sum, { section, optionalExercises }) =>
-          sum +
-          (Array.isArray(section.content.exercises) ? section.content.exercises.length : 0) +
-          (optionalExercises?.length ?? 0),
-        0,
-      );
-    expect(count(withoutHiddenContent(l1))).toBeLessThan(count(l1));
+    expect(exerciseIds(withoutHiddenContent(l1)).length).toBeLessThan(exerciseIds(l1).length);
   });
 
   it("removes pair and group work and names no class activity", () => {
@@ -85,8 +76,6 @@ describe("hidden lesson content", () => {
       expect(text).not.toContain("互相问答");
       expect(exerciseIds(hidden)).not.toContain("dc2-ec1-l04-ex07");
     }
-    const plan = buildLearningPlan(withoutHiddenContent(lessons[1]));
-    expect(plan.unavailable.map((item) => item.reason).join(" ")).not.toMatch(/classroom/i);
   });
 
   it("names no class activity in Indonesian either", async () => {

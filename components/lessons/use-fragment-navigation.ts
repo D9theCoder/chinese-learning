@@ -12,6 +12,7 @@ export function useFragmentNavigation({
   activeSlideId,
   onSelectSlide,
   routeQuery,
+  practiceId,
   reader,
 }: {
   lessonId: string;
@@ -20,6 +21,7 @@ export function useFragmentNavigation({
   activeSlideId: string;
   onSelectSlide: (slideId: string, sectionId: string) => void;
   routeQuery: string;
+  practiceId?: string | null;
   reader: RefObject<HTMLElement | null>;
 }) {
   const activeSlideIdRef = useRef(activeSlideId);
@@ -68,6 +70,7 @@ export function useFragmentNavigation({
       } catch {
         return;
       }
+      if (!id && practiceId) id = `source-${practiceId}`;
       if (!id) return;
       if (layout === "paged") {
         const slide = findSlideForFragment(slides, id);
@@ -90,7 +93,7 @@ export function useFragmentNavigation({
       window.removeEventListener("hashchange", fragmentChanged);
       window.removeEventListener("popstate", fragmentChanged);
     };
-  }, [lessonId, layout, slides, routeQuery, clearHighlight, revealDomTarget]);
+  }, [lessonId, layout, slides, routeQuery, practiceId, clearHighlight, revealDomTarget]);
 
   useEffect(() => {
     const pending = pendingRef.current;

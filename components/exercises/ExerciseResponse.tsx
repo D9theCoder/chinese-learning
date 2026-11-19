@@ -59,7 +59,7 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
     }
   }
   return (
-    <div className="source-group">
+    <div className="mt-3.5 mb-1 grid gap-3">
       <Field
         label={t("Your response to this exercise")}
         htmlFor={`response-${exerciseId}`}
@@ -77,9 +77,11 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
           placeholder={t("Write your response here")}
         />
       </Field>
-      <Button variant="secondary" onClick={() => void save()} disabled={!answer.trim()}>
-        <T>Save response</T>
-      </Button>
+      <div className="flex flex-wrap gap-2.5">
+        <Button type="button" variant="secondary" onClick={() => void save()} disabled={!answer.trim()}>
+          <T>Save response</T>
+        </Button>
+      </div>
       {notice ? (
         <Alert variant={notice.failed ? "error" : "success"} role={notice.failed ? undefined : "status"}>
           {notice.text}

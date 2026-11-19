@@ -1,18 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import { SpeakerIcon, StopIcon } from "@/components/icons";
 import type { SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { Section } from "@/lib/corpus/lesson.generated";
-import { lessonNumberOf } from "@/lib/corpus/ids";
 import { records, text, object } from "@/lib/corpus/content";
 import { SourceContent } from "@/components/source/SourceContent";
 import { VocabularyList } from "@/components/source/VocabularyList";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/layout/Icon";
-import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 import {
   PhoneticPronunciationNotice,
@@ -23,40 +19,13 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { practiseHref } from "./practise-link";
 import { ExerciseHeading } from "./ExerciseHeading";
+import { exerciseBody, LessonExercise, printedExerciseContent } from "./LessonExercise";
+
+export { printedExerciseContent };
 
 const speakerClass =
   "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-inner) bg-accent font-[650] leading-[1.7]";
-
-const exerciseBlockClass = "source-group mb-6 last:mb-0";
-
-const ANSWER_KEY_FIELDS = [
-  "answers",
-  "blanks",
-  "answer_orders",
-  "scoring",
-  "answer_provenance",
-  "answer",
-  "explanation_en",
-] as const;
-
-/** Strips answer-key metadata so printed exercises stay readable in the book without answers or inputs. */
-export function printedExerciseContent(exercise: SourceObject): SourceObject {
-  const copy = structuredClone(exercise);
-  const strip = (value: unknown): void => {
-    if (Array.isArray(value)) {
-      for (const entry of value) strip(entry);
-      return;
-    }
-    if (value === null || typeof value !== "object") return;
-    const target = value as SourceObject;
-    for (const key of ANSWER_KEY_FIELDS) delete target[key];
-    for (const child of Object.values(target)) strip(child);
-  };
-  strip(copy);
-  return copy;
-}
 
 function collectPrintedHanzi(value: unknown, seen = new Set<string>(), out: string[] = []): string[] {
   if (typeof value === "string") {
@@ -135,16 +104,9 @@ type Props = {
   referenceEntries?: SourceObject[];
   /** Same-origin lesson route to return to from practice links. */
   returnTo?: string;
+  sectionHidden?: boolean;
+  practiceId?: string | null;
 };
-
-/** Exercise fields printed as the heading (or provenance) rather than content. */
-const EXERCISE_HEADING_FIELDS = ["id", "number", "prompt_zh", "prompt_en", "track_indicator", "exercise_type", "answer_status"] as const;
-
-function exerciseBody(exercise: SourceObject): SourceObject {
-  const copy = { ...exercise };
-  for (const key of EXERCISE_HEADING_FIELDS) delete copy[key];
-  return copy;
-}
 
 function PhoneticsSection({ section, translations, learning }: Props) {
   const context = section.title?.en ?? section.title?.zh ?? section.id;
@@ -292,9 +254,14 @@ function GrammarSection({ section, translations, learning }: Props) {
   );
 }
 
-function ExerciseSection({ section, lessonNumber, translations, learning }: Props) {
-  const t = useT();
-  const resolvedLessonNumber = lessonNumber ?? lessonNumberOf(section.id);
+function ExerciseSection({
+  section,
+  revision,
+  translations,
+  learning,
+  sectionHidden,
+  practiceId,
+}: Props) {
   const instructions = text(section.content.instructions);
   const sectionContext = section.title?.en ?? section.title?.zh ?? section.id;
   return (
@@ -302,48 +269,19 @@ function ExerciseSection({ section, lessonNumber, translations, learning }: Prop
       {instructions ? <p className="source-prose mb-3">{instructions}</p> : null}
       {records(section.content.exercises).map((exercise, index) => {
         const exerciseId = text(exercise.id);
-        const heading =
-          exercise.number !== undefined
-            ? t("Exercise {number}", { number: String(exercise.number) })
-            : t("Source exercise");
-        const contextLabel = `${sectionContext} · ${exercise.number !== undefined ? heading : `${heading} ${index + 1}`}`;
-        const promptZh = text(exercise.prompt_zh);
         return (
-          <div
-            className={exerciseBlockClass}
+          <LessonExercise
             key={exerciseId ?? index}
-            id={exerciseId ? `source-${exerciseId}` : undefined}
-          >
-            <ExerciseHeading
-              id={exerciseId ?? `${section.id}:${index}`}
-              number={exercise.number as string | number | undefined}
-              promptZh={promptZh}
-              fallbackTitle={heading}
-              promptEn={text(exercise.prompt_en)}
-              action={
-                exerciseId && resolvedLessonNumber !== null ? (
-                  <Button asChild variant="secondary" size="sm">
-                    <Link href={practiseHref(resolvedLessonNumber, exerciseId)} aria-label={`${t("Practise this")}: ${heading}`}>
-                      <T>Practise this</T>
-                      <Icon name="arrow" />
-                    </Link>
-                  </Button>
-                ) : null
-              }
-            />
-            <SourceContent
-              context={contextLabel}
-              pronunciation
-              presentation={learning ? "learning" : "source"}
-              value={exerciseBody(printedExerciseContent(exercise))}
-              translations={translations}
-            />
-            {!exerciseId ? (
-              <Alert variant="info" className="mt-3">
-                <T>This exercise has no canonical ID.</T>
-              </Alert>
-            ) : null}
-          </div>
+            exercise={exercise}
+            sectionId={section.id}
+            index={index}
+            sectionContext={sectionContext}
+            revision={revision}
+            translations={translations}
+            learning={learning}
+            sectionHidden={sectionHidden}
+            autoPractice={Boolean(exerciseId && practiceId === exerciseId)}
+          />
         );
       })}
     </>

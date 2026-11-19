@@ -25,7 +25,7 @@ test("Express navigation, chapter controls, and source details work on a phone",
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/express");
-  // config.yaml serves the world at /express: the first published planet's map, with no back link to itself.
+  // /express serves the first published planet's map, with no back link to itself.
   await expect(page.locator("[data-world-screen] [data-planet='hsk-1'] h1")).toBeVisible();
   await expect(page.locator("[data-world-screen]").getByRole("link", { name: "Express Learn", exact: true })).toHaveCount(0);
   await expect(page.locator(".bottom-nav a")).toHaveCount(5);
@@ -112,14 +112,15 @@ test("Express handles unavailable source, retries, and cancels explicit device s
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
 });
 
-test("the world version redirects the classic lesson list and runner but keeps Practise links", async ({ page }) => {
+test("retired /express/lessons routes redirect to the world or inline lesson exercise", async ({ page }) => {
   await page.goto("/express/lessons");
   await expect(page).toHaveURL(/\/express$/);
   await expect(page.locator("[data-world-screen]").first()).toBeVisible();
   await page.goto("/express/lessons/4");
   await expect(page).toHaveURL(/\/express\/hsk-1\/r04$/);
   await page.goto("/express/lessons/4?item=dc2-ec1-l04-ex02");
-  await expect(page).toHaveURL(/\/express\/lessons\/4\?item=dc2-ec1-l04-ex02$/);
+  await expect(page).toHaveURL(/\/lessons\/4\?practice=dc2-ec1-l04-ex02#source-dc2-ec1-l04-ex02$/);
+  await expect(page.locator("#source-dc2-ec1-l04-ex02").getByText("Question 1 of 8", { exact: true })).toBeVisible();
 });
 
 test("Express layouts fit phones, tablets and desktop with large text", async ({ browser, baseURL }) => {

@@ -6,16 +6,11 @@ import { findRecord, object, records, text, normalizePinyin } from "@/lib/corpus
 import { getLessonTranslations } from "@/lib/learning/translations";
 import { memoize } from "@/lib/corpus/helpers";
 import { hasToneMarks } from "@/lib/corpus/pinyin";
-import { buildLearningPlan } from "@/lib/lessons/curation";
-import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 import { sourceLink } from "./source-link";
 import {
   categoryLabels,
   grammarCategories,
   type BrowsePage,
-  type ExpressLessonDetail,
-  type ExpressLessonsList,
-  type ExpressLessonSummary,
   type ExpressOverview,
   type GrammarIndexPoint,
   type GrammarIndexResponse,
@@ -30,11 +25,10 @@ import {
 } from "./types";
 import type { ExpressSource } from "./catalog.server";
 import planetFile from "./world/planets.json";
-import { readCast, readRegionContent, wordIdsOf, type CastMember } from "./world/content.server";
+import { readCast, readRegionContent, wordIdsOf } from "./world/content.server";
 import { buildPlanets, regionNodes } from "./world/planets";
 import { contentRevision } from "./world/papers";
-import type { RegionContent } from "./world/items";
-import type { Planet, PlanetConfig, RegionRef, RegionResponse, RegionWord, WorldNode } from "./world/types";
+import type { Planet, PlanetConfig, RegionResponse, RegionWord } from "./world/types";
 
 export class ExpressRequestError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -61,27 +55,6 @@ function localizeCatalog(catalog: ExpressSource["catalog"], strings: Readonly<Re
   const pick = (key: string, fallback: string) => Object.hasOwn(strings, key) ? strings[key] : fallback;
   return { ...catalog,
     grammar: catalog.grammar.map((point) => ({ ...point, rationale: pick(`grammar/${point.pointId}`, point.rationale) })) };
-}
-
-function collectSourceLinks(
-  bookId: string,
-  lessonNumber: number,
-  value: unknown,
-  out: Record<string, string>,
-) {
-  if (Array.isArray(value)) {
-    for (const item of value) collectSourceLinks(bookId, lessonNumber, item, out);
-    return;
-  }
-  if (!value || typeof value !== "object") return;
-  const obj = value as Record<string, unknown>;
-  if (typeof obj.id === "string" && obj.id) {
-    const href = sourceLink({ bookId, lessonNumber, itemId: obj.id });
-    if (href) out[obj.id] = href;
-  }
-  for (const child of Object.values(obj)) {
-    if (child && typeof child === "object") collectSourceLinks(bookId, lessonNumber, child, out);
-  }
 }
 
 export async function createExpressService(source: ExpressSource, language: Language = "en") {
@@ -140,65 +113,6 @@ export async function createExpressService(source: ExpressSource, language: Lang
     }));
     return { books, categories: grammarCategories.map((id) => ({ id, title: categoryLabels[id], count: catalog.grammar.filter((item) => item.category === id).length })),
       coverage: catalog.coverage };
-  }
-  async function lessons(bookId?: string): Promise<ExpressLessonsList> {
-    const book = requireBook(bookId ?? catalog.books[0]?.id);
-    const repo = await source.repository(book.id);
-    const chapters = [...book.chapters].sort((a, b) => a.lessonNumber - b.lessonNumber);
-    const summaries: ExpressLessonSummary[] = await Promise.all(
-      chapters.map(async (chapter) => {
-        const stored = await repo.getLesson(chapter.lessonNumber, language);
-        if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
-        const lesson = withoutHiddenContent(stored, language);
-        const plan = buildLearningPlan(lesson);
-        const coreSectionIds = plan.core.map((item) => item.section.id);
-        const optionalSectionIds = plan.optional.map((item) => item.section.id);
-        const exerciseCount = [...plan.core, ...plan.optional]
-          .filter((item) => item.section.type === "exercise")
-          .reduce((sum, item) => sum + records(item.section.content.exercises).length + (item.optionalExercises?.length ?? 0), 0);
-        const grammarCount = lesson.sections
-          .filter((section) => section.type === "grammar")
-          .reduce((sum, section) => sum + records(section.content.points).length, 0);
-        return {
-          bookId: book.id,
-          lessonNumber: chapter.lessonNumber,
-          lessonId: lesson.id,
-          title: object(lesson.title),
-          coreSectionIds,
-          optionalSectionIds,
-          wordCount: chapter.wordCount,
-          exerciseCount,
-          grammarCount,
-        };
-      }),
-    );
-    return {
-      bookId: book.id,
-      bookTitle: text(repo.book.title.en) ?? text(repo.book.title.zh) ?? book.id,
-      lessons: summaries,
-    };
-  }
-  async function lessonDetail(lessonNumber: number, bookId?: string): Promise<ExpressLessonDetail> {
-    const book = requireBook(bookId ?? catalog.books[0]?.id);
-    if (!book.chapters.some((chapter) => chapter.lessonNumber === lessonNumber)) {
-      throw new ExpressRequestError("This lesson is unavailable.", 404);
-    }
-    const repo = await source.repository(book.id);
-    const stored = await repo.getLesson(lessonNumber, language);
-    if (!stored) throw new ExpressRequestError("This lesson is unavailable.", 404);
-    const lesson = withoutHiddenContent(stored, language);
-    const plan = buildLearningPlan(lesson);
-    const translations = getLessonTranslations(lesson.id, language);
-    const sourceLinks: Record<string, string> = {};
-    collectSourceLinks(book.id, lessonNumber, lesson, sourceLinks);
-    return {
-      bookId: book.id,
-      lesson,
-      plan,
-      translations,
-      revision: catalog.corpus_revision,
-      sourceLinks,
-    };
   }
   async function paginate(locators: Locator[], options: BrowseOptions, scope: string): Promise<BrowsePage> {
     let entries = await Promise.all(locators.map(project));
@@ -535,5 +449,5 @@ export async function createExpressService(source: ExpressSource, language: Lang
     return { schema_version: "1.0.0", corpus_revision: catalog.corpus_revision, express_revision: catalog.express_revision,
       data, coverage };
   }
-  return { overview, lessons, lessonDetail, words, worldWords, grammar, grammarIndex, worldGrammar, grammarDetail, planets, planetsMap, region, envelope };
+  return { overview, words, worldWords, grammar, grammarIndex, worldGrammar, grammarDetail, planets, planetsMap, region, envelope };
 }

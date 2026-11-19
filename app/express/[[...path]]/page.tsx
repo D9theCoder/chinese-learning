@@ -9,7 +9,6 @@ import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
 import { isExpressPagePath, isStarChartPath, isWorldPlayerPath, parseWorldPath, resolveExpressEntry } from "@/lib/express/routes";
-import { readAppConfig } from "@/lib/config/app-config.server";
 import { readRegionContent } from "@/lib/express/world/content.server";
 import { regionKey } from "@/lib/express/world/planets";
 import planetFile from "@/lib/express/world/planets.json";
@@ -56,21 +55,12 @@ export async function generateMetadata({ params, searchParams }: {
     }
   }
   if (path[0] === "flagged") return { title: "Flagged material · Express Learn" };
-  let title = path[0] === "lessons" ? "By lesson"
-    : path[0] === "words" ? "Word list"
+  let title = path[0] === "words" ? "Word list"
     : categoryLabels[path[1] as GrammarCategory] ?? "Grammar";
   if (path.length > 1) {
     try {
       const source = await getExpressSource();
-      if (path[0] === "lessons") {
-        const book = source.catalog.books[0];
-        const lessonNumber = Number(path[1]);
-        const chapter = book?.chapters.find((item) => item.lessonNumber === lessonNumber);
-        if (book && chapter) {
-          const lesson = await (await source.repository(book.id)).getLesson(chapter.lessonNumber);
-          if (lesson) title = `Lesson ${chapter.lessonNumber}: ${lesson.title.zh}`;
-        }
-      } else if (path[0] === "words") {
+      if (path[0] === "words") {
         const book = source.catalog.books.find((book) => book.id === path[1]);
         const chapter = book?.chapters.find((chapter) => String(chapter.lessonNumber) === path[2]);
         if (book && chapter) {
@@ -95,12 +85,12 @@ export default async function Page({ params, searchParams }: {
   searchParams: Promise<{ item?: string | string[] }>;
 }) {
   const path = (await params).path ?? [];
-  const { express } = await readAppConfig();
   if (isStarChartPath(path)) {
-    if (express.version !== "world") notFound();
     return <Suspense fallback={<ExpressLoading />}><StarChart currentPlanetId={firstPublishedPlanetId ?? "hsk-1"} /></Suspense>;
   }
-  const entry = resolveExpressEntry(express.version, path, Boolean((await searchParams).item), firstPublishedPlanetId);
+  const rawItem = (await searchParams).item;
+  const itemId = typeof rawItem === "string" ? rawItem : Array.isArray(rawItem) ? (rawItem[0] ?? null) : null;
+  const entry = resolveExpressEntry(path, itemId, firstPublishedPlanetId);
   if (entry.kind === "redirect") redirect(entry.href);
   if (entry.kind === "map") {
     return <Suspense fallback={<ExpressLoading />}><Landing planetId={entry.planetId} /></Suspense>;
@@ -140,5 +130,5 @@ export default async function Page({ params, searchParams }: {
     notFound();
   }
   if (!isExpressPagePath(path)) notFound();
-  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} expressVersion={express.version} /></Suspense>;
+  return <Suspense fallback={<ExpressLoading />}><ExpressPage key={path.join("/")} path={path} /></Suspense>;
 }

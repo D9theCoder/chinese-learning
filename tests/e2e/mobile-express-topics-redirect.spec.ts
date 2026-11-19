@@ -10,7 +10,7 @@ for (const path of ["/express/topics", "/express/topics/hsk-1-curated", "/expres
     await markArrivalSeen(page);
     await page.goto(path);
     await expect(page).toHaveURL(/\/express$/);
-    // config.yaml serves the Express world at /express.
+    // /express serves the Express world.
     await expect(page.locator("[data-world-screen] h1")).toBeVisible();
     await expect(page.getByRole("link", { name: /HSK topics/ })).toHaveCount(0);
   });

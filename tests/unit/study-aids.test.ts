@@ -169,7 +169,7 @@ describe("grammar example extraction & word-bank builder", () => {
   });
 });
 
-describe("Express lessons & grammar index routes + projection", () => {
+describe("Express grammar index route + projection", () => {
   let service: Awaited<ReturnType<typeof createExpressService>>;
 
   beforeAll(async () => {
@@ -181,27 +181,11 @@ describe("Express lessons & grammar index routes + projection", () => {
     });
   });
 
-  it("parses and builds routes for lessons, lessonDetail, and grammarIndex", () => {
-    expect(expressUrl({ kind: "lessons" })).toBe("/api/corpus/express/lessons");
-    expect(expressUrl({ kind: "lessonDetail", lessonNumber: 4 })).toBe("/api/corpus/express/lessons/4");
+  it("parses and builds the grammarIndex route and rejects retired lesson resources", () => {
     expect(expressUrl({ kind: "grammarIndex" })).toBe("/api/corpus/express/grammar-index");
-
-    expect(parseExpressResource(["lessons"])).toEqual({ kind: "lessons" });
-    expect(parseExpressResource(["lessons", "4"])).toEqual({ kind: "lessonDetail", lessonNumber: 4 });
-    expect(parseExpressResource(["lessons", "0"])).toBeNull();
     expect(parseExpressResource(["grammar-index"])).toEqual({ kind: "grammarIndex" });
-  });
-
-  it("returns numerically ordered lessons with canonical sourceLinks on lessonDetail", async () => {
-    const list = await service.lessons();
-    expect(list.lessons.length).toBeGreaterThanOrEqual(15);
-    expect(list.lessons.map((l) => l.lessonNumber)).toEqual(
-      [...list.lessons.map((l) => l.lessonNumber)].sort((a, b) => a - b),
-    );
-
-    const detail = await service.lessonDetail(4);
-    expect(detail.lesson.lesson_number).toBe(4);
-    expect(detail.sourceLinks["dc2-ec1-l04-v003"]).toBe("/lessons/4?view=source#source-dc2-ec1-l04-v003");
+    expect(parseExpressResource(["lessons"])).toBeNull();
+    expect(parseExpressResource(["lessons", "4"])).toBeNull();
   });
 
   it("groups all 54 classified grammar points into Word, Phrase, and Sentence grammar", async () => {

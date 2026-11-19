@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { ExpressPage } from "@/components/express/ExpressPage";
 import { db } from "@/lib/storage/db.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
@@ -268,29 +268,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Express Learn hub and grammar index/detail", () => {
-  it("renders the 3 doors and the daily fun fact on /express, with no HSK topics door", async () => {
-    mockFetch();
-    render(<ExpressPage path={[]} />);
-
-    expect((await screen.findByRole("link", { name: /^By lesson/ })).getAttribute("href")).toBe("/express/lessons");
-    expect(screen.getByRole("link", { name: /^Word list/ }).getAttribute("href")).toBe("/express/words");
-    expect(screen.getByRole("link", { name: /^Grammar/ }).getAttribute("href")).toBe("/express/grammar");
-    expect(screen.queryByRole("link", { name: /HSK topics/ })).toBeNull();
-
-    // The fun fact arrives as a floating note about a second after the page settles.
-    const note = await screen.findByRole("complementary", { name: "Fun fact of the day" }, { timeout: 3000 });
-    expect(note.textContent).toContain("Study tip");
-    const toggle = note.querySelector<HTMLElement>("[aria-expanded]")!;
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(note.querySelector(`[id="${toggle.getAttribute("aria-controls")}"]`)).toBeTruthy();
-    fireEvent.keyDown(toggle, { key: "Escape" });
-    await waitFor(() => expect(screen.queryByRole("complementary", { name: "Fun fact of the day" })).toBeNull());
-    // Dismissed for today on this device.
-    await waitFor(async () => expect((await db.preferences.get("funFactSeen"))?.value).toBeTruthy());
-  });
-
+describe("Express Learn grammar index and detail", () => {
   it("renders /express/grammar with category groups, studied counts, region links, and inline try-it check", async () => {
     navState.pathname = "/express/grammar";
     await db.studyMarks.put({ id: "dc2-ec1-l01-g01", flagged: false, studied: true, updatedAt: "2026-11-15T00:00:00Z" });
