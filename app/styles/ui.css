@@ -543,20 +543,23 @@
 }
 .hub-tile:not([data-featured]) > .hub-ink-copy { inset: -1px; }
 .hub-ink-copy :is(.hub-title, .hub-description, .hub-detail, .hub-icon) { color: inherit !important; }
-.hub-ink-copy .hub-icon {
-  border-color: currentColor;
-  background: transparent;
-}
 .hub-icon { display: inline-flex; flex: none; color: var(--selected-border); }
 .hub-icon svg { width: 24px; height: 24px; stroke-width: 2px; transition: none; }
+/* The icon sits in a square ruled practice cell, like the Hanzi cells: a 1px rule,
+   dashed centre guides, no radius and no fill. Only the glyph carries the area colour. */
 .hub-tile[data-area]:not([data-featured]) .hub-icon {
+  --cell-rule: var(--rule);
+  --cell-guide: var(--rule-guide);
   display: inline-grid;
   place-items: center;
+  box-sizing: border-box;
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-inner);
-  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
-  background: var(--card-accent-tint);
+  border: 1px solid var(--cell-rule);
+  border-radius: var(--radius-cell);
+  background:
+    repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
   color: var(--card-accent);
 }
 .hub-tile[data-area]:not([data-featured]) .hub-icon svg { width: 20px; height: 20px; }
@@ -599,8 +602,8 @@
 .hub-tile[data-ink]:not([data-featured]) .hub-detail { color: var(--on-night-muted); }
 .hub-tile[data-ink]:not([data-featured]) .hub-icon { color: var(--glow); }
 .hub-tile[data-area][data-ink]:not([data-featured]) .hub-icon {
-  background: rgb(255 255 255 / 0.12);
-  border-color: rgb(255 210 122 / 0.45);
+  --cell-rule: rgb(255 210 122 / 0.45);
+  --cell-guide: rgb(255 210 122 / 0.22);
 }
 .hub-tile[data-featured][data-ink] .hub-title { color: var(--primary); }
 .hub-tile[data-featured][data-ink] .hub-description { color: var(--foreground); }
