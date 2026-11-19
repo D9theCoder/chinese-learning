@@ -332,8 +332,7 @@
   --card-surface: var(--surface);
   --card-accent: var(--area-lessons);
   --card-accent-tint: var(--area-lessons-tint);
-  --card-grid: var(--card-paper-rule);
-  padding: var(--card-pt) 0 var(--card-pb);
+  padding: var(--card-pt) var(--card-pr, 0px) var(--card-pb);
   border: 1px solid var(--control-border);
   border-bottom: 3px solid var(--control-edge);
   border-radius: var(--radius);
@@ -341,12 +340,9 @@
   box-shadow: none;
   background-color: var(--card-surface);
   background-image:
-    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
-    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom, right bottom, right bottom, right bottom;
-  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-position: right bottom;
+  background-size: 112px 84px;
   background-repeat: no-repeat;
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
@@ -428,25 +424,16 @@
   --hub-pt: 172px;
   --hub-pb: 22px;
   --hub-px: 24px;
-  min-height: 268px;
+  min-height: 220px;
   background: var(--surface);
   color: var(--foreground);
 }
 .hub-tile[data-area]:not([data-featured]) {
   --card-surface: var(--surface);
-  --card-grid: var(--card-paper-rule);
   border: 1px solid var(--control-border);
   border-bottom: 3px solid var(--control-edge);
   box-shadow: none;
   background-color: var(--card-surface);
-  background-image:
-    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
-    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
-    radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom, right bottom, right bottom, right bottom;
-  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
-  background-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hub-tile[data-area]:not([data-featured]):active {

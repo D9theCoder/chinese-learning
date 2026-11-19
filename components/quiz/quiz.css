@@ -47,7 +47,6 @@
   --card-surface: var(--surface);
   --card-accent: var(--area-quiz);
   --card-accent-tint: var(--area-quiz-tint);
-  --card-grid: var(--card-paper-rule);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto;
@@ -64,12 +63,9 @@
   box-shadow: none;
   background-color: var(--card-surface);
   background-image:
-    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
-    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom, right bottom, right bottom, right bottom;
-  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-position: right bottom;
+  background-size: 112px 84px;
   background-repeat: no-repeat;
   color: var(--foreground);
   text-align: left;
@@ -83,7 +79,6 @@
   --card-surface: var(--night);
   --card-accent: var(--gold);
   --card-accent-tint: rgb(255 210 122 / 0.12);
-  --card-grid: rgb(255 255 255 / 0.11);
   border-color: var(--night-deep);
   border-bottom-color: var(--night-deep);
   background-color: var(--card-surface);
@@ -209,7 +204,6 @@
   --card-surface: var(--surface);
   --card-accent: var(--area-quiz);
   --card-accent-tint: var(--area-quiz-tint);
-  --card-grid: var(--card-paper-rule);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -221,12 +215,9 @@
   box-shadow: none;
   background-color: var(--card-surface);
   background-image:
-    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
-    repeating-linear-gradient(to left, var(--card-grid) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(to top, var(--card-grid) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom, right bottom, right bottom, right bottom;
-  background-size: 112px 84px, 112px 84px, 112px 84px, 112px 84px;
+  background-position: right bottom;
+  background-size: 112px 84px;
   background-repeat: no-repeat;
   color: var(--foreground);
   text-align: left;

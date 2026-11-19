@@ -97,9 +97,6 @@
   border-radius: var(--radius);
   background-color: var(--card-surface);
   background-image:
-    radial-gradient(100% 100% at 100% 100%, transparent 0%, var(--card-surface) 72%),
-    repeating-linear-gradient(to left, var(--card-paper-rule) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(to top, var(--card-paper-rule) 0 1px, transparent 1px 20px),
     radial-gradient(100% 100% at 100% 100%, var(--area-lessons-tint) 0%, transparent 72%);
   background-position: right bottom;
   background-size: 112px 84px;
