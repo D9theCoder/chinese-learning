@@ -1,21 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test("five mobile tabs reach all seven activities and keep their parent selected", async ({ page }, testInfo) => {
+test("five mobile tabs reach their destinations and keep their parent selected", async ({ page }, testInfo) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(nav.getByRole("link")).toHaveText(["Home", "Learn", "Practice", "Review", "Search"]);
+  await expect(nav.getByRole("link")).toHaveText(["Home", "Lessons", "Express", "Practice", "Review"]);
   await expect(page.locator('main a[href="/quiz"]')).toBeVisible();
 
-  await nav.getByRole("link", { name: "Learn", exact: true }).click();
-  await expect(page).toHaveTitle("Learn | EZ Chinese");
-  await page.getByRole("navigation", { name: "Learn activities" }).getByRole("link", { name: /Textbook lessons/ }).click();
+  await nav.getByRole("link", { name: "Lessons", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your lessons", exact: true })).toBeVisible();
-  await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
-  await nav.getByRole("link", { name: "Learn", exact: true }).click();
-  await page.getByRole("navigation", { name: "Learn activities" }).getByRole("link", { name: /Express Learn/ }).click();
+  await expect(nav.locator('a[aria-current="page"]')).toHaveText("Lessons");
+  await nav.getByRole("link", { name: "Express", exact: true }).click();
   // config.yaml serves the Express world at /express.
   await expect(page.locator("[data-world-screen] h1")).toBeVisible();
-  await expect(nav.locator('a[aria-current="page"]')).toHaveText("Learn");
+  await expect(nav.locator('a[aria-current="page"]')).toHaveText("Express");
 
   await nav.getByRole("link", { name: "Practice", exact: true }).click();
   await expect(page).toHaveTitle("Practice | EZ Chinese");
@@ -33,7 +30,7 @@ test("five mobile tabs reach all seven activities and keep their parent selected
   await page.reload();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Practice");
 
-  for (const [label, path] of [["Review", "/review"], ["Search", "/vocabulary"], ["Home", "/"]]) {
+  for (const [label, path] of [["Review", "/review"], ["Home", "/"]]) {
     await nav.getByRole("link", { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(nav.locator('a[aria-current="page"]')).toHaveText(label);
