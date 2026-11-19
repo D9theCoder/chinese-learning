@@ -86,7 +86,7 @@
   width: 100%;
   height: auto;
   min-height: 44px;
-  padding: 10px 44px 10px 12px;
+  padding: 10px 52px 10px 12px;
   text-align: left;
   white-space: normal;
   font-weight: 400;
@@ -143,22 +143,6 @@
   grid-template-columns: minmax(0, 1fr);
   padding-block: 6px;
 }
-/* Expand affordance: a chevron beside the close button, flipped when open. */
-.fun-fact-note [data-slot="button"].fun-fact-toggle[aria-expanded]::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 50px;
-  width: 7px;
-  height: 7px;
-  margin-top: -6px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  rotate: 45deg;
-  opacity: 0.7;
-}
-.fun-fact-note [data-slot="button"].fun-fact-toggle[aria-expanded="true"]::after { rotate: 225deg; margin-top: -2px; }
-.fun-fact-float:not(:has(.fun-fact-action)):not([data-open], :focus-within) .fun-fact-note [data-slot="button"].fun-fact-toggle { padding-right: 66px; }
 /* Keep the end of the page clear of the resting note. */
 .main-content:has(> .fun-fact-float) { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
 /* Reduced motion, or Celebrations off: the note simply appears and goes. */
