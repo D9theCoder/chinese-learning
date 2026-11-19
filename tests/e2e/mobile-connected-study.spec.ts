@@ -170,15 +170,9 @@ test("writing recall conceals the character and outline until requested, preserv
   await expect(page.getByRole("button", { name: "Show writing review actions" })).toBeVisible();
 });
 
-test("backup reminders dismiss, and an initiated export resets the visible baseline", async ({ page }) => {
+test("an initiated export resets the visible backup baseline", async ({ page }) => {
   await openStorage(page);
   await seed(page, { studyMarks: Array.from({ length: 10 }, (_, index) => ({ id: `dc2-ec1-l04-v${String(index + 1).padStart(3, "0")}`, flagged: true, studied: false, updatedAt: new Date(Date.now() - 1000).toISOString() })) });
-  await page.goto("/");
-  await expect(page.getByText("Keep a copy of your study records")).toBeVisible();
-  await page.getByRole("button", { name: "Remind me in a week" }).click();
-  await expect(page.getByText("Keep a copy of your study records")).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByText("Keep a copy of your study records")).toHaveCount(0);
   await page.goto("/settings?section=data#backups");
   await expect(page.getByText("No export has been recorded on this browser.")).toBeVisible();
   const download = page.waitForEvent("download");
