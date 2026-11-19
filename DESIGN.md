@@ -63,6 +63,16 @@ colors:
   quiz-correct-border: "#3f8a6f"
   quiz-wrong-bg: "#fbe5e1"
   quiz-wrong-text: "#7d211d"
+  quiz-paper-hover: "#ffffff"
+  quiz-missed-hover: "#f6d3cd"
+  quiz-knew-hover: "#a3dbc6"
+  quiz-lantern-unlit: "#3d5a5c"
+  quiz-flame-hot: "#e0603a"
+  quiz-flame-ember: "#6f8584"
+  quiz-flame-ember-core: "#a9c6c1"
+  quiz-fuse-cord: "#c9b98f"
+  quiz-spark: "#fff3c4"
+  quiz-burst-cinnabar: "#e36a5c"
   night-control-edge: "#425078"
   night-hairline: "#26304a"
   star-dim: "#4a5470"
@@ -993,6 +1003,24 @@ lanterns (`quiz-cinnabar`), gold score and actions (`quiz-gold`), warm glow
 (`quiz-glow`, also the stage's focus outline), and light text on night ink
 (`quiz-on-night`, `quiz-on-night-muted`). Correct answers use grid-green (`accent`) with
 `quiz-correct-border`; misses use `quiz-wrong-bg` with a cinnabar border.
+Paper hover states are `quiz-paper-hover` (answer tiles), `quiz-missed-hover`
+(the "missed" review button) and `quiz-knew-hover` (the "knew it" button).
+In the dark theme the setup page and stage restate the paper family on the dark theme's
+night (`quiz-paper` `#28464b`, `quiz-paper-hover` `#2e5056`, `quiz-correct-border`
+`#5fae92`, `quiz-wrong-bg` `#3b1e21`, `quiz-wrong-text` `#f6a9ac`,
+`quiz-missed-hover` `#4a2528`, `quiz-knew-hover` `#255a4e`) and raise
+`--muted-foreground` to the on-night muted ink; the light values above are the
+frontmatter ones.
+**Quiz art colours (2026-11-19).** Illustration fills are tokens declared once in
+`quizTokensClass` (`components/quiz/quiz-classes.ts`) and the eight art fills below are never written as literals in
+`quiz.css` or `QuizArt.tsx` (translucent white and gold overlays such as hairlines and washes remain `rgb()` values in those files): `quiz-lantern-unlit` (a spent lantern's paper),
+`quiz-flame-hot` (the level-3 outer flame, `.flame-outer`), `quiz-flame-ember` and
+`quiz-flame-ember-core` (the dim level-1 flame), `quiz-fuse-cord` (the fuse
+cord), `quiz-spark` (the lit fuse spark), `quiz-burst-cinnabar` (the cinnabar
+finish burst, a lighter red than `cinnabar`), and
+`--quiz-shield-glow` (`rgb(185 230 213 / 0.8)`, the shield arc's halo, a `drop-shadow`
+colour so it has no frontmatter hex). They are mode-independent: the art sits on the
+night stage in both themes, so none has a dark override.
 The flash-card front sets its Hanzi with `--quiz-type-flash-hanzi`
 (`clamp(3rem, 15vw, 4.6rem)`), a quiz-scoped size token declared with the game
 palette.

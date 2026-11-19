@@ -601,7 +601,7 @@
   100% { opacity: 0; transform: translateY(-14px); }
 }
 
-.quiz-lantern[data-lit="false"] .lantern-paper { fill: #3d5a5c; }
+.quiz-lantern[data-lit="false"] .lantern-paper { fill: var(--quiz-lantern-unlit); }
 .quiz-lantern[data-lit="false"] .lantern-cap,
 .quiz-lantern[data-lit="false"] .lantern-tassel { fill: #6f8584; stroke: #6f8584; }
 .quiz-lantern[data-lit="false"] .lantern-rib { stroke: #2b4446; }
@@ -619,7 +619,7 @@
   100% { opacity: 0; transform: translateY(-14px); }
 }
 
-.quiz-shield-arc path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; animation: shield-raise 520ms var(--motion-ease-out), shield-pulse 2s ease-in-out 520ms infinite; filter: drop-shadow(0 0 4px rgb(185 230 213 / 0.8)); }
+.quiz-shield-arc path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; animation: shield-raise 520ms var(--motion-ease-out), shield-pulse 2s ease-in-out 520ms infinite; filter: drop-shadow(0 0 4px var(--quiz-shield-glow)); }
 .quiz-lanterns[data-shield="true"] .lantern-paper { stroke: var(--accent); stroke-width: 1.2; }
 @keyframes shield-raise { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes shield-pulse { 50% { opacity: 0.55; } }
@@ -638,7 +638,7 @@
 .quiz-flame[data-level="3"] .flame-body { transform: scale(1.05); animation: flame-flicker 520ms ease-in-out infinite alternate; }
 .quiz-flame:not([data-level="1"]) .flame-outer { fill: var(--quiz-cinnabar); }
 .quiz-flame:not([data-level="1"]) .flame-inner { fill: var(--quiz-glow); }
-.quiz-flame[data-level="3"] .flame-outer { fill: #e0603a; }
+.quiz-flame[data-level="3"] .flame-outer { fill: var(--quiz-flame-hot); }
 @keyframes flame-flicker {
   from { transform: scale(var(--flame-scale, 0.8)) skewX(-3deg) scaleY(0.96); }
   to { transform: scale(var(--flame-scale, 0.8)) skewX(3deg) scaleY(1.04); }
@@ -651,7 +651,7 @@
 .fuse-cracker rect { fill: var(--quiz-cinnabar); }
 .fuse-cracker path { stroke: var(--quiz-gold); stroke-width: 1.5; }
 
-.fuse-spark circle { fill: #fff3c4; }
+.fuse-spark circle { fill: var(--quiz-spark); }
 .fuse-spark path { stroke: var(--quiz-glow); stroke-width: 1.4; stroke-linecap: round; animation: spark-spin 400ms linear infinite; transform-box: fill-box; transform-origin: center; }
 .quiz-stage[data-phase="feedback"] .fuse-spark path { animation-play-state: paused; opacity: 0.4; }
 .quiz-bonus[data-tier="0"] .fuse-spark { opacity: 0; transition: opacity 300ms ease; }
@@ -860,7 +860,7 @@
 .finish-burst line { stroke-width: 2.4; stroke-linecap: round; }
 .finish-burst[data-color="gold"] line { stroke: var(--quiz-gold); }
 .finish-burst[data-color="mint"] line { stroke: var(--accent); }
-.finish-burst[data-color="cinnabar"] line { stroke: #e36a5c; }
+.finish-burst[data-color="cinnabar"] line { stroke: var(--quiz-burst-cinnabar); }
 
 @keyframes finish-burst {
   0% { opacity: 0; transform: scale(0.2); }
@@ -871,7 +871,7 @@
 
 @keyframes finish-rise { from { transform: translateY(70px); opacity: 0.2; } to { transform: none; opacity: 1; } }
 
-.finish-lantern-out .lantern-paper { fill: #3d5a5c; }
+.finish-lantern-out .lantern-paper { fill: var(--quiz-lantern-unlit); }
 .finish-lantern-out .lantern-rib { stroke: #2b4446; }
 .finish-lantern-out .lantern-cap,
 .finish-lantern-out .lantern-tassel { fill: #6f8584; stroke: #6f8584; }
