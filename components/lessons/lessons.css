@@ -6,12 +6,6 @@
 html.reader-smooth-scroll {
   scroll-behavior: smooth;
 }
-/* The pager is a dock on the study ground; its progress is the dock's top rule. */
-.reader-pager [data-slot="progress"] {
-  height: 2px;
-  border-radius: 0;
-  background: var(--border);
-}
 .reader .lesson-section + .lesson-section {
   margin-top: 8px;
 }
