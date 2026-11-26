@@ -641,7 +641,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       if (next.kind !== "chart" && next.planetId && hasDiorama(next.planetId) && !prefetch) {
         const planetId = next.planetId;
         prefetch = setTimeout(() => {
-          import("./diorama").then(({ prefetchDiorama }) => prefetchDiorama(planetId)).catch(() => {});
+          import("./kit").then(({ prefetchKit }) => prefetchKit(planetId)).catch(() => {});
         }, 1500);
       }
       wantPlate();
