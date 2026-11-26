@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArmillaryFrame } from "@/components/express/world/art/frames/armillary/ArmillaryFrame";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
-import { hasPlanetArt } from "@/components/express/world/art/PlanetView";
 import { PlanetGlobe } from "@/components/express/world/art/PlanetGlobe";
 import { Button } from "@/components/ui/button";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
@@ -221,4 +220,3 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
   );
 }
 
-export { hasPlanetArt };

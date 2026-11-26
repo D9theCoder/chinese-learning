@@ -625,19 +625,21 @@ lit), `bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated,
 triumphant), `boss-shield/`, `boss-fx/` (hit, partial hit, whiff) and
 `boss-shadow/`. Colours inside the art are palette literals, not variables.
 
-The six planets share one construction (a 320-unit viewBox, a sphere of radius
-112 lit from the upper left, a tilted ring, atmosphere, graticule, land,
-weather, night shade, lights) and each has its own hue so the star chart reads
-at a glance: Lantern Haven (HSK 1) green and gold, Bamboo Reach (HSK 2)
-cinnabar red with bamboo-green land, Jade Harbour (HSK 3) blue with pale stone,
-Ink Spire (HSK 4) parchment gold with grey ink-wash land, Silk Meadow (HSK 5)
-plum violet with a blush meadow, Moon Archive (HSK 6) charcoal with silver
-land. Hues and gradients are allowed inside the illustrations only. Locked
-planets are dark discs, so a planet's art appears once it opens. The SVG is the
-source; `npm run planets:export` renders each resting picture to a 360px alpha
-WebP in `public/planets/` (with a source-hash manifest that a unit test checks),
-`PlanetView still` shows the WebP, and only the focused planet runs the live,
-animated SVG.
+The six planets are 3D globes (owner direction 2026-11-26), painted by the
+world stage in its one canvas at the boxes of `PlanetGlobe` anchors
+(`components/express/world/stage/globes.ts`). Each is the co-worker's
+equirectangular surface map on a sphere lit from the upper left, with its
+atmosphere, drifting clouds, warm lights on the night side and, for Lantern
+Haven and Ink Spire, a ring. Each keeps its own hue so the star chart reads at
+a glance (owner-approved 2026-11-18): Lantern Haven (HSK 1) green and gold,
+Bamboo Reach (HSK 2) cinnabar red with bamboo-green land, Jade Harbour (HSK 3)
+blue with pale stone, Ink Spire (HSK 4) parchment gold with grey ink-wash land,
+Silk Meadow (HSK 5) plum violet with a blush meadow, Moon Archive (HSK 6)
+charcoal with silver land. Planets still to come sit dimmed in eclipse, still
+recognisable. A landing's hero planet is lit at dusk, so its night lanterns
+show. The same planet glides from the chart to its landing. Without WebGL each
+globe shows its rendered still (`scripts/art/planet_stills.py`, also the
+landing chip's thumbnail).
 
 Ge-chan's mood follows the moment: neutral at rest and in questions, cheer on
 a win or 3 stars, worried on a loss, 1 star or an unready boss. Motion (idle
