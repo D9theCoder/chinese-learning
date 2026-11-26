@@ -184,7 +184,7 @@ export function PaperPlayer({
       data-paper-phase={phase}
       data-boss-passed={graded && isBoss ? graded.passed : undefined}
     >
-      <header className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2.5">
+      <header className="world-paper-header grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2.5">
         <WorldBackButton
           href={regionHref}
           leave={phase === "active"}
