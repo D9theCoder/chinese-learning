@@ -204,31 +204,33 @@ export function PaperPlayer({
             <BossStage shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
             <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60" />
           </div>
-          <div className="grid gap-1">
-            <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
-            {isBoss && region.story?.boss.taunt ? (
-              <p className="m-0 text-(length:--type-body) text-cinnabar-bright italic">{region.story.boss.taunt}</p>
-            ) : null}
-          </div>
-          <div className="grid gap-1 text-(length:--type-body)">
-            <p className="m-0">
-              {isBoss
-                ? t("{count} questions. Beat it with {mark}% or more.", { count: total, mark: BOSS_PASS_MARK })
-                : t("{count} questions. A duel with the boss's shadow, to get ready.", { count: total })}
-            </p>
-            <p className="m-0 text-on-night-muted">{t("You see your answers only at the end.")}</p>
-            {session.previousBestScore !== null ? (
-              <p className="m-0 font-semibold text-gold tabular-nums">
-                {t("Best score: {score}%", { score: session.previousBestScore })}
+          <div className="world-plate grid w-full max-w-md gap-3 justify-self-center">
+            <div className="grid gap-1">
+              <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
+              {isBoss && region.story?.boss.taunt ? (
+                <p className="m-0 text-(length:--type-body) text-cinnabar-bright italic">{region.story.boss.taunt}</p>
+              ) : null}
+            </div>
+            <div className="grid gap-1 text-(length:--type-body)">
+              <p className="m-0">
+                {isBoss
+                  ? t("{count} questions. Beat it with {mark}% or more.", { count: total, mark: BOSS_PASS_MARK })
+                  : t("{count} questions. A duel with the boss's shadow, to get ready.", { count: total })}
               </p>
-            ) : null}
-            {session.resumed ? (
-              <p className="m-0 text-on-night-muted">
-                {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
-              </p>
-            ) : session.resetDueToContentChange ? (
-              <p className="m-0 text-on-night-muted">{t("This region changed since your last try, so a new paper is ready.")}</p>
-            ) : null}
+              <p className="m-0 text-on-night-muted">{t("You see your answers only at the end.")}</p>
+              {session.previousBestScore !== null ? (
+                <p className="m-0 font-semibold text-gold tabular-nums">
+                  {t("Best score: {score}%", { score: session.previousBestScore })}
+                </p>
+              ) : null}
+              {session.resumed ? (
+                <p className="m-0 text-on-night-muted">
+                  {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
+                </p>
+              ) : session.resetDueToContentChange ? (
+                <p className="m-0 text-on-night-muted">{t("This region changed since your last try, so a new paper is ready.")}</p>
+              ) : null}
+            </div>
           </div>
           <div className="flex items-end justify-center gap-1 [@media(max-height:700px)]:hidden">
             <CastFigure castId="ge-chan" className="-mb-1 h-24 w-auto shrink-0" />

@@ -232,6 +232,11 @@ export type RegionKit = {
   ground: { grass: string; shade: string; moss: string; dirt: string; walked: string };
   /** The dusk light over the region. */
   light: { sky: string; ground: string; sun: string };
+  /**
+   * The lesson street's evening (sRGB hex): sky and ground fill, the low sun
+   * behind the far end, lantern light, and the haze the far houses sink into.
+   */
+  street: { sky: string; ground: string; sun: string; lamp: string; haze: string };
 };
 
 export const regionKits: Record<string, RegionKit> = {
@@ -241,6 +246,7 @@ export const regionKits: Record<string, RegionKit> = {
     boss: "/world/models/boss-hsk1.glb",
     ground: { grass: "#3d7049", shade: "#234433", moss: "#5c8c4b", dirt: "#9a7650", walked: "#e8c27a" },
     light: { sky: "#ffd9a8", ground: "#1f3d3a", sun: "#ffe2b0" },
+    street: { sky: "#5570a8", ground: "#2b3a30", sun: "#ffb870", lamp: "#ffb35c", haze: "#1d2b47" },
   },
 };
 

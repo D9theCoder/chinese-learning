@@ -140,3 +140,28 @@ const subscribeFailed = (listener: () => void) => {
 export function useDioramaFailed(planetId: string) {
   return useSyncExternalStore(subscribeFailed, () => failedDioramas.has(planetId), () => false);
 }
+
+/**
+ * A screen that stands in the planet's town although its route is the orbit
+ * landing: the arrival scene (Ge-chan has just landed, so the lines play in
+ * the street, not in space).
+ */
+let streetOverride: string | null = null;
+const overrideListeners = new Set<() => void>();
+
+export function setStreetOverride(planetId: string | null) {
+  if (streetOverride === planetId) return;
+  streetOverride = planetId;
+  for (const listener of overrideListeners) listener();
+}
+
+const subscribeOverride = (listener: () => void) => {
+  overrideListeners.add(listener);
+  return () => {
+    overrideListeners.delete(listener);
+  };
+};
+
+export function useStreetOverride() {
+  return useSyncExternalStore(subscribeOverride, () => streetOverride, () => null);
+}

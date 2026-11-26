@@ -7,7 +7,7 @@ import { parseWorldPath } from "@/lib/express/routes";
 import { motionAllowed } from "@/lib/express/world/motion";
 import planetFile from "@/lib/express/world/planets.json";
 import { biomeFor, groundBackdrop } from "./biomes";
-import { setStageStatus } from "./planet-anchors";
+import { setStageStatus, useStreetOverride } from "./planet-anchors";
 import type { StageScene, WorldStage } from "./world-stage";
 
 const firstPlanet = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
@@ -22,14 +22,16 @@ export function sceneForPath(pathname: string | null): StageScene | null {
   if (path.length === 1 && path[0] === "chart") return { kind: "chart" };
   const world = parseWorldPath(path);
   if (!world) return null;
-  return world.kind === "planet" ? { kind: "orbit", planetId: world.planetId } : { kind: "ground", planetId: world.planetId };
+  if (world.kind === "planet") return { kind: "orbit", planetId: world.planetId };
+  // A region stands on its ground; its levels, duels and boss in the planet's town.
+  return world.kind === "region" ? { kind: "ground", planetId: world.planetId } : { kind: "street", planetId: world.planetId };
 }
 
 const sceneKey = (scene: StageScene) => (scene.kind === "chart" ? "chart" : `${scene.kind}:${scene.planetId ?? ""}`);
 function sceneFromKey(key: string): StageScene {
   if (key === "chart") return { kind: "chart" };
   const [kind, planetId] = key.split(":");
-  return { kind: kind === "ground" ? "ground" : "orbit", planetId: planetId || null };
+  return { kind: kind === "ground" || kind === "street" ? kind : "orbit", planetId: planetId || null };
 }
 
 /** The loading state of a world screen: the sky stays, nothing else flashes in. */
@@ -45,8 +47,11 @@ export function WorldLoading() {
  */
 export function WorldStageHost({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const scene = sceneForPath(pathname);
-  if (!scene) return children;
+  const routeScene = sceneForPath(pathname);
+  const override = useStreetOverride();
+  if (!routeScene) return children;
+  const scene: StageScene =
+    override && routeScene.kind === "orbit" && routeScene.planetId === override ? { kind: "street", planetId: override } : routeScene;
   // Levels, duels and the boss sit on a still sky: nothing moves behind Hanzi.
   const segments = pathname.split("/").filter(Boolean).slice(1);
   const world = parseWorldPath(segments);
@@ -82,7 +87,10 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
         // `?worldClock=12.5` freezes the sky at that second (screenshots and tests).
         const frozen = Number.parseFloat(new URLSearchParams(window.location.search).get("worldClock") ?? "");
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const apply = () => created.setAnimated(motionAllowed() && !Number.isFinite(frozen) && !stillRef.current);
+        const apply = () => {
+          created.setMotion(motionAllowed() && !Number.isFinite(frozen));
+          created.setAmbient(!stillRef.current);
+        };
         applyMotion.current = apply;
         created.setScene(latest.current, { instant: true });
         apply();
@@ -128,19 +136,23 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
   }, [still]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-night-deep" data-world-stage={status}>
-      {status === "failed" ? (
-        scene.kind === "ground" ? (
-          <GroundBackdrop planetId={scene.planetId} />
-        ) : (
-          <Starfield className="absolute inset-0 size-full" />
-        )
-      ) : null}
-      <canvas
-        ref={canvas}
-        className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-out data-[ready]:opacity-100"
-        data-ready={status === "ready" ? "" : undefined}
-      />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-clip bg-night-deep" data-world-stage={status}>
+      {/* The sky stays the size of the screen while a long page (results, an
+          answer key) scrolls over it, so the street never slides out of view. */}
+      <div className="sticky top-0 h-full max-h-dvh">
+        {status === "failed" ? (
+          scene.kind === "ground" || scene.kind === "street" ? (
+            <GroundBackdrop planetId={scene.planetId} />
+          ) : (
+            <Starfield className="absolute inset-0 size-full" />
+          )
+        ) : null}
+        <canvas
+          ref={canvas}
+          className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-out data-[ready]:opacity-100"
+          data-ready={status === "ready" ? "" : undefined}
+        />
+      </div>
     </div>
   );
 }
