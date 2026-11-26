@@ -308,7 +308,7 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 
 ## One viewport first
 
-The owner's 2026-11-15 direction (built from `docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. Sheets and dialogs enter on the vertical axis only.
+The owner's 2026-11-15 direction (built from `docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. The Express world is the exception (owner, 2026-11-26): its screen transitions, living skies and 3D scenes, character motion and stage celebrations are expressive by design, each with a static resting frame under reduced motion (see Express living worlds). Sheets and dialogs enter on the vertical axis only.
 
 ## Brand
 
@@ -318,7 +318,7 @@ The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun,
 
 **Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
 
-**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen.
+**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen. In the Express world (owner, 2026-11-26) Ge-chan is a 3D chibi who stands on the player's stage on the region path, sits beside the question in levels, and leads dialogues and tips with the cast; still one Ge-chan per screen, still never inside the lesson reader.
 
 **Clearance.** The mark was generated to a brief forbidding resemblance to existing characters; that is a design constraint, not a trademark clearance. Do a visual similarity check against existing language-app mascots before public hosting.
 
@@ -427,6 +427,43 @@ Express Learn (`/express`) is the single interactive learning surface: anything 
 - **Exercise misses feed Review.** When a scored attempt is saved, the Hanzi answers of its missed prompts are kept per device; the Review smart queue promotes the same lesson's own words that appear in them ("missed in an exercise"), and a clean attempt clears them.
 
 Phone content stays in one reading column above the safe-area-aware bottom bar (and above `ResultBand` when active). At the desktop rail breakpoint, retain a single content column until there is enough room for an optional selector beside the material; never force a split at tablet widths. Selectors discover mounted chapters and configured HSK collections dynamically.
+
+### Express living worlds (owner direction, 2026-11-26)
+
+The owner's handoff `docs/kanban/active/express-living-worlds-26-11-2026/handoff-2026-11-26-living-worlds.md`
+replaces parts of the v2 world below. **Where they conflict, this section and the
+handoff win**; the v2 text stays as the record of what exists until each screen is
+rebuilt, and this section grows into the full spec as the build lands.
+
+- **Space only in orbit.** The star chart and the planet landing (the planet seen
+  from orbit, its regions as lantern stars) are the only space screens. They get a
+  living, layered sky: painted nebula plates in the planet's hue on the `night-deep`
+  ground, two or three parallax star layers that twinkle, an occasional comet, and
+  the gold star-chart linework (orbits, astrolabe ticks, name plates on hairlines), in
+  the manner of a sci-fi star map (genre reference only; never copy a game's frames).
+  The nebula is an illustration layer, so the v2 "no gradient washes" rule does not
+  apply to it; the v1 lesson still holds: no saturated blue-to-purple wash, keep it
+  low-contrast navy, the planet's own hue and gold dust.
+- **Ground level inside a planet.** A region is a place on the planet's surface, not
+  space: its own biome (Lantern Haven: a dusk river town of paper lanterns; the other
+  planets each get theirs), sky, fog, light and drifting particles, rendered with
+  three.js. The region path is a winding Duolingo-style road of big round raised stage
+  pads through that scene, Ge-chan (3D chibi) standing on the current pad, lanterns
+  lighting along the road as stages clear, and the boss on a raised arena at the end.
+  Level, duel and boss screens sit on a still, dimmed backdrop of the region, never a
+  live scene behind Hanzi.
+- **Art is 3D and raster, never hand-drawn SVG** (CLAUDE.md "Express world art"):
+  chibi GLB characters and bosses built by script in Blender, three.js planets and
+  scenes, raster plates from the image co-worker. The v2 SVG art and its WebP stills
+  stay only until each replacement ships.
+- **Every screen change animates** (React `<ViewTransition>` on route changes: the
+  camera pulls back from the planet into the chart, dives into a planet, a stage pad
+  grows into its level; reverse on back; a short crossfade under reduced motion).
+- **Pinyin is chosen, not typed,** in normal levels; typing stays for boss fights.
+- **Dialogues are chat scenes** (speaker portraits, alternating bubbles, sound in the
+  bubble); **study tips are cards spoken by their character** with sound and a small
+  visual of the rule; **completing a stage is celebrated** (stars landing one by one,
+  Ge-chan's cheer, the stage's lantern lighting on the road).
 
 ### Express world v2 (approved comp, 2026-11-17)
 
