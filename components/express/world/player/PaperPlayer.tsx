@@ -201,7 +201,7 @@ export function PaperPlayer({
       {phase === "intro" ? (
         <section className="world-player-stage justify-items-center text-center">
           <div className="relative grid justify-items-center">
-            <BossStage shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
+            <BossStage planetId={planetId} shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
             <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60" />
           </div>
           <div className="world-plate grid w-full max-w-md gap-3 justify-self-center">
@@ -242,6 +242,7 @@ export function PaperPlayer({
       ) : phase === "active" && currentItem ? (
         <section className="world-player-stage content-start!">
           <BossStage
+            planetId={planetId}
             shadow={!isBoss}
             shield={{ count: total, cracked, fresh, broken: false }}
             className="mx-auto h-[clamp(120px,24dvh,230px)] w-auto"
@@ -284,6 +285,7 @@ export function PaperPlayer({
         <RevealView
           key={runKey}
           graded={graded}
+          planetId={planetId}
           duel={!isBoss}
           story={region.story}
           planetTitle={planetTitle}
