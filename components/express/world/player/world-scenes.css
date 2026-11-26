@@ -137,12 +137,12 @@
   background: rgb(227 181 79 / 0.32);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .world-chat-line {
+  :root:not([data-celebrations="off"]) .world-chat-line {
     animation: chat-pop 460ms cubic-bezier(0.2, 1.25, 0.4, 1) both;
     animation-delay: calc(var(--line, 0) * 420ms + 120ms);
     transform-origin: 0 100%;
   }
-  .world-chat-line[data-side="end"] {
+  :root:not([data-celebrations="off"]) .world-chat-line[data-side="end"] {
     transform-origin: 100% 100%;
   }
 }
@@ -226,7 +226,7 @@
   background: rgb(227 181 79 / 0.3);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .world-tip-card {
+  :root:not([data-celebrations="off"]) .world-tip-card {
     animation: tip-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
   }
 }
@@ -296,8 +296,13 @@
     display: block;
     animation: clear-rays-in 700ms ease-out both, clear-rays-turn 24s linear infinite;
   }
-  :root:not([data-celebrations="off"]) .world-clear-figure {
+  /* The rise-in sits on the wrapper: the figure's own mood motion would
+   * replace it on the figure. Her mood plays once she has landed. */
+  :root:not([data-celebrations="off"]) .world-clear-hero {
     animation: clear-figure-in 760ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  :root:not([data-celebrations="off"]) .world-clear-hero .world-cast-figure[data-mood] {
+    animation-delay: 680ms;
   }
   :root:not([data-celebrations="off"]) .world-clear-title {
     animation: clear-up 520ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
