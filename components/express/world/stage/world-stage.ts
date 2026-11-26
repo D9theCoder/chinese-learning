@@ -19,7 +19,8 @@ import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
-import { currentDiorama, markDioramaFailed, onAnchorsChange } from "./planet-anchors";
+import { currentBossAnchors, currentDiorama, markDioramaFailed, onAnchorsChange } from "./planet-anchors";
+import type { BossLayer } from "./boss";
 
 /**
  * The world stage: one WebGL canvas that lives behind every Express world screen
@@ -336,6 +337,30 @@ const surfaceOf = (scene: StageScene) => (scene.kind === "street" ? "ground" : s
 const sameScene = (a: StageScene | null, b: StageScene) =>
   !!a && a.kind === b.kind && (a.kind === "chart" || b.kind === "chart" || a.planetId === b.planetId);
 
+/** The rectangle covering two squares, a pixel wider all round for antialiased edges. */
+function unionBox(a: { x: number; y: number; size: number }, b: { x: number; y: number; size: number }) {
+  const x = Math.floor(Math.min(a.x, b.x)) - 1;
+  const y = Math.floor(Math.min(a.y, b.y)) - 1;
+  const right = Math.ceil(Math.max(a.x + a.size, b.x + b.size)) + 1;
+  const bottom = Math.ceil(Math.max(a.y + a.size, b.y + b.size)) + 1;
+  return { x, y, w: right - x, h: bottom - y };
+}
+
+/**
+ * True on a software rasterizer (no usable GPU: a VM, a blocklisted driver, a
+ * headless test browser). There every canvas frame recomposites the whole
+ * page on the CPU, so a boss idling at 25fps behind a paper starves the page.
+ */
+function softwareRenderer(renderer: WebGLRenderer) {
+  const gl = renderer.getContext();
+  let name = String(gl.getParameter(gl.RENDERER) ?? "");
+  if (/^webkit webgl$/i.test(name)) {
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) ?? "");
+  }
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
 /** Returns null when WebGL is unavailable; the host keeps its static ground then. */
 export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   let renderer: WebGLRenderer;
@@ -347,6 +372,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     return null;
   }
   renderer.outputColorSpace = SRGBColorSpace;
+  const software = softwareRenderer(renderer);
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new PlaneGeometry(2, 2);
   const nebulaTarget = new WebGLRenderTarget(2, 2, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
@@ -488,6 +514,27 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         // Left loading: a chunk that failed once is not asked for every frame.
       });
   };
+  // The boss on a duel or boss screen, loaded the first time one marks its square.
+  let boss: BossLayer | null = null;
+  /** Where the boss was last painted, so a partial redraw also clears its old square. */
+  let bossDrawn: { x: number; y: number; size: number } | null = null;
+  let bossLoading = false;
+  /** The boss's own clock: it idles on fight screens while the sky behind it holds still. */
+  let bossClock = 0;
+  const ensureBoss = () => {
+    if (boss || bossLoading || currentBossAnchors().size === 0) return;
+    bossLoading = true;
+    import("./boss")
+      .then(({ createBossLayer }) => {
+        if (disposed) return;
+        boss = createBossLayer(renderer, canvas, () => redraw());
+        boss.resize(width, height, uniforms.uDpr.value);
+        request();
+      })
+      .catch(() => {
+        // Left loading: the screens keep the boss's still.
+      });
+  };
   let prefetch: ReturnType<typeof setTimeout> | null = null;
 
   let current: StageScene | null = null;
@@ -534,6 +581,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.resize(w, h, dpr);
     diorama?.resize(w, h, dpr);
     street?.resize(w, h, dpr);
+    boss?.resize(w, h, dpr);
     syncPlates();
     wantPlate();
     nebulaDirty = true;
@@ -584,8 +632,17 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     return moving;
   };
 
-  const draw = () => {
+  /**
+   * Draws the layers. With `clip`, only that square is redrawn and the rest of
+   * the canvas keeps its last frame (the drawing buffer is preserved): an
+   * idling boss in front of a still sky costs its own square, not the screen.
+   */
+  const draw = (clip: { x: number; y: number; w: number; h: number } | null = null) => {
     if (disposed || width === 0) return;
+    if (clip) {
+      renderer.setScissor(clip.x, height - clip.y - clip.h, clip.w, clip.h);
+      renderer.setScissorTest(true);
+    }
     nebulaUniforms.uHue.value.set(state.hue[0], state.hue[1], state.hue[2]);
     nebulaUniforms.uAccent.value.set(state.accent[0], state.accent[1], state.accent[2]);
     nebulaUniforms.uBlend.value = blend;
@@ -612,6 +669,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     const time = frozen ?? (motion ? clock : 0);
     diorama?.draw(time);
     globes.draw(time);
+    boss?.draw(frozen ?? bossClock);
+    if (clip) renderer.setScissorTest(false);
   };
 
   const tick = (now: number) => {
@@ -622,21 +681,35 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     const live = motion && ambient && frozen === null;
     // The clock (motes, turning planets, idling characters) runs only while the sky is alive.
     if (live) clock += dt;
+    // The boss idles whenever motion is allowed, even in front of a still sky;
+    // without a GPU it holds its rest pose (it still follows its square).
+    const bossIdling = motion && frozen === null && !software && (boss?.showing() ?? false);
+    if (bossIdling) bossClock += dt;
     // Planet anchors are read every frame: layout, scrolling and CSS motion
     // move them without telling anyone.
     ensureDiorama();
     ensureStreet();
+    ensureBoss();
     const globesMoved = globes.measure();
     const dioramaMoved = diorama?.measure() ?? false;
-    const moved = globesMoved || dioramaMoved;
+    const bossMoved = boss?.measure() ?? false;
+    const moved = globesMoved || dioramaMoved || bossMoved;
     const moving = step(dt);
     // Ambient sky runs at ~30fps; transitions and moving planets get every frame.
-    if (moving || moved || needsDraw || (live && now - lastDraw > 32)) {
-      draw();
+    // Ambient sky runs at ~30fps; a boss idling alone in front of a still sky at ~25fps.
+    if (moving || moved || needsDraw || (live && now - lastDraw > 32) || (bossIdling && now - lastDraw > 40)) {
+      // Nothing but the boss changed (its idle motion, or its square jolting or
+      // scrolling): redraw where it was and where it is, not the whole screen.
+      const bossOnly = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live && (bossIdling || bossMoved);
+      const box = boss?.box() ?? null;
+      const clip = bossOnly && box && bossDrawn ? unionBox(bossDrawn, box) : null;
+      draw(clip);
+      bossDrawn = box;
       lastDraw = now;
       needsDraw = false;
     }
-    if (live || moving || globes.active() || diorama?.active()) frame = requestAnimationFrame(tick);
+    // A boss square is read every frame while one exists (the reveal scrolls under the sticky sky).
+    if (live || moving || globes.active() || diorama?.active() || boss?.active()) frame = requestAnimationFrame(tick);
   };
 
   function request() {
@@ -675,6 +748,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     event.preventDefault();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    // The boss's square shows its still until the context is back.
+    boss?.lost();
   };
   const onRestored = () => {
     nebulaDirty = true;
@@ -732,8 +807,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
-        // Keep watching planet anchors so a still sky still follows layout.
-        if (globes.active() || diorama?.active()) request();
+        // Keep watching planet and boss anchors so a still sky still follows layout and scrolling.
+        if (globes.active() || diorama?.active() || boss?.active()) request();
       } else request();
     },
     setAmbient(value) {
@@ -749,6 +824,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       globes.dispose();
       diorama?.dispose();
       street?.dispose();
+      boss?.dispose();
       if (prefetch) clearTimeout(prefetch);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);

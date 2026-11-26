@@ -34,7 +34,7 @@ function graded(units: number[]): GradedPaper {
 
 function mount(paper: GradedPaper, duel = false) {
   return render(
-    <RevealView graded={paper} duel={duel} planetTitle="Lantern Haven" landingHref="/express/hsk-1" regionHref="/express/hsk-1/1" soundEnabled onRetry={vi.fn()} />,
+    <RevealView graded={paper} planetId="hsk-1" duel={duel} planetTitle="Lantern Haven" landingHref="/express/hsk-1" regionHref="/express/hsk-1/1" soundEnabled onRetry={vi.fn()} />,
   );
 }
 

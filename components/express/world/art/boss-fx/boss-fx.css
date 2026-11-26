@@ -16,7 +16,7 @@
   :root:not([data-celebrations="off"]) .boss-fx [data-part="swish"] { animation: boss-fx-swish 460ms ease-in-out both; }
   :root:not([data-celebrations="off"]) .boss-fx [data-part="swish-trail"] { animation: boss-fx-swish 460ms ease-in-out 50ms both; }
 
-  /* Reactions sit on the boss's own svg. The two beats are the same motion
+  /* Reactions sit on the boss stage's anchor (the 3D boss follows it). The two beats are the same motion
    * under two names, so the same outcome twice in a row still replays. */
   :root:not([data-celebrations="off"]) .boss-react[data-react="hit"] { --boss-react: 1; }
   :root:not([data-celebrations="off"]) .boss-react[data-react="partial"] { --boss-react: 0.45; }

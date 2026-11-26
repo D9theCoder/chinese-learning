@@ -660,9 +660,19 @@ The hand-drawn SVG left is interface art, one item per call and per commit
 (CLAUDE.md "Complex SVG work"), in traceable folders under
 `components/express/world/art/`, each with a README listing its parts, layers
 and motion: `frames/armillary/`, `lantern-star/` (dim, current, lit),
-`bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated, triumphant;
-it moves to 3D next), `boss-shield/`, `boss-fx/` (hit, partial hit, whiff) and
-`boss-shadow/`. Colours inside the art are palette literals, not variables.
+`boss-shield/` and `boss-fx/` (hit, partial hit, whiff). Colours inside the art
+are palette literals, not variables.
+
+The boss is 3D (owner direction 2026-11-26): the Hello Gate Watch-Lantern
+(`scripts/art/build_boss_hsk1.py`). On duel and boss screens the world stage
+paints it in its one canvas at the square `BossStage` marks
+(`components/express/world/stage/boss.ts`), with its own idle clock, so it
+bobs, pulses and swings its bells while the sky behind the paper holds still.
+A duel shows its ink-violet shadow with a lavender rim. The square jolts and
+dodges on the reveal's beats and the boss follows it. Until the stage paints
+it, and without WebGL, the square shows the boss's still (fierce, redeemed or
+shadow). Paper screens drop the player's dusk wash so it does not dim the
+boss; their words all sit on plates or the paper card.
 
 The six planets are 3D globes (owner direction 2026-11-26), painted by the
 world stage in its one canvas at the boxes of `PlanetGlobe` anchors

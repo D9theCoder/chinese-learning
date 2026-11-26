@@ -165,3 +165,53 @@ const subscribeOverride = (listener: () => void) => {
 export function useStreetOverride() {
   return useSyncExternalStore(subscribeOverride, () => streetOverride, () => null);
 }
+
+/**
+ * The boss on a duel or boss screen (owner, 2026-11-26: richer bosses, in
+ * 3D). `BossStage` marks a square with an empty anchor; the world stage paints
+ * the 3D boss there in its one canvas and reports which anchors it is
+ * painting, so the screen shows the boss's still until then (loading, no
+ * WebGL, a model that failed) and never an empty box.
+ */
+export type BossAnchorSpec = {
+  planetId: string;
+  /** A shadow duel: the boss's ink-violet shadow. */
+  shadow: boolean;
+  /** At rest, beaten (redeemed), or having survived the paper. */
+  pose: "idle" | "defeated" | "triumphant";
+};
+
+const bossAnchors = new Map<HTMLElement, BossAnchorSpec>();
+
+export function setBossAnchor(element: HTMLElement, spec: BossAnchorSpec) {
+  bossAnchors.set(element, spec);
+  notifyAnchors();
+}
+
+export function removeBossAnchor(element: HTMLElement) {
+  if (bossAnchors.delete(element)) notifyAnchors();
+}
+
+export const currentBossAnchors = (): ReadonlyMap<HTMLElement, BossAnchorSpec> => bossAnchors;
+
+const paintedBosses = new Set<HTMLElement>();
+const paintedListeners = new Set<() => void>();
+
+/** The stage says whether it is painting the boss at this anchor. */
+export function setBossPainted(element: HTMLElement, painted: boolean) {
+  if (painted === paintedBosses.has(element)) return;
+  if (painted) paintedBosses.add(element);
+  else paintedBosses.delete(element);
+  for (const listener of paintedListeners) listener();
+}
+
+const subscribePainted = (listener: () => void) => {
+  paintedListeners.add(listener);
+  return () => {
+    paintedListeners.delete(listener);
+  };
+};
+
+export function useBossPainted(element: HTMLElement | null) {
+  return useSyncExternalStore(subscribePainted, () => (element ? paintedBosses.has(element) : false), () => false);
+}

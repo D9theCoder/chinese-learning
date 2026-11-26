@@ -73,6 +73,16 @@
   gap: 12px;
   padding: 12px 16px 16px;
 }
+/* A duel or boss screen keeps every word on a plate or the paper card, and
+   the 3D boss is painted on the sky behind the page: no wash over it. */
+.world-player[data-paper-phase] {
+  background: none;
+}
+/* Without the wash, the paper header keeps a soft night halo of its own, so
+   its title and progress read over any part of the sky. */
+.world-paper-header {
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--night-deep) 90%, transparent);
+}
 
 @media (min-width: 760px) {
   .world-player {
