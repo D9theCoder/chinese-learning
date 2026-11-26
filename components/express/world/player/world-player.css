@@ -134,6 +134,14 @@
   backdrop-filter: blur(6px);
 }
 
+/* On a narrow phone the plate gives its answer tiles more room, so a label
+   such as "Tone 1 (ˉ)" keeps its tone mark on the same line. */
+@media (max-width: 380px) {
+  .world-plate {
+    padding-inline: 14px;
+  }
+}
+
 .world-player-results-stage {
   align-content: start;
 }
