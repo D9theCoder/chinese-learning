@@ -4,8 +4,10 @@ Run after `blender -b --python scripts/art/render_cast_stills.py`:
     python3 scripts/art/pack_cast_stills.py
 """
 
+import datetime
 import json
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 RAW_DIR = "/tmp/express_cast_stills_raw"
@@ -13,7 +15,8 @@ OUT_CAST_DIR = "public/world/cast"
 PROV_DIR = "docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast"
 INBOX_SHEET_DIR = "/home/kevin/coding/express-art-inbox/cast-renders"
 
-DATE_STR = "2026-11-26"
+# Provenance records the day the stills were packed.
+DATE_STR = datetime.date.today().isoformat()
 MAX_BYTES = 120_000
 
 STILLS = [
@@ -77,8 +80,22 @@ STILLS = [
         "name": "boss-hsk1",
         "size": (640, 640),
         "source": "public/world/models/boss-hsk1.glb",
-        "purpose": "2x boss encounter still of The Gate Lantern (3/4 view, glowing ember face, transparent RGBA WebP)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/boss-hsk1.glb with boosted golden-orange ember emission + inner glow point light, 3/4 camera, dramatic warm rim, and #161d2f inverted-hull outline.",
+        "purpose": "2x boss encounter still of The Gate Lantern (3/4 view, fierce face, glowing ember, transparent RGBA WebP)",
+        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/boss-hsk1.glb (the Hello Gate Watch-Lantern) with face_friendly hidden, boosted golden-orange ember and core emission + inner glow point light, 3/4 camera, dramatic warm rim, and a thin #3a1618 inverted-hull rim.",
+    },
+    {
+        "name": "boss-hsk1-defeated",
+        "size": (640, 640),
+        "source": "public/world/models/boss-hsk1.glb",
+        "purpose": "2x still of The Gate Lantern redeemed (friendly face, calm honey core, rope arms lowered) for beaten bosses on flat trails",
+        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/boss-hsk1.glb with face_fierce hidden, a calm honey core glow, rope_l/rope_r turned 0.38 rad downward, 3/4 camera, warm rim, and a thin #3a1618 inverted-hull rim.",
+    },
+    {
+        "name": "boss-hsk1-shadow",
+        "size": (640, 640),
+        "source": "public/world/models/boss-hsk1.glb",
+        "purpose": "2x still of the shadow duel's Gate Lantern (ink-violet body, amethyst metal, lavender glow) for duel badges and the no-WebGL duel",
+        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/boss-hsk1.glb with face_friendly hidden, materials overridden to ink-violet #1e1c36 and amethyst #5b4a8a, lavender #9f7aea emission, lavender rim lights, 3/4 camera, and a thin #120f22 inverted-hull rim.",
     },
 ]
 
@@ -163,8 +180,11 @@ def main() -> None:
 
     packed: list[tuple[str, Image.Image, int]] = []
 
+    only = sys.argv[1] if len(sys.argv) > 1 else None
     for spec in STILLS:
         name = spec["name"]
+        if only and not name.startswith(only):
+            continue
         raw_png = os.path.join(RAW_DIR, f"{name}.png")
         if not os.path.exists(raw_png):
             raise FileNotFoundError(f"Missing rendered PNG: {raw_png}")

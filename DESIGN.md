@@ -459,13 +459,17 @@ rebuilt, and this section grows into the full spec as the build lands.
   top shows its state: gold and glowing for the next stop, jade once done, plum for a
   shadow duel, stone grey ahead. Each done stop's lantern post is lit, the walked path
   is warm, and seeded scenery from the kit (houses, willows, pines, lantern strings,
-  rocks) keeps clear of the path, the links and their plaques. Ge-chan and the boss
-  have a thin ink outline. When the next stop has moved on since the last visit,
+  rocks) keeps clear of the path, the links and their plaques. Ge-chan has a thin ink
+  outline; the boss a thinner warm rim. The boss is the Hello Gate Watch-Lantern
+  (`scripts/art/build_boss_hsk1.py`): fierce while the region stands, and once
+  beaten it stays upright and smiles, its core calm and its rope arms lowered
+  (`stage/boss-rig.ts`, posed by `lib/express/world/boss-pose.ts`). When the next stop has moved on since the last visit,
   Ge-chan hops there pad by pad. The links are the pads' hit areas, each with a small
   badge (none on the next stop, where Ge-chan stands, or on the boss). Every label sits
   on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
-  draws itself flat: raised tiles, the route, the boss portrait and Ge-chan's still
-  beside the next stop.
+  draws itself flat: raised tiles, the route, the boss's still (redeemed once
+  beaten; the ink-violet shadow on duel tiles, also the 3D duel badge) and Ge-chan's
+  still beside the next stop.
   As built for lessons (`components/express/world/stage/street.ts`): levels, duels,
   the boss and the arrival scene stand in a street of the planet's town at dusk,
   built from the same kit. The camera is at eye level, its horizon on the sky's own

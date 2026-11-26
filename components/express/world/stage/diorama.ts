@@ -27,6 +27,8 @@ import {
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { regionKits, type RegionKit } from "./biomes";
+import { bossPose } from "@/lib/express/world/boss-pose";
+import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
@@ -226,10 +228,7 @@ type Built = {
   actions: Partial<Record<"idle" | "hop" | "cheer", AnimationAction>>;
   mascot: Object3D | null;
   shadow: Mesh | null;
-  boss: Object3D | null;
-  bossBase: number;
-  ember: MeshToonMaterial | null;
-  defeated: boolean;
+  boss: BossRig | null;
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
@@ -478,10 +477,10 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       root.add(post);
     });
 
-    // The boss on its platform at the top of the climb.
-    let boss: Object3D | null = null;
-    let ember: MeshToonMaterial | null = null;
-    let bossBase = 0;
+    // The boss on its platform at the top of the climb: fierce while the
+    // region stands, redeemed once beaten (upright, smiling, its core calm and
+    // its rope arms lowered in welcome).
+    let boss: BossRig | null = null;
     const bossStop = spec.stops[bossIndex];
     const defeated = bossStop?.state === "defeated";
     if (bossIndex >= 0) {
@@ -492,27 +491,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         platform.position.set(at.x, 0, at.z);
         root.add(platform);
       }
-      boss = bossModel.scene.clone();
-      boss.scale.setScalar(BOSS_SCALE);
-      disposables.push(outline(boss, 0.012, "#2a1012"));
-      bossBase = BOSS_PAD_TOP + 0.05;
-      boss.position.set(at.x, bossBase, at.z);
-      boss.traverse((object) => {
-        const mesh = object as Mesh;
-        if (!mesh.isMesh) return;
-        const material = mesh.material as MeshToonMaterial;
-        if (material.name === "ember") {
-          ember = material.clone();
-          if (defeated) ember.emissiveIntensity = 0.15;
-          mesh.material = ember;
-          disposables.push(ember);
-        }
-      });
-      if (defeated) {
-        boss.rotation.z = 0.42;
-        boss.position.y = bossBase - 0.12;
-      }
-      root.add(boss);
+      const model = bossModel.scene.clone();
+      model.scale.setScalar(BOSS_SCALE);
+      model.position.set(at.x, BOSS_PAD_TOP + 0.05, at.z);
+      boss = rigBoss(model, bossPose({ phase: "rest", total: 0, answered: 0, defeated }), disposables);
+      // A thin warm rim rather than the cast's ink line (Neon, 2026-11-27).
+      disposables.push(outline(model, 0.004, "#3a1618"));
+      root.add(model);
     }
 
     // Ge-chan on the stop she is headed for, with a soft shadow under her.
@@ -615,9 +600,6 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       mascot,
       shadow,
       boss,
-      bossBase,
-      ember,
-      defeated,
       pads,
       hop: null,
       ready: true,
@@ -750,11 +732,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     draw(time) {
       const current = built ?? leaving;
       if (!current) return;
-      if (current.boss && !current.defeated) {
-        current.boss.position.y = current.bossBase + 0.06 + Math.sin(time * 1.6) * 0.06;
-        current.boss.rotation.y = Math.sin(time * 0.7) * 0.12;
-        if (current.ember) current.ember.emissiveIntensity = 1.4 + Math.sin(time * 3.1) * 0.45;
-      }
+      if (current.boss) animateBoss(current.boss, time);
       compositeUniforms.uAlpha.value = alpha;
       const clearColor = new Color();
       renderer.getClearColor(clearColor);
