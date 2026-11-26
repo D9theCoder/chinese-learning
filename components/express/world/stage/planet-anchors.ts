@@ -69,3 +69,47 @@ const subscribeStatus = (listener: () => void) => {
 export function useStageStatus() {
   return useSyncExternalStore(subscribeStatus, () => status, () => "loading" as StageStatus);
 }
+
+/**
+ * A region's diorama (owner, 2026-11-26: a winding stage path in the
+ * planet's own 3D world). The trail registers its box, its scroller and its
+ * stops; the stage lays a ground-level scene under them so each 3D pad sits
+ * beneath its link, and reads the boxes every frame to follow scrolling.
+ */
+export type DioramaStop = {
+  kind: "level" | "duel" | "boss";
+  /** Done, the next stop, still to come, or the boss beaten. */
+  state: "done" | "next" | "todo" | "defeated";
+  /** Which side of the stop its plaque sits on, per layout (props keep clear of it). */
+  label: { phone: "left" | "right" | "below"; desktop: "left" | "right" | "below" };
+};
+export type DioramaSpec = {
+  planetId: string;
+  /** Remembers where Ge-chan last stood, so she hops when the next stop moves on. */
+  regionKey: string;
+  /** The trail's box: x in percent of its width, y in px from its top. */
+  element: HTMLElement;
+  /** The scrolling area the scene is cropped to. */
+  scroller: HTMLElement;
+  phone: { height: number; points: readonly { x: number; y: number }[] };
+  desktop: { height: number; points: readonly { x: number; y: number }[] };
+  stops: readonly DioramaStop[];
+  /** The stop Ge-chan stands on. */
+  anchor: number;
+  cleared: boolean;
+};
+
+let diorama: DioramaSpec | null = null;
+
+export function setDiorama(spec: DioramaSpec) {
+  diorama = spec;
+  notifyAnchors();
+}
+
+export function clearDiorama(element: HTMLElement) {
+  if (diorama?.element !== element) return;
+  diorama = null;
+  notifyAnchors();
+}
+
+export const currentDiorama = () => diorama;

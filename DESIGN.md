@@ -452,6 +452,20 @@ rebuilt, and this section grows into the full spec as the build lands.
   lighting along the road as stages clear, and the boss on a raised arena at the end.
   Level, duel and boss screens sit on a still, dimmed backdrop of the region, never a
   live scene behind Hanzi.
+  As built (`components/express/world/stage/diorama.ts`): the world stage lays the
+  region as a little 3D world under the trail's links. An orthographic camera pitched
+  about 35° down maps each ground point to the exact screen point of the link above it,
+  so a stone pad sits under every stop and the scene scrolls with the page. The pad's
+  top shows its state: gold and glowing for the next stop, jade once done, plum for a
+  shadow duel, stone grey ahead. Each done stop's lantern post is lit, the walked path
+  is warm, and seeded scenery from the kit (houses, willows, pines, lantern strings,
+  rocks) keeps clear of the path, the links and their plaques. Ge-chan and the boss
+  have a thin ink outline. When the next stop has moved on since the last visit,
+  Ge-chan hops there pad by pad. The links are the pads' hit areas, each with a small
+  badge (none on the next stop, where Ge-chan stands, or on the boss). Every label sits
+  on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
+  draws itself flat: raised tiles, the route, the boss portrait and Ge-chan's still
+  beside the next stop.
 - **Art is 3D and raster, never hand-drawn SVG** (CLAUDE.md "Express world art"):
   chibi GLB characters and bosses built by script in Blender, three.js planets and
   scenes, raster plates from the image co-worker. The v2 SVG art and its WebP stills

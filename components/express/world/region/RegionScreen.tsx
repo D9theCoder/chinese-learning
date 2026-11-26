@@ -95,8 +95,8 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
               {t("Saved progress could not be read on this device. Every stop stays open.")}
             </p>
           ) : null}
-          <p className="relative z-10 mx-4 mb-1 rounded-2xl bg-night px-3.5 py-2.5 text-(length:--type-label) leading-snug [@media(max-height:700px)]:line-clamp-2 lg:hidden">{hook}</p>
-          {trail ? <Trail trail={trail} hook={hook} /> : <div className="flex-1" role="status" aria-label={t("Loading region")} />}
+          <p className="relative z-10 mx-4 mb-1 rounded-2xl bg-night px-3.5 py-2.5 text-(length:--type-label) leading-snug [@media(max-height:700px)]:line-clamp-2 md:mx-8 lg:max-w-xl">{hook}</p>
+          {trail ? <Trail trail={trail} planetId={planetId} regionKey={data.region.id} /> : <div className="flex-1" role="status" aria-label={t("Loading region")} />}
         </>
       )}
       </div>

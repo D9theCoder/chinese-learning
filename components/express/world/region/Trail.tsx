@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BossArt } from "@/components/express/world/art/BossArt";
 import { BossShadow } from "@/components/express/world/art/boss-shadow/BossShadow";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
+import { hasDiorama } from "@/components/express/world/stage/biomes";
+import { clearDiorama, setDiorama, useStageStatus, type DioramaStop } from "@/components/express/world/stage/planet-anchors";
 import { WorldLink } from "@/components/express/world/ui/controls";
 import { Stars } from "@/components/express/world/ui/Stars";
 import { trailPath, type LabelSide, type Trail as TrailModel, type TrailLayout, type TrailStop } from "@/lib/express/world/trail";
@@ -15,15 +18,25 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 /**
- * A region's trail: one tile per level and shadow duel, climbing a scrolling
- * stage to the boss. Positions are percents across and pixels down, so the
- * same model draws the phone's zigzag and the wide screen's diagonal (the
- * layouts are in `lib/express/world/trail.ts`). Stops are links in order from
- * the first level up; the next stop is gold, with Ge-chan beside it.
+ * A region's trail, climbing a scrolling stage to the boss. Positions are
+ * percents across and pixels down, so the same model draws the phone's zigzag
+ * and the wide screen's diagonal (`lib/express/world/trail.ts`). Stops are
+ * links in order from the first level up.
+ *
+ * On a planet with a diorama (owner, 2026-11-26) the world stage lays the
+ * region's 3D ground under this trail: a stone pad under every link, the path
+ * between them, Ge-chan standing on the next stop and the boss on its
+ * platform. The links here are the pads' hit areas, each with a small badge,
+ * and every label sits on an opaque plaque. Without WebGL, or on a planet
+ * without a diorama, the trail draws itself flat: raised tiles, the route,
+ * the boss's portrait and Ge-chan beside the next stop.
  */
-export function Trail({ trail, hook }: { trail: TrailModel; hook: string }) {
+export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; planetId: string; regionKey: string }) {
   const t = useT();
+  const status = useStageStatus();
+  const flat = status === "failed" || !hasDiorama(planetId);
   const scroller = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const nextIndex = Math.max(0, trail.stops.findIndex((stop) => stop.next));
   const anchorIndex = trail.nextKey ? nextIndex : trail.stops.length - 1;
 
@@ -35,46 +48,70 @@ export function Trail({ trail, hook }: { trail: TrailModel; hook: string }) {
     if (point) box.scrollTop = Math.max(0, point.y - box.clientHeight * 0.55);
   }, [trail.phone, trail.desktop, anchorIndex]);
 
+  // The world stage lays the region's 3D ground under this trail (its pads under these links).
+  useEffect(() => {
+    const element = stage.current;
+    const box = scroller.current;
+    if (!element || !box || !hasDiorama(planetId)) return;
+    setDiorama({
+      planetId,
+      regionKey,
+      element,
+      scroller: box,
+      phone: trail.phone,
+      desktop: trail.desktop,
+      stops: trail.stops.map((stop): DioramaStop => ({ kind: stop.kind, state: dioramaState(stop), label: stop.label })),
+      anchor: anchorIndex,
+      cleared: trail.cleared,
+    });
+    return () => clearDiorama(element);
+  }, [planetId, regionKey, trail, anchorIndex]);
+
   const anchor = trail.stops[anchorIndex];
   const geSide = anchor?.kind === "boss" ? "left" : "right";
   const stageVars: Vars = { "--hm": `${trail.phone.height}px`, "--hd": `${trail.desktop.height}px` };
 
   return (
-    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_20px,black_calc(100%-20px),transparent)] lg:[mask-image:none]">
-      <div className="relative h-(--hm) w-full lg:h-(--hd)" style={stageVars}>
-        <Route layout={trail.phone} trail={trail} className="lg:hidden" />
-        <Route layout={trail.desktop} trail={trail} className="hidden lg:block" />
+    <div
+      ref={scroller}
+      data-trail={flat ? "flat" : "diorama"}
+      className={cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]",
+        flat && "[mask-image:linear-gradient(to_bottom,transparent,black_20px,black_calc(100%-20px),transparent)] lg:[mask-image:none]",
+      )}
+    >
+      <div ref={stage} className="relative h-(--hm) w-full lg:h-(--hd)" style={stageVars}>
+        {flat ? (
+          <>
+            <Route layout={trail.phone} trail={trail} className="lg:hidden" />
+            <Route layout={trail.desktop} trail={trail} className="hidden lg:block" />
+          </>
+        ) : null}
 
         <ol aria-label={t("Path to the boss, from the first level up")} className="m-0 list-none p-0">
           {trail.stops.map((stop, index) => (
-            <Stop key={stop.key} stop={stop} phone={trail.phone.points[index]} desktop={trail.desktop.points[index]} />
+            <Stop key={stop.key} stop={stop} flat={flat} phone={trail.phone.points[index]} desktop={trail.desktop.points[index]} />
           ))}
         </ol>
 
-        {anchor ? (
+        {flat && anchor ? (
           <div
             data-ge-chan-group=""
             className={cn(
               "pointer-events-none absolute left-(--gxm) top-(--gym) z-10 -translate-y-full",
               geSide === "left" && "-translate-x-full",
-              "lg:left-[3%] lg:top-[max(var(--gyd),400px)] lg:translate-x-0",
+              "lg:left-(--gxd) lg:top-(--gyd)",
             )}
             style={
               {
                 "--gxm": `calc(${trail.phone.points[anchorIndex].x}% ${geSide === "left" ? "-" : "+"} ${anchor.kind === "boss" ? 58 : 48}px)`,
                 "--gym": `${trail.phone.points[anchorIndex].y + 30}px`,
-                "--gyd": `${trail.desktop.points[anchorIndex].y + 60}px`,
+                "--gxd": `calc(${trail.desktop.points[anchorIndex].x}% ${geSide === "left" ? "-" : "+"} ${anchor.kind === "boss" ? 70 : 56}px)`,
+                "--gyd": `${trail.desktop.points[anchorIndex].y + 36}px`,
               } as Vars
             }
           >
-            <p className="relative m-0 mb-3 hidden w-[min(300px,24vw)] rounded-2xl bg-on-night px-4 py-3 text-(length:--type-label) leading-snug text-night before:absolute before:-bottom-1.5 before:left-12 before:size-3 before:rotate-45 before:bg-on-night before:content-[''] lg:block">
-              {hook}
-            </p>
-            <GeChanSprite
-              ground="night"
-              mood={trail.cleared ? "cheer" : "neutral"}
-              className="aspect-[2/3] h-24 w-auto lg:ml-6 lg:h-[clamp(200px,34dvh,300px)]"
-            />
+            <CastFigure castId="ge-chan" mood={trail.cleared ? "cheer" : "neutral"} className="h-24 w-auto lg:h-32" />
           </div>
         ) : null}
       </div>
@@ -82,7 +119,13 @@ export function Trail({ trail, hook }: { trail: TrailModel; hook: string }) {
   );
 }
 
-/** The route behind the tiles: solid gold up to the next stop, dashed beyond. */
+function dioramaState(stop: TrailStop): DioramaStop["state"] {
+  if (stop.next) return "next";
+  if (stop.state === "defeated") return "defeated";
+  return stop.state === "done" || stop.state === "scored" ? "done" : "todo";
+}
+
+/** The flat route behind the tiles: solid gold up to the next stop, dashed beyond. */
 function Route({ layout, trail, className }: { layout: TrailLayout; trail: TrailModel; className: string }) {
   const nextIndex = trail.stops.findIndex((stop) => stop.next);
   const reached = trail.nextKey === null ? layout.points.length : nextIndex + 1;
@@ -97,35 +140,62 @@ function Route({ layout, trail, className }: { layout: TrailLayout; trail: Trail
 }
 
 const tileSize = (stop: TrailStop) => (stop.kind === "boss" ? "size-24" : stop.next ? "size-17" : "size-15");
+/** Over a 3D pad the link is the pad's top, seen at an angle; over the boss, the boss himself. */
+const padSize = (stop: TrailStop) => (stop.kind === "boss" ? "h-32 w-24" : "h-12 w-17");
 
-function Stop({ stop, phone, desktop }: { stop: TrailStop; phone: { x: number; y: number }; desktop: { x: number; y: number } }) {
+function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; phone: { x: number; y: number }; desktop: { x: number; y: number } }) {
   const vars: Vars = { "--xm": `${phone.x}%`, "--ym": `${phone.y}px`, "--xd": `${desktop.x}%`, "--yd": `${desktop.y}px` };
   const tone = stop.kind === "boss" ? "boss" : stop.next ? "gold" : stop.state === "done" ? "paper" : "night";
+  const shared = {
+    href: stop.href,
+    "aria-label": stop.name,
+    "data-stop": stop.kind,
+    "data-state": stop.state,
+    ...(stop.next ? { "aria-current": "step" as const } : {}),
+  };
   return (
-    <li className={cn("absolute left-(--xm) top-(--ym) -translate-x-1/2 -translate-y-1/2 lg:left-(--xd) lg:top-(--yd)", tileSize(stop))} style={vars}>
-      <WorldLink
-        href={stop.href}
-        tone={tone}
-        aria-label={stop.name}
-        data-stop={stop.kind}
-        data-state={stop.state}
-        {...(stop.next ? { "aria-current": "step" as const } : {})}
-        className={cn(
-          "size-full min-h-0 p-0 text-(length:--type-title)",
-          stop.kind === "level" && stop.state === "todo" && "text-on-night-muted! ring-1 ring-star-dim ring-inset",
-          stop.kind === "duel" && !stop.next && "ring-1 ring-star-dim ring-inset",
-          // The resting ring of the next stop is a pseudo-element, so the focus outline can sit clear outside it.
-          stop.next && "after:pointer-events-none after:absolute after:-inset-1.5 after:rounded-2xl after:border-2 after:border-glow after:content-[''] focus-visible:outline-offset-10!",
-        )}
-      >
-        {stop.kind === "level" ? (
-          <span aria-hidden="true">{stop.index}</span>
-        ) : stop.kind === "duel" ? (
-          <BossShadow className="size-11" />
-        ) : (
-          <BossArt state={stop.state === "defeated" ? "defeated" : "idle"} className="size-20" />
-        )}
-      </WorldLink>
+    <li className={cn("absolute left-(--xm) top-(--ym) -translate-x-1/2 -translate-y-1/2 lg:left-(--xd) lg:top-(--yd)", flat ? tileSize(stop) : padSize(stop))} style={vars}>
+      {flat ? (
+        <WorldLink
+          {...shared}
+          tone={tone}
+          className={cn(
+            "size-full min-h-0 p-0 text-(length:--type-title)",
+            stop.kind === "level" && stop.state === "todo" && "text-on-night-muted! ring-1 ring-star-dim ring-inset",
+            stop.kind === "duel" && !stop.next && "ring-1 ring-star-dim ring-inset",
+            // The resting ring of the next stop is a pseudo-element, so the focus outline can sit clear outside it.
+            stop.next && "after:pointer-events-none after:absolute after:-inset-1.5 after:rounded-2xl after:border-2 after:border-glow after:content-[''] focus-visible:outline-offset-10!",
+          )}
+        >
+          {stop.kind === "level" ? (
+            <span aria-hidden="true">{stop.index}</span>
+          ) : stop.kind === "duel" ? (
+            <BossShadow className="size-11" />
+          ) : (
+            <BossArt state={stop.state === "defeated" ? "defeated" : "idle"} className="size-20" />
+          )}
+        </WorldLink>
+      ) : (
+        <Link
+          {...shared}
+          transitionTypes={["world-in"]}
+          data-icon-host=""
+          className="group absolute inset-0 grid place-items-center rounded-[50%] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow"
+        >
+          {/* Ge-chan stands on the next stop and the boss stands on his own: neither carries a badge. */}
+          {stop.next || stop.kind === "boss" ? null : (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "grid h-7 min-w-10 place-items-center rounded-[50%] px-2 text-(length:--type-label) font-bold shadow-md transition-transform duration-150 group-hover:-translate-y-0.5 group-active:translate-y-0",
+                stop.state === "done" || stop.state === "scored" ? "bg-on-night text-night-deep" : "bg-night text-on-night ring-1 ring-gold-deep",
+              )}
+            >
+              {stop.kind === "level" ? stop.index : <BossShadow className="size-6" />}
+            </span>
+          )}
+        </Link>
+      )}
       <Label stop={stop} side={stop.label.phone} className="lg:hidden" />
       <Label stop={stop} side={stop.label.desktop} className="hidden lg:block" />
     </li>
@@ -148,6 +218,9 @@ function Label({ stop, side, className }: { stop: TrailStop; side: LabelSide; cl
         boss ? "w-30" : side === "below" ? "w-32" : "w-max max-w-40",
         side === "below" ? "" : "top-1/2 -translate-y-1/2",
         sides[side],
+        // Over the ground (3D or the flat backdrop's bright horizon) every label sits on an opaque plaque.
+        "rounded-lg bg-night px-2.5 py-1.5 shadow-lg",
+        side === "below" && "mt-1",
         className,
       )}
     >

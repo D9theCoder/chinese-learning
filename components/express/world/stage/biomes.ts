@@ -217,3 +217,31 @@ export const globes: Record<string, GlobeLook> = {
 export function globeFor(planetId: string): GlobeLook {
   return globes[planetId] ?? globes["hsk-1"];
 }
+
+/**
+ * A planet's regions as a 3D diorama: the co-worker's kit of pads, houses,
+ * trees and lanterns (`public/world/models/`, built by `scripts/art/`), the
+ * mascot and the region boss, and the ground they stand on. A planet without
+ * a kit shows its regions as the flat trail.
+ */
+export type RegionKit = {
+  kit: string;
+  mascot: string;
+  boss: string;
+  /** Ground colours, sRGB hex: grass, its shadowed patches, moss, the path and its walked part. */
+  ground: { grass: string; shade: string; moss: string; dirt: string; walked: string };
+  /** The dusk light over the region. */
+  light: { sky: string; ground: string; sun: string };
+};
+
+export const regionKits: Record<string, RegionKit> = {
+  "hsk-1": {
+    kit: "/world/models/lantern-haven-kit.glb",
+    mascot: "/world/models/ge-chan.glb",
+    boss: "/world/models/boss-hsk1.glb",
+    ground: { grass: "#3d7049", shade: "#234433", moss: "#5c8c4b", dirt: "#9a7650", walked: "#e8c27a" },
+    light: { sky: "#ffd9a8", ground: "#1f3d3a", sun: "#ffe2b0" },
+  },
+};
+
+export const hasDiorama = (planetId: string) => planetId in regionKits;

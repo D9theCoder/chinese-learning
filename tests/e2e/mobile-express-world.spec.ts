@@ -71,8 +71,9 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.getByRole("heading", { name: "The Hello Gate", level: 1 })).toBeVisible();
   await expect(page.getByText("0 of 5 levels done. Boss not beaten.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to Lantern Haven" })).toHaveAttribute("href", "/express/hsk-1");
-  await expect(page.locator('[data-ge-chan-group] [data-sprite="ge-chan"]')).toBeVisible();
-  await expect(page.locator('a[data-stop="boss"] [data-boss-art]')).toBeVisible();
+  // The region is a 3D diorama under the links: Ge-chan and the boss stand in it.
+  await expect(page.locator('[data-trail="diorama"] [data-diorama="ready"]')).toBeAttached({ timeout: 30000 });
+  await expect(page.locator('a[data-stop="boss"]')).toBeVisible();
   await expect(page.locator('a[aria-current="step"]')).toHaveAttribute("href", "/express/hsk-1/r01/l1");
   await expect(page.locator("[data-world-screen]").getByText(/Route nodes|Pass mark|Scored · Not counted/)).toHaveCount(0);
   await expect(page.locator('a[href="/express/hsk-1/r01/l1"]')).toBeVisible();
