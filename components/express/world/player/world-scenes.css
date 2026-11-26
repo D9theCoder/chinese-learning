@@ -260,6 +260,9 @@
 .world-clear {
   align-content: center;
   gap: 10px;
+  /* The turning rays reach past the screen's sides; clipped, so a phone does
+     not zoom the page out to fit them. */
+  overflow-x: clip;
 }
 .world-clear-hero {
   position: relative;
