@@ -79,6 +79,21 @@ async function solveActiveItem(page: Page, item: RegionItem, right: boolean, def
       return;
     }
 
+    case "pinyin-choice": {
+      const buttons = page.getByRole("group", { name: "Answers" }).getByRole("button");
+      const count = await buttons.count();
+      for (let i = 0; i < count; i++) {
+        const text = (await buttons.nth(i).innerText()).trim();
+        const matches = text.includes(item.answer);
+        if ((right && matches) || (!right && !matches)) {
+          await buttons.nth(i).click();
+          return;
+        }
+      }
+      await buttons.first().click();
+      return;
+    }
+
     case "typed-pinyin": {
       const input = page.getByRole("textbox", { name: "Pinyin answer" });
       await input.fill(right ? item.answer : "zzzz");

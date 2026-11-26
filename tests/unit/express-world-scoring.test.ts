@@ -38,10 +38,9 @@ describe("item scoring (G6, G9)", () => {
     const scramble = of("scramble");
     expect(scoreItem(scramble, scramble.answer).correct).toBe(true);
     expect(scoreItem(scramble, [...scramble.answer].reverse()).correct).toBe(false);
-    const typed = of("typed-pinyin");
-    expect(scoreItem(typed, typed.answer).correct).toBe(true);
-    expect(scoreItem(typed, "ni3 hao3").correct || scoreItem(typed, typed.answer.toUpperCase()).correct).toBe(true);
-    expect(scoreItem(typed, "").correct).toBe(false);
+    const pinyinChoice = of("pinyin-choice");
+    expect(scoreItem(pinyinChoice, pinyinChoice.answer).correct).toBe(true);
+    expect(scoreItem(pinyinChoice, "").correct).toBe(false);
   });
   it("accepts tone numbers, spacing and case in typed pinyin", () => {
     const item = { id: "x", origin: "authored", type: "typed-pinyin", levels: [1], hanzi: "你好", answer: "nǐ hǎo" } as RegionItem;

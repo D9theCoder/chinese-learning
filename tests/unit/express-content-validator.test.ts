@@ -33,7 +33,7 @@ describe("Express content validator", () => {
   it("reports a later-lesson word once, not once per check", () => {
     const later = base.vocabulary.find((entry: any) => entry.lesson_id === "dc2-ec1-l02" && /^\p{Script=Han}{2}$/u.test(entry.hanzi));
     const result = check((_, region) => {
-      const item = region.pool.find((entry: any) => entry.type === "typed-pinyin");
+      const item = region.pool.find((entry: any) => entry.type === "pinyin-choice");
       item.hanzi = later.hanzi;
       item.levels = [1];
     });
@@ -72,8 +72,9 @@ describe("Express content validator", () => {
     expect(check((_, r) => { find(r, "meaning-choice").answer = "banana"; }).errors.join()).toMatch(/not one of the options/u);
     expect(check((_, r) => { find(r, "scramble").answer = ["好", "好"]; }).errors.join()).toMatch(/exactly the tiles/u);
     expect(check((_, r) => { find(r, "tone-listen").answerTone = 1; }).errors.join()).toMatch(/tone of/u);
-    expect(check((_, r) => { find(r, "typed-pinyin").answer = "nì"; }).errors.join()).toMatch(/does not match/u);
-    expect(check((_, r) => { find(r, "typed-pinyin").answer = "ni3"; }).errors.join()).toMatch(/tone marks/u);
+    expect(check((_, r) => { find(r, "pinyin-choice").answer = "nì"; }).errors.join()).toMatch(/does not match/u);
+    expect(check((_, r) => { find(r, "pinyin-choice").answer = "ni3"; }).errors.join()).toMatch(/tone marks/u);
+    expect(check((_, r) => { const item = find(r, "pinyin-choice"); item.type = "typed-pinyin"; item.answer = "ni3"; }).errors.join()).toMatch(/tone marks/u);
     expect(check((_, r) => { find(r, "fill-blank").sentence = "你好"; }).errors.join()).toMatch(/exactly one blank/u);
     expect(check((_, r) => { find(r, "listen-choose").answer = "好"; }).errors.join()).toMatch(/played|not one of/u);
     expect(check((inputs) => { inputs.strokeChars = new Set(); }).errors.join()).toMatch(/no stroke data/u);

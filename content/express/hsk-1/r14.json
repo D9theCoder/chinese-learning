@@ -885,7 +885,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "今年",
       "answer": "jīnnián"
     },
@@ -895,7 +895,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "天气",
       "answer": "tiānqì"
     },
@@ -905,7 +905,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "毛衣",
       "answer": "máoyī"
     },
@@ -915,7 +915,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "衣服",
       "answer": "yīfu"
     },
@@ -925,7 +925,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "真",
       "answer": "zhēn"
     },
@@ -935,7 +935,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "商场",
       "answer": "shāngchǎng"
     },
@@ -945,7 +945,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "感冒",
       "answer": "gǎnmào"
     },
@@ -955,7 +955,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "医院",
       "answer": "yīyuàn"
     },
@@ -965,7 +965,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "药",
       "answer": "yào"
     },
@@ -975,7 +975,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "好",
       "answer": "hǎo"
     },

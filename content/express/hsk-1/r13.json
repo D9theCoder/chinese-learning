@@ -892,7 +892,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "房子",
       "answer": "fángzi"
     },
@@ -902,7 +902,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "房租",
       "answer": "fángzū"
     },
@@ -912,7 +912,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "旁边",
       "answer": "pángbiān"
     },
@@ -922,7 +922,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "方便",
       "answer": "fāngbiàn"
     },
@@ -932,7 +932,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "路",
       "answer": "lù"
     },
@@ -942,7 +942,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "搬家",
       "answer": "bān jiā"
     },
@@ -952,7 +952,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "已经",
       "answer": "yǐjīng"
     },
@@ -962,7 +962,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "昨天",
       "answer": "zuótiān"
     },
@@ -972,7 +972,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "满意",
       "answer": "mǎnyì"
     },
@@ -982,7 +982,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "父母",
       "answer": "fùmǔ"
     },

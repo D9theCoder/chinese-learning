@@ -543,7 +543,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "刻",
       "answer": "kè"
     },
@@ -821,7 +821,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "点",
       "answer": "diǎn"
     },
@@ -831,7 +831,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "先",
       "answer": "xiān"
     },
@@ -841,7 +841,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "现在",
       "answer": "xiànzài"
     },
@@ -851,7 +851,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "教室",
       "answer": "jiàoshì"
     },
@@ -861,7 +861,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "电视",
       "answer": "diànshì"
     },
@@ -871,7 +871,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "朋友",
       "answer": "péngyou"
     },

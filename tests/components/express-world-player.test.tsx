@@ -7,6 +7,7 @@ import { PaperPlayer } from "@/components/express/world/player/PaperPlayer";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { DevicePronunciationProvider } from "@/components/pronunciation/Pronunciation";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
+import { generatePinyinChoices } from "@/lib/express/world/pinyin-choice";
 import type { ItemResponse } from "@/lib/express/world/scoring";
 import { createPaperSession, setPaperResponse } from "@/lib/express/world/session";
 import * as worldSessionStorage from "@/lib/express/world/session-storage";
@@ -42,6 +43,7 @@ function rightResponse(item: RegionItem): ItemResponse {
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
     case "typed-pinyin":
       return item.answer;
     case "tone-listen":
@@ -62,6 +64,8 @@ function wrongResponse(item: RegionItem): ItemResponse {
     case "reverse-choice":
     case "fill-blank":
       return item.options.find((o) => o !== item.answer) ?? "WRONG";
+    case "pinyin-choice":
+      return generatePinyinChoices(item, words).find((o) => o !== item.answer) ?? "WRONG";
     case "typed-pinyin":
       return "zzzz";
     case "tone-listen":
@@ -390,7 +394,7 @@ describe("PaperPlayer", () => {
     expect(document.querySelector('[data-boss-art][data-state="triumphant"]')).toBeTruthy();
     expect(document.querySelector('[data-sprite="ge-chan"][data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
-    expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true);
+    await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true));
     expect(soundSpy).toHaveBeenCalledWith("shieldCrack", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.done).not.toBe(true);
     unmount();

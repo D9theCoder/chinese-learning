@@ -162,6 +162,23 @@ export type PaperSession = {
   resetDueToContentChange: boolean;
 };
 
+function resolveItemsForPaperKind(items: readonly RegionItem[], kind: PaperSession["kind"]): RegionItem[] {
+  if (kind !== "boss") return [...items];
+  // Boss fights test typed pinyin recall even for pooled pinyin-choice items.
+  return items.map((item) =>
+    item.type === "pinyin-choice"
+      ? {
+          id: item.id,
+          origin: item.origin,
+          type: "typed-pinyin",
+          levels: item.levels,
+          hanzi: item.hanzi,
+          answer: item.answer,
+        }
+      : item,
+  );
+}
+
 export function createPaperSession(params: {
   region: RegionContent;
   planetId: string;
@@ -200,7 +217,7 @@ export function createPaperSession(params: {
         regionId: region.id,
         afterLevel: kind === "assessment" ? afterLevel : undefined,
         paper: savedSession.paper,
-        items: resolved,
+        items: resolveItemsForPaperKind(resolved, kind),
         responses: { ...savedSession.responses },
         position: clampIndex(savedSession.position, resolved.length),
         startedAt: savedSession.startedAt,
@@ -225,7 +242,7 @@ export function createPaperSession(params: {
     regionId: region.id,
     afterLevel: kind === "assessment" ? afterLevel : undefined,
     paper,
-    items,
+    items: resolveItemsForPaperKind(items, kind),
     responses: {},
     position: 0,
     startedAt: now,
@@ -283,6 +300,7 @@ export function isPaperItemAnswered(item: RegionItem, response: ItemResponse): b
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
       return typeof response === "string" && response.length > 0;
     case "tone-listen":
       return typeof response === "number" && response >= 1 && response <= 5;
@@ -335,7 +353,7 @@ export function retryPaperSession(params: {
     regionId: params.previous.regionId,
     afterLevel: params.previous.afterLevel,
     paper,
-    items,
+    items: resolveItemsForPaperKind(items, params.previous.kind),
     responses: {},
     position: 0,
     startedAt: params.now ?? new Date().toISOString(),
@@ -391,6 +409,7 @@ export function formatItemPrompt(
   switch (item.type) {
     case "listen-choose":
     case "tone-listen":
+    case "pinyin-choice":
     case "typed-pinyin":
       return item.hanzi;
     case "meaning-choice":
@@ -417,6 +436,7 @@ export function formatCorrectAnswer(
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
     case "typed-pinyin":
       return item.answer;
     case "tone-listen":
@@ -442,6 +462,7 @@ export function formatLearnerAnswer(
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
     case "typed-pinyin":
       return typeof response === "string" && response.trim().length > 0 ? response : null;
     case "tone-listen":

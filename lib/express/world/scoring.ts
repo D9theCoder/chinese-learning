@@ -54,6 +54,7 @@ export function scoreItem(item: RegionItem, response: ItemResponse): ItemResult 
       return right(typeof response === "string" && response === item.answer);
     case "tone-listen":
       return right(typeof response === "number" && response === item.answerTone);
+    case "pinyin-choice":
     case "typed-pinyin":
       return right(typeof response === "string" && response.trim() !== ""
         && normalizePinyinAnswer(response, "strict") === normalizePinyinAnswer(item.answer, "strict"));
