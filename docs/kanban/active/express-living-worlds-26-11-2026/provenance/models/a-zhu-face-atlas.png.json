@@ -1,0 +1,6 @@
+{
+  "prompt": "Procedurally generated 1024x512 RGBA chibi face atlas for A-zhu (warm amber-brown eyes: eye-neutral, eye-blink, eye-happy, eye-surprised, eye-worried; mouths: mouth-smile, mouth-open, mouth-o, mouth-worried) matching /home/kevin/coding/express-art-inbox/a-zhu/turnaround.png.",
+  "model": "procedural-blender-image-api (scripts/art/build_a_zhu.py)",
+  "date": "2026-11-26",
+  "purpose": "Shipped RGBA face decal atlas for public/world/models/a-zhu.glb"
+}
