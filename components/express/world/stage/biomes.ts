@@ -161,3 +161,59 @@ export function groundBackdrop(ground: GroundSky) {
     near: css(near),
   };
 }
+
+/**
+ * A planet seen from orbit as a 3D globe (the star chart and its landing):
+ * the co-worker's equirectangular surface map on a lit sphere, its
+ * atmosphere, drifting clouds, warm lights on the night side and, for some,
+ * a ring. Provenance of the maps:
+ * `docs/kanban/active/express-living-worlds-26-11-2026/provenance/planets/`.
+ */
+export type GlobeLook = {
+  /** Surface maps: `sm` (512 wide) for small globes, `lg` (2048 wide) for a hero. */
+  map: { sm: string; lg?: string };
+  /** A rendered still for thumbnails and the no-WebGL fallback. */
+  still: string;
+  atmosphere: Rgb;
+  /** 0 to 1: how much cloud drifts over the surface. */
+  clouds: number;
+  /** 0 to 1: warm lights on the night side (lanterns, lamps, windows). */
+  lights: number;
+  /** Roll of the planet's axis in radians. */
+  tilt: number;
+  /** A ring in the equatorial plane, in planet radii; `lanterns` strings it with lights. */
+  ring?: { inner: number; outer: number; color: Rgb; opacity: number; lanterns: boolean };
+};
+
+const maps = (id: string, lg = false) => ({
+  map: { sm: `/world/planets/${id}-sm.webp`, ...(lg ? { lg: `/world/planets/${id}-lg.webp` } : {}) },
+  still: `/world/planets/${id}-still.webp`,
+});
+
+export const globes: Record<string, GlobeLook> = {
+  // Lantern Haven: green river country at dusk, strung with a ring of lanterns.
+  "hsk-1": {
+    ...maps("hsk-1", true),
+    atmosphere: hex("#8fe0bf"),
+    clouds: 0.45,
+    lights: 1,
+    tilt: -0.32,
+    ring: { inner: 1.42, outer: 1.78, color: hex("#e3b54f"), opacity: 0.55, lanterns: true },
+  },
+  "hsk-2": { ...maps("hsk-2"), atmosphere: hex("#c6e8a8"), clouds: 0.7, lights: 0.35, tilt: 0.22 },
+  "hsk-3": { ...maps("hsk-3"), atmosphere: hex("#94d2ff"), clouds: 0.55, lights: 0.5, tilt: -0.14 },
+  "hsk-4": {
+    ...maps("hsk-4"),
+    atmosphere: hex("#e2cf9c"),
+    clouds: 0.25,
+    lights: 0.3,
+    tilt: 0.4,
+    ring: { inner: 1.3, outer: 1.62, color: hex("#4a4f63"), opacity: 0.7, lanterns: false },
+  },
+  "hsk-5": { ...maps("hsk-5"), atmosphere: hex("#ffc3d9"), clouds: 0.5, lights: 0.4, tilt: -0.24 },
+  "hsk-6": { ...maps("hsk-6"), atmosphere: hex("#c9d5ff"), clouds: 0, lights: 0.2, tilt: 0.1 },
+};
+
+export function globeFor(planetId: string): GlobeLook {
+  return globes[planetId] ?? globes["hsk-1"];
+}

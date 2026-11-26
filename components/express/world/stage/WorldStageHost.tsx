@@ -7,6 +7,7 @@ import { parseWorldPath } from "@/lib/express/routes";
 import { motionAllowed } from "@/lib/express/world/motion";
 import planetFile from "@/lib/express/world/planets.json";
 import { biomeFor, groundBackdrop } from "./biomes";
+import { setStageStatus } from "./planet-anchors";
 import type { StageScene, WorldStage } from "./world-stage";
 
 const firstPlanet = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
@@ -111,6 +112,9 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
       cleanup();
     };
   }, []);
+
+  useEffect(() => setStageStatus(status), [status]);
+  useEffect(() => () => setStageStatus("none"), []);
 
   const key = sceneKey(scene);
   useEffect(() => {

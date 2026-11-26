@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArmillaryFrame } from "@/components/express/world/art/frames/armillary/ArmillaryFrame";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
-import { PlanetView, hasPlanetArt } from "@/components/express/world/art/PlanetView";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
+import { hasPlanetArt } from "@/components/express/world/art/PlanetView";
+import { PlanetGlobe } from "@/components/express/world/art/PlanetGlobe";
 import { Button } from "@/components/ui/button";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
 import { useResource } from "@/components/express/use-resource";
@@ -92,7 +93,7 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
       >
         {notice ? (
           <>
-            <GeChanSprite ground="night" mood="neutral" className="aspect-[2/3] h-24 w-auto shrink-0" />
+            <CastFigure castId="ge-chan" className="h-24 w-auto shrink-0" />
             <p className="relative max-w-sm rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night before:absolute before:top-1/2 before:-left-1.5 before:-mt-1.5 before:size-3 before:rotate-45 before:bg-on-night">
               {explain}
             </p>
@@ -117,6 +118,7 @@ type StageProps = {
 function Stage({ layout, className, planets, currentId, traveling, onTravel, onLocked }: StageProps) {
   const t = useT();
   const placed = assignSlots(planets, currentId, layout.slots.length);
+  const holes = `orbit-holes-${useId().replace(/[^\w-]/g, "")}`;
   // Fit the area, but never smaller than the labels can bear: a small screen scrolls instead.
   const box: CSSProperties = {
     aspectRatio: `${layout.width} / ${layout.height}`,
@@ -127,7 +129,22 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
       <div className="flex min-h-full items-center justify-center">
       <div className="relative shrink-0" style={box}>
         <svg aria-hidden="true" focusable="false" viewBox={`0 0 ${layout.width} ${layout.height}`} className={cn("pointer-events-none absolute inset-0 size-full overflow-visible transition-opacity duration-300", traveling && "opacity-0")}>
-          <g fill="none" className="stroke-gold" strokeWidth="1">
+          {/* The globes are painted under the page, so the orbits part around them. */}
+          <defs>
+            <mask id={holes} maskUnits="userSpaceOnUse" x={-layout.width} y={-layout.height} width={layout.width * 3} height={layout.height * 3}>
+              <rect x={-layout.width} y={-layout.height} width={layout.width * 3} height={layout.height * 3} fill="white" />
+              {placed.map(({ planet, slot }) => (
+                <circle
+                  key={planet.id}
+                  cx={layout.slots[slot].x}
+                  cy={layout.slots[slot].y}
+                  r={planet.id === currentId ? layout.frame * 0.23 + 4 : layout.slots[slot].size / 2 + 3}
+                  fill="black"
+                />
+              ))}
+            </mask>
+          </defs>
+          <g fill="none" className="stroke-gold" strokeWidth="1" mask={`url(#${holes})`}>
             {layout.orbits.radii.map((radius, index) => (
               <circle key={radius} cx={layout.orbits.cx} cy={layout.orbits.cy} r={radius} strokeOpacity={layout.orbits.opacities[index]} vectorEffect="non-scaling-stroke" />
             ))}
@@ -156,8 +173,8 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     )}
                     style={{ ...place, width: pct(layout.frame, layout.width), aspectRatio: "1" }}
                   >
+                    <PlanetGlobe planetId={planet.id} hidden={traveling && !isCurrent} className="absolute top-1/2 left-1/2 aspect-square w-[46%] -translate-1/2" />
                     <ArmillaryFrame className="absolute inset-0 size-full overflow-visible" />
-                    <PlanetView planetId={planet.id} still={!isCurrent} className="absolute top-1/2 left-1/2 w-[64%] -translate-1/2" />
                   </Link>
                 ) : (
                   <Button
@@ -165,11 +182,13 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     aria-label={t("{title}, coming later", { title: planet.title })}
                     onClick={() => onLocked(planet)}
                     className={cn(
-                      "pointer-events-auto absolute -translate-1/2 rounded-full! border! border-gold-deep! bg-night! p-0! hover:bg-night! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow transition-opacity duration-300",
+                      "pointer-events-auto absolute -translate-1/2 rounded-full! border-0! bg-transparent! p-0! hover:bg-transparent! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow transition-opacity duration-300",
                       traveling && "opacity-0",
                     )}
                     style={{ ...place, width: `max(44px, ${pct(spot.size, layout.width)})`, aspectRatio: "1" }}
-                  />
+                  >
+                    <PlanetGlobe planetId={planet.id} locked hidden={traveling} className="absolute inset-0 size-full" />
+                  </Button>
                 )}
                 <div
                   className={cn(

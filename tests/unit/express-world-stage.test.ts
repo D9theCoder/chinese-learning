@@ -3,7 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ usePathname: () => "/express" }));
 
 import { sceneForPath } from "@/components/express/world/stage/WorldStageHost";
-import { biomeFor, biomes, chartSky, groundBackdrop } from "@/components/express/world/stage/biomes";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { biomeFor, biomes, chartSky, globeFor, globes, groundBackdrop } from "@/components/express/world/stage/biomes";
 import planetFile from "@/lib/express/world/planets.json";
 
 describe("world stage scenes", () => {
@@ -39,5 +41,18 @@ describe("world stage scenes", () => {
     expect(backdrop.sky).toContain("linear-gradient(180deg, rgb(16 35 58 / 1) 0%, rgb(227 154 87 / 1) 82%)");
     expect(backdrop.far).toBe("rgb(31 61 58 / 1)");
     expect(backdrop.near).toMatch(/^rgb\(17 34 32 \/ 1\)$/);
+  });
+
+  it("gives every planet a globe whose maps and still are shipped", () => {
+    const shipped = (url: string) => existsSync(join(process.cwd(), "public", url));
+    for (const planet of planetFile.planets) {
+      const look = globes[planet.id];
+      expect(look, planet.id).toBeDefined();
+      expect(shipped(look.map.sm), look.map.sm).toBe(true);
+      if (look.map.lg) expect(shipped(look.map.lg), look.map.lg).toBe(true);
+      expect(shipped(look.still), look.still).toBe(true);
+      if (look.ring) expect(look.ring.outer).toBeLessThan(1.95);
+    }
+    expect(globeFor("unknown")).toBe(globes["hsk-1"]);
   });
 });

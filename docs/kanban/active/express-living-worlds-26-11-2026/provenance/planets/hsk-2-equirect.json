@@ -1,0 +1,10 @@
+{
+  "prompt": "Stylized painterly 2:1 equirectangular planetary surface texture map for Bamboo Reach (hsk-2), seamless horizontally left-to-right, no clouds, built via 3D spherical domain-warped FBM & ridged-mountain shader matching DESIGN.md palette.",
+  "model": "procedural-spherical-fbm (fallback: gemini-3.1-flash-image HTTP 429 quota exhausted)",
+  "date": "2026-11-26",
+  "purpose": "Item 8: Bamboo Reach (hsk-2) seamless 2:1 equirectangular surface texture for Three.js sphere (2048x1024)",
+  "derived": [
+    "public/world/planets/hsk-2-sm.webp (512x256)"
+  ],
+  "source": "express-art-inbox/planets/hsk-2-equirect.png (2048x1024, by the Neon co-worker)"
+}

@@ -16,6 +16,8 @@ import {
   WebGLRenderer,
 } from "three";
 import { biomeFor, chartSky, type Rgb } from "./biomes";
+import { createGlobeLayer } from "./globes";
+import { onAnchorsChange } from "./planet-anchors";
 
 /**
  * The world stage: one WebGL canvas that lives behind every Express world screen
@@ -427,6 +429,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const scene = new Scene();
   scene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: COMPOSITE, uniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
+  // The planets, painted over the sky where the screen's anchors sit.
+  const globes = createGlobeLayer(renderer, canvas, () => request());
 
   let current: StageScene | null = null;
   let target = targetsFor({ kind: "chart" });
@@ -466,6 +470,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uDpr.value = dpr;
     nebulaTarget.setSize(Math.max(2, Math.round((w * dpr) / 2)), Math.max(2, Math.round((h * dpr) / 2)));
     nebulaUniforms.uAspect.value.set(w / h, 1);
+    globes.resize(w, h, dpr);
     syncPlates();
     wantPlate();
     nebulaDirty = true;
@@ -509,6 +514,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       moving = true;
       nebulaDirty = true;
     }
+    if (globes.step(dt)) moving = true;
     return moving;
   };
 
@@ -535,6 +541,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uMoteDrift.value = state.drift;
     uniforms.uGroundStars.value = state.groundStars;
     renderer.render(scene, camera);
+    // Planets turn with the clock; with motion off they hold still.
+    globes.draw(frozen ?? (animated ? clock : 0));
   };
 
   const tick = (now: number) => {
@@ -543,14 +551,17 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     clock += dt;
+    // Planet anchors are read every frame: layout, scrolling and CSS motion
+    // move them without telling anyone.
+    const moved = globes.measure();
     const moving = step(dt);
-    // Ambient sky runs at ~30fps; transitions get every frame.
-    if (moving || now - lastDraw > 32) {
+    const ambient = animated && frozen === null;
+    // Ambient sky runs at ~30fps; transitions and moving planets get every frame.
+    if (moving || moved || (ambient && now - lastDraw > 32)) {
       draw();
       lastDraw = now;
     }
-    if (animated && frozen === null) frame = requestAnimationFrame(tick);
-    else if (moving) frame = requestAnimationFrame(tick);
+    if (ambient || moving || globes.active()) frame = requestAnimationFrame(tick);
   };
 
   function request() {
@@ -571,6 +582,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     nebulaDirty = true;
     parallax.copy(pointer);
     blend = shownSlot;
+    globes.measure();
+    globes.settle();
     draw();
   };
 
@@ -581,8 +594,10 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const onRestored = () => {
     nebulaDirty = true;
+    globes.restore();
     request();
   };
+  const stopWatching = onAnchorsChange(() => request());
   canvas.addEventListener("webglcontextlost", onLost);
   canvas.addEventListener("webglcontextrestored", onRestored);
   resize();
@@ -609,20 +624,25 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     setClock(seconds) {
       frozen = seconds;
       if (seconds !== null) settle();
-      else request();
+      request();
     },
     setAnimated(value) {
       animated = value;
+      globes.setMotion(value);
       if (!value) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
+        // Keep watching planet anchors so a still sky still follows layout.
+        if (globes.active()) request();
       } else request();
     },
     dispose() {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
+      stopWatching();
+      globes.dispose();
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       nebulaTarget.dispose();

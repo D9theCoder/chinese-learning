@@ -38,7 +38,7 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.locator("[data-lantern-star]")).toHaveCount(15);
   await expect(page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ })).toBeVisible();
   await expect(page.getByText("0 of 15 lanterns lit")).toBeVisible();
-  await expect(page.locator('[data-sprite="ge-chan"]')).toBeVisible();
+  await expect(page.locator('[data-cast="ge-chan"]')).toBeVisible();
   await expect(page.getByRole("link", { name: /^Start/ })).toHaveAttribute("href", "/express/hsk-1/r01/l1");
   await expect(page.getByRole("link", { name: /current region/ })).toHaveCount(1);
 
