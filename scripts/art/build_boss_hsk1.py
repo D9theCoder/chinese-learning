@@ -253,7 +253,7 @@ def build_eave(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
     ridge = []
     trim = []
     for i in range(13):
-        u = -0.92 + 1.84 * i / 12
+        u = -0.98 + 1.96 * i / 12
         ridge.append((u * EAVE_HALF_W, 0.0, eave_top_z(u, 0.0) + 0.008, 0.017, 0.017))
         yf = -EAVE_HALF_D * (1.0 + 0.12 * abs(u) ** 3)
         trim.append((u * EAVE_HALF_W, yf - 0.004, eave_top_z(u, -1.0) - EAVE_THICK * 0.5, 0.016, 0.016))

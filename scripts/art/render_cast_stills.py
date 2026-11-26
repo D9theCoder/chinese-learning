@@ -707,8 +707,8 @@ def render_boss_hsk1(variant: str) -> None:
     else:
         for mat_name, hex_color in SHADOW_MATERIALS.items():
             set_principled(mat_name, base=hex_color)
-        set_principled("ember", base="#efe2ff", emission="#9f7aea", strength=5.0)
-        set_principled("ember_core", base="#efe2ff", emission="#9f7aea", strength=4.0)
+        set_principled("ember", base="#dcc4ff", emission="#9f7aea", strength=3.6)
+        set_principled("ember_core", base="#dcc4ff", emission="#9f7aea", strength=3.2)
         glow_color = (0.62, 0.48, 0.92)
         # A lavender rim, so the shadow never sinks into the dusk street.
         for light_name in ("WarmRim", "WarmRimL"):
