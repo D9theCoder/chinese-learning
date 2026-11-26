@@ -18,18 +18,14 @@ import { StudyActions } from "@/components/progress/StudyProgress";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useStudyMarks } from "@/lib/progress/study-marks";
 import { text } from "@/lib/corpus/content";
-import { hasToneMarks } from "@/lib/corpus/pinyin";
 import { buildSentenceChallenge, extractGrammarExamples } from "@/lib/express/grammar-examples";
 import type { LearningEntry } from "@/lib/express/types";
 import { cn } from "cn";
 import { StepEngine } from "./StepEngine";
 import { StudyAidBubbles } from "./StudyAidBubbles";
 import { StudyAidGeChan } from "./StudyAidGeChan";
-import { Failure, expressEntryFooterClass, expressGrammarDetailClass } from "./express-shared";
-
-export function isPrintedPinyin(value: string | undefined) {
-  return value !== undefined && hasToneMarks(value);
-}
+import { isPrintedPinyin, isSpeakableHanzi, useSentenceChallenge } from "./material-helpers";
+import { Failure, expressEntryFooterClass, expressGrammarDetailClass } from "./material-shared";
 
 export function GrammarDetail({ entry }: { entry: LearningEntry }) {
   const t = useT();
@@ -50,36 +46,14 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
   const [exampleIndex, setExampleIndex] = useState(0);
   const [examplesComplete, setExamplesComplete] = useState(false);
 
-  // Sentence builder state
-  const [chosenIndices, setChosenIndices] = useState<number[]>([]);
-  const [checkedOutcome, setCheckedOutcome] = useState<"correct" | "incorrect" | null>(null);
-
-  const speakable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…]/u.test(value);
+  const { chosenIndices, checkedOutcome, setCheckedOutcome, toggleTile, checkSentence, resetSentence } =
+    useSentenceChallenge(challenge);
 
   const hasNonStandardExamples =
     entry.record.examples !== undefined &&
     entry.record.examples !== null &&
     (!Array.isArray(entry.record.examples) || entry.record.examples.length > 0) &&
     examples.length === 0;
-
-  function toggleTile(bankIdx: number) {
-    setCheckedOutcome(null);
-    setChosenIndices((prev) =>
-      prev.includes(bankIdx) ? prev.filter((item) => item !== bankIdx) : [...prev, bankIdx],
-    );
-  }
-
-  function checkSentence() {
-    if (!challenge) return;
-    const built = chosenIndices.map((idx) => challenge.bankTokens[idx]).join("");
-    const expected = challenge.answerTokens.join("");
-    setCheckedOutcome(built === expected ? "correct" : "incorrect");
-  }
-
-  function resetSentence() {
-    setChosenIndices([]);
-    setCheckedOutcome(null);
-  }
 
   return (
     <div className="grid gap-5">
@@ -155,7 +129,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
       {examples.length > 0 ? (
         <section className="grid gap-3 express-grammar-examples">
           <h2 className="m-0 text-(length:--type-title)"><T>Source examples</T></h2>
-          {examples.some((ex) => speakable(ex.hanzi)) ? <PronunciationNotice /> : null}
+          {examples.some((ex) => isSpeakableHanzi(ex.hanzi)) ? <PronunciationNotice /> : null}
           <StepEngine
             steps={examples}
             index={exampleIndex}
@@ -179,7 +153,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
                   <p className="m-0 zh text-(length:--type-chinese)" lang="zh-Hans">
                     {ex.hanzi}
                   </p>
-                  {speakable(ex.hanzi) ? (
+                  {isSpeakableHanzi(ex.hanzi) ? (
                     <SoundButton
                       id={`grammar-example:${entry.locator.itemId}:${idx}`}
                       hanzi={ex.hanzi}

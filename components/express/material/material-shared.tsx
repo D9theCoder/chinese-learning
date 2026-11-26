@@ -18,11 +18,9 @@ export const expressEntryFooterClass = "flex justify-between items-center flex-w
 export const expressGrammarDetailClass =
   "data-[slot=card]:p-6 data-[slot=card]:gap-3 data-[slot=card]:[overflow-wrap:anywhere] data-[slot=card]:min-w-0 max-xs:data-[slot=card]:py-5 max-xs:data-[slot=card]:px-4.5";
 
-const expressMenuIconClass = "shrink-0 text-primary w-11 h-11 grid place-items-center max-xs:w-7.5";
+const expressMenuCopyClass = "flex flex-1 min-w-0 flex-col items-start gap-[3px] [overflow-wrap:anywhere]";
 
-export const expressMenuCopyClass = "flex flex-1 min-w-0 flex-col items-start gap-[3px] [overflow-wrap:anywhere]";
-
-export const expressMenuTitleClass = "text-(length:--type-section) font-[650] leading-[1.4] text-primary";
+const expressMenuTitleClass = "text-(length:--type-section) font-[650] leading-[1.4] text-primary";
 
 export function ExpressMenu({ className, ...props }: ComponentProps<typeof Card>) {
   return <Card className={cn("data-[slot=card]:[--express-menu-inset:24px] data-[slot=card]:block data-[slot=card]:overflow-hidden data-[slot=card]:p-0 data-[slot=card]:gap-0 data-[slot=card]:mb-6.5 max-xs:data-[slot=card]:[--express-menu-inset:18px]", className)} {...props} />;
@@ -60,23 +58,18 @@ export function MenuRow({
   titleNode,
   description,
   detail,
-  icon,
-  featured = false,
 }: {
   href: string;
   title: string;
   titleNode?: ReactNode;
   description?: ReactNode;
   detail?: string;
-  icon?: ReactNode;
-  featured?: boolean;
 }) {
   return (
     <Link
-      className={`flex min-h-22 items-center gap-5 py-5.5 px-(--express-menu-inset) no-underline border-b border-b-vocabulary-border [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] last:border-b-0 [a&:hover]:bg-vocabulary-hover [a&:focus-visible]:[outline-offset:-5px] max-xs:py-5 max-xs:px-(--express-menu-inset) max-xs:gap-2.5 active:[transform:scale(0.98)] [transition-property:background-color,_border-color,_color,_opacity,_transform] [transition-duration:var(--motion-feedback)] [transition-timing-function:var(--motion-ease-out)] express-menu-row${featured ? " express-featured" : ""}`}
+      className="flex min-h-22 items-center gap-5 py-5.5 px-(--express-menu-inset) no-underline border-b border-b-vocabulary-border [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] last:border-b-0 [a&:hover]:bg-vocabulary-hover [a&:focus-visible]:[outline-offset:-5px] max-xs:py-5 max-xs:px-(--express-menu-inset) max-xs:gap-2.5 active:[transform:scale(0.98)] [transition-property:background-color,_border-color,_color,_opacity,_transform] [transition-duration:var(--motion-feedback)] [transition-timing-function:var(--motion-ease-out)] express-menu-row"
       href={href}
     >
-      {icon && <span className={cn(expressMenuIconClass, "express-menu-icon")}>{icon}</span>}
       <span className={expressMenuCopyClass}>
         <span
           className={cn(expressMenuTitleClass, "express-menu-title")}

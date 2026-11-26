@@ -11,7 +11,7 @@ import { text } from "@/lib/corpus/content";
 import type { ExpressOverview } from "@/lib/express/types";
 import { cn } from "cn";
 import type { ReactNode } from "react";
-import { expressControlsClass } from "./express-shared";
+import { expressControlsClass } from "./material-shared";
 import type { ExpressMaterial } from "./use-express-material";
 
 /** The collapsible chapter/book/search/flag filter strip above a material list. */

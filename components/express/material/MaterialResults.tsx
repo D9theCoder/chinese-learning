@@ -10,9 +10,9 @@ import { StudyActions } from "@/components/progress/StudyProgress";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { text } from "@/lib/corpus/content";
 import type { ReactNode } from "react";
-import { ExpressMenu, MenuRow } from "./express-shared";
+import { ExpressMenu, MenuRow } from "./material-shared";
 import { WordGroups } from "./WordGroups";
-import { isPrintedPinyin } from "./GrammarDetail";
+import { isPrintedPinyin } from "./material-helpers";
 import type { ExpressMaterial } from "./use-express-material";
 
 /** Count, empty states, grouped word and grammar rows and paging for a loaded material page. */
