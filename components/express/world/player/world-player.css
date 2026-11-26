@@ -126,8 +126,8 @@
 /* Text that would float over the street (a word, a question, a paper's rules)
    sits on a dusk plate, so it reads over lit walls and lanterns. */
 .world-plate {
-  background: rgb(20 28 46 / 0.8);
-  border: 1px solid rgb(255 210 122 / 0.16);
+  background: color-mix(in srgb, var(--night-deep) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glow) 16%, transparent);
   border-radius: 20px;
   padding: 18px 20px;
   box-shadow: 0 12px 32px rgb(8 12 24 / 0.35);

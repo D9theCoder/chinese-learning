@@ -476,7 +476,7 @@ rebuilt, and this section grows into the full spec as the build lands.
   the region's diorama and holds still behind Hanzi: screen changes still animate,
   but the sky's own life (drifting motes, the clock) stops on lesson screens.
   Text that would float over it (a taught word, a question, a paper's rules) sits on a
-  dusk plate (`.world-plate`: `night` at 80%, a faint gold hairline, a soft blur).
+  dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a soft blur).
   The player's own wash is only a soft dusk behind the question column. The sky stays
   the size of the screen while a long page (results, an answer key) scrolls over it.
   Without WebGL, the lesson screens show the planet's static ground backdrop.

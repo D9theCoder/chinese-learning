@@ -14,7 +14,7 @@ export function AnswerKeyList({ entries }: { entries: readonly AnswerKeyEntry[] 
   const t = useT();
 
   return (
-    <section id="answer-key" className="grid scroll-mt-4 gap-2" aria-label={t("Answer key")}>
+    <section id="answer-key" className="world-plate grid scroll-mt-4 gap-2" aria-label={t("Answer key")}>
       <h3 className="m-0 text-(length:--type-section) font-semibold">{t("Answer key")}</h3>
       <ol className="m-0 list-none divide-y divide-night-hairline rounded-2xl bg-night px-4 py-1">
         {entries.map((entry, index) => {

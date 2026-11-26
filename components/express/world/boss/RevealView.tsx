@@ -109,7 +109,7 @@ export function RevealView({
         className="mx-auto h-[clamp(150px,26dvh,250px)] w-auto"
       />
 
-      <div className="grid gap-1.5">
+      <div className="world-plate grid gap-1.5">
         <div className="flex justify-between text-(length:--type-micro) text-on-night-muted">
           <span>{duel ? t("Shadow health") : t("Boss health")}</span>
           <span className="tabular-nums">{healthPercent}%</span>
@@ -126,7 +126,7 @@ export function RevealView({
       </div>
 
       {reveal.done ? (
-        <div className="grid justify-items-center gap-1 text-center">
+        <div className="world-plate grid justify-items-center gap-1 text-center">
           <div className="flex items-center gap-2.5">
             {passed && !duel ? <Seal /> : null}
             <h1 ref={heading} tabIndex={-1} className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{title}</h1>
