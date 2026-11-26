@@ -1,20 +1,18 @@
 "use client";
 
 import { useMemo } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
 import { useResource } from "@/components/express/use-resource";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
-import { Starfield } from "@/components/express/world/ui/Starfield";
-import { parseWorldNodeId } from "@/components/express/world/world-helpers";
+import { parseWorldNodeId, useArrival, useStoredProgress } from "@/components/express/world/world-helpers";
 import { expressUrl, worldHref } from "@/lib/express/routes";
 import type { WorldRegionResponse } from "@/lib/express/types";
 import { indexNodes, regionProgress } from "@/lib/express/world/progress";
-import { loadNodes, loadSession } from "@/lib/express/world/storage.client";
 import { buildTrail } from "@/lib/express/world/trail";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { cn } from "cn";
 import { Trail } from "./Trail";
 
-const ground = "relative flex-1 overflow-hidden bg-night-deep text-on-night";
+const ground = "relative flex-1 overflow-hidden text-on-night";
 // The content fills the ground absolutely, so the ground takes the screen's height and the trail scrolls inside it.
 const column = "absolute inset-0 flex min-h-0 flex-col";
 
@@ -30,14 +28,8 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
   const data = resource.value?.data;
   const backHref = worldHref({ kind: "planet", planetId });
 
-  const stored = useLiveQuery(async () => {
-    try {
-      const [rows, session] = await Promise.all([loadNodes(planetId), loadSession()]);
-      return { rows, session: session ?? null, unreadable: false };
-    } catch {
-      return { rows: [], session: null, unreadable: true };
-    }
-  }, [planetId, order]);
+  const stored = useStoredProgress(planetId, order);
+  const arrive = useArrival(Boolean(resource.value));
 
   const trail = useMemo(() => {
     if (!data?.content || !stored) return null;
@@ -57,7 +49,6 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
   if (resource.error) {
     return (
       <div className={ground} data-planet={planetId}>
-        <Starfield className="absolute inset-0 size-full" />
         <div className="relative grid max-w-sm gap-4 p-4">
           <WorldBackButton href={backHref} label={t("Back to the planet")} />
           <h1 className="m-0 text-(length:--type-title)">{t("This region did not load")}</h1>
@@ -73,7 +64,6 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
   if (!data) {
     return (
       <div className={ground} data-planet={planetId} role="status" aria-label={t("Loading region")}>
-        <Starfield className="absolute inset-0 size-full" />
       </div>
     );
   }
@@ -85,8 +75,7 @@ export function RegionScreen({ planetId, order }: { planetId: string; order: num
 
   return (
     <div className={ground} data-planet={planetId}>
-      <Starfield className="absolute inset-0 size-full" />
-      <div className={column}>
+      <div className={cn(column, arrive)}>
       <header className="relative z-10 flex items-center gap-3 p-4 md:px-8 md:pt-6">
         <WorldBackButton href={backHref} label={t("Back to {title}", { title: data.planet.title })} />
         <div className="min-w-0">

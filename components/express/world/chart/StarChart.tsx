@@ -8,7 +8,6 @@ import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprit
 import { PlanetView, hasPlanetArt } from "@/components/express/world/art/PlanetView";
 import { Button } from "@/components/ui/button";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
-import { Starfield } from "@/components/express/world/ui/Starfield";
 import { useResource } from "@/components/express/use-resource";
 import { expressUrl } from "@/lib/express/routes";
 import type { PlanetsMapResponse } from "@/lib/express/types";
@@ -16,13 +15,14 @@ import { assignSlots, landscapeChart, pct, portraitChart, type ChartLayout } fro
 import { isPlanetOpen } from "@/lib/express/world/progress";
 import type { Planet } from "@/lib/express/world/types";
 import { motionAllowed } from "@/lib/express/world/motion";
+import { useArrival } from "@/components/express/world/world-helpers";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 
 /** How long the zoom into a planet runs before the landing opens; reduced motion and Celebrations off skip it. */
 const TRAVEL_MS = 520;
 
-const ground = "relative flex-1 overflow-hidden bg-night-deep text-on-night";
+const ground = "relative flex-1 overflow-hidden text-on-night";
 
 /**
  * The star chart (`/express/chart`): the travel screen between planets. Fine
@@ -42,11 +42,11 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const current = planets?.find((planet) => planet.id === currentPlanetId && isPlanetOpen(planet)) ?? planets?.find(isPlanetOpen) ?? null;
+  const arrive = useArrival(Boolean(planets && current));
 
   if (resource.error) {
     return (
       <div className={ground}>
-        <Starfield className="absolute inset-0 size-full" />
         <div className="relative grid max-w-sm gap-4 p-4">
           <WorldBackButton href="/express" label={t("Back to Express Learn")} />
           <h1 className="m-0 text-(length:--type-headline)">{t("The star chart did not load")}</h1>
@@ -60,7 +60,6 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
   if (!planets || !current) {
     return (
       <div className={ground} role="status" aria-label={t("Loading star chart")}>
-        <Starfield className="absolute inset-0 size-full" />
       </div>
     );
   }
@@ -70,7 +69,7 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
     if (!motionAllowed()) return;
     event.preventDefault();
     setTraveling(true);
-    timer.current = setTimeout(() => router.push("/express"), TRAVEL_MS);
+    timer.current = setTimeout(() => router.push("/express", { transitionTypes: ["world-in"] }), TRAVEL_MS);
   }
 
   const explain = notice
@@ -78,8 +77,7 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
     : "";
 
   return (
-    <div className={ground} data-traveling={traveling ? "" : undefined}>
-      <Starfield className={cn("absolute inset-0 size-full transition-opacity duration-300", traveling && "opacity-0")} />
+    <div className={cn(ground, arrive)} data-traveling={traveling ? "" : undefined}>
       <Stage layout={portraitChart} className="lg:hidden" planets={planets} currentId={current.id} traveling={traveling} onTravel={travel} onLocked={setNotice} />
       <Stage layout={landscapeChart} className="hidden lg:block" planets={planets} currentId={current.id} traveling={traveling} onTravel={travel} onLocked={setNotice} />
 
@@ -147,6 +145,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                 {open ? (
                   <Link
                     href="/express"
+                    transitionTypes={["world-in"]}
                     onClick={isCurrent ? onTravel : undefined}
                     aria-label={isCurrent ? t("{title}, you are here", { title: planet.title }) : planet.title}
                     aria-current={isCurrent ? "location" : undefined}

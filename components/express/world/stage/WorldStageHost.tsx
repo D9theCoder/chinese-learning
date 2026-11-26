@@ -1,0 +1,135 @@
+"use client";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { Starfield } from "@/components/express/world/ui/Starfield";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { parseWorldPath } from "@/lib/express/routes";
+import { motionAllowed } from "@/lib/express/world/motion";
+import planetFile from "@/lib/express/world/planets.json";
+import type { StageScene, WorldStage } from "./world-stage";
+
+const firstPlanet = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
+
+/** Which sky a path shows; null for the paper pages (Word list, Grammar, Flagged). */
+export function sceneForPath(pathname: string | null): StageScene | null {
+  if (!pathname) return null;
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments[0] !== "express") return null;
+  const path = segments.slice(1);
+  if (!path.length) return { kind: "orbit", planetId: firstPlanet };
+  if (path.length === 1 && path[0] === "chart") return { kind: "chart" };
+  const world = parseWorldPath(path);
+  if (!world) return null;
+  return world.kind === "planet" ? { kind: "orbit", planetId: world.planetId } : { kind: "ground", planetId: world.planetId };
+}
+
+const sceneKey = (scene: StageScene) => (scene.kind === "chart" ? "chart" : `${scene.kind}:${scene.planetId ?? ""}`);
+function sceneFromKey(key: string): StageScene {
+  if (key === "chart") return { kind: "chart" };
+  const [kind, planetId] = key.split(":");
+  return { kind: kind === "ground" ? "ground" : "orbit", planetId: planetId || null };
+}
+
+/** The loading state of a world screen: the sky stays, nothing else flashes in. */
+export function WorldLoading() {
+  const t = useT();
+  return <div role="status" aria-label={t("Loading Express Learn")} className="flex-1" />;
+}
+
+/**
+ * Keeps the world stage (the living sky) mounted behind every Express world
+ * screen, so moving between screens animates one continuous sky instead of
+ * cutting to a new page. Paper pages render without it.
+ */
+export function WorldStageHost({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const scene = sceneForPath(pathname);
+  if (!scene) return children;
+  // Levels, duels and the boss sit on a still sky: nothing moves behind Hanzi.
+  const segments = pathname.split("/").filter(Boolean).slice(1);
+  const world = parseWorldPath(segments);
+  const still = world?.kind === "level" || world?.kind === "assessment" || world?.kind === "boss";
+  return (
+    <div className="world-host relative isolate flex flex-1 flex-col">
+      <WorldSky scene={scene} still={still} />
+      <div className="relative z-[1] flex flex-1 flex-col">{children}</div>
+    </div>
+  );
+}
+
+function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<WorldStage | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const latest = useRef(scene);
+  const stillRef = useRef(still);
+  const applyMotion = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    let cancelled = false;
+    let cleanup = () => {};
+    import("./world-stage")
+      .then(({ createWorldStage }) => {
+        if (cancelled || !canvas.current) return;
+        const created = createWorldStage(canvas.current);
+        if (!created) {
+          setStatus("failed");
+          return;
+        }
+        stage.current = created;
+        // `?worldClock=12.5` freezes the sky at that second (screenshots and tests).
+        const frozen = Number.parseFloat(new URLSearchParams(window.location.search).get("worldClock") ?? "");
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const apply = () => created.setAnimated(motionAllowed() && !Number.isFinite(frozen) && !stillRef.current);
+        applyMotion.current = apply;
+        created.setScene(latest.current, { instant: true });
+        apply();
+        if (Number.isFinite(frozen)) created.setClock(frozen);
+        const onPointer = (event: PointerEvent) => {
+          if (event.pointerType !== "mouse") return;
+          created.setPointer((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
+        };
+        media.addEventListener("change", apply);
+        window.addEventListener("pointermove", onPointer, { passive: true });
+        const celebrations = new MutationObserver(apply);
+        celebrations.observe(document.documentElement, { attributes: true, attributeFilter: ["data-celebrations"] });
+        setStatus("ready");
+        cleanup = () => {
+          media.removeEventListener("change", apply);
+          window.removeEventListener("pointermove", onPointer);
+          celebrations.disconnect();
+          created.dispose();
+          stage.current = null;
+        };
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
+  }, []);
+
+  const key = sceneKey(scene);
+  useEffect(() => {
+    const next = sceneFromKey(key);
+    latest.current = next;
+    stage.current?.setScene(next);
+  }, [key]);
+  useEffect(() => {
+    stillRef.current = still;
+    applyMotion.current();
+  }, [still]);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-night-deep" data-world-stage={status}>
+      {status === "failed" ? <Starfield className="absolute inset-0 size-full" /> : null}
+      <canvas
+        ref={canvas}
+        className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-out data-[ready]:opacity-100"
+        data-ready={status === "ready" ? "" : undefined}
+      />
+    </div>
+  );
+}

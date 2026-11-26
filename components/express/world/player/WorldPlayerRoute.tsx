@@ -255,7 +255,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
       <div className={cn("world-player", classNames)} data-world-screen="error">
         <header className="world-player-header">
           <Button asChild variant="ghost" size="icon">
-            <Link href={regionHref} aria-label={t("Back to region")}>
+            <Link href={regionHref} transitionTypes={["world-out"]} aria-label={t("Back to region")}>
               <CloseIcon aria-hidden="true" />
             </Link>
           </Button>
@@ -268,7 +268,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
                 {t("Retry")}
               </Button>
               <Button asChild variant="ghost">
-                <Link href={regionHref}>{t("Back to region")}</Link>
+                <Link href={regionHref} transitionTypes={["world-out"]}>{t("Back to region")}</Link>
               </Button>
             </div>
           </StudyAlert>
@@ -282,7 +282,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
       <div className={cn("world-player", classNames)} data-world-screen="error">
         <header className="world-player-header">
           <Button asChild variant="ghost" size="icon">
-            <Link href={regionHref} aria-label={t("Back to region")}>
+            <Link href={regionHref} transitionTypes={["world-out"]} aria-label={t("Back to region")}>
               <CloseIcon aria-hidden="true" />
             </Link>
           </Button>
@@ -292,7 +292,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
             <p className="m-0">{t(settled.kind === "not-found" ? settled.message : "This region has no study material yet.")}</p>
             <div className="mt-3">
               <Button asChild variant="secondary">
-                <Link href={regionHref}>{t("Back to region")}</Link>
+                <Link href={regionHref} transitionTypes={["world-out"]}>{t("Back to region")}</Link>
               </Button>
             </div>
           </StudyAlert>

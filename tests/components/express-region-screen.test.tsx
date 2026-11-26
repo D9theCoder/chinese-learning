@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { RegionScreen } from "@/components/express/world/region/RegionScreen";
 import type { WorldRegionResponse } from "@/lib/express/types";
 import { regionNodes } from "@/lib/express/world/planets";
@@ -118,6 +118,7 @@ describe("RegionScreen", () => {
     });
     render(<RegionScreen planetId="hsk-1" order={1} />);
     await screen.findByRole("heading", { name: "The Hello Gate" });
-    expect(document.querySelector('[aria-current="step"]')?.getAttribute("href")).toBe("/express/hsk-1/r01/a1");
+    // The region's content can render from the session cache before saved progress is read.
+    await waitFor(() => expect(document.querySelector('[aria-current="step"]')?.getAttribute("href")).toBe("/express/hsk-1/r01/a1"));
   });
 });
