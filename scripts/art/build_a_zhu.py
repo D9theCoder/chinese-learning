@@ -42,6 +42,7 @@ from common import (
 OUT_GLB = "public/world/models/a-zhu.glb"
 ATLAS_PNG = "public/world/models/a-zhu-face-atlas.png"
 ATLAS_JSON = "public/world/models/a-zhu-face-atlas.json"
+ATLAS_PROVENANCE = "docs/kanban/active/express-living-worlds-26-11-2026/provenance/models/a-zhu-face-atlas.png.json"
 PREVIEW_DIR = "/home/kevin/coding/express-art-inbox/models/a-zhu"
 FPS = 30
 
@@ -229,6 +230,17 @@ def generate_a_zhu_face_atlas() -> None:
     }
     with open(ATLAS_JSON, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
+        f.write("\n")
+
+    os.makedirs(os.path.dirname(ATLAS_PROVENANCE), exist_ok=True)
+    provenance = {
+        "prompt": "Procedurally generated 1024x512 RGBA chibi face atlas for A-zhu (warm amber-brown eyes: eye-neutral, eye-blink, eye-happy, eye-surprised, eye-worried; mouths: mouth-smile, mouth-open, mouth-o, mouth-worried) matching /home/kevin/coding/express-art-inbox/a-zhu/turnaround.png.",
+        "model": "procedural-blender-image-api (scripts/art/build_a_zhu.py)",
+        "date": "2026-11-26",
+        "purpose": "Shipped RGBA face decal atlas for public/world/models/a-zhu.glb",
+    }
+    with open(ATLAS_PROVENANCE, "w", encoding="utf-8") as f:
+        json.dump(provenance, f, indent=2)
         f.write("\n")
 
 
