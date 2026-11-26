@@ -558,6 +558,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   let last = performance.now();
   let frame = 0;
   let lastDraw = 0;
+  let didDraw = false;
+  let swapMs = 16;
   /** A resize clears the canvas, and a layer can finish loading: draw once even on a still sky. */
   let needsDraw = true;
   let disposed = false;
@@ -664,9 +666,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uMoteDrift.value = state.drift;
     uniforms.uGroundStars.value = state.groundStars;
     renderer.render(scene, camera);
-    street?.draw();
-    // Planets turn and the region's characters move with the clock; with motion off they hold still.
+    // Planets turn, the street breathes and characters idle with the clock; motion off holds still.
     const time = frozen ?? (motion ? clock : 0);
+    street?.draw(time);
     diorama?.draw(time);
     globes.draw(time);
     boss?.draw(frozen ?? bossClock);
@@ -675,14 +677,16 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
 
   const tick = (now: number) => {
     frame = 0;
-    if (disposed) return;
+    if (disposed || document.hidden) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    const live = motion && ambient && frozen === null;
-    // The clock (motes, turning planets, idling characters) runs only while the sky is alive.
+    // Without a GPU every canvas frame recomposites the whole page on the CPU,
+    // so the world holds its resting picture there (it still follows layout).
+    const live = motion && ambient && frozen === null && !software;
+    // The clock (motes, living street, turning planets, idling characters) runs only while alive.
     if (live) clock += dt;
-    // The boss idles whenever motion is allowed, even in front of a still sky;
-    // without a GPU it holds its rest pose (it still follows its square).
+    // The boss idles whenever motion is allowed, even in front of a still sky,
+    // and holds its rest pose without a GPU (it still follows its square).
     const bossIdling = motion && frozen === null && !software && (boss?.showing() ?? false);
     if (bossIdling) bossClock += dt;
     // Planet anchors are read every frame: layout, scrolling and CSS motion
@@ -695,9 +699,16 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     const bossMoved = boss?.measure() ?? false;
     const moved = globesMoved || dioramaMoved || bossMoved;
     const moving = step(dt);
-    // Ambient sky runs at ~30fps; transitions and moving planets get every frame.
-    // Ambient sky runs at ~30fps; a boss idling alone in front of a still sky at ~25fps.
-    if (moving || moved || needsDraw || (live && now - lastDraw > 32) || (bossIdling && now - lastDraw > 40)) {
+    if (didDraw) {
+      swapMs = swapMs * 0.6 + Math.min(200, now - lastDraw) * 0.4;
+      didDraw = false;
+    }
+    // Ambient sky and street run at ~30fps; a slow GPU paces them from the
+    // frame time observed after a draw, so input never stalls. Transitions and
+    // moving planets get every frame; a boss idling alone in front of a still
+    // sky gets ~25fps.
+    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : 32;
+    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (bossIdling && now - lastDraw > 40)) {
       // Nothing but the boss changed (its idle motion, or its square jolting or
       // scrolling): redraw where it was and where it is, not the whole screen.
       const bossOnly = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live && (bossIdling || bossMoved);
@@ -706,6 +717,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       draw(clip);
       bossDrawn = box;
       lastDraw = now;
+      didDraw = true;
       needsDraw = false;
     }
     // A boss square is read every frame while one exists (the reveal scrolls under the sticky sky).
@@ -713,7 +725,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
 
   function request() {
-    if (disposed || frame) return;
+    if (disposed || frame || document.hidden) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -758,7 +770,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     street?.restore();
     redraw();
   };
+  const onVisibility = () => {
+    if (document.hidden) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    } else request();
+  };
   const stopWatching = onAnchorsChange(() => request());
+  document.addEventListener("visibilitychange", onVisibility);
   canvas.addEventListener("webglcontextlost", onLost);
   canvas.addEventListener("webglcontextrestored", onRestored);
   resize();
@@ -826,6 +845,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       street?.dispose();
       boss?.dispose();
       if (prefetch) clearTimeout(prefetch);
+      document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       nebulaTarget.dispose();
