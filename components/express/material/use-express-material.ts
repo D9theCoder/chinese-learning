@@ -11,7 +11,7 @@ import {
 } from "@/lib/express/types";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useStudyMarks } from "@/lib/progress/study-marks";
-import { useResource } from "./use-resource";
+import { useResource } from "../use-resource";
 
 export type ExpressMaterial = ReturnType<typeof useExpressMaterial>;
 

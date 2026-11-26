@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { collectStepStudyAids } from "@/lib/express/study-aids";
 import { useAppPreferences } from "@/lib/storage/preferences";
-import { GeChan } from "./GeChan";
+import { GeChan } from "../GeChan";
 
 /** Points whose note already showed or was closed during this visit to the app. */
 const handled = new Set<string>();

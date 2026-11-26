@@ -7,15 +7,15 @@ import type { ExpressOverview } from "@/lib/express/types";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
-import { ExpressLoading, Failure, PageHeading } from "./express-shared";
-import { MaterialSurface } from "./MaterialSurface";
-import { ExpressWorldGrammar } from "./world/ExpressWorldGrammar";
-import { ExpressWorldWords } from "./world/ExpressWorldWords";
+import { ExpressLoading, Failure, PageHeading } from "./material/material-shared";
+import { MaterialSurface } from "./material/MaterialSurface";
+import { ExpressWorldGrammar } from "./material/WorldGrammarPage";
+import { ExpressWorldWords } from "./material/WorldWordsPage";
 import { useResource } from "./use-resource";
 
 export { ExpressLoading };
 
-const FlaggedMaterial = dynamic(() => import("./FlaggedMaterial"));
+const FlaggedMaterial = dynamic(() => import("./material/FlaggedMaterial"));
 
 export function ExpressPage({ path }: { path: string[] }) {
   if (path[0] === "flagged" && path.length === 1) return <FlaggedMaterial />;
