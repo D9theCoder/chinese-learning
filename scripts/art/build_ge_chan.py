@@ -466,9 +466,11 @@ def build_face_decals(mats: dict[str, bpy.types.Material]) -> tuple[bpy.types.Ob
         "face_eyes",
         head_center=HEAD_CENTER,
         head_radii=HEAD_RADII,
-        width_angle=math.radians(102.0),
-        height_angle=math.radians(48.0),
-        center_elev_angle=math.radians(-7.5),
+        # Owner, 2026-11-27: bigger chibi eyes (scaled up in the atlas too),
+        # set lower so the bangs only touch their tops.
+        width_angle=math.radians(108.0),
+        height_angle=math.radians(51.0),
+        center_elev_angle=math.radians(-11.0),
         offset_out=0.005,
         seg_x=14,
         seg_y=6,
@@ -480,7 +482,7 @@ def build_face_decals(mats: dict[str, bpy.types.Material]) -> tuple[bpy.types.Ob
         head_radii=HEAD_RADII,
         width_angle=math.radians(52.0),
         height_angle=math.radians(24.0),
-        center_elev_angle=math.radians(-30.0),
+        center_elev_angle=math.radians(-34.0),
         offset_out=0.0055,
         seg_x=10,
         seg_y=5,
@@ -650,6 +652,87 @@ def bind_meshes_to_armature(
     ]
 
 
+# Owner, 2026-11-27: chibi proportions like a Honkai-style chibi reference
+# (bigger head, longer legs below a shorter skirt, same overall height). The
+# model is built at the old proportions, weighted, then reshaped here: head
+# parts scale about the neck joint, the body is remapped along z, and the
+# whole figure is scaled back to its old height so scenes keep their framing.
+HEAD_PIVOT_Z = 0.64
+HEAD_SCALE = 1.22
+FOOT_TOP = 0.06
+HEM_Z = 0.228
+WAIST_Z = 0.42
+LEG_STRETCH = 1.54
+# Stretched legs read as sticks; they fill out a little about their own axis.
+LEG_FILL = 1.16
+LEG_MESHES = {"ge_chan_leg_l", "ge_chan_leg_r"}
+SKIRT_SQUASH = 0.74
+HEAD_BONES = {"head", "ear_l", "ear_r"}
+
+
+def _body_z(z: float) -> float:
+    if z <= FOOT_TOP:
+        return z
+    hem = FOOT_TOP + (HEM_Z - FOOT_TOP) * LEG_STRETCH
+    if z <= HEM_Z:
+        return FOOT_TOP + (z - FOOT_TOP) * LEG_STRETCH
+    waist = hem + (WAIST_Z - HEM_Z) * SKIRT_SQUASH
+    if z <= WAIST_Z:
+        return hem + (z - HEM_Z) * SKIRT_SQUASH
+    return waist + (z - WAIST_Z)
+
+
+def _reshape(p: Vector, head: bool, leg: bool = False) -> Vector:
+    q = Vector(p)
+    if leg and q.z > FOOT_TOP:
+        axis_x = 0.068 if q.x > 0 else -0.068
+        q.x = axis_x + (q.x - axis_x) * LEG_FILL
+        q.y = q.y * LEG_FILL
+    if head:
+        pivot = Vector((0.0, 0.0, HEAD_PIVOT_Z))
+        q = pivot + (q - pivot) * HEAD_SCALE
+    q.z = _body_z(q.z)
+    return q
+
+
+def reproportion(arm_obj: bpy.types.Object, meshes: list[bpy.types.Object], head_meshes: set[str]) -> None:
+    """Reshapes the bound model to chibi proportions; weights stay as assigned."""
+    def top(points):
+        return max(p.z for p in points)
+
+    old_top = top(
+        o.matrix_world @ v.co for o in meshes if o.name in head_meshes and "ear" not in o.name for v in o.data.vertices
+    )
+    new_top = top(
+        _reshape(o.matrix_world @ v.co, True)
+        for o in meshes if o.name in head_meshes and "ear" not in o.name for v in o.data.vertices
+    )
+    fit = old_top / new_top
+
+    for o in meshes:
+        head = o.name in head_meshes
+        leg = o.name in LEG_MESHES
+        world = o.matrix_world
+        inverse = world.inverted()
+        for v in o.data.vertices:
+            v.co = inverse @ (_reshape(world @ v.co, head, leg) * fit)
+        o.data.update()
+
+    bpy.context.view_layer.objects.active = arm_obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    world = arm_obj.matrix_world
+    inverse = world.inverted()
+    for bone in arm_obj.data.edit_bones:
+        head = bone.name in HEAD_BONES
+        # A connected head bone follows its parent's tail; the neck joint does not move under the head scale.
+        new_head = inverse @ (_reshape(world @ bone.head, head) * fit)
+        new_tail = inverse @ (_reshape(world @ bone.tail, head) * fit)
+        bone.head = new_head
+        bone.tail = new_tail
+    bpy.ops.object.mode_set(mode="OBJECT")
+    print(f"Reproportioned: head x{HEAD_SCALE}, legs x{LEG_STRETCH}, skirt x{SKIRT_SQUASH}, fit x{fit:.3f}")
+
+
 def _reset_pose(arm_obj: bpy.types.Object) -> None:
     for pb in arm_obj.pose.bones:
         pb.rotation_mode = "QUATERNION"
@@ -767,10 +850,10 @@ def build_animations(arm_obj: bpy.types.Object) -> None:
     def anim_cheer(arm):
         for f, z_up, arm_up, arm_fwd, elbow_up, head_roll, ear_perk in [
             (0,   0.00,  0.0,  0.0,  0.0,  0.0,  0.0),
-            (6,  -0.02, 28.0, 12.0,  6.0, -4.0, -6.0),
-            (13,  0.10, 68.0, 26.0, 14.0,  7.0, 14.0),
-            (20,  0.00, 52.0, 20.0,  8.0, -6.0, -4.0),
-            (27,  0.09, 72.0, 28.0, 16.0,  7.0, 14.0),
+            (6,  -0.02, 26.0, 20.0,  6.0, -4.0, -6.0),
+            (13,  0.10, 62.0, 44.0, 14.0,  7.0, 14.0),
+            (20,  0.00, 48.0, 34.0,  8.0, -6.0, -4.0),
+            (27,  0.09, 66.0, 46.0, 16.0,  7.0, 14.0),
             (36,  0.00,  0.0,  0.0,  0.0,  0.0,  0.0),
         ]:
             _key_world(arm, "hips", f, world_loc=(0.0, 0.0, z_up))
@@ -788,11 +871,11 @@ def build_animations(arm_obj: bpy.types.Object) -> None:
     def anim_wave(arm):
         for f, body_roll, arm_up, arm_fwd, forearm_wave, head_roll, ear_w in [
             (0,   0.0,  0.0,  0.0,   0.0,  0.0,  0.0),
-            (8,  -5.0, 62.0, 26.0, -18.0, -6.0, 10.0),
-            (15, -6.0, 66.0, 28.0,  22.0, -8.0, -6.0),
-            (22, -5.0, 62.0, 26.0, -20.0, -6.0, 10.0),
-            (29, -6.0, 66.0, 28.0,  20.0, -8.0, -6.0),
-            (35, -3.0, 42.0, 16.0,  -6.0, -4.0,  4.0),
+            (8,  -5.0, 60.0, 42.0, -18.0, -6.0, 10.0),
+            (15, -6.0, 64.0, 44.0,  22.0, -8.0, -6.0),
+            (22, -5.0, 60.0, 42.0, -20.0, -6.0, 10.0),
+            (29, -6.0, 64.0, 44.0,  20.0, -8.0, -6.0),
+            (35, -3.0, 40.0, 26.0,  -6.0, -4.0,  4.0),
             (42,  0.0,  0.0,  0.0,   0.0,  0.0,  0.0),
         ]:
             _key_world(arm, "spine", f, world_euler_deg=(0.0, body_roll, 0.0))
@@ -834,6 +917,7 @@ def main() -> None:
     face_eyes, face_mouth = build_face_decals(mats)
     arm_obj = build_armature()
     meshes = bind_meshes_to_armature(arm_obj, groups, face_eyes, face_mouth)
+    reproportion(arm_obj, meshes, {"ge_chan_head", "face_eyes", "face_mouth", "ge_chan_ear_l", "ge_chan_ear_r"})
     build_animations(arm_obj)
 
     tris = count_triangles(meshes)
