@@ -231,7 +231,7 @@ describe("LevelPlayer", () => {
           fireEvent.click(screen.getByRole("button", { name: "Check" }));
         }
         expect(screen.getByText(shouldPass ? "Correct" : "Not quite")).toBeTruthy();
-        expect(document.querySelector(`[data-sprite="ge-chan"][data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
+        expect(document.querySelector(`[data-cast="ge-chan"][data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       } else {
         const label = index === level1.steps.length - 1 ? "Finish level" : "Next";
@@ -244,7 +244,7 @@ describe("LevelPlayer", () => {
     });
 
     // One miss: two stars, and Ge-chan is neutral on the result.
-    expect(document.querySelector('[data-stars="2"] [data-sprite="ge-chan"][data-mood="neutral"]')).toBeTruthy();
+    expect(document.querySelector('[data-stars="2"] [data-cast="ge-chan"][data-mood="neutral"]')).toBeTruthy();
     expect(screen.getByText("Just one miss. Two stars.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Back to region" }).getAttribute("href")).toBe("/express/hsk-1/r01");
     expect(soundSpy).toHaveBeenCalledWith("wrong", true);
