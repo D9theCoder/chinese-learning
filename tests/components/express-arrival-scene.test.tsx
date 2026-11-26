@@ -25,8 +25,10 @@ describe("ArrivalScene", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByText("Xiao Deng")).toBeTruthy();
     expect(document.querySelector('[data-cast="ge-chan"]')).toBeNull();
+    expect(document.querySelector('[data-cast="xiao-deng"]')).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(document.querySelector('[data-cast="a-zhu"]')).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Skip the scene" })).toBeNull();
     expect(arrivalSeen("hsk-1")).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Begin" }));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CastFigure } from "@/components/express/world/cast/CastFigure";
+import { CastFigure, hasCastFigure } from "@/components/express/world/cast/CastFigure";
 import { WorldButton } from "@/components/express/world/ui/controls";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -28,8 +28,8 @@ function markSeen(planetId: string) {
 /**
  * The planet's arrival scene: a few lines between Ge-chan and the people of the
  * planet, shown once on the learner's first visit, before any level. One line at
- * a time on the night ground; Next moves on, Skip leaves. Speakers other than
- * Ge-chan have no drawn sprite, so they appear as a named line.
+ * a time; Next moves on, Skip leaves. Each speaker with a figure (Ge-chan,
+ * Xiao Deng, A-zhu) stands above their line; anyone else is a named line.
  */
 export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: string; title: string; lines: readonly ArrivalLine[]; onDone: () => void }) {
   const t = useT();
@@ -48,14 +48,13 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
   }
 
   if (!line) return null;
-  const isGeChan = line.speaker === "ge-chan";
 
   return (
     <section aria-label={t("Arrival")} className="relative flex flex-1 flex-col overflow-hidden text-on-night">
       <h1 className="sr-only">{title}</h1>
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-6">
-        {isGeChan ? (
-          <CastFigure castId="ge-chan" priority className="h-[clamp(150px,30dvh,260px)] w-auto" />
+        {hasCastFigure(line.speaker) ? (
+          <CastFigure key={line.speaker} castId={line.speaker} priority className="h-[clamp(150px,30dvh,260px)] w-auto" />
         ) : null}
         <div className="grid max-w-md gap-2 text-center" aria-live="polite">
           <p className="m-0 text-(length:--type-label) font-semibold text-on-night-muted">{line.name}</p>
