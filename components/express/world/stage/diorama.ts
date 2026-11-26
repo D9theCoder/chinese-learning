@@ -833,7 +833,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     step(dt) {
       let moving = false;
       if (leaving) {
-        alpha = Math.max(0, alpha - dt * 4);
+        alpha = motion ? Math.max(0, alpha - dt * 4) : 0;
         moving = true;
         if (alpha === 0) {
           teardown(leaving);
