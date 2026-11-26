@@ -197,6 +197,8 @@ const ECLIPSE = new Vector3(-0.92, 0.3, -0.42).normalize();
 const DUSK = new Vector3(0.86, 0.42, 0.28).normalize();
 /** Above this many device pixels across, a globe uses its large map. */
 const DETAIL_PX = 520;
+/** Longest a planet glides between screens before it settles on its new box. */
+const GLIDE_SECONDS = 1.2;
 
 type Box = { x: number; y: number; r: number };
 type Globe = {
@@ -211,6 +213,12 @@ type Globe = {
   alpha: number;
   /** Seconds since the globe lost its anchor (null while anchored). */
   orphaned: number | null;
+  /**
+   * Seconds left of a hand-off glide. A planet that changes screens eases
+   * from its old box to its new one; otherwise it sits exactly on its anchor,
+   * so it scrolls and zooms with the page without trailing behind.
+   */
+  glide: number;
   phase: number;
   locked: number;
   /** The light turns between the chart's sun and a hero's dusk as the planet glides. */
@@ -323,6 +331,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       to: { ...box },
       alpha: 0,
       orphaned: null,
+      glide: 0,
       phase: phaseOf(spec.planetId),
       locked: spec.locked ? 1 : 0,
       light: (spec.hero ? DUSK : SUN).clone(),
@@ -375,6 +384,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           if (leaving) {
             leaving.element = element;
             leaving.orphaned = null;
+            leaving.glide = GLIDE_SECONDS;
             leaving.lightEase = 0.02;
             globe = leaving;
           } else {
@@ -422,13 +432,25 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           if (Math.abs(globe.locked - wantLocked) < 0.01) globe.locked = wantLocked;
           moving = true;
         }
-        for (const key of ["x", "y", "r"] as const) {
-          const gap = globe.to[key] - globe.at[key];
-          if (Math.abs(gap) < 0.25) globe.at[key] = globe.to[key];
-          else {
-            globe.at[key] += gap * glide;
-            moving = true;
+        if (globe.glide > 0 && motion) {
+          globe.glide = Math.max(0, globe.glide - dt);
+          let settled = true;
+          for (const key of ["x", "y", "r"] as const) {
+            const gap = globe.to[key] - globe.at[key];
+            if (Math.abs(gap) < 0.25) globe.at[key] = globe.to[key];
+            else {
+              globe.at[key] += gap * glide;
+              settled = false;
+            }
           }
+          if (settled) globe.glide = 0;
+          // The glide ends on the box exactly, however far it had left to go.
+          if (globe.glide === 0) globe.at = { ...globe.to };
+          moving = true;
+        } else if (globe.at.x !== globe.to.x || globe.at.y !== globe.to.y || globe.at.r !== globe.to.r) {
+          globe.glide = 0;
+          globe.at = { ...globe.to };
+          moving = true;
         }
       }
       return moving;
@@ -474,6 +496,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           continue;
         }
         globe.at = { ...globe.to };
+        globe.glide = 0;
         globe.light.copy(globe.spec.hero ? DUSK : SUN);
         globe.alpha = globe.spec.hidden ? 0 : 1;
         globe.locked = globe.spec.locked ? 1 : 0;
