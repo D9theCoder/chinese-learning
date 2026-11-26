@@ -72,7 +72,7 @@ export function outline(root: Object3D, width: number, color = "#1f2a44") {
   const meshes: Mesh[] = [];
   root.traverse((object) => {
     const mesh = object as Mesh;
-    if (mesh.isMesh && !/face|blush|glow|ember/i.test(mesh.name + ((mesh.material as Material).name ?? ""))) meshes.push(mesh);
+    if (mesh.isMesh && !/face|blush|glow|ember|bangs/i.test(mesh.name + ((mesh.material as Material).name ?? ""))) meshes.push(mesh);
   });
   for (const mesh of meshes) {
     const shell = (mesh as Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh ? mesh.clone() : new Mesh(mesh.geometry, ink);

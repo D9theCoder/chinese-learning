@@ -23,6 +23,7 @@ import {
   saveLevelDraft,
 } from "@/lib/express/world/session-storage";
 import { playWorldSound } from "@/lib/express/world/sound";
+import { geChanForPractice } from "@/lib/express/world/ge-chan-pose";
 import { levelStars, missesIn } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -200,7 +201,12 @@ export function LevelPlayer({
           {step ? (
             <div className={cn(step.kind === "practice" && "world-practice")}>
               {step.kind === "practice" ? (
-                <CastFigure castId="ge-chan" mood={mood} className="world-practice-mascot" />
+                <CastFigure
+                  castId="ge-chan"
+                  mood={mood}
+                  live={geChanForPractice(mood)}
+                  className="world-practice-mascot"
+                />
               ) : null}
               <WorldStepContent
                 step={step}

@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import type { GeChanClip, GeChanEyes, GeChanMouth } from "@/lib/express/world/ge-chan-pose";
 
 /**
  * Where the planets are. A screen marks each planet with an empty anchor
@@ -214,4 +215,60 @@ const subscribePainted = (listener: () => void) => {
 
 export function useBossPainted(element: HTMLElement | null) {
   return useSyncExternalStore(subscribePainted, () => (element ? paintedBosses.has(element) : false), () => false);
+}
+
+/**
+ * A live 3D cast figure painted by the world stage at a screen's anchor box
+ * (LevelClear celebration, practice mascot beside the question, dialogue).
+ * The screen keeps the character's still until the stage reports this anchor
+ * painted, and falls back to the still without WebGL or if the model fails.
+ */
+export type FigureAnchorSpec = {
+  castId: "ge-chan";
+  clip: GeChanClip;
+  eyes: GeChanEyes;
+  mouth: GeChanMouth;
+  blink?: boolean;
+  talk?: boolean;
+  /** Facing angle in radians (positive turns toward viewer's right, matching the 3/4 stills). */
+  yaw?: number;
+};
+
+const figureAnchors = new Map<HTMLElement, FigureAnchorSpec>();
+
+export function setFigureAnchor(element: HTMLElement, spec: FigureAnchorSpec) {
+  figureAnchors.set(element, spec);
+  notifyAnchors();
+}
+
+export function removeFigureAnchor(element: HTMLElement) {
+  if (figureAnchors.delete(element)) notifyAnchors();
+}
+
+export const currentFigureAnchors = (): ReadonlyMap<HTMLElement, FigureAnchorSpec> => figureAnchors;
+
+const paintedFigures = new Set<HTMLElement>();
+const figurePaintedListeners = new Set<() => void>();
+
+/** The stage reports whether it is painting the 3D figure at this anchor. */
+export function setFigurePainted(element: HTMLElement, painted: boolean) {
+  if (painted === paintedFigures.has(element)) return;
+  if (painted) paintedFigures.add(element);
+  else paintedFigures.delete(element);
+  for (const listener of figurePaintedListeners) listener();
+}
+
+const subscribeFigurePainted = (listener: () => void) => {
+  figurePaintedListeners.add(listener);
+  return () => {
+    figurePaintedListeners.delete(listener);
+  };
+};
+
+export function useFigurePainted(element: HTMLElement | null) {
+  return useSyncExternalStore(
+    subscribeFigurePainted,
+    () => (element ? paintedFigures.has(element) : false),
+    () => false,
+  );
 }

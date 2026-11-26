@@ -12,13 +12,13 @@
   transform-origin: 50% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-celebrations="off"]) .world-cast-figure[data-variant="full"][data-mood="neutral"] {
+  :root:not([data-celebrations="off"]) .world-cast-figure:not([data-painted])[data-variant="full"][data-mood="neutral"] {
     animation: cast-breathe 3.4s ease-in-out infinite;
   }
-  :root:not([data-celebrations="off"]) .world-cast-figure[data-mood="cheer"] {
+  :root:not([data-celebrations="off"]) .world-cast-figure:not([data-painted])[data-mood="cheer"] {
     animation: cast-cheer 900ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
   }
-  :root:not([data-celebrations="off"]) .world-cast-figure[data-mood="worried"] {
+  :root:not([data-celebrations="off"]) .world-cast-figure:not([data-painted])[data-mood="worried"] {
     animation: cast-worried 720ms ease-out both;
   }
 }
@@ -331,11 +331,16 @@
     animation: clear-rays-in 700ms ease-out both, clear-rays-turn 24s linear infinite;
   }
   /* The rise-in sits on the wrapper: the figure's own mood motion would
-   * replace it on the figure. Her mood plays once she has landed. */
+   * replace it on the figure. Her mood plays once she has landed. When the
+   * 3D figure is painted behind the page, keep the transform bounce without
+   * fading opacity (the canvas is already solid). */
   :root:not([data-celebrations="off"]) .world-clear-hero {
     animation: clear-figure-in 760ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
   }
-  :root:not([data-celebrations="off"]) .world-clear-hero .world-cast-figure[data-mood] {
+  :root:not([data-celebrations="off"]) .world-clear-hero:has([data-painted]) {
+    animation: clear-figure-rise 760ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  :root:not([data-celebrations="off"]) .world-clear-hero .world-cast-figure:not([data-painted])[data-mood] {
     animation-delay: 680ms;
   }
   :root:not([data-celebrations="off"]) .world-clear-title {
@@ -367,6 +372,9 @@
 }
 @keyframes clear-figure-in {
   from { opacity: 0; transform: translateY(18%) scale(0.86); }
+}
+@keyframes clear-figure-rise {
+  from { transform: translateY(18%) scale(0.86); }
 }
 @keyframes clear-up {
   from { opacity: 0; transform: translateY(10px); }

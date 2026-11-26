@@ -19,8 +19,15 @@ import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
-import { currentBossAnchors, currentDiorama, markDioramaFailed, onAnchorsChange } from "./planet-anchors";
+import {
+  currentBossAnchors,
+  currentDiorama,
+  currentFigureAnchors,
+  markDioramaFailed,
+  onAnchorsChange,
+} from "./planet-anchors";
 import type { BossLayer } from "./boss";
+import type { FigureBox, FigureLayer } from "./figure";
 
 /**
  * The world stage: one WebGL canvas that lives behind every Express world screen
@@ -337,13 +344,17 @@ const surfaceOf = (scene: StageScene) => (scene.kind === "street" ? "ground" : s
 const sameScene = (a: StageScene | null, b: StageScene) =>
   !!a && a.kind === b.kind && (a.kind === "chart" || b.kind === "chart" || a.planetId === b.planetId);
 
-/** The rectangle covering two squares, a pixel wider all round for antialiased edges. */
-function unionBox(a: { x: number; y: number; size: number }, b: { x: number; y: number; size: number }) {
+/** The rectangle covering two boxes, a pixel wider all round for antialiased edges. */
+function unionBox(a: FigureBox, b: FigureBox) {
   const x = Math.floor(Math.min(a.x, b.x)) - 1;
   const y = Math.floor(Math.min(a.y, b.y)) - 1;
-  const right = Math.ceil(Math.max(a.x + a.size, b.x + b.size)) + 1;
-  const bottom = Math.ceil(Math.max(a.y + a.size, b.y + b.size)) + 1;
+  const right = Math.ceil(Math.max(a.x + a.w, b.x + b.w)) + 1;
+  const bottom = Math.ceil(Math.max(a.y + a.h, b.y + b.h)) + 1;
   return { x, y, w: right - x, h: bottom - y };
+}
+
+function squareToBox(square: { x: number; y: number; size: number } | null): FigureBox | null {
+  return square ? { x: square.x, y: square.y, w: square.size, h: square.size } : null;
 }
 
 /**
@@ -517,7 +528,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   // The boss on a duel or boss screen, loaded the first time one marks its square.
   let boss: BossLayer | null = null;
   /** Where the boss was last painted, so a partial redraw also clears its old square. */
-  let bossDrawn: { x: number; y: number; size: number } | null = null;
+  let bossDrawn: FigureBox | null = null;
   let bossLoading = false;
   /** The boss's own clock: it idles on fight screens while the sky behind it holds still. */
   let bossClock = 0;
@@ -533,6 +544,25 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       })
       .catch(() => {
         // Left loading: the screens keep the boss's still.
+      });
+  };
+  // Live 3D cast figures (Ge-chan on LevelClear and practice), loaded on demand.
+  let figure: FigureLayer | null = null;
+  let figureDrawn: FigureBox | null = null;
+  let figureLoading = false;
+  let figureClock = 0;
+  const ensureFigure = () => {
+    if (figure || figureLoading || currentFigureAnchors().size === 0) return;
+    figureLoading = true;
+    import("./figure")
+      .then(({ createFigureLayer }) => {
+        if (disposed) return;
+        figure = createFigureLayer(renderer, canvas, () => redraw());
+        figure.resize(width, height, uniforms.uDpr.value);
+        request();
+      })
+      .catch(() => {
+        // Left loading: screens keep the character's still fallback.
       });
   };
   let prefetch: ReturnType<typeof setTimeout> | null = null;
@@ -584,6 +614,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     diorama?.resize(w, h, dpr);
     street?.resize(w, h, dpr);
     boss?.resize(w, h, dpr);
+    figure?.resize(w, h, dpr);
     syncPlates();
     wantPlate();
     nebulaDirty = true;
@@ -672,6 +703,10 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     diorama?.draw(time);
     globes.draw(time);
     boss?.draw(frozen ?? bossClock);
+    figure?.draw(frozen ?? (motion && !software ? figureClock : 0), {
+      animated: (frozen !== null && frozen > 0) || (motion && !software),
+      deterministic: frozen !== null || !motion || software,
+    });
     if (clip) renderer.setScissorTest(false);
   };
 
@@ -685,19 +720,23 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     const live = motion && ambient && frozen === null && !software;
     // The clock (motes, living street, turning planets, idling characters) runs only while alive.
     if (live) clock += dt;
-    // The boss idles whenever motion is allowed, even in front of a still sky,
-    // and holds its rest pose without a GPU (it still follows its square).
+    // The boss and live figures idle whenever motion is allowed, even in front of a still sky;
+    // without a GPU they hold their rest pose (still following layout).
     const bossIdling = motion && frozen === null && !software && (boss?.showing() ?? false);
     if (bossIdling) bossClock += dt;
-    // Planet anchors are read every frame: layout, scrolling and CSS motion
+    const figureIdling = motion && frozen === null && !software && (figure?.showing() ?? false);
+    if (figureIdling) figureClock += dt;
+    // Anchors are read every frame: layout, scrolling and CSS motion
     // move them without telling anyone.
     ensureDiorama();
     ensureStreet();
     ensureBoss();
+    ensureFigure();
     const globesMoved = globes.measure();
     const dioramaMoved = diorama?.measure() ?? false;
     const bossMoved = boss?.measure() ?? false;
-    const moved = globesMoved || dioramaMoved || bossMoved;
+    const figureMoved = figure?.measure() ?? false;
+    const moved = globesMoved || dioramaMoved || bossMoved || figureMoved;
     const moving = step(dt);
     if (didDraw) {
       swapMs = swapMs * 0.6 + Math.min(200, now - lastDraw) * 0.4;
@@ -705,23 +744,32 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     }
     // Ambient sky and street run at ~30fps; a slow GPU paces them from the
     // frame time observed after a draw, so input never stalls. Transitions and
-    // moving planets get every frame; a boss idling alone in front of a still
-    // sky gets ~25fps.
+    // moving planets get every frame; a boss or figure idling alone in front
+    // of a still sky gets ~25fps, redrawn only where it was and where it is.
     const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : 32;
-    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (bossIdling && now - lastDraw > 40)) {
-      // Nothing but the boss changed (its idle motion, or its square jolting or
-      // scrolling): redraw where it was and where it is, not the whole screen.
-      const bossOnly = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live && (bossIdling || bossMoved);
-      const box = boss?.box() ?? null;
-      const clip = bossOnly && box && bossDrawn ? unionBox(bossDrawn, box) : null;
+    const spriteIdling = bossIdling || figureIdling;
+    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > 40)) {
+      const staticBg = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live;
+      const bossBox = squareToBox(boss?.box() ?? null);
+      const figureBox = figure?.box() ?? null;
+      const bossOnly = staticBg && !figureIdling && !figureMoved && (bossIdling || bossMoved) && !figureBox && !figureDrawn;
+      const figureOnly = staticBg && !bossIdling && !bossMoved && (figureIdling || figureMoved) && !bossBox && !bossDrawn;
+      const clip = bossOnly && bossBox && bossDrawn
+        ? unionBox(bossDrawn, bossBox)
+        : figureOnly && figureBox && figureDrawn
+          ? unionBox(figureDrawn, figureBox)
+          : null;
       draw(clip);
-      bossDrawn = box;
+      bossDrawn = bossBox;
+      figureDrawn = figureBox;
       lastDraw = now;
       didDraw = true;
       needsDraw = false;
     }
-    // A boss square is read every frame while one exists (the reveal scrolls under the sticky sky).
-    if (live || moving || globes.active() || diorama?.active() || boss?.active()) frame = requestAnimationFrame(tick);
+    // Anchors are tracked every frame while mounted (scroll/CSS transforms under the sticky sky).
+    if (live || moving || globes.active() || diorama?.active() || boss?.active() || figure?.active()) {
+      frame = requestAnimationFrame(tick);
+    }
   };
 
   function request() {
@@ -753,6 +801,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     diorama?.measure();
     diorama?.settle();
     street?.settle();
+    boss?.measure();
+    figure?.measure();
     draw();
   };
 
@@ -760,21 +810,26 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     event.preventDefault();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    // The boss's square shows its still until the context is back.
+    // The boss and figure boxes show their stills until the context is back.
     boss?.lost();
+    figure?.lost();
   };
   const onRestored = () => {
     nebulaDirty = true;
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
+    figure?.restore();
     redraw();
   };
   const onVisibility = () => {
     if (document.hidden) {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
-    } else request();
+      return;
+    }
+    last = performance.now();
+    redraw();
   };
   const stopWatching = onAnchorsChange(() => request());
   document.addEventListener("visibilitychange", onVisibility);
@@ -826,8 +881,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
-        // Keep watching planet and boss anchors so a still sky still follows layout and scrolling.
-        if (globes.active() || diorama?.active() || boss?.active()) request();
+        // Keep watching anchors so a still sky still follows layout and scrolling.
+        if (globes.active() || diorama?.active() || boss?.active() || figure?.active()) request();
       } else request();
     },
     setAmbient(value) {
@@ -844,6 +899,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       diorama?.dispose();
       street?.dispose();
       boss?.dispose();
+      figure?.dispose();
       if (prefetch) clearTimeout(prefetch);
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onLost);
