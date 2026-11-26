@@ -1,0 +1,163 @@
+/**
+ * The colours of each planet's sky, from orbit and from the ground.
+ *
+ * Orbit (the star chart and a planet's landing): a low-contrast nebula on the
+ * `night-deep` ground, tinted with the planet's own hue and gold dust.
+ * Ground (a region and its levels): the planet's surface sky at its time of day,
+ * far ridges in its land colour, and the motes that drift through its air.
+ * Colours are illustration literals, like the rest of the world art.
+ */
+export type Rgb = readonly [number, number, number];
+
+export type OrbitSky = {
+  /** The planet's hue, carried by the nebula's bright lobes. */
+  hue: Rgb;
+  /** A second, cooler lobe so the nebula never reads as one flat wash. */
+  accent: Rgb;
+  /**
+   * A painted nebula plate (landscape and portrait WebP in `public/world/sky/`)
+   * that replaces the procedural nebula once loaded; provenance in
+   * `docs/kanban/active/express-living-worlds-26-11-2026/provenance/sky/`.
+   */
+  plate?: { landscape: string; portrait: string };
+};
+
+export type GroundSky = {
+  /** Zenith colour. */
+  top: Rgb;
+  /** Colour just above the horizon. */
+  horizon: Rgb;
+  /** The sun or moon glow low in the sky. */
+  glow: Rgb;
+  /** Far ridge colour (the nearer ridge is a darker mix of it). */
+  ridge: Rgb;
+  /** Drifting motes: lanterns, leaves, spray, ink, petals or snow. */
+  mote: Rgb;
+  /** +1 motes rise (lanterns), -1 they fall (petals, snow). */
+  moteDrift: 1 | -1;
+  /** 0 to 1: how many faint stars still show at the zenith (dusk and night). */
+  stars: number;
+};
+
+export type Biome = { orbit: OrbitSky; ground: GroundSky };
+
+const hex = (value: string): Rgb => {
+  const n = Number.parseInt(value.slice(1), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+};
+
+/** The star chart's own sky: teal and gold, belonging to no planet. */
+export const chartSky: OrbitSky = {
+  hue: hex("#2b6f73"),
+  accent: hex("#b4872a"),
+  plate: { landscape: "/world/sky/nebula-chart.webp", portrait: "/world/sky/nebula-chart-portrait.webp" },
+};
+
+export const biomes: Record<string, Biome> = {
+  // Lantern Haven: a dusk river town of paper lanterns.
+  "hsk-1": {
+    orbit: {
+      hue: hex("#3f8f6b"),
+      accent: hex("#c9963a"),
+      plate: { landscape: "/world/sky/nebula-lantern-haven.webp", portrait: "/world/sky/nebula-lantern-haven-portrait.webp" },
+    },
+    ground: {
+      top: hex("#10233a"),
+      horizon: hex("#e39a57"),
+      glow: hex("#ffd27a"),
+      ridge: hex("#1f3d3a"),
+      mote: hex("#ffb35c"),
+      moteDrift: 1,
+      stars: 0.55,
+    },
+  },
+  // Bamboo Reach: a misty bamboo valley at sunrise.
+  "hsk-2": {
+    orbit: { hue: hex("#c8423b"), accent: hex("#5d8f3f") },
+    ground: {
+      top: hex("#24372c"),
+      horizon: hex("#f1c9a2"),
+      glow: hex("#ffe3b3"),
+      ridge: hex("#2f5a37"),
+      mote: hex("#a8cf72"),
+      moteDrift: -1,
+      stars: 0,
+    },
+  },
+  // Jade Harbour: a bright harbour afternoon.
+  "hsk-3": {
+    orbit: { hue: hex("#3f7fae"), accent: hex("#c9c2a8") },
+    ground: {
+      top: hex("#1f4f78"),
+      horizon: hex("#c3e2e6"),
+      glow: hex("#fff4d6"),
+      ridge: hex("#4f7186"),
+      mote: hex("#f4fbff"),
+      moteDrift: 1,
+      stars: 0,
+    },
+  },
+  // Ink Spire: ink-wash karst peaks in parchment mist.
+  "hsk-4": {
+    orbit: { hue: hex("#c9a45c"), accent: hex("#6b6a66") },
+    ground: {
+      top: hex("#3a3833"),
+      horizon: hex("#dccca3"),
+      glow: hex("#f6ead0"),
+      ridge: hex("#55524b"),
+      mote: hex("#2c2b28"),
+      moteDrift: -1,
+      stars: 0,
+    },
+  },
+  // Silk Meadow: a plum evening over blossom fields.
+  "hsk-5": {
+    orbit: { hue: hex("#8e4f8f"), accent: hex("#e0a3b4") },
+    ground: {
+      top: hex("#331f3d"),
+      horizon: hex("#f0b6c3"),
+      glow: hex("#ffe1e8"),
+      ridge: hex("#5a3a5f"),
+      mote: hex("#ffc2d4"),
+      moteDrift: -1,
+      stars: 0.3,
+    },
+  },
+  // Moon Archive: a snowy mountain library under the moon.
+  "hsk-6": {
+    orbit: { hue: hex("#9aa7b8"), accent: hex("#5b6b80") },
+    ground: {
+      top: hex("#0c1119"),
+      horizon: hex("#5d6c7d"),
+      glow: hex("#e8eef6"),
+      ridge: hex("#26313f"),
+      mote: hex("#f4f7fb"),
+      moteDrift: -1,
+      stars: 0.9,
+    },
+  },
+};
+
+export function biomeFor(planetId: string | null): Biome {
+  return (planetId && biomes[planetId]) || biomes["hsk-1"];
+}
+
+const css = ([r, g, b]: Rgb, alpha = 1) =>
+  `rgb(${Math.round(r * 255)} ${Math.round(g * 255)} ${Math.round(b * 255)} / ${alpha})`;
+
+/**
+ * The ground sky as plain CSS, for when the live stage cannot run (no WebGL,
+ * or its module failed to load): the planet's sky gradient, its low glow and
+ * two ridge colours, so a region never falls back to outer space.
+ */
+export function groundBackdrop(ground: GroundSky) {
+  const near: Rgb = [ground.ridge[0] * 0.55, ground.ridge[1] * 0.55, ground.ridge[2] * 0.55];
+  return {
+    sky: [
+      `radial-gradient(120% 55% at 50% 80%, ${css(ground.glow, 0.5)}, transparent 62%)`,
+      `linear-gradient(180deg, ${css(ground.top)} 0%, ${css(ground.horizon)} 82%)`,
+    ].join(", "),
+    far: css(ground.ridge),
+    near: css(near),
+  };
+}

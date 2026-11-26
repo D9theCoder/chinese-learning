@@ -1,0 +1,74 @@
+/* Express world screen changes (owner, 2026-11-26: "instead of a smooth
+ * transition, you would instantly gets redirected"). The living sky sits in the
+ * layout and animates on its own, so the root snapshot never crossfades; only
+ * the screen content moves. `world-in` dives deeper (chart to planet to region
+ * to level): the old screen flies past and blurs, the new one settles in from
+ * further away. `world-out` is the reverse. Anything untyped (browser history)
+ * crossfades. Reduced motion keeps a short crossfade only. */
+
+:root:has([data-world-screen])::view-transition-old(root),
+:root:has([data-world-screen])::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.world-in) {
+  animation: 300ms cubic-bezier(0.55, 0, 1, 0.45) both world-pass;
+}
+::view-transition-new(.world-in) {
+  animation: 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both world-settle-near;
+}
+::view-transition-old(.world-out) {
+  animation: 300ms cubic-bezier(0.55, 0, 1, 0.45) both world-recede;
+}
+::view-transition-new(.world-out) {
+  animation: 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both world-settle-far;
+}
+::view-transition-old(.world-fade) {
+  animation: 180ms ease-in both world-fade-out;
+}
+::view-transition-new(.world-fade) {
+  animation: 320ms ease-out 80ms both world-fade-in;
+}
+
+@keyframes world-pass {
+  to { opacity: 0; transform: scale(1.1); filter: blur(8px); }
+}
+@keyframes world-settle-near {
+  from { opacity: 0; transform: scale(0.93); filter: blur(6px); }
+}
+@keyframes world-recede {
+  to { opacity: 0; transform: scale(0.92); filter: blur(8px); }
+}
+@keyframes world-settle-far {
+  from { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+}
+@keyframes world-fade-out {
+  to { opacity: 0; }
+}
+@keyframes world-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.world-in),
+  ::view-transition-old(.world-out),
+  ::view-transition-old(.world-fade) {
+    animation: 120ms ease-in both world-fade-out;
+  }
+  ::view-transition-new(.world-in),
+  ::view-transition-new(.world-out),
+  ::view-transition-new(.world-fade) {
+    animation: 160ms ease-out both world-fade-in;
+  }
+}
+
+/* Content that arrives after its screen opened (data loaded in the browser)
+ * settles in rather than popping. */
+@media (prefers-reduced-motion: no-preference) {
+  .world-arrive {
+    animation: world-arrive 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes world-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}

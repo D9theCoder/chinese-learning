@@ -178,7 +178,7 @@ export function RevealView({
                 {t("Retry")}
               </WorldButton>
             )}
-            <WorldLink href={regionHref} tone="night" size="large">
+            <WorldLink href={regionHref} tone="night" size="large" transitionTypes={["world-out"]}>
               {t("Back to region")}
             </WorldLink>
           </div>

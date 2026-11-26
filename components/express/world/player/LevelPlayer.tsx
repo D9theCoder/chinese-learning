@@ -231,7 +231,7 @@ export function LevelPlayer({
           <WorldButton tone="night" size="large" onClick={handleReplay}>
             {t("Replay")}
           </WorldButton>
-          <WorldLink href={regionHref} tone="paper" size="large" className="world-player-primary-action">
+          <WorldLink href={regionHref} tone="paper" size="large" className="world-player-primary-action" transitionTypes={["world-out"]}>
             {t("Back to region")}
           </WorldLink>
         </footer>

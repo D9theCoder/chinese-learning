@@ -64,7 +64,9 @@
   --type-review: clamp(4rem, 19vw, 5.5rem);
 
   color: var(--foreground);
-  background: var(--night-deep);
+  /* The region's sky shows through, dimmed so Hanzi always reads: deepest
+     behind the question column, lighter toward the edges. */
+  background: radial-gradient(ellipse 70% 85% at 50% 42%, rgb(20 28 46 / 0.9), rgb(20 28 46 / 0.72) 62%, rgb(20 28 46 / 0.5));
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;

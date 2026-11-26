@@ -1,27 +1,25 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
 import { Icon } from "@/components/layout/Icon";
 import { ChevronRightIcon } from "@/components/icons";
 import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
 import { PlanetView } from "@/components/express/world/art/PlanetView";
 import { WorldButton, WorldLink } from "@/components/express/world/ui/controls";
-import { Starfield } from "@/components/express/world/ui/Starfield";
-import { parseWorldNodeId } from "@/components/express/world/world-helpers";
+import { parseWorldNodeId, useArrival, useStoredProgress } from "@/components/express/world/world-helpers";
 import { useResource } from "@/components/express/use-resource";
 import { expressUrl } from "@/lib/express/routes";
 import type { PlanetsMapResponse } from "@/lib/express/types";
 import { buildLanding, type ContinueTarget } from "@/lib/express/world/landing";
 import { isPlanetOpen } from "@/lib/express/world/progress";
-import { loadNodes, loadSession } from "@/lib/express/world/storage.client";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { cn } from "cn";
 import { ArrivalScene, arrivalSeen } from "./ArrivalScene";
 import { Constellation } from "./Constellation";
 
 export const STAR_CHART_HREF = "/express/chart";
 
-const ground = "relative flex-1 overflow-hidden bg-night-deep text-on-night";
+const ground = "relative flex-1 overflow-hidden text-on-night";
 
 /**
  * The planet landing (`/express`): the planet's horizon fills the lower screen,
@@ -37,21 +35,14 @@ export function Landing({ planetId }: { planetId: string }) {
     ? (data.planets.find((entry) => entry.id === planetId && isPlanetOpen(entry)) ?? data.planets.find(isPlanetOpen) ?? null)
     : null;
 
-  const stored = useLiveQuery(async () => {
-    if (!planet) return null;
-    try {
-      const [rows, session] = await Promise.all([loadNodes(planet.id), loadSession()]);
-      return { rows, session: session ?? null };
-    } catch {
-      return { rows: [], session: null };
-    }
-  }, [planet?.id]);
+  const stored = useStoredProgress(planet?.id ?? null);
 
   const landing = useMemo(() => {
     if (!data || !planet || !stored) return null;
     const summaries = planet.regions.flatMap((region) => (data.regionSummaries[region.id] ? [data.regionSummaries[region.id]] : []));
     return buildLanding(planet.id, summaries, stored.rows, stored.session, parseWorldNodeId);
   }, [data, planet, stored]);
+  const arrive = useArrival(Boolean(landing));
 
   // The arrival scene: once, on the first visit, before any progress on the planet.
   // The page renders only after the planet data has loaded in the browser, so reading the seen flag here is safe.
@@ -64,7 +55,6 @@ export function Landing({ planetId }: { planetId: string }) {
   if (resource.error) {
     return (
       <div className={ground} data-planet={planetId}>
-        <Starfield className="absolute inset-0 size-full" />
         <div className="relative grid max-w-sm gap-4 p-6">
           <h1 className="m-0 text-(length:--type-headline)">{t("The star chart did not load")}</h1>
           <p className="m-0 text-on-night-muted">{t(resource.error)}</p>
@@ -79,7 +69,6 @@ export function Landing({ planetId }: { planetId: string }) {
   if (!planet || !landing) {
     return (
       <div className={ground} data-planet={planetId} role="status" aria-label={t("Loading star chart")}>
-        <Starfield className="absolute inset-0 size-full" />
       </div>
     );
   }
@@ -94,9 +83,8 @@ export function Landing({ planetId }: { planetId: string }) {
     : (landing.current?.hook ?? t("Pick a lantern and we start."));
 
   return (
-    <div className={ground} data-planet={planet.id}>
+    <div className={cn(ground, arrive)} data-planet={planet.id}>
       <h1 className="sr-only">{planet.title}</h1>
-      <Starfield className="absolute inset-0 size-full" />
 
       {/* The planet's horizon, cropped by the bottom edge. */}
       <div aria-hidden="true" className="pointer-events-none absolute top-[71%] left-[-235px] w-[860px] max-w-none lg:top-[47%] lg:left-[48%] lg:w-[760px]">
@@ -107,6 +95,7 @@ export function Landing({ planetId }: { planetId: string }) {
         <div className="pointer-events-auto flex min-w-0 flex-col items-start gap-1.5">
           <WorldLink
             href={STAR_CHART_HREF}
+            transitionTypes={["world-out"]}
             aria-label={t("{title}, open the star chart", { title: planet.title })}
             className="h-auto min-h-11 justify-start gap-2 py-1 pr-3 pl-1 text-(length:--type-label) max-w-full whitespace-nowrap md:text-(length:--type-body)"
           >

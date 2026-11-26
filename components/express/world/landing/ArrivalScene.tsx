@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
 import { WorldButton } from "@/components/express/world/ui/controls";
-import { Starfield } from "@/components/express/world/ui/Starfield";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 export type ArrivalLine = { speaker: string; name: string; text: string };
@@ -52,9 +51,8 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
   const isGeChan = line.speaker === "ge-chan";
 
   return (
-    <section aria-label={t("Arrival")} className="relative flex flex-1 flex-col overflow-hidden bg-night-deep text-on-night">
+    <section aria-label={t("Arrival")} className="relative flex flex-1 flex-col overflow-hidden text-on-night">
       <h1 className="sr-only">{title}</h1>
-      <Starfield className="absolute inset-0 size-full" />
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-6">
         {isGeChan ? (
           <GeChanSprite ground="night" mood="neutral" className="aspect-[2/3] h-[clamp(150px,30dvh,260px)] w-auto" />
