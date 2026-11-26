@@ -27,7 +27,6 @@ import {
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { loadModel, NOISE, seeded, UV_VERTEX } from "./kit";
-import { dioramaFailed, markDioramaFailed } from "./planet-anchors";
 
 /**
  * A planet's lesson street (owner, 2026-11-26: "lessons and quizzes also sit
@@ -214,6 +213,8 @@ export function createStreet(renderer: WebGLRenderer, onChange: () => void): Str
   let wanted: string | null = null;
   let built: Built | null = null;
   let building: string | null = null;
+  /** Planets whose kit failed to load this session. */
+  const failed = new Set<string>();
   let dirty = true;
   let disposed = false;
 
@@ -385,8 +386,10 @@ export function createStreet(renderer: WebGLRenderer, onChange: () => void): Str
       kitModel = await loadModel(kit.kit);
     } catch {
       if (building === planetId) building = null;
-      // The street and the region's diorama share the kit: both stand down.
-      markDioramaFailed(planetId);
+      // The street needs only the kit. A failed kit is not asked for again this
+      // session (a reload tries afresh); the diorama tracks its own failures, so a
+      // missing character model never takes the town away from the lessons.
+      failed.add(planetId);
       onChange();
       return;
     }
@@ -403,7 +406,7 @@ export function createStreet(renderer: WebGLRenderer, onChange: () => void): Str
   };
 
   const ensure = () => {
-    if (!wanted || dioramaFailed(wanted)) return;
+    if (!wanted || failed.has(wanted)) return;
     if (built?.planetId === wanted || building === wanted) return;
     void build(wanted);
   };
