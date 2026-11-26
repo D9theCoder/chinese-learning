@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { Progress } from "@/components/ui/progress";
 import { WorldBackButton, WorldButton, WorldLink } from "@/components/express/world/ui/controls";
-import { Stars } from "@/components/express/world/ui/Stars";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
 import { worldHref } from "@/lib/express/routes";
 import type { ItemResponse, ItemResult } from "@/lib/express/world/scoring";
@@ -23,11 +22,12 @@ import {
   saveLevelDraft,
 } from "@/lib/express/world/session-storage";
 import { playWorldSound } from "@/lib/express/world/sound";
-import { levelStars, missesIn, moodForStars } from "@/lib/express/world/stars";
+import { levelStars, missesIn } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
-import { GeChanSprite } from "../art/ge-chan/GeChanSprite";
+import { CastFigure } from "../cast/CastFigure";
+import { LevelClear } from "./LevelClear";
 import { WorldStepContent } from "./WorldStepContent";
 import { cn } from "cn";
 
@@ -192,21 +192,13 @@ export function LevelPlayer({
       </header>
 
       {session.completed && earned ? (
-        <section className="world-player-stage justify-items-center text-center" aria-live="polite" data-stars={earned}>
-          <GeChanSprite ground="night" mood={moodForStars(earned)} className="aspect-[2/3] h-[clamp(150px,30dvh,260px)] w-auto" />
-          <h1 className="m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
-          <Stars earned={earned} size={32} className="gap-1.5" />
-          <p className="m-0 text-(length:--type-body) text-muted-foreground">
-            <span className="sr-only">{t("{count} of 3 stars. ", { count: earned })}</span>
-            {earnedLine}
-          </p>
-        </section>
+        <LevelClear earned={earned} line={earnedLine} />
       ) : (
         <section className="world-player-stage">
           {step ? (
-            <div className={cn(step.kind === "practice" && "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-1")}>
+            <div className={cn(step.kind === "practice" && "world-practice")}>
               {step.kind === "practice" ? (
-                <GeChanSprite ground="night" mood={mood} className="aspect-[2/3] h-24 w-auto md:h-36" />
+                <CastFigure castId="ge-chan" mood={mood} className="world-practice-mascot" />
               ) : null}
               <WorldStepContent
                 step={step}

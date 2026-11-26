@@ -27,8 +27,10 @@ active handoff in `docs/kanban/active/`). Icons and small UI glyphs stay SVG.
    and boss concepts) and shippable raster plates with its image tool. Treat it as a
    peer: ask it to review direction and milestones, and revise when it objects with a
    reason.
-2. **Claude builds the 3D.** Characters, bosses and props are chibi GLB models built
-   by Python scripts run in headless Blender (`scripts/art/`), never by hand in a GUI.
+2. **The agents build the 3D.** Claude or the Neon co-worker, whichever holds the
+   item, builds characters, bosses and props as chibi GLB models from Python scripts
+   run in headless Blender (`scripts/art/`), never by hand in a GUI, and the other
+   reviews the renders. The owner does no modelling.
    Faces change expression through swapped eye and mouth textures. Toon shading,
    outlines and lighting live in three.js, because glTF does not carry Blender
    shaders. Planets, skies and environments are three.js scenes, shaders and canvas.

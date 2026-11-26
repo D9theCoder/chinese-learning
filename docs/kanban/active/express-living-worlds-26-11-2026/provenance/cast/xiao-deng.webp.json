@@ -1,0 +1,7 @@
+{
+  "prompt": "Orthographic 3D character modeling turnaround sheet showing two full views side by side on a flat solid light-grey background: front view on the left, and right side profile view on the right. Even flat studio lighting, zero perspective distortion, consistent height and proportions across both views. Cute original 3D-render-style matte vinyl chibi creature mascot (NOT a human, a living paper lantern spirit), simple rounded shapes easy to model in 3D. Plump glowing warm cream-and-honey-gold ribbed oval paper lantern body with subtle warm inner glow, glossy cinnabar-red and brushed-gold wooden top and bottom caps, a small brass hanging loop on the crown, an adorable cheerful chibi face on the lantern body with big bright dark-amber eyes, rosy blush cheeks, and a happy open little smile, two stubby expressive floating golden-cord-and-bead hands on the sides, and a cute dangling braided red-and-gold silk tassel underneath. Clean toy-like silhouette, completely original creature design, absolutely no text, no Chinese characters, no labels, no arrows, no watermarks, no scenery.",
+  "model": "gemini-3.1-flash-image",
+  "date": "2026-11-26",
+  "purpose": "Item 4: Xiao Deng (\u5c0f\u706f) living paper-lantern creature 3D chibi turnaround (front and side)",
+  "derived": "Front view cropped from xiao-deng/turnaround.png, background keyed out by corner flood fill (scripted), resized; full figure and head-and-shoulders bust."
+}
