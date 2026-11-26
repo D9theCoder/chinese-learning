@@ -78,6 +78,11 @@
 .world-player[data-paper-phase] {
   background: none;
 }
+/* Without the wash, the paper header keeps a soft night halo of its own, so
+   its title and progress read over any part of the sky. */
+.world-player[data-paper-phase] .world-player-header {
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--night-deep) 90%, transparent);
+}
 
 @media (min-width: 760px) {
   .world-player {
