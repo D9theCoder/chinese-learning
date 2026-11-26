@@ -415,12 +415,39 @@ test.describe("Express world player E2E", () => {
     await expect(page.getByText(/This region has not been cached on this device yet/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
 
-    // 4. Desktop 1280x800 visual check
+    // 4. Desktop 1280x800 visual check + ResultBand alignment outside .world-plate
     const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/l1`);
     await expectRevealed(desktop);
     await expect(desktop.locator(".world-player")).toBeVisible();
     await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-level-word.png") });
+    // Advance to the first practice step (step 5: listen-choose) and verify the checked-answer band spans the content column clear of the dusk plate.
+    for (let s = 0; s < 4; s++) {
+      await desktop.getByRole("button", { name: "Next", exact: true }).click();
+    }
+    await desktop.getByRole("group", { name: "Answers" }).getByRole("button").nth(1).click();
+    const band = desktop.locator('[data-slot="result-band"]');
+    await expect(band).toBeVisible();
+    await expect
+      .poll(async () => {
+        return desktop.evaluate(() => {
+          const rb = document.querySelector<HTMLElement>('[data-slot="result-band"]')!.getBoundingClientRect();
+          const plate = document.querySelector<HTMLElement>(".world-plate")!.getBoundingClientRect();
+          const rail = document.querySelector<HTMLElement>(".desktop-nav")!.getBoundingClientRect();
+          return {
+            leftAligned: Math.abs(Math.round(rb.left) - Math.round(rail.right)) <= 2,
+            rightAligned: Math.abs(Math.round(rb.right) - window.innerWidth) <= 2,
+            bottomAligned: Math.abs(Math.round(rb.bottom) - window.innerHeight) <= 2,
+            clearOfPlate: Math.round(rb.top) >= Math.round(plate.bottom) - 1,
+          };
+        });
+      })
+      .toEqual({
+        leftAligned: true,
+        rightAligned: true,
+        bottomAligned: true,
+        clearOfPlate: true,
+      });
     await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/boss`);
     await expectRevealed(desktop);
     await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-boss-intro.png") });

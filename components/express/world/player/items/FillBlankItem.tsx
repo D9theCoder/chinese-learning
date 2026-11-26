@@ -55,7 +55,7 @@ export function FillBlankItem({
             <span
               className="mx-1 inline-block min-w-10 border-b-2 border-primary px-1.5 text-center font-semibold"
             >
-              {chosen ?? "＿"}
+              {chosen ?? "\u00A0"}
             </span>
             {after}
           </p>

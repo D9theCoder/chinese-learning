@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "@/components/ui/button";
-import { ResultBand } from "@/components/ui/result-band";
+import { ResultBand, ResultBandHost, ResultBandHostProvider } from "@/components/ui/result-band";
 
 afterEach(() => cleanup());
 
@@ -97,5 +97,25 @@ describe("ResultBand", () => {
     expect(spacer).not.toBeNull();
     expect(spacer?.style.height).toBe("112px");
     vi.restoreAllMocks();
+  });
+
+  it("portals the band and spacer into ResultBandHost outside nested plates", () => {
+    const { container } = render(
+      <ResultBandHostProvider>
+        <div className="world-player">
+          <div className="world-plate">
+            <ResultBand outcome="incorrect" message="你" action={<Button>Continue</Button>} />
+          </div>
+          <ResultBandHost />
+        </div>
+      </ResultBandHostProvider>,
+    );
+
+    const plate = container.querySelector(".world-plate");
+    const host = container.querySelector('[data-slot="result-band-host"]');
+    expect(plate?.querySelector('[data-slot="result-band"]')).toBeNull();
+    expect(plate?.querySelector('[data-slot="result-band-spacer"]')).toBeNull();
+    expect(host?.querySelector('[data-slot="result-band"]')).not.toBeNull();
+    expect(host?.querySelector('[data-slot="result-band-spacer"]')).not.toBeNull();
   });
 });

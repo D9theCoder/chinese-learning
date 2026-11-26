@@ -78,7 +78,7 @@ const PHONE_BOTTOM = 68;
 const PHONE_RIGHT = [64, 67, 70, 66];
 const PHONE_LEFT = [28, 32, 27, 31];
 
-/** From 1024px: the same climb, looser, across the wide area. */
+/** From 1040px (`--breakpoint-lg`): the same climb, looser, across the wide area. */
 export const DESKTOP_STEP = 66;
 const DESKTOP_BOSS: TrailPoint = { x: 84, y: 70 };
 const DESKTOP_BOSS_GAP = 96;
