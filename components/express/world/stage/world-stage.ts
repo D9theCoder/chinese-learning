@@ -191,7 +191,10 @@ float comet(vec2 p, float aspect) {
   vec2 rel = p - head;
   float along = dot(rel, -dir);
   float perp = dot(rel, vec2(-dir.y, dir.x));
-  float tail = step(0.0, along) * exp(-along * 9.0) * exp(-perp * perp / (0.000003 + along * 0.00005));
+  // Clamped before dividing: behind the head the width would reach zero and
+  // turn negative, and 0 * inf paints a black wedge (NaN) across the sky.
+  float ahead = max(along, 0.0);
+  float tail = step(0.0, along) * exp(-ahead * 9.0) * exp(-perp * perp / (0.000003 + ahead * 0.00005));
   float glow = exp(-dot(rel, rel) / 0.000025);
   float fade = smoothstep(0.0, 0.25, lt) * smoothstep(dur, dur - 0.5, lt);
   return (tail * 0.75 + glow) * fade;
