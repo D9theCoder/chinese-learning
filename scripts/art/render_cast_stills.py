@@ -9,7 +9,9 @@ Generates:
   - public/world/cast/a-zhu-bust.webp           (560x588, rest pose)
   - public/world/cast/xiao-deng-full.webp       (720x768, rest pose)
   - public/world/cast/xiao-deng-bust.webp       (720x756, rest pose)
-  - public/world/cast/boss-hsk1.webp            (640x640, glowing ember face)
+  - public/world/cast/boss-hsk1.webp            (640x640, fierce face, glowing ember)
+  - public/world/cast/boss-hsk1-defeated.webp   (640x640, redeemed: friendly face, calm core, ropes lowered)
+  - public/world/cast/boss-hsk1-shadow.webp     (640x640, the shadow duel: ink-violet with a lavender glow)
 
 Also writes provenance JSONs under:
   docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/<name>.webp.json
@@ -20,6 +22,9 @@ and dual-ground contact sheets under:
 Run:
     ~/opt/blender-5.2.5-linux-x64/blender -b --python scripts/art/render_cast_stills.py
     python3 scripts/art/pack_cast_stills.py
+Only the boss stills:
+    ~/opt/blender-5.2.5-linux-x64/blender -b --python scripts/art/render_cast_stills.py -- boss
+    python3 scripts/art/pack_cast_stills.py boss
 """
 
 import json
@@ -95,7 +100,7 @@ def add_inverted_hull_outlines(
     """
     ink_mat = make_outline_material(outline_hex)
     created = []
-    skip_name_tokens = ("face_eyes", "face_mouth", "face_glow", "blush")
+    skip_name_tokens = ("face_eyes", "face_mouth", "face_glow", "face_fierce", "face_friendly", "inner_flame", "blush")
 
     for obj in mesh_objs:
         lname = obj.name.lower()
@@ -639,26 +644,91 @@ def render_xiao_deng() -> None:
     )
 
 
-def render_boss_hsk1() -> None:
+# The shadow duel's palette (Neon's design notes): ink-violet, amethyst metal, a lavender glow.
+SHADOW_MATERIALS = {
+    "boss_cinnabar": "#1e1c36",
+    "boss_gold": "#5b4a8a",
+    "boss_gold_deep": "#463a6e",
+    "boss_lacquer": "#2b2446",
+    "boss_lacquer_red": "#2b2446",
+    "boss_roof_slate": "#171528",
+    "boss_talisman_paper": "#4a4270",
+    "boss_talisman_seal": "#8f72d4",
+    "boss_brow_dark": "#0e0c1a",
+}
+
+
+def set_principled(mat_name: str, base: str | None = None, emission: str | None = None, strength: float | None = None) -> None:
+    mat = bpy.data.materials.get(mat_name)
+    if mat is None or not mat.use_nodes:
+        return
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        return
+    if base:
+        bsdf.inputs["Base Color"].default_value = hex_to_linear_rgba(base)
+    if emission:
+        bsdf.inputs["Emission Color"].default_value = hex_to_linear_rgba(emission)
+    if strength is not None:
+        bsdf.inputs["Emission Strength"].default_value = strength
+
+
+def render_boss_hsk1(variant: str) -> None:
+    """The Gate Lantern: `active` (fierce), `defeated` (redeemed) or `shadow` (the shadow duel)."""
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=os.path.abspath(os.path.join(MODELS_DIR, "boss-hsk1.glb")))
-    base_meshes = get_visible_scene_meshes()
-    outlines = add_inverted_hull_outlines(base_meshes, thickness=0.0072, outline_hex="#161d2f")
+    hidden = "face_fierce" if variant == "defeated" else "face_friendly"
+    for obj in bpy.data.objects:
+        if obj.name == hidden:
+            obj.hide_render = True
+    if variant == "defeated":
+        # Redeemed: the rope arms lowered in welcome (before the outlines copy them).
+        for name, sign in (("rope_l", 1.0), ("rope_r", -1.0)):
+            rope = bpy.data.objects.get(name)
+            if rope is not None:
+                rope.rotation_mode = "XYZ"
+                rope.rotation_euler.y += sign * 0.38
+        bpy.context.view_layer.update()
+    base_meshes = [m for m in get_visible_scene_meshes() if not m.hide_render]
+    rim_hex = "#120f22" if variant == "shadow" else "#3a1618"
+    outlines = add_inverted_hull_outlines(base_meshes, thickness=0.004, outline_hex=rim_hex)
     all_meshes = base_meshes + outlines
     setup_toon_studio(boss_mode=True)
     lift_materials_for_toon(boss_mode=True)
 
-    # Add warm inner ember bounce light just in front of the glowing face cutouts
+    glow_color = (1.0, 0.66, 0.18)
+    glow_energy = 16.0
+    if variant == "active":
+        set_principled("ember_core", base="#ffe48a", emission="#ffae2b", strength=5.0)
+    elif variant == "defeated":
+        # Redeemed: a calm honey glow.
+        set_principled("ember_core", base="#ffe1a0", emission="#ffc25e", strength=2.6)
+        glow_energy = 9.0
+    else:
+        for mat_name, hex_color in SHADOW_MATERIALS.items():
+            set_principled(mat_name, base=hex_color)
+        set_principled("ember", base="#efe2ff", emission="#9f7aea", strength=5.0)
+        set_principled("ember_core", base="#efe2ff", emission="#9f7aea", strength=4.0)
+        glow_color = (0.62, 0.48, 0.92)
+        # A lavender rim, so the shadow never sinks into the dusk street.
+        for light_name in ("WarmRim", "WarmRimL"):
+            light = bpy.data.lights.get(light_name)
+            if light is not None:
+                light.color = (0.56, 0.45, 0.83)
+                light.energy *= 1.6
+
+    # A soft glow light just in front of the face.
     ember_light_data = bpy.data.lights.new("EmberGlowLight", type="POINT")
-    ember_light_data.energy = 16.0
-    ember_light_data.color = (1.0, 0.66, 0.18)
+    ember_light_data.energy = glow_energy
+    ember_light_data.color = glow_color
     ember_light_data.shadow_soft_size = 0.25
     ember_light = bpy.data.objects.new("EmberGlowLight", ember_light_data)
     ember_light.location = (0.0, -0.58, 0.72)
     link_obj(ember_light)
 
+    out_name = "boss-hsk1" if variant == "active" else f"boss-hsk1-{variant}"
     frame_and_render(
-        os.path.join(RAW_OUT_DIR, "boss-hsk1.png"),
+        os.path.join(RAW_OUT_DIR, f"{out_name}.png"),
         640, 640, all_meshes,
         azim_deg=24.0, elev_deg=8.0, mode="centered",
         bottom_margin=0.045, top_margin=0.045, side_margin=0.05,
@@ -667,11 +737,14 @@ def render_boss_hsk1() -> None:
 
 def main() -> None:
     os.makedirs(RAW_OUT_DIR, exist_ok=True)
-    render_ge_chan()
-    render_a_zhu()
-    render_xiao_deng()
-    render_boss_hsk1()
-    print(f"Rendered all 9 raw PNG stills to {RAW_OUT_DIR}")
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "boss" not in args:
+        render_ge_chan()
+        render_a_zhu()
+        render_xiao_deng()
+    for variant in ("active", "defeated", "shadow"):
+        render_boss_hsk1(variant)
+    print(f"Rendered raw PNG stills to {RAW_OUT_DIR}")
 
 
 if __name__ == "__main__":
