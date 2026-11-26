@@ -49,5 +49,5 @@ export function PlanetGlobe({
 export function PlanetStill({ planetId, className }: { planetId: string; className?: string }) {
   // A fixed, pre-sized asset: next/image's optimiser would add nothing.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={globeFor(planetId).still} alt="" aria-hidden="true" width={256} height={256} decoding="async" draggable={false} className={cn("block rounded-full", className)} />;
+  return <img src={globeFor(planetId).still} alt="" aria-hidden="true" width={256} height={256} decoding="async" draggable={false} className={cn("block", className)} />;
 }
