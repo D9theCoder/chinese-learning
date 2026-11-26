@@ -450,8 +450,10 @@ rebuilt, and this section grows into the full spec as the build lands.
   three.js. The region path is a winding Duolingo-style road of big round raised stage
   pads through that scene, Ge-chan (3D chibi) standing on the current pad, lanterns
   lighting along the road as stages clear, and the boss on a raised arena at the end.
-  Level, duel and boss screens sit on a still, dimmed backdrop of the region, never a
-  live scene behind Hanzi.
+  Level, duel and boss screens stand inside the planet's living town street at dusk
+  (owner direction 2026-11-27, superseding the earlier still-backdrop rule), with
+  gentle motion kept mostly to the framing edges while the center column stays calm
+  behind Hanzi; reduced motion holds the street still.
   As built (`components/express/world/stage/diorama.ts`): the world stage lays the
   region as a little 3D world under the trail's links. An orthographic camera pitched
   about 35° down maps each ground point to the exact screen point of the link above it,
@@ -476,9 +478,17 @@ rebuilt, and this section grows into the full spec as the build lands.
   horizon line. Houses with lit windows run down both sides, lanterns hang on posts
   and on strings high overhead, and a pavilion stands at the far end. The middle of
   the frame, where the lesson sits, is the quiet lane fading into indigo haze. The
-  street is rendered once per planet and size and laid over the sky. It fades in from
-  the region's diorama and holds still behind Hanzi: screen changes still animate,
-  but the sky's own life (drifting motes, the clock) stops on lesson screens.
+  static street architecture (houses, roofs, ground, posts, trunks and point lights)
+  is baked once per planet and size with its depth buffer, and a lean live 3D layer
+  renders over it with real depth occlusion: swaying hanging lanterns on posts,
+  overhead strings and eaves, billowing cloth shop banners, wind-rippled willow
+  curtains and pine crowns, warm flickering lantern halos and windows, low drifting
+  lane mist, and edge-framing 3D fireflies. Every motion is a deterministic function
+  of the stage clock so `?worldClock=T` and reduced motion hold an exact resting
+  frame (with animation-only fireflies hidden at rest), and a hidden page pauses work.
+  Without a GPU (a software rasterizer such as SwiftShader or llvmpipe) the sky, the
+  street and the boss hold that resting frame too: there every canvas frame
+  recomposites the whole page on the CPU and starves input.
   Text that would float over it (a taught word, a question, a paper's rules) sits on a
   dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a soft blur).
   The player's own wash is only a soft dusk behind the question column. The sky stays

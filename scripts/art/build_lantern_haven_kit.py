@@ -1,8 +1,16 @@
 """Build the Lantern Haven modular low-poly diorama kit (lantern-haven-kit.glb).
 
-16 separate top-level nodes, every piece in metres with origin at base centre (0, 0, 0):
-    stage_pad, stage_pad_boss, house_a, house_b, pavilion, bridge_arch, willow, pine,
-    lantern_post, lantern_string, rock_a, rock_b, bush, stairs, dock, ground_tile
+16 core diorama nodes plus modular living-street nodes, every piece in metres
+with origin at base centre (0, 0, 0) (or top hook / wall mount for hanging
+street props):
+    Core diorama:
+      stage_pad, stage_pad_boss, house_a, house_b, pavilion, bridge_arch,
+      willow, pine, lantern_post, lantern_string, rock_a, rock_b, bush,
+      stairs, dock, ground_tile
+    Living street (split static frames + animated props):
+      lantern_hanging, lantern_post_frame, lantern_string_posts,
+      lantern_string_rope, street_banner, house_a_frame, house_b_frame,
+      willow_trunk, willow_canopy, pine_trunk, pine_canopy
 
 Key emissive-target material:
     lantern_paper (on every lantern body and warm glowing house window)
@@ -297,8 +305,8 @@ def build_stage_pad_boss(mats: dict[str, bpy.types.Material]) -> bpy.types.Objec
     return join_objects(parts, "stage_pad_boss")
 
 
-def build_house_a(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Cozy riverside timber-frame house (~2.4 x 1.8 m, ~2.3 m tall)."""
+def _house_a_parts(mats: dict[str, bpy.types.Material], include_lantern: bool = True) -> list[bpy.types.Object]:
+    """Parts for cozy riverside timber-frame house (~2.4 x 1.8 m, ~2.3 m tall)."""
     parts = []
     # Stone plinth
     parts.append(make_box("ha_plinth", (2.36, 1.76, 0.24), (0.0, 0.0, 0.12), mat=mats["stone_mid"]))
@@ -333,14 +341,25 @@ def build_house_a(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
     parts.append(make_box("ha_win_m1", (0.04, 0.06, 0.44), (0.46, -0.82, 0.96), mat=mats["wood"]))
     parts.append(make_box("ha_win_m2", (0.52, 0.06, 0.04), (0.46, -0.82, 0.96), mat=mats["wood"]))
 
-    # Curved tiled roof + hanging eaves lantern
+    # Curved tiled roof + optional hanging eaves lantern
     parts.extend(make_curved_gable_roof("ha_roof", 2.75, 2.20, 1.44, 0.88, mats))
-    parts.extend(make_mini_lantern("ha_lan", (-0.88, -0.92, 1.24), 0.85, mats))
-    return join_objects(parts, "house_a")
+    if include_lantern:
+        parts.extend(make_mini_lantern("ha_lan", (-0.88, -0.92, 1.24), 0.85, mats))
+    return parts
 
 
-def build_house_b(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Two-tier taller riverside shop/teahouse (~1.9 x 2.1 m, ~2.8 m tall)."""
+def build_house_a(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Cozy riverside timber-frame house (~2.4 x 1.8 m, ~2.3 m tall)."""
+    return join_objects(_house_a_parts(mats, include_lantern=True), "house_a")
+
+
+def build_house_a_frame(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """House A without the fixed eaves lantern (paired with a live hanging lantern)."""
+    return join_objects(_house_a_parts(mats, include_lantern=False), "house_a_frame")
+
+
+def _house_b_parts(mats: dict[str, bpy.types.Material], include_lanterns: bool = True) -> list[bpy.types.Object]:
+    """Parts for two-tier taller riverside shop/teahouse (~1.9 x 2.1 m, ~2.8 m tall)."""
     parts = []
     parts.append(make_box("hb_plinth", (1.96, 2.06, 0.24), (0.0, 0.0, 0.12), mat=mats["stone_mid"]))
     # Ground floor
@@ -366,11 +385,22 @@ def build_house_b(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
     parts.append(make_box("hb_eave_b", (2.15, 0.34, 0.08), (0.0,  1.00, 1.38), rot_deg=(-18.0, 0.0, 0.0), mat=mats["roof_slate"]))
     # Upper main roof
     parts.extend(make_curved_gable_roof("hb_roof", 2.22, 2.22, 2.14, 0.76, mats))
-    # Two lanterns flanking the front awning
-    for sx in (-1.0, 1.0):
-        parts.extend(make_mini_lantern(f"hb_lan_{int(sx)}", (sx * 0.78, -1.16, 1.14), 0.82, mats))
+    if include_lanterns:
+        # Two lanterns flanking the front awning
+        for sx in (-1.0, 1.0):
+            parts.extend(make_mini_lantern(f"hb_lan_{int(sx)}", (sx * 0.78, -1.16, 1.14), 0.82, mats))
 
-    return join_objects(parts, "house_b")
+    return parts
+
+
+def build_house_b(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Two-tier taller riverside shop/teahouse (~1.9 x 2.1 m, ~2.8 m tall)."""
+    return join_objects(_house_b_parts(mats, include_lanterns=True), "house_b")
+
+
+def build_house_b_frame(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """House B without its two fixed awning lanterns (paired with live hanging lanterns)."""
+    return join_objects(_house_b_parts(mats, include_lanterns=False), "house_b_frame")
 
 
 def build_pavilion(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
@@ -479,8 +509,7 @@ def build_bridge_arch(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
     return join_objects(parts, "bridge_arch")
 
 
-def build_willow(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Weeping willow tree (~3.0 m tall) with gnarled trunk and cascading willow curtains."""
+def _willow_trunk_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
     parts = []
     trunk_ctrl = [
         (0.00, 0.00, 0.00, 0.22, 0.20),
@@ -498,7 +527,11 @@ def build_willow(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
             (bx, by, bz, 0.03, 0.03),
         ]
         parts.append(make_swept_clump(f"willow_limb_{b_idx}", b_ctrl, ring_segments=6, mat=mats["bark"], smooth=False))
+    return parts
 
+
+def _willow_canopy_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
+    parts = []
     # Upper crown foliage domes
     for c_idx, (cx, cy, cz, rx, rz) in enumerate([
         (0.05,  0.00, 2.55, 0.92, 0.48),
@@ -523,21 +556,36 @@ def build_willow(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
         ]
         mat = mats["willow_green"] if k % 2 == 0 else mats["willow_light"]
         parts.append(make_swept_clump(f"willow_drape_{k}", catmull_rom_samples(ctrl, 2), ring_segments=5, mat=mat, smooth=False))
+    return parts
 
-    return join_objects(parts, "willow")
+
+def build_willow(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Weeping willow tree (~3.0 m tall) with gnarled trunk and cascading willow curtains."""
+    return join_objects(_willow_trunk_parts(mats) + _willow_canopy_parts(mats), "willow")
 
 
-def build_pine(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Stylized East-Asian garden pine (~2.8 m tall) with layered cloud-like evergreen pads."""
-    parts = []
+def build_willow_trunk(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Static gnarled willow trunk & limbs (paired with wind-animated willow_canopy)."""
+    return join_objects(_willow_trunk_parts(mats), "willow_trunk")
+
+
+def build_willow_canopy(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Willow foliage crown & hanging curtains for vertex-shader wind animation."""
+    return join_objects(_willow_canopy_parts(mats), "willow_canopy")
+
+
+def _pine_trunk_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
     trunk = catmull_rom_samples([
         (0.00, 0.00, 0.00, 0.16, 0.15),
         (-0.08, 0.04, 0.75, 0.12, 0.11),
         (0.08, -0.04, 1.55, 0.09, 0.09),
         (0.02,  0.00, 2.35, 0.05, 0.05),
     ], 3)
-    parts.append(make_swept_clump("pine_trunk", trunk, ring_segments=7, mat=mats["bark"], smooth=False))
+    return [make_swept_clump("pine_trunk", trunk, ring_segments=7, mat=mats["bark"], smooth=False)]
 
+
+def _pine_canopy_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
+    parts = []
     # 5 layered sculpted pine needle cushions (flat bottoms, domed tops)
     pads = [
         (0.45, -0.20, 1.38, 0.62, 0.22),
@@ -553,50 +601,153 @@ def build_pine(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
                 v.co.z = pz - h * 0.25
         pad.data.update()
         parts.append(pad)
+    return parts
 
-    return join_objects(parts, "pine")
+
+def build_pine(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Stylized East-Asian garden pine (~2.8 m tall) with layered cloud-like evergreen pads."""
+    return join_objects(_pine_trunk_parts(mats) + _pine_canopy_parts(mats), "pine")
+
+
+def build_pine_trunk(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Static garden pine trunk (paired with wind-animated pine_canopy)."""
+    return join_objects(_pine_trunk_parts(mats), "pine_trunk")
+
+
+def build_pine_canopy(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Layered pine needle cushions for vertex-shader wind animation."""
+    return join_objects(_pine_canopy_parts(mats), "pine_canopy")
+
+
+def _lantern_post_frame_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
+    return [
+        make_cylinder("lp_base", 0.13, 0.10, 0.18, (0.0, 0.0, 0.0), segments=8, mat=mats["stone_mid"]),
+        make_cylinder("lp_pole", 0.062, 0.052, 1.82, (0.0, 0.0, 0.16), segments=8, mat=mats["wood"]),
+        make_box("lp_arm", (0.56, 0.07, 0.07), (0.20, 0.0, 1.84), mat=mats["wood"]),
+        make_box("lp_brace", (0.34, 0.05, 0.05), (0.14, 0.0, 1.66), rot_deg=(0.0, -42.0, 0.0), mat=mats["wood"]),
+        make_box("lp_cap", (0.18, 0.18, 0.08), (0.0, 0.0, 2.00), mat=mats["roof_slate"]),
+    ]
 
 
 def build_lantern_post(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
     """Single wooden riverside lantern post (~1.95 m tall) with glowing hanging lantern."""
-    parts = []
-    parts.append(make_cylinder("lp_base", 0.13, 0.10, 0.18, (0.0, 0.0, 0.0), segments=8, mat=mats["stone_mid"]))
-    parts.append(make_cylinder("lp_pole", 0.062, 0.052, 1.82, (0.0, 0.0, 0.16), segments=8, mat=mats["wood"]))
-    # Top decorative rooflet cap + horizontal bracket arm + diagonal brace
-    parts.append(make_box("lp_arm", (0.56, 0.07, 0.07), (0.20, 0.0, 1.84), mat=mats["wood"]))
-    parts.append(make_box("lp_brace", (0.34, 0.05, 0.05), (0.14, 0.0, 1.66), rot_deg=(0.0, -42.0, 0.0), mat=mats["wood"]))
-    parts.append(make_box("lp_cap", (0.18, 0.18, 0.08), (0.0, 0.0, 2.00), mat=mats["roof_slate"]))
+    parts = _lantern_post_frame_parts(mats)
     parts.extend(make_mini_lantern("lp_lan", (0.40, 0.0, 1.56), 1.05, mats))
     return join_objects(parts, "lantern_post")
 
 
-def build_lantern_string(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Two wooden posts exactly 3.0 units apart (-1.5 to +1.5) with a sagging rope & 5 glowing lanterns."""
+def build_lantern_post_frame(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Static lantern post without its hanging lantern (lantern attaches at (0.40, 0, 1.805))."""
+    return join_objects(_lantern_post_frame_parts(mats), "lantern_post_frame")
+
+
+def build_lantern_hanging(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Standalone swaying paper lantern with origin (0, 0, 0) at the top cord hook."""
+    parts = []
+    # Short dark hanging cord from z=0 down to top cap
+    parts.append(make_cylinder("lh_cord", 0.010, 0.010, 0.12, (0.0, 0.0, -0.12), segments=6, mat=mats["wood_dark"]))
+    # Lantern body centered at z = -0.23 below hook (matching post/string proportions)
+    parts.extend(make_mini_lantern("lh", (0.0, 0.0, -0.23), 1.0, mats))
+    return join_objects(parts, "lantern_hanging")
+
+
+def _lantern_string_post_parts(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
     parts = []
     for sx in (-1.0, 1.0):
         px = sx * 1.50
         parts.append(make_cylinder(f"ls_base_{int(sx)}", 0.12, 0.095, 0.16, (px, 0.0, 0.0), segments=8, mat=mats["stone_mid"]))
         parts.append(make_cylinder(f"ls_post_{int(sx)}", 0.06, 0.05, 2.15, (px, 0.0, 0.14), segments=8, mat=mats["wood"]))
         parts.append(make_ellipsoid(f"ls_finial_{int(sx)}", (0.065, 0.065, 0.065), (px, 0.0, 2.31), segments=8, rings=6, mat=mats["gold"]))
+    return parts
 
-    # Catenary sagging rope between (-1.5, 0, 2.18) and (+1.5, 0, 2.18)
+
+def _lantern_string_rope_obj(mats: dict[str, bpy.types.Material], name: str = "ls_rope") -> bpy.types.Object:
     def rope_z(x: float) -> float:
         t = x / 1.5
         return 1.82 + 0.36 * (t * t)
 
     rope_pts = []
-    for i in range(13):
-        x = -1.5 + 3.0 * (i / 12.0)
+    for i in range(17):
+        x = -1.5 + 3.0 * (i / 16.0)
         rope_pts.append((x, 0.0, rope_z(x), 0.014, 0.014))
-    parts.append(make_swept_clump("ls_rope", rope_pts, ring_segments=6, mat=mats["wood_dark"]))
+    return make_swept_clump(name, rope_pts, ring_segments=6, mat=mats["wood_dark"])
+
+
+def build_lantern_string(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Two wooden posts exactly 3.0 units apart (-1.5 to +1.5) with a sagging rope & 5 glowing lanterns."""
+    parts = _lantern_string_post_parts(mats)
+    parts.append(_lantern_string_rope_obj(mats, "ls_rope"))
 
     # 5 lanterns hung evenly along the span
     for i in range(5):
         x = -1.0 + 2.0 * (i / 4.0)
-        z_attach = rope_z(x)
+        t = x / 1.5
+        z_attach = 1.82 + 0.36 * (t * t)
         parts.extend(make_mini_lantern(f"ls_lan_{i}", (x, 0.0, z_attach - 0.18), 0.92, mats))
 
     return join_objects(parts, "lantern_string")
+
+
+def build_lantern_string_posts(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Static side posts of lantern_string (paired with live rope and swaying lanterns)."""
+    return join_objects(_lantern_string_post_parts(mats), "lantern_string_posts")
+
+
+def build_lantern_string_rope(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Standalone sagging catenary rope (-1.5 to +1.5) for breeze sway animation."""
+    return _lantern_string_rope_obj(mats, "lantern_string_rope")
+
+
+def build_street_banner(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
+    """Wall-mounted vertical cloth shop pennant with origin (0, 0, 0) at the wall bracket.
+
+    Timber rod extends along +X (0.0 -> 0.64 m); subdivided cloth hangs from z=-0.04
+    down to z=-1.04 so a vertex-shader wind ripple bends it cleanly while the top rod
+    stays rigidly fixed to the house wall.
+    """
+    parts = []
+    # Wall mount plate + horizontal timber rod + small brace + gold tip finial
+    parts.append(make_box("sb_mount", (0.05, 0.10, 0.28), (0.025, 0.0, -0.09), mat=mats["wood_dark"]))
+    parts.append(make_cylinder("sb_rod", 0.022, 0.018, 0.64, (0.0, 0.0, 0.0), segments=6, mat=mats["wood"]))
+    # Rotate rod from +Z to +X around Y
+    rod = parts[-1]
+    rot_m = Euler((0.0, math.radians(90.0), 0.0), "XYZ").to_matrix().to_4x4()
+    rod.data.transform(rot_m)
+    rod.data.update()
+    parts.append(make_box("sb_brace", (0.28, 0.03, 0.03), (0.11, 0.0, -0.11), rot_deg=(0.0, -42.0, 0.0), mat=mats["wood_dark"]))
+    parts.append(make_ellipsoid("sb_finial", (0.038, 0.038, 0.038), (0.65, 0.0, 0.0), segments=8, rings=6, mat=mats["gold"]))
+
+    # Subdivided vertical hanging cloth sheet (4 cols x 10 rows) with gentle swallowtail notch
+    bm = bmesh.new()
+    nx, nz = 4, 10
+    x0, x1 = 0.15, 0.55
+    z_top, z_bot = -0.03, -1.03
+    grid = []
+    for iz in range(nz + 1):
+        v = iz / nz  # 0 at rod, 1 at bottom hem
+        row = []
+        for ix in range(nx + 1):
+            u = ix / nx  # 0..1 across width
+            x = x0 + (x1 - x0) * u
+            # Subtle swallowtail indent at center of bottom hem
+            center_factor = 1.0 - abs(u - 0.5) * 2.0
+            notch = 0.12 * center_factor * (v ** 3)
+            z = z_top + (z_bot - z_top) * v + notch
+            # Slight natural resting S-curve along Y so it reads 3D even at rest
+            y = 0.018 * math.sin(v * math.pi)
+            row.append(bm.verts.new((x, y, z)))
+        grid.append(row)
+    for iz in range(nz):
+        for ix in range(nx):
+            bm.faces.new((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]))
+    parts.append(make_bmesh_object("sb_cloth", bm, mat=mats["banner_cinnabar"], smooth=True))
+
+    # Gold header strip + bottom corner tassels (tassels move with cloth hem via vertex shader)
+    parts.append(make_box("sb_trim_top", (0.42, 0.032, 0.055), (0.35, 0.0, -0.045), mat=mats["gold"]))
+    for tx in (0.17, 0.53):
+        parts.append(make_cylinder(f"sb_tassel_{tx:.2f}", 0.022, 0.009, 0.11, (tx, 0.0, -1.14), segments=6, mat=mats["gold"]))
+
+    return join_objects(parts, "street_banner")
 
 
 def build_rock_a(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
@@ -745,6 +896,7 @@ def main() -> None:
         "roof_slate": make_material("kit_roof_slate", "#414c61", roughness=0.78),
         "roof_trim": make_material("kit_roof_trim", "#58657d", roughness=0.76),
         "cinnabar": make_material("kit_cinnabar", "#c8423b", roughness=0.66),
+        "banner_cinnabar": make_material("banner_cinnabar", "#c8423b", roughness=0.78),
         "lantern_paper": make_material("lantern_paper", "#ffd578", roughness=0.62, emission_hex="#ffba42", emission_strength=1.2),
         "bark": make_material("kit_bark", "#6b4932", roughness=0.88),
         "willow_green": make_material("kit_willow_green", "#497d4c", roughness=0.82),
@@ -771,30 +923,53 @@ def main() -> None:
         "stairs": build_stairs(mats),
         "dock": build_dock(mats),
         "ground_tile": build_ground_tile(mats),
+        # Modular living-street pieces (split static frames + animated props)
+        "lantern_hanging": build_lantern_hanging(mats),
+        "lantern_post_frame": build_lantern_post_frame(mats),
+        "lantern_string_posts": build_lantern_string_posts(mats),
+        "lantern_string_rope": build_lantern_string_rope(mats),
+        "street_banner": build_street_banner(mats),
+        "house_a_frame": build_house_a_frame(mats),
+        "house_b_frame": build_house_b_frame(mats),
+        "willow_trunk": build_willow_trunk(mats),
+        "willow_canopy": build_willow_canopy(mats),
+        "pine_trunk": build_pine_trunk(mats),
+        "pine_canopy": build_pine_canopy(mats),
     }
 
     tris = count_triangles(list(pieces.values()))
     print(f"Lantern Haven kit triangle count: {tris} (budget < 35000)")
     assert tris < 35000, f"Exceeded 35k triangle budget: {tris}"
 
-    # Temporarily arrange all 16 kit pieces tightly on a clean showcase grid for visual inspection
+    # Temporarily arrange the kit pieces tightly on a clean showcase grid for visual inspection
     gallery_pos = {
-        "ground_tile":    (-4.5,  3.8, 0.0),
-        "stage_pad_boss": (-0.2,  3.8, 0.0),
-        "house_a":        ( 3.2,  3.8, 0.0),
-        "house_b":        ( 6.1,  3.8, 0.0),
-        "pavilion":       (-4.5,  0.0, 0.0),
-        "bridge_arch":    (-0.8,  0.0, 0.0),
-        "willow":         ( 2.6,  0.0, 0.0),
-        "pine":           ( 5.4,  0.0, 0.0),
-        "lantern_string": (-4.0, -3.6, 0.0),
-        "dock":           (-0.6, -3.6, 0.0),
-        "stairs":         ( 2.0, -3.6, 0.0),
-        "stage_pad":      ( 4.0, -3.4, 0.0),
-        "lantern_post":   ( 5.4, -3.4, 0.0),
-        "rock_a":         ( 6.6, -2.8, 0.0),
-        "rock_b":         ( 6.6, -4.2, 0.0),
-        "bush":           ( 4.0, -4.7, 0.0),
+        "ground_tile":          (-4.5,  3.8, 0.0),
+        "stage_pad_boss":       (-0.2,  3.8, 0.0),
+        "house_a":              ( 3.2,  3.8, 0.0),
+        "house_b":              ( 6.1,  3.8, 0.0),
+        "pavilion":             (-4.5,  0.0, 0.0),
+        "bridge_arch":          (-0.8,  0.0, 0.0),
+        "willow":               ( 2.6,  0.0, 0.0),
+        "pine":                 ( 5.4,  0.0, 0.0),
+        "lantern_string":       (-4.0, -3.6, 0.0),
+        "dock":                 (-0.6, -3.6, 0.0),
+        "stairs":               ( 2.0, -3.6, 0.0),
+        "stage_pad":            ( 4.0, -3.4, 0.0),
+        "lantern_post":         ( 5.4, -3.4, 0.0),
+        "rock_a":               ( 6.6, -2.8, 0.0),
+        "rock_b":               ( 6.6, -4.2, 0.0),
+        "bush":                 ( 4.0, -4.7, 0.0),
+        "street_banner":        ( 8.2,  0.4, 1.5),
+        "lantern_hanging":      ( 8.2, -1.2, 1.0),
+        "lantern_post_frame":   ( 8.2, -3.4, 0.0),
+        "lantern_string_posts": (-4.0, -6.6, 0.0),
+        "lantern_string_rope":  (-4.0, -6.6, 0.0),
+        "house_a_frame":        ( 3.2,  7.2, 0.0),
+        "house_b_frame":        ( 6.1,  7.2, 0.0),
+        "willow_trunk":         ( 0.0, -6.6, 0.0),
+        "willow_canopy":        ( 2.6, -6.6, 0.0),
+        "pine_trunk":           ( 5.0, -6.6, 0.0),
+        "pine_canopy":          ( 7.0, -6.6, 0.0),
     }
     for name, pos in gallery_pos.items():
         pieces[name].location = Vector(pos)

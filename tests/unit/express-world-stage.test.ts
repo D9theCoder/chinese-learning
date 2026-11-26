@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ usePathname: () => "/express" }));
 
 import { sceneForPath } from "@/components/express/world/stage/WorldStageHost";
+import { catenaryOffset, lanternSwing } from "@/components/express/world/stage/street";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { biomeFor, biomes, chartSky, globeFor, globes, groundBackdrop } from "@/components/express/world/stage/biomes";
@@ -54,5 +55,24 @@ describe("world stage scenes", () => {
       if (look.ring) expect(look.ring.outer).toBeLessThan(1.95);
     }
     expect(globeFor("unknown")).toBe(globes["hsk-1"]);
+  });
+
+  it("drives living street lantern and catenary motion deterministically and holds still at rest", () => {
+    expect(lanternSwing(4.2, 0.3, -6.2, false, 0)).toEqual({ rx: 0, rz: 0, dz: 0 });
+    expect(catenaryOffset(4.2, 0, -6.2, false)).toBe(0);
+
+    // Rope endpoints stay pinned to the posts at |u| = 1.
+    expect(catenaryOffset(3.5, -1, -6.2, true)).toBe(0);
+    expect(catenaryOffset(3.5, 1, -6.2, true)).toBe(0);
+
+    const a = lanternSwing(2.5, 0.42, -3.2, true, 0);
+    const b = lanternSwing(2.5, 0.42, -3.2, true, 0);
+    expect(a).toEqual(b);
+
+    const later = lanternSwing(4.0, 0.42, -3.2, true, 0);
+    expect(later).not.toEqual(a);
+    expect(Math.abs(a.rz)).toBeLessThan(0.2);
+    expect(Math.abs(a.rx)).toBeLessThan(0.1);
+    expect(Math.abs(a.dz)).toBeLessThan(0.08);
   });
 });

@@ -52,24 +52,19 @@ export function WorldStageHost({ children }: { children: ReactNode }) {
   if (!routeScene) return children;
   const scene: StageScene =
     override && routeScene.kind === "orbit" && routeScene.planetId === override ? { kind: "street", planetId: override } : routeScene;
-  // Levels, duels and the boss sit on a still sky: nothing moves behind Hanzi.
-  const segments = pathname.split("/").filter(Boolean).slice(1);
-  const world = parseWorldPath(segments);
-  const still = world?.kind === "level" || world?.kind === "assessment" || world?.kind === "boss";
   return (
     <div className="world-host relative isolate flex flex-1 flex-col">
-      <WorldSky scene={scene} still={still} />
+      <WorldSky scene={scene} />
       <div className="relative z-[1] flex flex-1 flex-col">{children}</div>
     </div>
   );
 }
 
-function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
+function WorldSky({ scene }: { scene: StageScene }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<WorldStage | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const latest = useRef(scene);
-  const stillRef = useRef(still);
   const applyMotion = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -89,7 +84,7 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
         const apply = () => {
           created.setMotion(motionAllowed() && !Number.isFinite(frozen));
-          created.setAmbient(!stillRef.current);
+          created.setAmbient(true);
         };
         applyMotion.current = apply;
         created.setScene(latest.current, { instant: true });
@@ -130,10 +125,6 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
     latest.current = next;
     stage.current?.setScene(next);
   }, [key]);
-  useEffect(() => {
-    stillRef.current = still;
-    applyMotion.current();
-  }, [still]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-clip bg-night-deep" data-world-stage={status}>
