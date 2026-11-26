@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { WorldButton } from "@/components/express/world/ui/controls";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -55,7 +55,7 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
       <h1 className="sr-only">{title}</h1>
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-6">
         {isGeChan ? (
-          <GeChanSprite ground="night" mood="neutral" className="aspect-[2/3] h-[clamp(150px,30dvh,260px)] w-auto" />
+          <CastFigure castId="ge-chan" priority className="h-[clamp(150px,30dvh,260px)] w-auto" />
         ) : null}
         <div className="grid max-w-md gap-2 text-center" aria-live="polite">
           <p className="m-0 text-(length:--type-label) font-semibold text-on-night-muted">{line.name}</p>

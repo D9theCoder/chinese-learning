@@ -392,7 +392,7 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss not defeated" })).toBeTruthy();
     });
     expect(document.querySelector('[data-boss-art][data-state="triumphant"]')).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="worried"]')).toBeTruthy();
+    expect(document.querySelector('[data-cast="ge-chan"][data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
     await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true));
     expect(soundSpy).toHaveBeenCalledWith("shieldCrack", true);
@@ -448,7 +448,7 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss defeated" })).toBeTruthy();
     });
     expect(document.querySelector('[data-boss-art][data-state="defeated"]')).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="cheer"]')).toBeTruthy();
+    expect(document.querySelector('[data-cast="ge-chan"][data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
     await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true));
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);

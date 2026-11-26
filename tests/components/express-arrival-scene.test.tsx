@@ -20,11 +20,11 @@ describe("ArrivalScene", () => {
     render(<ArrivalScene planetId="hsk-1" title="Lantern Haven" lines={lines} onDone={done} />);
     expect(screen.getByRole("region", { name: "Arrival" })).toBeTruthy();
     expect(screen.getByText("So this is Lantern Haven!")).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"]')).toBeTruthy();
+    expect(document.querySelector('[data-cast="ge-chan"]')).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByText("Xiao Deng")).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"]')).toBeNull();
+    expect(document.querySelector('[data-cast="ge-chan"]')).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.queryByRole("button", { name: "Skip the scene" })).toBeNull();

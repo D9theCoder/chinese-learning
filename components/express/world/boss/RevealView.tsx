@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { Progress } from "@/components/ui/progress";
 import { Seal } from "@/components/ui/seal";
 import { Confetti } from "@/components/writing/Confetti";
@@ -163,7 +163,7 @@ export function RevealView({
       {reveal.done ? (
         <>
           <div className="flex items-end gap-1">
-            <GeChanSprite ground="night" mood={passed ? "cheer" : "worried"} className="-mb-1 aspect-[2/3] h-28 w-auto shrink-0" />
+            <CastFigure castId="ge-chan" mood={passed ? "cheer" : "worried"} className="-mb-1 h-28 w-auto shrink-0" />
             <p className="relative m-0 mb-2 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night before:absolute before:bottom-4 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
               {line}
             </p>
