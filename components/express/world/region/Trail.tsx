@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { BossArt } from "@/components/express/world/art/BossArt";
-import { BossShadow } from "@/components/express/world/art/boss-shadow/BossShadow";
+import { BossStill } from "@/components/express/world/cast/BossStill";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { hasDiorama } from "@/components/express/world/stage/biomes";
 import {
@@ -35,7 +34,7 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
  * platform. The links here are the pads' hit areas, each with a small badge,
  * and every label sits on an opaque plaque. Without WebGL, or on a planet
  * without a diorama, the trail draws itself flat: raised tiles, the route,
- * the boss's portrait and Ge-chan beside the next stop.
+ * the boss's portrait (a still of its 3D model) and Ge-chan beside the next stop.
  */
 export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; planetId: string; regionKey: string }) {
   const t = useT();
@@ -177,9 +176,9 @@ function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; 
           {stop.kind === "level" ? (
             <span aria-hidden="true">{stop.index}</span>
           ) : stop.kind === "duel" ? (
-            <BossShadow className="size-11" />
+            <BossStill state="shadow" className="size-12" />
           ) : (
-            <BossArt state={stop.state === "defeated" ? "defeated" : "idle"} className="size-20" />
+            <BossStill state={stop.state === "defeated" ? "defeated" : "active"} className="size-21" />
           )}
         </WorldLink>
       ) : (
@@ -198,7 +197,7 @@ function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; 
                 stop.state === "done" || stop.state === "scored" ? "bg-on-night text-night-deep" : "bg-night text-on-night ring-1 ring-gold-deep",
               )}
             >
-              {stop.kind === "level" ? stop.index : <BossShadow className="size-6" />}
+              {stop.kind === "level" ? stop.index : <BossStill state="shadow" className="size-7" />}
             </span>
           )}
         </Link>
