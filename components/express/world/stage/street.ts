@@ -142,6 +142,8 @@ export type StreetLayer = {
   settle(): void;
   setMotion(allowed: boolean): void;
   resize(width: number, height: number, dpr: number): void;
+  /** Paints the street again after the WebGL context comes back. */
+  restore(): void;
   /** True while the street is showing, fading or being built. */
   active(): boolean;
   dispose(): void;
@@ -455,6 +457,9 @@ export function createStreet(renderer: WebGLRenderer, onChange: () => void): Str
         built.camera.aspect = width / height;
         aim(built.camera);
       }
+      dirty = true;
+    },
+    restore() {
       dirty = true;
     },
     active() {

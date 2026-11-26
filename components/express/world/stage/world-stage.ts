@@ -19,7 +19,7 @@ import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
-import { currentDiorama, onAnchorsChange } from "./planet-anchors";
+import { currentDiorama, markDioramaFailed, onAnchorsChange } from "./planet-anchors";
 
 /**
  * The world stage: one WebGL canvas that lives behind every Express world screen
@@ -445,10 +445,15 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const globes = createGlobeLayer(renderer, canvas, () => redraw());
   // A region's 3D diorama, loaded once a trail asks for one.
   let diorama: DioramaLayer | null = null;
-  let dioramaLoading = false;
+  let dioramaChunk: "idle" | "loading" | "failed" = "idle";
   const ensureDiorama = () => {
-    if (diorama || dioramaLoading || !currentDiorama()) return;
-    dioramaLoading = true;
+    const spec = currentDiorama();
+    if (diorama || !spec) return;
+    // Without the diorama's code no region can be laid in 3D: each trail that
+    // asks is told so, and draws itself flat (a reload tries afresh).
+    if (dioramaChunk === "failed") return markDioramaFailed(spec.planetId);
+    if (dioramaChunk === "loading") return;
+    dioramaChunk = "loading";
     import("./diorama")
       .then(({ createDiorama }) => {
         if (disposed) return;
@@ -458,7 +463,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         request();
       })
       .catch(() => {
-        dioramaLoading = false;
+        dioramaChunk = "failed";
+        const now = currentDiorama();
+        if (now) markDioramaFailed(now.planetId);
       });
   };
   // The planet's lesson street, loaded the first time a lesson needs one.
@@ -478,7 +485,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         request();
       })
       .catch(() => {
-        streetLoading = false;
+        // Left loading: a chunk that failed once is not asked for every frame.
       });
   };
   let prefetch: ReturnType<typeof setTimeout> | null = null;
@@ -672,7 +679,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const onRestored = () => {
     nebulaDirty = true;
     globes.restore();
-    request();
+    // The street was painted once; a lost context took it, so paint it again.
+    street?.restore();
+    redraw();
   };
   const stopWatching = onAnchorsChange(() => request());
   canvas.addEventListener("webglcontextlost", onLost);

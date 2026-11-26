@@ -138,8 +138,10 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-clip bg-night-deep" data-world-stage={status}>
       {/* The sky stays the size of the screen while a long page (results, an
-          answer key) scrolls over it, so the street never slides out of view. */}
-      <div className="sticky top-0 h-full max-h-dvh">
+          answer key) scrolls over it, so the street never slides out of view.
+          The large viewport unit stays put as a phone's address bar comes and
+          goes, so the canvas is not resized and repainted mid-scroll. */}
+      <div className="sticky top-0 h-full max-h-lvh">
         {status === "failed" ? (
           scene.kind === "ground" || scene.kind === "street" ? (
             <GroundBackdrop planetId={scene.planetId} />
