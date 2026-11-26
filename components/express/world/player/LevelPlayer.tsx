@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { Progress } from "@/components/ui/progress";
+import { ResultBandHost, ResultBandHostProvider } from "@/components/ui/result-band";
 import { WorldBackButton, WorldButton, WorldLink } from "@/components/express/world/ui/controls";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
 import { worldHref } from "@/lib/express/routes";
@@ -167,7 +168,8 @@ export function LevelPlayer({
   const mood = !currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried";
 
   return (
-    <div className={cn("world-player", className)} data-world-screen="level" data-completed={session.completed}>
+    <ResultBandHostProvider>
+      <div className={cn("world-player", className)} data-world-screen="level" data-completed={session.completed}>
       <header className="world-player-header">
         <WorldBackButton href={regionHref} leave label={t("Close level and return to region")} />
         <div className="world-player-progress">
@@ -249,6 +251,8 @@ export function LevelPlayer({
           ) : null}
         </footer>
       ) : null}
-    </div>
+      <ResultBandHost />
+      </div>
+    </ResultBandHostProvider>
   );
 }

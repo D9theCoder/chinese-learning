@@ -192,6 +192,31 @@
 .world-tip:not(:has(.world-tip-figure)) .world-tip-card::before {
   display: none;
 }
+/* On narrow phones, stack the speaker above the card so wide cast figures
+   (such as Xiao Deng) do not squeeze the tip text into a narrow strip. */
+@media (max-width: 480px) {
+  .world-tip {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 10px;
+  }
+  .world-tip-figure {
+    height: clamp(110px, 18dvh, 148px);
+    margin-bottom: 0;
+  }
+  .world-tip-card {
+    width: 100%;
+  }
+  .world-tip-card::before {
+    left: 50%;
+    top: -7px;
+    bottom: auto;
+    margin-left: -6px;
+    border-left: 1px solid rgb(227 181 79 / 0.38);
+    border-top: 1px solid rgb(227 181 79 / 0.38);
+    border-bottom: 0;
+  }
+}
 .world-tip-speaker {
   font-size: var(--type-label);
   font-weight: 650;
@@ -245,8 +270,14 @@
   .world-practice-mascot {
     display: block;
     position: absolute;
-    right: calc(100% + 36px);
+    right: calc(100% + 16px);
     bottom: 0;
+    height: 205px;
+  }
+}
+@media (min-width: 1380px) {
+  .world-practice-mascot {
+    right: calc(100% + 36px);
     height: 230px;
   }
 }

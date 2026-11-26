@@ -31,6 +31,13 @@ describe("star chart layouts", () => {
     expect(layout.orbits.radii).toHaveLength(layout.orbits.opacities.length);
   });
 
+  it("leaves vertical room below every portrait planet for its two-line label", () => {
+    for (const slot of portraitChart.slots) {
+      const labelTop = slot.y + slot.size / 2 + 6;
+      expect(portraitChart.height - labelTop).toBeGreaterThanOrEqual(70);
+    }
+  });
+
   it("converts stage units to percents", () => {
     expect(pct(195, 390)).toBe("50%");
     expect(pct(1, 3)).toBe("33.33%");

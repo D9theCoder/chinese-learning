@@ -20,7 +20,9 @@ import { cn } from "cn";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
-const DESKTOP_QUERY = "(min-width: 1024px)";
+// Matches Tailwind's `--breakpoint-lg: 1040px` in app/styles/tokens.css so the
+// 3D diorama, scroll target, and HTML stops swap layouts at the exact same width.
+const DESKTOP_QUERY = "(min-width: 1040px)";
 
 /**
  * A region's trail, climbing a scrolling stage to the boss. Positions are

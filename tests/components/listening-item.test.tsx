@@ -115,4 +115,16 @@ describe("ListeningItem", () => {
     expect(wrongTile.getAttribute("data-state")).toBe("default");
     expect(screen.queryByText("Correct")).toBeNull();
   });
+
+  it("spans the fifth option across both columns for five-option tone questions", async () => {
+    stubSpeech();
+    const fiveOptions = [
+      ...options,
+      { id: "4", label: "Neutral tone" },
+    ];
+    render(item({ options: fiveOptions }));
+    await screen.findByRole("button", { name: "Play the word" });
+    const fifth = screen.getByRole("button", { name: /Neutral tone/ });
+    expect(fifth.className).toContain("col-span-2");
+  });
 });

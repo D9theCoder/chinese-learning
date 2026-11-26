@@ -80,7 +80,7 @@ export function Constellation({ regions }: { regions: readonly LandingRegion[] }
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute",
+                    "pointer-events-none absolute [text-shadow:0_1px_10px_rgb(10_15_28/0.95),0_0_4px_rgb(10_15_28/0.9)]",
                     region.state === "lit"
                       ? "top-6 left-0 w-44 -translate-x-1/2 text-center"
                       : cn(

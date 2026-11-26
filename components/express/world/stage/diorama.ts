@@ -57,7 +57,8 @@ const BOSS_PAD_TOP = 0.79 * BOSS_PAD_SCALE;
 const BOSS_BODY = 0.72 * BOSS_SCALE;
 /** One hop from a pad to the next; a longer way is several hops. */
 const HOP_SECONDS = 0.6;
-const DESKTOP_QUERY = "(min-width: 1024px)";
+/** Matches Tailwind's `--breakpoint-lg: 1040px` in app/styles/tokens.css. */
+const DESKTOP_QUERY = "(min-width: 1040px)";
 
 /** The ground point (world units) whose point `h` units up shows at trail pixel (x, y). */
 const groundAt = (x: number, y: number, h = 0) => new Vector3(x / K, 0, (y / K + h * COS) / SIN);
@@ -629,6 +630,10 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
     if (built) teardown(built);
     built = next;
+    // The newly constructed group starts at (0, 0, 0); clear cached geometry so
+    // the next measure() always positions it against the scroller.
+    lastOrigin = "";
+    lastCrop = "";
     scene.add(root);
     spec.element.dataset.diorama = "ready";
     onChange();
