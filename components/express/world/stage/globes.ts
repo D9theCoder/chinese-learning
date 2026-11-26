@@ -219,6 +219,13 @@ type Globe = {
    * so it scrolls and zooms with the page without trailing behind.
    */
   glide: number;
+  /**
+   * Whether the globe's last anchor left with its screen (removed from the
+   * page or unregistered), as opposed to being hidden by layout (the star
+   * chart's phone and desktop compositions swapping at the breakpoint). Only a
+   * real hand-off glides.
+   */
+  handoff: boolean;
   phase: number;
   locked: number;
   /** The light turns between the chart's sun and a hero's dusk as the planet glides. */
@@ -332,6 +339,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       alpha: 0,
       orphaned: null,
       glide: 0,
+      handoff: false,
       phase: phaseOf(spec.planetId),
       locked: spec.locked ? 1 : 0,
       light: (spec.hero ? DUSK : SUN).clone(),
@@ -362,7 +370,8 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       const origin = canvas.getBoundingClientRect();
       let changed = false;
       const visible: { element: HTMLElement; spec: AnchorSpec; box: Box }[] = [];
-      for (const [element, spec] of currentAnchors()) {
+      const anchors = currentAnchors();
+      for (const [element, spec] of anchors) {
         const box = boxOf(element, origin);
         if (box) visible.push({ element, spec, box });
       }
@@ -371,6 +380,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       const seen = new Set(visible.map((anchor) => anchor.element));
       for (const globe of globes) {
         if (globe.element && !seen.has(globe.element)) {
+          globe.handoff = !globe.element.isConnected || !anchors.has(globe.element);
           globe.element = null;
           globe.orphaned = 0;
           changed = true;
@@ -384,7 +394,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           if (leaving) {
             leaving.element = element;
             leaving.orphaned = null;
-            leaving.glide = GLIDE_SECONDS;
+            leaving.glide = leaving.handoff ? GLIDE_SECONDS : 0;
             leaving.lightEase = 0.02;
             globe = leaving;
           } else {
