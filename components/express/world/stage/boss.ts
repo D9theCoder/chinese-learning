@@ -43,6 +43,8 @@ export type BossLayer = {
   showing(): boolean;
   /** The painted square in CSS px from the canvas's top left, or null. */
   box(): { x: number; y: number; size: number } | null;
+  /** The context is lost: the screen shows the boss's still until a draw lands again. */
+  lost(): void;
   dispose(): void;
 };
 
@@ -267,6 +269,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       return changed;
     },
     draw(time) {
+      if (renderer.getContext().isContextLost()) return;
       if (!anchor || !built || built.key !== `${anchor.spec.planetId}:${anchor.spec.shadow ? "shadow" : "boss"}`) return;
       // Past 2x the boss is no sharper at this size, only dearer to draw.
       const pixels = Math.max(2, Math.round(anchor.size * Math.min(dpr, 2)));
@@ -307,6 +310,11 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     },
     box() {
       return painted && anchor ? { x: anchor.x, y: anchor.y, size: anchor.size } : null;
+    },
+    lost() {
+      markPainted(null);
+      lastBox = "";
+      lastSpec = "";
     },
     dispose() {
       disposed = true;

@@ -748,6 +748,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     event.preventDefault();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    // The boss's square shows its still until the context is back.
+    boss?.lost();
   };
   const onRestored = () => {
     nebulaDirty = true;
@@ -805,8 +807,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
-        // Keep watching planet anchors so a still sky still follows layout.
-        if (globes.active() || diorama?.active()) request();
+        // Keep watching planet and boss anchors so a still sky still follows layout and scrolling.
+        if (globes.active() || diorama?.active() || boss?.active()) request();
       } else request();
     },
     setAmbient(value) {
