@@ -141,3 +141,23 @@ export const biomes: Record<string, Biome> = {
 export function biomeFor(planetId: string | null): Biome {
   return (planetId && biomes[planetId]) || biomes["hsk-1"];
 }
+
+const css = ([r, g, b]: Rgb, alpha = 1) =>
+  `rgb(${Math.round(r * 255)} ${Math.round(g * 255)} ${Math.round(b * 255)} / ${alpha})`;
+
+/**
+ * The ground sky as plain CSS, for when the live stage cannot run (no WebGL,
+ * or its module failed to load): the planet's sky gradient, its low glow and
+ * two ridge colours, so a region never falls back to outer space.
+ */
+export function groundBackdrop(ground: GroundSky) {
+  const near: Rgb = [ground.ridge[0] * 0.55, ground.ridge[1] * 0.55, ground.ridge[2] * 0.55];
+  return {
+    sky: [
+      `radial-gradient(120% 55% at 50% 80%, ${css(ground.glow, 0.5)}, transparent 62%)`,
+      `linear-gradient(180deg, ${css(ground.top)} 0%, ${css(ground.horizon)} 82%)`,
+    ].join(", "),
+    far: css(ground.ridge),
+    near: css(near),
+  };
+}

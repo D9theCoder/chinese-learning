@@ -6,6 +6,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { parseWorldPath } from "@/lib/express/routes";
 import { motionAllowed } from "@/lib/express/world/motion";
 import planetFile from "@/lib/express/world/planets.json";
+import { biomeFor, groundBackdrop } from "./biomes";
 import type { StageScene, WorldStage } from "./world-stage";
 
 const firstPlanet = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
@@ -124,12 +125,31 @@ function WorldSky({ scene, still }: { scene: StageScene; still: boolean }) {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-night-deep" data-world-stage={status}>
-      {status === "failed" ? <Starfield className="absolute inset-0 size-full" /> : null}
+      {status === "failed" ? (
+        scene.kind === "ground" ? (
+          <GroundBackdrop planetId={scene.planetId} />
+        ) : (
+          <Starfield className="absolute inset-0 size-full" />
+        )
+      ) : null}
       <canvas
         ref={canvas}
         className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-out data-[ready]:opacity-100"
         data-ready={status === "ready" ? "" : undefined}
       />
+    </div>
+  );
+}
+
+/** A planet's ground sky without the live stage: its sky, glow and ridges. */
+function GroundBackdrop({ planetId }: { planetId: string | null }) {
+  const colours = groundBackdrop(biomeFor(planetId).ground);
+  return (
+    <div className="absolute inset-0" style={{ background: colours.sky }} data-ground-backdrop="">
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[38%] w-full">
+        <path d="M0 14 C10 8 18 11 27 7 C37 3 46 10 56 8 C67 6 75 2 86 7 C92 9 96 8 100 6 V30 H0 Z" fill={colours.far} />
+        <path d="M0 21 C9 17 17 20 28 16 C39 13 47 19 59 17 C70 15 80 12 90 16 C95 18 98 17 100 16 V30 H0 Z" fill={colours.near} />
+      </svg>
     </div>
   );
 }
