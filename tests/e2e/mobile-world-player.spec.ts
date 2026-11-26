@@ -50,6 +50,13 @@ function exactTileText(text: string): RegExp {
   return new RegExp(`^\\s*\\d*\\s*${escaped}\\s*\\d*\\s*$`);
 }
 
+/** Boss fights ask pooled pinyin-choice items as typed pinyin (lib/express/world/session.ts). */
+function asBossItem(item: RegionItem): RegionItem {
+  return item.type === "pinyin-choice"
+    ? { id: item.id, origin: item.origin, type: "typed-pinyin", levels: item.levels, hanzi: item.hanzi, answer: item.answer }
+    : item;
+}
+
 async function solveActiveItem(page: Page, item: RegionItem, right: boolean, deferred: boolean) {
   switch (item.type) {
     case "listen-choose":
@@ -342,7 +349,7 @@ test.describe("Express world player E2E", () => {
     await page.getByRole("button", { name: "Start the fight", exact: true }).click();
 
     for (let i = 0; i < bossItems1.length; i++) {
-      const item = poolById.get(bossItems1[i])!;
+      const item = asBossItem(poolById.get(bossItems1[i])!);
       // On handwriting fail path, skip or draw intentionally wrong strokes (3+ misses / or let fail on non-handwriting)
       if (item.type === "handwriting") {
         // Draw bottom-to-top bogus strokes 5 times so HanziWriter advances or fails cleanly?
@@ -375,7 +382,7 @@ test.describe("Express world player E2E", () => {
     const bossItems2 = bossSession2!.paper!.itemIds;
 
     for (let i = 0; i < bossItems2.length; i++) {
-      const item = poolById.get(bossItems2[i])!;
+      const item = asBossItem(poolById.get(bossItems2[i])!);
       await solveActiveItem(page, item, true, true);
       if (i < bossItems2.length - 1) {
         await page.getByRole("button", { name: "Next", exact: true }).click();
