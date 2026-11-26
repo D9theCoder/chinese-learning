@@ -3,8 +3,9 @@ import { cn } from "cn";
 
 /**
  * The cast as pictures: 3D-style chibi stills (`public/world/cast/`) cut from
- * the co-worker's turnarounds until the rendered models replace them; their
- * provenance is in docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
+ * the co-worker's generated turnarounds, kept over Blender renders of the
+ * models because they read better at these sizes; their provenance is in
+ * docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
  * `bust` is head and shoulders (chat bubbles), `full` the standing figure
  * (tips, the player, celebrations).
  */

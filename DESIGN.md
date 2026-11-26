@@ -630,18 +630,21 @@ CI with no design check. The owner's review found:
 
 **Art and motion.** Characters and planets are 3D (owner direction
 2026-11-26). The cast are chibi models built by Blender script
-(`public/world/models/`, scripts in `scripts/art/`). Screens show them as stills
-rendered from those models through `CastFigure` (`components/express/world/cast/`:
-`variant` `full` | `bust`; `mood` `neutral` | `cheer` | `worried`, played as
-motion on the same picture). Where a scene has a 3D stage, the models are live
-in it (Ge-chan on the region diorama). The hand-drawn SVG left is interface
-art, one item per call and per commit (CLAUDE.md "Complex SVG work"), in
-traceable folders under `components/express/world/art/`, each with a README
-listing its parts, layers and motion: `frames/armillary/`, `lantern-star/` (dim,
-current, lit), `bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated,
-triumphant; it moves to 3D next), `boss-shield/`, `boss-fx/` (hit, partial hit,
-whiff) and `boss-shadow/`. Colours inside the art are palette literals, not
-variables.
+(`public/world/models/`, scripts in `scripts/art/`), live wherever a scene has a
+3D stage (Ge-chan on the region diorama). Flat screens show them as 3D-style
+stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
+`bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
+picture). The stills are the co-worker's generated turnarounds (provenance in
+`docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`), kept
+over Blender renders of the models, which read worse at these sizes.
+
+The hand-drawn SVG left is interface art, one item per call and per commit
+(CLAUDE.md "Complex SVG work"), in traceable folders under
+`components/express/world/art/`, each with a README listing its parts, layers
+and motion: `frames/armillary/`, `lantern-star/` (dim, current, lit),
+`bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated, triumphant;
+it moves to 3D next), `boss-shield/`, `boss-fx/` (hit, partial hit, whiff) and
+`boss-shadow/`. Colours inside the art are palette literals, not variables.
 
 The six planets are 3D globes (owner direction 2026-11-26), painted by the
 world stage in its one canvas at the boxes of `PlanetGlobe` anchors
