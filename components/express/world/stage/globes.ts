@@ -352,11 +352,22 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
     measure() {
       const origin = canvas.getBoundingClientRect();
       let changed = false;
-      const seen = new Set<HTMLElement>();
+      const visible: { element: HTMLElement; spec: AnchorSpec; box: Box }[] = [];
       for (const [element, spec] of currentAnchors()) {
         const box = boxOf(element, origin);
-        if (!box) continue;
-        seen.add(element);
+        if (box) visible.push({ element, spec, box });
+      }
+      // Let go of the anchors that left first, so a planet leaving one screen
+      // and arriving on the next in the same frame glides instead of doubling.
+      const seen = new Set(visible.map((anchor) => anchor.element));
+      for (const globe of globes) {
+        if (globe.element && !seen.has(globe.element)) {
+          globe.element = null;
+          globe.orphaned = 0;
+          changed = true;
+        }
+      }
+      for (const { element, spec, box } of visible) {
         let globe = globes.find((candidate) => candidate.element === element);
         if (!globe) {
           // The same planet leaving another screen glides here instead of popping.
@@ -380,13 +391,6 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           changed = true;
         }
       }
-      for (const globe of globes) {
-        if (globe.element && !seen.has(globe.element)) {
-          globe.element = null;
-          globe.orphaned = 0;
-          changed = true;
-        }
-      }
       return changed;
     },
     step(dt) {
@@ -395,7 +399,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       for (const globe of [...globes]) {
         if (globe.orphaned !== null) {
           globe.orphaned += dt;
-          globe.alpha = Math.max(0, globe.alpha - dt * 3.5);
+          globe.alpha = motion ? Math.max(0, globe.alpha - dt * 3.5) : 0;
           // Wait a moment for the planet to reappear on the next screen.
           if (globe.alpha === 0 && globe.orphaned > 1.2) {
             remove(globe);
@@ -405,6 +409,8 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
           continue;
         }
         const wantAlpha = globe.spec.hidden ? 0 : 1;
+        // With motion off a planet appears and leaves at once.
+        if (!motion) globe.alpha = wantAlpha;
         if (globe.alpha !== wantAlpha) {
           const next = globe.alpha + Math.sign(wantAlpha - globe.alpha) * dt * 3;
           globe.alpha = wantAlpha > globe.alpha ? Math.min(wantAlpha, next) : Math.max(wantAlpha, next);
