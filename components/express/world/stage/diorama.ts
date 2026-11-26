@@ -34,7 +34,7 @@ import {
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { regionKits, type RegionKit } from "./biomes";
-import { currentDiorama, type DioramaSpec, type DioramaStop } from "./planet-anchors";
+import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
 /**
  * A region as a little 3D world (owner, 2026-11-26: "inside a planet ... the
@@ -442,11 +442,17 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     try {
       gltfs = await Promise.all([loadModel(kit.kit), loadModel(kit.mascot), loadModel(kit.boss)]);
     } catch {
-      building = null;
+      if (building === signature) building = null;
+      // The trail goes flat and nothing asks for the models again this session.
+      markDioramaFailed(spec.planetId);
       return;
     }
-    if (disposed || building !== signature || currentDiorama() !== spec) return;
+    // A newer build took over: leave its token alone.
+    if (disposed || building !== signature) return;
     building = null;
+    // The trail left (or came back as a new spec) while the models loaded;
+    // measure() starts a build for whatever spec is current.
+    if (currentDiorama() !== spec) return;
     const [kitModel, mascotModel, bossModel] = gltfs;
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const layout = desktop ? spec.desktop : spec.phone;
@@ -802,7 +808,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     measure() {
       const spec = currentDiorama();
       let changed = false;
-      if (!spec || !regionKits[spec.planetId]) {
+      if (!spec || !regionKits[spec.planetId] || dioramaFailed(spec.planetId)) {
         if (built) {
           leaving = built;
           built = null;

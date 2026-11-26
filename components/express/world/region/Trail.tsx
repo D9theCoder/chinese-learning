@@ -6,7 +6,13 @@ import { BossArt } from "@/components/express/world/art/BossArt";
 import { BossShadow } from "@/components/express/world/art/boss-shadow/BossShadow";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { hasDiorama } from "@/components/express/world/stage/biomes";
-import { clearDiorama, setDiorama, useStageStatus, type DioramaStop } from "@/components/express/world/stage/planet-anchors";
+import {
+  clearDiorama,
+  setDiorama,
+  useDioramaFailed,
+  useStageStatus,
+  type DioramaStop,
+} from "@/components/express/world/stage/planet-anchors";
 import { WorldLink } from "@/components/express/world/ui/controls";
 import { Stars } from "@/components/express/world/ui/Stars";
 import { trailPath, type LabelSide, type Trail as TrailModel, type TrailLayout, type TrailStop } from "@/lib/express/world/trail";
@@ -34,7 +40,8 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; planetId: string; regionKey: string }) {
   const t = useT();
   const status = useStageStatus();
-  const flat = status === "failed" || !hasDiorama(planetId);
+  const modelsFailed = useDioramaFailed(planetId);
+  const flat = status === "failed" || !hasDiorama(planetId) || modelsFailed;
   const scroller = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const nextIndex = Math.max(0, trail.stops.findIndex((stop) => stop.next));

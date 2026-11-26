@@ -7,7 +7,7 @@ import { regionNodes } from "@/lib/express/world/planets";
 import { db } from "@/lib/storage/db.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 import { act } from "@testing-library/react";
-import { currentDiorama, setStageStatus } from "@/components/express/world/stage/planet-anchors";
+import { currentDiorama, markDioramaFailed, setStageStatus } from "@/components/express/world/stage/planet-anchors";
 
 const REVISION = "c".repeat(64);
 const envelope = <T,>(data: T) => ({ corpus_revision: REVISION, express_revision: REVISION, data, coverage: {} });
@@ -157,5 +157,16 @@ describe("RegionScreen trail in the planet's 3D world", () => {
     expect(document.querySelector('[data-trail="flat"]')).toBeTruthy();
     expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy();
     expect(document.querySelector('a[data-stop="boss"] [data-boss-art]')).toBeTruthy();
+  });
+
+  // Keep this test last: a planet's model failure lasts the whole session.
+  it("goes flat when the region's models fail to load, instead of leaving bare links", async () => {
+    render(<RegionScreen planetId="hsk-1" order={1} />);
+    await screen.findByRole("link", { name: "Level 1, Say hello, next" });
+    expect(document.querySelector('[data-trail="diorama"]')).toBeTruthy();
+
+    act(() => markDioramaFailed("hsk-1"));
+    expect(document.querySelector('[data-trail="flat"]')).toBeTruthy();
+    expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy();
   });
 });

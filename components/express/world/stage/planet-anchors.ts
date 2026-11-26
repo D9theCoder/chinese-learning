@@ -113,3 +113,30 @@ export function clearDiorama(element: HTMLElement) {
 }
 
 export const currentDiorama = () => diorama;
+
+/**
+ * Planets whose region models failed to load (offline on a first visit, say).
+ * Their trails draw themselves flat for the rest of the session, and the stage
+ * stops asking for the models again; a reload tries afresh.
+ */
+const failedDioramas = new Set<string>();
+const failedListeners = new Set<() => void>();
+
+export function markDioramaFailed(planetId: string) {
+  if (failedDioramas.has(planetId)) return;
+  failedDioramas.add(planetId);
+  for (const listener of failedListeners) listener();
+}
+
+export const dioramaFailed = (planetId: string) => failedDioramas.has(planetId);
+
+const subscribeFailed = (listener: () => void) => {
+  failedListeners.add(listener);
+  return () => {
+    failedListeners.delete(listener);
+  };
+};
+
+export function useDioramaFailed(planetId: string) {
+  return useSyncExternalStore(subscribeFailed, () => failedDioramas.has(planetId), () => false);
+}
