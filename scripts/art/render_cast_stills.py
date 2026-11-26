@@ -738,6 +738,10 @@ def render_boss_hsk1(variant: str) -> None:
 def main() -> None:
     os.makedirs(RAW_OUT_DIR, exist_ok=True)
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "ge-chan" in args:
+        render_ge_chan()
+        print(f"Rendered raw PNG stills to {RAW_OUT_DIR}")
+        return
     if "boss" not in args:
         render_ge_chan()
         render_a_zhu()
