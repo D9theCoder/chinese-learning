@@ -6,6 +6,7 @@ import { HandwritingItem } from "./HandwritingItem";
 import { ListenChooseItem } from "./ListenChooseItem";
 import { MatchPairsItem } from "./MatchPairsItem";
 import { MeaningChoiceItem } from "./MeaningChoiceItem";
+import { PinyinChoiceItem } from "./PinyinChoiceItem";
 import { ReverseChoiceItem } from "./ReverseChoiceItem";
 import { ScrambleItem } from "./ScrambleItem";
 import { ToneListenItem } from "./ToneListenItem";
@@ -28,6 +29,8 @@ export function WorldItemRenderer(props: WorldItemProps) {
       return <ScrambleItem {...props} item={item} />;
     case "fill-blank":
       return <FillBlankItem {...props} item={item} />;
+    case "pinyin-choice":
+      return <PinyinChoiceItem {...props} item={item} />;
     case "typed-pinyin":
       return <TypedPinyinItem {...props} item={item} />;
     case "handwriting":

@@ -290,6 +290,17 @@ export type Item =
   | {
       id: Slug;
       origin: "authored";
+      type: "pinyin-choice";
+      levels: Levels;
+      hanzi: string;
+      /**
+       * Pinyin with tone marks. Normal levels and shadow duels show multiple choice; boss fights ask for typed recall.
+       */
+      answer: string;
+    }
+  | {
+      id: Slug;
+      origin: "authored";
       type: "typed-pinyin";
       levels: Levels;
       hanzi: string;

@@ -441,7 +441,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "你",
       "answer": "nǐ"
     },
@@ -555,7 +555,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "老师",
       "answer": "lǎoshī"
     },
@@ -565,7 +565,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "您好",
       "answer": "nín hǎo"
     },
@@ -715,7 +715,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "五",
       "answer": "wǔ"
     },
@@ -725,7 +725,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "一",
       "answer": "yī"
     },
@@ -844,7 +844,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "零",
       "answer": "líng"
     },
@@ -854,7 +854,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "八",
       "answer": "bā"
     },
@@ -957,7 +957,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "你们好",
       "answer": "nǐmen hǎo"
     },
@@ -967,7 +967,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "老师好",
       "answer": "lǎoshī hǎo"
     },

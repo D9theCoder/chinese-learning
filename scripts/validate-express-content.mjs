@@ -359,6 +359,7 @@ export function validateContent(inputs) {
           requireIn(label, item.options, item.answer);
           break;
         }
+        case "pinyin-choice":
         case "typed-pinyin": {
           if (/\d/u.test(item.answer)) fail(label, "write the answer with tone marks");
           const expected = pinyinOfText(item.hanzi);
