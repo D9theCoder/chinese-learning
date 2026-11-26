@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { BossStage } from "@/components/express/world/boss/BossStage";
 import { RevealView } from "@/components/express/world/boss/RevealView";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
@@ -231,7 +231,7 @@ export function PaperPlayer({
             ) : null}
           </div>
           <div className="flex items-end justify-center gap-1 [@media(max-height:700px)]:hidden">
-            <GeChanSprite ground="night" mood="neutral" className="-mb-1 aspect-[2/3] h-24 w-auto shrink-0" />
+            <CastFigure castId="ge-chan" className="-mb-1 h-24 w-auto shrink-0" />
             <p className="relative m-0 mb-2 max-w-64 rounded-2xl bg-on-night px-3.5 py-3 text-left text-(length:--type-label) leading-snug text-night before:absolute before:bottom-4 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
               {isBoss ? t("Take your time. You can do this!") : t("This is only practice. Nothing is lost if you miss.")}
             </p>
