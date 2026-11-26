@@ -50,7 +50,7 @@ export function WorldStepContent({
       const hanzi = word?.hanzi ?? step.wordId;
       const href = word?.sourceHref ?? lessonHref;
       return (
-        <div className="grid justify-items-center gap-3 text-center" data-step-kind="word">
+        <div className="world-plate grid w-full max-w-sm justify-items-center gap-3 justify-self-center text-center" data-step-kind="word">
           <div className="flex items-center justify-center gap-2.5">
             <span lang="zh-Hans" className="font-hanzi text-(length:--type-review) leading-none">
               {hanzi}
@@ -191,7 +191,7 @@ export function WorldStepContent({
       const item = poolById.get(step.itemId);
       if (!item) return null;
       return (
-        <div className="grid gap-2" data-step-kind="practice" data-item-type={item.type}>
+        <div className="world-plate grid gap-2" data-step-kind="practice" data-item-type={item.type}>
           <WorldItemRenderer
             item={item}
             words={words}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CastFigure, hasCastFigure } from "@/components/express/world/cast/CastFigure";
+import { setStreetOverride } from "@/components/express/world/stage/planet-anchors";
 import { WorldButton } from "@/components/express/world/ui/controls";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -42,6 +43,12 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
     next.current?.focus();
   }, [index]);
 
+  // Ge-chan has just landed: the scene plays in the planet's town, not in orbit.
+  useEffect(() => {
+    setStreetOverride(planetId);
+    return () => setStreetOverride(null);
+  }, [planetId]);
+
   function finish() {
     markSeen(planetId);
     onDone();
@@ -56,9 +63,10 @@ export function ArrivalScene({ planetId, title, lines, onDone }: { planetId: str
         {hasCastFigure(line.speaker) ? (
           <CastFigure key={line.speaker} castId={line.speaker} priority className="h-[clamp(150px,30dvh,260px)] w-auto" />
         ) : null}
-        <div className="grid max-w-md gap-2 text-center" aria-live="polite">
-          <p className="m-0 text-(length:--type-label) font-semibold text-on-night-muted">{line.name}</p>
-          <p className="m-0 rounded-2xl bg-on-night px-4 py-3.5 text-(length:--type-body) leading-snug text-night">{line.text}</p>
+        {/* The speaker's name sits in the bubble: over the lit street a bare label would vanish. */}
+        <div className="grid max-w-md gap-0.5 rounded-2xl bg-on-night px-4 py-3.5 text-center text-night shadow-lg" aria-live="polite">
+          <p className="m-0 text-(length:--type-label) font-semibold text-night/70">{line.name}</p>
+          <p className="m-0 text-(length:--type-body) leading-snug">{line.text}</p>
         </div>
       </div>
       <div className="relative z-10 mx-auto grid w-full max-w-md gap-2.5 p-4 pb-6">

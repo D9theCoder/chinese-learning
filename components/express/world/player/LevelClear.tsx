@@ -21,31 +21,33 @@ export function LevelClear({ earned, line }: { earned: Stars; line: string }) {
         <span className="world-clear-rays" aria-hidden="true" />
         <CastFigure castId="ge-chan" mood={moodForStars(earned)} className="world-clear-figure" priority />
       </div>
-      <h1 className="world-clear-title m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
-      <span className="world-clear-stars" aria-hidden="true">
-        {Array.from({ length: MAX_STARS }, (_, index) => (
-          <span
-            key={index}
-            className="world-clear-star"
-            data-earned={index < earned ? "" : undefined}
-            style={{ "--star": index } as CSSProperties}
-          >
-            <svg viewBox="0 0 24 24" width="44" height="44">
-              <path
-                d={STAR_PATH}
-                fill={index < earned ? "currentColor" : "none"}
-                stroke="currentColor"
-                strokeWidth={index < earned ? 0 : 1.6}
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-        ))}
-      </span>
-      <p className="world-clear-line m-0 text-(length:--type-body) text-muted-foreground">
-        <span className="sr-only">{t("{count} of 3 stars. ", { count: earned })}</span>
-        {line}
-      </p>
+      <div className="world-plate grid justify-items-center gap-2">
+        <h1 className="world-clear-title m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
+        <span className="world-clear-stars" aria-hidden="true">
+          {Array.from({ length: MAX_STARS }, (_, index) => (
+            <span
+              key={index}
+              className="world-clear-star"
+              data-earned={index < earned ? "" : undefined}
+              style={{ "--star": index } as CSSProperties}
+            >
+              <svg viewBox="0 0 24 24" width="44" height="44">
+                <path
+                  d={STAR_PATH}
+                  fill={index < earned ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth={index < earned ? 0 : 1.6}
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          ))}
+        </span>
+        <p className="world-clear-line m-0 text-(length:--type-body) text-muted-foreground">
+          <span className="sr-only">{t("{count} of 3 stars. ", { count: earned })}</span>
+          {line}
+        </p>
+      </div>
       <Confetti tier={earned === MAX_STARS ? "cannons" : "pop"} />
     </section>
   );

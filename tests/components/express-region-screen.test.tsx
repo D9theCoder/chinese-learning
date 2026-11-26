@@ -137,8 +137,9 @@ describe("RegionScreen trail in the planet's 3D world", () => {
     expect(document.querySelector("[data-ge-chan-group]")).toBeNull();
     expect(document.querySelector('a[data-stop="boss"] [data-boss-art]')).toBeNull();
 
+    // The trail hands its spec to the stage from an effect, which can land after the links.
+    await waitFor(() => expect(currentDiorama()?.planetId).toBe("hsk-1"));
     const spec = currentDiorama();
-    expect(spec?.planetId).toBe("hsk-1");
     expect(spec?.regionKey).toBe("hsk-1-r01");
     expect(spec?.anchor).toBe(0);
     expect(spec?.stops.map((stop) => `${stop.kind}:${stop.state}`)).toEqual([
@@ -166,7 +167,7 @@ describe("RegionScreen trail in the planet's 3D world", () => {
     expect(document.querySelector('[data-trail="diorama"]')).toBeTruthy();
 
     act(() => markDioramaFailed("hsk-1"));
-    expect(document.querySelector('[data-trail="flat"]')).toBeTruthy();
-    expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy();
+    await waitFor(() => expect(document.querySelector('[data-trail="flat"]')).toBeTruthy());
+    await waitFor(() => expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy());
   });
 });

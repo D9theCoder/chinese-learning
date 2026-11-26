@@ -466,6 +466,20 @@ rebuilt, and this section grows into the full spec as the build lands.
   on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
   draws itself flat: raised tiles, the route, the boss portrait and Ge-chan's still
   beside the next stop.
+  As built for lessons (`components/express/world/stage/street.ts`): levels, duels,
+  the boss and the arrival scene stand in a street of the planet's town at dusk,
+  built from the same kit. The camera is at eye level, its horizon on the sky's own
+  horizon line. Houses with lit windows run down both sides, lanterns hang on posts
+  and on strings high overhead, and a pavilion stands at the far end. The middle of
+  the frame, where the lesson sits, is the quiet lane fading into indigo haze. The
+  street is rendered once per planet and size and laid over the sky. It fades in from
+  the region's diorama and holds still behind Hanzi: screen changes still animate,
+  but the sky's own life (drifting motes, the clock) stops on lesson screens.
+  Text that would float over it (a taught word, a question, a paper's rules) sits on a
+  dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a soft blur).
+  The player's own wash is only a soft dusk behind the question column. The sky stays
+  the size of the screen while a long page (results, an answer key) scrolls over it.
+  Without WebGL, the lesson screens show the planet's static ground backdrop.
 - **Art is 3D and raster, never hand-drawn SVG** (CLAUDE.md "Express world art"):
   chibi GLB characters and bosses built by script in Blender, three.js planets and
   scenes, raster plates from the image co-worker. The v2 SVG art and its WebP stills

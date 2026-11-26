@@ -64,9 +64,9 @@
   --type-review: clamp(4rem, 19vw, 5.5rem);
 
   color: var(--foreground);
-  /* The region's sky shows through, dimmed so Hanzi always reads: deepest
-     behind the question column, lighter toward the edges. */
-  background: radial-gradient(ellipse 70% 85% at 50% 42%, rgb(20 28 46 / 0.9), rgb(20 28 46 / 0.72) 62%, rgb(20 28 46 / 0.5));
+  /* The planet's street shows around the lesson: a soft dusk behind the
+     question column only, clear at the edges. */
+  background: radial-gradient(ellipse 52% 62% at 50% 46%, rgb(16 24 42 / 0.6), rgb(16 24 42 / 0.32) 62%, rgb(16 24 42 / 0));
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -121,6 +121,25 @@
   display: grid;
   align-content: center;
   gap: 12px;
+}
+
+/* Text that would float over the street (a word, a question, a paper's rules)
+   sits on a dusk plate, so it reads over lit walls and lanterns. */
+.world-plate {
+  background: color-mix(in srgb, var(--night-deep) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glow) 16%, transparent);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px rgb(8 12 24 / 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* On a narrow phone the plate gives its answer tiles more room, so a label
+   such as "Tone 1 (ˉ)" keeps its tone mark on the same line. */
+@media (max-width: 380px) {
+  .world-plate {
+    padding-inline: 14px;
+  }
 }
 
 .world-player-results-stage {

@@ -15,11 +15,11 @@ describe("world stage scenes", () => {
     expect(sceneForPath("/express/chart")).toEqual({ kind: "chart" });
   });
 
-  it("puts a region and its levels on the planet's ground", () => {
+  it("puts a region on the planet's ground and its levels, duels and boss in its town street", () => {
     expect(sceneForPath("/express/hsk-1/r01")).toEqual({ kind: "ground", planetId: "hsk-1" });
-    expect(sceneForPath("/express/hsk-1/r01/l2")).toEqual({ kind: "ground", planetId: "hsk-1" });
-    expect(sceneForPath("/express/hsk-1/r01/a1")).toEqual({ kind: "ground", planetId: "hsk-1" });
-    expect(sceneForPath("/express/hsk-1/r01/boss")).toEqual({ kind: "ground", planetId: "hsk-1" });
+    expect(sceneForPath("/express/hsk-1/r01/l2")).toEqual({ kind: "street", planetId: "hsk-1" });
+    expect(sceneForPath("/express/hsk-1/r01/a1")).toEqual({ kind: "street", planetId: "hsk-1" });
+    expect(sceneForPath("/express/hsk-1/r01/boss")).toEqual({ kind: "street", planetId: "hsk-1" });
   });
 
   it("leaves the paper pages and other areas without a sky", () => {

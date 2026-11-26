@@ -17,8 +17,9 @@ import {
 } from "three";
 import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
+import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
-import { currentDiorama, onAnchorsChange } from "./planet-anchors";
+import { currentDiorama, markDioramaFailed, onAnchorsChange } from "./planet-anchors";
 
 /**
  * The world stage: one WebGL canvas that lives behind every Express world screen
@@ -32,7 +33,9 @@ import { currentDiorama, onAnchorsChange } from "./planet-anchors";
 export type StageScene =
   | { kind: "chart" }
   | { kind: "orbit"; planetId: string | null }
-  | { kind: "ground"; planetId: string | null };
+  | { kind: "ground"; planetId: string | null }
+  /** A lesson in the planet's town: its ground sky with the street built from its kit. */
+  | { kind: "street"; planetId: string | null };
 
 export type WorldStage = {
   setScene(scene: StageScene, options?: { instant?: boolean }): void;
@@ -40,8 +43,13 @@ export type WorldStage = {
   setPointer(x: number, y: number): void;
   /** Freezes the clock at `seconds` (screenshots); null runs it again. */
   setClock(seconds: number | null): void;
-  /** False draws one still frame per change and never loops (reduced motion). */
-  setAnimated(animated: boolean): void;
+  /** False holds every change to one still frame: no glides, fades or travel (reduced motion). */
+  setMotion(motion: boolean): void;
+  /**
+   * False stops the sky's own life (drifting motes, turning planets, the
+   * clock) while screen changes still animate: lessons sit on a still sky.
+   */
+  setAmbient(ambient: boolean): void;
   dispose(): void;
 };
 
@@ -308,7 +316,7 @@ function targetsFor(scene: StageScene): Targets {
   const biome = biomeFor(scene.kind === "chart" ? null : scene.planetId);
   const orbit = scene.kind === "chart" ? chartSky : biome.orbit;
   return {
-    mode: scene.kind === "ground" ? 1 : 0,
+    mode: scene.kind === "ground" || scene.kind === "street" ? 1 : 0,
     hue: orbit.hue,
     accent: orbit.accent,
     top: biome.ground.top,
@@ -321,6 +329,9 @@ function targetsFor(scene: StageScene): Targets {
     plate: orbit.plate ?? null,
   };
 }
+
+/** Ground and street share the planet's sky; moving between them is a walk, not travel. */
+const surfaceOf = (scene: StageScene) => (scene.kind === "street" ? "ground" : scene.kind);
 
 const sameScene = (a: StageScene | null, b: StageScene) =>
   !!a && a.kind === b.kind && (a.kind === "chart" || b.kind === "chart" || a.planetId === b.planetId);
@@ -431,23 +442,50 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const scene = new Scene();
   scene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: COMPOSITE, uniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
   // The planets, painted over the sky where the screen's anchors sit.
-  const globes = createGlobeLayer(renderer, canvas, () => request());
+  const globes = createGlobeLayer(renderer, canvas, () => redraw());
   // A region's 3D diorama, loaded once a trail asks for one.
   let diorama: DioramaLayer | null = null;
-  let dioramaLoading = false;
+  let dioramaChunk: "idle" | "loading" | "failed" = "idle";
   const ensureDiorama = () => {
-    if (diorama || dioramaLoading || !currentDiorama()) return;
-    dioramaLoading = true;
+    const spec = currentDiorama();
+    if (diorama || !spec) return;
+    // Without the diorama's code no region can be laid in 3D: each trail that
+    // asks is told so, and draws itself flat (a reload tries afresh).
+    if (dioramaChunk === "failed") return markDioramaFailed(spec.planetId);
+    if (dioramaChunk === "loading") return;
+    dioramaChunk = "loading";
     import("./diorama")
       .then(({ createDiorama }) => {
         if (disposed) return;
-        diorama = createDiorama(renderer, canvas, () => request());
-        diorama.setMotion(animated);
+        diorama = createDiorama(renderer, canvas, () => redraw());
+        diorama.setMotion(motion);
         diorama.resize(width, height, uniforms.uDpr.value);
         request();
       })
       .catch(() => {
-        dioramaLoading = false;
+        dioramaChunk = "failed";
+        const now = currentDiorama();
+        if (now) markDioramaFailed(now.planetId);
+      });
+  };
+  // The planet's lesson street, loaded the first time a lesson needs one.
+  let street: StreetLayer | null = null;
+  let streetLoading = false;
+  let streetPlanet: string | null = null;
+  const ensureStreet = () => {
+    if (street || streetLoading || !streetPlanet) return;
+    streetLoading = true;
+    import("./street")
+      .then(({ createStreet }) => {
+        if (disposed) return;
+        street = createStreet(renderer, () => redraw());
+        street.setMotion(motion);
+        street.resize(width, height, uniforms.uDpr.value);
+        street.show(streetPlanet);
+        request();
+      })
+      .catch(() => {
+        // Left loading: a chunk that failed once is not asked for every frame.
       });
   };
   let prefetch: ReturnType<typeof setTimeout> | null = null;
@@ -467,11 +505,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const pointer = new Vector2();
   const parallax = new Vector2();
   let frozen: number | null = null;
-  let animated = true;
+  let motion = true;
+  let ambient = true;
   let clock = 0;
   let last = performance.now();
   let frame = 0;
   let lastDraw = 0;
+  /** A resize clears the canvas, and a layer can finish loading: draw once even on a still sky. */
+  let needsDraw = true;
   let disposed = false;
   let width = 0;
   let height = 0;
@@ -492,9 +533,11 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     nebulaUniforms.uAspect.value.set(w / h, 1);
     globes.resize(w, h, dpr);
     diorama?.resize(w, h, dpr);
+    street?.resize(w, h, dpr);
     syncPlates();
     wantPlate();
     nebulaDirty = true;
+    needsDraw = true;
     request();
   };
   const observer = new ResizeObserver(resize);
@@ -537,6 +580,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     }
     if (globes.step(dt)) moving = true;
     if (diorama?.step(dt)) moving = true;
+    if (street?.step(dt)) moving = true;
     return moving;
   };
 
@@ -563,8 +607,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uMoteDrift.value = state.drift;
     uniforms.uGroundStars.value = state.groundStars;
     renderer.render(scene, camera);
+    street?.draw();
     // Planets turn and the region's characters move with the clock; with motion off they hold still.
-    const time = frozen ?? (animated ? clock : 0);
+    const time = frozen ?? (motion ? clock : 0);
     diorama?.draw(time);
     globes.draw(time);
   };
@@ -574,27 +619,36 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     if (disposed) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    clock += dt;
+    const live = motion && ambient && frozen === null;
+    // The clock (motes, turning planets, idling characters) runs only while the sky is alive.
+    if (live) clock += dt;
     // Planet anchors are read every frame: layout, scrolling and CSS motion
     // move them without telling anyone.
     ensureDiorama();
+    ensureStreet();
     const globesMoved = globes.measure();
     const dioramaMoved = diorama?.measure() ?? false;
     const moved = globesMoved || dioramaMoved;
     const moving = step(dt);
-    const ambient = animated && frozen === null;
     // Ambient sky runs at ~30fps; transitions and moving planets get every frame.
-    if (moving || moved || (ambient && now - lastDraw > 32)) {
+    if (moving || moved || needsDraw || (live && now - lastDraw > 32)) {
       draw();
       lastDraw = now;
+      needsDraw = false;
     }
-    if (ambient || moving || globes.active() || diorama?.active()) frame = requestAnimationFrame(tick);
+    if (live || moving || globes.active() || diorama?.active()) frame = requestAnimationFrame(tick);
   };
 
   function request() {
     if (disposed || frame) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
+  }
+
+  /** A layer changed what it shows (a texture or model arrived): paint it even on a still sky. */
+  function redraw() {
+    needsDraw = true;
+    request();
   }
 
   /** Snaps every value to its target and draws once. */
@@ -613,6 +667,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.settle();
     diorama?.measure();
     diorama?.settle();
+    street?.settle();
     draw();
   };
 
@@ -624,7 +679,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const onRestored = () => {
     nebulaDirty = true;
     globes.restore();
-    request();
+    // The street was painted once; a lost context took it, so paint it again.
+    street?.restore();
+    redraw();
   };
   const stopWatching = onAnchorsChange(() => request());
   canvas.addEventListener("webglcontextlost", onLost);
@@ -641,31 +698,36 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       if (next.kind !== "chart" && next.planetId && hasDiorama(next.planetId) && !prefetch) {
         const planetId = next.planetId;
         prefetch = setTimeout(() => {
-          import("./diorama").then(({ prefetchDiorama }) => prefetchDiorama(planetId)).catch(() => {});
+          import("./kit").then(({ prefetchKit }) => prefetchKit(planetId)).catch(() => {});
         }, 1500);
       }
+      streetPlanet = next.kind === "street" && next.planetId && hasDiorama(next.planetId) ? next.planetId : null;
+      street?.show(streetPlanet);
+      ensureStreet();
       wantPlate();
-      if (options?.instant || !previous || !animated) {
+      if (options?.instant || !previous || !motion) {
         settle();
         return;
       }
       // Travel between orbit screens, or down to and up from the ground, streaks the stars.
-      if (previous.kind !== next.kind) warp = 1;
+      if (surfaceOf(previous) !== surfaceOf(next)) warp = 1;
       request();
     },
     setPointer(x, y) {
       pointer.set(x, y);
-      if (animated && frozen === null) request();
+      if (motion && ambient && frozen === null) request();
     },
     setClock(seconds) {
       frozen = seconds;
       if (seconds !== null) settle();
       request();
     },
-    setAnimated(value) {
-      animated = value;
+    setMotion(value) {
+      if (motion === value) return;
+      motion = value;
       globes.setMotion(value);
       diorama?.setMotion(value);
+      street?.setMotion(value);
       if (!value) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
@@ -674,6 +736,11 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
         if (globes.active() || diorama?.active()) request();
       } else request();
     },
+    setAmbient(value) {
+      if (ambient === value) return;
+      ambient = value;
+      request();
+    },
     dispose() {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);
@@ -681,6 +748,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       stopWatching();
       globes.dispose();
       diorama?.dispose();
+      street?.dispose();
       if (prefetch) clearTimeout(prefetch);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
