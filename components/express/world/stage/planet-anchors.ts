@@ -16,8 +16,6 @@ export type AnchorSpec = {
   locked: boolean;
   /** Fades the globe out (the star chart hides the other planets while travelling). */
   hidden: boolean;
-  /** A landing's hero planet: lit at dusk, so its night side and lights show. */
-  hero: boolean;
 };
 
 const anchors = new Map<HTMLElement, AnchorSpec>();
@@ -81,8 +79,15 @@ export type DioramaStop = {
   kind: "level" | "duel" | "boss";
   /** Done, the next stop, still to come, or the boss beaten. */
   state: "done" | "next" | "todo" | "defeated";
-  /** Which side of the stop its plaque sits on, per layout (props keep clear of it). */
-  label: { phone: "left" | "right" | "below"; desktop: "left" | "right" | "below" };
+  /** Which side of the stop its plaque sits on, per layout (props keep clear of it); `none` when it shows no plaque. */
+  label: { phone: "left" | "right" | "below" | "none"; desktop: "left" | "right" | "below" | "none" };
+};
+/** A planet landing's country (owner, 2026-11-27): province outlines and the coast, in the stops' units. */
+export type DioramaMap = {
+  phone: { provinces: readonly (readonly { x: number; y: number }[])[]; coast: readonly { x: number; y: number }[] };
+  desktop: { provinces: readonly (readonly { x: number; y: number }[])[]; coast: readonly { x: number; y: number }[] };
+  /** Per province: lit, the one to continue, or not reached yet (under mist). */
+  states: readonly ("lit" | "current" | "dim")[];
 };
 export type DioramaSpec = {
   planetId: string;
@@ -98,6 +103,8 @@ export type DioramaSpec = {
   /** The stop Ge-chan stands on. */
   anchor: number;
   cleared: boolean;
+  /** Present on a planet's landing: the stops are capitals and the ground is this country in a sea. */
+  map?: DioramaMap;
 };
 
 let diorama: DioramaSpec | null = null;

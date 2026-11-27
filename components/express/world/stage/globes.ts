@@ -194,7 +194,6 @@ const EXTENT = 1.95;
 /** Light from the upper left and in front; a locked planet is lit from behind. */
 const SUN = new Vector3(-0.55, 0.45, 0.7).normalize();
 const ECLIPSE = new Vector3(-0.92, 0.3, -0.42).normalize();
-const DUSK = new Vector3(0.86, 0.42, 0.28).normalize();
 /** Above this many device pixels across, a globe uses its large map. */
 const DETAIL_PX = 520;
 /** Longest a planet glides between screens before it settles on its new box. */
@@ -228,7 +227,7 @@ type Globe = {
   handoff: boolean;
   phase: number;
   locked: number;
-  /** The light turns between the chart's sun and a hero's dusk as the planet glides. */
+  /** The light on the globe, eased toward the chart's sun. */
   light: Vector3;
   lightEase: number;
 };
@@ -342,7 +341,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       handoff: false,
       phase: phaseOf(spec.planetId),
       locked: spec.locked ? 1 : 0,
-      light: (spec.hero ? DUSK : SUN).clone(),
+      light: SUN.clone(),
       lightEase: 1,
     };
     globes.push(globe);
@@ -467,7 +466,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
     },
     draw(time) {
       if (!globes.length) return;
-      // Smaller globes first, so a hero planet passes in front of the rest.
+      // Smaller globes first, so a larger planet passes in front of the rest.
       const order = [...globes].sort((a, b) => a.at.r - b.at.r);
       order.forEach((globe, index) => {
         const { at } = globe;
@@ -484,9 +483,9 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
         uniforms.uSpin.value = globe.phase + time * (0.035 - 0.025 * globe.locked);
         uniforms.uLocked.value = globe.locked;
         // Behind a landing's path the ring stays quiet.
-        (uniforms.uRing.value as number[])[2] = (globe.look.ring?.opacity ?? 0) * (globe.spec.hero ? 0.6 : 1);
+        (uniforms.uRing.value as number[])[2] = (globe.look.ring?.opacity ?? 0);
         uniforms.uAlpha.value = globe.alpha;
-        globe.light.lerp(globe.spec.hero ? DUSK : SUN, motion ? globe.lightEase : 1);
+        globe.light.lerp(SUN, motion ? globe.lightEase : 1);
         globe.lightEase = Math.min(1, globe.lightEase + 0.08);
         (uniforms.uLight.value as Vector3).copy(globe.light).lerp(ECLIPSE, globe.locked).normalize();
         globe.mesh.position.set(at.x, height - at.y, 0);
@@ -507,7 +506,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
         }
         globe.at = { ...globe.to };
         globe.glide = 0;
-        globe.light.copy(globe.spec.hero ? DUSK : SUN);
+        globe.light.copy(SUN);
         globe.alpha = globe.spec.hidden ? 0 : 1;
         globe.locked = globe.spec.locked ? 1 : 0;
       }
