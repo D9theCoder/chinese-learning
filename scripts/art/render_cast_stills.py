@@ -100,7 +100,7 @@ def add_inverted_hull_outlines(
     """
     ink_mat = make_outline_material(outline_hex)
     created = []
-    skip_name_tokens = ("face_eyes", "face_mouth", "face_glow", "face_fierce", "face_friendly", "inner_flame", "blush")
+    skip_name_tokens = ("face_eyes", "face_mouth", "face_glow", "face_fierce", "face_friendly", "inner_flame", "blush", "bangs")
 
     for obj in mesh_objs:
         lname = obj.name.lower()
@@ -154,7 +154,7 @@ def add_inverted_hull_outlines(
         solid.offset = 1.0
         solid.use_flip_normals = True
         solid.use_rim = False
-        solid.use_even_offset = True
+        solid.use_even_offset = False
         created.append(dup)
 
     return created
@@ -544,7 +544,7 @@ def render_ge_chan() -> None:
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=os.path.abspath(os.path.join(MODELS_DIR, "ge-chan.glb")))
     base_meshes = get_visible_scene_meshes()
-    outlines = add_inverted_hull_outlines(base_meshes, thickness=0.0052, outline_hex="#1f2a44")
+    outlines = add_inverted_hull_outlines(base_meshes, thickness=0.0044, outline_hex="#1f2a44")
     all_meshes = base_meshes + outlines
     setup_toon_studio(boss_mode=False)
     lift_materials_for_toon(boss_mode=False)
@@ -578,8 +578,8 @@ def render_ge_chan() -> None:
         bottom_margin=0.010, top_margin=0.035, side_margin=0.045,
     )
 
-    # 4. Worried mood full (606x1040): worried pose frame 16 + eye-worried + mouth-worried
-    apply_pose("worried", 16)
+    # 4. Worried mood full (606x1040): worried pose frame 18 + eye-worried + mouth-worried
+    apply_pose("worried", 18)
     set_ge_chan_expression("eye-worried", "mouth-worried")
     frame_and_render(
         os.path.join(RAW_OUT_DIR, "ge-chan-full-worried.png"),
@@ -738,6 +738,10 @@ def render_boss_hsk1(variant: str) -> None:
 def main() -> None:
     os.makedirs(RAW_OUT_DIR, exist_ok=True)
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "ge-chan" in args:
+        render_ge_chan()
+        print(f"Rendered raw PNG stills to {RAW_OUT_DIR}")
+        return
     if "boss" not in args:
         render_ge_chan()
         render_a_zhu()

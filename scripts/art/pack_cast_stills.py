@@ -46,7 +46,7 @@ STILLS = [
         "size": (606, 1040),
         "source": "public/world/models/ge-chan.glb",
         "purpose": "2x worried mood full-body still of Ge-chan (worried pose + eye-worried + mouth-worried)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (worried clip frame 16, eye-worried + mouth-worried atlas cells) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
+        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (worried clip frame 18, eye-worried + mouth-worried atlas cells) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
     },
     {
         "name": "a-zhu-full",

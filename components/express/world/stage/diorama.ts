@@ -22,12 +22,15 @@ import {
   WebGLRenderTarget,
   type AnimationAction,
   type AnimationClip,
+  type Material,
+  type Texture,
   type WebGLRenderer,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { bossPose } from "@/lib/express/world/boss-pose";
+import { GE_CHAN_ATLAS_UV, isBlinkingAt } from "@/lib/express/world/ge-chan-pose";
 import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
@@ -228,6 +231,8 @@ type Built = {
   mixer: AnimationMixer | null;
   actions: Partial<Record<"idle" | "hop" | "cheer", AnimationAction>>;
   mascot: Object3D | null;
+  mascotEyesMap: Texture | null;
+  mascotEyesCell: "eye-neutral" | "eye-blink" | "eye-happy" | null;
   shadow: Mesh | null;
   boss: BossRig | null;
   pads: Vector3[];
@@ -504,8 +509,30 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     // Ge-chan on the stop she is headed for, with a soft shadow under her.
     const anchor = Math.min(Math.max(0, spec.anchor), pads.length - 1);
     const mascot = cloneSkinned(mascotModel.scene);
+    // Give Ge-chan her own eye atlas texture wrapper so blinking/happy eyes don't mutate cached materials.
+    let mascotEyesMap: Texture | null = null;
+    mascot.traverse((object) => {
+      const mesh = object as Mesh;
+      if (!mesh.isMesh) return;
+      const mat = mesh.material as Material;
+      if (mat.name === "face_eyes_mat" || mesh.name === "face_eyes") {
+        const own = mat.clone() as MeshToonMaterial;
+        if (own.map) {
+          const tex = own.map.clone();
+          tex.needsUpdate = true;
+          own.map = tex;
+          mascotEyesMap = tex;
+          disposables.push(tex);
+        }
+        own.depthWrite = false;
+        own.polygonOffset = true;
+        own.polygonOffsetFactor = -1;
+        mesh.material = own;
+        disposables.push(own);
+      }
+    });
     mascot.scale.setScalar(MASCOT_SCALE);
-    disposables.push(outline(mascot, 0.012));
+    disposables.push(outline(mascot, 0.010));
     const stand = anchor === bossIndex ? pads[anchor].clone().add(new Vector3(-1.1, 0, 0.9)) : pads[anchor].clone();
     const standHeight = anchor === bossIndex ? 0 : PAD_TOP;
     mascot.position.set(stand.x, standHeight, stand.z);
@@ -599,6 +626,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       mixer,
       actions,
       mascot,
+      mascotEyesMap,
+      mascotEyesCell: null,
       shadow,
       boss,
       pads,
@@ -738,6 +767,19 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const current = built ?? leaving;
       if (!current) return;
       if (current.boss) animateBoss(current.boss, time);
+      if (current.mascotEyesMap) {
+        const targetCell = current.spec.cleared
+          ? "eye-happy"
+          : motion && isBlinkingAt(time)
+            ? "eye-blink"
+            : "eye-neutral";
+        if (current.mascotEyesCell !== targetCell) {
+          const rect = GE_CHAN_ATLAS_UV[targetCell];
+          current.mascotEyesMap.repeat.set(rect.w, rect.h);
+          current.mascotEyesMap.offset.set(rect.u, rect.v);
+          current.mascotEyesCell = targetCell;
+        }
+      }
       compositeUniforms.uAlpha.value = alpha;
       const clearColor = new Color();
       renderer.getClearColor(clearColor);

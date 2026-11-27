@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Confetti } from "@/components/writing/Confetti";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { STAR_PATH } from "@/components/express/world/ui/Stars";
+import { geChanForClear } from "@/lib/express/world/ge-chan-pose";
 import { MAX_STARS, moodForStars, type Stars } from "@/lib/express/world/stars";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
@@ -19,7 +20,13 @@ export function LevelClear({ earned, line }: { earned: Stars; line: string }) {
     <section className="world-player-stage world-clear justify-items-center text-center" aria-live="polite" data-stars={earned}>
       <div className="world-clear-hero">
         <span className="world-clear-rays" aria-hidden="true" />
-        <CastFigure castId="ge-chan" mood={moodForStars(earned)} className="world-clear-figure" priority />
+        <CastFigure
+          castId="ge-chan"
+          mood={moodForStars(earned)}
+          live={geChanForClear(earned)}
+          className="world-clear-figure"
+          priority
+        />
       </div>
       <div className="world-plate grid justify-items-center gap-2">
         <h1 className="world-clear-title m-0 text-(length:--type-title) font-bold">{t("Level complete")}</h1>
