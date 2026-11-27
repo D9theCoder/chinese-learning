@@ -150,6 +150,32 @@ export function useDioramaFailed(planetId: string) {
 }
 
 /**
+ * Planets whose globe surface map failed to load (offline on a first visit,
+ * say). Their `PlanetGlobe` anchors show the rendered still meanwhile; the
+ * stage retries the map and clears the mark once it arrives.
+ */
+const failedGlobes = new Set<string>();
+const globeListeners = new Set<() => void>();
+
+export function setGlobeFailed(planetId: string, failed: boolean) {
+  if (failed === failedGlobes.has(planetId)) return;
+  if (failed) failedGlobes.add(planetId);
+  else failedGlobes.delete(planetId);
+  for (const listener of globeListeners) listener();
+}
+
+const subscribeGlobes = (listener: () => void) => {
+  globeListeners.add(listener);
+  return () => {
+    globeListeners.delete(listener);
+  };
+};
+
+export function useGlobeFailed(planetId: string) {
+  return useSyncExternalStore(subscribeGlobes, () => failedGlobes.has(planetId), () => false);
+}
+
+/**
  * A screen that stands in the planet's town although its route is the orbit
  * landing: the arrival scene (Ge-chan has just landed, so the lines play in
  * the street, not in space).

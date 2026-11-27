@@ -2,7 +2,7 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlanetGlobe, PlanetStill } from "@/components/express/world/art/PlanetGlobe";
-import { currentAnchors, onAnchorsChange, setStageStatus } from "@/components/express/world/stage/planet-anchors";
+import { currentAnchors, onAnchorsChange, setGlobeFailed, setStageStatus } from "@/components/express/world/stage/planet-anchors";
 
 afterEach(() => act(() => setStageStatus("none")));
 
@@ -33,6 +33,16 @@ describe("PlanetGlobe", () => {
     const still = container.querySelector("img");
     expect(still?.getAttribute("src")).toBe("/world/planets/hsk-1-still.webp");
     expect(still?.getAttribute("alt")).toBe("");
+  });
+
+  it("stands its still in while its surface map cannot load, and hands back to the globe once it does", () => {
+    act(() => setStageStatus("ready"));
+    const { container } = render(<PlanetGlobe planetId="hsk-3" />);
+    expect(container.querySelector("img")).toBeNull();
+    act(() => setGlobeFailed("hsk-3", true));
+    expect(container.querySelector("img")?.getAttribute("src")).toBe("/world/planets/hsk-3-still.webp");
+    act(() => setGlobeFailed("hsk-3", false));
+    expect(container.querySelector("img")).toBeNull();
   });
 
   it("shows a planet's still as a thumbnail", () => {
