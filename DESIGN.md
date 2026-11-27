@@ -435,8 +435,9 @@ replaces parts of the v2 world below. **Where they conflict, this section and th
 handoff win**; the v2 text stays as the record of what exists until each screen is
 rebuilt, and this section grows into the full spec as the build lands.
 
-- **Space only in orbit.** The star chart and the planet landing (the planet seen
-  from orbit, its regions as lantern stars) are the only space screens. They get a
+- **Space only on the star chart.** The star chart is the only space screen
+  (owner, 2026-11-27: the planet landing became a map of one country on the
+  planet's ground; it was a constellation in orbit). It gets a
   living, layered sky: painted nebula plates in the planet's hue on the `night-deep`
   ground, two or three parallax star layers that twinkle, an occasional comet, and
   the gold star-chart linework (orbits, astrolabe ticks, name plates on hairlines), in
@@ -580,21 +581,38 @@ CI with no design check. The owner's review found:
 
 **Screens (as approved).**
 
-- **Landing (`/express`).** The planet's horizon fills the lower screen (the
-  planet art, very large, cropped by the bottom edge). Above it the planet's
-  15 regions are **lantern stars of a constellation** in the Dunhuang
-  star-chart manner, on a fine dotted route (`on-night-muted` at 35%,
-  `2 5` dash): a region whose boss is beaten is a lit lantern (14px `glow`
-  disc, 2px `on-night` ring, soft `glow` halo) with a 2px solid `gold` line
-  drawn to the next star; the current region is an 18px `on-night` disc with a
-  3px `gold` ring and a faint outer ring, its name (16px, 650) and one line
-  ("2 of 5 levels done") beneath; regions not started are 9px `#4a5470` dots
-  with a 1px `on-night-muted` ring. Every star is a 44px named control. Top
-  left: the planet chip (small planet art, the planet name, a chevron; opens
+- **Landing (`/express`).** The planet as a **map of one invented country**
+  (owner, 2026-11-27: "like provinces within a nation"), on the planet's ground
+  sky. Each region is a province; its capital is the link. The country is
+  laid out by `lib/express/world/province-map.ts`. Capitals follow a snake
+  through offset rows, region 1 at the bottom left: three columns that scroll
+  on a phone, five that fit the screen on a desktop. Provinces are the
+  capitals' Voronoi cells on a rounded island with a swelling coast, and the
+  strip under Continue stays sea.
+
+  The world stage paints the country in 3D as a mode of the region diorama
+  (`components/express/world/stage/country.ts`), using the same projection,
+  pads, road and Ge-chan:
+  - raised meadow provinces with a dark groove along every border;
+  - earth cliffs dropping to a dusk sea, with teal shallows, a line of surf
+    and swell rings;
+  - a capital plaza, lantern post and town in each province, with its own
+    countryside;
+  - the road joining the capitals, gold from each lit capital to the next.
+
+  Provinces show their state. A lit region's lantern burns. The region to
+  continue has a gold rim, and Ge-chan stands on its plaza. Regions not
+  reached yet are washed a little cooler under drifting mist.
+
+  Each capital is a named link with a numbered badge. Its name sits on an
+  opaque plaque below it: every plaque on a desktop; on a phone only the
+  current region and the one lit last, the rest on hover or focus. A click
+  anywhere in a province follows its link. Without WebGL (and until the 3D map
+  is ready) the map draws itself flat in SVG, and Ge-chan stands by Continue.
+  Top left: the planet chip (small planet art, the planet name, a chevron; opens
   the star chart) with "N of 15 lanterns lit" under it. Top right: Word list
   and Grammar as 44px icon buttons (labelled buttons on desktop). Bottom, in
-  thumb reach: Ge-chan (standing figure) with one line in a paper speech
-  bubble (`on-night` ground, `night` text, `16px` corners) and **Continue**,
+  thumb reach: one line in a paper speech bubble (`on-night` ground, `night` text, `16px` corners) and **Continue**,
   the paper-white primary action naming the region and level ("The Flag
   Bridge, level 3"; "Start" on a first visit). No other cards. A planet's
   first visit plays its **arrival scene** in place of the landing (Ge-chan and
@@ -695,8 +713,7 @@ Bamboo Reach (HSK 2) cinnabar red with bamboo-green land, Jade Harbour (HSK 3)
 blue with pale stone, Ink Spire (HSK 4) parchment gold with grey ink-wash land,
 Silk Meadow (HSK 5) plum violet with a blush meadow, Moon Archive (HSK 6)
 charcoal with silver land. Planets still to come sit dimmed in eclipse, still
-recognisable. A landing's hero planet is lit at dusk, so its night lanterns
-show. The same planet glides from the chart to its landing. Without WebGL each
+recognisable. Without WebGL each
 globe shows its rendered still (`scripts/art/planet_stills.py`, also the
 landing chip's thumbnail).
 
@@ -735,7 +752,7 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
-Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The literal `999px` radius, listed in the `rounded` scale as `round` (2026-11-19), is a documented value rather than a CSS variable. It is written only in stylesheets, so `scripts/check-ui-foundation.mjs`, which rejects literal pixel radii in class names and inline styles, does not see it, and it has exactly two uses: the sky theme switch's button (`.theme-toggle`, transparent, with a 44px minimum target around the 58×33 sky window) and the quiz's 96px play button (`.quiz-listen-play`, a circle). No other button, chip, tag or card takes it. (`rounded-full` is separate and unaffected: the Express landing constellation's node buttons, `Constellation.tsx`, use it.) The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The literal `999px` radius, listed in the `rounded` scale as `round` (2026-11-19), is a documented value rather than a CSS variable. It is written only in stylesheets, so `scripts/check-ui-foundation.mjs`, which rejects literal pixel radii in class names and inline styles, does not see it, and it has exactly two uses: the sky theme switch's button (`.theme-toggle`, transparent, with a 44px minimum target around the 58×33 sky window) and the quiz's 96px play button (`.quiz-listen-play`, a circle). No other button, chip, tag or card takes it. (`rounded-full` is separate and unaffected.) The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
 

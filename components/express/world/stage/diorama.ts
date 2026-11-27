@@ -34,6 +34,7 @@ import { GE_CHAN_ATLAS_UV, isBlinkingAt } from "@/lib/express/world/ge-chan-pose
 import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
+import { buildCountry, type Country } from "./country";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
 /**
@@ -73,12 +74,15 @@ const groundAt = (x: number, y: number, h = 0) => new Vector3(x / K, 0, (y / K +
 const PATH_VERTEX = /* glsl */ `
 attribute float aProg;
 attribute float aSide;
+attribute float aLit;
 varying float vProg;
 varying float vSide;
+varying float vLit;
 varying vec2 vXZ;
 void main() {
   vProg = aProg;
   vSide = aSide;
+  vLit = aLit;
   vXZ = position.xz;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }
@@ -91,6 +95,7 @@ uniform vec3 uWalked;
 uniform float uReached;
 varying float vProg;
 varying float vSide;
+varying float vLit;
 varying vec2 vXZ;
 ${NOISE}
 void main() {
@@ -103,7 +108,8 @@ void main() {
   vec2 f = fract(cell) - 0.5;
   float stone = 1.0 - smoothstep(0.28, 0.36, length(f * vec2(1.0, 1.6)));
   dirt = mix(dirt, dirt * 1.35 + 0.03, stone * 0.55 * (1.0 - smoothstep(0.5, 0.9, edge)));
-  float walked = 1.0 - smoothstep(uReached - 0.04, uReached + 0.04, vProg);
+  // Walked up to the stop reached; on a map, each road from a lit capital to the next.
+  float walked = max(1.0 - smoothstep(uReached - 0.04, uReached + 0.04, vProg), vLit);
   vec3 col = mix(dirt * 0.62, mix(dirt, uWalked, 0.5), walked);
   // A thread of gold dust down the middle of the walked way.
   col += uWalked * walked * (1.0 - smoothstep(0.0, 0.16, edge)) * 0.35;
@@ -187,6 +193,17 @@ function keepOut(points: Placed[], stops: readonly DioramaStop[], desktop: boole
   });
 }
 
+/** On a map: each capital's plaza, lantern and town, and its plaque when it shows one (128px wide). */
+function mapKeepOut(points: Placed[], stops: readonly DioramaStop[], desktop: boolean): Keep[] {
+  return points.flatMap((point, index) => {
+    const boxes: Keep[] = [{ x0: point.x - 44, y0: point.y - 64, x1: point.x + 44, y1: point.y + 26 }];
+    const stop = stops[index];
+    const side = stop ? (desktop ? stop.label.desktop : stop.label.phone) : "none";
+    if (side !== "none") boxes.push({ x0: point.x - 66, y0: point.y + 22, x1: point.x + 66, y1: point.y + 76 });
+    return boxes;
+  });
+}
+
 /* ---- The layer ---------------------------------------------------------------- */
 
 export type DioramaLayer = {
@@ -214,7 +231,8 @@ type Built = {
   mascotEyesCell: "eye-neutral" | "eye-blink" | "eye-happy" | null;
   shadow: Mesh | null;
   boss: BossRig | null;
-  pond: { setTime(time: number): void } | null;
+  /** Water, mist and anything else that moves with the clock. */
+  tickers: { setTime(time: number): void }[];
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
@@ -303,6 +321,23 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     root.scale.setScalar(K);
     root.add(lightsFor(kit));
 
+    // A planet's landing: the country in its sea instead of a meadow.
+    const mapShapes = spec.map ? (desktop ? spec.map.desktop : spec.map.phone) : null;
+    const toPx = (point: { x: number; y: number }) => ({ x: (point.x / 100) * widthPx, y: point.y });
+    const tickers: Built["tickers"] = [];
+    let country: Country | null = null;
+    if (spec.map && mapShapes) {
+      country = buildCountry(
+        kit,
+        { provinces: mapShapes.provinces.map((outline) => outline.map(toPx)), coast: mapShapes.coast.map(toPx) },
+        spec.map.states,
+        { K, SIN, COS, width: widthPx, height: layout.height },
+      );
+      root.add(country.group);
+      disposables.push(country);
+      tickers.push(country);
+    }
+
     // Ground: a field wide and deep enough to reach past every edge of the trail.
     const x0 = -260 / K;
     const x1 = (widthPx + 260) / K;
@@ -323,7 +358,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     const ground = new Mesh(groundGeometry, groundMaterial);
     ground.rotation.x = -Math.PI / 2;
     ground.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2);
-    root.add(ground);
+    if (!country) root.add(ground);
     disposables.push(groundGeometry, groundMaterial);
 
     // Pads, in ground units, with their tops under the links.
@@ -337,10 +372,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     if (pathPoints.length >= 2) {
       const curve = new CatmullRomCurve3(pathPoints.map((p) => new Vector3(p.x, 0.012, p.z)), false, "catmullrom", 0.5);
       const samples = (pathPoints.length - 1) * 24;
-      const halfWidth = 0.23;
+      // A country's roads are narrower than a region's path.
+      const halfWidth = country ? 0.15 : 0.23;
       const positions = new Float32Array((samples + 1) * 2 * 3);
       const progress = new Float32Array((samples + 1) * 2);
       const sides = new Float32Array((samples + 1) * 2);
+      const lit = new Float32Array((samples + 1) * 2);
+      const litStates = spec.map?.states;
       const indices: number[] = [];
       for (let i = 0; i <= samples; i++) {
         const t = i / samples;
@@ -357,6 +395,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           positions[k + 2] = at.z + (nz / length) * halfWidth * side;
           progress[i * 2 + s] = t * (pathPoints.length - 1);
           sides[i * 2 + s] = side;
+          const segment = Math.min(pathPoints.length - 2, Math.floor(t * (pathPoints.length - 1)));
+          lit[i * 2 + s] = litStates?.[segment] === "lit" ? 1 : 0;
         }
         if (i < samples) {
           const a = i * 2;
@@ -367,6 +407,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       pathGeometry.setAttribute("position", new BufferAttribute(positions, 3));
       pathGeometry.setAttribute("aProg", new BufferAttribute(progress, 1));
       pathGeometry.setAttribute("aSide", new BufferAttribute(sides, 1));
+      pathGeometry.setAttribute("aLit", new BufferAttribute(lit, 1));
       pathGeometry.setIndex(indices);
       const pathMaterial = new ShaderMaterial({
         vertexShader: PATH_VERTEX,
@@ -374,7 +415,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         uniforms: {
           uDirt: { value: new Color(kit.ground.dirt) },
           uWalked: { value: new Color(kit.ground.walked) },
-          uReached: { value: spec.cleared ? pathPoints.length : spec.anchor },
+          uReached: { value: country ? -1 : spec.cleared ? pathPoints.length : spec.anchor },
         },
         polygonOffset: true,
         polygonOffsetFactor: -1,
@@ -549,7 +590,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
     // Scenery, seeded per region, kept off the path, the links and the plaques.
     const random = seeded(`${spec.regionKey}:${desktop ? "d" : "p"}`);
-    const keep = keepOut(points, spec.stops, desktop);
+    const keep = country ? mapKeepOut(points, spec.stops, desktop) : keepOut(points, spec.stops, desktop);
     // The boss's link sits at its face: its plaza and steps reach well below that on screen.
     const bossPoint = points[spec.stops.findIndex((stop) => stop.kind === "boss")];
     if (bossPoint) {
@@ -570,13 +611,14 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       // Its footprint's far half, or everything it raises above it, whichever reaches higher on screen.
       const box = { x0: x - radiusPx, y0: y - Math.max(rise, radiusPx * SIN), x1: x + radiusPx, y1: y + radiusPx * SIN };
       if (keep.some((k) => box.x0 < k.x1 && box.x1 > k.x0 && box.y0 < k.y1 && box.y1 > k.y0)) return false;
-      if (pathSamples.some((p) => Math.hypot(p.x - x, (p.y - y) / SIN) < radiusPx + 34)) return false;
+      if (country && ![[x, y], [x - radiusPx, y], [x + radiusPx, y], [x, y - radiusPx * SIN], [x, y + radiusPx * SIN]].every(([px, py]) => country.isLand(px, py))) return false;
+      if (pathSamples.some((p) => Math.hypot(p.x - x, (p.y - y) / SIN) < radiusPx + (country ? 14 : 34))) return false;
       return !placed.some((other) => Math.hypot(other.x - x, (other.y - y) / SIN) < (other.r + radiusPx) * spacing);
     };
 
     // Relief first: one pond and a scatter of low grassy mounds, so the ground is not one flat sheet.
-    let pond: Built["pond"] = null;
-    for (let attempt = 0; attempt < 40 && !pond; attempt++) {
+    let pond: ReturnType<typeof makePond> | null = null;
+    for (let attempt = 0; attempt < 40 && !pond && !country; attempt++) {
       const radius = 1.05 + random() * 0.45;
       const depth = radius * (0.62 + random() * 0.12);
       const x = -20 + random() * (widthPx + 40);
@@ -600,12 +642,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       }
       placed.push({ x, y, r: radius * K * 1.1 });
       pond = made;
+      tickers.push(made);
     }
-    for (let gy = -160; gy < layout.height + 260; gy += (desktop ? 104 : 96) * 2.1) {
+    for (let gy = -160; gy < layout.height + 260 && !country; gy += (desktop ? 104 : 96) * 2.1) {
       for (let gx = -60; gx < widthPx + 80; gx += (desktop ? 120 : 92) * 2.2) {
         if (random() < 0.35) continue;
-        const radius = 0.9 + random() * 0.6;
-        const height = 0.38 + random() * 0.3;
+        const radius = country ? 0.45 + random() * 0.35 : 0.9 + random() * 0.6;
+        const height = country ? 0.22 + random() * 0.16 : 0.38 + random() * 0.3;
         const x = gx + (random() - 0.5) * 90;
         const y = gy + (random() - 0.5) * 90;
         if (!fits(x, y, radius * K, height * K * COS, 0.9)) continue;
@@ -622,6 +665,84 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       }
     }
 
+    // On a map, each capital has its town just behind its plaza.
+    if (country) {
+      const towns = ["house_a", "pavilion", "house_b"];
+      points.forEach((point, index) => {
+        const source = kitModel.scene.getObjectByName(towns[index % towns.length]);
+        if (!source) return;
+        const x = point.x + (index % 2 === 0 ? 14 : -14);
+        const y = point.y - 44;
+        if (country.provinceAt(x, y) !== index) return;
+        const object = source.clone();
+        const at = groundAt(x, y);
+        object.position.set(at.x, 0, at.z);
+        object.scale.setScalar(0.42);
+        object.rotation.y = (index % 2 === 0 ? -1 : 1) * 0.3;
+        root.add(object);
+        placed.push({ x, y, r: 0.6 * K * 0.84 });
+        shadowSpots.push({ x: at.x, z: at.z, r: 0.5 });
+      });
+
+      // Then each province's own countryside: a low mound and a few trees, bushes and rocks, a little smaller than a region's.
+      const rural = PROPS.filter((prop) => ["willow", "pine", "bush", "rock_a", "rock_b"].includes(prop.name));
+      const ruralTotal = rural.reduce((sum, prop) => sum + prop.weight, 0);
+      const pickRural = () => {
+        let roll = random() * ruralTotal;
+        for (const prop of rural) {
+          roll -= prop.weight;
+          if (roll <= 0) return prop;
+        }
+        return rural[0];
+      };
+      const shrink = 0.78;
+      (mapShapes?.provinces ?? []).forEach((outline, index) => {
+        const xs = outline.map((p) => toPx(p).x);
+        const ys = outline.map((p) => p.y);
+        const bx0 = Math.min(...xs);
+        const bx1 = Math.max(...xs);
+        const by0 = Math.min(...ys);
+        const by1 = Math.max(...ys);
+        const sample = () => ({ x: bx0 + random() * (bx1 - bx0), y: by0 + random() * (by1 - by0) });
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const { x, y } = sample();
+          const radius = 0.42 + random() * 0.3;
+          const height = 0.2 + random() * 0.14;
+          if (country.provinceAt(x, y) !== index || !fits(x, y, radius * K, height * K * COS, 0.9)) continue;
+          const at = groundAt(x, y);
+          const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+          mound.mesh.position.x = at.x;
+          mound.mesh.position.z = at.z;
+          mound.mesh.rotation.y = random() * Math.PI;
+          root.add(mound.mesh);
+          disposables.push(mound);
+          placed.push({ x, y, r: radius * K * 0.7 });
+          shadowSpots.push({ x: at.x, z: at.z, r: radius * 0.85 });
+          break;
+        }
+        const want = desktop ? 6 : 3;
+        let count = 0;
+        for (let attempt = 0; attempt < 40 && count < want; attempt++) {
+          const { x, y } = sample();
+          const prop = pickRural();
+          const radiusPx = prop.radius * K * shrink;
+          if (country.provinceAt(x, y) !== index || !fits(x, y, radiusPx, prop.height * K * COS * shrink)) continue;
+          const source = kitModel.scene.getObjectByName(prop.name);
+          if (!source) continue;
+          const object = source.clone();
+          const at = groundAt(x, y);
+          object.position.set(at.x, 0, at.z);
+          const size = (0.88 + random() * 0.24) * shrink;
+          object.scale.setScalar(prop.scale * size);
+          object.rotation.y = (random() - 0.5) * 2 * prop.turn;
+          root.add(object);
+          placed.push({ x, y, r: radiusPx });
+          shadowSpots.push({ x: at.x, z: at.z, r: prop.radius * size * 0.8 });
+          count++;
+        }
+      });
+    }
+
     const total = PROPS.reduce((sum, prop) => sum + prop.weight, 0);
     const pick = () => {
       let roll = random() * total;
@@ -633,7 +754,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     };
     const stepX = desktop ? 120 : 92;
     const stepY = desktop ? 104 : 96;
-    for (let gy = -140; gy < layout.height + 240; gy += stepY) {
+    for (let gy = -140; gy < layout.height + 240 && !country; gy += stepY) {
       for (let gx = -40; gx < widthPx + 60; gx += stepX) {
         if (random() < 0.18) continue;
         const prop = pick();
@@ -671,7 +792,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       mascotEyesCell: null,
       shadow,
       boss,
-      pond,
+      tickers,
       pads,
       hop: null,
       ready: true,
@@ -691,7 +812,9 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         previous = null;
       }
     }
-    if (motion && previous !== null && Number.isFinite(previous) && previous < anchor && previous >= 0 && anchor !== bossIndex && pads[previous]) {
+    // On a map the province to continue can jump anywhere: only a step or two hops.
+    const hopOk = !spec.map || (previous !== null && anchor - previous <= 2);
+    if (motion && hopOk && previous !== null && Number.isFinite(previous) && previous < anchor && previous >= 0 && anchor !== bossIndex && pads[previous]) {
       next.hop = { fromIndex: previous, toIndex: anchor, t: carried?.t ?? 0, delay: carried?.delay ?? 0.45 };
       if (!carried?.t) {
         mascot.position.set(pads[previous].x, PAD_TOP, pads[previous].z);
@@ -713,7 +836,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
   const signatureOf = (spec: DioramaSpec) => {
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const widthPx = Math.round(spec.element.getBoundingClientRect().width);
-    return [spec.planetId, spec.regionKey, desktop ? "d" : "p", widthPx, spec.anchor, spec.cleared, spec.stops.map((stop) => `${stop.kind}:${stop.state}`).join(",")].join("|");
+    const height = desktop ? spec.desktop.height : spec.phone.height;
+    return [spec.planetId, spec.regionKey, desktop ? "d" : "p", widthPx, height, spec.anchor, spec.cleared, spec.stops.map((stop) => `${stop.kind}:${stop.state}`).join(",")].join("|");
   };
 
   return {
@@ -809,7 +933,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const current = built ?? leaving;
       if (!current) return;
       if (current.boss) animateBoss(current.boss, time);
-      current.pond?.setTime(time);
+      for (const ticker of current.tickers) ticker.setTime(time);
       if (current.mascotEyesMap) {
         const targetCell = current.spec.cleared
           ? "eye-happy"

@@ -25,15 +25,13 @@ import { NOISE } from "./kit";
  * (y = 0), so the trail's screen alignment, which assumes flat ground, holds.
  */
 
-/** Painted grass: broad swells of sunlit and shaded meadow, grass strokes, a few flowers. */
-export const MEADOW_FRAGMENT = /* glsl */ `
-uniform vec3 uGrass;
-uniform vec3 uShade;
-uniform vec3 uMoss;
-varying vec2 vXZ;
-${NOISE}
-void main() {
-  vec2 p = vXZ;
+/**
+ * Painted grass as a GLSL function of ground position: broad swells of
+ * sunlit and shaded meadow, grass strokes, a few flowers. Needs NOISE and the
+ * uGrass, uShade and uMoss uniforms.
+ */
+export const MEADOW_GLSL = /* glsl */ `
+vec3 meadow(vec2 p) {
   // Broad, soft swells of tone; never the dark blotches that read as mud.
   float swell = fbm2(p * 0.11 + 4.1);
   vec3 col = mix(uShade, uGrass, smoothstep(0.22, 0.62, swell));
@@ -56,7 +54,20 @@ void main() {
   float flower = step(0.972, seed) * (1.0 - smoothstep(0.035, 0.06, length(local)));
   vec3 petal = seed > 0.986 ? vec3(0.96, 0.93, 0.86) : vec3(1.0, 0.72, 0.45);
   col = mix(col, petal, flower * 0.8);
-  gl_FragColor = vec4(col, 1.0);
+  return col;
+}
+`;
+
+/** The meadow as a whole ground. */
+export const MEADOW_FRAGMENT = /* glsl */ `
+uniform vec3 uGrass;
+uniform vec3 uShade;
+uniform vec3 uMoss;
+varying vec2 vXZ;
+${NOISE}
+${MEADOW_GLSL}
+void main() {
+  gl_FragColor = vec4(meadow(vXZ), 1.0);
 }
 `;
 
