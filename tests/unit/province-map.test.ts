@@ -17,6 +17,8 @@ const cases = [
   { count: 7, width: 390, desktop: false },
   { count: 14, width: 390, desktop: false },
   { count: 16, width: 390, desktop: false },
+  { count: 15, width: 545, desktop: false },
+  { count: 15, width: 565, desktop: false },
   { count: 15, width: 620, desktop: false },
   { count: 15, width: 640, desktop: false },
   { count: 15, width: 820, desktop: false },
@@ -74,7 +76,7 @@ describe("provinceMap", () => {
       // On a phone under 640px, plaques by the coast lean inward; from 640px they sit centred (ProvinceMap).
       const plaques = map.capitals.map((capital, i) => {
         const percent = layout.capitals[i].x;
-        const centred = options.desktop || options.width >= 620 || (percent >= 30 && percent <= 70);
+        const centred = options.desktop || options.width >= 545 || (percent >= 30 && percent <= 70);
         const lean = centred ? -64 : percent < 30 ? -34 : -94;
         return { x0: capital.x + lean, x1: capital.x + lean + 128, y0: capital.y + 22, y1: capital.y + 76 };
       });
@@ -92,9 +94,16 @@ describe("provinceMap", () => {
         });
       });
 
-      // Every province is named from a 640px screen up (ProvinceMap); beside a tablet's sidebar the
-      // map itself can be as narrow as 620px.
-      if (options.desktop || options.width >= 620) {
+      // Every province is named from a 640px screen up (ProvinceMap); beside the sidebar that appears at
+      // 760px, the map itself is only 545px wide.
+      if (options.desktop || options.width >= 545) {
+        it("keeps every name plaque on the screen", () => {
+          for (const plaque of plaques) {
+            expect(plaque.x0).toBeGreaterThanOrEqual(0);
+            expect(plaque.x1).toBeLessThanOrEqual(options.width);
+          }
+        });
+
         it("keeps every name plaque clear of the others", () => {
           plaques.forEach((one, i) =>
             plaques.forEach((other, j) => {

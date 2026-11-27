@@ -63,7 +63,9 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
   // a plaque apart. A wide phone layout (a tablet) strays no further than a phone's: with rows only 136px
   // apart, wider swings would cut provinces in a row off from each other.
   const reach = desktop ? cell : Math.min(cell, PHONE_MAP.row);
-  const sway = desktop ? Math.max(0, Math.min(0.3 * cell, cell - PLAQUE_ROOM)) : 0.3 * reach;
+  // Wherever plaques fit side by side (every desktop; a phone layout from a tablet's 545px map up),
+  // capitals in a row stay a plaque apart. A narrower phone names one province, so it may sway freely.
+  const sway = desktop || cell >= PLAQUE_ROOM ? Math.max(0, Math.min(0.3 * reach, cell - PLAQUE_ROOM)) : 0.3 * reach;
 
   // Capitals: a snake through the rows, from the bottom left up.
   const capitals: MapPoint[] = [];
