@@ -390,7 +390,9 @@ def render_eye_cell(name: str) -> Image.Image:
     else:
         raise ValueError(f"Unknown eye cell: {name}")
 
-    return canvas.resize((CELL_W, CELL_H), Image.Resampling.LANCZOS)
+    # Resample premultiplied ("RGBa"): straight RGBA would pull the transparent
+    # black around soft edges into them, and the blush rendered as a grey smudge.
+    return canvas.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
 
 
 def render_mouth_cell(name: str) -> Image.Image:
@@ -462,7 +464,9 @@ def render_mouth_cell(name: str) -> Image.Image:
     else:
         raise ValueError(f"Unknown mouth cell: {name}")
 
-    return canvas.resize((CELL_W, CELL_H), Image.Resampling.LANCZOS)
+    # Resample premultiplied ("RGBa"): straight RGBA would pull the transparent
+    # black around soft edges into them, and the blush rendered as a grey smudge.
+    return canvas.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
 
 
 def main() -> None:
@@ -474,7 +478,10 @@ def main() -> None:
         im = render_eye_cell(name) if name.startswith("eye-") else render_mouth_cell(name)
         px = col * CELL_W
         py = row * CELL_H
-        atlas.paste(im, (px, py), im)
+        # A plain copy: the cells never overlap, and pasting with the cell as its own
+        # mask multiplies its colour by its alpha over the transparent black atlas,
+        # which turned the soft blush into a grey smudge in three.js.
+        atlas.paste(im, (px, py))
 
         u = px / ATLAS_W
         w = CELL_W / ATLAS_W
