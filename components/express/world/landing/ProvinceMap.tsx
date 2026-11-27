@@ -7,6 +7,7 @@ import { clearDiorama, setDiorama, useDioramaFailed, useStageStatus, type Dioram
 import { routePath, type LandingRegion } from "@/lib/express/world/landing";
 import { outlinePath, provinceMap, type ProvinceLayout } from "@/lib/express/world/province-map";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { cn } from "cn";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
@@ -54,13 +55,20 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
   }, []);
 
   const count = regions.length;
-  const layouts = useMemo(() => {
-    if (!size || size.width < 1 || count === 0) return null;
-    return {
-      phone: provinceMap({ count, width: size.width, desktop: false, seed: planetId }),
-      desktop: provinceMap({ count, width: size.width, height: size.height, desktop: true, seed: planetId }),
-    };
-  }, [size, count, planetId]);
+  const width = size?.width ?? 0;
+  const height = size?.height ?? 0;
+  // A phone's map depends on the width alone, so a height change (rotation, a split screen) keeps its scroll.
+  const phone = useMemo(
+    () => (width >= 1 && count > 0 ? provinceMap({ count, width, desktop: false, seed: planetId }) : null),
+    [width, count, planetId],
+  );
+  const desktop = useMemo(
+    () => (width >= 1 && count > 0 ? provinceMap({ count, width, height, desktop: true, seed: planetId }) : null),
+    [width, height, count, planetId],
+  );
+  const layouts = useMemo(() => (phone && desktop ? { phone, desktop } : null), [phone, desktop]);
+  const wide = useMediaQuery(DESKTOP_QUERY);
+  const active = wide ? desktop : phone;
 
   const currentIndex = regions.findIndex((region) => region.state === "current");
   const allLit = count > 0 && regions.every((region) => region.state === "lit");
@@ -68,15 +76,16 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
   // Only the region to continue and the one lit last carry a visible name on a phone; the rest show theirs on hover or focus.
   const lastLit = regions.reduce((last, region, index) => (region.state === "lit" ? index : last), -1);
 
-  // Centre the province to continue on a phone, between the corner controls and Continue.
+  // Centre the province to continue when the map scrolls, between the corner controls and Continue.
+  // Once per layout and per province to continue: a phone's layout changes only with its width.
   useEffect(() => {
     const box = scroller.current;
-    if (!box || !layouts || window.matchMedia(DESKTOP_QUERY).matches || box.scrollHeight <= box.clientHeight + 1) return;
-    const point = layouts.phone.capitals[anchor];
+    if (!box || !active || box.scrollHeight <= box.clientHeight + 1) return;
+    const point = active.capitals[anchor];
     if (!point) return;
     const bottom = box.parentElement?.querySelector<HTMLElement>("[data-landing-bottom]")?.offsetHeight ?? 200;
     box.scrollTop = Math.max(0, point.y - (box.clientHeight - bottom) * 0.5);
-  }, [layouts, anchor]);
+  }, [active, anchor]);
 
   // The world stage lays the country under these links.
   useEffect(() => {
