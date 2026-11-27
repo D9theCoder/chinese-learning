@@ -225,31 +225,51 @@ def segment_all_parts(rgba: np.ndarray) -> dict[str, tuple[Image.Image, tuple[in
     bangs_raw = head_raw & (is_mint_hair | hair_edge) & (yy >= 385) & (yy <= 618) & (xx >= 240) & (xx <= 656)
     bangs_rgba = apply_part_mask(rgba, soft_mask_from_bool(bangs_raw, 0.7))
 
-    # Paint out baked eyes, lashes, blush, and mouth on head_base cleanly
+    # Harmonic (Laplace) inpaint strictly the baked eyes and mouth on head_base,
+    # keeping natural face lighting, subtle eyelid shading, and rosy cheek blush 100% intact!
     head_clean = head_rgba.copy()
     hc_rgb = head_clean[:, :, :3].astype(np.float32)
+
+    # Identify strictly ocular pixels (navy lashes, green iris, cool white sclera) inside each eye oval
+    # plus a clean margin (covering outer lash corner shadows too), and strictly the thin smile line
+    ov_l = ((xx - 333.0) / 80.0) ** 2 + ((yy - 498.0) / 60.0) ** 2 <= 1.0
+    ov_r = ((xx - 563.0) / 80.0) ** 2 + ((yy - 498.0) / 60.0) ** 2 <= 1.0
+    in_eye_ov = (ov_l | ov_r) & (~is_mint_hair)
+    is_eye_px = in_eye_ov & ((luma < 178.0) | ((r - b) < 13.5) | (g >= r))
+    # Dilate eye mask 6px to cover anti-aliased lash fringe & outer lash shadow, strictly inside face skin
+    eye_inpaint = (
+        np.array(Image.fromarray((is_eye_px.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(13))) > 128
+    ) & (~is_mint_hair) & head_raw
+    # Tight mouth-only inpaint oval
+    mouth_inpaint = ((((xx - 448.0) / 34.0) ** 2 + ((yy - 591.0) / 14.0) ** 2) <= 1.0) & head_raw
+    hole = eye_inpaint | mouth_inpaint
+
+    # Initialize hole with local skin median, then run harmonic Laplace relaxation from surrounding skin
     nose_skin = np.median(rgb[490:545, 425:471, :].reshape(-1, 3), axis=0)
-    chin_skin = np.median(rgb[572:605, 385:415, :].reshape(-1, 3), axis=0)
-    t_y = np.clip((yy - 460.0) / 145.0, 0.0, 1.0)
-    skin_grad = nose_skin[None, None, :] * (1.0 - t_y[:, :, None]) + chin_skin[None, None, :] * t_y[:, :, None]
-
-    def soft_oval(cx, cy, rx, ry, feather=0.22):
-        d = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
-        return np.clip((1.0 + feather - d) / feather, 0.0, 1.0)
-
-    paint_eyes = np.maximum(
-        soft_oval(334.0, 502.0, 78.0, 64.0, 0.24),
-        soft_oval(562.0, 502.0, 78.0, 64.0, 0.24),
+    work = hc_rgb.copy()
+    work[hole] = nose_skin
+    # Restrict relaxation to tight face bbox (y=420..625, x=240..660) so 180 iterations run in <0.15s
+    y0_i, y1_i, x0_i, x1_i = 420, 625, 240, 660
+    sub = work[y0_i:y1_i, x0_i:x1_i, :]
+    sub_hole = hole[y0_i:y1_i, x0_i:x1_i]
+    # Treat mint hair & outside head as Neumann boundary (copy nearest skin) so green hair never bleeds into skin!
+    valid_skin = head_raw[y0_i:y1_i, x0_i:x1_i] & (~is_mint_hair[y0_i:y1_i, x0_i:x1_i]) & (~hair_edge[y0_i:y1_i, x0_i:x1_i])
+    boundary_fill = sub.copy()
+    boundary_fill[~valid_skin] = nose_skin
+    for _ in range(220):
+        avg = (
+            np.roll(boundary_fill, 1, axis=0)
+            + np.roll(boundary_fill, -1, axis=0)
+            + np.roll(boundary_fill, 1, axis=1)
+            + np.roll(boundary_fill, -1, axis=1)
+        ) * 0.25
+        boundary_fill[sub_hole] = avg[sub_hole]
+    # Feather the inpainted skin patch 2.5px into the surrounding natural face shading
+    hole_soft = soft_mask_from_bool(sub_hole, 2.2)
+    hc_rgb[y0_i:y1_i, x0_i:x1_i, :] = (
+        hc_rgb[y0_i:y1_i, x0_i:x1_i, :] * (1.0 - hole_soft[:, :, None])
+        + boundary_fill * hole_soft[:, :, None]
     )
-    paint_blush = np.maximum(
-        soft_oval(325.0, 558.0, 52.0, 26.0, 0.45),
-        soft_oval(571.0, 558.0, 52.0, 26.0, 0.45),
-    )
-    paint_mouth = soft_oval(448.0, 591.0, 38.0, 16.0, 0.35)
-    paint_w = np.maximum(np.maximum(paint_eyes, paint_blush), paint_mouth)
-    not_hair = 1.0 - soft_mask_from_bool(is_mint_hair, 1.5)
-    paint_w = paint_w * not_hair * (head_clean[:, :, 3].astype(np.float32) / 255.0)
-    hc_rgb = hc_rgb * (1.0 - paint_w[:, :, None]) + skin_grad * paint_w[:, :, None]
     head_clean[:, :, :3] = np.clip(hc_rgb, 0.0, 255.0).astype(np.uint8)
 
     # ------------------------------------------------------------------

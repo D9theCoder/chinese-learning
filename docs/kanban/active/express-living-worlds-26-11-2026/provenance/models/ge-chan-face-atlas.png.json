@@ -2,5 +2,5 @@
   "prompt": "Extracted and aligned 1024x512 RGBA face decal atlas for Ge-chan (eye-neutral, eye-blink, eye-happy, eye-surprised, eye-worried; mouth-smile, mouth-open, mouth-o, mouth-worried) from /home/kevin/coding/express-art-inbox/ge-chan/chibi-views/expressions.png (generated with Antigravity image-generator locked to front-anchor.png).",
   "model": "antigravity-image-generator + scripts/art/pack_face_atlas.py",
   "date": "2026-11-27",
-  "purpose": "Shipped RGBA face decal atlas for public/world/models/ge-chan.glb"
+  "purpose": "Shipped skin-free RGBA face expression atlas for Ge-chan's 2D layered puppet (public/world/cast/ge-chan-puppet.webp)"
 }
