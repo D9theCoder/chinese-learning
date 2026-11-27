@@ -33,6 +33,7 @@ import { bossPose } from "@/lib/express/world/boss-pose";
 import { GE_CHAN_ATLAS_UV, isBlinkingAt } from "@/lib/express/world/ge-chan-pose";
 import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
+import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
 /**
@@ -68,30 +69,6 @@ const groundAt = (x: number, y: number, h = 0) => new Vector3(x / K, 0, (y / K +
 
 /* ---- Shaders --------------------------------------------------------------- */
 
-
-/** Grass in drifting patches of light and shade, with moss and a few flowers. */
-const GROUND_FRAGMENT = /* glsl */ `
-uniform vec3 uGrass;
-uniform vec3 uShade;
-uniform vec3 uMoss;
-varying vec2 vXZ;
-${NOISE}
-void main() {
-  vec2 p = vXZ;
-  float patches = fbm2(p * 0.32 + 4.1);
-  vec3 col = mix(uShade, uGrass, smoothstep(0.32, 0.68, patches));
-  col = mix(col, uMoss, smoothstep(0.58, 0.82, fbm2(p * 0.9 + 9.3)) * 0.45);
-  // Fine tufts of lighter and darker grass.
-  col *= 0.94 + 0.12 * noise2(p * 7.0);
-  // Scattered flowers: warm points that read as lantern-lit petals.
-  vec2 cell = floor(p * 2.6);
-  float seed = hash12(cell);
-  vec2 local = fract(p * 2.6) - 0.5 - (vec2(hash12(cell + 7.0), hash12(cell + 3.0)) - 0.5) * 0.6;
-  float flower = step(0.975, seed) * (1.0 - smoothstep(0.035, 0.06, length(local)));
-  col = mix(col, vec3(1.0, 0.72, 0.45), flower * 0.75);
-  gl_FragColor = vec4(col, 1.0);
-}
-`;
 
 const PATH_VERTEX = /* glsl */ `
 attribute float aProg;
@@ -165,9 +142,11 @@ void main() {
   vec4 c = texture2D(uScene, vUv);
   vec2 px = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y);
   float crop = smoothstep(uCrop.y, uCrop.y + 36.0, px.y) * step(px.y, uCrop.w) * step(uCrop.x, px.x) * step(px.x, uCrop.z);
-  // The far ground dims into the dusk.
-  float far = mix(0.72, 1.0, smoothstep(uCrop.y, uCrop.y + 220.0, px.y));
-  gl_FragColor = vec4(c.rgb / max(c.a, 1e-4) * far, c.a * crop * uAlpha);
+  // The far ground dims a little into the dusk.
+  float far = mix(0.84, 1.0, smoothstep(uCrop.y, uCrop.y + 220.0, px.y));
+  // The ground is solid wherever the scene drew: no sky showing through as haze.
+  float solid = smoothstep(0.0, 0.2, c.a);
+  gl_FragColor = vec4(c.rgb / max(c.a, 1e-4) * far, solid * crop * uAlpha);
   #include <colorspace_fragment>
 }
 `;
@@ -235,6 +214,7 @@ type Built = {
   mascotEyesCell: "eye-neutral" | "eye-blink" | "eye-happy" | null;
   shadow: Mesh | null;
   boss: BossRig | null;
+  pond: { setTime(time: number): void } | null;
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
@@ -337,12 +317,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           vXZ = vec2(position.x, -position.y) + vec2(${((x0 + x1) / 2).toFixed(3)}, ${((z0 + z1) / 2).toFixed(3)});
           gl_Position = projectionMatrix * viewMatrix * world;
         }`,
-      fragmentShader: GROUND_FRAGMENT,
-      uniforms: {
-        uGrass: { value: new Color(kit.ground.grass) },
-        uShade: { value: new Color(kit.ground.shade) },
-        uMoss: { value: new Color(kit.ground.moss) },
-      },
+      fragmentShader: MEADOW_FRAGMENT,
+      uniforms: meadowUniforms(kit),
     });
     const ground = new Mesh(groundGeometry, groundMaterial);
     ground.rotation.x = -Math.PI / 2;
@@ -574,6 +550,12 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     // Scenery, seeded per region, kept off the path, the links and the plaques.
     const random = seeded(`${spec.regionKey}:${desktop ? "d" : "p"}`);
     const keep = keepOut(points, spec.stops, desktop);
+    // The boss's link sits at its face: its plaza and steps reach well below that on screen.
+    const bossPoint = points[spec.stops.findIndex((stop) => stop.kind === "boss")];
+    if (bossPoint) {
+      const below = (BOSS_PAD_TOP + BOSS_BODY) * K * COS + 60;
+      keep.push({ x0: bossPoint.x - 110, y0: bossPoint.y - 150, x1: bossPoint.x + 110, y1: bossPoint.y + below });
+    }
     const pathSamples: Placed[] = [];
     for (let i = 0; i + 1 < points.length; i++) {
       for (let s = 0; s < 12; s++) {
@@ -582,6 +564,64 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       }
     }
     const placed: { x: number; y: number; r: number }[] = [];
+    const shadowSpots: { x: number; z: number; r: number }[] = [];
+    /** True when a footprint (trail px) of `radiusPx` rising `rise` px stays clear of links, plaques, the path and other scenery. */
+    const fits = (x: number, y: number, radiusPx: number, rise: number, spacing = 0.85) => {
+      // Its footprint's far half, or everything it raises above it, whichever reaches higher on screen.
+      const box = { x0: x - radiusPx, y0: y - Math.max(rise, radiusPx * SIN), x1: x + radiusPx, y1: y + radiusPx * SIN };
+      if (keep.some((k) => box.x0 < k.x1 && box.x1 > k.x0 && box.y0 < k.y1 && box.y1 > k.y0)) return false;
+      if (pathSamples.some((p) => Math.hypot(p.x - x, (p.y - y) / SIN) < radiusPx + 34)) return false;
+      return !placed.some((other) => Math.hypot(other.x - x, (other.y - y) / SIN) < (other.r + radiusPx) * spacing);
+    };
+
+    // Relief first: one pond and a scatter of low grassy mounds, so the ground is not one flat sheet.
+    let pond: Built["pond"] = null;
+    for (let attempt = 0; attempt < 40 && !pond; attempt++) {
+      const radius = 1.05 + random() * 0.45;
+      const depth = radius * (0.62 + random() * 0.12);
+      const x = -20 + random() * (widthPx + 40);
+      const y = random() * layout.height;
+      if (!fits(x, y, radius * K * 1.3, 0, 1)) continue;
+      const at = groundAt(x, y);
+      const made = makePond(kit, radius, depth);
+      made.group.position.set(at.x, 0, at.z);
+      root.add(made.group);
+      disposables.push(made);
+      // A ring of stones along its shore.
+      for (let i = 0; i < 7; i++) {
+        const stone = kitModel.scene.getObjectByName(random() < 0.5 ? "rock_a" : "rock_b");
+        if (!stone) break;
+        const angle = (i / 7) * Math.PI * 2 + random() * 0.4;
+        const rock = stone.clone();
+        rock.position.set(at.x + Math.cos(angle) * radius * 1.02, 0, at.z + Math.sin(angle) * depth * 1.02);
+        rock.scale.setScalar(0.3 + random() * 0.18);
+        rock.rotation.y = random() * Math.PI * 2;
+        root.add(rock);
+      }
+      placed.push({ x, y, r: radius * K * 1.1 });
+      pond = made;
+    }
+    for (let gy = -160; gy < layout.height + 260; gy += (desktop ? 104 : 96) * 2.1) {
+      for (let gx = -60; gx < widthPx + 80; gx += (desktop ? 120 : 92) * 2.2) {
+        if (random() < 0.35) continue;
+        const radius = 0.9 + random() * 0.6;
+        const height = 0.38 + random() * 0.3;
+        const x = gx + (random() - 0.5) * 90;
+        const y = gy + (random() - 0.5) * 90;
+        if (!fits(x, y, radius * K, height * K * COS, 0.9)) continue;
+        const at = groundAt(x, y);
+        const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+        mound.mesh.position.x = at.x;
+        mound.mesh.position.z = at.z;
+        mound.mesh.rotation.y = random() * Math.PI;
+        root.add(mound.mesh);
+        disposables.push(mound);
+        // Scenery may nestle at a mound's foot.
+        placed.push({ x, y, r: radius * K * 0.7 });
+        shadowSpots.push({ x: at.x, z: at.z, r: radius * 0.85 });
+      }
+    }
+
     const total = PROPS.reduce((sum, prop) => sum + prop.weight, 0);
     const pick = () => {
       let roll = random() * total;
@@ -600,23 +640,24 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         const x = gx + (random() - 0.5) * stepX * 0.8;
         const y = gy + (random() - 0.5) * stepY * 0.8;
         const radiusPx = prop.radius * K;
-        const rise = prop.height * K * COS;
         // The prop's silhouette on screen: its footprint plus everything it raises above it.
-        const box = { x0: x - radiusPx, y0: y - rise, x1: x + radiusPx, y1: y + radiusPx * SIN };
-        if (keep.some((k) => box.x0 < k.x1 && box.x1 > k.x0 && box.y0 < k.y1 && box.y1 > k.y0)) continue;
-        if (pathSamples.some((p) => Math.hypot(p.x - x, (p.y - y) / SIN) < radiusPx + 34)) continue;
-        if (placed.some((other) => Math.hypot(other.x - x, (other.y - y) / SIN) < (other.r + radiusPx) * 0.85)) continue;
+        if (!fits(x, y, radiusPx, prop.height * K * COS)) continue;
         const source = kitModel.scene.getObjectByName(prop.name);
         if (!source) continue;
         const object = source.clone();
         const at = groundAt(x, y);
         object.position.set(at.x, 0, at.z);
-        object.scale.setScalar(prop.scale * (0.88 + random() * 0.24));
+        const size = 0.88 + random() * 0.24;
+        object.scale.setScalar(prop.scale * size);
         object.rotation.y = (random() - 0.5) * 2 * prop.turn;
         root.add(object);
         placed.push({ x, y, r: radiusPx });
+        shadowSpots.push({ x: at.x, z: at.z, r: prop.radius * size * 0.8 });
       }
     }
+    const shadows = contactShadows(shadowSpots);
+    root.add(shadows.mesh);
+    disposables.push(shadows);
 
     const next: Built = {
       signature,
@@ -630,6 +671,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       mascotEyesCell: null,
       shadow,
       boss,
+      pond,
       pads,
       hop: null,
       ready: true,
@@ -767,6 +809,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const current = built ?? leaving;
       if (!current) return;
       if (current.boss) animateBoss(current.boss, time);
+      current.pond?.setTime(time);
       if (current.mascotEyesMap) {
         const targetCell = current.spec.cleared
           ? "eye-happy"

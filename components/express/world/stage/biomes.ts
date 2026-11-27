@@ -244,7 +244,7 @@ export const regionKits: Record<string, RegionKit> = {
     kit: "/world/models/lantern-haven-kit.glb",
     mascot: "/world/models/ge-chan.glb",
     boss: "/world/models/boss-hsk1.glb",
-    ground: { grass: "#3d7049", shade: "#234433", moss: "#5c8c4b", dirt: "#9a7650", walked: "#e8c27a" },
+    ground: { grass: "#4f9459", shade: "#3a7550", moss: "#86b562", dirt: "#9a7650", walked: "#e8c27a" },
     light: { sky: "#ffd9a8", ground: "#1f3d3a", sun: "#ffe2b0" },
     street: { sky: "#5570a8", ground: "#2b3a30", sun: "#ffb870", lamp: "#ffb35c", haze: "#1d2b47" },
   },
