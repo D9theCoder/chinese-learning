@@ -605,8 +605,10 @@ CI with no design check. The owner's review found:
   reached yet are washed a little cooler under drifting mist.
 
   Each capital is a named link with a numbered badge. Its name sits on an
-  opaque plaque below it: every plaque on a desktop; on a phone only the
-  current region and the one lit last, the rest on hover or focus. A click
+  opaque plaque below it. A desktop with room (map rows at least 150px apart,
+  about 840px of height) shows every plaque. A phone or a short desktop shows
+  only the current region and the one lit last, the rest on hover or focus, so
+  plaques never cover each other. A click
   anywhere in a province follows its link. Without WebGL (and until the 3D map
   is ready) the map draws itself flat in SVG with Ge-chan standing at her capital.
   Top left: the planet chip (small planet art, the planet name, a chevron; opens

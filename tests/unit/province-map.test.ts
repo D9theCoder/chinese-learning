@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DESKTOP_MAP, insideOutline, PHONE_MAP, provinceMap, type MapPoint, type ProvinceLayout } from "@/lib/express/world/province-map";
+import { DESKTOP_MAP, insideOutline, PHONE_MAP, provinceMap, ROOMY_ROW, type MapPoint, type ProvinceLayout } from "@/lib/express/world/province-map";
 
 /** Back to px, so distances mean something. */
 const px = (layout: ProvinceLayout, width: number) => {
@@ -103,6 +103,11 @@ describe("provinceMap", () => {
       });
     });
   }
+
+  it("has room for every name on a tall desktop, not on a short one", () => {
+    expect(provinceMap({ count: 15, width: 1236, height: 900, desktop: true }).row).toBeGreaterThanOrEqual(ROOMY_ROW);
+    expect(provinceMap({ count: 15, width: 1076, height: 720, desktop: true }).row).toBeLessThan(ROOMY_ROW);
+  });
 
   it("fits the desktop map to the screen height, and scrolls a phone's", () => {
     expect(provinceMap({ count: 15, width: 1236, height: 900, desktop: true }).height).toBe(900);

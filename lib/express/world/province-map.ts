@@ -16,6 +16,8 @@ export type MapPoint = { x: number; y: number };
 export type ProvinceLayout = {
   /** Total height in px. */
   height: number;
+  /** The gap between rows of capitals, in px. */
+  row: number;
   /** One per region, in order: where its link and the 3D capital stand. */
   capitals: MapPoint[];
   /** One closed outline per region (the last point joins the first). */
@@ -38,6 +40,13 @@ export type ProvinceMapOptions = {
 export const PHONE_MAP = { columns: 3, top: 36, row: 136, bottom: 250, side: 22, land: 58, corner: 70, coast: 15, border: 8 } as const;
 /** Desktop: rows of five that fit the screen; the bottom strip is sea under Continue. */
 export const DESKTOP_MAP = { columns: 5, top: 136, row: { min: 110, max: 210 }, bottom: 250, inset: 0.1, land: 80, corner: 150, coast: 34, border: 14 } as const;
+
+/**
+ * Desktop rows at least this far apart leave room for every province's name
+ * (owner, 2026-11-27): closer rows, on a short screen, name only the province
+ * to continue and the one lit last, as a phone does.
+ */
+export const ROOMY_ROW = 150;
 
 /** How far below a capital its plaque reaches, plus half a badge: the least gap between rows. */
 export const PLAQUE_CLEARANCE = 92;
@@ -220,6 +229,7 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
   const percent = (p: MapPoint): MapPoint => ({ x: round((p.x / width) * 100), y: round(p.y) });
   return {
     height: Math.round(total),
+    row: Math.round(row),
     capitals: capitals.map(percent),
     provinces: provinces.map((outline) => outline.map(percent)),
     coast: coast.map(percent),

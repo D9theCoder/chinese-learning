@@ -6,7 +6,7 @@ import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { hasDiorama } from "@/components/express/world/stage/biomes";
 import { clearDiorama, setDiorama, useDioramaFailed, useStageStatus, type DioramaStop } from "@/components/express/world/stage/planet-anchors";
 import { routePath, type LandingRegion } from "@/lib/express/world/landing";
-import { outlinePath, provinceMap, type ProvinceLayout } from "@/lib/express/world/province-map";
+import { outlinePath, provinceMap, ROOMY_ROW, type ProvinceLayout } from "@/lib/express/world/province-map";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { cn } from "cn";
@@ -69,6 +69,8 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
   );
   const layouts = useMemo(() => (phone && desktop ? { phone, desktop } : null), [phone, desktop]);
   const wide = useMediaQuery(DESKTOP_QUERY);
+  // A desktop map with room names every province; a short one names only the current and last-lit.
+  const roomy = (desktop?.row ?? 0) >= ROOMY_ROW;
   const active = wide ? desktop : phone;
 
   const currentIndex = regions.findIndex((region) => region.state === "current");
@@ -105,7 +107,10 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
         (region, index): DioramaStop => ({
           kind: "level",
           state: region.state === "lit" ? "done" : region.state === "current" ? "next" : "todo",
-          label: { phone: region.state === "current" || index === lastLit ? "below" : "none", desktop: "below" },
+          label: {
+            phone: region.state === "current" || index === lastLit ? "below" : "none",
+            desktop: roomy || region.state === "current" || index === lastLit ? "below" : "none",
+          },
         }),
       ),
       anchor,
@@ -117,7 +122,7 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
       },
     });
     return () => clearDiorama(element);
-  }, [planetId, regions, layouts, anchor, allLit, lastLit]);
+  }, [planetId, regions, layouts, anchor, allLit, lastLit, roomy]);
 
   const label = (region: LandingRegion) =>
     region.state === "lit"
@@ -207,7 +212,8 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
                         // On a phone, plaques by the coast lean inward so they stay on the screen.
                         phoneX < 30 ? "left-0" : phoneX > 70 ? "right-0" : "left-1/2 -translate-x-1/2",
                         "lg:right-auto lg:left-1/2 lg:-translate-x-1/2",
-                        !named && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 lg:opacity-100",
+                        !named && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
+                        !named && roomy && "lg:opacity-100",
                       )}
                     >
                       <span className={cn("block text-(length:--type-label)", current ? "font-[650]" : region.state === "dim" && "text-on-night-muted")}>
