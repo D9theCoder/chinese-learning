@@ -27,6 +27,7 @@ import { geChanForPractice } from "@/lib/express/world/ge-chan-pose";
 import { levelStars, missesIn } from "@/lib/express/world/stars";
 import type { CastMember, RegionWord } from "@/lib/express/world/types";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { useMediaQuery } from "@/lib/ui/use-media-query";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
 import { CastFigure } from "../cast/CastFigure";
 import { LevelClear } from "./LevelClear";
@@ -167,6 +168,7 @@ export function LevelPlayer({
   const earnedLine =
     earned === 3 ? t("A perfect run. Three stars!") : earned === 2 ? t("Just one miss. Two stars.") : t("Finished. Replay for more stars.");
   const mood = !currentResult ? "neutral" : currentResult.correct ? "cheer" : "worried";
+  const mascotShown = useMediaQuery("(min-width: 1280px)");
 
   return (
     <ResultBandHostProvider>
@@ -204,7 +206,8 @@ export function LevelPlayer({
                 <CastFigure
                   castId="ge-chan"
                   mood={mood}
-                  live={geChanForPractice(mood)}
+                  // The mascot shows only from 1280px (world-scenes.css); below that it must not ask the stage for a model.
+                  live={mascotShown ? geChanForPractice(mood) : undefined}
                   className="world-practice-mascot"
                 />
               ) : null}
