@@ -20,6 +20,7 @@ import {
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { bossPose, type BossPose } from "@/lib/express/world/boss-pose";
 import { regionKits } from "./biomes";
+import { createBossEffects } from "./boss-fx3d";
 import { animateBoss, rigBoss, setBossPose, type BossRig } from "./boss-rig";
 import { loadModel, outline } from "./kit";
 import { currentBossAnchors, setBossPainted, type BossAnchorSpec } from "./planet-anchors";
@@ -35,12 +36,15 @@ import { currentBossAnchors, setBossPainted, type BossAnchorSpec } from "./plane
 export type BossLayer = {
   /** Reads the anchor's box and spec; true when the picture must be redrawn. */
   measure(): boolean;
-  draw(time: number): void;
+  /** `live` false (reduced motion, a held clock) draws the settled picture: burned cards gone, no beat. */
+  draw(time: number, live: boolean): void;
   resize(width: number, height: number, dpr: number): void;
   /** True while a boss anchor exists: its box must be read every frame. */
   active(): boolean;
   /** True while the boss is painted, so its idle motion can play. */
   showing(): boolean;
+  /** True while a card forms or burns or a reveal beat plays: it needs frames even without idle motion. */
+  busy(): boolean;
   /** The painted square in CSS px from the canvas's top left, or null. */
   box(): { x: number; y: number; size: number } | null;
   /** The context is lost: the screen shows the boss's still until a draw lands again. */
@@ -81,10 +85,22 @@ void main() {
 }
 `;
 
-/** The pose a screen's boss holds: at rest, redeemed, or having survived the paper. */
-function poseFor(spec: BossAnchorSpec): BossPose {
+/**
+ * The pose a screen's boss holds: at rest, redeemed, or having survived the
+ * paper; on a paper, guarding its shield (its flame flaring as a card burns).
+ */
+function poseFor(spec: BossAnchorSpec, burnAge: number | null): BossPose {
   if (spec.pose === "defeated") return bossPose({ phase: "pass", total: 0, answered: 0, defeated: true });
   if (spec.pose === "triumphant") return bossPose({ phase: "fail", total: 0, answered: 0, defeated: false });
+  if (spec.shield) {
+    return bossPose({
+      phase: spec.intro ? "intro" : "active",
+      total: spec.shield.count,
+      answered: spec.shield.cracked,
+      sinceAnswerMs: burnAge,
+      defeated: false,
+    });
+  }
   return bossPose({ phase: "rest", total: 0, answered: 0, defeated: false });
 }
 
@@ -109,6 +125,12 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
   const rim = new DirectionalLight(new Color("#ffd27a"), 1.6);
   rim.position.set(2.5, 2, -3);
   scene.add(rim);
+
+  // The talisman shield, the reveal's slashes and sparks.
+  const effects = createBossEffects();
+  scene.add(effects.group);
+  let lastShield = "";
+  let lastReaction = "";
 
   const quadCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new BufferGeometry();
@@ -190,7 +212,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       }
       mesh.material = own;
     });
-    const rig = rigBoss(root, poseFor(spec), disposables);
+    const rig = rigBoss(root, poseFor(spec, null), disposables);
     if (spec.shadow) {
       for (const glow of [rig.ember, rig.core]) {
         if (!glow) continue;
@@ -255,10 +277,24 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
         return false;
       }
       let changed = false;
-      const specKey = `${spec.pose}`;
+      const now = performance.now();
+      const shieldKey = spec.shield ? `${spec.shield.count}:${spec.shield.cracked}:${spec.shadow}` : "none";
+      if (shieldKey !== lastShield) {
+        lastShield = shieldKey;
+        effects.setShield(spec.shield ?? null, spec.shadow, now, Boolean(spec.intro));
+        changed = true;
+      }
+      const reactionKey = spec.reaction ? `${spec.reaction.kind}:${spec.reaction.beat}` : "none";
+      if (reactionKey !== lastReaction) {
+        lastReaction = reactionKey;
+        if (spec.reaction) effects.react(spec.reaction.kind, now);
+        else effects.stopReaction();
+        changed = true;
+      }
+      const specKey = `${spec.pose}:${spec.intro ? "intro" : ""}:${shieldKey}`;
       if (specKey !== lastSpec) {
         lastSpec = specKey;
-        setBossPose(built.rig, poseFor(spec));
+        setBossPose(built.rig, poseFor(spec, effects.burnAge(now)));
         changed = true;
       }
       const boxKey = `${anchor.x.toFixed(1)},${anchor.y.toFixed(1)},${anchor.size.toFixed(1)}`;
@@ -268,13 +304,37 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       }
       return changed;
     },
-    draw(time) {
+    draw(time, live) {
       if (renderer.getContext().isContextLost()) return;
       if (!anchor || !built || built.key !== `${anchor.spec.planetId}:${anchor.spec.shadow ? "shadow" : "boss"}`) return;
       // Past 2x the boss is no sharper at this size, only dearer to draw.
       const pixels = Math.max(2, Math.round(anchor.size * Math.min(dpr, 2)));
       if (target.width !== pixels || target.height !== pixels) target.setSize(pixels, pixels);
+      const now = performance.now();
+      // While a card burns the flame flares (the pose follows the burn's age).
+      if (live && effects.busy(now)) setBossPose(built.rig, poseFor(anchor.spec, effects.burnAge(now)));
       animateBoss(built.rig, time);
+      // A reveal beat: a hit knocks the boss back with a flash of its core,
+      // a partial hit less so, and a whiff makes it dodge aside.
+      const beat = effects.reaction(now, live);
+      built.holder.position.set(0, 0, 0);
+      built.holder.rotation.set(0, 0, 0);
+      if (beat) {
+        const k = Math.sin(Math.PI * Math.min(1, beat.progress * 1.15));
+        if (beat.kind === "miss") {
+          built.holder.position.x = 0.36 * k;
+          built.holder.rotation.z = -0.14 * k;
+        } else {
+          const strength = beat.kind === "hit" ? 1 : 0.45;
+          built.holder.position.z = -0.24 * strength * k;
+          built.holder.rotation.x = -0.2 * strength * k;
+          built.holder.rotation.z = 0.06 * strength * Math.sin(beat.progress * 18) * (1 - beat.progress);
+          const flash = 2.4 * strength * (1 - beat.progress);
+          if (built.rig.core) built.rig.core.emissiveIntensity += flash;
+          if (built.rig.ember) built.rig.ember.emissiveIntensity += flash;
+        }
+      }
+      effects.update(now, time, live, pixels);
       const width = canvas.clientWidth || 1;
       const height = canvas.clientHeight || 1;
       const x0 = (anchor.x / width) * 2 - 1;
@@ -308,6 +368,9 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     showing() {
       return painted !== null;
     },
+    busy() {
+      return painted !== null && effects.busy(performance.now());
+    },
     box() {
       return painted && anchor ? { x: anchor.x, y: anchor.y, size: anchor.size } : null;
     },
@@ -321,6 +384,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       markPainted(null);
       if (built) teardown(built);
       built = null;
+      effects.dispose();
       target.dispose();
       quad.dispose();
       composite.dispose();

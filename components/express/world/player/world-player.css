@@ -140,7 +140,7 @@
 .world-plate {
   background: color-mix(in srgb, var(--night-deep) 80%, transparent);
   border: 1px solid color-mix(in srgb, var(--glow) 16%, transparent);
-  border-radius: 20px;
+  border-radius: var(--radius);
   padding: 18px 20px;
   box-shadow: 0 12px 32px rgb(8 12 24 / 0.35);
   backdrop-filter: blur(6px);

@@ -702,7 +702,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     street?.draw(time);
     diorama?.draw(time);
     globes.draw(time);
-    boss?.draw(frozen ?? bossClock);
+    boss?.draw(frozen ?? bossClock, motion && frozen === null);
     figure?.draw(frozen ?? (motion && !software ? figureClock : 0), {
       animated: (frozen !== null && frozen > 0) || (motion && !software),
       deterministic: frozen !== null || !motion || software,
@@ -722,8 +722,10 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     if (live) clock += dt;
     // The boss and live figures idle whenever motion is allowed, even in front of a still sky;
     // without a GPU they hold their rest pose (still following layout).
-    const bossIdling = motion && frozen === null && !software && (boss?.showing() ?? false);
-    if (bossIdling) bossClock += dt;
+    // A burning card or a reveal beat still plays there: it is short.
+    const bossShowing = motion && frozen === null && (boss?.showing() ?? false);
+    const bossIdling = bossShowing && (!software || (boss?.busy() ?? false));
+    if (bossShowing && !software) bossClock += dt;
     const figureIdling = motion && frozen === null && !software && (figure?.showing() ?? false);
     if (figureIdling) figureClock += dt;
     // Anchors are read every frame: layout, scrolling and CSS motion

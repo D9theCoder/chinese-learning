@@ -12,8 +12,6 @@ export const END_MS = 600;
 export type RevealState = {
   /** Answers played back so far (0 to `steps.length`). */
   shown: number;
-  /** The shield has broken. */
-  broken: boolean;
   /** Playback is over (or was never played): show the ending and the full list. */
   done: boolean;
   skip: () => void;
@@ -31,7 +29,6 @@ export function useReveal(
 ): RevealState {
   const [animate] = useState(() => (steps ? motionAllowed() : false));
   const [shown, setShown] = useState(() => (steps && !animate ? steps.length : 0));
-  const [broken, setBroken] = useState(() => Boolean(steps && !animate));
   const [done, setDone] = useState(() => Boolean(steps && !animate));
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const callbacks = useRef({ onStep, onEnd });
@@ -43,7 +40,6 @@ export function useReveal(
   const finish = useCallback(() => {
     for (const timer of timers.current) clearTimeout(timer);
     timers.current = [];
-    setBroken(true);
     setShown(steps?.length ?? 0);
     setDone(true);
     if (!ended.current) {
@@ -61,7 +57,6 @@ export function useReveal(
       return;
     }
     const list = timers.current;
-    list.push(setTimeout(() => setBroken(true), 0));
     steps.forEach((step, index) => {
       list.push(
         setTimeout(() => {
@@ -77,5 +72,5 @@ export function useReveal(
     };
   }, [steps, animate, finish]);
 
-  return { shown, broken, done, skip: finish };
+  return { shown, done, skip: finish };
 }

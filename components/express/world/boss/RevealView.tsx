@@ -107,7 +107,7 @@ export function RevealView({
         planetId={planetId}
         shadow={duel}
         pose={pose}
-        shield={{ count: graded.results.length, cracked: graded.results.length, fresh: null, broken: reveal.broken }}
+        shield={{ count: graded.results.length, cracked: graded.results.length }}
         reaction={reaction}
         className="mx-auto h-[clamp(150px,26dvh,250px)] w-auto"
       />

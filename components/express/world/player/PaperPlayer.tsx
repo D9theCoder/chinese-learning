@@ -70,7 +70,6 @@ export function PaperPlayer({
   // The shield cracks on leaving a question forward. `cracked` is the furthest
   // question left; coming back with Previous never repairs or re-cracks it.
   const [cracked, setCracked] = useState(initialSession.position);
-  const [fresh, setFresh] = useState<number | null>(null);
   const [runKey, setRunKey] = useState(0);
 
   const isBoss = session.kind === "boss";
@@ -105,7 +104,6 @@ export function PaperPlayer({
   function crackTo(next: number) {
     if (next <= cracked) return;
     setCracked(next);
-    setFresh(next - 1);
     playWorldSound("shieldCrack", soundEnabled);
   }
 
@@ -167,7 +165,6 @@ export function PaperPlayer({
     setSession(nextSession);
     setGraded(null);
     setCracked(0);
-    setFresh(null);
     setPhase("active");
     saveProgress(nextSession);
   }
@@ -199,9 +196,17 @@ export function PaperPlayer({
       </header>
 
       {phase === "intro" ? (
-        <section className="world-player-stage justify-items-center text-center">
+        // Arena first: the boss and its forming shield show alone, then the rules and Ge-chan's line
+        // follow (boss-stage.css). A resumed attempt skips the wait.
+        <section className="world-player-stage justify-items-center text-center" data-arena-first={session.resumed ? undefined : ""}>
           <div className="relative grid justify-items-center">
-            <BossStage planetId={planetId} shadow={!isBoss} className="h-[clamp(120px,22dvh,240px)] w-auto" />
+            <BossStage
+              planetId={planetId}
+              shadow={!isBoss}
+              shield={{ count: total, cracked }}
+              intro
+              className="h-[clamp(120px,22dvh,240px)] w-auto"
+            />
             <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60" />
           </div>
           <div className="world-plate grid w-full max-w-md gap-3 justify-self-center">
@@ -244,7 +249,7 @@ export function PaperPlayer({
           <BossStage
             planetId={planetId}
             shadow={!isBoss}
-            shield={{ count: total, cracked, fresh, broken: false }}
+            shield={{ count: total, cracked }}
             className="mx-auto h-[clamp(120px,24dvh,230px)] w-auto"
           />
           <div className="world-paper grid gap-3 rounded-2xl p-4">

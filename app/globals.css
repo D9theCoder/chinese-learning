@@ -6,6 +6,8 @@
    rules sat in base.css), then shared primitives and the remaining feature
    areas, which may place primitives but never restyle them. */
 @import "tailwindcss";
+/* Notes and audits quote class names; they are not markup, so their examples never reach the CSS. */
+@source not "../docs";
 @import "tw-animate-css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
@@ -13,8 +15,7 @@
 @import "../components/source/source.css";
 @import "../components/express/express.css";
 @import "../components/express/world/art/frames/brush-ring/brush-ring.css";
-@import "../components/express/world/art/boss-shield/boss-shield.css";
-@import "../components/express/world/art/boss-fx/boss-fx.css";
+@import "../components/express/world/boss/boss-stage.css";
 @import "../components/pronunciation/pronunciation.css";
 @import "../components/icons/icons.css";
 @import "../components/layout/layout.css";

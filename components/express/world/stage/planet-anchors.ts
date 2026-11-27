@@ -187,6 +187,15 @@ export type BossAnchorSpec = {
   shadow: boolean;
   /** At rest, beaten (redeemed), or having survived the paper. */
   pose: "idle" | "defeated" | "triumphant";
+  /**
+   * The paper's talisman shield, one card per question: the first `cracked`
+   * are burned (questions left forward; never the answers). Absent off a paper.
+   */
+  shield?: { count: number; cracked: number } | null;
+  /** The paper's intro: the shield's cards form around the boss. */
+  intro?: boolean;
+  /** The reveal's latest beat; each new `beat` plays once. */
+  reaction?: { kind: "hit" | "partial" | "miss"; beat: number } | null;
 };
 
 const bossAnchors = new Map<HTMLElement, BossAnchorSpec>();

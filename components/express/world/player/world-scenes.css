@@ -67,7 +67,7 @@
   overflow: hidden;
   display: grid;
   place-items: start center;
-  background: #2a3756;
+  background: var(--color-night-hairline);
   box-shadow: 0 0 0 2px var(--gold-deep), 0 6px 16px rgb(0 0 0 / 0.3);
 }
 .world-chat-avatar .world-cast-figure {
@@ -91,13 +91,13 @@
   gap: 2px;
   min-width: 0;
   padding: 12px 56px 13px 16px;
-  border-radius: 18px 18px 18px 6px;
-  background: #26304a;
+  border-radius: var(--radius) var(--radius) var(--radius) var(--radius-inner);
+  background: var(--color-night-hairline);
   color: var(--on-night);
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.28);
 }
 .world-chat-line[data-side="end"] .world-chat-bubble {
-  border-radius: 18px 18px 6px 18px;
+  border-radius: var(--radius) var(--radius) var(--radius-inner) var(--radius);
 }
 .world-chat-bubble.world-paper {
   background: #fbfaf5;
@@ -113,7 +113,7 @@
   color: var(--glow);
 }
 .world-chat-bubble.world-paper .world-chat-name {
-  color: #2f6e52;
+  color: #2a6148;
 }
 .world-chat-name span {
   margin-left: 6px;
@@ -168,7 +168,7 @@
   display: grid;
   gap: 8px;
   padding: 18px 20px 20px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: #1f2a44;
   border: 1px solid rgb(227 181 79 / 0.38);
   color: var(--on-night);
@@ -235,7 +235,7 @@
   min-height: 0;
   padding: 0 3px;
   margin: 0 1px;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   font-family: var(--font-hanzi, inherit);
   font-size: 1.08em;
   font-weight: 600;
