@@ -1,26 +1,45 @@
-"""Generates and packs the 9 transparent Ge-chan face cells into a power-of-two atlas PNG + UV JSON.
+"""Pack Ge-chan's 4x4 animated face atlas with skin-free, anti-aliased eye & mouth sprites.
 
-Draws crisp 4x-supersampled anime chibi eyes and mouths in Ge-chan's emerald-green
-and navy-ink palette with Honkai-chibi proportions: tall luminous oval eyes,
-graceful sleek upper lashes hugging the iris, delicate thin brows, soft feathered
-cheek blush, and dainty low chibi mouths.
+Extracts `eye-neutral` and `mouth-smile` directly from `front-anchor.png` and
+`eye-blink`, `eye-happy`, `eye-surprised`, `eye-worried`, `mouth-open`, `mouth-o`,
+and `mouth-worried` from `expressions.png`, auto-scaled and centroid-locked to
+`front-anchor.png`'s exact eye and mouth boxes.
+
+Every eye and mouth cell isolates strictly the ocular / lip features (lashes,
+sclera, emerald iris, specular highlights, glistening tears, lips/teeth) with
+zero source-skin patches, smooth ~1px anti-aliased feathered alpha, and boundary
+color decontamination. Natural rosy cheek blush stays on `head_base`.
+
+Outputs:
+  - public/world/models/ge-chan-face-atlas.png  (1024x512 RGBA, 4x4 grid of 256x128 cells)
+  - public/world/models/ge-chan-face-atlas.json (UV metadata for three.js)
+
+Run:
+    python3 scripts/art/pack_face_atlas.py
 """
 
+from collections import deque
 import json
-import math
 import os
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageFilter
 
+ANCHOR_PATH = "/home/kevin/coding/express-art-inbox/ge-chan/chibi-views/front-anchor.png"
+EXPR_PATH = "/home/kevin/coding/express-art-inbox/ge-chan/chibi-views/expressions.png"
 OUT_ATLAS_PNG = "public/world/models/ge-chan-face-atlas.png"
 OUT_ATLAS_JSON = "public/world/models/ge-chan-face-atlas.json"
+DEBUG_PREVIEW_DARK = "/home/kevin/coding/express-art-inbox/ge-chan/chibi-views/face-atlas-on-dark.png"
+DEBUG_PREVIEW_SKIN = "/home/kevin/coding/express-art-inbox/ge-chan/chibi-views/face-atlas-on-skin.png"
 
 ATLAS_W = 1024
 ATLAS_H = 512
 CELL_W = 256
 CELL_H = 128
-SS = 4  # 4x supersampling -> 1024x512 per cell downsampled with LANCZOS
 
-# 4x4 grid of 256x128 cells (exact 0.25 UV increments, power-of-two texture)
+# Exact pixel boxes on front-anchor.png (896x1200) — exact 2:1 aspect matching 256x128 cells
+ANCHOR_EYE_BOX = (256, 422, 640, 614)    # 384x192 centered at (448, 518)
+ANCHOR_MOUTH_BOX = (376, 556, 520, 628)  # 144x72  centered at (448, 592)
+
 LAYOUT = [
     ("eye-neutral", 0, 0),
     ("eye-blink", 1, 0),
@@ -33,464 +52,402 @@ LAYOUT = [
     ("mouth-worried", 3, 2),
 ]
 
-# Ge-chan's established face palette
-INK_NAVY = (31, 42, 68, 255)
-INK_BROW = (48, 64, 94, 215)
-INK_MOUTH = (66, 40, 48, 255)
-SCLERA_WHITE = (252, 253, 255, 255)
-SCLERA_SHADE = (214, 224, 240, 255)
-IRIS_TOP = (18, 86, 62, 255)
-IRIS_MID = (34, 152, 102, 255)
-IRIS_LOW = (118, 226, 172, 255)
-IRIS_GLOW = (194, 250, 220, 255)
-PUPIL_DARK = (15, 56, 46, 255)
-SPARKLE_GOLD = (255, 224, 128, 255)
-HIGHLIGHT_WHITE = (255, 255, 255, 255)
-BLUSH_PINK = (238, 120, 124)
-MOUTH_INNER = (226, 104, 100, 255)
-MOUTH_TONGUE = (246, 156, 146, 255)
+EYE_SRC = {
+    "eye-blink": (1, 0),
+    "eye-happy": (2, 0),
+    "eye-surprised": (3, 0),
+    "eye-worried": (0, 1),
+}
+
+MOUTH_SRC = {
+    "mouth-open": (1, 1),
+    "mouth-o": (2, 1),
+    "mouth-worried": (0, 1),
+}
 
 
-def _lerp_color(c0: tuple[int, ...], c1: tuple[int, ...], t: float) -> tuple[int, int, int, int]:
-    t = max(0.0, min(1.0, t))
-    return (
-        int(round(c0[0] + (c1[0] - c0[0]) * t)),
-        int(round(c0[1] + (c1[1] - c0[1]) * t)),
-        int(round(c0[2] + (c1[2] - c0[2]) * t)),
-        255,
-    )
+def fill_holes(mask: np.ndarray) -> np.ndarray:
+    """Fill interior holes in a 2D boolean mask via border flood-fill."""
+    h, w = mask.shape
+    outside = np.zeros((h, w), dtype=bool)
+    q: deque[tuple[int, int]] = deque()
+    for x in range(w):
+        if not mask[0, x]:
+            outside[0, x] = True
+            q.append((x, 0))
+        if not mask[h - 1, x]:
+            outside[h - 1, x] = True
+            q.append((x, h - 1))
+    for y in range(h):
+        if not mask[y, 0] and not outside[y, 0]:
+            outside[y, 0] = True
+            q.append((0, y))
+        if not mask[y, w - 1] and not outside[y, w - 1]:
+            outside[y, w - 1] = True
+            q.append((w - 1, y))
+    while q:
+        x, y = q.popleft()
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < w and 0 <= ny < h and not outside[ny, nx] and not mask[ny, nx]:
+                outside[ny, nx] = True
+                q.append((nx, ny))
+    return ~outside
 
 
-def _cubic_bezier(
-    p0: tuple[float, float],
-    p1: tuple[float, float],
-    p2: tuple[float, float],
-    p3: tuple[float, float],
-    steps: int = 36,
-) -> list[tuple[float, float]]:
-    pts = []
-    for i in range(steps + 1):
-        t = i / steps
-        mt = 1.0 - t
-        x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
-        y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
-        pts.append((x, y))
-    return pts
+def connected_from_seeds(mask: np.ndarray, seeds: np.ndarray) -> np.ndarray:
+    """Keep strictly 4-connected components of `mask` touched by `seeds`."""
+    h, w = mask.shape
+    out = np.zeros((h, w), dtype=bool)
+    q: deque[tuple[int, int]] = deque()
+    ys, xs = np.where(mask & seeds)
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        out[y, x] = True
+        q.append((x, y))
+    while q:
+        x, y = q.popleft()
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < w and 0 <= ny < h and mask[ny, nx] and not out[ny, nx]:
+                out[ny, nx] = True
+                q.append((nx, ny))
+    return out
 
 
-def _draw_tapered_stroke(
-    draw: ImageDraw.ImageDraw,
-    pts: list[tuple[float, float]],
-    widths: list[float],
-    color: tuple[int, int, int, int],
-) -> None:
-    """Draw a smooth variable-width ribbon along a polyline."""
-    left_side = []
-    right_side = []
-    n = len(pts)
-    for i, (x, y) in enumerate(pts):
-        if i == 0:
-            dx, dy = pts[1][0] - x, pts[1][1] - y
-        elif i == n - 1:
-            dx, dy = x - pts[-2][0], y - pts[-2][1]
-        else:
-            dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
-        length = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / length, dx / length
-        r = widths[i] * 0.5
-        left_side.append((x + nx * r, y + ny * r))
-        right_side.append((x - nx * r, y - ny * r))
-    poly = left_side + list(reversed(right_side))
-    draw.polygon(poly, fill=color)
-    for (x, y), w in ((pts[0], widths[0]), (pts[-1], widths[-1])):
-        r = w * 0.5
-        if r >= 1.0:
-            draw.ellipse((x - r, y - r, x + r, y + r), fill=color)
+def find_eye_centers(arr: np.ndarray, y0: int, y1: int, lx0: int, lx1: int, rx0: int, rx1: int):
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    dark = (r < 95) & (g < 95) & (b < 125)
+
+    def center(x0: int, x1: int):
+        ys, xs = np.where(dark[y0:y1, x0:x1])
+        if len(xs) == 0:
+            return ((x0 + x1) * 0.5, (y0 + y1) * 0.5)
+        return (x0 + float(np.median(xs)), y0 + float(np.median(ys)))
+
+    return center(lx0, lx1), center(rx0, rx1)
 
 
-def _add_soft_blush(canvas: Image.Image, cx: float, cy: float, rx: float, ry: float, strength: float = 0.48) -> None:
-    """Add a smooth airbrushed rosy cheek blush patch with pure pink RGB (no dark blur fringe)."""
-    # Fill transparent background with BLUSH_PINK RGB (alpha=0) so GaussianBlur never mixes black!
-    blush = Image.new("RGBA", canvas.size, (*BLUSH_PINK, 0))
-    d = ImageDraw.Draw(blush)
-    alpha = int(round(255 * strength))
-    d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(*BLUSH_PINK, alpha))
-    blush = blush.filter(ImageFilter.GaussianBlur(radius=ry * 0.72))
-    canvas.alpha_composite(blush)
+def feather_and_decontaminate(
+    rgb: np.ndarray,
+    hard_mask: np.ndarray,
+    skin_bg: np.ndarray,
+    scale: float,
+    extra_soft: np.ndarray | None = None,
+) -> np.ndarray:
+    """Build smooth ~1px anti-aliased alpha around `hard_mask` and strip peach skin fringe."""
+    blur_r = max(0.75, 0.85 * scale)
+    # 1px eroded core stays 100% solid; boundary feathers smoothly over ~1px
+    k = 3
+    eroded = np.array(Image.fromarray((hard_mask.astype(np.uint8) * 255)).filter(ImageFilter.MinFilter(k))) > 128
+    dilated = np.array(Image.fromarray((hard_mask.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(k))) > 128
+    soft = np.array(
+        Image.fromarray((hard_mask.astype(np.uint8) * 255)).filter(ImageFilter.GaussianBlur(blur_r)),
+        dtype=np.float32,
+    ) / 255.0
+
+    # Smooth continuous alpha: 1.0 inside core, smoothly feathered on boundary ring, 0.0 outside dilated halo
+    alpha = np.where(eroded, 1.0, np.where(dilated, soft, soft * 0.5))
+    alpha = np.where(alpha < 0.03, 0.0, alpha)
+    if extra_soft is not None:
+        alpha = np.maximum(alpha, extra_soft)
+
+    # Decontaminate semi-transparent edge pixels against local peach skin so zero pale halo leaks
+    out_rgb = rgb.copy()
+    fringe = (alpha > 0.02) & (alpha < 0.96)
+    a_safe = np.maximum(alpha[fringe], 0.28)[:, None]
+    out_rgb[fringe] = np.clip((rgb[fringe] - (1.0 - a_safe) * skin_bg[fringe]) / a_safe, 0.0, 255.0)
+    return np.dstack([out_rgb, np.clip(alpha * 255.0, 0.0, 255.0)]).astype(np.uint8)
 
 
-def _draw_open_eye(
-    canvas: Image.Image,
-    cx: float,
-    cy: float,
-    side: int,  # -1 = viewer left eye, +1 = viewer right eye
-    mode: str = "neutral",  # "neutral" | "surprised" | "worried"
-) -> None:
-    """Draw one large, luminous anime chibi eye with graceful sleek upper lash."""
-    scale_y = 1.04 if mode == "surprised" else 0.95 if mode == "worried" else 1.0
-    # Lush big tall-oval chibi eyes matching Honkai chibi reference proportions
-    rx = 148.0
-    ry = 166.0 * scale_y
+def extract_closed_eye_cell(
+    crop_rgb: Image.Image,
+    elx: float,
+    ely: float,
+    erx: float,
+    ery: float,
+    scale: float,
+    name: str,
+) -> Image.Image:
+    """Extract strictly dark navy closed eyelashes with anti-aliased alpha and zero source skin."""
+    arr = np.array(crop_rgb, dtype=np.float32)
+    h, w, _ = arr.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    luma = 0.299 * r + 0.587 * g + 0.114 * b
 
-    # Soft rosy cheek blush right below outer lower edge of each eye
-    blush_x = cx + side * rx * 0.66
-    blush_y = cy + ry * 0.96
-    _add_soft_blush(canvas, blush_x, blush_y, rx=86.0, ry=34.0, strength=0.48 if mode != "worried" else 0.54)
+    # Local clean skin color (sample from the clean nose-bridge between the closed eyes)
+    cx_i = int(round(0.5 * (elx + erx)))
+    cy_i = int(round(0.5 * (ely + ery)))
+    skin_patch = arr[max(0, cy_i - 8):min(h, cy_i + 16), max(0, cx_i - 10):min(w, cx_i + 10), :]
+    skin = np.median(skin_patch.reshape(-1, 3), axis=0)
+    skin_bg = np.broadcast_to(skin[None, None, :], arr.shape)
 
-    # Smooth rounded almond sclera mask (upper lid sits warmly across the iris top, no startled white gap)
-    mask = Image.new("L", canvas.size, 0)
-    md = ImageDraw.Draw(mask)
-    contour = []
-    for k in range(64):
-        ang = 2.0 * math.pi * k / 64.0
-        ca = math.cos(ang)
-        sa = math.sin(ang)
-        ex = cx + rx * ca
-        outer = max(0.0, ca * side)
-        # Gentle outer droop + softer upper arch so the eyes read sweet and warm
-        ey = cy + ry * sa + (14.0 * outer if sa < 0.25 else 5.0 * outer)
-        if sa < 0.0:
-            # Slightly flatter warm upper lid hugging the iris
-            ey += 10.0 * (-sa) * (0.6 + 0.4 * (1.0 - abs(ca)))
-        if mode == "worried" and sa < 0.0 and ca * side < 0.0:
-            ey += 16.0 * (-ca * side) * (-sa)
-        contour.append((ex, ey))
-    md.polygon(contour, fill=255)
+    # Restrict search strictly to tight left & right lash ovals (excludes bangs and outer cheek shadow)
+    ov_l = ((xx - elx) / (33.0 * scale)) ** 2 + ((yy - ely) / (15.5 * scale)) ** 2 <= 1.0
+    ov_r = ((xx - erx) / (33.0 * scale)) ** 2 + ((yy - ery) / (15.5 * scale)) ** 2 <= 1.0
+    in_ov = ov_l | ov_r
 
-    # Sclera layer with soft top shadow under the lash
-    eye_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ed = ImageDraw.Draw(eye_layer)
-    ed.polygon(contour, fill=SCLERA_WHITE)
-    shade_h = int(ry * 0.52)
-    for dy in range(-int(ry) - 8, -int(ry) + shade_h):
-        t = (dy - (-int(ry) - 8)) / max(1, shade_h)
-        col = _lerp_color(SCLERA_SHADE, SCLERA_WHITE, t * t)
-        y = int(round(cy + dy))
-        ed.line((cx - rx - 10, y, cx + rx + 10, y), fill=col)
+    # Exclude greenish mint hair tips if any touch the top edge
+    is_mint = (g > r + 2.5) & (g > 148.0) & (r > 120.0)
+    mint_dil = np.array(Image.fromarray((is_mint.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(5))) > 128
 
-    # Large luminous emerald iris filling the eye warmly (top tucked slightly under upper lash!)
-    irx = rx * (0.76 if mode == "surprised" else 0.83)
-    iry = ry * (0.85 if mode == "surprised" else 0.94)
-    icx = cx - side * 5.0
-    icy = cy - 4.0 if mode != "surprised" else cy + 2.0
+    # Closed lashes are deep indigo/navy (luma < 155, cool/neutral chroma), whereas skin is > 188
+    lash_seed = in_ov & (~mint_dil) & (luma < 125.0)
+    lash_cand = in_ov & (~mint_dil) & (luma < 176.0) & ((r - b) < 12.0)
+    lash_mask = connected_from_seeds(lash_cand, lash_seed)
 
-    iris_mask = Image.new("L", canvas.size, 0)
-    ImageDraw.Draw(iris_mask).ellipse((icx - irx, icy - iry, icx + irx, icy + iry), fill=255)
-    iris_grad = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    igd = ImageDraw.Draw(iris_grad)
-    y0 = int(round(icy - iry))
-    y1 = int(round(icy + iry))
-    for y in range(y0, y1 + 1):
-        t = (y - y0) / max(1, y1 - y0)
-        if t < 0.42:
-            col = _lerp_color(IRIS_TOP, IRIS_MID, t / 0.42)
-        elif t < 0.76:
-            col = _lerp_color(IRIS_MID, IRIS_LOW, (t - 0.42) / 0.34)
-        else:
-            col = _lerp_color(IRIS_LOW, IRIS_GLOW, (t - 0.76) / 0.24)
-        igd.line((icx - irx - 2, y, icx + irx + 2, y), fill=col)
+    # Smooth anti-aliased alpha driven by pixel darkness relative to skin inside a 2px lash halo
+    lash_halo = np.array(Image.fromarray((lash_mask.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(5))) > 128
+    dark_alpha = np.clip((186.0 - luma) / 56.0, 0.0, 1.0) * lash_halo.astype(np.float32)
+    mask_blur = np.array(
+        Image.fromarray((lash_mask.astype(np.uint8) * 255)).filter(ImageFilter.GaussianBlur(0.85 * scale)),
+        dtype=np.float32,
+    ) / 255.0
+    alpha = np.where(lash_mask, np.maximum(dark_alpha, mask_blur), dark_alpha * 0.85)
+    alpha = np.where(mint_dil, 0.0, alpha)
+    alpha = np.where(alpha < 0.03, 0.0, alpha)
 
-    # Soft luminous lower crescent inside iris
-    glow_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow_layer).ellipse(
-        (icx - irx * 0.72, icy + iry * 0.14, icx + irx * 0.72, icy + iry * 0.92),
-        fill=(196, 252, 222, 185),
-    )
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=11.0))
-    iris_grad.alpha_composite(glow_layer)
+    # Decontaminate lash fringe against peach skin so lashes stay pure navy on every skin tone
+    out_rgb = arr.copy()
+    fringe = (alpha > 0.02) & (alpha < 0.96)
+    a_safe = np.maximum(alpha[fringe], 0.25)[:, None]
+    out_rgb[fringe] = np.clip((arr[fringe] - (1.0 - a_safe) * skin_bg[fringe]) / a_safe, 0.0, 255.0)
 
-    # Soft dark emerald pupil
-    prx = irx * (0.37 if mode == "surprised" else 0.44)
-    pry = iry * (0.38 if mode == "surprised" else 0.45)
-    p_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(p_layer).ellipse((icx - prx, icy - pry * 1.02, icx + prx, icy + pry * 0.94), fill=PUPIL_DARK)
-    p_layer = p_layer.filter(ImageFilter.GaussianBlur(radius=3.5))
-    iris_grad.alpha_composite(p_layer)
+    # For eye-happy, add a pure synthetic soft Gaussian rose cheer glow (ZERO source skin!)
+    if name == "eye-happy":
+        g_l = np.exp(-0.5 * (((xx - (elx - 1.5 * scale)) / (13.0 * scale)) ** 2 + ((yy - (ely + 25.0 * scale)) / (6.8 * scale)) ** 2))
+        g_r = np.exp(-0.5 * (((xx - (erx + 1.5 * scale)) / (13.0 * scale)) ** 2 + ((yy - (ery + 25.0 * scale)) / (6.8 * scale)) ** 2))
+        glow_a = np.maximum(g_l, g_r) * 0.28
+        glow_rgb = np.array([244.0, 132.0, 150.0], dtype=np.float32)[None, None, :]
+        # Composite glow cleanly beneath the navy lashes
+        out_a = alpha + glow_a * (1.0 - alpha)
+        safe_out = np.maximum(out_a, 1e-4)
+        out_rgb = (out_rgb * alpha[:, :, None] + glow_rgb * (glow_a * (1.0 - alpha))[:, :, None]) / safe_out[:, :, None]
+        alpha = out_a
 
-    # Soft upper-iris shadow cast by upper lash for jewel depth
-    ring_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(ring_layer).arc(
-        (icx - irx * 0.95, icy - iry * 0.95, icx + irx * 0.95, icy + iry * 0.45),
-        start=190,
-        end=350,
-        fill=(14, 58, 46, 160),
-        width=22,
-    )
-    ring_layer = ring_layer.filter(ImageFilter.GaussianBlur(radius=7.0))
-    iris_grad.alpha_composite(ring_layer)
+    rgba = np.dstack([np.clip(out_rgb, 0.0, 255.0), np.clip(alpha * 255.0, 0.0, 255.0)]).astype(np.uint8)
+    im = Image.fromarray(rgba, "RGBA")
+    return im.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
 
-    # Clean thin navy iris outline
-    ImageDraw.Draw(iris_grad).ellipse((icx - irx, icy - iry, icx + irx, icy + iry), outline=INK_NAVY, width=7)
-    eye_layer.paste(iris_grad, (0, 0), iris_mask)
 
-    # Bright anime catchlights (consistent upper-left key light)
-    hl = ImageDraw.Draw(eye_layer)
-    hx1 = icx - irx * 0.40
-    hy1 = icy - iry * 0.30
-    hl.ellipse((hx1 - 28, hy1 - 32, hx1 + 28, hy1 + 32), fill=HIGHLIGHT_WHITE)
-    hl.ellipse((hx1 + 26, hy1 + 22, hx1 + 42, hy1 + 38), fill=HIGHLIGHT_WHITE)
-    hx2 = icx + irx * 0.40
-    hy2 = icy + iry * 0.42
-    hl.ellipse((hx2 - 15, hy2 - 15, hx2 + 15, hy2 + 15), fill=SPARKLE_GOLD)
-    hl.ellipse((hx2 - 10, hy2 - 10, hx2 + 10, hy2 + 10), fill=HIGHLIGHT_WHITE)
-    hx3 = icx + irx * 0.34
-    hy3 = icy - iry * 0.28
-    hl.ellipse((hx3 - 9, hy3 - 9, hx3 + 9, hy3 + 9), fill=SPARKLE_GOLD)
-    if mode == "worried":
-        hl.ellipse((icx - irx * 0.28, icy + iry * 0.56, icx + irx * 0.08, icy + iry * 0.74), fill=(255, 255, 255, 220))
+def extract_open_eye_cell(
+    crop_rgb: Image.Image,
+    elx: float,
+    ely: float,
+    erx: float,
+    ery: float,
+    scale: float,
+    name: str,
+) -> Image.Image:
+    """Extract strictly lashes, sclera, iris, highlights, and tears — zero source skin."""
+    arr = np.array(crop_rgb, dtype=np.float32)
+    h, w, _ = arr.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    luma = 0.299 * r + 0.587 * g + 0.114 * b
 
-    clipped = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    clipped.paste(eye_layer, (0, 0), mask)
-    canvas.alpha_composite(clipped)
+    cx_i = int(round(0.5 * (elx + erx)))
+    cy_i = int(round(0.5 * (ely + ery)))
+    pad_x = max(8, int(round(10 * scale)))
+    skin_patch = arr[max(0, cy_i - 8):min(h, cy_i + 18), max(0, cx_i - pad_x):min(w, cx_i + pad_x), :]
+    skin = np.median(skin_patch.reshape(-1, 3), axis=0)
+    skin_bg = np.broadcast_to(skin[None, None, :], arr.shape)
 
-    # Sleek, graceful upper lash hugging the top of the contour (never chunky or angry)
-    d = ImageDraw.Draw(canvas)
-    inner_x = cx - side * rx * 0.96
-    outer_x = cx + side * rx * 1.07
-    top_y = cy - ry * 0.93
-    lash_pts = _cubic_bezier(
-        (inner_x, cy - ry * 0.04 + (16.0 if mode == "worried" else 0.0)),
-        (cx - side * rx * 0.52, top_y - 12.0),
-        (cx + side * rx * 0.56, top_y - 2.0),
-        (outer_x, cy + ry * 0.14),
-        steps=40,
-    )
-    lash_widths = []
-    for i in range(len(lash_pts)):
-        t = i / (len(lash_pts) - 1)
-        w = 8.0 + 18.0 * math.sin(math.pi * (t**0.80)) + 5.0 * (t * (1.0 - t) * 4.0)
-        lash_widths.append(w)
-    _draw_tapered_stroke(d, lash_pts, lash_widths, INK_NAVY)
+    # Tight search ellipses around each eyeball (includes outer lash flicks & lower glistening tears)
+    ov_l = ((xx - elx) / (34.0 * scale)) ** 2 + ((yy - (ely + 1.0 * scale)) / (28.0 * scale)) ** 2 <= 1.0
+    ov_r = ((xx - erx) / (34.0 * scale)) ** 2 + ((yy - (ery + 1.0 * scale)) / (28.0 * scale)) ** 2 <= 1.0
+    in_ov = ov_l | ov_r
 
-    # Small graceful outer lash wing
-    flick_pts = _cubic_bezier(
-        (cx + side * rx * 0.94, cy - ry * 0.04),
-        (cx + side * rx * 1.07, cy + ry * 0.02),
-        (cx + side * rx * 1.14, cy - ry * 0.03),
-        (cx + side * rx * 1.18, cy - ry * 0.11),
-        steps=16,
-    )
-    _draw_tapered_stroke(d, flick_pts, [12.0 * (1.0 - i / 16.0) + 2.0 for i in range(17)], INK_NAVY)
+    # Inner eyeball ellipse (excludes upper bangs & outer skin)
+    ball_l = ((xx - elx) / (26.5 * scale)) ** 2 + ((yy - (ely + 2.5 * scale)) / (23.5 * scale)) ** 2 <= 1.0
+    ball_r = ((xx - erx) / (26.5 * scale)) ** 2 + ((yy - (ery + 2.5 * scale)) / (23.5 * scale)) ** 2 <= 1.0
+    in_ball = ball_l | ball_r
 
-    # Soft subtle lower lid line
-    low_pts = _cubic_bezier(
-        (cx - side * rx * 0.52, cy + ry * 0.96),
-        (cx - side * rx * 0.14, cy + ry * 1.02),
-        (cx + side * rx * 0.24, cy + ry * 1.02),
-        (cx + side * rx * 0.58, cy + ry * 0.94),
-        steps=24,
-    )
-    low_widths = [2.5 + 5.0 * math.sin(math.pi * i / 24.0) for i in range(25)]
-    _draw_tapered_stroke(d, low_pts, low_widths, INK_NAVY)
+    # Mint bangs & sage hair outline outside the eyeball (greenish g > r + 3, NEVER bluish navy lashes b >= g + 3!)
+    is_mint_hair = (g > r + 3.0) & (g > 115.0) & (r < 228.0) & (b < g + 2.0) & (~in_ball)
+    mint_dil = (
+        np.array(Image.fromarray((is_mint_hair.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(5))) > 128
+    ) & (~in_ball) & (b < g + 4.0) & (~((r > 235.0) & (g > 235.0) & (b > 235.0)))
 
-    # Delicate thin eyebrow peeking softly under bangs
-    if mode == "worried":
-        brow_pts = _cubic_bezier(
-            (cx - side * rx * 0.68, top_y - 62.0),
-            (cx - side * rx * 0.20, top_y - 40.0),
-            (cx + side * rx * 0.28, top_y - 28.0),
-            (cx + side * rx * 0.76, top_y - 22.0),
-            steps=24,
-        )
-    elif mode == "surprised":
-        brow_pts = _cubic_bezier(
-            (cx - side * rx * 0.58, top_y - 52.0),
-            (cx - side * rx * 0.16, top_y - 72.0),
-            (cx + side * rx * 0.30, top_y - 68.0),
-            (cx + side * rx * 0.68, top_y - 44.0),
-            steps=24,
-        )
+    # Classify STRICT ocular features (warm peach skin ALWAYS has r - b >= 14 and luma > 165!)
+    # 1. Deep navy lashes & lower corner lash flicks
+    is_lash = in_ov & (~mint_dil) & (luma < 154.0) & ((r - b) < 12.0)
+    # 2. Emerald iris & pupil inside eyeball
+    is_iris = in_ball & ((g >= r - 2.0) | (luma < 148.0))
+    # 3. Cool white sclera, glossy highlights & glistening lower tears (strictly non-peach: r - b < 11.0!)
+    tear_band = in_ov & (yy >= ely - 18.0 * scale) & (yy <= ely + 24.0 * scale)
+    is_sclera_tear = tear_band & (~mint_dil) & ((r - b) < 11.2) & (luma > 175.0) & ((g - r) < 12.0)
+
+    # Combine ocular features and keep ONLY components connected to the true lash/iris core
+    eye_raw = is_lash | is_iris | is_sclera_tear
+    # Also include tiny lower corner lash dots within 5px of the eyeball
+    core_seeds = (luma < 120.0) & in_ov & (~mint_dil)
+    eye_mask = connected_from_seeds(eye_raw, core_seeds)
+    # Fill tiny interior holes (specular dots / sclera pockets inside each eyeball)
+    eye_mask = fill_holes(eye_mask)
+    # Preserve crisp standalone tiny lower-outer lash specks (e.g. two cute corner dots on front-anchor!)
+    lower_lash_dots = in_ov & (~mint_dil) & (yy > ely + 12.0 * scale) & (luma < 125.0) & ((r - b) < 10.0)
+    eye_mask = eye_mask | lower_lash_dots
+
+    # Remove any stray single-pixel mint hair specks
+    eye_mask &= ~mint_dil
+
+    # Smooth ~1px anti-aliased alpha + peach-fringe decontamination
+    rgba = feather_and_decontaminate(arr, eye_mask, skin_bg, scale)
+
+    # Fade outer 4px crop border cleanly to 0
+    edge_x = np.minimum(xx, w - 1 - xx) / (4.0 * scale)
+    edge_y = np.minimum(yy, h - 1 - yy) / (4.0 * scale)
+    edge = np.clip(np.minimum(edge_x, edge_y), 0.0, 1.0)
+    rgba[:, :, 3] = np.clip(rgba[:, :, 3].astype(np.float32) * edge, 0.0, 255.0).astype(np.uint8)
+
+    im = Image.fromarray(rgba, "RGBA")
+    return im.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
+
+
+def extract_mouth_cell(crop_rgb: Image.Image, scale: float, name: str) -> Image.Image:
+    """Extract strictly mouth line / open interior / teeth with smooth anti-aliased alpha and zero chin smudge."""
+    arr = np.array(crop_rgb, dtype=np.float32)
+    h, w, _ = arr.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    luma = 0.299 * r + 0.587 * g + 0.114 * b
+
+    # Sample local surrounding chin/cheek skin from the 4px perimeter ring of this mouth crop
+    perim = np.concatenate([
+        arr[:4, :, :].reshape(-1, 3),
+        arr[-4:, :, :].reshape(-1, 3),
+        arr[:, :6, :].reshape(-1, 3),
+        arr[:, -6:, :].reshape(-1, 3),
+    ], axis=0)
+    skin = np.median(perim, axis=0)
+    skin_luma = 0.299 * skin[0] + 0.587 * skin[1] + 0.114 * skin[2]
+    skin_rg = skin[0] - skin[1]
+    skin_bg = np.broadcast_to(skin[None, None, :], arr.shape)
+
+    # Tight oval around mouth (excludes nose dot above and chin shadow below)
+    if name in ("mouth-open", "mouth-o"):
+        in_ov = ((xx - w * 0.5) / (w * 0.27)) ** 2 + ((yy - h * 0.49) / (h * 0.34)) ** 2 <= 1.0
+        # Lip outline + dark/pink mouth interior
+        diff = np.linalg.norm(arr - skin[None, None, :], axis=2)
+        dark_or_pink = (luma < skin_luma - 24.0) | (((r - g) > skin_rg + 10.0) & (diff > 20.0))
+        seed = in_ov & (luma < skin_luma - 42.0)
+        mouth_mask = connected_from_seeds(in_ov & dark_or_pink, seed)
+        # Fill enclosed bright white upper teeth inside the lip outline!
+        mouth_mask = fill_holes(mouth_mask)
+        rgba = feather_and_decontaminate(arr, mouth_mask, skin_bg, scale)
     else:
-        brow_pts = _cubic_bezier(
-            (cx - side * rx * 0.54, top_y - 42.0),
-            (cx - side * rx * 0.10, top_y - 54.0),
-            (cx + side * rx * 0.34, top_y - 48.0),
-            (cx + side * rx * 0.70, top_y - 34.0),
-            steps=24,
-        )
-    brow_widths = [2.5 + 6.0 * math.sin(math.pi * i / 24.0) for i in range(25)]
-    _draw_tapered_stroke(d, brow_pts, brow_widths, INK_BROW)
+        # Thin delicate mouth line (`mouth-smile`, `mouth-worried`): smooth darkness/rose ramp strictly on the line
+        ov_d = np.sqrt(((xx - w * 0.5) / (w * 0.28)) ** 2 + ((yy - h * 0.48) / (h * 0.19)) ** 2)
+        ov_w = np.clip((1.15 - ov_d) / 0.30, 0.0, 1.0)
+        # Mouth line is visibly darker AND warmer-rose than the surrounding smooth peach skin
+        darkness = skin_luma - luma
+        warmth = (r - g) - skin_rg
+        score = darkness + np.maximum(0.0, warmth) * 0.65
+        thresh = 10.0 if name == "mouth-smile" else 14.0
+        ramp = 14.0 if name == "mouth-smile" else 16.0
+        alpha = np.clip((score - thresh) / ramp, 0.0, 1.0) * ov_w
+        alpha = np.where(alpha < 0.04, 0.0, alpha)
 
+        out_rgb = arr.copy()
+        fringe = (alpha > 0.02) & (alpha < 0.96)
+        a_safe = np.maximum(alpha[fringe], 0.25)[:, None]
+        out_rgb[fringe] = np.clip((arr[fringe] - (1.0 - a_safe) * skin_bg[fringe]) / a_safe, 0.0, 255.0)
+        rgba = np.dstack([np.clip(out_rgb, 0.0, 255.0), np.clip(alpha * 255.0, 0.0, 255.0)]).astype(np.uint8)
 
-def _draw_closed_eye(canvas: Image.Image, cx: float, cy: float, side: int, happy: bool) -> None:
-    """Draw sleek closed/blinking or happy smiling chibi eyes + soft cheek blush."""
-    rx = 142.0
-    ry = 156.0
-    _add_soft_blush(canvas, cx + side * rx * 0.64, cy + ry * 0.90, rx=88.0, ry=36.0, strength=0.56 if happy else 0.46)
-
-    d = ImageDraw.Draw(canvas)
-    if happy:
-        arc_pts = _cubic_bezier(
-            (cx - side * rx * 0.90, cy + 26.0),
-            (cx - side * rx * 0.40, cy - 62.0),
-            (cx + side * rx * 0.46, cy - 58.0),
-            (cx + side * rx * 0.96, cy + 32.0),
-            steps=36,
-        )
-        widths = [7.0 + 19.0 * math.sin(math.pi * i / 36.0) for i in range(37)]
-        _draw_tapered_stroke(d, arc_pts, widths, INK_NAVY)
-        brow_pts = _cubic_bezier(
-            (cx - side * rx * 0.54, cy - 114.0),
-            (cx - side * rx * 0.10, cy - 134.0),
-            (cx + side * rx * 0.34, cy - 128.0),
-            (cx + side * rx * 0.68, cy - 106.0),
-            steps=22,
-        )
-    else:
-        arc_pts = _cubic_bezier(
-            (cx - side * rx * 0.88, cy - 8.0),
-            (cx - side * rx * 0.38, cy + 48.0),
-            (cx + side * rx * 0.46, cy + 50.0),
-            (cx + side * rx * 1.00, cy + 6.0),
-            steps=36,
-        )
-        widths = [7.0 + 18.0 * math.sin(math.pi * i / 36.0) for i in range(37)]
-        _draw_tapered_stroke(d, arc_pts, widths, INK_NAVY)
-        flick_pts = _cubic_bezier(
-            (cx + side * rx * 0.84, cy + 24.0),
-            (cx + side * rx * 0.98, cy + 34.0),
-            (cx + side * rx * 1.06, cy + 34.0),
-            (cx + side * rx * 1.14, cy + 26.0),
-            steps=12,
-        )
-        _draw_tapered_stroke(d, flick_pts, [10.0 * (1.0 - i / 12.0) + 2.0 for i in range(13)], INK_NAVY)
-        brow_pts = _cubic_bezier(
-            (cx - side * rx * 0.54, cy - 84.0),
-            (cx - side * rx * 0.10, cy - 96.0),
-            (cx + side * rx * 0.34, cy - 90.0),
-            (cx + side * rx * 0.70, cy - 72.0),
-            steps=22,
-        )
-    brow_widths = [2.5 + 6.0 * math.sin(math.pi * i / 22.0) for i in range(23)]
-    _draw_tapered_stroke(d, brow_pts, brow_widths, INK_BROW)
-
-
-def render_eye_cell(name: str) -> Image.Image:
-    w, h = CELL_W * SS, CELL_H * SS
-    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    cx_l = w * 0.305
-    cx_r = w * 0.695
-    cy = h * 0.515
-
-    if name == "eye-neutral":
-        _draw_open_eye(canvas, cx_l, cy, -1, "neutral")
-        _draw_open_eye(canvas, cx_r, cy, +1, "neutral")
-    elif name == "eye-surprised":
-        _draw_open_eye(canvas, cx_l, cy, -1, "surprised")
-        _draw_open_eye(canvas, cx_r, cy, +1, "surprised")
-    elif name == "eye-worried":
-        _draw_open_eye(canvas, cx_l, cy + 8.0, -1, "worried")
-        _draw_open_eye(canvas, cx_r, cy + 8.0, +1, "worried")
-    elif name == "eye-happy":
-        _draw_closed_eye(canvas, cx_l, cy + 16.0, -1, happy=True)
-        _draw_closed_eye(canvas, cx_r, cy + 16.0, +1, happy=True)
-    elif name == "eye-blink":
-        _draw_closed_eye(canvas, cx_l, cy + 20.0, -1, happy=False)
-        _draw_closed_eye(canvas, cx_r, cy + 20.0, +1, happy=False)
-    else:
-        raise ValueError(f"Unknown eye cell: {name}")
-
-    # Resample premultiplied ("RGBa"): straight RGBA would pull the transparent
-    # black around soft edges into them, and the blush rendered as a grey smudge.
-    return canvas.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
-
-
-def render_mouth_cell(name: str) -> Image.Image:
-    w, h = CELL_W * SS, CELL_H * SS
-    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(canvas)
-    cx, cy = w * 0.5, h * 0.52
-
-    if name == "mouth-smile":
-        # Small dainty curved chibi smile (matching Honkai chibi reference scale, crisp at small sizes)
-        pts = _cubic_bezier(
-            (cx - 98.0, cy - 18.0),
-            (cx - 40.0, cy + 40.0),
-            (cx + 40.0, cy + 40.0),
-            (cx + 98.0, cy - 18.0),
-            steps=32,
-        )
-        widths = [7.5 + 12.5 * math.sin(math.pi * i / 32.0) for i in range(33)]
-        _draw_tapered_stroke(d, pts, widths, INK_MOUTH)
-    elif name == "mouth-open":
-        # Joyful compact chibi D-mouth with soft pink tongue
-        top_pts = _cubic_bezier(
-            (cx - 90.0, cy - 32.0),
-            (cx - 32.0, cy - 40.0),
-            (cx + 32.0, cy - 40.0),
-            (cx + 90.0, cy - 32.0),
-            steps=24,
-        )
-        bot_pts = _cubic_bezier(
-            (cx + 90.0, cy - 32.0),
-            (cx + 80.0, cy + 88.0),
-            (cx - 80.0, cy + 88.0),
-            (cx - 90.0, cy - 32.0),
-            steps=32,
-        )
-        poly = top_pts + bot_pts[1:]
-        m_mask = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(m_mask).polygon(poly, fill=255)
-        m_fill = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        md = ImageDraw.Draw(m_fill)
-        md.polygon(poly, fill=MOUTH_INNER)
-        md.ellipse((cx - 64.0, cy + 8.0, cx + 64.0, cy + 92.0), fill=MOUTH_TONGUE)
-        canvas.paste(m_fill, (0, 0), m_mask)
-        d.line(poly + [poly[0]], fill=INK_MOUTH, width=11, joint="curve")
-    elif name == "mouth-o":
-        # Small cute rounded oval talking / surprised mouth
-        rx, ry = 42.0, 50.0
-        m_mask = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(m_mask).ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=255)
-        m_fill = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        md = ImageDraw.Draw(m_fill)
-        md.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=MOUTH_INNER)
-        md.ellipse((cx - rx * 0.78, cy + 6.0, cx + rx * 0.78, cy + ry * 1.04), fill=MOUTH_TONGUE)
-        canvas.paste(m_fill, (0, 0), m_mask)
-        d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=INK_MOUTH, width=11)
-    elif name == "mouth-worried":
-        # Cute small gentle wavy worried chibi mouth
-        pts = []
-        steps = 40
-        for i in range(steps + 1):
-            t = i / steps
-            x = cx + (t - 0.5) * 168.0
-            arch = -22.0 * math.sin(math.pi * t)
-            wobble = 8.0 * math.sin(3.0 * math.pi * t) * math.sin(math.pi * t)
-            y = cy + 16.0 + arch + wobble
-            pts.append((x, y))
-        widths = [5.0 + 8.5 * math.sin(math.pi * i / steps) for i in range(steps + 1)]
-        _draw_tapered_stroke(d, pts, widths, INK_MOUTH)
-    else:
-        raise ValueError(f"Unknown mouth cell: {name}")
-
-    # Resample premultiplied ("RGBa"): straight RGBA would pull the transparent
-    # black around soft edges into them, and the blush rendered as a grey smudge.
-    return canvas.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
+    im = Image.fromarray(rgba, "RGBA")
+    return im.convert("RGBa").resize((CELL_W, CELL_H), Image.Resampling.LANCZOS).convert("RGBA")
 
 
 def main() -> None:
     os.makedirs(os.path.dirname(OUT_ATLAS_PNG), exist_ok=True)
+    anchor = Image.open(ANCHOR_PATH).convert("RGB")
+    anchor_arr = np.array(anchor, dtype=np.float32)
+    sheet = Image.open(EXPR_PATH).convert("RGB")
+    cw, ch = sheet.width // 4, sheet.height // 2
+
+    def get_head(col: int, row: int) -> Image.Image:
+        return sheet.crop((col * cw, row * ch, (col + 1) * cw, (row + 1) * ch))
+
+    (alx, aly), (arx, ary) = find_eye_centers(anchor_arr, 435, 555, 275, 410, 485, 620)
+    anchor_eye_sep = arx - alx
+    anchor_eye_y = 0.5 * (aly + ary) + 22.0
+    ax0, ay0, ax1, ay1 = ANCHOR_EYE_BOX
+    anchor_bw = ax1 - ax0
+    anchor_bh = ay1 - ay0
+    rel_eye_y = (anchor_eye_y - ay0) / anchor_bh
+
+    expr_neutral = np.array(get_head(0, 0), dtype=np.float32)
+    (nlx, nly), (nrx, nry) = find_eye_centers(expr_neutral, 212, 272, 85, 168, 176, 265)
+    expr_eye_sep = nrx - nlx
+    anchor_scale = anchor_eye_sep / expr_eye_sep
+    expr_crop_w = int(round(anchor_bw * (expr_eye_sep / anchor_eye_sep)))
+    expr_crop_h = expr_crop_w // 2
+
     atlas = Image.new("RGBA", (ATLAS_W, ATLAS_H), (0, 0, 0, 0))
+    dark_preview = Image.new("RGBA", (ATLAS_W, ATLAS_H), (20, 28, 46, 255))
+    skin_preview = Image.new("RGBA", (ATLAS_W, ATLAS_H), (249, 232, 224, 255))
     cells = {}
 
     for name, col, row in LAYOUT:
-        im = render_eye_cell(name) if name.startswith("eye-") else render_mouth_cell(name)
+        if name == "eye-neutral":
+            crop = anchor.crop(ANCHOR_EYE_BOX)
+            im = extract_open_eye_cell(
+                crop,
+                alx - ax0,
+                anchor_eye_y - ay0,
+                arx - ax0,
+                anchor_eye_y - ay0,
+                anchor_scale,
+                name,
+            )
+        elif name.startswith("eye-"):
+            sc, sr = EYE_SRC[name]
+            head = get_head(sc, sr)
+            h_arr = np.array(head, dtype=np.float32)
+            (lx, ly), (rx, ry) = find_eye_centers(h_arr, 212, 272, 85, 168, 176, 265)
+            mid_x = 0.5 * (lx + rx)
+            y_shift = 12.0 if name in ("eye-surprised", "eye-worried") else 4.0
+            mid_y = 0.5 * (ly + ry) + y_shift
+            x0 = int(round(mid_x - expr_crop_w * 0.5))
+            y0 = int(round(mid_y - expr_crop_h * rel_eye_y))
+            crop = head.crop((x0, y0, x0 + expr_crop_w, y0 + expr_crop_h))
+            if name in ("eye-blink", "eye-happy"):
+                im = extract_closed_eye_cell(crop, lx - x0, (ly + 1.0) - y0, rx - x0, (ry + 1.0) - y0, 1.0, name)
+            else:
+                im = extract_open_eye_cell(crop, lx - x0, mid_y - y0, rx - x0, mid_y - y0, 1.0, name)
+        elif name == "mouth-smile":
+            crop = anchor.crop(ANCHOR_MOUTH_BOX)
+            im = extract_mouth_cell(crop, anchor_scale, name)
+        else:
+            sc, sr = MOUTH_SRC[name]
+            head = get_head(sc, sr)
+            h_arr = np.array(head, dtype=np.float32)
+            skin = np.median(h_arr[282:296, 130:148, :].reshape(-1, 3), axis=0)
+            sub = h_arr[286:316, 150:202, :]
+            d_sub = np.linalg.norm(sub - skin[None, None, :], axis=2)
+            ys, xs = np.where(d_sub > 18.0)
+            if len(xs) > 4:
+                mx = 150.0 + float(np.median(xs))
+                my = 286.0 + float(np.median(ys))
+            else:
+                mx, my = 176.0, 298.0
+            mw = int(round((ANCHOR_MOUTH_BOX[2] - ANCHOR_MOUTH_BOX[0]) * (expr_eye_sep / anchor_eye_sep)))
+            mh = mw // 2
+            x0 = int(round(mx - mw * 0.5))
+            y0 = int(round(my - mh * 0.5))
+            crop = head.crop((x0, y0, x0 + mw, y0 + mh))
+            im = extract_mouth_cell(crop, 1.0, name)
+
         px = col * CELL_W
         py = row * CELL_H
-        # A plain copy: the cells never overlap, and pasting with the cell as its own
-        # mask multiplies its colour by its alpha over the transparent black atlas,
-        # which turned the soft blush into a grey smudge in three.js.
         atlas.paste(im, (px, py))
+        dark_preview.alpha_composite(im, (px, py))
+        skin_preview.alpha_composite(im, (px, py))
 
         u = px / ATLAS_W
         w = CELL_W / ATLAS_W
         h = CELL_H / ATLAS_H
-        # Standard WebGL/three.js TextureLoader (flipY = true): v=0 is bottom of image
         v_flip_y_true = 1.0 - (py + CELL_H) / ATLAS_H
-        # glTF / three.js GLTFLoader (flipY = false): v=0 is top of image
         v_flip_y_false = py / ATLAS_H
-
         cells[name] = {
             "x": px,
             "y": py,
@@ -501,6 +458,8 @@ def main() -> None:
         }
 
     atlas.save(OUT_ATLAS_PNG, "PNG", optimize=True)
+    dark_preview.convert("RGB").save(DEBUG_PREVIEW_DARK)
+    skin_preview.convert("RGB").save(DEBUG_PREVIEW_SKIN)
     manifest = {
         "image": "ge-chan-face-atlas.png",
         "width": ATLAS_W,
@@ -516,7 +475,7 @@ def main() -> None:
         json.dump(manifest, f, indent=2)
         f.write("\n")
 
-    print(f"Packed {len(cells)} cells into {OUT_ATLAS_PNG} ({ATLAS_W}x{ATLAS_H}) and {OUT_ATLAS_JSON}")
+    print(f"Packed {len(cells)} skin-free cells into {OUT_ATLAS_PNG} (eye sep anchor={anchor_eye_sep:.1f}, expr={expr_eye_sep:.1f})")
 
 
 if __name__ == "__main__":

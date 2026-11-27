@@ -318,7 +318,7 @@ The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun,
 
 **Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
 
-**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen. In the Express world (owner, 2026-11-26) Ge-chan is a 3D chibi who stands on the player's stage on the region path, sits beside the question in levels, and leads dialogues and tips with the cast; still one Ge-chan per screen, still never inside the lesson reader.
+**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen. In the Express world (owner, 2026-11-26; updated 2026-11-27 to a 2D layered anime-chibi puppet) Ge-chan stands on the player's stage on the region path, sits beside the question in levels, and leads dialogues and tips with the cast; still one Ge-chan per screen, still never inside the lesson reader.
 
 **Clearance.** The mark was generated to a brief forbidding resemblance to existing characters; that is a design constraint, not a trademark clearance. Do a visual similarity check against existing language-app mascots before public hosting.
 
@@ -451,7 +451,7 @@ rebuilt, and this section grows into the full spec as the build lands.
   space: its own biome (Lantern Haven: a dusk river town of paper lanterns; the other
   planets each get theirs), sky, fog, light and drifting particles, rendered with
   three.js. The region path is a winding Duolingo-style road of big round raised stage
-  pads through that scene, Ge-chan (3D chibi) standing on the current pad, lanterns
+  pads through that scene, Ge-chan (2D layered anime-chibi puppet, updated 2026-11-27) standing on the current pad, lanterns
   lighting along the road as stages clear, and the boss on a raised arena at the end.
   Level, duel and boss screens stand inside the planet's living town street at dusk
   (owner direction 2026-11-27, superseding the earlier still-backdrop rule), with
@@ -464,8 +464,9 @@ rebuilt, and this section grows into the full spec as the build lands.
   top shows its state: gold and glowing for the next stop, jade once done, plum for a
   shadow duel, stone grey ahead. Each done stop's lantern post is lit, the walked path
   is warm, and seeded scenery from the kit (houses, willows, pines, lantern strings,
-  rocks) keeps clear of the path, the links and their plaques. Ge-chan has a thin ink
-  outline; the boss a thinner warm rim. The boss is the Hello Gate Watch-Lantern
+  rocks) keeps clear of the path, the links and their plaques. Ge-chan is a layered 2D
+  anime-chibi puppet counter-pitched upright toward the camera with a soft ground shadow;
+  the boss keeps a thin warm 3D rim. The boss is the Hello Gate Watch-Lantern
   (`scripts/art/build_boss_hsk1.py`): fierce while the region stands, and once
   beaten it stays upright and smiles, its core calm and its rope arms lowered
   (`stage/boss-rig.ts`, posed by `lib/express/world/boss-pose.ts`). When the next stop has moved on since the last visit,

@@ -13,6 +13,7 @@ import {
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits } from "./biomes";
+import { loadGeChanPuppet } from "./ge-chan-puppet";
 
 /**
  * What the planet's 3D scenes share: the model cache (a planet's kit, mascot
@@ -42,7 +43,9 @@ export function loadModel(url: string) {
 export function prefetchKit(planetId: string) {
   const kit = regionKits[planetId];
   if (!kit) return;
-  for (const url of [kit.kit, kit.mascot, kit.boss]) loadModel(url).catch(() => {});
+  for (const url of [kit.kit, kit.boss]) loadModel(url).catch(() => {});
+  if (kit.mascot.endsWith(".json")) loadGeChanPuppet(kit.mascot).catch(() => {});
+  else loadModel(kit.mascot).catch(() => {});
 }
 
 /** Three soft bands of light, so the kit reads as painted rather than plastic. */

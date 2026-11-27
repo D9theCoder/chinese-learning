@@ -66,3 +66,12 @@ normal planet like earth or fictional snow planet, not a complete space ecosyste
   revised. The two collaborate along the way.
 - Agent defaults stated to the owner: a portable Blender install in the owner's home
   folder (no sudo); typed pinyin kept for boss fights only.
+
+## Owner addendum (2026-11-27): 2D layered anime-chibi puppet for Ge-chan
+
+- After evaluating image-to-3D (TRELLIS) against the generated 2D Honkai-chibi illustrations,
+  the owner decided to use **2D layered anime-style puppet animation** for Ge-chan directly
+  from the generated illustration art and expression sheet (like Spine/Live2D anime chibis),
+  rendered and animated inside the 3D world stage and region trail so the illustration quality
+  stays crisp and natural while the planets, skies, town street, region diorama, and bosses
+  remain 3D three.js.

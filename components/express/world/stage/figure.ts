@@ -2,9 +2,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   Mesh,
   NormalBlending,
   OrthographicCamera,
@@ -15,10 +13,15 @@ import {
   WebGLRenderTarget,
   type WebGLRenderer,
 } from "three";
-import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { GeChanExpression } from "@/lib/express/world/ge-chan-pose";
-import { animateGeChan, rigGeChan, setGeChanExpression, type GeChanRig } from "./ge-chan-rig";
-import { loadModel } from "./kit";
+import {
+  animateGeChanPuppet,
+  createGeChanPuppet,
+  loadGeChanPuppet,
+  setGeChanPuppetExpression,
+  type GeChanPuppet,
+  type GeChanPuppetAssets,
+} from "./ge-chan-puppet";
 import { currentFigureAnchors, setFigurePainted, type FigureAnchorSpec } from "./planet-anchors";
 
 /**
@@ -47,8 +50,8 @@ export type FigureLayer = {
   dispose(): void;
 };
 
-const CAST_MODELS: Readonly<Record<FigureAnchorSpec["castId"], string>> = {
-  "ge-chan": "/world/models/ge-chan.glb",
+const CAST_PUPPETS: Readonly<Record<FigureAnchorSpec["castId"], string>> = {
+  "ge-chan": "/world/cast/ge-chan-puppet.json",
 };
 
 const COMPOSITE_VERTEX = /* glsl */ `
@@ -84,7 +87,7 @@ function expressionOf(spec: FigureAnchorSpec): GeChanExpression {
 type Built = {
   castId: FigureAnchorSpec["castId"];
   holder: Group;
-  rig: GeChanRig;
+  puppet: GeChanPuppet;
   disposables: { dispose(): void }[];
 };
 
@@ -98,19 +101,8 @@ export function createFigureLayer(
   // Framed for Ge-chan's full standing height (0..1.186, up to ~1.28 on cheer bounce)
   // with generous side margin for her calligraphy brush and raised cheering arms.
   const camera = new PerspectiveCamera(26, 303 / 520, 0.1, 30);
-  camera.position.set(0, 0.68, 3.22);
+  camera.position.set(0, 0.65, 3.22);
   camera.lookAt(0, 0.60, 0);
-
-  scene.add(new HemisphereLight(new Color("#d8e6ff"), new Color("#5c4c48"), 1.25));
-  const key = new DirectionalLight(new Color("#fff8ee"), 1.45);
-  key.position.set(-1.8, 2.8, 3.6);
-  scene.add(key);
-  const fill = new DirectionalLight(new Color("#dcebff"), 0.65);
-  fill.position.set(2.4, 1.4, 2.6);
-  scene.add(fill);
-  const rim = new DirectionalLight(new Color("#ffd27a"), 1.75);
-  rim.position.set(1.8, 2.2, -2.8);
-  scene.add(rim);
 
   const quadCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new BufferGeometry();
@@ -158,12 +150,12 @@ export function createFigureLayer(
   };
 
   const build = async (spec: FigureAnchorSpec) => {
-    const url = CAST_MODELS[spec.castId];
+    const url = CAST_PUPPETS[spec.castId];
     if (!url) return;
     building = spec.castId;
-    let model: GLTF;
+    let assets: GeChanPuppetAssets;
     try {
-      model = await loadModel(url);
+      assets = await loadGeChanPuppet(url);
     } catch {
       if (building === spec.castId) building = null;
       failed.add(spec.castId);
@@ -173,13 +165,12 @@ export function createFigureLayer(
     if (disposed || building !== spec.castId) return;
     building = null;
     const disposables: { dispose(): void }[] = [];
-    const rig = rigGeChan(model, expressionOf(spec), disposables, 0.008);
+    const puppet = createGeChanPuppet(assets, expressionOf(spec), disposables);
     const holder = new Group();
-    holder.rotation.y = spec.yaw ?? 0.34;
-    holder.add(rig.root);
+    holder.add(puppet.root);
     scene.add(holder);
     const previous = built;
-    built = { castId: spec.castId, holder, rig, disposables };
+    built = { castId: spec.castId, holder, puppet, disposables };
     if (previous) teardown(previous);
     lastSpec = "";
     onChange();
@@ -214,7 +205,7 @@ export function createFigureLayer(
         w: box.width,
         h: box.height,
       };
-      if (!CAST_MODELS[spec.castId] || failed.has(spec.castId)) {
+      if (!CAST_PUPPETS[spec.castId] || failed.has(spec.castId)) {
         markPainted(null);
         return false;
       }
@@ -224,12 +215,10 @@ export function createFigureLayer(
         return false;
       }
       let changed = false;
-      const yaw = spec.yaw ?? 0.34;
-      const specKey = `${spec.clip}|${spec.eyes}|${spec.mouth}|${spec.blink ? 1 : 0}|${spec.talk ? 1 : 0}|${yaw.toFixed(3)}`;
+      const specKey = `${spec.clip}|${spec.eyes}|${spec.mouth}|${spec.blink ? 1 : 0}|${spec.talk ? 1 : 0}`;
       if (specKey !== lastSpec) {
         lastSpec = specKey;
-        built.holder.rotation.y = yaw;
-        setGeChanExpression(built.rig, expressionOf(spec));
+        setGeChanPuppetExpression(built.puppet, expressionOf(spec));
         changed = true;
       }
       const boxKey = `${anchor.x.toFixed(1)},${anchor.y.toFixed(1)},${anchor.w.toFixed(1)},${anchor.h.toFixed(1)}`;
@@ -251,7 +240,7 @@ export function createFigureLayer(
         camera.aspect = aspect;
         camera.updateProjectionMatrix();
       }
-      animateGeChan(built.rig, time, options);
+      animateGeChanPuppet(built.puppet, time, options);
 
       const width = canvas.clientWidth || 1;
       const height = canvas.clientHeight || 1;
@@ -283,8 +272,8 @@ export function createFigureLayer(
     restore() {
       lastBox = "";
       if (built) {
-        if (built.rig.eyesMap) built.rig.eyesMap.needsUpdate = true;
-        if (built.rig.mouthMap) built.rig.mouthMap.needsUpdate = true;
+        built.puppet.eyesMap.needsUpdate = true;
+        built.puppet.mouthMap.needsUpdate = true;
       }
     },
     active() {

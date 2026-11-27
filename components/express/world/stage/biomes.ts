@@ -242,7 +242,7 @@ export type RegionKit = {
 export const regionKits: Record<string, RegionKit> = {
   "hsk-1": {
     kit: "/world/models/lantern-haven-kit.glb",
-    mascot: "/world/models/ge-chan.glb",
+    mascot: "/world/cast/ge-chan-puppet.json",
     boss: "/world/models/boss-hsk1.glb",
     ground: { grass: "#4f9459", shade: "#3a7550", moss: "#86b562", dirt: "#9a7650", walked: "#e8c27a" },
     light: { sky: "#ffd9a8", ground: "#1f3d3a", sun: "#ffe2b0" },

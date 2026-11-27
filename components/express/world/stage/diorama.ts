@@ -1,6 +1,5 @@
 import {
   AdditiveBlending,
-  AnimationMixer,
   BufferAttribute,
   BufferGeometry,
   CatmullRomCurve3,
@@ -8,11 +7,9 @@ import {
   DirectionalLight,
   Group,
   HemisphereLight,
-  LoopOnce,
   Mesh,
   MeshToonMaterial,
   NormalBlending,
-  Object3D,
   OrthographicCamera,
   PlaneGeometry,
   Scene,
@@ -20,18 +17,21 @@ import {
   SRGBColorSpace,
   Vector3,
   WebGLRenderTarget,
-  type AnimationAction,
-  type AnimationClip,
-  type Material,
-  type Texture,
   type WebGLRenderer,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
-import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { bossPose } from "@/lib/express/world/boss-pose";
-import { GE_CHAN_ATLAS_UV, isBlinkingAt } from "@/lib/express/world/ge-chan-pose";
+import type { GeChanExpression } from "@/lib/express/world/ge-chan-pose";
 import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
+import {
+  animateGeChanPuppet,
+  createGeChanPuppet,
+  loadGeChanPuppet,
+  setGeChanPuppetExpression,
+  type GeChanPuppet,
+  type GeChanPuppetAssets,
+} from "./ge-chan-puppet";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
 import { buildCountry, type Country } from "./country";
@@ -224,11 +224,9 @@ type Built = {
   spec: DioramaSpec;
   root: Group;
   disposables: { dispose(): void }[];
-  mixer: AnimationMixer | null;
-  actions: Partial<Record<"idle" | "hop" | "cheer", AnimationAction>>;
-  mascot: Object3D | null;
-  mascotEyesMap: Texture | null;
-  mascotEyesCell: "eye-neutral" | "eye-blink" | "eye-happy" | null;
+  mascotAnchor: Group | null;
+  mascotPuppet: GeChanPuppet | null;
+  mascotRest: GeChanExpression;
   shadow: Mesh | null;
   boss: BossRig | null;
   /** Water, mist and anything else that moves with the clock. */
@@ -276,7 +274,6 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
   const teardown = (old: Built) => {
     scene.remove(old.root);
-    old.mixer?.stopAllAction();
     for (const item of old.disposables) item.dispose();
     if (old.spec.element.dataset.diorama) delete old.spec.element.dataset.diorama;
   };
@@ -295,9 +292,9 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     const kit = regionKits[spec.planetId];
     if (!kit) return;
     building = signature;
-    let gltfs: [GLTF, GLTF, GLTF];
+    let loaded: [GLTF, GeChanPuppetAssets, GLTF];
     try {
-      gltfs = await Promise.all([loadModel(kit.kit), loadModel(kit.mascot), loadModel(kit.boss)]);
+      loaded = await Promise.all([loadModel(kit.kit), loadGeChanPuppet(kit.mascot), loadModel(kit.boss)]);
     } catch {
       if (building === signature) building = null;
       // The trail goes flat and nothing asks for the models again this session.
@@ -310,7 +307,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     // The trail left (or came back as a new spec) while the models loaded;
     // measure() starts a build for whatever spec is current.
     if (currentDiorama() !== spec) return;
-    const [kitModel, mascotModel, bossModel] = gltfs;
+    const [kitModel, mascotAssets, bossModel] = loaded;
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const layout = desktop ? spec.desktop : spec.phone;
     const widthPx = spec.element.getBoundingClientRect().width;
@@ -523,39 +520,21 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       root.add(model);
     }
 
-    // Ge-chan on the stop she is headed for, with a soft shadow under her.
+    // Ge-chan (2D layered anime-chibi puppet) standing upright on the 3D pad with a soft shadow under her.
     const anchor = Math.min(Math.max(0, spec.anchor), pads.length - 1);
-    const mascot = cloneSkinned(mascotModel.scene);
-    // Give Ge-chan her own eye atlas texture wrapper so blinking/happy eyes don't mutate cached materials.
-    let mascotEyesMap: Texture | null = null;
-    mascot.traverse((object) => {
-      const mesh = object as Mesh;
-      if (!mesh.isMesh) return;
-      const mat = mesh.material as Material;
-      if (mat.name === "face_eyes_mat" || mesh.name === "face_eyes") {
-        const own = mat.clone() as MeshToonMaterial;
-        if (own.map) {
-          const tex = own.map.clone();
-          tex.needsUpdate = true;
-          own.map = tex;
-          mascotEyesMap = tex;
-          disposables.push(tex);
-        }
-        own.depthWrite = false;
-        own.polygonOffset = true;
-        own.polygonOffsetFactor = -1;
-        mesh.material = own;
-        disposables.push(own);
-      }
-    });
-    mascot.scale.setScalar(MASCOT_SCALE);
-    disposables.push(outline(mascot, 0.010));
+    const mascotRest: GeChanExpression = spec.cleared
+      ? { clip: "cheer", eyes: "eye-happy", mouth: "mouth-open", blink: false }
+      : { clip: "idle", eyes: "eye-neutral", mouth: "mouth-smile", blink: true };
+    const mascotPuppet = createGeChanPuppet(mascotAssets, mascotRest, disposables, { tint: "#fff7ec" });
+    const mascotAnchor = new Group();
+    // Counter-pitch the 2D puppet upright toward the orthographic camera so her illustration stays crisp.
+    mascotAnchor.rotation.x = -PITCH;
+    mascotAnchor.scale.setScalar(MASCOT_SCALE);
+    mascotAnchor.add(mascotPuppet.root);
     const stand = anchor === bossIndex ? pads[anchor].clone().add(new Vector3(-1.1, 0, 0.9)) : pads[anchor].clone();
     const standHeight = anchor === bossIndex ? 0 : PAD_TOP;
-    mascot.position.set(stand.x, standHeight, stand.z);
-    const ahead = pads[Math.min(anchor + 1, pads.length - 1)];
-    mascot.rotation.y = ahead && ahead !== pads[anchor] ? Math.max(-0.5, Math.min(0.5, (ahead.x - stand.x) * 0.25)) : 0;
-    root.add(mascot);
+    mascotAnchor.position.set(stand.x, standHeight, stand.z);
+    root.add(mascotAnchor);
     const blobGeometry = new PlaneGeometry(1, 1);
     const blobMaterial = new ShaderMaterial({
       vertexShader: UV_VERTEX,
@@ -570,23 +549,6 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     shadow.position.set(stand.x, standHeight + 0.005, stand.z);
     root.add(shadow);
     disposables.push(blobGeometry, blobMaterial);
-
-    const mixer = new AnimationMixer(mascot);
-    const clip = (name: string) => mascotModel.animations.find((candidate) => candidate.name === name);
-    const actions: Built["actions"] = {};
-    const idleClip = clip(spec.cleared ? "cheer" : "idle") ?? clip("idle");
-    if (idleClip) actions.idle = mixer.clipAction(idleClip);
-    const hopClip = clip("hop");
-    if (hopClip) {
-      // The hop carries Ge-chan forward itself; the stage moves her instead.
-      const inPlace = hopClip.clone();
-      inPlace.tracks = inPlace.tracks.filter((track) => !(track.name.endsWith(".position") && /root/i.test(track.name)));
-      actions.hop = mixer.clipAction(inPlace as AnimationClip);
-      actions.hop.setLoop(LoopOnce, 1);
-      actions.hop.clampWhenFinished = true;
-    }
-    actions.idle?.play();
-    if (!motion) mixer.setTime(0);
 
     // Scenery, seeded per region, kept off the path, the links and the plaques.
     const random = seeded(`${spec.regionKey}:${desktop ? "d" : "p"}`);
@@ -785,11 +747,9 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       spec,
       root,
       disposables,
-      mixer,
-      actions,
-      mascot,
-      mascotEyesMap,
-      mascotEyesCell: null,
+      mascotAnchor,
+      mascotPuppet,
+      mascotRest,
       shadow,
       boss,
       tickers,
@@ -817,7 +777,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     if (motion && hopOk && previous !== null && Number.isFinite(previous) && previous < anchor && previous >= 0 && anchor !== bossIndex && pads[previous]) {
       next.hop = { fromIndex: previous, toIndex: anchor, t: carried?.t ?? 0, delay: carried?.delay ?? 0.45 };
       if (!carried?.t) {
-        mascot.position.set(pads[previous].x, PAD_TOP, pads[previous].z);
+        mascotAnchor.position.set(pads[previous].x, PAD_TOP, pads[previous].z);
         shadow.position.set(pads[previous].x, PAD_TOP + 0.005, pads[previous].z);
       }
     }
@@ -889,7 +849,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         moving = true;
       }
       const hop = built.hop;
-      if (hop && built.mascot && built.shadow) {
+      if (hop && built.mascotAnchor && built.mascotPuppet && built.shadow) {
         if (!motion) {
           hop.t = 1;
           hop.delay = 0;
@@ -902,8 +862,12 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           const leg = Math.min(hops - 1, Math.floor(hop.t));
           if (hop.t === dt / HOP_SECONDS || Math.floor(hop.t) !== before) {
             if (hop.t < hops) {
-              built.actions.idle?.fadeOut(0.1);
-              built.actions.hop?.reset().fadeIn(0.08).play();
+              setGeChanPuppetExpression(built.mascotPuppet, {
+                clip: "hop",
+                eyes: "eye-neutral",
+                mouth: "mouth-smile",
+                blink: false,
+              });
             }
           }
           const local = hop.t >= hops ? 1 : hop.t - leg;
@@ -913,20 +877,16 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           const x = from.x + (to.x - from.x) * ease;
           const z = from.z + (to.z - from.z) * ease;
           const arc = Math.sin(Math.PI * local);
-          built.mascot.position.set(x, PAD_TOP + arc * 0.9, z);
-          built.mascot.rotation.y = Math.atan2(to.x - from.x, to.z - from.z) * 0.35;
+          built.mascotAnchor.position.set(x, PAD_TOP + arc * 0.9, z);
           built.shadow.position.set(x, PAD_TOP + 0.005, z);
           built.shadow.scale.setScalar(0.85 * (1 - 0.35 * arc));
           if (hop.t >= hops) {
             built.hop = null;
-            built.mascot.rotation.y = 0;
-            built.actions.hop?.fadeOut(0.2);
-            built.actions.idle?.reset().fadeIn(0.2).play();
+            setGeChanPuppetExpression(built.mascotPuppet, built.mascotRest);
           }
         }
         moving = true;
       }
-      if (motion) built.mixer?.update(dt);
       return moving;
     },
     draw(time) {
@@ -934,18 +894,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       if (!current) return;
       if (current.boss) animateBoss(current.boss, time);
       for (const ticker of current.tickers) ticker.setTime(time);
-      if (current.mascotEyesMap) {
-        const targetCell = current.spec.cleared
-          ? "eye-happy"
-          : motion && isBlinkingAt(time)
-            ? "eye-blink"
-            : "eye-neutral";
-        if (current.mascotEyesCell !== targetCell) {
-          const rect = GE_CHAN_ATLAS_UV[targetCell];
-          current.mascotEyesMap.repeat.set(rect.w, rect.h);
-          current.mascotEyesMap.offset.set(rect.u, rect.v);
-          current.mascotEyesCell = targetCell;
-        }
+      if (current.mascotPuppet) {
+        animateGeChanPuppet(current.mascotPuppet, time, { animated: motion, deterministic: false });
       }
       compositeUniforms.uAlpha.value = alpha;
       const clearColor = new Color();
@@ -969,16 +919,17 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       }
       if (!built) return;
       alpha = 1;
-      if (built.hop && built.mascot && built.shadow) {
+      if (built.hop && built.mascotAnchor && built.mascotPuppet && built.shadow) {
         const to = built.pads[built.hop.toIndex];
-        built.mascot.position.set(to.x, PAD_TOP, to.z);
+        built.mascotAnchor.position.set(to.x, PAD_TOP, to.z);
         built.shadow.position.set(to.x, PAD_TOP + 0.005, to.z);
         built.shadow.scale.setScalar(0.85);
         built.hop = null;
-        built.actions.hop?.stop();
-        built.actions.idle?.reset().play();
+        setGeChanPuppetExpression(built.mascotPuppet, built.mascotRest, { instant: true, time: 0 });
       }
-      if (!motion) built.mixer?.setTime(0);
+      if (!motion && built.mascotPuppet) {
+        animateGeChanPuppet(built.mascotPuppet, 0, { animated: false, deterministic: true });
+      }
     },
     setMotion(allowed) {
       motion = allowed;

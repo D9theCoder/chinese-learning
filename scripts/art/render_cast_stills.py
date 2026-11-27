@@ -1,10 +1,7 @@
 """Render transparent 2x cast & boss WebP stills from shipped GLBs in headless Blender 5.2.5 LTS.
 
-Generates:
-  - public/world/cast/ge-chan-full.webp         (606x1040, rest pose)
-  - public/world/cast/ge-chan-bust.webp         (606x636, rest pose)
-  - public/world/cast/ge-chan-full-cheer.webp   (606x1040, cheer pose + eye-happy + mouth-open)
-  - public/world/cast/ge-chan-full-worried.webp (606x1040, worried pose + eye-worried + mouth-worried)
+Generates (Ge-chan is a 2D puppet since 2026-11-27; `scripts/art/pack_ge_chan_puppet.py`
+makes her stills):
   - public/world/cast/a-zhu-full.webp           (560x1040, rest pose)
   - public/world/cast/a-zhu-bust.webp           (560x588, rest pose)
   - public/world/cast/xiao-deng-full.webp       (720x768, rest pose)
@@ -40,20 +37,6 @@ from common import clear_scene, hex_to_linear_rgba, link_obj
 
 RAW_OUT_DIR = "/tmp/express_cast_stills_raw"
 MODELS_DIR = "public/world/models"
-
-# UV offsets in Blender bottom-left UV space (matching ge-chan-face-atlas.json `uv`)
-GE_CHAN_ATLAS_UV = {
-    "eye-neutral": (0.00, 0.75),
-    "eye-blink": (0.25, 0.75),
-    "eye-happy": (0.50, 0.75),
-    "eye-surprised": (0.75, 0.75),
-    "eye-worried": (0.00, 0.50),
-    "mouth-smile": (0.00, 0.25),
-    "mouth-open": (0.25, 0.25),
-    "mouth-o": (0.50, 0.25),
-    "mouth-worried": (0.75, 0.25),
-}
-
 
 def get_visible_scene_meshes() -> list[bpy.types.Object]:
     """Return only rendered character meshes, excluding Blender glTF bone-shape helpers."""
@@ -263,32 +246,6 @@ def lift_materials_for_toon(boss_mode: bool = False) -> None:
             # Give Xiao Deng's paper globe a gentle warm inner glow without blowing out shading
             bsdf.inputs["Emission Color"].default_value = hex_to_linear_rgba("#ffb84d")
             bsdf.inputs["Emission Strength"].default_value = 0.08
-
-
-def set_ge_chan_expression(eye_name: str, mouth_name: str) -> None:
-    """Update face_eyes_mat and face_mouth_mat Mapping Location for Ge-chan's face atlas."""
-    for mat_name, cell_name in (("face_eyes_mat", eye_name), ("face_mouth_mat", mouth_name)):
-        mat = bpy.data.materials.get(mat_name)
-        if mat is None or not mat.use_nodes:
-            raise RuntimeError(f"Material not found: {mat_name}")
-        u, v = GE_CHAN_ATLAS_UV[cell_name]
-        mapping = None
-        for node in mat.node_tree.nodes:
-            if node.type == "MAPPING":
-                mapping = node
-                break
-        if mapping is None:
-            # Find TexImage and insert Mapping node
-            tex_img = next((n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE"), None)
-            if tex_img is None:
-                raise RuntimeError(f"No TEX_IMAGE node on {mat_name}")
-            tc = mat.node_tree.nodes.new("ShaderNodeTexCoord")
-            mapping = mat.node_tree.nodes.new("ShaderNodeMapping")
-            mat.node_tree.links.new(tc.outputs["UV"], mapping.inputs["Vector"])
-            mat.node_tree.links.new(mapping.outputs["Vector"], tex_img.inputs["Vector"])
-        # Note: Blender glTF importer creates Mapping with Location=(u, v, 0), Scale=(0.25, 0.25, 1)
-        mapping.inputs["Location"].default_value = (u, v, 0.0)
-        mapping.inputs["Scale"].default_value = (0.25, 0.25, 1.0)
 
 
 def apply_pose(clip_name: str | None, frame_num: int = 0) -> None:
@@ -540,55 +497,6 @@ def frame_and_render(
     bpy.data.cameras.remove(cam_data)
 
 
-def render_ge_chan() -> None:
-    clear_scene()
-    bpy.ops.import_scene.gltf(filepath=os.path.abspath(os.path.join(MODELS_DIR, "ge-chan.glb")))
-    base_meshes = get_visible_scene_meshes()
-    outlines = add_inverted_hull_outlines(base_meshes, thickness=0.0044, outline_hex="#1f2a44")
-    all_meshes = base_meshes + outlines
-    setup_toon_studio(boss_mode=False)
-    lift_materials_for_toon(boss_mode=False)
-
-    # 1. Rest full (606x1040)
-    apply_pose(None, 0)
-    set_ge_chan_expression("eye-neutral", "mouth-smile")
-    frame_and_render(
-        os.path.join(RAW_OUT_DIR, "ge-chan-full.png"),
-        606, 1040, all_meshes,
-        azim_deg=22.0, elev_deg=7.0, mode="full",
-        bottom_margin=0.005, top_margin=0.035, side_margin=0.045,
-    )
-
-    # 2. Rest bust (606x636): shoulders + full head + ears, face centered in top 60%
-    frame_and_render(
-        os.path.join(RAW_OUT_DIR, "ge-chan-bust.png"),
-        606, 636, all_meshes,
-        azim_deg=20.0, elev_deg=5.0, mode="bust",
-        top_margin=0.035, side_margin=0.045,
-        bust_z_min=0.40, bust_z_max=1.18,
-    )
-
-    # 3. Cheer mood full (606x1040): cheer pose frame 13 + eye-happy + mouth-open
-    apply_pose("cheer", 13)
-    set_ge_chan_expression("eye-happy", "mouth-open")
-    frame_and_render(
-        os.path.join(RAW_OUT_DIR, "ge-chan-full-cheer.png"),
-        606, 1040, all_meshes,
-        azim_deg=22.0, elev_deg=7.0, mode="full",
-        bottom_margin=0.010, top_margin=0.035, side_margin=0.045,
-    )
-
-    # 4. Worried mood full (606x1040): worried pose frame 18 + eye-worried + mouth-worried
-    apply_pose("worried", 18)
-    set_ge_chan_expression("eye-worried", "mouth-worried")
-    frame_and_render(
-        os.path.join(RAW_OUT_DIR, "ge-chan-full-worried.png"),
-        606, 1040, all_meshes,
-        azim_deg=22.0, elev_deg=7.0, mode="full",
-        bottom_margin=0.005, top_margin=0.045, side_margin=0.045,
-    )
-
-
 def render_a_zhu() -> None:
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=os.path.abspath(os.path.join(MODELS_DIR, "a-zhu.glb")))
@@ -739,11 +647,8 @@ def main() -> None:
     os.makedirs(RAW_OUT_DIR, exist_ok=True)
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "ge-chan" in args:
-        render_ge_chan()
-        print(f"Rendered raw PNG stills to {RAW_OUT_DIR}")
-        return
+        sys.exit("Ge-chan is a 2D puppet now: run scripts/art/pack_ge_chan_puppet.py for her stills.")
     if "boss" not in args:
-        render_ge_chan()
         render_a_zhu()
         render_xiao_deng()
     for variant in ("active", "defeated", "shadow"):
