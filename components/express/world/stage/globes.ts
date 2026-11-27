@@ -16,7 +16,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import { globeFor, type GlobeLook } from "./biomes";
-import { currentAnchors, type AnchorSpec } from "./planet-anchors";
+import { currentAnchors, setGlobeFailed, type AnchorSpec } from "./planet-anchors";
 
 /**
  * The planets as 3D globes, painted by the world stage over its sky at the
@@ -259,6 +259,8 @@ const EXTENT = 1.95;
 /** Light from the upper left and in front; a locked planet is lit from behind. */
 const SUN = new Vector3(-0.55, 0.45, 0.7).normalize();
 const ECLIPSE = new Vector3(-0.92, 0.3, -0.42).normalize();
+/** A surface map that failed to load is asked for again after this long. */
+const TEXTURE_RETRY_MS = 15000;
 /** Above this many device pixels across, a globe uses its large map. */
 const DETAIL_PX = 520;
 /** Longest a planet glides between screens before it settles on its new box. */
@@ -327,6 +329,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
   const geometry = new PlaneGeometry(1, 1);
   const loader = new TextureLoader();
   const textures = new Map<string, Texture | null>();
+  const retries: number[] = [];
   const globes: Globe[] = [];
   let width = 1;
   let height = 1;
@@ -334,26 +337,47 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
   let disposed = false;
   let motion = true;
 
-  /** The map for a globe of this size, loading the large one on demand. */
-  const mapFor = (look: GlobeLook, radiusPx: number) => {
+  /**
+   * The map for a globe of this size, loading the large one on demand. A map
+   * that fails to load (offline, say) is asked for again after a pause; while
+   * a planet has no map at all, its anchor shows the rendered still.
+   */
+  const mapFor = (planetId: string, look: GlobeLook, radiusPx: number) => {
     const wantLarge = look.map.lg && radiusPx * 2 > DETAIL_PX;
     const url = wantLarge ? look.map.lg! : look.map.sm;
     const ready = textures.get(url);
     if (ready) return ready;
     if (!textures.has(url)) {
       textures.set(url, null);
-      loader.load(url, (texture) => {
-        if (disposed) {
-          texture.dispose();
-          return;
-        }
-        texture.wrapS = RepeatWrapping;
-        texture.minFilter = LinearMipmapLinearFilter;
-        texture.magFilter = LinearFilter;
-        texture.anisotropy = 4;
-        textures.set(url, texture);
-        onTexture();
-      });
+      loader.load(
+        url,
+        (texture) => {
+          if (disposed) {
+            texture.dispose();
+            return;
+          }
+          texture.wrapS = RepeatWrapping;
+          texture.minFilter = LinearMipmapLinearFilter;
+          texture.magFilter = LinearFilter;
+          texture.anisotropy = 4;
+          textures.set(url, texture);
+          if (url === look.map.sm) setGlobeFailed(planetId, false);
+          onTexture();
+        },
+        undefined,
+        () => {
+          if (disposed) return;
+          // Without its small map the planet would paint nothing: show its still meanwhile.
+          if (url === look.map.sm) setGlobeFailed(planetId, true);
+          retries.push(
+            window.setTimeout(() => {
+              if (disposed) return;
+              textures.delete(url);
+              onTexture();
+            }, TEXTURE_RETRY_MS),
+          );
+        },
+      );
     }
     return wantLarge ? (textures.get(look.map.sm) ?? null) : null;
   };
@@ -537,7 +561,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
       order.forEach((globe, index) => {
         const { at } = globe;
         const radiusPx = at.r * dpr;
-        const map = mapFor(globe.look, radiusPx);
+        const map = mapFor(globe.planetId, globe.look, radiusPx);
         const visible = map && globe.alpha > 0.001 && at.r > 0.5;
         globe.mesh.visible = Boolean(visible);
         if (!visible) return;
@@ -601,6 +625,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
     },
     dispose() {
       disposed = true;
+      for (const timer of retries) window.clearTimeout(timer);
       for (const globe of [...globes]) remove(globe);
       for (const texture of textures.values()) texture?.dispose();
       geometry.dispose();
