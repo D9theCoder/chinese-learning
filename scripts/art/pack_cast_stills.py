@@ -2,6 +2,9 @@
 
 Run after `blender -b --python scripts/art/render_cast_stills.py`:
     python3 scripts/art/pack_cast_stills.py
+
+Ge-chan is a 2D puppet (owner, 2026-11-27): her stills and provenance come from
+`scripts/art/pack_ge_chan_puppet.py`, never from here.
 """
 
 import datetime
@@ -20,34 +23,6 @@ DATE_STR = datetime.date.today().isoformat()
 MAX_BYTES = 120_000
 
 STILLS = [
-    {
-        "name": "ge-chan-full",
-        "size": (606, 1040),
-        "source": "public/world/models/ge-chan.glb",
-        "purpose": "2x full-body cast still of Ge-chan (rest pose, 3/4 view, transparent RGBA WebP)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (rest pose, eye-neutral + mouth-smile) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
-    },
-    {
-        "name": "ge-chan-bust",
-        "size": (606, 636),
-        "source": "public/world/models/ge-chan.glb",
-        "purpose": "2x head-and-shoulders bust still of Ge-chan for dialogue/tip cards (face centered in top 60%)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (rest pose, eye-neutral + mouth-smile), head-and-shoulders bust framing with flat key, warm golden rim, and #1f2a44 inverted-hull outline.",
-    },
-    {
-        "name": "ge-chan-full-cheer",
-        "size": (606, 1040),
-        "source": "public/world/models/ge-chan.glb",
-        "purpose": "2x celebratory mood full-body still of Ge-chan (cheer pose + eye-happy + mouth-open)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (cheer clip frame 13, eye-happy + mouth-open atlas cells) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
-    },
-    {
-        "name": "ge-chan-full-worried",
-        "size": (606, 1040),
-        "source": "public/world/models/ge-chan.glb",
-        "purpose": "2x worried mood full-body still of Ge-chan (worried pose + eye-worried + mouth-worried)",
-        "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (worried clip frame 18, eye-worried + mouth-worried atlas cells) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
-    },
     {
         "name": "a-zhu-full",
         "size": (560, 1040),
