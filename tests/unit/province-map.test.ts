@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DESKTOP_MAP, insideOutline, PHONE_MAP, provinceMap, ROOMY_ROW, type MapPoint, type ProvinceLayout } from "@/lib/express/world/province-map";
+import { DESKTOP_MAP, insideOutline, PHONE_MAP, provinceMap, type MapPoint, type ProvinceLayout } from "@/lib/express/world/province-map";
 
 /** Back to px, so distances mean something. */
 const px = (layout: ProvinceLayout, width: number) => {
@@ -17,6 +17,9 @@ const cases = [
   { count: 7, width: 390, desktop: false },
   { count: 14, width: 390, desktop: false },
   { count: 16, width: 390, desktop: false },
+  { count: 15, width: 620, desktop: false },
+  { count: 15, width: 640, desktop: false },
+  { count: 15, width: 820, desktop: false },
   { count: 15, width: 1236, height: 900, desktop: true },
   { count: 15, width: 1076, height: 720, desktop: true },
   { count: 14, width: 1076, height: 900, desktop: true },
@@ -68,13 +71,18 @@ describe("provinceMap", () => {
         }
       });
 
-      // Later provinces draw over earlier ones, so a plaque can only hide an earlier capital's badge;
-      // on a phone, plaques by the coast lean inward (ProvinceMap).
+      // On a phone under 640px, plaques by the coast lean inward; from 640px they sit centred (ProvinceMap).
+      const plaques = map.capitals.map((capital, i) => {
+        const percent = layout.capitals[i].x;
+        const centred = options.desktop || options.width >= 620 || (percent >= 30 && percent <= 70);
+        const lean = centred ? -64 : percent < 30 ? -34 : -94;
+        return { x0: capital.x + lean, x1: capital.x + lean + 128, y0: capital.y + 22, y1: capital.y + 76 };
+      });
+
+      // Later provinces draw over earlier ones, so a plaque can only hide an earlier capital's badge.
       it("never puts a plaque over an earlier capital's badge", () => {
         map.capitals.forEach((capital, i) => {
-          const percent = layout.capitals[i].x;
-          const lean = options.desktop || (percent >= 30 && percent <= 70) ? -64 : percent < 30 ? -34 : -94;
-          const plaque = { x0: capital.x + lean, x1: capital.x + lean + 128, y0: capital.y + 22, y1: capital.y + 76 };
+          const plaque = plaques[i];
           map.capitals.forEach((other, j) => {
             if (j >= i) return;
             const badge = { x0: other.x - 20, x1: other.x + 20, y0: other.y - 14, y1: other.y + 14 };
@@ -83,6 +91,20 @@ describe("provinceMap", () => {
           });
         });
       });
+
+      // Every province is named from a 640px screen up (ProvinceMap); beside a tablet's sidebar the
+      // map itself can be as narrow as 620px.
+      if (options.desktop || options.width >= 620) {
+        it("keeps every name plaque clear of the others", () => {
+          plaques.forEach((one, i) =>
+            plaques.forEach((other, j) => {
+              if (j <= i) return;
+              const hit = one.x0 < other.x1 && one.x1 > other.x0 && one.y0 < other.y1 && one.y1 > other.y0;
+              expect(hit, `plaques ${i + 1} and ${j + 1}`).toBe(false);
+            }),
+          );
+        });
+      }
 
       it("keeps capitals apart and the bottom clear for Continue", () => {
         for (let i = 0; i < map.capitals.length; i++) {
@@ -103,11 +125,6 @@ describe("provinceMap", () => {
       });
     });
   }
-
-  it("has room for every name on a tall desktop, not on a short one", () => {
-    expect(provinceMap({ count: 15, width: 1236, height: 900, desktop: true }).row).toBeGreaterThanOrEqual(ROOMY_ROW);
-    expect(provinceMap({ count: 15, width: 1076, height: 720, desktop: true }).row).toBeLessThan(ROOMY_ROW);
-  });
 
   it("fits the desktop map to the screen height, and scrolls a phone's", () => {
     expect(provinceMap({ count: 15, width: 1236, height: 900, desktop: true }).height).toBe(900);

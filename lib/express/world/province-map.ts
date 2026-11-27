@@ -16,8 +16,6 @@ export type MapPoint = { x: number; y: number };
 export type ProvinceLayout = {
   /** Total height in px. */
   height: number;
-  /** The gap between rows of capitals, in px. */
-  row: number;
   /** One per region, in order: where its link and the 3D capital stand. */
   capitals: MapPoint[];
   /** One closed outline per region (the last point joins the first). */
@@ -41,15 +39,10 @@ export const PHONE_MAP = { columns: 3, top: 36, row: 136, bottom: 250, side: 22,
 /** Desktop: rows of five that fit the screen; the bottom strip is sea under Continue. */
 export const DESKTOP_MAP = { columns: 5, top: 136, row: { min: 110, max: 210 }, bottom: 250, inset: 0.1, land: 80, corner: 150, coast: 34, border: 14 } as const;
 
-/**
- * Desktop rows at least this far apart leave room for every province's name
- * (owner, 2026-11-27): closer rows, on a short screen, name only the province
- * to continue and the one lit last, as a phone does.
- */
-export const ROOMY_ROW = 150;
-
 /** How far below a capital its plaque reaches, plus half a badge: the least gap between rows. */
 export const PLAQUE_CLEARANCE = 92;
+/** A name plaque's width (`w-32`, 128px) plus a gap: the least distance between capitals in a row. */
+export const PLAQUE_ROOM = 140;
 
 export function provinceMap({ count, width, height, desktop, seed = "map" }: ProvinceMapOptions): ProvinceLayout {
   const random = seeded(`${seed}:${desktop ? "d" : "p"}:${count}`);
@@ -61,22 +54,29 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
     ? clamp(((height ?? 0) - top - bottom) / rows, DESKTOP_MAP.row.min, DESKTOP_MAP.row.max)
     : PHONE_MAP.row;
   const total = desktop ? Math.max(height ?? 0, top + rows * row + bottom) : top + rows * row + bottom;
-  const left = desktop ? width * DESKTOP_MAP.inset : PHONE_MAP.side;
-  const span = desktop ? width * (1 - 2 * DESKTOP_MAP.inset) : width - 2 * PHONE_MAP.side;
+  // A narrow desktop gives the capitals more of its width, so the plaques in a row never touch.
+  const inset = Math.max(0.03, Math.min(DESKTOP_MAP.inset, (1 - (DESKTOP_MAP.columns * PLAQUE_ROOM) / width) / 2));
+  const left = desktop ? width * inset : PHONE_MAP.side;
+  const span = desktop ? width * (1 - 2 * inset) : width - 2 * PHONE_MAP.side;
+  const cell = span / columns;
+  // How far capitals stray from their slots. A desktop names every province, so neighbours in a row stay
+  // a plaque apart. A wide phone layout (a tablet) strays no further than a phone's: with rows only 136px
+  // apart, wider swings would cut provinces in a row off from each other.
+  const reach = desktop ? cell : Math.min(cell, PHONE_MAP.row);
+  const sway = desktop ? Math.max(0, Math.min(0.3 * cell, cell - PLAQUE_ROOM)) : 0.3 * reach;
 
   // Capitals: a snake through the rows, from the bottom left up.
   const capitals: MapPoint[] = [];
   for (let r = 0; r < rows; r++) {
     const inRow = Math.min(columns, count - r * columns);
-    const cell = span / columns;
     const y = top + (rows - 1 - r + 0.5) * row;
     for (let k = 0; k < inRow; k++) {
       // A short last row starts where the snake turns, so each province still borders the next.
       const slot = r % 2 === 0 ? k : columns - 1 - k;
       // Rows sit offset like bricks, so provinces come out six-sided rather than square.
-      const brick = (r % 2 === 0 ? -0.17 : 0.17) * cell;
+      const brick = (r % 2 === 0 ? -0.17 : 0.17) * reach;
       capitals.push({
-        x: left + (slot + 0.5) * cell + brick + (random() - 0.5) * 0.3 * cell,
+        x: left + (slot + 0.5) * cell + brick + (random() - 0.5) * sway,
         // A plaque (76px below its capital) must never cover a badge: on a desktop the jitter stays
         // under the gap to the next row; on a phone, where neighbours in a row are close, rows stay level.
         y: y + (random() - 0.5) * 2 * (desktop ? Math.min(0.18 * row, Math.max(0, (row - PLAQUE_CLEARANCE) / 2)) : 4),
@@ -229,7 +229,6 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
   const percent = (p: MapPoint): MapPoint => ({ x: round((p.x / width) * 100), y: round(p.y) });
   return {
     height: Math.round(total),
-    row: Math.round(row),
     capitals: capitals.map(percent),
     provinces: provinces.map((outline) => outline.map(percent)),
     coast: coast.map(percent),
