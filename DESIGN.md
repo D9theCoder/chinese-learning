@@ -620,8 +620,11 @@ CI with no design check. The owner's review found:
   scene**; seen once, remembered in `localStorage`).
 - **Star chart.** Full screen on `night-deep`, a sparse starfield, concentric
   orbit circles in 1px `gold` at 18–34% opacity. The current planet sits in
-  its armillary frame (`ArmillaryFrame`: meridian, equator and ecliptic in
-  gold) and is the only live, animated planet; other open planets show their
+  its brush ring (`BrushRing`): one stroke of gold ink laid around it by a
+  brush that lands near eleven o'clock and lifts off in a split, dry tail,
+  with a cinnabar seal bearing its HSK level (一级) at half past four. The
+  owner asked on 27 Nov 2026 for a ring less like Honkai: Star Rail's
+  machined map rings, so the frame is hand-made, not an astrolabe. It is the only live, animated planet; other open planets show their
   pre-rendered WebP. Its name on a 1px `gold` hairline beneath and "You are here". Locked
   planets are dark discs (`night`, 1px `gold-deep` ring) with the name on a
   `gold-deep` hairline and "Coming later"; selecting one explains, it never
@@ -687,7 +690,7 @@ over Blender renders of the models, which read worse at these sizes.
 The hand-drawn SVG left is interface art, one item per call and per commit
 (CLAUDE.md "Complex SVG work"), in traceable folders under
 `components/express/world/art/`, each with a README listing its parts, layers
-and motion: `frames/armillary/`, `lantern-star/` (dim, current, lit),
+and motion: `frames/brush-ring/` (computed from a width profile, not drawn by hand), `lantern-star/` (dim, current, lit),
 `boss-shield/` and `boss-fx/` (hit, partial hit, whiff). Colours inside the art
 are palette literals, not variables.
 

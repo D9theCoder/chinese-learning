@@ -19,7 +19,7 @@ export type ChartLayout = {
   orbits: { cx: number; cy: number; radii: readonly number[]; opacities: readonly number[] };
   /** Slot 0 holds the current planet; the rest hold the other planets in HSK order. */
   slots: readonly ChartSlot[];
-  /** Width of the armillary frame box around the current planet, in stage units. */
+  /** Width of the brush ring's box around the current planet, in stage units. */
   frame: number;
 };
 

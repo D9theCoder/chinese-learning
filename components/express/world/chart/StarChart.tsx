@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArmillaryFrame } from "@/components/express/world/art/frames/armillary/ArmillaryFrame";
+import { BrushRing } from "@/components/express/world/art/frames/brush-ring/BrushRing";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { PlanetGlobe } from "@/components/express/world/art/PlanetGlobe";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ const ground = "relative flex-1 overflow-hidden text-on-night";
 
 /**
  * The star chart (`/express/chart`): the travel screen between planets. Fine
- * gold orbits, the current planet in its armillary frame with "You are here",
+ * gold orbits, the current planet in its brush ring with "You are here",
  * and the planets still to come as dark discs that explain themselves and
  * never navigate (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §4).
  * Choosing the current planet zooms into it, then opens its landing.
@@ -173,7 +173,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     style={{ ...place, width: pct(layout.frame, layout.width), aspectRatio: "1" }}
                   >
                     <PlanetGlobe planetId={planet.id} hidden={traveling && !isCurrent} className="absolute top-1/2 left-1/2 aspect-square w-[46%] -translate-1/2" />
-                    <ArmillaryFrame className="absolute inset-0 size-full overflow-visible" />
+                    <BrushRing level={planet.hskLevel} className="absolute inset-0 size-full overflow-visible" />
                   </Link>
                 ) : (
                   <Button
