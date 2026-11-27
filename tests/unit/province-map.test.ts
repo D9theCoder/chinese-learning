@@ -34,10 +34,10 @@ describe("provinceMap", () => {
     );
   });
 
-  for (const options of cases) {
-    const label = `${options.count} provinces at ${options.width}px (${options.desktop ? "desktop" : "phone"})`;
+  for (const options of cases.flatMap((entry) => ["hsk-1", "hsk-2", "hsk-3"].map((seed) => ({ ...entry, seed })))) {
+    const label = `${options.count} provinces at ${options.width}px (${options.desktop ? "desktop" : "phone"}, ${options.seed})`;
     describe(label, () => {
-      const layout = provinceMap({ ...options, seed: "hsk-1" });
+      const layout = provinceMap(options);
       const map = px(layout, options.width);
 
       it("has one capital and one province per region, each capital inside its own province", () => {
@@ -66,6 +66,22 @@ describe("provinceMap", () => {
           const next = new Set(reversed(layout.provinces[i + 1]));
           expect(segments(layout.provinces[i]).some((segment) => next.has(segment)), `${i + 1} and ${i + 2}`).toBe(true);
         }
+      });
+
+      // Later provinces draw over earlier ones, so a plaque can only hide an earlier capital's badge;
+      // on a phone, plaques by the coast lean inward (ProvinceMap).
+      it("never puts a plaque over an earlier capital's badge", () => {
+        map.capitals.forEach((capital, i) => {
+          const percent = layout.capitals[i].x;
+          const lean = options.desktop || (percent >= 30 && percent <= 70) ? -64 : percent < 30 ? -34 : -94;
+          const plaque = { x0: capital.x + lean, x1: capital.x + lean + 128, y0: capital.y + 22, y1: capital.y + 76 };
+          map.capitals.forEach((other, j) => {
+            if (j >= i) return;
+            const badge = { x0: other.x - 20, x1: other.x + 20, y0: other.y - 14, y1: other.y + 14 };
+            const hit = plaque.x0 < badge.x1 && plaque.x1 > badge.x0 && plaque.y0 < badge.y1 && plaque.y1 > badge.y0;
+            expect(hit, `plaque ${i + 1} over badge ${j + 1}`).toBe(false);
+          });
+        });
       });
 
       it("keeps capitals apart and the bottom clear for Continue", () => {

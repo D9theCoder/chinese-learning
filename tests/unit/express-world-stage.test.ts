@@ -10,9 +10,9 @@ import { biomeFor, biomes, chartSky, globeFor, globes, groundBackdrop } from "@/
 import planetFile from "@/lib/express/world/planets.json";
 
 describe("world stage scenes", () => {
-  it("shows space only in orbit: the landing and the star chart", () => {
-    expect(sceneForPath("/express")).toEqual({ kind: "orbit", planetId: "hsk-1" });
-    expect(sceneForPath("/express/hsk-1")).toEqual({ kind: "orbit", planetId: "hsk-1" });
+  it("shows space only on the star chart; a planet landing stands on its ground", () => {
+    expect(sceneForPath("/express")).toEqual({ kind: "ground", planetId: "hsk-1" });
+    expect(sceneForPath("/express/hsk-1")).toEqual({ kind: "ground", planetId: "hsk-1" });
     expect(sceneForPath("/express/chart")).toEqual({ kind: "chart" });
   });
 

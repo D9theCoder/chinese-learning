@@ -37,7 +37,10 @@ export type ProvinceMapOptions = {
 /** Phone: rows of three that scroll; the bottom stays sea under Continue. */
 export const PHONE_MAP = { columns: 3, top: 36, row: 136, bottom: 250, side: 22, land: 58, corner: 70, coast: 15, border: 8 } as const;
 /** Desktop: rows of five that fit the screen; the bottom strip is sea under Continue. */
-export const DESKTOP_MAP = { columns: 5, top: 112, row: { min: 124, max: 210 }, bottom: 196, inset: 0.1, land: 80, corner: 150, coast: 34, border: 14 } as const;
+export const DESKTOP_MAP = { columns: 5, top: 136, row: { min: 110, max: 210 }, bottom: 250, inset: 0.1, land: 80, corner: 150, coast: 34, border: 14 } as const;
+
+/** How far below a capital its plaque reaches, plus half a badge: the least gap between rows. */
+export const PLAQUE_CLEARANCE = 92;
 
 export function provinceMap({ count, width, height, desktop, seed = "map" }: ProvinceMapOptions): ProvinceLayout {
   const random = seeded(`${seed}:${desktop ? "d" : "p"}:${count}`);
@@ -65,7 +68,9 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
       const brick = (r % 2 === 0 ? -0.17 : 0.17) * cell;
       capitals.push({
         x: left + (slot + 0.5) * cell + brick + (random() - 0.5) * 0.3 * cell,
-        y: y + (random() - 0.5) * 0.36 * row,
+        // A plaque (76px below its capital) must never cover a badge: on a desktop the jitter stays
+        // under the gap to the next row; on a phone, where neighbours in a row are close, rows stay level.
+        y: y + (random() - 0.5) * 2 * (desktop ? Math.min(0.18 * row, Math.max(0, (row - PLAQUE_CLEARANCE) / 2)) : 4),
       });
     }
   }
@@ -103,11 +108,11 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
     return ids.filter((id, k) => id !== ids[(k + 1) % ids.length]);
   });
 
-  // Which edges are coast: their midpoint has no second capital as near as its own.
+  // Which edges are coast: no other capital is as near as this one along the whole edge. (Testing
+  // only the midpoint misreads a tiny coast edge beside a corner where three provinces meet.)
   const coastEdge = (i: number, a: number, b: number) => {
-    const m = mid(vertices[a], vertices[b]);
-    const own = dist(m, capitals[i]);
-    return !capitals.some((other, j) => j !== i && Math.abs(dist(m, other) - own) < 0.6);
+    const along = [vertices[a], mid(vertices[a], vertices[b]), vertices[b]];
+    return !capitals.some((other, j) => j !== i && along.every((p) => Math.abs(dist(p, other) - dist(p, capitals[i])) < 0.6));
   };
 
   // The coast swells in and out along one field around the island's centre.
@@ -139,7 +144,9 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
   cellIds.forEach((ids, i) =>
     ids.forEach((a, k) => {
       const b = ids[(k + 1) % ids.length];
-      if (coastEdge(i, a, b)) (onCoast.add(a), onCoast.add(b));
+      if (!coastEdge(i, a, b)) return;
+      onCoast.add(a);
+      onCoast.add(b);
     }),
   );
   const moved = vertices.map((v, id) => (onCoast.has(id) ? swell(v) : v));
@@ -181,29 +188,32 @@ export function provinceMap({ count, width, height, desktop, seed = "map" }: Pro
     return a === lo ? line : [...line].reverse();
   };
 
-  const coastLines: { from: number; to: number; line: MapPoint[] }[] = [];
   const provinces = cellIds.map((ids, i) => {
     const outline: MapPoint[] = [];
     ids.forEach((a, k) => {
       const b = ids[(k + 1) % ids.length];
-      const coast = coastEdge(i, a, b);
-      const line = edgeLine(a, b, coast);
-      if (coast) coastLines.push({ from: a, to: b, line });
-      outline.push(...line.slice(0, -1));
+      outline.push(...edgeLine(a, b, coastEdge(i, a, b)).slice(0, -1));
     });
     return outline;
   });
 
-  // The coast: every coast edge, chained end to start.
+  // The coast: every outline segment no other province shares, chained end to start.
+  const pointKey = (p: MapPoint) => `${p.x.toFixed(3)},${p.y.toFixed(3)}`;
+  const segments = provinces.flatMap((outline) => outline.map((p, k) => [p, outline[(k + 1) % outline.length]] as const));
+  const shared = new Set(segments.map(([p, q]) => `${pointKey(p)}>${pointKey(q)}`));
+  const byStart = new Map<string, readonly [MapPoint, MapPoint]>();
+  for (const segment of segments) {
+    const [p, q] = segment;
+    if (!shared.has(`${pointKey(q)}>${pointKey(p)}`)) byStart.set(pointKey(p), segment);
+  }
   const coast: MapPoint[] = [];
-  if (coastLines.length) {
-    const byStart = new Map(coastLines.map((edge) => [edge.from, edge]));
-    let edge = coastLines[0];
-    for (let guard = 0; guard < coastLines.length; guard++) {
-      coast.push(...edge.line.slice(0, -1));
-      const next = byStart.get(edge.to);
-      if (!next || next === coastLines[0]) break;
-      edge = next;
+  const first = byStart.values().next().value;
+  if (first) {
+    let segment: readonly [MapPoint, MapPoint] | undefined = first;
+    for (let guard = 0; segment && guard <= byStart.size; guard++) {
+      coast.push(segment[0]);
+      segment = byStart.get(pointKey(segment[1]));
+      if (segment === first) break;
     }
   }
 

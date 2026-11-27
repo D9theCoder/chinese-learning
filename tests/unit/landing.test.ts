@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLanding, desktopConstellation, phoneConstellation, routePath } from "@/lib/express/world/landing";
+import { buildLanding, routePath } from "@/lib/express/world/landing";
 import { parseWorldNodeId } from "@/components/express/world/world-helpers";
 import type { PlanetRegionSummary } from "@/lib/express/types";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
@@ -74,41 +74,17 @@ describe("buildLanding", () => {
   });
 });
 
-describe("constellation", () => {
-  it("climbs the phone column with region 1 lowest and every star inside the width", () => {
-    const { points, height } = phoneConstellation(15);
-    expect(points).toHaveLength(15);
-    expect(points[0].y).toBeGreaterThan(points[14].y);
-    for (const point of points) { expect(point.x).toBeGreaterThan(8); expect(point.x).toBeLessThan(92); }
-    expect(points[0].y).toBeLessThan(height);
-  });
-
-  it("keeps every desktop star in the area, climbing to the right", () => {
-    const points = desktopConstellation(15);
-    expect(points[14].x).toBeGreaterThan(points[0].x);
-    expect(points[14].y).toBeLessThan(points[0].y);
-    for (const point of points) {
-      expect(point.x).toBeGreaterThan(4); expect(point.x).toBeLessThan(96);
-      expect(point.y).toBeGreaterThan(4); expect(point.y).toBeLessThan(90);
-    }
-  });
-
-  it("draws a smooth path through the requested stars", () => {
-    const points = desktopConstellation(5);
+describe("the road", () => {
+  it("draws a smooth path through the requested capitals", () => {
+    const points = [
+      { x: 10, y: 400 },
+      { x: 40, y: 380 },
+      { x: 70, y: 300 },
+      { x: 50, y: 200 },
+      { x: 20, y: 120 },
+    ];
     expect(routePath(points)).toMatch(/^M[\d. -]+( C[\d. -]+){4}$/);
     expect(routePath(points, 1, 2).match(/C/g)).toHaveLength(1);
     expect(routePath(points, 2, 2)).toBe("");
-  });
-});
-
-describe("constellation spacing", () => {
-  it("keeps desktop neighbours at least 5% of the width apart", () => {
-    const points = desktopConstellation(15);
-    for (let i = 1; i < points.length; i++) expect(points[i].x - points[i - 1].x).toBeGreaterThan(5);
-  });
-
-  it("keeps phone neighbours a full step apart vertically", () => {
-    const { points } = phoneConstellation(15);
-    for (let i = 1; i < points.length; i++) expect(points[i - 1].y - points[i].y).toBeGreaterThanOrEqual(76);
   });
 });

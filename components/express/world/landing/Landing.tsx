@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { ChevronRightIcon } from "@/components/icons";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
-import { PlanetGlobe, PlanetStill } from "@/components/express/world/art/PlanetGlobe";
+import { PlanetStill } from "@/components/express/world/art/PlanetGlobe";
 import { WorldButton, WorldLink } from "@/components/express/world/ui/controls";
 import { parseWorldNodeId, useArrival, useStoredProgress } from "@/components/express/world/world-helpers";
 import { useResource } from "@/components/express/use-resource";
@@ -15,17 +15,17 @@ import { isPlanetOpen } from "@/lib/express/world/progress";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 import { ArrivalScene, arrivalSeen } from "./ArrivalScene";
-import { Constellation } from "./Constellation";
+import { ProvinceMap, useFlatMap } from "./ProvinceMap";
 
 export const STAR_CHART_HREF = "/express/chart";
 
 const ground = "relative flex-1 overflow-hidden text-on-night";
 
 /**
- * The planet landing (`/express`): the planet's horizon fills the lower screen,
- * its regions are the lantern stars of a constellation above it, and Ge-chan
- * stands by one big Continue. Only the planet chip, Word list and Grammar sit
- * in the corners (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §3).
+ * The planet landing (`/express`): the planet as a map of one country, each
+ * region a province (owner, 2026-11-27), with Ge-chan standing in the one to
+ * continue and one big Continue. Only the planet chip, Word list and Grammar
+ * sit in the corners (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §3).
  */
 export function Landing({ planetId }: { planetId: string }) {
   const t = useT();
@@ -36,6 +36,8 @@ export function Landing({ planetId }: { planetId: string }) {
     : null;
 
   const stored = useStoredProgress(planet?.id ?? null);
+  // Over the 3D map Ge-chan stands in her province; drawn flat, she stands by Continue.
+  const flat = useFlatMap(planet?.id ?? planetId);
 
   const landing = useMemo(() => {
     if (!data || !planet || !stored) return null;
@@ -86,13 +88,6 @@ export function Landing({ planetId }: { planetId: string }) {
     <div className={cn(ground, arrive)} data-planet={planet.id}>
       <h1 className="sr-only">{planet.title}</h1>
 
-      {/* The planet itself, a 3D globe cropped by the screen edges (painted by the world stage). */}
-      <PlanetGlobe
-        planetId={planet.id}
-        hero
-        className="pointer-events-none absolute top-[66%] left-1/2 aspect-square w-[150vw] max-w-none -translate-x-1/2 lg:top-[42%] lg:left-[52%] lg:w-[min(820px,62vw)] lg:translate-x-0"
-      />
-
       <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-4 md:px-8 md:pt-6">
         <div className="pointer-events-auto flex min-w-0 flex-col items-start gap-1.5">
           <WorldLink
@@ -122,18 +117,25 @@ export function Landing({ planetId }: { planetId: string }) {
       </header>
 
       <div data-landing-bottom="" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end gap-1 px-4 pb-4 md:inset-x-auto md:left-1/2 md:w-[min(560px,100%)] md:-translate-x-1/2 lg:left-[max(1rem,calc(100%-588px))] lg:w-[520px] lg:translate-x-0 lg:pb-10">
-        <CastFigure castId="ge-chan" mood={allLit ? "cheer" : "neutral"} priority className="-mb-1 h-[clamp(132px,21dvh,177px)] w-auto shrink-0 lg:h-[210px]" />
+        {flat ? (
+          <CastFigure castId="ge-chan" mood={allLit ? "cheer" : "neutral"} priority className="-mb-1 h-[clamp(132px,21dvh,177px)] w-auto shrink-0 lg:h-[210px]" />
+        ) : null}
         <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-3 pb-1">
-          <p className="relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-xs:text-(length:--type-micro) before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night md:text-(length:--type-body)">
+          <p
+            className={cn(
+              "relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-xs:text-(length:--type-micro) md:text-(length:--type-body)",
+              flat && "before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night",
+            )}
+          >
             {line}
           </p>
           <ContinueButton target={landing.target} />
         </div>
       </div>
 
-      {/* After the controls in the DOM, so Tab reaches Continue before the fifteen stars. */}
+      {/* After the controls in the DOM, so Tab reaches Continue before the provinces. */}
       <div className="absolute inset-0 z-0">
-        <Constellation regions={landing.regions} />
+        <ProvinceMap planetId={planet.id} regions={landing.regions} />
       </div>
     </div>
   );

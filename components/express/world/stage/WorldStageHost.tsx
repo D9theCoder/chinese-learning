@@ -18,13 +18,22 @@ export function sceneForPath(pathname: string | null): StageScene | null {
   const segments = pathname.split("/").filter(Boolean);
   if (segments[0] !== "express") return null;
   const path = segments.slice(1);
-  if (!path.length) return { kind: "orbit", planetId: firstPlanet };
+  // A planet's landing is its country map, on the planet's own ground sky.
+  if (!path.length) return { kind: "ground", planetId: firstPlanet };
   if (path.length === 1 && path[0] === "chart") return { kind: "chart" };
   const world = parseWorldPath(path);
   if (!world) return null;
-  if (world.kind === "planet") return { kind: "orbit", planetId: world.planetId };
+  if (world.kind === "planet") return { kind: "ground", planetId: world.planetId };
   // A region stands on its ground; its levels, duels and boss in the planet's town.
   return world.kind === "region" ? { kind: "ground", planetId: world.planetId } : { kind: "street", planetId: world.planetId };
+}
+
+/** True on a planet's landing (`/express` or `/express/<planet>`). */
+function isLandingPath(pathname: string | null) {
+  const segments = (pathname ?? "").split("/").filter(Boolean);
+  if (segments[0] !== "express") return false;
+  if (segments.length === 1) return true;
+  return segments.length === 2 && parseWorldPath(segments.slice(1))?.kind === "planet";
 }
 
 const sceneKey = (scene: StageScene) => (scene.kind === "chart" ? "chart" : `${scene.kind}:${scene.planetId ?? ""}`);
@@ -50,8 +59,11 @@ export function WorldStageHost({ children }: { children: ReactNode }) {
   const routeScene = sceneForPath(pathname);
   const override = useStreetOverride();
   if (!routeScene) return children;
+  // The arrival scene plays on a planet's landing, in the planet's street.
   const scene: StageScene =
-    override && routeScene.kind === "orbit" && routeScene.planetId === override ? { kind: "street", planetId: override } : routeScene;
+    override && isLandingPath(pathname) && routeScene.kind !== "chart" && routeScene.planetId === override
+      ? { kind: "street", planetId: override }
+      : routeScene;
   return (
     <div className="world-host relative isolate flex flex-1 flex-col">
       <WorldSky scene={scene} />

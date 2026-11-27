@@ -32,13 +32,16 @@ test("World map, region path, word list, and grammar screens work interactively"
     if (!isCancelledPrefetch(error.message)) errors.push(error.message);
   });
 
-  // 1. Landing (/express/hsk-1): the constellation, Ge-chan, Continue and the corner controls.
+  // 1. Landing (/express/hsk-1): the province map, Ge-chan, Continue and the corner controls.
   await page.goto("/express/hsk-1");
   await expect(page.getByRole("heading", { name: "Lantern Haven", level: 1 })).toBeAttached();
-  await expect(page.locator("[data-lantern-star]")).toHaveCount(15);
+  await expect(page.locator("[data-province]")).toHaveCount(15);
   await expect(page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ })).toBeVisible();
   await expect(page.getByText("0 of 15 lanterns lit")).toBeVisible();
-  await expect(page.locator('[data-cast="ge-chan"]')).toBeVisible();
+  // Ge-chan stands in her province on the 3D map; drawn flat, she stands by Continue.
+  const map = page.locator("[data-province-map]");
+  if ((await map.getAttribute("data-province-map")) === "flat") await expect(page.locator('[data-cast="ge-chan"]')).toBeVisible();
+  else await expect(page.locator("[data-province-map] [data-diorama=ready]")).toBeAttached({ timeout: 15000 });
   await expect(page.getByRole("link", { name: /^Start/ })).toHaveAttribute("href", "/express/hsk-1/r01/l1");
   await expect(page.getByRole("link", { name: /current region/ })).toHaveCount(1);
 
@@ -121,7 +124,7 @@ test("Stage C2 world screens pass responsive layout checks and capture evidence"
   await mkdir("test-results/evidence/stage-c2-screens", { recursive: true });
 
   const screens = [
-    ["world-map", "/express/hsk-1", "[data-lantern-star]"],
+    ["world-map", "/express/hsk-1", "[data-province]"],
     ["region-path", "/express/hsk-1/r01", 'a[data-stop="boss"]'],
     ["words", "/express/words", 'button[aria-label^="Details for"]'],
     ["grammar", "/express/grammar", "article"],

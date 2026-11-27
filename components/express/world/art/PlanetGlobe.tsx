@@ -14,14 +14,12 @@ export function PlanetGlobe({
   planetId,
   locked = false,
   hidden = false,
-  hero = false,
   className,
   style,
 }: {
   planetId: string;
   locked?: boolean;
   hidden?: boolean;
-  hero?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -35,8 +33,8 @@ export function PlanetGlobe({
     };
   }, []);
   useEffect(() => {
-    if (anchor.current) setAnchor(anchor.current, { planetId, locked, hidden, hero });
-  }, [planetId, locked, hidden, hero]);
+    if (anchor.current) setAnchor(anchor.current, { planetId, locked, hidden });
+  }, [planetId, locked, hidden]);
 
   return (
     <span ref={anchor} aria-hidden="true" data-planet-globe={planetId} className={cn("block", className)} style={style}>

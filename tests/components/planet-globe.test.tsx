@@ -13,7 +13,7 @@ describe("PlanetGlobe", () => {
     const { container, rerender, unmount } = render(<PlanetGlobe planetId="hsk-2" locked className="globe" />);
     const anchor = container.querySelector<HTMLElement>("[data-planet-globe='hsk-2'].globe");
     expect(anchor?.getAttribute("aria-hidden")).toBe("true");
-    expect(currentAnchors().get(anchor!)).toEqual({ planetId: "hsk-2", locked: true, hidden: false, hero: false });
+    expect(currentAnchors().get(anchor!)).toEqual({ planetId: "hsk-2", locked: true, hidden: false });
 
     rerender(<PlanetGlobe planetId="hsk-2" locked hidden className="globe" />);
     expect(currentAnchors().get(anchor!)?.hidden).toBe(true);
@@ -27,7 +27,7 @@ describe("PlanetGlobe", () => {
 
   it("draws nothing itself while the stage paints, and its still when the stage failed", () => {
     act(() => setStageStatus("ready"));
-    const { container } = render(<PlanetGlobe planetId="hsk-1" hero />);
+    const { container } = render(<PlanetGlobe planetId="hsk-1" />);
     expect(container.querySelector("img")).toBeNull();
     act(() => setStageStatus("failed"));
     const still = container.querySelector("img");
