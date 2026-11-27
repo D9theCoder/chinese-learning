@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.22.2"
+          node-version: "26.13.1"
           cache: npm
 
       - name: Install dependencies
@@ -48,11 +48,33 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
+          node-version: "26.13.1"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit and component tests
+        run: npm test
+
+  # Keeps the declared engines floor (package.json ">=22.22.2") under test.
+  unit-tests-node22:
+    name: unit-tests-node22
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
           node-version: "22.22.2"
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Unit and component tests
         run: npm test
