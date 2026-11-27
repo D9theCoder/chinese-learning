@@ -7,7 +7,7 @@
  *
  * Everything is computed here from a width profile rather than drawn by hand,
  * in a 400 by 400 box centred on (200, 200). The planet disc has radius 92
- * and Lantern Haven's own ring reaches 164, so ink stays outside 168.
+ * and Lantern Haven's own ribbon reaches 164, so ink stays outside 168.
  */
 
 export const BRUSH_RING_VIEWBOX = "0 0 400 400";
@@ -15,7 +15,7 @@ export const CENTRE = 200;
 /** Where the brush lands (degrees, clockwise from three o'clock) and how far it travels. */
 export const START = -118;
 export const SWEEP = 322;
-/** The innermost ink must clear the planet and its own ring. */
+/** The innermost ink must clear the planet and its own ribbon. */
 export const CLEAR_RADIUS = 168;
 
 const TAU = Math.PI * 2;

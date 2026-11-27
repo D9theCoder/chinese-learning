@@ -22,8 +22,8 @@ import { currentAnchors, type AnchorSpec } from "./planet-anchors";
  * The planets as 3D globes, painted by the world stage over its sky at the
  * boxes of the screen's planet anchors. Each globe is one screen-facing quad
  * whose shader traces a lit sphere analytically: a clean limb at any size, the
- * atmosphere glowing past it, clouds, night lights and a ring with real
- * front and back. The same planet moving between screens (star chart to
+ * atmosphere glowing past it, clouds, night lights and a ring (a silk
+ * ribbon or a belt of ink drops) with real front and back. The same planet moving between screens (star chart to
  * landing) glides from its old box to its new one; others fade in and out.
  */
 
@@ -52,7 +52,8 @@ uniform mat3 uOrient;
 uniform vec3 uRingN;
 uniform vec4 uRing;
 uniform vec3 uRingColor;
-uniform float uLanterns;
+uniform vec3 uRingBack;
+uniform float uRingStyle;
 varying vec2 vUv;
 
 float hash13(vec3 p) {
@@ -145,42 +146,106 @@ void main() {
   vec4 acc = vec4(uAtmos * haloA, haloA);
   acc = vec4(col, 1.0) * disc + acc * (1.0 - disc);
 
-  // The ring: where this pixel's ray meets the equatorial plane.
+  // The ring: where this pixel's ray meets the equatorial plane. Not a
+  // Saturn band: Lantern Haven wears a twisting silk ribbon hung with
+  // lanterns, Ink Spire a belt of drifting ink drops.
   if (uRing.z > 0.0) {
     float nz = abs(uRingN.z) > 0.03 ? uRingN.z : 0.03 * sign(uRingN.z + 1e-4);
     float t = -(p.x * uRingN.x + p.y * uRingN.y) / nz;
     vec3 P = vec3(p, t);
     float rr = length(P);
-    float edge = aa * 2.5;
-    float inBand = smoothstep(uRing.x, uRing.x + edge, rr) * (1.0 - smoothstep(uRing.y - edge, uRing.y, rr));
+    float edge = aa * 2.0;
     float zFront = sqrt(max(0.0, 1.0 - r * r));
     float visible = r >= 1.0 ? 1.0 : smoothstep(zFront - 0.02, zFront + 0.02, t);
     // The planet's shadow falls across the far side of the ring.
     float along = dot(P, L);
     float miss = sqrt(max(0.0, dot(P, P) - along * along));
     float shade = along < 0.0 ? mix(0.3, 1.0, smoothstep(0.95, 1.05, miss)) : 1.0;
-    // Fine bands with gaps between them, smoothed away where they would alias.
-    float bandPhase = rr * 95.0;
-    float fine = smoothstep(0.15, 0.75, 0.5 + 0.5 * sin(bandPhase) * sin(rr * 31.0 + 1.3));
-    float detail = clamp(1.0 - fwidth(bandPhase) / 3.1415927, 0.0, 1.0);
-    float grooves = mix(0.55, fine, detail);
-    vec3 ringCol = uRingColor * (0.75 + 0.35 * grooves) * shade * (0.55 + 0.45 * (1.0 - uLocked));
-    float ringA = inBand * visible * uRing.z * (0.25 + 0.75 * grooves);
-    // Lanterns strung around the middle of the ring.
-    if (uLanterns > 0.0) {
-      vec3 e1 = normalize(cross(uRingN, vec3(0.0, 0.0, 1.0)) + vec3(1e-4, 0.0, 0.0));
-      vec3 e2 = cross(uRingN, e1);
-      float angle = atan(dot(P, e2), dot(P, e1));
-      float slots = 96.0;
-      float mid = (uRing.x + uRing.y) * 0.5;
-      float slot = fract(angle / 6.2831853 * slots + uTime * 0.01);
-      vec2 local = vec2(rr - mid, (slot - 0.5) * 6.2831853 * mid / slots);
-      float d = length(local);
-      float bulb = 1.0 - smoothstep(0.008, 0.016, d);
-      float glow = exp(-d * 75.0) * 0.55;
-      float lit = (bulb + glow) * visible * step(abs(rr - mid), 0.2) * shade * (1.0 - uLocked);
-      ringCol = mix(ringCol, vec3(1.0, 0.78, 0.42), clamp(lit, 0.0, 1.0));
-      ringA = max(ringA, clamp(lit, 0.0, 1.0));
+    vec3 e1 = normalize(cross(uRingN, vec3(0.0, 0.0, 1.0)) + vec3(1e-4, 0.0, 0.0));
+    vec3 e2 = cross(uRingN, e1);
+    // Angle round the ring; every pattern below repeats a whole number of times, so there is no seam.
+    float angle = atan(dot(P, e2), dot(P, e1));
+    float dim = 0.55 + 0.45 * (1.0 - uLocked);
+    float halfBand = (uRing.y - uRing.x) * 0.5;
+    vec3 ringCol = vec3(0.0);
+    float ringA = 0.0;
+
+    if (uRingStyle < 1.5) {
+      // Silk ribbon with four half-twists: it narrows to its edge where it
+      // turns and shows its other face after each turn. It drifts round slowly.
+      float th = angle - uTime * 0.04;
+      float tw = cos(2.0 * th + 0.6);
+      float mid = uRing.x + halfBand + 0.035 * sin(3.0 * th + 1.1);
+      float hw = (halfBand - 0.04) * (0.07 + 0.93 * abs(tw));
+      float d = rr - mid;
+      float inBand = 1.0 - smoothstep(hw - edge, hw + edge * 0.5, abs(d));
+      float across = d / max(hw, 1e-4);
+      vec3 face = mix(uRingBack, uRingColor, smoothstep(-0.08, 0.08, tw));
+      // Facing the viewer it is full colour; turning edge-on it catches a sheen.
+      float facing = abs(tw);
+      float hem = smoothstep(0.62, 0.95, abs(across));
+      float sheen = (1.0 - facing) * 0.55 + 0.25 * exp(-pow((across + 0.35) * 2.6, 2.0)) * facing;
+      ringCol = face * (0.62 + 0.45 * facing) * (1.0 - 0.28 * hem) + vec3(1.0, 0.86, 0.62) * sheen * 0.4;
+      ringCol *= shade * dim;
+      ringA = inBand * visible * uRing.z;
+      // A paper lantern hangs upright at the middle of each wide stretch, drawn
+      // facing the screen so it stays round however the ring is tilted.
+      for (int k = 0; k < 4; k++) {
+        float ak = (float(k) * 3.1415927 - 0.6) * 0.5 + uTime * 0.04;
+        float mk = uRing.x + halfBand + 0.035 * sin(3.0 * (ak - uTime * 0.04) + 1.1);
+        vec3 C = mk * (cos(ak) * e1 + sin(ak) * e2);
+        float cr = length(C.xy);
+        float seen = cr >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - sqrt(max(0.0, 1.0 - cr * cr)));
+        float cAlong = dot(C, L);
+        float cShade = cAlong < 0.0 ? mix(0.35, 1.0, smoothstep(0.95, 1.05, sqrt(max(0.0, dot(C, C) - cAlong * cAlong)))) : 1.0;
+        vec2 q = (p - C.xy - vec2(0.0, -0.05)) / vec2(0.075, 0.095);
+        float bd = length(q);
+        float lantern = 1.0 - smoothstep(1.0 - aa * 14.0, 1.0 + aa * 14.0, bd);
+        float cap = smoothstep(0.7, 0.78, abs(q.y)) * step(abs(q.x), 0.62);
+        float ribs = 0.86 + 0.14 * cos(q.x * 7.0);
+        vec3 paper = mix(vec3(1.0, 0.86, 0.52), vec3(0.93, 0.33, 0.18), smoothstep(0.1, 1.0, bd)) * ribs;
+        vec3 lanternCol = mix(paper, vec3(0.55, 0.36, 0.12), cap) * mix(0.55, 1.0, cShade);
+        // A short cord from the ribbon, and a warm glow round the paper.
+        float cord = (1.0 - smoothstep(0.0, aa * 1.6, abs(p.x - C.x))) * step(C.y - 0.06, p.y) * step(p.y, C.y + 0.012);
+        float glow = exp(-max(bd - 1.0, 0.0) * 3.2) * 0.4 * (1.0 - lantern);
+        float lit = (1.0 - uLocked) * seen;
+        float la = max(lantern, cord * 0.8) * lit;
+        ringCol = mix(ringCol, mix(vec3(0.5, 0.3, 0.12), lanternCol, lantern), la);
+        ringA = max(ringA, la);
+        ringCol += vec3(1.0, 0.68, 0.32) * glow * lit * cShade;
+        ringA = max(ringA, glow * lit * cShade * 0.7);
+      }
+    } else {
+      // Ink drops drifting round in a loose belt, drawn round on the screen,
+      // each with a tail streaming behind it and a wet highlight towards the light.
+      for (int k = 0; k < 28; k++) {
+        float fk = float(k);
+        float h1 = hash13(vec3(fk, 1.7, 3.1));
+        float h2 = hash13(vec3(fk, 5.3, 9.4));
+        float h3 = hash13(vec3(fk, 2.9, 4.7));
+        float ak = (fk + h1 * 0.8) / 28.0 * 6.2831853 - uTime * mix(0.04, 0.07, h2);
+        float size = mix(0.026, 0.06, h2 * h2);
+        float lane = uRing.x + halfBand + (h3 - 0.5) * 2.0 * (halfBand - 0.03);
+        vec3 C = lane * (cos(ak) * e1 + sin(ak) * e2);
+        float cr = length(C.xy);
+        float seen = cr >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - sqrt(max(0.0, 1.0 - cr * cr)));
+        float cAlong = dot(C, L);
+        float cShade = cAlong < 0.0 ? mix(0.35, 1.0, smoothstep(0.95, 1.05, sqrt(max(0.0, dot(C, C) - cAlong * cAlong)))) : 1.0;
+        // The drop moves towards decreasing angle; its tail points the other way.
+        vec2 T = normalize((-sin(ak) * e1 + cos(ak) * e2).xy + vec2(1e-4));
+        vec2 d = p - C.xy;
+        vec2 local = vec2(dot(d, T), dot(d, vec2(-T.y, T.x)));
+        float stretch = local.x > 0.0 ? 2.8 : 1.0;
+        float dd = length(local / vec2(size * stretch, size));
+        float aaD = aa * 1.5 / size;
+        float drop = 1.0 - smoothstep(1.0 - aaD, 1.0 + aaD, dd);
+        float tailFade = local.x > 0.0 ? 1.0 - 0.6 * smoothstep(0.0, size * stretch, local.x) : 1.0;
+        float gloss = exp(-pow(length(d / size - normalize(L.xy + 1e-4) * 0.4) * 2.4, 2.0));
+        vec3 ink = uRingColor * (0.8 + 0.3 * h2) + vec3(0.78, 0.84, 1.0) * gloss * 0.6;
+        float a = drop * tailFade * seen * uRing.z;
+        ringCol = mix(ringCol, ink * cShade * dim, a);
+        ringA = max(ringA, a);
+      }
     }
     acc = vec4(ringCol, 1.0) * ringA + acc * (1.0 - ringA);
   }
@@ -320,7 +385,8 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
         uRingN: { value: new Vector3(0, 1, 0).applyMatrix4(orient).normalize() },
         uRing: { value: ring ? [ring.inner, ring.outer, ring.opacity, 0] : [0, 0, 0, 0] },
         uRingColor: { value: new Vector3(...(ring?.color ?? [0, 0, 0])) },
-        uLanterns: { value: ring?.lanterns ? 1 : 0 },
+        uRingBack: { value: new Vector3(...(ring?.back ?? ring?.color ?? [0, 0, 0])) },
+        uRingStyle: { value: ring?.style === "ink" ? 2 : 1 },
       },
     });
     const mesh = new Mesh(geometry, material);

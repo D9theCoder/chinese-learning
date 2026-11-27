@@ -181,8 +181,14 @@ export type GlobeLook = {
   lights: number;
   /** Roll of the planet's axis in radians. */
   tilt: number;
-  /** A ring in the equatorial plane, in planet radii; `lanterns` strings it with lights. */
-  ring?: { inner: number; outer: number; color: Rgb; opacity: number; lanterns: boolean };
+  /**
+   * A ring in the equatorial plane, within `inner` to `outer` planet radii.
+   * Never a plain Saturn band (owner, 2026-11-27: too like Honkai: Star Rail):
+   * `ribbon` is a silk ribbon with four half-twists hung with paper lanterns,
+   * `color` on one face and `back` on the other; `ink` is a belt of drifting
+   * ink drops in `color`.
+   */
+  ring?: { inner: number; outer: number; color: Rgb; back?: Rgb; opacity: number; style: "ribbon" | "ink" };
 };
 
 const maps = (id: string, lg = false) => ({
@@ -191,14 +197,14 @@ const maps = (id: string, lg = false) => ({
 });
 
 export const globes: Record<string, GlobeLook> = {
-  // Lantern Haven: green river country at dusk, strung with a ring of lanterns.
+  // Lantern Haven: green river country at dusk, wrapped in a red silk ribbon hung with lanterns.
   "hsk-1": {
     ...maps("hsk-1", true),
     atmosphere: hex("#8fe0bf"),
     clouds: 0.45,
     lights: 1,
     tilt: -0.32,
-    ring: { inner: 1.42, outer: 1.78, color: hex("#e3b54f"), opacity: 0.55, lanterns: true },
+    ring: { inner: 1.42, outer: 1.78, color: hex("#c8423b"), back: hex("#f1d9a6"), opacity: 0.92, style: "ribbon" },
   },
   "hsk-2": { ...maps("hsk-2"), atmosphere: hex("#c6e8a8"), clouds: 0.7, lights: 0.35, tilt: 0.22 },
   "hsk-3": { ...maps("hsk-3"), atmosphere: hex("#94d2ff"), clouds: 0.55, lights: 0.5, tilt: -0.14 },
@@ -208,7 +214,7 @@ export const globes: Record<string, GlobeLook> = {
     clouds: 0.25,
     lights: 0.3,
     tilt: 0.4,
-    ring: { inner: 1.3, outer: 1.62, color: hex("#4a4f63"), opacity: 0.7, lanterns: false },
+    ring: { inner: 1.3, outer: 1.62, color: hex("#3c4460"), opacity: 0.95, style: "ink" },
   },
   "hsk-5": { ...maps("hsk-5"), atmosphere: hex("#ffc3d9"), clouds: 0.5, lights: 0.4, tilt: -0.24 },
   "hsk-6": { ...maps("hsk-6"), atmosphere: hex("#c9d5ff"), clouds: 0, lights: 0.2, tilt: 0.1 },
