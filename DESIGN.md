@@ -715,7 +715,12 @@ world stage in its one canvas at the boxes of `PlanetGlobe` anchors
 (`components/express/world/stage/globes.ts`). Each is the co-worker's
 equirectangular surface map on a sphere lit from the upper left, with its
 atmosphere, drifting clouds, warm lights on the night side and, for Lantern
-Haven and Ink Spire, a ring. Each keeps its own hue so the star chart reads at
+Haven and Ink Spire, a ring. Rings are never a plain Saturn band: the owner
+found that too like Honkai: Star Rail (27 Nov 2026). Lantern Haven wears a
+cinnabar silk ribbon with four half-twists (cream on its back face) that
+narrows where it turns, with four paper lanterns hanging upright from its wide
+stretches. Ink Spire is circled by a loose belt of drifting ink drops with
+short tails. Both drift slowly and stay within 1.8 planet radii. Each keeps its own hue so the star chart reads at
 a glance (owner-approved 2026-11-18): Lantern Haven (HSK 1) green and gold,
 Bamboo Reach (HSK 2) cinnabar red with bamboo-green land, Jade Harbour (HSK 3)
 blue with pale stone, Ink Spire (HSK 4) parchment gold with grey ink-wash land,

@@ -238,7 +238,12 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
   );
 }
 
-/** The flat map's Ge-chan, standing just beside her capital's badge (to its left near the east coast). */
+/**
+ * The flat map's Ge-chan, standing just beside her capital's badge (to its
+ * left near the east coast). On the flat map she is kept shorter than a map row
+ * (80px, 96px on desktop) so her head stays clear of the name plaque in the
+ * province above; before the 3D map paints she keeps the puppet's size.
+ */
 function GeChanAt({
   phone,
   desktop,
@@ -255,7 +260,7 @@ function GeChanAt({
   const leftD = desktop.x > 85;
   const vars: Vars = {
     "--gxm": `calc(${phone.x}% ${leftM ? "-" : "+"} 30px)`,
-    "--gym": `${phone.y + 26}px`,
+    "--gym": `${phone.y + (hideWhenPainted ? 26 : 34)}px`,
     "--gxd": `calc(${desktop.x}% ${leftD ? "-" : "+"} 36px)`,
     "--gyd": `${desktop.y + 30}px`,
   };
@@ -271,7 +276,7 @@ function GeChanAt({
       )}
       style={vars}
     >
-      <CastFigure castId="ge-chan" mood={cheer ? "cheer" : "neutral"} className="h-24 w-auto lg:h-32" />
+      <CastFigure castId="ge-chan" mood={cheer ? "cheer" : "neutral"} className={hideWhenPainted ? "h-24 w-auto lg:h-32" : "h-20 w-auto lg:h-24"} />
     </div>
   );
 }

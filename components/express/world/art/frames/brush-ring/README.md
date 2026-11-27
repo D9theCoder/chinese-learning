@@ -26,7 +26,7 @@ cinnabar seal carries the planet's HSK level (一级) at half past four.
 ## Use
 
 Stack it over the planet in a square wrapper: the ring at `absolute inset-0`, the
-planet centred at `w-[46%]` (radius 92 of the box). Lantern Haven's own ring
+planet centred at `w-[46%]` (radius 92 of the box). Lantern Haven's own ribbon
 reaches 164, and the ink stays outside 168. Never put a CSS transform on the
 seal's outer group, because it holds the seal's place and tilt.
 
