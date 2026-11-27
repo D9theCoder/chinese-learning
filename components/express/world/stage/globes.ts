@@ -194,11 +194,11 @@ void main() {
         float ak = (float(k) * 3.1415927 - 0.6) * 0.5 + uTime * 0.04;
         float mk = uRing.x + halfBand + 0.035 * sin(3.0 * (ak - uTime * 0.04) + 1.1);
         vec3 C = mk * (cos(ak) * e1 + sin(ak) * e2);
-        float cr = length(C.xy);
-        float seen = cr >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - sqrt(max(0.0, 1.0 - cr * cr)));
+        // Hidden pixel by pixel where the globe is in front of it, so a shape crossing the limb is cut cleanly.
+        float seen = r >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - zFront);
         float cAlong = dot(C, L);
         float cShade = cAlong < 0.0 ? mix(0.35, 1.0, smoothstep(0.95, 1.05, sqrt(max(0.0, dot(C, C) - cAlong * cAlong)))) : 1.0;
-        vec2 q = (p - C.xy - vec2(0.0, -0.05)) / vec2(0.075, 0.095);
+        vec2 q = (p - C.xy - vec2(0.0, -0.13)) / vec2(0.075, 0.095);
         float bd = length(q);
         float lantern = 1.0 - smoothstep(1.0 - aa * 14.0, 1.0 + aa * 14.0, bd);
         float cap = smoothstep(0.7, 0.78, abs(q.y)) * step(abs(q.x), 0.62);
@@ -206,7 +206,7 @@ void main() {
         vec3 paper = mix(vec3(1.0, 0.86, 0.52), vec3(0.93, 0.33, 0.18), smoothstep(0.1, 1.0, bd)) * ribs;
         vec3 lanternCol = mix(paper, vec3(0.55, 0.36, 0.12), cap) * mix(0.55, 1.0, cShade);
         // A short cord from the ribbon, and a warm glow round the paper.
-        float cord = (1.0 - smoothstep(0.0, aa * 1.6, abs(p.x - C.x))) * step(C.y - 0.06, p.y) * step(p.y, C.y + 0.012);
+        float cord = (1.0 - smoothstep(0.0, aa * 1.6, abs(p.x - C.x))) * step(C.y - 0.05, p.y) * step(p.y, C.y);
         float glow = exp(-max(bd - 1.0, 0.0) * 3.2) * 0.4 * (1.0 - lantern);
         float lit = (1.0 - uLocked) * seen;
         float la = max(lantern, cord * 0.8) * lit;
@@ -227,8 +227,8 @@ void main() {
         float size = mix(0.026, 0.06, h2 * h2);
         float lane = uRing.x + halfBand + (h3 - 0.5) * 2.0 * (halfBand - 0.03);
         vec3 C = lane * (cos(ak) * e1 + sin(ak) * e2);
-        float cr = length(C.xy);
-        float seen = cr >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - sqrt(max(0.0, 1.0 - cr * cr)));
+        // Hidden pixel by pixel where the globe is in front of it, so a shape crossing the limb is cut cleanly.
+        float seen = r >= 1.0 ? 1.0 : smoothstep(-0.02, 0.02, C.z - zFront);
         float cAlong = dot(C, L);
         float cShade = cAlong < 0.0 ? mix(0.35, 1.0, smoothstep(0.95, 1.05, sqrt(max(0.0, dot(C, C) - cAlong * cAlong)))) : 1.0;
         // The drop moves towards decreasing angle; its tail points the other way.
