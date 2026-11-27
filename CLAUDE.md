@@ -17,33 +17,35 @@ parameters, so what it can act on is what is already in the transcript.
 - Show it the real code first. Read or print the current files before the call, so its
   answer fits what exists rather than what it guesses.
 
-### Complex SVG work (icons, illustrations, animation)
+### Express world art (3D and raster, owner direction 2026-11-26)
 
-Hand-drawn geometry and keyframe timing are where unaided attempts go wrong, so the
-advisor writes the SVG and the implementer places it.
+Hand-drawn SVG characters and planets are retired for the Express world (see the
+active handoff in `docs/kanban/active/`). Icons and small UI glyphs stay SVG.
 
-1. **The advisor writes the SVG, CSS and keyframes as plain text.** The implementer
-   pastes it into the codebase and does not redraw or "improve" it silently. Change
-   something only when a render shows a defect, and say what changed.
-2. **One small item per call.** A whole icon set or all eight quiz illustrations in a
-   single call times out. Use one icon, or one illustration, per call (two at most when
-   they are simple). Do the rest in order.
-3. **Give it the constraints before asking:** the 24-unit grid, 2px round strokes in
-   `currentColor` and the accent rule in `DESIGN.md` for icons; the 120 by 72 viewBox,
-   existing class names and the hover/focus/pressed trigger for quiz art; the CSS
-   variables to use rather than literal colours; and the data-part names the icon
-   gestures in `components/icons/icons.css` depend on.
+1. **The co-worker draws the concepts.** The Neon co-worker (Antigravity
+   `gemini-4-neon`) generates concept sheets (turnarounds, expression sheets, biome
+   and boss concepts) and shippable raster plates with its image tool. Treat it as a
+   peer: ask it to review direction and milestones, and revise when it objects with a
+   reason.
+2. **The agents build the 3D.** Claude or the Neon co-worker, whichever holds the
+   item, builds characters, bosses and props as chibi GLB models from Python scripts
+   run in headless Blender (`scripts/art/`), never by hand in a GUI, and the other
+   reviews the renders. The owner does no modelling.
+   Faces change expression through swapped eye and mouth textures. Toon shading,
+   outlines and lighting live in three.js, because glTF does not carry Blender
+   shaders. Planets, skies and environments are three.js scenes, shaders and canvas.
+3. **One item per commit.** One character, boss, planet or environment per commit, so
+   a bad one can be reverted alone. Keep every raster's provenance.
 4. **Render before reporting.** Typecheck and lint do not show a misplaced shape.
-   Build, serve a production copy on a spare port, and screenshot the result at rest and
-   mid-animation. Freeze animations with
-   `document.getAnimations().forEach(a => { a.pause(); a.currentTime = T; })` and capture
-   a few times through the loop. Check light and dark themes, a small size, and
-   reduced motion (the art must sit at its resting picture).
-5. **Rest state matters.** Anything that appears only during animation (seals,
-   sparkles, halos) must be hidden at rest, because the quiz history ticket and the
-   resting tile show the resting art.
-6. **Commit per item.** One coherent commit for each icon or illustration, so a bad one
-   can be reverted alone.
+   Build, serve a production copy on a spare port, and screenshot at rest and mid-
+   animation. Canvas and WebGL ignore `document.getAnimations()`, so every scene takes
+   an injectable clock and a frozen `?worldClock=T` style hook for screenshots. Check a
+   phone and a desktop width, both app themes, and reduced motion (one static frame).
+5. **Rest state matters.** Anything that appears only during animation (sparkles,
+   halos, trails) is hidden at rest and under reduced motion.
+6. **Budget the weight.** Lazy-load three.js scenes, run one WebGL canvas at a time,
+   give each scene a still image fallback (no WebGL, reduced motion, Celebrations
+   off), and keep `public/world/` out of the service-worker precache.
 
 ### Practical notes
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import CollectionPractice from "@/components/express/CollectionPractice";
+import CollectionPractice from "@/components/express/material/CollectionPractice";
 import type { LearningEntry } from "@/lib/express/types";
 import { db } from "@/lib/storage/db.client";
 

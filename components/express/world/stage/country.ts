@@ -1,0 +1,334 @@
+import {
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  ClampToEdgeWrapping,
+  Color,
+  DoubleSide,
+  ExtrudeGeometry,
+  Group,
+  LinearFilter,
+  Mesh,
+  MeshToonMaterial,
+  PlaneGeometry,
+  Shape,
+  ShaderMaterial,
+  Vector2,
+} from "three";
+import type { RegionKit } from "./biomes";
+import { NOISE } from "./kit";
+import { MEADOW_GLSL, meadowUniforms } from "./meadow";
+
+/**
+ * A planet's landing as one country in a dusk sea (owner, 2026-11-27: "a map
+ * like provinces within a nation", "less muddy and flat"). Each province is a
+ * slab whose top is the ground plane (y = 0), so everything the trail stands
+ * on (pads, road, Ge-chan, scenery) stands here unchanged and the HTML links
+ * line up with the flat-ground projection. Inset bevels leave a groove along
+ * every border; earth cliffs drop to the sea, which lies below; the province
+ * to continue has a gold rim; provinces not reached yet lie under drifting
+ * mist.
+ */
+
+export type CountryShapes = {
+  /** Province outlines in trail px (x from the left, y from the top). */
+  provinces: readonly (readonly { x: number; y: number }[])[];
+  coast: readonly { x: number; y: number }[];
+};
+
+export type ProvinceState = "lit" | "current" | "dim";
+
+export type Country = {
+  group: Group;
+  /** True when a trail-px point is on land. */
+  isLand(x: number, y: number): boolean;
+  /** The province a trail-px point is in, or -1 for the sea. */
+  provinceAt(x: number, y: number): number;
+  setTime(time: number): void;
+  dispose(): void;
+};
+
+/** How far below the province tops the sea lies, in ground units. */
+const SEA = 0.36;
+/** The bevel on every province's edge: the border groove is twice its width. */
+const BEVEL = 0.05;
+/** The mist's height over the ground. */
+const MIST = 0.42;
+
+const TOP_VERTEX = /* glsl */ `
+varying vec2 vXZ;
+void main() {
+  vXZ = position.xz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+/** A province's top: the meadow, nudged in hue per province; washed out until reached. */
+const TOP_FRAGMENT = /* glsl */ `
+uniform vec3 uGrass;
+uniform vec3 uShade;
+uniform vec3 uMoss;
+uniform vec3 uTint;
+uniform float uDim;
+varying vec2 vXZ;
+${NOISE}
+${MEADOW_GLSL}
+void main() {
+  vec3 col = meadow(vXZ) * uTint;
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(col, vec3(luma) * vec3(0.84, 0.92, 1.0) * 0.9, uDim * 0.38);
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const SEA_VERTEX = /* glsl */ `
+varying vec2 vXZ;
+void main() {
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vXZ = position.xy * vec2(1.0, -1.0) + uOrigin;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}
+`;
+
+/** Dusk water: deep far out, shallow and foaming along the coast, slow glints on the swell. */
+const SEA_FRAGMENT = /* glsl */ `
+uniform sampler2D uShore;
+uniform vec2 uShoreSize;
+uniform vec2 uShoreOrigin;
+uniform float uK;
+uniform float uSin;
+uniform float uTime;
+uniform vec3 uDeep;
+uniform vec3 uShallow;
+uniform vec3 uFoam;
+uniform vec3 uSky;
+varying vec2 vXZ;
+${NOISE}
+void main() {
+  // Back to trail px, where the coast mask was drawn.
+  vec2 px = vec2(vXZ.x * uK, vXZ.y * uK * uSin);
+  vec2 uv = (px - uShoreOrigin) / uShoreSize;
+  // The mask is white everywhere it reaches; its alpha is the falloff.
+  float near = texture2D(uShore, vec2(uv.x, 1.0 - uv.y)).a;
+  vec3 col = mix(uDeep, uShallow, smoothstep(0.0, 0.45, near));
+  // A few swell lines running along the coast, drifting in.
+  float band = sin(near * 34.0 - uTime * 1.3);
+  col += uFoam * smoothstep(0.9, 1.0, band) * smoothstep(0.06, 0.18, near) * (1.0 - smoothstep(0.3, 0.4, near)) * 0.18;
+  // A thin line of surf at the foot of the cliffs.
+  col = mix(col, uFoam, smoothstep(0.44, 0.5, near) * 0.45);
+  // Long, thin glints on the open water.
+  float glint = fbm2(px * vec2(0.01, 0.07) + vec2(uTime * 0.06, uTime * 0.02));
+  col += uSky * smoothstep(0.7, 0.76, glint) * 0.16 * (1.0 - smoothstep(0.0, 0.3, near));
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const MIST_VERTEX = /* glsl */ `
+attribute float aInner;
+varying float vInner;
+varying vec2 vXZ;
+void main() {
+  vInner = aInner;
+  vXZ = position.xz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+/** Mist over a province not reached yet: thick in the middle, thinning to its borders. */
+const MIST_FRAGMENT = /* glsl */ `
+uniform float uTime;
+uniform vec3 uColor;
+varying float vInner;
+varying vec2 vXZ;
+${NOISE}
+void main() {
+  float drift = fbm2(vXZ * 0.55 + vec2(uTime * 0.05, -uTime * 0.03));
+  float puff = fbm2(vXZ * 1.3 - vec2(uTime * 0.08, 0.0));
+  // Wisps rather than a blanket: the land still reads green beneath.
+  float alpha = (0.12 + 0.42 * smoothstep(0.42, 0.8, drift) + 0.1 * puff) * smoothstep(0.0, 0.5, vInner);
+  gl_FragColor = vec4(uColor, alpha * 0.7);
+}
+`;
+
+/** Gentle hue nudges so neighbouring provinces read as separate lands. */
+const TINTS = [
+  [1, 1, 1],
+  [1.05, 1.0, 0.9],
+  [0.94, 1.03, 1.0],
+  [1.03, 0.98, 0.94],
+  [0.97, 1.02, 0.92],
+] as const;
+
+export function buildCountry(
+  kit: RegionKit,
+  shapes: CountryShapes,
+  states: readonly ProvinceState[],
+  projection: { K: number; SIN: number; COS: number; width: number; height: number },
+): Country {
+  const { K, SIN, COS } = projection;
+  const group = new Group();
+  const disposables: { dispose(): void }[] = [];
+  const timed: ShaderMaterial[] = [];
+  const gx = (x: number) => x / K;
+  const gz = (y: number, h = 0) => (y / K + h * COS) / SIN;
+
+  // Provinces: bevelled slabs, tops at the ground plane.
+  const ink = new Color(kit.ground.shade).multiplyScalar(0.32).lerp(new Color("#2b2117"), 0.5);
+  const gold = new Color("#ffc861");
+  const cliff = new Color(kit.ground.dirt).multiplyScalar(0.72);
+  const cliffFoot = new Color(kit.ground.dirt).multiplyScalar(0.36).lerp(new Color("#1d2a33"), 0.4);
+  const tint = new Color();
+  shapes.provinces.forEach((outline, index) => {
+    if (outline.length < 3) return;
+    const shape = new Shape(outline.map((p) => new Vector2(gx(p.x), gz(p.y))));
+    const geometry = new ExtrudeGeometry(shape, {
+      depth: SEA + 0.12,
+      bevelEnabled: true,
+      bevelThickness: BEVEL,
+      bevelSize: BEVEL,
+      bevelOffset: -BEVEL,
+      bevelSegments: 2,
+      curveSegments: 1,
+    });
+    // Shape y becomes ground z; the extrusion runs down; the top (the bevel's crown) ends at y = 0.
+    geometry.rotateX(Math.PI / 2);
+    geometry.translate(0, -BEVEL, 0);
+    // The rim is the border's colour and the cliff below it earth, darkening to the sea.
+    const position = geometry.getAttribute("position") as BufferAttribute;
+    const colors = new Float32Array(position.count * 3);
+    const current = states[index] === "current";
+    for (let v = 0; v < position.count; v += 3) {
+      const y = (position.getY(v) + position.getY(v + 1) + position.getY(v + 2)) / 3;
+      if (y > -BEVEL * 1.05) tint.copy(current ? gold : ink);
+      else tint.copy(cliff).lerp(cliffFoot, Math.min(1, (-y - BEVEL) / SEA));
+      for (let k = 0; k < 3; k++) colors.set([tint.r, tint.g, tint.b], (v + k) * 3);
+    }
+    geometry.setAttribute("color", new BufferAttribute(colors, 3));
+    const [r, g, b] = TINTS[index % TINTS.length];
+    const top = new ShaderMaterial({
+      vertexShader: TOP_VERTEX,
+      fragmentShader: TOP_FRAGMENT,
+      uniforms: {
+        ...meadowUniforms(kit),
+        uTint: { value: new Color(r, g, b) },
+        uDim: { value: states[index] === "dim" ? 1 : 0 },
+      },
+    });
+    const side = new MeshToonMaterial({ vertexColors: true });
+    if (current) {
+      side.emissive = new Color("#8a5a12");
+      side.emissiveIntensity = 0.5;
+    }
+    const mesh = new Mesh(geometry, [top, side]);
+    group.add(mesh);
+    disposables.push(geometry, top, side);
+
+    // Mist over a province not reached yet: a fan from its middle, so it thins to the border.
+    if (states[index] !== "dim") return;
+    const centre = outline.reduce((sum, p) => ({ x: sum.x + p.x / outline.length, y: sum.y + p.y / outline.length }), { x: 0, y: 0 });
+    const ring = outline.map((p) => [gx(p.x), MIST, gz(p.y, MIST)]);
+    const positions = new Float32Array((ring.length + 1) * 3);
+    const inner = new Float32Array(ring.length + 1);
+    positions.set([gx(centre.x), MIST, gz(centre.y, MIST)], 0);
+    inner[0] = 1;
+    ring.forEach((point, i) => positions.set(point, (i + 1) * 3));
+    const indices: number[] = [];
+    for (let i = 0; i < ring.length; i++) indices.push(0, 1 + ((i + 1) % ring.length), 1 + i);
+    const mistGeometry = new BufferGeometry();
+    mistGeometry.setAttribute("position", new BufferAttribute(positions, 3));
+    mistGeometry.setAttribute("aInner", new BufferAttribute(inner, 1));
+    mistGeometry.setIndex(indices);
+    const mist = new ShaderMaterial({
+      vertexShader: MIST_VERTEX,
+      fragmentShader: MIST_FRAGMENT,
+      uniforms: { uTime: { value: 0 }, uColor: { value: new Color("#c7d2e6") } },
+      transparent: true,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+    const mistMesh = new Mesh(mistGeometry, mist);
+    mistMesh.renderOrder = 3;
+    group.add(mistMesh);
+    timed.push(mist);
+    disposables.push(mistGeometry, mist);
+  });
+
+  // The coast mask: the island filled and blurred outward, in trail px, a quarter size.
+  const margin = 200;
+  const scale = 0.25;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(2, Math.ceil((projection.width + margin * 2) * scale));
+  canvas.height = Math.max(2, Math.ceil((projection.height + margin * 2) * scale));
+  const context = canvas.getContext("2d");
+  if (context && shapes.coast.length > 2) {
+    context.scale(scale, scale);
+    context.translate(margin, margin);
+    context.beginPath();
+    shapes.coast.forEach((p, i) => (i === 0 ? context.moveTo(p.x, p.y) : context.lineTo(p.x, p.y)));
+    context.closePath();
+    context.fillStyle = "#fff";
+    // shadowBlur is in canvas pixels; two passes give a long, soft falloff.
+    context.shadowColor = "#fff";
+    context.shadowBlur = 22;
+    context.fill();
+  }
+  const shore = new CanvasTexture(canvas);
+  shore.wrapS = ClampToEdgeWrapping;
+  shore.wrapT = ClampToEdgeWrapping;
+  shore.minFilter = LinearFilter;
+  shore.magFilter = LinearFilter;
+  shore.generateMipmaps = false;
+  disposables.push(shore);
+
+  // The sea: a sheet under the whole map and well past its edges.
+  const x0 = gx(-400);
+  const x1 = gx(projection.width + 400);
+  const z0 = gz(-500);
+  const z1 = gz(projection.height + 600);
+  const seaGeometry = new PlaneGeometry(x1 - x0, z1 - z0);
+  const sea = new ShaderMaterial({
+    vertexShader: `uniform vec2 uOrigin;\n${SEA_VERTEX}`,
+    fragmentShader: SEA_FRAGMENT,
+    uniforms: {
+      uOrigin: { value: new Vector2((x0 + x1) / 2, (z0 + z1) / 2) },
+      uShore: { value: shore },
+      uShoreSize: { value: new Vector2(canvas.width / scale, canvas.height / scale) },
+      uShoreOrigin: { value: new Vector2(-margin, -margin) },
+      uK: { value: K },
+      uSin: { value: SIN },
+      uTime: { value: 0 },
+      uDeep: { value: new Color("#142a44") },
+      uShallow: { value: new Color("#2f6f86") },
+      uFoam: { value: new Color("#dfeef0") },
+      uSky: { value: new Color(kit.light.sky) },
+    },
+  });
+  const seaMesh = new Mesh(seaGeometry, sea);
+  seaMesh.rotation.x = -Math.PI / 2;
+  seaMesh.position.set((x0 + x1) / 2, -SEA, (z0 + z1) / 2);
+  group.add(seaMesh);
+  timed.push(sea);
+  disposables.push(seaGeometry, sea);
+
+  const inside = (point: { x: number; y: number }, outline: readonly { x: number; y: number }[]) => {
+    let hit = false;
+    for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+      const a = outline[i];
+      const b = outline[j];
+      if (a.y > point.y !== b.y > point.y && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) hit = !hit;
+    }
+    return hit;
+  };
+
+  return {
+    group,
+    isLand: (x, y) => inside({ x, y }, shapes.coast),
+    provinceAt: (x, y) => shapes.provinces.findIndex((outline) => inside({ x, y }, outline)),
+    setTime(time) {
+      for (const material of timed) material.uniforms.uTime.value = time;
+    },
+    dispose() {
+      for (const item of disposables) item.dispose();
+    },
+  };
+}

@@ -41,9 +41,12 @@ export function worldControlClass(tone: WorldTone = "night", size: WorldSize = "
 type LinkProps = Omit<ComponentProps<typeof Link>, "tone"> & { tone?: WorldTone; size?: WorldSize };
 type ButtonProps = Omit<ComponentProps<"button">, "tone"> & { tone?: WorldTone; size?: WorldSize };
 
-/** A raised control that navigates. */
-export function WorldLink({ tone, size, className, ...props }: LinkProps) {
-  return <Link data-icon-host="" className={worldControlClass(tone, size, className)} {...props} />;
+/**
+ * A raised control that navigates. It dives deeper into the world by default
+ * (`world-in`); controls that return pass `transitionTypes={["world-out"]}`.
+ */
+export function WorldLink({ tone, size, className, transitionTypes = ["world-in"], ...props }: LinkProps) {
+  return <Link data-icon-host="" transitionTypes={transitionTypes} className={worldControlClass(tone, size, className)} {...props} />;
 }
 
 /** A raised control that acts. */
@@ -66,7 +69,7 @@ export function WorldBackButton({
 }: Omit<LinkProps, "tone" | "size" | "children" | "aria-label"> & { label: string; leave?: boolean }) {
   const icon: IconName = leave ? "close" : "previous";
   return (
-    <WorldLink href={href} size="icon" aria-label={label} className={className} {...props}>
+    <WorldLink href={href} size="icon" aria-label={label} className={className} transitionTypes={["world-out"]} {...props}>
       <Icon name={icon} />
     </WorldLink>
   );

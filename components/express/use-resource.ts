@@ -4,6 +4,13 @@ import { cachedSource } from "@/lib/storage/source-cache";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import type { ExpressEnvelope } from "@/lib/express/types";
 
+/**
+ * The last envelope read for each URL in this tab, keyed by language. A screen
+ * revisited during the session renders it at once (so its screen transition
+ * shows real content, not a blank) while the fresh read runs underneath.
+ */
+const recent = new Map<string, unknown>();
+
 /** Loads one Express envelope, keeping the last settled URL separate from the requested one. */
 export function useResource<T>(url: string | null) {
   const [resource, setResource] = useState<
@@ -30,7 +37,10 @@ export function useResource<T>(url: string | null) {
                   : (value.error ?? "This material is unavailable."),
               status: response.status,
             });
-        } else if (!controller.signal.aborted) setResource({ url, value });
+        } else if (!controller.signal.aborted) {
+          recent.set(`${language}|${url}`, value);
+          setResource({ url, value });
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted)
@@ -42,8 +52,9 @@ export function useResource<T>(url: string | null) {
     return () => controller.abort();
   }, [url, retry, language]);
   const settled = resource?.url === url ? resource : null;
+  const remembered = !settled && url ? (recent.get(`${language}|${url}`) as ExpressEnvelope<T> | undefined) : undefined;
   return {
-    value: settled && "value" in settled ? settled.value : undefined,
+    value: settled && "value" in settled ? settled.value : remembered,
     error: settled && "error" in settled ? settled.error : undefined,
     status: settled && "error" in settled ? settled.status : undefined,
     retry: () => {

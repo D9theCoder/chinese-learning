@@ -841,7 +841,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "宿舍",
       "answer": "sùshè"
     },
@@ -851,7 +851,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "房间",
       "answer": "fángjiān"
     },
@@ -861,7 +861,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "食堂",
       "answer": "shítáng"
     },
@@ -871,7 +871,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "公司",
       "answer": "gōngsī"
     },
@@ -881,7 +881,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "上班",
       "answer": "shàng bān"
     },
@@ -891,7 +891,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "周末",
       "answer": "zhōumò"
     },
@@ -901,7 +901,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "音乐",
       "answer": "yīnyuè"
     },
@@ -911,7 +911,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "手机",
       "answer": "shǒujī"
     },
@@ -921,7 +921,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "号码",
       "answer": "hàomǎ"
     },

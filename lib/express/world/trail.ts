@@ -73,12 +73,12 @@ export function pendingStep(progress: RegionProgress): Step {
 /** Phone: a two-column zigzag climbing a tall scrolling column. `x` is a percent of the width, `y` px from the top. */
 export const PHONE_STEP = 78;
 const PHONE_BOSS: TrailPoint = { x: 38, y: 80 };
-const PHONE_BOSS_GAP = 96;
+const PHONE_BOSS_GAP = 124;
 const PHONE_BOTTOM = 68;
 const PHONE_RIGHT = [64, 67, 70, 66];
 const PHONE_LEFT = [28, 32, 27, 31];
 
-/** From 1024px: the same climb, looser, across the wide area. */
+/** From 1040px (`--breakpoint-lg`): the same climb, looser, across the wide area. */
 export const DESKTOP_STEP = 66;
 const DESKTOP_BOSS: TrailPoint = { x: 84, y: 70 };
 const DESKTOP_BOSS_GAP = 96;
@@ -251,7 +251,8 @@ export function buildTrail({ planetId, order, progress, levelTitles, session, bo
     }),
     state: bossState,
     next: bossNext,
-    label: { phone: "right", desktop: "below" },
+    // Beside the boss, so the plaque never covers his platform.
+    label: { phone: "right", desktop: "left" },
   });
 
   const nextStop = stops.find((stop) => stop.next) ?? null;

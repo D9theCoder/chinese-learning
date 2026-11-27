@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { Progress } from "@/components/ui/progress";
 import { Seal } from "@/components/ui/seal";
 import { Confetti } from "@/components/writing/Confetti";
@@ -30,6 +30,7 @@ const PLAYBACK_ROWS = 3;
  */
 export function RevealView({
   graded,
+  planetId,
   duel,
   story,
   planetTitle,
@@ -39,6 +40,7 @@ export function RevealView({
   onRetry,
 }: {
   graded: GradedPaper;
+  planetId: string;
   duel: boolean;
   story?: { afterWin: string; afterLoss: string };
   planetTitle: string;
@@ -102,14 +104,15 @@ export function RevealView({
       </p>
 
       <BossStage
+        planetId={planetId}
         shadow={duel}
         pose={pose}
-        shield={{ count: graded.results.length, cracked: graded.results.length, fresh: null, broken: reveal.broken }}
+        shield={{ count: graded.results.length, cracked: graded.results.length }}
         reaction={reaction}
         className="mx-auto h-[clamp(150px,26dvh,250px)] w-auto"
       />
 
-      <div className="grid gap-1.5">
+      <div className="world-plate grid gap-1.5">
         <div className="flex justify-between text-(length:--type-micro) text-on-night-muted">
           <span>{duel ? t("Shadow health") : t("Boss health")}</span>
           <span className="tabular-nums">{healthPercent}%</span>
@@ -126,7 +129,7 @@ export function RevealView({
       </div>
 
       {reveal.done ? (
-        <div className="grid justify-items-center gap-1 text-center">
+        <div className="world-plate grid justify-items-center gap-1 text-center">
           <div className="flex items-center gap-2.5">
             {passed && !duel ? <Seal /> : null}
             <h1 ref={heading} tabIndex={-1} className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{title}</h1>
@@ -163,7 +166,7 @@ export function RevealView({
       {reveal.done ? (
         <>
           <div className="flex items-end gap-1">
-            <GeChanSprite ground="night" mood={passed ? "cheer" : "worried"} className="-mb-1 aspect-[2/3] h-28 w-auto shrink-0" />
+            <CastFigure castId="ge-chan" mood={passed ? "cheer" : "worried"} className="-mb-1 h-28 w-auto shrink-0" />
             <p className="relative m-0 mb-2 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night before:absolute before:bottom-4 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
               {line}
             </p>
@@ -178,7 +181,7 @@ export function RevealView({
                 {t("Retry")}
               </WorldButton>
             )}
-            <WorldLink href={regionHref} tone="night" size="large">
+            <WorldLink href={regionHref} tone="night" size="large" transitionTypes={["world-out"]}>
               {t("Back to region")}
             </WorldLink>
           </div>

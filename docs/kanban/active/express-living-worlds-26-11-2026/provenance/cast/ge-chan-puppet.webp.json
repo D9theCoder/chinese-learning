@@ -1,0 +1,6 @@
+{
+  "prompt": "10-part layered 2D anime-chibi puppet atlas segmented and inpainted from Antigravity image-generator front-anchor.png (Honkai-chibi proportions, mint bob, leaf sprouts, navy/gold Chinese jacket, pleated skirt with mint lattice hem, red lantern-seal charm, brush, green Mary Janes) for natural hierarchical 2D animation in three.js.",
+  "model": "antigravity-image-generator + scripts/art/pack_ge_chan_puppet.py",
+  "date": "2026-11-27",
+  "purpose": "Shipped 2D layered puppet atlas for live animated Ge-chan across LevelClear, Practice, and the 3D region trail."
+}

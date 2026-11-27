@@ -102,33 +102,9 @@ export function buildLanding(
   return { regions, litCount: regions.filter((region) => region.state === "lit").length, total: regions.length, current, target };
 }
 
-/* ---- The constellation ------------------------------------------------- */
+/* ---- The road ------------------------------------------------------------ */
 
 export type StarPoint = { x: number; y: number };
-
-/** Phone: the route climbs a tall scrolling column. `x` is a percent of the width, `y` is px from the top; region 1 is lowest. */
-export const PHONE_STAR_STEP = 76;
-export const PHONE_STAR_TOP = 112;
-export const PHONE_STAR_BOTTOM = 330;
-
-export function phoneConstellation(count: number): { points: StarPoint[]; height: number } {
-  const points = Array.from({ length: count }, (_, index) => ({
-    x: round(50 + 29 * Math.sin(index * 0.92 + 0.5)),
-    y: PHONE_STAR_TOP + (count - 1 - index) * PHONE_STAR_STEP,
-  }));
-  return { points, height: PHONE_STAR_TOP + Math.max(count - 1, 0) * PHONE_STAR_STEP + PHONE_STAR_BOTTOM };
-}
-
-/** Desktop: the route climbs diagonally across the area. Both axes are percents of the area. */
-export function desktopConstellation(count: number): StarPoint[] {
-  return Array.from({ length: count }, (_, index) => {
-    const t = count > 1 ? index / (count - 1) : 0;
-    return {
-      x: round(21 + 71 * t),
-      y: round(80 - 54 * t + 4 * Math.sin(index * 1.1 + 1)),
-    };
-  });
-}
 
 /** A smooth SVG path through the points (Catmull-Rom as cubic Beziers), in the points' own units. */
 export function routePath(points: readonly StarPoint[], from = 0, to = points.length - 1): string {

@@ -138,6 +138,11 @@ typography:
     fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "0.95rem"
     lineHeight: 1.7
+  express-game:
+    fontFamily: '"Express Baloo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.6
 rounded:
   cell: "0px"
   inner: "8px"
@@ -308,7 +313,7 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 
 ## One viewport first
 
-The owner's 2026-11-15 direction (built from `docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. Sheets and dialogs enter on the vertical axis only.
+The owner's 2026-11-15 direction (built from `docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. The Express world is the exception (owner, 2026-11-26): its screen transitions, living skies and 3D scenes, character motion and stage celebrations are expressive by design, each with a static resting frame under reduced motion (see Express living worlds). Sheets and dialogs enter on the vertical axis only.
 
 ## Brand
 
@@ -318,7 +323,7 @@ The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun,
 
 **Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
 
-**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen.
+**Mascot.** Ge-chan is also the mascot, used sparingly so it stays a treat: whole-screen empty states and error pages (`<StudyEmpty mascot>`), the quiz result, and the floating Ge-chan note. Never inside reading content and never more than one on a screen. In the Express world (owner, 2026-11-26; updated 2026-11-27 to a 2D layered anime-chibi puppet) Ge-chan stands on the player's stage on the region path, sits beside the question in levels, and leads dialogues and tips with the cast; still one Ge-chan per screen, still never inside the lesson reader.
 
 **Clearance.** The mark was generated to a brief forbidding resemblance to existing characters; that is a design constraint, not a trademark clearance. Do a visual similarity check against existing language-app mascots before public hosting.
 
@@ -368,6 +373,8 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 ## Typography
 
 **Interface font:** the system sans stack in frontmatter, for English, pinyin, digits and controls.
+
+**Express game face:** inside Express (`.express-page`, `.world-host`, and dialogs or tooltips opened from them) the interface font is `Express Baloo`, a subset of Baloo 2 (SIL OFL 1.1; `public/fonts/express-baloo2.woff2`, about 50 KB, variable weight 400–800). The owner asked for a fun, game-like face there on 27 Nov 2026, so Express does not use the system stack. Baloo 2 was chosen because it covers every pinyin tone vowel and ü with tone marks; Fredoka and Nunito do not. Its `@font-face` in `components/express/express.css` normalises Baloo's tall line box (`size-adjust`, `ascent-override`, `descent-override`) so it fits the same spacing as the system stack. The app shell (sidebar, bottom nav) and the rest of the app keep the system stack, and Hanzi still use `Hanzi Kai`.
 
 **Hanzi font:** `Hanzi Kai`, a subset of LXGW WenKai GB Medium (SIL OFL 1.1; `public/fonts/`, built by `scripts/prepare-hanzi-font.py`). It covers every Han character in the corpus and the application source plus CJK punctuation, about 176 KB. Its `unicode-range` is CJK only, so Latin and pinyin never use it; a character outside the subset (for example free text in the tutor) falls back to the system stack. It applies to `.zh` and every `lang="zh-Hans"` element through `--font-hanzi-stack`. Regenerate it whenever corpus or interface Hanzi change.
 
@@ -428,7 +435,94 @@ Express Learn (`/express`) is the single interactive learning surface: anything 
 
 Phone content stays in one reading column above the safe-area-aware bottom bar (and above `ResultBand` when active). At the desktop rail breakpoint, retain a single content column until there is enough room for an optional selector beside the material; never force a split at tablet widths. Selectors discover mounted chapters and configured HSK collections dynamically.
 
-### Express world v2 (approved comp, 2026-11-17)
+### Express living worlds (owner direction, 2026-11-26)
+
+The owner's handoff `docs/kanban/active/express-living-worlds-26-11-2026/handoff-2026-11-26-living-worlds.md`
+replaces parts of the v2 world. The build landed in full on 27 Nov 2026, so this
+section is the spec for the Express world. "Express world v2 foundations" below
+keeps what still holds from the approved v2 comp (navigation, controls, plates,
+screen copy, the word list and grammar, the flat fallbacks) and has been brought
+in line with this section; **where they still differ, this section wins**.
+
+- **Space only on the star chart.** The star chart is the only space screen
+  (owner, 2026-11-27: the planet landing became a map of one country on the
+  planet's ground; it was a constellation in orbit). It gets a
+  living, layered sky: painted nebula plates in the planet's hue on the `night-deep`
+  ground, two or three parallax star layers that twinkle, an occasional comet, and
+  the gold star-chart linework (orbits, astrolabe ticks, name plates on hairlines), in
+  the manner of a sci-fi star map (genre reference only; never copy a game's frames).
+  The nebula is an illustration layer, so the v2 "no gradient washes" rule does not
+  apply to it; the v1 lesson still holds: no saturated blue-to-purple wash, keep it
+  low-contrast navy, the planet's own hue and gold dust.
+- **Ground level inside a planet.** A region is a place on the planet's surface, not
+  space: its own biome (Lantern Haven: a dusk river town of paper lanterns; the other
+  planets each get theirs), sky, fog, light and drifting particles, rendered with
+  three.js. The region path is a winding Duolingo-style road of big round raised stage
+  pads through that scene, Ge-chan (2D layered anime-chibi puppet, updated 2026-11-27) standing on the current pad, lanterns
+  lighting along the road as stages clear, and the boss on a raised arena at the end.
+  Level, duel and boss screens stand inside the planet's living town street at dusk
+  (owner direction 2026-11-27, superseding the earlier still-backdrop rule), with
+  gentle motion kept mostly to the framing edges while the center column stays calm
+  behind Hanzi; reduced motion holds the street still.
+  As built (`components/express/world/stage/diorama.ts`): the world stage lays the
+  region as a little 3D world under the trail's links. An orthographic camera pitched
+  about 35° down maps each ground point to the exact screen point of the link above it,
+  so a stone pad sits under every stop and the scene scrolls with the page. The pad's
+  top shows its state: gold and glowing for the next stop, jade once done, plum for a
+  shadow duel, stone grey ahead. Each done stop's lantern post is lit, the walked path
+  is warm, and seeded scenery from the kit (houses, willows, pines, lantern strings,
+  rocks) keeps clear of the path, the links and their plaques. Ge-chan is a layered 2D
+  anime-chibi puppet counter-pitched upright toward the camera with a soft ground shadow;
+  the boss keeps a thin warm 3D rim. The boss is the Hello Gate Watch-Lantern
+  (`scripts/art/build_boss_hsk1.py`): fierce while the region stands, and once
+  beaten it stays upright and smiles, its core calm and its rope arms lowered
+  (`stage/boss-rig.ts`, posed by `lib/express/world/boss-pose.ts`). When the next stop has moved on since the last visit,
+  Ge-chan hops there pad by pad, and each stop she leaves lights its lantern as she
+  takes off: the paper warms from dark, flares past its glow and settles (0.7s), and
+  the walked path follows her feet. The boss arena's four lanterns stay dark until the
+  region is cleared and light together the first time the cleared region shows. Under
+  reduced motion, or with Celebrations off, everything shows lit at once. The links are the pads' hit areas, each with a small
+  badge (none on the next stop, where Ge-chan stands, or on the boss). Every label sits
+  on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
+  draws itself flat: raised tiles, the route, the boss's still (redeemed once
+  beaten; the ink-violet shadow on duel tiles, also the 3D duel badge) and Ge-chan's
+  still beside the next stop.
+  As built for lessons (`components/express/world/stage/street.ts`): levels, duels,
+  the boss and the arrival scene stand in a street of the planet's town at dusk,
+  built from the same kit. The camera is at eye level, its horizon on the sky's own
+  horizon line. Houses with lit windows run down both sides, lanterns hang on posts
+  and on strings high overhead, and a pavilion stands at the far end. The middle of
+  the frame, where the lesson sits, is the quiet lane fading into indigo haze. The
+  static street architecture (houses, roofs, ground, posts, trunks and point lights)
+  is baked once per planet and size with its depth buffer, and a lean live 3D layer
+  renders over it with real depth occlusion: swaying hanging lanterns on posts,
+  overhead strings and eaves, billowing cloth shop banners, wind-rippled willow
+  curtains and pine crowns, warm flickering lantern halos and windows, low drifting
+  lane mist, and edge-framing 3D fireflies. Every motion is a deterministic function
+  of the stage clock so `?worldClock=T` and reduced motion hold an exact resting
+  frame (with animation-only fireflies hidden at rest), and a hidden page pauses work.
+  Without a GPU (a software rasterizer such as SwiftShader or llvmpipe) the sky, the
+  street and the boss hold that resting frame too: there every canvas frame
+  recomposites the whole page on the CPU and starves input.
+  Text that would float over it (a taught word, a question, a paper's rules) sits on a
+  dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a soft blur).
+  The player's own wash is only a soft dusk behind the question column. The sky stays
+  the size of the screen while a long page (results, an answer key) scrolls over it.
+  Without WebGL, the lesson screens show the planet's static ground backdrop.
+- **Art is 3D and raster, never hand-drawn SVG** (CLAUDE.md "Express world art"):
+  chibi GLB characters and bosses built by script in Blender, three.js planets and
+  scenes, raster plates from the image co-worker. The v2 SVG art and its WebP stills
+  stay only until each replacement ships.
+- **Every screen change animates** (React `<ViewTransition>` on route changes: the
+  camera pulls back from the planet into the chart, dives into a planet, a stage pad
+  grows into its level; reverse on back; a short crossfade under reduced motion).
+- **Pinyin is chosen, not typed,** in normal levels; typing stays for boss fights.
+- **Dialogues are chat scenes** (speaker portraits, alternating bubbles, sound in the
+  bubble); **study tips are cards spoken by their character** with sound and a small
+  visual of the rule; **completing a stage is celebrated** (stars landing one by one,
+  Ge-chan's cheer, the stage's lantern lighting on the road).
+
+### Express world v2 foundations (approved comp, 2026-11-17)
 
 The owner approved the v2 comp on 2026-11-17:
 [Express World v2 Mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE)
@@ -501,21 +595,40 @@ CI with no design check. The owner's review found:
 
 **Screens (as approved).**
 
-- **Landing (`/express`).** The planet's horizon fills the lower screen (the
-  planet art, very large, cropped by the bottom edge). Above it the planet's
-  15 regions are **lantern stars of a constellation** in the Dunhuang
-  star-chart manner, on a fine dotted route (`on-night-muted` at 35%,
-  `2 5` dash): a region whose boss is beaten is a lit lantern (14px `glow`
-  disc, 2px `on-night` ring, soft `glow` halo) with a 2px solid `gold` line
-  drawn to the next star; the current region is an 18px `on-night` disc with a
-  3px `gold` ring and a faint outer ring, its name (16px, 650) and one line
-  ("2 of 5 levels done") beneath; regions not started are 9px `#4a5470` dots
-  with a 1px `on-night-muted` ring. Every star is a 44px named control. Top
-  left: the planet chip (small planet art, the planet name, a chevron; opens
+- **Landing (`/express`).** The planet as a **map of one invented country**
+  (owner, 2026-11-27: "like provinces within a nation"), on the planet's ground
+  sky. Each region is a province; its capital is the link. The country is
+  laid out by `lib/express/world/province-map.ts`. Capitals follow a snake
+  through offset rows, region 1 at the bottom left: three columns that scroll
+  on a phone, five that fit the screen on a desktop. Provinces are the
+  capitals' Voronoi cells on a rounded island with a swelling coast, and the
+  strip under Continue stays sea.
+
+  The world stage paints the country in 3D as a mode of the region diorama
+  (`components/express/world/stage/country.ts`), using the same projection,
+  pads, road and Ge-chan:
+  - raised meadow provinces with a dark groove along every border;
+  - earth cliffs dropping to a dusk sea, with teal shallows, a line of surf
+    and swell rings;
+  - a capital plaza, lantern post and town in each province, with its own
+    countryside;
+  - the road joining the capitals, gold from each lit capital to the next.
+
+  Provinces show their state. A lit region's lantern burns. The region to
+  continue has a gold rim, and Ge-chan stands on its plaza. Regions not
+  reached yet are washed a little cooler under drifting mist.
+
+  Each capital is a named link with a numbered badge. Its name sits on an
+  opaque plaque below it. Every plaque shows from 640px wide up (tablets and
+  desktops; capitals in a row stay a plaque apart). A phone narrower than that
+  shows only the current region and the one lit last, the rest on hover or
+  focus, so plaques never cover each other. A click
+  anywhere in a province follows its link. Without WebGL (and until the 3D map
+  is ready) the map draws itself flat in SVG with Ge-chan standing at her capital.
+  Top left: the planet chip (small planet art, the planet name, a chevron; opens
   the star chart) with "N of 15 lanterns lit" under it. Top right: Word list
   and Grammar as 44px icon buttons (labelled buttons on desktop). Bottom, in
-  thumb reach: Ge-chan (standing sprite) with one line in a paper speech
-  bubble (`on-night` ground, `night` text, `16px` corners) and **Continue**,
+  thumb reach: one line in a paper speech bubble (`on-night` ground, `night` text, `16px` corners) and **Continue**,
   the paper-white primary action naming the region and level ("The Flag
   Bridge, level 3"; "Start" on a first visit). No other cards. A planet's
   first visit plays its **arrival scene** in place of the landing (Ge-chan and
@@ -523,17 +636,23 @@ CI with no design check. The owner's review found:
   scene**; seen once, remembered in `localStorage`).
 - **Star chart.** Full screen on `night-deep`, a sparse starfield, concentric
   orbit circles in 1px `gold` at 18–34% opacity. The current planet sits in
-  its armillary frame (`ArmillaryFrame`: meridian, equator and ecliptic in
-  gold) and is the only live, animated planet; other open planets show their
-  pre-rendered WebP. Its name on a 1px `gold` hairline beneath and "You are here". Locked
-  planets are dark discs (`night`, 1px `gold-deep` ring) with the name on a
-  `gold-deep` hairline and "Coming later"; selecting one explains, it never
-  navigates. Phone: planets on a gentle vertical orbit, all on one 390px
+  its brush ring (`BrushRing`): one stroke of gold ink laid around it by a
+  brush that lands near eleven o'clock and lifts off in a split, dry tail,
+  with a cinnabar seal bearing its HSK level (一级) at half past four. The
+  owner asked on 27 Nov 2026 for a ring less like Honkai: Star Rail's
+  machined map rings, so the frame is hand-made, not an astrolabe. Every planet
+  is a turning 3D globe (see below); the current one has its name on a 1px
+  `gold` hairline beneath and "You are here". Locked planets sit dimmed in
+  eclipse with the name on a `gold-deep` hairline and "Coming later";
+  selecting one explains, it never navigates. Without WebGL each shows its
+  rendered still. Phone: planets on a gentle vertical orbit, all on one 390px
   screen; desktop: spread across the orbits.
 - **Region.** The region name (22px, 650) and one line ("2 of 5 levels done.
   Boss not beaten."), Ge-chan's hook (from data) once, then a **short trail**
-  climbing to the boss at the top: a dotted path, solid `gold` over the
-  finished part. Nodes are raised square tiles (`12px` corners): a finished
+  climbing to the boss at the top. With WebGL it is the 3D region diorama
+  (Express living worlds above). Drawn flat (no WebGL, or until the diorama is
+  ready) it is a dotted path, solid `gold` over the finished part, and its
+  nodes are raised square tiles (`12px` corners): a finished
   level is paper (`on-night`) with its number and 1–3 `gold` stars (an
   unearned star is an outline); the next level is `gold` with a `glow` focus
   ring and Ge-chan standing beside it, labelled "Next"; levels not started are
@@ -542,13 +661,19 @@ CI with no design check. The owner's review found:
   (`#2a1416` ground, 2px `cinnabar` border, 5px `#8f2a27` edge) with its
   readiness line ("Not ready yet. Win a shadow duel at 75% to get ready." /
   "Ready"). Level titles come from data, one plain line each.
-- **Boss.** Intro: the boss art large on a faint cinnabar floor, its name and
+- **Boss.** Intro, arena first: the 3D boss large on a faint cinnabar floor
+  while its talisman shield forms card by card, then (0.9s on, rising in; at
+  once when resuming, under reduced motion or with Celebrations off) its name and
   taunt from the story (`#e2665e` italic), "12 questions. Beat it with 75% or
   more." and "You see your answers only at the end.", Ge-chan with one line,
   **Start the fight** (cinnabar raised button: the light-theme `cinnabar` `#c8423b` face with `#ffffff` text, 4.89:1, in both app themes, because `on-night` text measures only 4.43:1 there). Fight: "Question
-  N of 12", the boss inside a **12-segment shield** (8-unit round `gold` arcs;
-  an answered segment turns `on-night-muted` at 35% with a white crack,
-  **identical for right and wrong answers**), the question on quiz paper
+  N of 12", the boss inside its **talisman shield**: one paper card per
+  question (cream paper, a cinnabar seal stamp and brush marks; ink-violet in a
+  shadow duel) in a slowly turning ring tilted so the front cards pass under its
+  face. Leaving a question forward burns its card away from the bottom up, an
+  ember edge eating the paper and a few sparks rising, while the boss's flame
+  flares; Previous never repairs one. **Identical for right and wrong answers**:
+  the shield never sees an answer. Then the question on quiz paper
   (`#fbfaf5`, `16px` corners) with Ge-chan beside it, large Hanzi (44px phone,
   56px desktop), `ChoiceTile`s (selected = `accent` fill, 2px `leaf` border;
   never marked right or wrong before the end), Previous as an icon button and
@@ -577,36 +702,69 @@ CI with no design check. The owner's review found:
   points as plain sections with the inline try-it. No tags, panels, chips or
   pills.
 
-**Art and motion.** All world art is advisor-drawn SVG, one item per call and
-per commit, logged in `docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-art-log.md`
-(CLAUDE.md "Complex SVG work"). Art lives in traceable folders under
-`components/express/world/art/`, each with a README listing its parts, layers
-and motion: `ge-chan/` (`GeChanSprite`: `ground` `paper` | `night`, `mood`
-`neutral` | `cheer` | `worried`; use `ground="night"` on every world screen),
-`planets/hsk-1` to `hsk-6/`, `frames/armillary/`, `lantern-star/` (dim, current,
-lit), `bosses/hsk-1/` (the hollow paper-lantern spirit: idle, defeated,
-triumphant), `boss-shield/`, `boss-fx/` (hit, partial hit, whiff) and
-`boss-shadow/`. Colours inside the art are palette literals, not variables.
+**Art and motion.** Planets, bosses and the supporting cast are 3D (owner
+direction 2026-11-26): models built by Blender script (`public/world/models/`,
+scripts in `scripts/art/`). Ge-chan is a 2D layered anime-chibi puppet (owner
+direction 2026-11-27: "lets just use 2d instead of 3d"), packed from the
+co-worker's illustration and expression sheet and animated in three.js
+wherever a scene has a 3D stage (the region diorama, the province map). Flat screens show them as 3D-style
+stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
+`bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
+picture). The stills are the co-worker's generated turnarounds (provenance in
+`docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`), kept
+over Blender renders of the models, which read worse at these sizes.
 
-The six planets share one construction (a 320-unit viewBox, a sphere of radius
-112 lit from the upper left, a tilted ring, atmosphere, graticule, land,
-weather, night shade, lights) and each has its own hue so the star chart reads
-at a glance: Lantern Haven (HSK 1) green and gold, Bamboo Reach (HSK 2)
-cinnabar red with bamboo-green land, Jade Harbour (HSK 3) blue with pale stone,
-Ink Spire (HSK 4) parchment gold with grey ink-wash land, Silk Meadow (HSK 5)
-plum violet with a blush meadow, Moon Archive (HSK 6) charcoal with silver
-land. Hues and gradients are allowed inside the illustrations only. Locked
-planets are dark discs, so a planet's art appears once it opens. The SVG is the
-source; `npm run planets:export` renders each resting picture to a 360px alpha
-WebP in `public/planets/` (with a source-hash manifest that a unit test checks),
-`PlanetView still` shows the WebP, and only the focused planet runs the live,
-animated SVG.
+The only SVG art left in the world is interface art, one item per call and per
+commit (CLAUDE.md "Complex SVG work"), in traceable folders under
+`components/express/world/art/`, each with a README listing its parts, layers
+and motion: today that is `frames/brush-ring/` (computed from a width profile,
+not drawn by hand). Colours inside the art are palette literals, not variables.
+The boss fight's shield and reveal effects are 3D, not SVG (see below), and the
+characters' and boss's stills are rendered images.
+
+The boss is 3D (owner direction 2026-11-26): the Hello Gate Watch-Lantern
+(`scripts/art/build_boss_hsk1.py`). On duel and boss screens the world stage
+paints it in its one canvas at the square `BossStage` marks
+(`components/express/world/stage/boss.ts`), with its own idle clock, so it
+bobs, pulses and swings its bells while the sky behind the paper holds still.
+A duel shows its ink-violet shadow with a lavender rim. The talisman shield
+and the reveal's beats are drawn in the boss's own scene
+(`stage/boss-fx3d.ts`): a hit is a white brush slash across the boss with a
+burst of gold sparks while it is knocked back and its core flashes, a partial
+hit a thinner gold slash glancing off its upper right, a whiff a grey swish
+past its left as it dodges right. These short effects play even on a software
+renderer, where the boss otherwise holds its rest pose; under reduced motion,
+Celebrations off or a held clock they show their settled picture. Until the
+stage paints the boss, and without WebGL, the square shows the boss's still
+(fierce, redeemed or shadow), which jolts and dodges on the beats instead
+(`boss/boss-stage.css`), with no shield. Paper screens drop the player's dusk wash so it does not dim the
+boss; their words all sit on plates or the paper card.
+
+The six planets are 3D globes (owner direction 2026-11-26), painted by the
+world stage in its one canvas at the boxes of `PlanetGlobe` anchors
+(`components/express/world/stage/globes.ts`). Each is the co-worker's
+equirectangular surface map on a sphere lit from the upper left, with its
+atmosphere, drifting clouds, warm lights on the night side and, for Lantern
+Haven and Ink Spire, a ring. Rings are never a plain Saturn band: the owner
+found that too like Honkai: Star Rail (27 Nov 2026). Lantern Haven wears a
+cinnabar silk ribbon with four half-twists (cream on its back face) that
+narrows where it turns, with four paper lanterns hanging upright from its wide
+stretches. Ink Spire is circled by a loose belt of drifting ink drops with
+short tails. Both drift slowly and stay within 1.8 planet radii. Each keeps its own hue so the star chart reads at
+a glance (owner-approved 2026-11-18): Lantern Haven (HSK 1) green and gold,
+Bamboo Reach (HSK 2) cinnabar red with bamboo-green land, Jade Harbour (HSK 3)
+blue with pale stone, Ink Spire (HSK 4) parchment gold with grey ink-wash land,
+Silk Meadow (HSK 5) plum violet with a blush meadow, Moon Archive (HSK 6)
+charcoal with silver land. Planets still to come sit dimmed in eclipse, still
+recognisable. Without WebGL each
+globe shows its rendered still (`scripts/art/planet_stills.py`, also the
+landing chip's thumbnail).
 
 Ge-chan's mood follows the moment: neutral at rest and in questions, cheer on
 a win or 3 stars, worried on a loss, 1 star or an unready boss. Motion (idle
 float and blink, cloud, mist or dust drift, ring turn, lamp flicker, beams,
-sweeps and sheens, cheer hop, worried flinch, the shield's cracks and the
-hit effects) runs only under `prefers-reduced-motion: no-preference` and
+sweeps and sheens, cheer hop, worried flinch, the shield's burning cards and
+the hit effects) runs only under `prefers-reduced-motion: no-preference` and
 Celebrations on; the resting picture never shows animation-only parts
 (sparkles, glints, halos). Still owed: a boss design per HSK planet beyond
 HSK 1 (the regions of a planet share its boss).
@@ -637,7 +795,7 @@ Three-step radius scale by role (Decision 7, 2026-11-15, replacing the uniform 0
 
 Tailwind's named radii (`rounded-xs`, `rounded-sm`, `rounded-md` → `--radius-control`; `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-card` → `--radius`; `rounded-cell` → `0px`) are mapped in `app/styles/tokens.css` so registry primitives inherit the right step without edits. In feature code, write `rounded-(--radius)`, `rounded-(--radius-control)`, or `rounded-(--radius-cell)` (or a named token from `tokens.css`); literal pixel radii are rejected by `scripts/check-ui-foundation.mjs`.
 
-Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The literal `999px` radius, listed in the `rounded` scale as `round` (2026-11-19), is a documented value rather than a CSS variable. It is written only in stylesheets, so `scripts/check-ui-foundation.mjs`, which rejects literal pixel radii in class names and inline styles, does not see it, and it has exactly two uses: the sky theme switch's button (`.theme-toggle`, transparent, with a 44px minimum target around the 58×33 sky window) and the quiz's 96px play button (`.quiz-listen-play`, a circle). No other button, chip, tag or card takes it. (`rounded-full` is separate and unaffected: the Express landing constellation's node buttons, `Constellation.tsx`, use it.) The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
+Three shapes stay round because they are pictures, not interface: the header's sky theme switch, the quiz's listen button and lantern art, and small dots. The literal `999px` radius, listed in the `rounded` scale as `round` (2026-11-19), is a documented value rather than a CSS variable. It is written only in stylesheets, so `scripts/check-ui-foundation.mjs`, which rejects literal pixel radii in class names and inline styles, does not see it, and it has exactly two uses: the sky theme switch's button (`.theme-toggle`, transparent, with a 44px minimum target around the 58×33 sky window) and the quiz's 96px play button (`.quiz-listen-play`, a circle). No other button, chip, tag or card takes it. (`rounded-full` is separate and unaffected.) The brand mark is an illustration with its own rounded cell (see Brand). Vocabulary sheets are capped at (85dvh); desktop width is `min(500px, calc(100vw - 48px))`.
 
 ## Components
 

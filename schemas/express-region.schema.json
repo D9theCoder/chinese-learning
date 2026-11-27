@@ -224,6 +224,16 @@
           "type": "object", "additionalProperties": false,
           "required": ["id", "origin", "type", "levels", "hanzi", "answer"],
           "properties": {
+            "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "pinyin-choice" },
+            "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
+            "hanzi": { "type": "string", "minLength": 1, "maxLength": 20 },
+            "answer": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Pinyin with tone marks. Normal levels and shadow duels show multiple choice; boss fights ask for typed recall." }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "origin", "type", "levels", "hanzi", "answer"],
+          "properties": {
             "id": { "$ref": "#/definitions/slug" }, "origin": { "const": "authored" }, "type": { "const": "typed-pinyin" },
             "levels": { "$ref": "#/definitions/itemBase/properties/levels" },
             "hanzi": { "type": "string", "minLength": 1, "maxLength": 20 },

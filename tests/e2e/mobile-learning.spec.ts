@@ -680,12 +680,13 @@ test("desktop and phone capture in one inspection batch", async ({
   expect(canvasBox!.y + canvasBox!.height).toBeLessThan(navBox!.y);
   await page.screenshot({ path: ".impeccable/review/mobile-writing.png" });
 
-  // Source search has its own tab; Express belongs to Learn.
+  // On phones, Vocabulary search lives in the header and Lessons/Express have their own tabs.
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  await expect(page.locator('.bottom-nav a[href="/vocabulary"][aria-current="page"]')).toBeVisible();
-  await page.locator('.bottom-nav a[href="/learn"]').click();
-  await expect(page.locator('.bottom-nav a[href="/learn"][aria-current="page"]')).toBeVisible();
+  await expect(page.locator('.header-search-link[href="/vocabulary"][aria-current="page"]')).toBeVisible();
+  await expect(page.locator('.bottom-nav a[aria-current="page"]')).toHaveCount(0);
+  await page.locator('.bottom-nav a[href="/lessons"]').click();
+  await expect(page.locator('.bottom-nav a[href="/lessons"][aria-current="page"]')).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const labelsFit = await page.locator(".bottom-nav a").evaluateAll((links) => {

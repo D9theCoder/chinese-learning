@@ -887,7 +887,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "学期",
       "answer": "xuéqī"
     },
@@ -897,7 +897,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "报名",
       "answer": "bào míng"
     },
@@ -907,7 +907,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "书法",
       "answer": "shūfǎ"
     },
@@ -917,7 +917,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "爱好",
       "answer": "àihào"
     },
@@ -927,7 +927,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "运动",
       "answer": "yùndòng"
     },
@@ -937,7 +937,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "自行车",
       "answer": "zìxíngchē"
     },
@@ -947,7 +947,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "咖啡",
       "answer": "kāfēi"
     },
@@ -957,7 +957,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "红茶",
       "answer": "hóngchá"
     },
@@ -967,7 +967,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "太极拳",
       "answer": "tàijíquán"
     },

@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { RegionScreen } from "@/components/express/world/region/RegionScreen";
 import type { WorldRegionResponse } from "@/lib/express/types";
 import { regionNodes } from "@/lib/express/world/planets";
 import { db } from "@/lib/storage/db.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
+import { act } from "@testing-library/react";
+import { currentDiorama, markDioramaFailed, setStageStatus } from "@/components/express/world/stage/planet-anchors";
 
 const REVISION = "c".repeat(64);
 const envelope = <T,>(data: T) => ({ corpus_revision: REVISION, express_revision: REVISION, data, coverage: {} });
@@ -52,6 +54,7 @@ beforeEach(async () => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  act(() => setStageStatus("none"));
 });
 
 const stopHrefs = () =>
@@ -118,6 +121,53 @@ describe("RegionScreen", () => {
     });
     render(<RegionScreen planetId="hsk-1" order={1} />);
     await screen.findByRole("heading", { name: "The Hello Gate" });
-    expect(document.querySelector('[aria-current="step"]')?.getAttribute("href")).toBe("/express/hsk-1/r01/a1");
+    // The region's content can render from the session cache before saved progress is read.
+    await waitFor(() => expect(document.querySelector('[aria-current="step"]')?.getAttribute("href")).toBe("/express/hsk-1/r01/a1"));
+  });
+});
+
+describe("RegionScreen trail in the planet's 3D world", () => {
+  it("lays the region's diorama under the links: pads with badges, plaques, nobody drawn flat", async () => {
+    const { unmount } = render(<RegionScreen planetId="hsk-1" order={1} />);
+    const next = await screen.findByRole("link", { name: "Level 1, Say hello, next" });
+    expect(document.querySelector('[data-trail="diorama"]')).toBeTruthy();
+    // Ge-chan stands on the next stop in 3D, so its link carries no badge; the others do.
+    expect(next.textContent).toBe("");
+    expect(screen.getByRole("link", { name: "Level 2, Polite greetings, not started" }).textContent).toBe("2");
+    expect(document.querySelector("[data-ge-chan-group]")).toBeNull();
+    expect(document.querySelector('a[data-stop="boss"] [data-boss-art]')).toBeNull();
+
+    // The trail hands its spec to the stage from an effect, which can land after the links.
+    await waitFor(() => expect(currentDiorama()?.planetId).toBe("hsk-1"));
+    const spec = currentDiorama();
+    expect(spec?.regionKey).toBe("hsk-1-r01");
+    expect(spec?.anchor).toBe(0);
+    expect(spec?.stops.map((stop) => `${stop.kind}:${stop.state}`)).toEqual([
+      "level:next", "level:todo", "level:todo", "duel:todo", "level:todo", "level:todo", "boss:todo",
+    ]);
+    expect(spec?.element.closest('[data-trail="diorama"]')).toBeTruthy();
+
+    unmount();
+    expect(currentDiorama()).toBeNull();
+  });
+
+  it("draws the trail flat when the stage cannot run: tiles, the boss's portrait and Ge-chan beside the next stop", async () => {
+    act(() => setStageStatus("failed"));
+    render(<RegionScreen planetId="hsk-1" order={1} />);
+    await screen.findByRole("link", { name: "Level 1, Say hello, next" });
+    expect(document.querySelector('[data-trail="flat"]')).toBeTruthy();
+    expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy();
+    expect(document.querySelector('a[data-stop="boss"] [data-boss-art]')).toBeTruthy();
+  });
+
+  // Keep this test last: a planet's model failure lasts the whole session.
+  it("goes flat when the region's models fail to load, instead of leaving bare links", async () => {
+    render(<RegionScreen planetId="hsk-1" order={1} />);
+    await screen.findByRole("link", { name: "Level 1, Say hello, next" });
+    expect(document.querySelector('[data-trail="diorama"]')).toBeTruthy();
+
+    act(() => markDioramaFailed("hsk-1"));
+    await waitFor(() => expect(document.querySelector('[data-trail="flat"]')).toBeTruthy());
+    await waitFor(() => expect(document.querySelector('[data-ge-chan-group] [data-cast="ge-chan"]')).toBeTruthy());
   });
 });

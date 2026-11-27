@@ -1,0 +1,6 @@
+{
+  "prompt": "Composited from the Honkai-chibi 2D layered puppet (Antigravity image-generator front-anchor.png + expressions.png via scripts/art/pack_ge_chan_puppet.py), neutral standing pose.",
+  "model": "antigravity-image-generator + scripts/art/pack_ge_chan_puppet.py",
+  "date": "2026-11-27",
+  "purpose": "2x full-body 2D cast still of Ge-chan (rest pose, eye-neutral + mouth-smile, transparent RGBA WebP)"
+}

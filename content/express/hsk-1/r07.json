@@ -634,7 +634,7 @@
     {
       "id": "hsk-1-r07-i10",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -644,7 +644,7 @@
     {
       "id": "hsk-1-r07-i11",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -654,7 +654,7 @@
     {
       "id": "hsk-1-r07-i12",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -853,7 +853,7 @@
     {
       "id": "hsk-1-r07-i26",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -863,7 +863,7 @@
     {
       "id": "hsk-1-r07-i27",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -873,7 +873,7 @@
     {
       "id": "hsk-1-r07-i28",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -883,7 +883,7 @@
     {
       "id": "hsk-1-r07-i29",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -1089,7 +1089,7 @@
     {
       "id": "hsk-1-r07-i43",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -1099,7 +1099,7 @@
     {
       "id": "hsk-1-r07-i44",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -1109,7 +1109,7 @@
     {
       "id": "hsk-1-r07-i45",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -1119,7 +1119,7 @@
     {
       "id": "hsk-1-r07-i46",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -1383,7 +1383,7 @@
     {
       "id": "hsk-1-r07-i63",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1393,7 +1393,7 @@
     {
       "id": "hsk-1-r07-i64",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1403,7 +1403,7 @@
     {
       "id": "hsk-1-r07-i65",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1413,7 +1413,7 @@
     {
       "id": "hsk-1-r07-i66",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1423,7 +1423,7 @@
     {
       "id": "hsk-1-r07-i67",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1433,7 +1433,7 @@
     {
       "id": "hsk-1-r07-i68",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1443,7 +1443,7 @@
     {
       "id": "hsk-1-r07-i69",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1639,7 +1639,7 @@
     {
       "id": "hsk-1-r07-i82",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         5
       ],
@@ -1649,7 +1649,7 @@
     {
       "id": "hsk-1-r07-i83",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         5
       ],
@@ -2041,7 +2041,7 @@
     {
       "id": "hsk-1-r07-i110",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -2051,7 +2051,7 @@
     {
       "id": "hsk-1-r07-i111",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -2061,7 +2061,7 @@
     {
       "id": "hsk-1-r07-i112",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -2071,7 +2071,7 @@
     {
       "id": "hsk-1-r07-i113",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],

@@ -7,6 +7,7 @@ import { PaperPlayer } from "@/components/express/world/player/PaperPlayer";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
 import { DevicePronunciationProvider } from "@/components/pronunciation/Pronunciation";
 import type { RegionContent, RegionItem } from "@/lib/express/world/items";
+import { generatePinyinChoices } from "@/lib/express/world/pinyin-choice";
 import type { ItemResponse } from "@/lib/express/world/scoring";
 import { createPaperSession, setPaperResponse } from "@/lib/express/world/session";
 import * as worldSessionStorage from "@/lib/express/world/session-storage";
@@ -42,6 +43,7 @@ function rightResponse(item: RegionItem): ItemResponse {
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
     case "typed-pinyin":
       return item.answer;
     case "tone-listen":
@@ -62,6 +64,8 @@ function wrongResponse(item: RegionItem): ItemResponse {
     case "reverse-choice":
     case "fill-blank":
       return item.options.find((o) => o !== item.answer) ?? "WRONG";
+    case "pinyin-choice":
+      return generatePinyinChoices(item, words).find((o) => o !== item.answer) ?? "WRONG";
     case "typed-pinyin":
       return "zzzz";
     case "tone-listen":
@@ -227,7 +231,7 @@ describe("LevelPlayer", () => {
           fireEvent.click(screen.getByRole("button", { name: "Check" }));
         }
         expect(screen.getByText(shouldPass ? "Correct" : "Not quite")).toBeTruthy();
-        expect(document.querySelector(`[data-sprite="ge-chan"][data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
+        expect(document.querySelector(`[data-cast="ge-chan"][data-mood="${shouldPass ? "cheer" : "worried"}"]`)).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       } else {
         const label = index === level1.steps.length - 1 ? "Finish level" : "Next";
@@ -240,7 +244,7 @@ describe("LevelPlayer", () => {
     });
 
     // One miss: two stars, and Ge-chan is neutral on the result.
-    expect(document.querySelector('[data-stars="2"] [data-sprite="ge-chan"][data-mood="neutral"]')).toBeTruthy();
+    expect(document.querySelector('[data-stars="2"] [data-cast="ge-chan"][data-mood="neutral"]')).toBeTruthy();
     expect(screen.getByText("Just one miss. Two stars.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Back to region" }).getAttribute("href")).toBe("/express/hsk-1/r01");
     expect(soundSpy).toHaveBeenCalledWith("wrong", true);
@@ -388,9 +392,9 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss not defeated" })).toBeTruthy();
     });
     expect(document.querySelector('[data-boss-art][data-state="triumphant"]')).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="worried"]')).toBeTruthy();
+    expect(document.querySelector('[data-cast="ge-chan"][data-mood="worried"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeNull();
-    expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true);
+    await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossSurvives", true));
     expect(soundSpy).toHaveBeenCalledWith("shieldCrack", true);
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.done).not.toBe(true);
     unmount();
@@ -444,7 +448,7 @@ describe("PaperPlayer", () => {
       expect(screen.getByRole("heading", { name: "Boss defeated" })).toBeTruthy();
     });
     expect(document.querySelector('[data-boss-art][data-state="defeated"]')).toBeTruthy();
-    expect(document.querySelector('[data-sprite="ge-chan"][data-mood="cheer"]')).toBeTruthy();
+    expect(document.querySelector('[data-cast="ge-chan"][data-mood="cheer"]')).toBeTruthy();
     expect(document.querySelector('[data-slot="seal"]')).toBeTruthy();
     await waitFor(() => expect(soundSpy).toHaveBeenCalledWith("bossDefeated", true));
     expect((await db.worldNodes.get("hsk-1-r01-boss"))?.bestScore).toBeGreaterThanOrEqual(75);

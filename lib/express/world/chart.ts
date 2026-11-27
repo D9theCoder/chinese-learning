@@ -19,7 +19,7 @@ export type ChartLayout = {
   orbits: { cx: number; cy: number; radii: readonly number[]; opacities: readonly number[] };
   /** Slot 0 holds the current planet; the rest hold the other planets in HSK order. */
   slots: readonly ChartSlot[];
-  /** Width of the armillary frame box around the current planet, in stage units. */
+  /** Width of the brush ring's box around the current planet, in stage units. */
   frame: number;
 };
 
@@ -31,9 +31,9 @@ export const portraitChart: ChartLayout = {
     { x: 232, y: 215, size: 144 },
     { x: 99, y: 410, size: 52 },
     { x: 280, y: 520, size: 52 },
-    { x: 166, y: 616, size: 52 },
-    { x: 316, y: 654, size: 52 },
-    { x: 56, y: 690, size: 52 },
+    { x: 166, y: 596, size: 52 },
+    { x: 316, y: 632, size: 52 },
+    { x: 56, y: 662, size: 52 },
   ],
   frame: 200,
 };

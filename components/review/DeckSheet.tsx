@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { AddWords } from "./AddWords";
 
 const CardBrowser = dynamic(() => import("./CardBrowser"));
-const FlaggedMaterial = dynamic(() => import("@/components/express/FlaggedMaterial"));
+const FlaggedMaterial = dynamic(() => import("@/components/express/material/FlaggedMaterial"));
 
 export type DeckTab = "cards" | "add" | "flagged";
 

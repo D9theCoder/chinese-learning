@@ -547,7 +547,7 @@
     {
       "id": "hsk-1-r04-i09",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -557,7 +557,7 @@
     {
       "id": "hsk-1-r04-i10",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -567,7 +567,7 @@
     {
       "id": "hsk-1-r04-i11",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         1
       ],
@@ -721,7 +721,7 @@
     {
       "id": "hsk-1-r04-i22",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -731,7 +731,7 @@
     {
       "id": "hsk-1-r04-i23",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -741,7 +741,7 @@
     {
       "id": "hsk-1-r04-i24",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         2
       ],
@@ -891,7 +891,7 @@
     {
       "id": "hsk-1-r04-i34",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -901,7 +901,7 @@
     {
       "id": "hsk-1-r04-i35",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -911,7 +911,7 @@
     {
       "id": "hsk-1-r04-i36",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         3
       ],
@@ -1082,7 +1082,7 @@
     {
       "id": "hsk-1-r04-i48",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1092,7 +1092,7 @@
     {
       "id": "hsk-1-r04-i49",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         4
       ],
@@ -1323,7 +1323,7 @@
     {
       "id": "hsk-1-r04-i63",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         5
       ],
@@ -1351,7 +1351,7 @@
     {
       "id": "hsk-1-r04-i66",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         5
       ],
@@ -1453,7 +1453,7 @@
     {
       "id": "hsk-1-r04-i73",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -1463,7 +1463,7 @@
     {
       "id": "hsk-1-r04-i74",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -1473,7 +1473,7 @@
     {
       "id": "hsk-1-r04-i75",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],
@@ -1483,7 +1483,7 @@
     {
       "id": "hsk-1-r04-i76",
       "origin": "authored",
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "levels": [
         6
       ],

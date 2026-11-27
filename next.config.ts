@@ -25,7 +25,8 @@ const withSerwist = withSerwistInit({
   register: false,
   cacheOnNavigation: false,
   reloadOnOnline: false,
-  globPublicPatterns: ["**/*", "!hanzi-data/**/*", "!phonetics/**/*", "!sw*", "!swe-worker*"],
+  // Express world art (GLB models, textures, sky plates) loads on demand, never precached.
+  globPublicPatterns: ["**/*", "!hanzi-data/**/*", "!phonetics/**/*", "!world/**/*", "!sw*", "!swe-worker*"],
   additionalPrecacheEntries: [
     "/learn",
     "/practice",

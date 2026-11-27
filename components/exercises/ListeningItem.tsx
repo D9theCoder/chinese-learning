@@ -144,7 +144,7 @@ function ListeningItemBody({
         {options.map((option, index) => (
           <ChoiceTile
             key={option.id}
-            className={compact ? "min-h-12" : "min-h-14"}
+            className={`${compact ? "min-h-12" : "min-h-14"}${options.length === 5 && index === 4 ? " col-span-2" : ""}`}
             keyHint={index + 1}
             lang={option.lang}
             aria-disabled={answered || undefined}

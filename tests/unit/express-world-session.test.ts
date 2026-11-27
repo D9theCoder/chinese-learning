@@ -55,6 +55,7 @@ function rightResponse(item: RegionItem): ItemResponse {
     case "meaning-choice":
     case "reverse-choice":
     case "fill-blank":
+    case "pinyin-choice":
     case "typed-pinyin":
       return item.answer;
     case "tone-listen":

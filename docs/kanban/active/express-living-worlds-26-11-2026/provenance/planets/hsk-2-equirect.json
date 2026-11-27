@@ -1,0 +1,10 @@
+{
+  "prompt": "Seamless 2048x1024 spherical-FBM equirectangular albedo map for Bamboo Reach (HSK-2), honoring the owner-approved 2026-11-18 cinnabar-red + bamboo-green palette with softened saturation, warm misty coastal transitions, pale celadon-ivory highlands, and wispy sunrise mist so the red/green contrast reads calm and painterly.",
+  "model": "procedural-spherical-fbm-python (numpy+PIL)",
+  "date": "2026-11-26",
+  "purpose": "Item 8 (regenerated per owner-approved cinnabar + bamboo-green palette): seamless equirectangular albedo for Bamboo Reach (HSK-2)",
+  "derived": [
+    "public/world/planets/hsk-2-sm.webp (512x256)"
+  ],
+  "source": "express-art-inbox/planets/hsk-2-equirect.png (2048x1024, by the Neon co-worker)"
+}

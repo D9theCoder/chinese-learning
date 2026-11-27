@@ -50,6 +50,13 @@ function exactTileText(text: string): RegExp {
   return new RegExp(`^\\s*\\d*\\s*${escaped}\\s*\\d*\\s*$`);
 }
 
+/** Boss fights ask pooled pinyin-choice items as typed pinyin (lib/express/world/session.ts). */
+function asBossItem(item: RegionItem): RegionItem {
+  return item.type === "pinyin-choice"
+    ? { id: item.id, origin: item.origin, type: "typed-pinyin", levels: item.levels, hanzi: item.hanzi, answer: item.answer }
+    : item;
+}
+
 async function solveActiveItem(page: Page, item: RegionItem, right: boolean, deferred: boolean) {
   switch (item.type) {
     case "listen-choose":
@@ -76,6 +83,21 @@ async function solveActiveItem(page: Page, item: RegionItem, right: boolean, def
       const tone = right ? item.answerTone : item.answerTone === 1 ? 2 : 1;
       const matcher = tone === 5 ? /Neutral tone/ : new RegExp(`Tone ${tone}`);
       await page.getByRole("group", { name: "Answers" }).getByRole("button", { name: matcher }).click();
+      return;
+    }
+
+    case "pinyin-choice": {
+      const buttons = page.getByRole("group", { name: "Answers" }).getByRole("button");
+      const count = await buttons.count();
+      for (let i = 0; i < count; i++) {
+        const text = (await buttons.nth(i).innerText()).trim();
+        const matches = text.includes(item.answer);
+        if ((right && matches) || (!right && !matches)) {
+          await buttons.nth(i).click();
+          return;
+        }
+      }
+      await buttons.first().click();
       return;
     }
 
@@ -251,7 +273,7 @@ test.describe("Express world player E2E", () => {
 
       await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
       // Every answer was right: three stars, and Ge-chan cheers.
-      await expect(page.locator('[data-stars="3"] [data-sprite="ge-chan"][data-mood="cheer"]')).toBeVisible();
+      await expect(page.locator('[data-stars="3"] [data-cast="ge-chan"][data-mood="cheer"]')).toBeVisible();
       await expect(page.getByText("A perfect run. Three stars!")).toBeVisible();
 
       const savedNode = await readWorldNode(page, `hsk-1-r01-l${level.index}`);
@@ -327,7 +349,7 @@ test.describe("Express world player E2E", () => {
     await page.getByRole("button", { name: "Start the fight", exact: true }).click();
 
     for (let i = 0; i < bossItems1.length; i++) {
-      const item = poolById.get(bossItems1[i])!;
+      const item = asBossItem(poolById.get(bossItems1[i])!);
       // On handwriting fail path, skip or draw intentionally wrong strokes (3+ misses / or let fail on non-handwriting)
       if (item.type === "handwriting") {
         // Draw bottom-to-top bogus strokes 5 times so HanziWriter advances or fails cleanly?
@@ -360,7 +382,7 @@ test.describe("Express world player E2E", () => {
     const bossItems2 = bossSession2!.paper!.itemIds;
 
     for (let i = 0; i < bossItems2.length; i++) {
-      const item = poolById.get(bossItems2[i])!;
+      const item = asBossItem(poolById.get(bossItems2[i])!);
       await solveActiveItem(page, item, true, true);
       if (i < bossItems2.length - 1) {
         await page.getByRole("button", { name: "Next", exact: true }).click();
@@ -393,12 +415,39 @@ test.describe("Express world player E2E", () => {
     await expect(page.getByText(/This region has not been cached on this device yet/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
 
-    // 4. Desktop 1280x800 visual check
+    // 4. Desktop 1280x800 visual check + ResultBand alignment outside .world-plate
     const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/l1`);
     await expectRevealed(desktop);
     await expect(desktop.locator(".world-player")).toBeVisible();
     await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-level-word.png") });
+    // Advance to the first practice step (step 5: listen-choose) and verify the checked-answer band spans the content column clear of the dusk plate.
+    for (let s = 0; s < 4; s++) {
+      await desktop.getByRole("button", { name: "Next", exact: true }).click();
+    }
+    await desktop.getByRole("group", { name: "Answers" }).getByRole("button").nth(1).click();
+    const band = desktop.locator('[data-slot="result-band"]');
+    await expect(band).toBeVisible();
+    await expect
+      .poll(async () => {
+        return desktop.evaluate(() => {
+          const rb = document.querySelector<HTMLElement>('[data-slot="result-band"]')!.getBoundingClientRect();
+          const plate = document.querySelector<HTMLElement>(".world-plate")!.getBoundingClientRect();
+          const rail = document.querySelector<HTMLElement>(".desktop-nav")!.getBoundingClientRect();
+          return {
+            leftAligned: Math.abs(Math.round(rb.left) - Math.round(rail.right)) <= 2,
+            rightAligned: Math.abs(Math.round(rb.right) - window.innerWidth) <= 2,
+            bottomAligned: Math.abs(Math.round(rb.bottom) - window.innerHeight) <= 2,
+            clearOfPlate: Math.round(rb.top) >= Math.round(plate.bottom) - 1,
+          };
+        });
+      })
+      .toEqual({
+        leftAligned: true,
+        rightAligned: true,
+        bottomAligned: true,
+        clearOfPlate: true,
+      });
     await gotoSettled(desktop, `${baseURL}/express/hsk-1/r01/boss`);
     await expectRevealed(desktop);
     await desktop.screenshot({ path: join(EVIDENCE_DIR, "desktop-boss-intro.png") });

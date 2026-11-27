@@ -1,10 +1,11 @@
-import { Suspense } from "react";
+import { Suspense, ViewTransition, type ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ExpressPage, ExpressLoading } from "@/components/express/ExpressPage";
 import { RegionScreen } from "@/components/express/world/region/RegionScreen";
 import { StarChart } from "@/components/express/world/chart/StarChart";
 import { Landing } from "@/components/express/world/landing/Landing";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
+import { WorldLoading } from "@/components/express/world/stage/WorldStageHost";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
 import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
@@ -78,6 +79,24 @@ export async function generateMetadata({ params, searchParams }: {
   }
   return { title: `${title} · Express Learn` };
 }
+/**
+ * A world screen enters and leaves with the camera: deeper screens (chart to
+ * planet to region to level) dive in, back controls pull out, and anything else
+ * (browser history) crossfades. The sky behind lives in the layout and keeps
+ * running underneath.
+ */
+function WorldScreen({ children }: { children: ReactNode }) {
+  return (
+    <ViewTransition
+      enter={{ "world-in": "world-in", "world-out": "world-out", default: "world-fade" }}
+      exit={{ "world-in": "world-in", "world-out": "world-out", default: "world-fade" }}
+      default="none"
+    >
+      <Suspense fallback={<WorldLoading />}>{children}</Suspense>
+    </ViewTransition>
+  );
+}
+
 const firstPublishedPlanetId = planetFile.planets.find((planet) => planet.status === "published")?.id ?? null;
 
 export default async function Page({ params, searchParams }: {
@@ -86,22 +105,22 @@ export default async function Page({ params, searchParams }: {
 }) {
   const path = (await params).path ?? [];
   if (isStarChartPath(path)) {
-    return <Suspense fallback={<ExpressLoading />}><StarChart currentPlanetId={firstPublishedPlanetId ?? "hsk-1"} /></Suspense>;
+    return <WorldScreen key={`world:${path.join("/")}`}><StarChart currentPlanetId={firstPublishedPlanetId ?? "hsk-1"} /></WorldScreen>;
   }
   const rawItem = (await searchParams).item;
   const itemId = typeof rawItem === "string" ? rawItem : Array.isArray(rawItem) ? (rawItem[0] ?? null) : null;
   const entry = resolveExpressEntry(path, itemId, firstPublishedPlanetId);
   if (entry.kind === "redirect") redirect(entry.href);
   if (entry.kind === "map") {
-    return <Suspense fallback={<ExpressLoading />}><Landing planetId={entry.planetId} /></Suspense>;
+    return <WorldScreen key={`world:${path.join("/")}`}><Landing planetId={entry.planetId} /></WorldScreen>;
   }
   if (isWorldPlayerPath(path)) {
     const world = parseWorldPath(path);
     if (world && (world.kind === "level" || world.kind === "assessment" || world.kind === "boss")) {
       return (
-        <Suspense fallback={<ExpressLoading />}>
+        <WorldScreen key={`world:${path.join("/")}`}>
           <WorldPlayerRoute key={path.join("/")} route={world} />
-        </Suspense>
+        </WorldScreen>
       );
     }
   }
@@ -110,7 +129,7 @@ export default async function Page({ params, searchParams }: {
     const planet = planetFile.planets.find((entry) => entry.id === world.planetId);
     if (!planet) notFound();
     if (world.kind === "planet" && planet.status === "published") {
-      return <Suspense fallback={<ExpressLoading />}><Landing planetId={world.planetId} /></Suspense>;
+      return <WorldScreen key={`world:${path.join("/")}`}><Landing planetId={world.planetId} /></WorldScreen>;
     }
     // A locked planet cannot be entered: the star chart explains it.
     if (planet.status === "locked") redirect("/express/chart");
@@ -122,9 +141,9 @@ export default async function Page({ params, searchParams }: {
       );
       if (world.order > totalRegions) notFound();
       return (
-        <Suspense fallback={<ExpressLoading />}>
+        <WorldScreen key={`world:${path.join("/")}`}>
           <RegionScreen planetId={world.planetId} order={world.order} />
-        </Suspense>
+        </WorldScreen>
       );
     }
     notFound();

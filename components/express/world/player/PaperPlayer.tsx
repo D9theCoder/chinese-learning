@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { BossStage } from "@/components/express/world/boss/BossStage";
 import { RevealView } from "@/components/express/world/boss/RevealView";
-import { GeChanSprite } from "@/components/express/world/art/ge-chan/GeChanSprite";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { WorldBackButton, WorldButton } from "@/components/express/world/ui/controls";
@@ -70,7 +70,6 @@ export function PaperPlayer({
   // The shield cracks on leaving a question forward. `cracked` is the furthest
   // question left; coming back with Previous never repairs or re-cracks it.
   const [cracked, setCracked] = useState(initialSession.position);
-  const [fresh, setFresh] = useState<number | null>(null);
   const [runKey, setRunKey] = useState(0);
 
   const isBoss = session.kind === "boss";
@@ -105,7 +104,6 @@ export function PaperPlayer({
   function crackTo(next: number) {
     if (next <= cracked) return;
     setCracked(next);
-    setFresh(next - 1);
     playWorldSound("shieldCrack", soundEnabled);
   }
 
@@ -167,7 +165,6 @@ export function PaperPlayer({
     setSession(nextSession);
     setGraded(null);
     setCracked(0);
-    setFresh(null);
     setPhase("active");
     saveProgress(nextSession);
   }
@@ -184,7 +181,7 @@ export function PaperPlayer({
       data-paper-phase={phase}
       data-boss-passed={graded && isBoss ? graded.passed : undefined}
     >
-      <header className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2.5">
+      <header className="world-paper-header grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2.5">
         <WorldBackButton
           href={regionHref}
           leave={phase === "active"}
@@ -199,39 +196,49 @@ export function PaperPlayer({
       </header>
 
       {phase === "intro" ? (
-        <section className="world-player-stage justify-items-center text-center">
+        // Arena first: the boss and its forming shield show alone, then the rules and Ge-chan's line
+        // follow (boss-stage.css). A resumed attempt skips the wait.
+        <section className="world-player-stage justify-items-center text-center" data-arena-first={session.resumed ? undefined : ""}>
           <div className="relative grid justify-items-center">
-            <BossStage shadow={!isBoss} className="h-[clamp(130px,28dvh,260px)] w-auto" />
+            <BossStage
+              planetId={planetId}
+              shadow={!isBoss}
+              shield={{ count: total, cracked }}
+              intro
+              className="h-[clamp(120px,22dvh,240px)] w-auto"
+            />
             <span aria-hidden="true" className="-mt-5 h-2.5 w-3/5 rounded-[50%] bg-night-deep opacity-60" />
           </div>
-          <div className="grid gap-1">
-            <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
-            {isBoss && region.story?.boss.taunt ? (
-              <p className="m-0 text-(length:--type-body) text-cinnabar-bright italic">{region.story.boss.taunt}</p>
-            ) : null}
-          </div>
-          <div className="grid gap-1 text-(length:--type-body)">
-            <p className="m-0">
-              {isBoss
-                ? t("{count} questions. Beat it with {mark}% or more.", { count: total, mark: BOSS_PASS_MARK })
-                : t("{count} questions. A duel with the boss's shadow, to get ready.", { count: total })}
-            </p>
-            <p className="m-0 text-on-night-muted">{t("You see your answers only at the end.")}</p>
-            {session.previousBestScore !== null ? (
-              <p className="m-0 font-semibold text-gold tabular-nums">
-                {t("Best score: {score}%", { score: session.previousBestScore })}
+          <div className="world-plate grid w-full max-w-md gap-3 justify-self-center">
+            <div className="grid gap-1">
+              <h1 className="m-0 text-(length:--type-headline) leading-tight font-[650] tracking-tight">{paperTitle}</h1>
+              {isBoss && region.story?.boss.taunt ? (
+                <p className="m-0 text-(length:--type-body) text-cinnabar-bright italic">{region.story.boss.taunt}</p>
+              ) : null}
+            </div>
+            <div className="grid gap-1 text-(length:--type-body)">
+              <p className="m-0">
+                {isBoss
+                  ? t("{count} questions. Beat it with {mark}% or more.", { count: total, mark: BOSS_PASS_MARK })
+                  : t("{count} questions. A duel with the boss's shadow, to get ready.", { count: total })}
               </p>
-            ) : null}
-            {session.resumed ? (
-              <p className="m-0 text-on-night-muted">
-                {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
-              </p>
-            ) : session.resetDueToContentChange ? (
-              <p className="m-0 text-on-night-muted">{t("This region changed since your last try, so a new paper is ready.")}</p>
-            ) : null}
+              <p className="m-0 text-on-night-muted">{t("You see your answers only at the end.")}</p>
+              {session.previousBestScore !== null ? (
+                <p className="m-0 font-semibold text-gold tabular-nums">
+                  {t("Best score: {score}%", { score: session.previousBestScore })}
+                </p>
+              ) : null}
+              {session.resumed ? (
+                <p className="m-0 text-on-night-muted">
+                  {t("Resuming saved attempt · Question {current} of {total}", { current: session.position + 1, total })}
+                </p>
+              ) : session.resetDueToContentChange ? (
+                <p className="m-0 text-on-night-muted">{t("This region changed since your last try, so a new paper is ready.")}</p>
+              ) : null}
+            </div>
           </div>
-          <div className="flex items-end justify-center gap-1 [@media(max-height:700px)]:hidden">
-            <GeChanSprite ground="night" mood="neutral" className="-mb-1 aspect-[2/3] h-24 w-auto shrink-0" />
+          <div className="flex items-end justify-center gap-1 [@media(max-height:760px)]:hidden">
+            <CastFigure castId="ge-chan" className="-mb-1 h-24 w-auto shrink-0" />
             <p className="relative m-0 mb-2 max-w-64 rounded-2xl bg-on-night px-3.5 py-3 text-left text-(length:--type-label) leading-snug text-night before:absolute before:bottom-4 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night before:content-['']">
               {isBoss ? t("Take your time. You can do this!") : t("This is only practice. Nothing is lost if you miss.")}
             </p>
@@ -240,8 +247,9 @@ export function PaperPlayer({
       ) : phase === "active" && currentItem ? (
         <section className="world-player-stage content-start!">
           <BossStage
+            planetId={planetId}
             shadow={!isBoss}
-            shield={{ count: total, cracked, fresh, broken: false }}
+            shield={{ count: total, cracked }}
             className="mx-auto h-[clamp(120px,24dvh,230px)] w-auto"
           />
           <div className="world-paper grid gap-3 rounded-2xl p-4">
@@ -282,6 +290,7 @@ export function PaperPlayer({
         <RevealView
           key={runKey}
           graded={graded}
+          planetId={planetId}
           duel={!isBoss}
           story={region.story}
           planetTitle={planetTitle}

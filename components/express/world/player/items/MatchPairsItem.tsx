@@ -142,7 +142,7 @@ export function MatchPairsItem({
         </p>
       </div>
       <div className="grid grid-cols-2 gap-2.5" role="group" aria-label={t("Pairs")}>
-        <div className="grid gap-2" role="group" aria-label={t("Chinese words")}>
+        <div className="grid auto-rows-fr gap-2" role="group" aria-label={t("Chinese words")}>
           {leftIds.map((id) => {
             const word = words[id];
             const paired = Boolean(currentMap[id]);
@@ -173,7 +173,7 @@ export function MatchPairsItem({
             );
           })}
         </div>
-        <div className="grid gap-2" role="group" aria-label={t("Meanings")}>
+        <div className="grid auto-rows-fr gap-2" role="group" aria-label={t("Meanings")}>
           {rightIds.map((id) => {
             const word = words[id];
             const linkedLeft = Object.keys(currentMap).find((k) => currentMap[k] === id);

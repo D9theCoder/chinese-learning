@@ -849,7 +849,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "打工",
       "answer": "dǎ gōng"
     },
@@ -859,7 +859,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "挣钱",
       "answer": "zhèng qián"
     },
@@ -869,7 +869,7 @@
       "levels": [
         1
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "放假",
       "answer": "fàng jià"
     },
@@ -879,7 +879,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "餐厅",
       "answer": "cāntīng"
     },
@@ -889,7 +889,7 @@
       "levels": [
         2
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "可以",
       "answer": "kěyǐ"
     },
@@ -899,7 +899,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "帮忙",
       "answer": "bāng máng"
     },
@@ -909,7 +909,7 @@
       "levels": [
         3
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "感谢",
       "answer": "gǎnxiè"
     },
@@ -919,7 +919,7 @@
       "levels": [
         4
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "开",
       "answer": "kāi"
     },
@@ -929,7 +929,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "辅导",
       "answer": "fǔdǎo"
     },
@@ -939,7 +939,7 @@
       "levels": [
         5
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "大学",
       "answer": "dàxué"
     },
@@ -949,7 +949,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "旅游",
       "answer": "lǚyóu"
     },
@@ -959,7 +959,7 @@
       "levels": [
         6
       ],
-      "type": "typed-pinyin",
+      "type": "pinyin-choice",
       "hanzi": "或者",
       "answer": "huòzhě"
     },
