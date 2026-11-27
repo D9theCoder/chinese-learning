@@ -1,6 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import { cn } from "cn";
-import { BODY, BRUSH_RING_VIEWBOX, centreline, SEAL, SHADE, SHINE, TAIL, sealOutline, sealText } from "./geometry";
+import { BODY, BRUSH_RING_VIEWBOX, centreline, SEAL, SHADE, SHINE, TAIL, sealFontSize, sealOutline, sealText } from "./geometry";
 
 const OUTLINE = sealOutline();
 /** The mask's brush: wide enough to cover the stroke and its spiral, from just before it lands. */
@@ -58,9 +58,13 @@ export function BrushRing({ level, className, ...props }: { level: number } & Om
         <g transform={`translate(${SEAL.x} ${SEAL.y}) rotate(${SEAL.rotate})`}>
           <g data-part="seal">
             <path d={OUTLINE} fill="#c8423b" />
-            <g data-part="seal-mark" lang="zh-Hans" fill="#f4f4f0" fontSize={23} textAnchor="middle" dominantBaseline="central">
-              <text y={-13}>{seal[0]}</text>
-              <text y={14}>{seal[1]}</text>
+            <g data-part="seal-mark" lang="zh-Hans" fill="#f4f4f0" fontSize={sealFontSize(seal.length)} textAnchor="middle" dominantBaseline="central">
+              {seal.map((character, i) => (
+                // One column, top to bottom, centred on the seal; +0.5 sits it a hair low, where Kai looks centred.
+                <text key={i} y={(i - (seal.length - 1) / 2) * sealFontSize(seal.length) * 1.17 + 0.5}>
+                  {character}
+                </text>
+              ))}
             </g>
           </g>
         </g>

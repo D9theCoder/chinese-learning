@@ -131,6 +131,18 @@ export function sealOutline() {
   return `M${points.join("L")}Z`;
 }
 
-const NUMERALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
-/** The seal's characters for an HSK level: 一级 for level 1, read top to bottom. */
-export const sealText = (level: number) => (NUMERALS[level - 1] ? [NUMERALS[level - 1], "级"] : null);
+const DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+/** Chinese numerals for 1 to 99 (the planet schema's range): 一, 十, 十二, 二十, 二十一. */
+export function numeral(n: number) {
+  if (!Number.isInteger(n) || n < 1 || n > 99) return null;
+  if (n < 10) return DIGITS[n];
+  const tens = Math.floor(n / 10);
+  return `${tens === 1 ? "" : DIGITS[tens]}十${DIGITS[n % 10]}`;
+}
+/** The seal's characters for an HSK level, read top to bottom: 一级 for level 1, 十二级 for 12. */
+export function sealText(level: number) {
+  const number = numeral(level);
+  return number ? [...number, "级"] : null;
+}
+/** The seal's character size: two fill it; three or four shrink to fit its height. */
+export const sealFontSize = (characters: number) => Math.min(23, 52 / characters);

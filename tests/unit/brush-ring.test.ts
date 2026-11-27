@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BrushRing } from "@/components/express/world/art/frames/brush-ring/BrushRing";
-import { BODY, CENTRE, CLEAR_RADIUS, SEAL, SHADE, SHINE, TAIL, sealOutline, sealText } from "@/components/express/world/art/frames/brush-ring/geometry";
+import { BODY, CENTRE, CLEAR_RADIUS, SEAL, SHADE, SHINE, TAIL, sealFontSize, sealOutline, sealText } from "@/components/express/world/art/frames/brush-ring/geometry";
 
 const points = (d: string) =>
   [...d.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
@@ -31,11 +31,21 @@ describe("Brush ring", () => {
   it("writes the HSK level on the seal", () => {
     expect(sealText(1)).toEqual(["一", "级"]);
     expect(sealText(6)).toEqual(["六", "级"]);
+    expect(sealText(10)).toEqual(["十", "级"]);
+    expect(sealText(12)).toEqual(["十", "二", "级"]);
+    expect(sealText(20)).toEqual(["二", "十", "级"]);
+    expect(sealText(99)).toEqual(["九", "十", "九", "级"]);
     expect(sealText(0)).toBeNull();
+    expect(sealText(100)).toBeNull();
     const markup = renderToStaticMarkup(createElement(BrushRing, { level: 1 }));
     expect(markup).toContain(">一</text>");
     expect(markup).toContain('lang="zh-Hans"');
     expect(renderToStaticMarkup(createElement(BrushRing, { level: 0 }))).not.toContain('data-part="seal"');
+  });
+
+  it("fits up to four characters in the seal's height", () => {
+    for (const count of [2, 3, 4]) expect(count * sealFontSize(count) * 1.17).toBeLessThanOrEqual(SEAL.height);
+    expect(renderToStaticMarkup(createElement(BrushRing, { level: 99 })).match(/<text /g)).toHaveLength(4);
   });
 
   it("names every part the motion relies on, and rests whole without the glint", () => {
