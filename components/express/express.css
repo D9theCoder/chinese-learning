@@ -1,6 +1,36 @@
 /* Styles owned by components/express. Imported right after base.css (see app/globals.css),
    before the shared primitives in ui.css, so the cascade matches the former base.css order. */
 
+/* Express Learn's game face (owner, 2026-11-27: "more fun/game themed"): Baloo 2, a
+   rounded display sans that carries every pinyin tone vowel (a-acute through u-umlaut-caron),
+   so pinyin never falls back mid-word. A Latin subset (public/fonts/express-baloo2.woff2.json);
+   Hanzi keep their Kai face and the CJK fallbacks. Baloo's own metrics are tall (1.6em) with
+   small capitals: size-adjust and the overrides bring it to the system stack's 1.25em line
+   box and cap height, so layouts and centred button labels hold. */
+@font-face {
+  font-family: "Express Baloo";
+  src: url("/fonts/express-baloo2.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 110%;
+  ascent-override: 88%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+/* The game face covers every Express screen: the paper pages (.express-page), the world
+   screens (.world-host, the stage host in app/express/layout.tsx), and the sheets and
+   dialogs they open, which portal to the body. The app's own navigation keeps the system
+   stack, so moving between areas never reflows it. */
+.express-page,
+.world-host,
+:root:has(.express-page, .world-host) :is([role="dialog"], [role="alertdialog"], [role="tooltip"], [role="listbox"], [role="menu"]) {
+  --font-ui: "Express Baloo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-ui);
+}
+
 /* Express uses the existing reading surfaces and bilingual type roles. */
 .express-page {
   max-width: 900px;
