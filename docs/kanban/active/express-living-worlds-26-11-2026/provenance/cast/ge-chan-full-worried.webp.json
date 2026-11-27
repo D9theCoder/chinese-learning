@@ -1,6 +1,6 @@
 {
-  "prompt": "Rendered in headless Blender 5.2.5 LTS (EEVEE) from public/world/models/ge-chan.glb (worried clip frame 18, eye-worried + mouth-worried atlas cells) with 3/4 camera, flat storybook key, warm golden rim, and #1f2a44 inverted-hull outline.",
-  "model": "blender-5.2.5-eevee (public/world/models/ge-chan.glb)",
+  "prompt": "Composited from the Honkai-chibi 2D layered puppet (Antigravity image-generator front-anchor.png + expressions.png via scripts/art/pack_ge_chan_puppet.py), gentle worried slump with droopy leaf sprouts and worried eyes/mouth.",
+  "model": "antigravity-image-generator + scripts/art/pack_ge_chan_puppet.py",
   "date": "2026-11-27",
-  "purpose": "2x worried mood full-body still of Ge-chan (worried pose + eye-worried + mouth-worried)"
+  "purpose": "2x worried mood full-body 2D still of Ge-chan (worried pose + eye-worried + mouth-worried)"
 }

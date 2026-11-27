@@ -11,14 +11,16 @@ import {
 } from "@/components/express/world/stage/planet-anchors";
 
 /**
- * The cast as stills (`public/world/cast/`) rendered from their 3D Blender
- * models (`scripts/art/render_cast_stills.py`); per-still provenance lives in
- * docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
+ * The cast as stills (`public/world/cast/`): Ge-chan's 2D stills and layered
+ * puppet are packed from generated Honkai-chibi illustrations
+ * (`scripts/art/pack_ge_chan_puppet.py`), while other cast stills are rendered
+ * in Blender (`scripts/art/render_cast_stills.py`); per-still provenance lives
+ * in docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
  * `bust` is head and shoulders (chat bubbles), `full` the standing figure
  * (tips, the player, celebrations). When `live` is given for Ge-chan, the
  * element also registers as a world-stage figure anchor so the one WebGL canvas
- * paints her live 3D rig here, keeping the still visible until painted and
- * whenever WebGL is unavailable.
+ * paints her live animated 2D puppet here, keeping the still visible until
+ * painted and whenever WebGL is unavailable.
  */
 const figures: Record<string, { full: [number, number]; bust: [number, number] }> = {
   "ge-chan": { full: [303, 520], bust: [303, 318] },
