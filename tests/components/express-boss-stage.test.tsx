@@ -14,7 +14,14 @@ describe("BossStage", () => {
     const stage = container.querySelector("[data-boss-stage]")!;
     expect(stage.getAttribute("data-boss-art")).toBe("hsk-1");
     expect(stage.getAttribute("data-state")).toBe("triumphant");
-    expect(currentBossAnchors().get(anchorElement())).toEqual({ planetId: "hsk-1", shadow: false, pose: "triumphant" });
+    expect(currentBossAnchors().get(anchorElement())).toEqual({
+      planetId: "hsk-1",
+      shadow: false,
+      pose: "triumphant",
+      shield: null,
+      intro: false,
+      reaction: null,
+    });
     // The still inside carries no markers of its own, so each screen has one boss to find.
     expect(container.querySelectorAll("[data-boss-art]")).toHaveLength(1);
     expect(container.querySelector('[data-boss-still="active"]')).toBeTruthy();
@@ -36,6 +43,17 @@ describe("BossStage", () => {
     expect(stage.getAttribute("data-boss-shadow")).toBe("hsk-1");
     expect(stage.hasAttribute("data-boss-art")).toBe(false);
     expect(currentBossAnchors().get(anchorElement())?.shadow).toBe(true);
+  });
+
+  it("hands the stage the shield's burn count, the intro and each reveal beat, never an answer", () => {
+    const { rerender } = render(<BossStage planetId="hsk-1" shield={{ count: 10, cracked: 0 }} intro />);
+    expect(currentBossAnchors().get(anchorElement())).toMatchObject({ shield: { count: 10, cracked: 0 }, intro: true, reaction: null });
+    rerender(<BossStage planetId="hsk-1" shield={{ count: 10, cracked: 3 }} />);
+    expect(currentBossAnchors().get(anchorElement())).toMatchObject({ shield: { count: 10, cracked: 3 }, intro: false });
+    rerender(<BossStage planetId="hsk-1" shield={{ count: 10, cracked: 10 }} reaction={{ kind: "partial", beat: 4 }} />);
+    expect(currentBossAnchors().get(anchorElement())?.reaction).toEqual({ kind: "partial", beat: 4 });
+    // The still keeps its own jolt for the beat, for when the 3D boss is not painted.
+    expect(document.querySelector('.boss-react[data-react="partial"][data-beat="0"]')).toBeTruthy();
   });
 
   it("lets go of its square when it leaves", () => {

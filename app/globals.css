@@ -13,8 +13,7 @@
 @import "../components/source/source.css";
 @import "../components/express/express.css";
 @import "../components/express/world/art/frames/brush-ring/brush-ring.css";
-@import "../components/express/world/art/boss-shield/boss-shield.css";
-@import "../components/express/world/art/boss-fx/boss-fx.css";
+@import "../components/express/world/boss/boss-stage.css";
 @import "../components/pronunciation/pronunciation.css";
 @import "../components/icons/icons.css";
 @import "../components/layout/layout.css";

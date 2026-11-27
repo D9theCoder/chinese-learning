@@ -651,13 +651,19 @@ CI with no design check. The owner's review found:
   (`#2a1416` ground, 2px `cinnabar` border, 5px `#8f2a27` edge) with its
   readiness line ("Not ready yet. Win a shadow duel at 75% to get ready." /
   "Ready"). Level titles come from data, one plain line each.
-- **Boss.** Intro: the boss art large on a faint cinnabar floor, its name and
+- **Boss.** Intro, arena first: the 3D boss large on a faint cinnabar floor
+  while its talisman shield forms card by card, then (0.9s on, rising in; at
+  once when resuming, under reduced motion or with Celebrations off) its name and
   taunt from the story (`#e2665e` italic), "12 questions. Beat it with 75% or
   more." and "You see your answers only at the end.", Ge-chan with one line,
   **Start the fight** (cinnabar raised button: the light-theme `cinnabar` `#c8423b` face with `#ffffff` text, 4.89:1, in both app themes, because `on-night` text measures only 4.43:1 there). Fight: "Question
-  N of 12", the boss inside a **12-segment shield** (8-unit round `gold` arcs;
-  an answered segment turns `on-night-muted` at 35% with a white crack,
-  **identical for right and wrong answers**), the question on quiz paper
+  N of 12", the boss inside its **talisman shield**: one paper card per
+  question (cream paper, a cinnabar seal stamp and brush marks; ink-violet in a
+  shadow duel) in a slowly turning ring tilted so the front cards pass under its
+  face. Leaving a question forward burns its card away from the bottom up, an
+  ember edge eating the paper and a few sparks rising, while the boss's flame
+  flares; Previous never repairs one. **Identical for right and wrong answers**:
+  the shield never sees an answer. Then the question on quiz paper
   (`#fbfaf5`, `16px` corners) with Ge-chan beside it, large Hanzi (44px phone,
   56px desktop), `ChoiceTile`s (selected = `accent` fill, 2px `leaf` border;
   never marked right or wrong before the end), Previous as an icon button and
@@ -696,22 +702,30 @@ picture). The stills are the co-worker's generated turnarounds (provenance in
 `docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`), kept
 over Blender renders of the models, which read worse at these sizes.
 
-The hand-drawn SVG left is interface art, one item per call and per commit
-(CLAUDE.md "Complex SVG work"), in traceable folders under
+The only SVG art left in the world is interface art, one item per call and per
+commit (CLAUDE.md "Complex SVG work"), in traceable folders under
 `components/express/world/art/`, each with a README listing its parts, layers
-and motion: `frames/brush-ring/` (computed from a width profile, not drawn by hand), `lantern-star/` (dim, current, lit),
-`boss-shield/` and `boss-fx/` (hit, partial hit, whiff). Colours inside the art
-are palette literals, not variables.
+and motion: today that is `frames/brush-ring/` (computed from a width profile,
+not drawn by hand). Colours inside the art are palette literals, not variables.
+The boss fight's shield and reveal effects are 3D, not SVG (see below), and the
+characters' and boss's stills are rendered images.
 
 The boss is 3D (owner direction 2026-11-26): the Hello Gate Watch-Lantern
 (`scripts/art/build_boss_hsk1.py`). On duel and boss screens the world stage
 paints it in its one canvas at the square `BossStage` marks
 (`components/express/world/stage/boss.ts`), with its own idle clock, so it
 bobs, pulses and swings its bells while the sky behind the paper holds still.
-A duel shows its ink-violet shadow with a lavender rim. The square jolts and
-dodges on the reveal's beats and the boss follows it. Until the stage paints
-it, and without WebGL, the square shows the boss's still (fierce, redeemed or
-shadow). Paper screens drop the player's dusk wash so it does not dim the
+A duel shows its ink-violet shadow with a lavender rim. The talisman shield
+and the reveal's beats are drawn in the boss's own scene
+(`stage/boss-fx3d.ts`): a hit is a white brush slash across the boss with a
+burst of gold sparks while it is knocked back and its core flashes, a partial
+hit a thinner gold slash glancing off its upper right, a whiff a grey swish
+past its left as it dodges right. These short effects play even on a software
+renderer, where the boss otherwise holds its rest pose; under reduced motion,
+Celebrations off or a held clock they show their settled picture. Until the
+stage paints the boss, and without WebGL, the square shows the boss's still
+(fierce, redeemed or shadow), which jolts and dodges on the beats instead
+(`boss/boss-stage.css`), with no shield. Paper screens drop the player's dusk wash so it does not dim the
 boss; their words all sit on plates or the paper card.
 
 The six planets are 3D globes (owner direction 2026-11-26), painted by the
@@ -737,8 +751,8 @@ landing chip's thumbnail).
 Ge-chan's mood follows the moment: neutral at rest and in questions, cheer on
 a win or 3 stars, worried on a loss, 1 star or an unready boss. Motion (idle
 float and blink, cloud, mist or dust drift, ring turn, lamp flicker, beams,
-sweeps and sheens, cheer hop, worried flinch, the shield's cracks and the
-hit effects) runs only under `prefers-reduced-motion: no-preference` and
+sweeps and sheens, cheer hop, worried flinch, the shield's burning cards and
+the hit effects) runs only under `prefers-reduced-motion: no-preference` and
 Celebrations on; the resting picture never shows animation-only parts
 (sparkles, glints, halos). Still owed: a boss design per HSK planet beyond
 HSK 1 (the regions of a planet share its boss).
