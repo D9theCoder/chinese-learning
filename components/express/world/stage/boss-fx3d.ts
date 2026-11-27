@@ -331,7 +331,7 @@ export function createBossEffects(): BossEffects {
       return latest === null ? null : now - latest;
     },
     update(now, time, liveNow, pixels) {
-      sparkMaterial.uniforms.uSize.value = pixels * 0.32;
+      sparkMaterial.uniforms.uSize.value = pixels * 0.13;
       // The ring turns slowly on the boss clock; cards bob a little apart.
       ring.rotation.y = time * 0.25;
       cards.forEach((card, k) => {

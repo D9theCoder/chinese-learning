@@ -6,6 +6,8 @@
    rules sat in base.css), then shared primitives and the remaining feature
    areas, which may place primitives but never restyle them. */
 @import "tailwindcss";
+/* Notes and audits quote class names; they are not markup, so their examples never reach the CSS. */
+@source not "../docs";
 @import "tw-animate-css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";

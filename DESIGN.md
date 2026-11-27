@@ -138,6 +138,11 @@ typography:
     fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "0.95rem"
     lineHeight: 1.7
+  express-game:
+    fontFamily: '"Express Baloo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.6
 rounded:
   cell: "0px"
   inner: "8px"
@@ -433,9 +438,11 @@ Phone content stays in one reading column above the safe-area-aware bottom bar (
 ### Express living worlds (owner direction, 2026-11-26)
 
 The owner's handoff `docs/kanban/active/express-living-worlds-26-11-2026/handoff-2026-11-26-living-worlds.md`
-replaces parts of the v2 world below. **Where they conflict, this section and the
-handoff win**; the v2 text stays as the record of what exists until each screen is
-rebuilt, and this section grows into the full spec as the build lands.
+replaces parts of the v2 world. The build landed in full on 27 Nov 2026, so this
+section is the spec for the Express world. "Express world v2 foundations" below
+keeps what still holds from the approved v2 comp (navigation, controls, plates,
+screen copy, the word list and grammar, the flat fallbacks) and has been brought
+in line with this section; **where they still differ, this section wins**.
 
 - **Space only on the star chart.** The star chart is the only space screen
   (owner, 2026-11-27: the planet landing became a map of one country on the
@@ -515,7 +522,7 @@ rebuilt, and this section grows into the full spec as the build lands.
   visual of the rule; **completing a stage is celebrated** (stars landing one by one,
   Ge-chan's cheer, the stage's lantern lighting on the road).
 
-### Express world v2 (approved comp, 2026-11-17)
+### Express world v2 foundations (approved comp, 2026-11-17)
 
 The owner approved the v2 comp on 2026-11-17:
 [Express World v2 Mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE)
@@ -633,16 +640,19 @@ CI with no design check. The owner's review found:
   brush that lands near eleven o'clock and lifts off in a split, dry tail,
   with a cinnabar seal bearing its HSK level (一级) at half past four. The
   owner asked on 27 Nov 2026 for a ring less like Honkai: Star Rail's
-  machined map rings, so the frame is hand-made, not an astrolabe. It is the only live, animated planet; other open planets show their
-  pre-rendered WebP. Its name on a 1px `gold` hairline beneath and "You are here". Locked
-  planets are dark discs (`night`, 1px `gold-deep` ring) with the name on a
-  `gold-deep` hairline and "Coming later"; selecting one explains, it never
-  navigates. Phone: planets on a gentle vertical orbit, all on one 390px
+  machined map rings, so the frame is hand-made, not an astrolabe. Every planet
+  is a turning 3D globe (see below); the current one has its name on a 1px
+  `gold` hairline beneath and "You are here". Locked planets sit dimmed in
+  eclipse with the name on a `gold-deep` hairline and "Coming later";
+  selecting one explains, it never navigates. Without WebGL each shows its
+  rendered still. Phone: planets on a gentle vertical orbit, all on one 390px
   screen; desktop: spread across the orbits.
 - **Region.** The region name (22px, 650) and one line ("2 of 5 levels done.
   Boss not beaten."), Ge-chan's hook (from data) once, then a **short trail**
-  climbing to the boss at the top: a dotted path, solid `gold` over the
-  finished part. Nodes are raised square tiles (`12px` corners): a finished
+  climbing to the boss at the top. With WebGL it is the 3D region diorama
+  (Express living worlds above). Drawn flat (no WebGL, or until the diorama is
+  ready) it is a dotted path, solid `gold` over the finished part, and its
+  nodes are raised square tiles (`12px` corners): a finished
   level is paper (`on-night`) with its number and 1–3 `gold` stars (an
   unearned star is an outline); the next level is `gold` with a `glow` focus
   ring and Ge-chan standing beside it, labelled "Next"; levels not started are
@@ -692,10 +702,12 @@ CI with no design check. The owner's review found:
   points as plain sections with the inline try-it. No tags, panels, chips or
   pills.
 
-**Art and motion.** Characters and planets are 3D (owner direction
-2026-11-26). The cast are chibi models built by Blender script
-(`public/world/models/`, scripts in `scripts/art/`), live wherever a scene has a
-3D stage (Ge-chan on the region diorama). Flat screens show them as 3D-style
+**Art and motion.** Planets, bosses and the supporting cast are 3D (owner
+direction 2026-11-26): models built by Blender script (`public/world/models/`,
+scripts in `scripts/art/`). Ge-chan is a 2D layered anime-chibi puppet (owner
+direction 2026-11-27: "lets just use 2d instead of 3d"), packed from the
+co-worker's illustration and expression sheet and animated in three.js
+wherever a scene has a 3D stage (the region diorama, the province map). Flat screens show them as 3D-style
 stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
 `bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
 picture). The stills are the co-worker's generated turnarounds (provenance in
