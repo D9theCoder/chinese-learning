@@ -15,6 +15,10 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 
 // Matches Tailwind's `--breakpoint-lg: 1040px`, like the region trail.
 const DESKTOP_QUERY = "(min-width: 1040px)";
+// Tailwind's `sm` (640px). Narrower is a phone held upright: three plaques
+// across would touch, so only the province to continue and the one lit last
+// keep their names (owner, 2026-11-27: hide names only on a small screen).
+const NAMED_QUERY = "(min-width: 640px)";
 
 /** True when the map draws itself flat: no WebGL, no 3D kit for the planet, or its models failed. */
 export function useFlatMap(planetId: string) {
@@ -69,6 +73,7 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
   );
   const layouts = useMemo(() => (phone && desktop ? { phone, desktop } : null), [phone, desktop]);
   const wide = useMediaQuery(DESKTOP_QUERY);
+  const roomy = useMediaQuery(NAMED_QUERY);
   const active = wide ? desktop : phone;
 
   const currentIndex = regions.findIndex((region) => region.state === "current");
@@ -105,7 +110,10 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
         (region, index): DioramaStop => ({
           kind: "level",
           state: region.state === "lit" ? "done" : region.state === "current" ? "next" : "todo",
-          label: { phone: region.state === "current" || index === lastLit ? "below" : "none", desktop: "below" },
+          label: {
+            phone: roomy || region.state === "current" || index === lastLit ? "below" : "none",
+            desktop: "below",
+          },
         }),
       ),
       anchor,
@@ -117,7 +125,7 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
       },
     });
     return () => clearDiorama(element);
-  }, [planetId, regions, layouts, anchor, allLit, lastLit]);
+  }, [planetId, regions, layouts, anchor, allLit, lastLit, roomy]);
 
   const label = (region: LandingRegion) =>
     region.state === "lit"
@@ -206,8 +214,8 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
                         "pointer-events-none absolute top-full z-0 mt-1 w-32 rounded-lg bg-night px-2.5 py-1.5 text-center leading-snug shadow-lg",
                         // On a phone, plaques by the coast lean inward so they stay on the screen.
                         phoneX < 30 ? "left-0" : phoneX > 70 ? "right-0" : "left-1/2 -translate-x-1/2",
-                        "lg:right-auto lg:left-1/2 lg:-translate-x-1/2",
-                        !named && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 lg:opacity-100",
+                        "sm:right-auto sm:left-1/2 sm:-translate-x-1/2",
+                        !named && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 sm:opacity-100",
                       )}
                     >
                       <span className={cn("block text-(length:--type-label)", current ? "font-[650]" : region.state === "dim" && "text-on-night-muted")}>

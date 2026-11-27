@@ -369,6 +369,8 @@ The palette ("Ink, paper and cinnabar", updated 2026-11-15) combines cool paper 
 
 **Interface font:** the system sans stack in frontmatter, for English, pinyin, digits and controls.
 
+**Express game face:** inside Express (`.express-page`, `.world-host`, and dialogs or tooltips opened from them) the interface font is `Express Baloo`, a subset of Baloo 2 (SIL OFL 1.1; `public/fonts/express-baloo2.woff2`, about 50 KB, variable weight 400–800). The owner asked for a fun, game-like face there on 27 Nov 2026, so Express does not use the system stack. Baloo 2 was chosen because it covers every pinyin tone vowel and ü with tone marks; Fredoka and Nunito do not. Its `@font-face` in `components/express/express.css` normalises Baloo's tall line box (`size-adjust`, `ascent-override`, `descent-override`) so it fits the same spacing as the system stack. The app shell (sidebar, bottom nav) and the rest of the app keep the system stack, and Hanzi still use `Hanzi Kai`.
+
 **Hanzi font:** `Hanzi Kai`, a subset of LXGW WenKai GB Medium (SIL OFL 1.1; `public/fonts/`, built by `scripts/prepare-hanzi-font.py`). It covers every Han character in the corpus and the application source plus CJK punctuation, about 176 KB. Its `unicode-range` is CJK only, so Latin and pinyin never use it; a character outside the subset (for example free text in the tutor) falls back to the system stack. It applies to `.zh` and every `lang="zh-Hans"` element through `--font-hanzi-stack`. Regenerate it whenever corpus or interface Hanzi change.
 
 **Character:** English headings are compact and firm; Chinese is brush-derived regular script, larger and lighter. Pinyin uses the interface stack in its own pinyin ink, preserving tone marks and ü.
@@ -605,8 +607,10 @@ CI with no design check. The owner's review found:
   reached yet are washed a little cooler under drifting mist.
 
   Each capital is a named link with a numbered badge. Its name sits on an
-  opaque plaque below it: every plaque on a desktop; on a phone only the
-  current region and the one lit last, the rest on hover or focus. A click
+  opaque plaque below it. Every plaque shows from 640px wide up (tablets and
+  desktops; capitals in a row stay a plaque apart). A phone narrower than that
+  shows only the current region and the one lit last, the rest on hover or
+  focus, so plaques never cover each other. A click
   anywhere in a province follows its link. Without WebGL (and until the 3D map
   is ready) the map draws itself flat in SVG with Ge-chan standing at her capital.
   Top left: the planet chip (small planet art, the planet name, a chevron; opens
