@@ -17,6 +17,8 @@ import {
   SRGBColorSpace,
   Vector3,
   WebGLRenderTarget,
+  type Material,
+  type Object3D,
   type WebGLRenderer,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -62,6 +64,12 @@ const BOSS_PAD_TOP = 0.79 * BOSS_PAD_SCALE;
 const BOSS_BODY = 0.72 * BOSS_SCALE;
 /** One hop from a pad to the next; a longer way is several hops. */
 const HOP_SECONDS = 0.6;
+/** A lantern catching light: it flares past its lit glow, then settles. */
+const IGNITE_SECONDS = 0.7;
+/** The boss arena's lanterns light this long after a cleared region fades in. */
+const ARENA_IGNITE_DELAY = 0.8;
+/** An unlit lantern's paper. */
+const UNLIT_PAPER = "#7a6a55";
 /** Matches Tailwind's `--breakpoint-lg: 1040px` in app/styles/tokens.css. */
 const DESKTOP_QUERY = "(min-width: 1040px)";
 
@@ -234,8 +242,42 @@ type Built = {
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
+  /** The path's shader: its walked part follows Ge-chan during a hop. */
+  path: ShaderMaterial | null;
+  /** Lanterns lighting up now: the stops just done, and the boss arena once cleared. */
+  ignitions: Ignition[];
   ready: boolean;
 };
+
+/**
+ * One lantern (or the arena's four) lighting up. A stop's lantern lights as
+ * Ge-chan leaves its pad (`leg`, the hop's leg from that pad); the arena's
+ * after `delay` seconds. `progress` runs 0 to 1.
+ */
+export type Ignition = {
+  leg: number | null;
+  delay: number;
+  progress: number;
+  papers: { material: MeshToonMaterial; color: Color; glow: number }[];
+  halos: { mesh: Mesh; material: ShaderMaterial; scale: number }[];
+};
+
+const unlitColor = new Color(UNLIT_PAPER);
+
+/** Sets a lantern's light for its ignition's progress: dark, a flare past full, then lit. */
+export function applyIgnition(ignition: Ignition) {
+  const p = ignition.progress;
+  const on = 1 - Math.pow(1 - p, 3);
+  const flare = 1 + 0.7 * Math.sin(Math.PI * p);
+  for (const paper of ignition.papers) {
+    paper.material.color.copy(unlitColor).lerp(paper.color, on);
+    paper.material.emissiveIntensity = paper.glow * on * flare;
+  }
+  for (const halo of ignition.halos) {
+    halo.material.uniforms.uStrength.value = 0.9 * on * flare;
+    halo.mesh.scale.setScalar(halo.scale * (0.7 + 0.3 * on) * (1 + 0.25 * Math.sin(Math.PI * p)));
+  }
+}
 
 export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement, onChange: () => void): DioramaLayer {
   const scene = new Scene();
@@ -364,7 +406,41 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       index === bossIndex ? groundAt(point.x, point.y, BOSS_PAD_TOP + BOSS_BODY) : groundAt(point.x, point.y, PAD_TOP),
     );
 
+    // She hops over from where she stood last time, once. A rebuild for a new
+    // width or layout carries a hop already under way onto the new pads. The
+    // stops she hops from light their lanterns as she leaves them.
+    const anchor = Math.min(Math.max(0, spec.anchor), pads.length - 1);
+    const carried = built && built.spec.regionKey === spec.regionKey && built.hop?.toIndex === anchor ? built.hop : null;
+    let previous: number | null = carried ? carried.fromIndex : null;
+    if (!carried) {
+      const memoryKey = `express-diorama-anchor:${spec.regionKey}`;
+      try {
+        const stored = window.localStorage.getItem(memoryKey);
+        previous = stored === null ? null : Number.parseInt(stored, 10);
+        window.localStorage.setItem(memoryKey, String(anchor));
+      } catch {
+        previous = null;
+      }
+    }
+    // On a map the province to continue can jump anywhere: only a step or two hops.
+    const hopOk = !spec.map || (previous !== null && anchor - previous <= 2);
+    const hopPlan: Built["hop"] =
+      motion && hopOk && previous !== null && Number.isFinite(previous) && previous < anchor && previous >= 0 && anchor !== bossIndex && pads[previous]
+        ? { fromIndex: previous, toIndex: anchor, t: carried?.t ?? 0, delay: carried?.delay ?? 0.45 }
+        : null;
+    // The boss arena's lanterns light once, the first time the cleared region shows.
+    let arenaFresh = false;
+    try {
+      const clearedKey = `express-diorama-cleared:${spec.regionKey}`;
+      arenaFresh = Boolean(spec.cleared) && window.localStorage.getItem(clearedKey) !== "1";
+      window.localStorage.setItem(clearedKey, spec.cleared ? "1" : "0");
+    } catch {
+      arenaFresh = false;
+    }
+    const ignitions: Ignition[] = [];
+
     // The path from the first stop up to the boss's steps.
+    let pathMaterial: ShaderMaterial | null = null;
     const pathPoints = pads.map((pad, index) => (index === bossIndex ? pad.clone().add(new Vector3(0, 0, 1.25)) : pad.clone()));
     if (pathPoints.length >= 2) {
       const curve = new CatmullRomCurve3(pathPoints.map((p) => new Vector3(p.x, 0.012, p.z)), false, "catmullrom", 0.5);
@@ -406,13 +482,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       pathGeometry.setAttribute("aSide", new BufferAttribute(sides, 1));
       pathGeometry.setAttribute("aLit", new BufferAttribute(lit, 1));
       pathGeometry.setIndex(indices);
-      const pathMaterial = new ShaderMaterial({
+      pathMaterial = new ShaderMaterial({
         vertexShader: PATH_VERTEX,
         fragmentShader: PATH_FRAGMENT,
         uniforms: {
           uDirt: { value: new Color(kit.ground.dirt) },
           uWalked: { value: new Color(kit.ground.walked) },
-          uReached: { value: country ? -1 : spec.cleared ? pathPoints.length : spec.anchor },
+          uReached: { value: country ? -1 : hopPlan ? hopPlan.fromIndex + hopPlan.t : spec.cleared ? pathPoints.length : spec.anchor },
         },
         polygonOffset: true,
         polygonOffsetFactor: -1,
@@ -449,6 +525,39 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     });
     disposables.push(glowMaterial);
     let unlitPaper: MeshToonMaterial | null = null;
+    /** Puts out every lantern under `object`. */
+    const unlightPapers = (object: Object3D) =>
+      object.traverse((child) => {
+        const mesh = child as Mesh;
+        if (!mesh.isMesh) return;
+        const material = mesh.material as MeshToonMaterial;
+        if (material.name !== "lantern_paper") return;
+        if (!unlitPaper) {
+          unlitPaper = material.clone();
+          unlitPaper.emissiveIntensity = 0;
+          unlitPaper.color = unlitColor.clone();
+          disposables.push(unlitPaper);
+        }
+        mesh.material = unlitPaper;
+      });
+    /** Gives the lanterns under `object` their own paper, so `ignition` can light them. */
+    const ownPapers = (object: Object3D, ignition: Ignition) => {
+      const owned = new Map<Material, MeshToonMaterial>();
+      object.traverse((child) => {
+        const mesh = child as Mesh;
+        if (!mesh.isMesh) return;
+        const material = mesh.material as MeshToonMaterial;
+        if (material.name !== "lantern_paper") return;
+        let own = owned.get(material);
+        if (!own) {
+          own = material.clone();
+          owned.set(material, own);
+          disposables.push(own);
+          ignition.papers.push({ material: own, color: material.color.clone(), glow: material.emissiveIntensity });
+        }
+        mesh.material = own;
+      });
+    };
     spec.stops.forEach((stop, index) => {
       if (stop.kind === "boss" || !padSource) return;
       const pad = padSource.clone();
@@ -471,28 +580,26 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       post.position.set(at.x + side * 0.82, 0, at.z - 0.15);
       post.rotation.y = side > 0 ? Math.PI : 0;
       const lit = stop.state === "done";
-      if (!lit) {
-        post.traverse((object) => {
-          const mesh = object as Mesh;
-          if (!mesh.isMesh) return;
-          const material = mesh.material as MeshToonMaterial;
-          if (material.name !== "lantern_paper") return;
-          if (!unlitPaper) {
-            unlitPaper = material.clone();
-            unlitPaper.emissiveIntensity = 0;
-            unlitPaper.color = new Color("#7a6a55");
-            disposables.push(unlitPaper);
-          }
-          mesh.material = unlitPaper;
-        });
-      } else {
+      // Done on this visit: it lights as Ge-chan hops off this pad.
+      const igniting = lit && hopPlan !== null && index >= hopPlan.fromIndex && index < hopPlan.toIndex;
+      const ignition: Ignition | null = igniting ? { leg: index - hopPlan.fromIndex, delay: 0, progress: 0, papers: [], halos: [] } : null;
+      if (!lit) unlightPapers(post);
+      else if (ignition) ownPapers(post, ignition);
+      if (lit) {
         // A halo around the lit lantern, facing the camera.
-        const glow = new Mesh(glowGeometry, glowMaterial);
+        const material = ignition ? glowMaterial.clone() : glowMaterial;
+        if (ignition) disposables.push(material);
+        const glow = new Mesh(glowGeometry, material);
         glow.scale.setScalar(0.9);
         // The lantern hangs from the post's arm, which reaches toward the pad.
         glow.position.set(at.x + side * 0.82 - side * 0.22, 0.86, at.z - 0.15);
         glow.rotation.x = -PITCH;
         root.add(glow);
+        if (ignition) ignition.halos.push({ mesh: glow, material, scale: 0.9 });
+      }
+      if (ignition) {
+        applyIgnition(ignition);
+        ignitions.push(ignition);
       }
       root.add(post);
     });
@@ -510,6 +617,29 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         platform.scale.setScalar(BOSS_PAD_SCALE);
         platform.position.set(at.x, 0, at.z);
         root.add(platform);
+        // Its four lanterns stay dark until the region is cleared, and light
+        // up the first time the cleared region shows.
+        if (!spec.cleared) unlightPapers(platform);
+        else {
+          const ignition: Ignition | null = arenaFresh && motion ? { leg: null, delay: ARENA_IGNITE_DELAY, progress: 0, papers: [], halos: [] } : null;
+          if (ignition) ownPapers(platform, ignition);
+          for (const degrees of [-35, 35, 145, 215]) {
+            // The arena's lanterns (scripts/art/build_lantern_haven_kit.py), Blender's z-up turned y-up.
+            const a = (degrees * Math.PI) / 180;
+            const material = ignition ? glowMaterial.clone() : glowMaterial;
+            if (ignition) disposables.push(material);
+            const glow = new Mesh(glowGeometry, material);
+            glow.scale.setScalar(0.6);
+            glow.position.set(at.x + 1.054 * Math.cos(a) * BOSS_PAD_SCALE, 1.48 * BOSS_PAD_SCALE, at.z - 1.054 * Math.sin(a) * BOSS_PAD_SCALE);
+            glow.rotation.x = -PITCH;
+            root.add(glow);
+            if (ignition) ignition.halos.push({ mesh: glow, material, scale: 0.6 });
+          }
+          if (ignition) {
+            applyIgnition(ignition);
+            ignitions.push(ignition);
+          }
+        }
       }
       const model = bossModel.scene.clone();
       model.scale.setScalar(BOSS_SCALE);
@@ -521,7 +651,6 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     }
 
     // Ge-chan (2D layered anime-chibi puppet) standing upright on the 3D pad with a soft shadow under her.
-    const anchor = Math.min(Math.max(0, spec.anchor), pads.length - 1);
     const mascotRest: GeChanExpression = spec.cleared
       ? { clip: "cheer", eyes: "eye-happy", mouth: "mouth-open", blink: false }
       : { clip: "idle", eyes: "eye-neutral", mouth: "mouth-smile", blink: true };
@@ -754,28 +883,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       boss,
       tickers,
       pads,
-      hop: null,
+      hop: hopPlan,
+      path: country ? null : pathMaterial,
+      ignitions,
       ready: true,
     };
 
-    // She hops over from where she stood last time, once. A rebuild for a new
-    // width or layout carries a hop already under way onto the new pads.
-    const carried = built && built.spec.regionKey === spec.regionKey && built.hop?.toIndex === anchor ? built.hop : null;
-    let previous: number | null = carried ? carried.fromIndex : null;
-    if (!carried) {
-      const memoryKey = `express-diorama-anchor:${spec.regionKey}`;
-      try {
-        const stored = window.localStorage.getItem(memoryKey);
-        previous = stored === null ? null : Number.parseInt(stored, 10);
-        window.localStorage.setItem(memoryKey, String(anchor));
-      } catch {
-        previous = null;
-      }
-    }
-    // On a map the province to continue can jump anywhere: only a step or two hops.
-    const hopOk = !spec.map || (previous !== null && anchor - previous <= 2);
-    if (motion && hopOk && previous !== null && Number.isFinite(previous) && previous < anchor && previous >= 0 && anchor !== bossIndex && pads[previous]) {
-      next.hop = { fromIndex: previous, toIndex: anchor, t: carried?.t ?? 0, delay: carried?.delay ?? 0.45 };
+    if (hopPlan && previous !== null) {
       if (!carried?.t) {
         mascotAnchor.position.set(pads[previous].x, PAD_TOP, pads[previous].z);
         shadow.position.set(pads[previous].x, PAD_TOP + 0.005, pads[previous].z);
@@ -880,12 +994,33 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           built.mascotAnchor.position.set(x, PAD_TOP + arc * 0.9, z);
           built.shadow.position.set(x, PAD_TOP + 0.005, z);
           built.shadow.scale.setScalar(0.85 * (1 - 0.35 * arc));
+          // The walked path follows her feet.
+          if (built.path) built.path.uniforms.uReached.value = hop.fromIndex + hop.t;
           if (hop.t >= hops) {
             built.hop = null;
             setGeChanPuppetExpression(built.mascotPuppet, built.mascotRest);
           }
         }
         moving = true;
+      }
+      for (const ignition of built.ignitions) {
+        if (ignition.progress >= 1) continue;
+        moving = true;
+        if (!motion) ignition.progress = 1;
+        else if (ignition.leg === null) {
+          // The arena: after the region has faded in.
+          if (ignition.delay > 0) {
+            ignition.delay -= dt;
+            continue;
+          }
+          ignition.progress = Math.min(1, ignition.progress + dt / IGNITE_SECONDS);
+        } else {
+          // A stop's lantern: as she takes off from its pad.
+          const hopNow = built.hop;
+          if (hopNow && (hopNow.delay > 0 || hopNow.t < ignition.leg)) continue;
+          ignition.progress = Math.min(1, ignition.progress + dt / IGNITE_SECONDS);
+        }
+        applyIgnition(ignition);
       }
       return moving;
     },
@@ -926,6 +1061,11 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         built.shadow.scale.setScalar(0.85);
         built.hop = null;
         setGeChanPuppetExpression(built.mascotPuppet, built.mascotRest, { instant: true, time: 0 });
+      }
+      if (built.path) built.path.uniforms.uReached.value = built.spec.cleared ? built.pads.length : built.spec.anchor;
+      for (const ignition of built.ignitions) {
+        ignition.progress = 1;
+        applyIgnition(ignition);
       }
       if (!motion && built.mascotPuppet) {
         animateGeChanPuppet(built.mascotPuppet, 0, { animated: false, deterministic: true });

@@ -470,7 +470,11 @@ rebuilt, and this section grows into the full spec as the build lands.
   (`scripts/art/build_boss_hsk1.py`): fierce while the region stands, and once
   beaten it stays upright and smiles, its core calm and its rope arms lowered
   (`stage/boss-rig.ts`, posed by `lib/express/world/boss-pose.ts`). When the next stop has moved on since the last visit,
-  Ge-chan hops there pad by pad. The links are the pads' hit areas, each with a small
+  Ge-chan hops there pad by pad, and each stop she leaves lights its lantern as she
+  takes off: the paper warms from dark, flares past its glow and settles (0.7s), and
+  the walked path follows her feet. The boss arena's four lanterns stay dark until the
+  region is cleared and light together the first time the cleared region shows. Under
+  reduced motion, or with Celebrations off, everything shows lit at once. The links are the pads' hit areas, each with a small
   badge (none on the next stop, where Ge-chan stands, or on the boss). Every label sits
   on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
   draws itself flat: raised tiles, the route, the boss's still (redeemed once
