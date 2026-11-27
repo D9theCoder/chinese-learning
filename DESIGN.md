@@ -608,7 +608,7 @@ CI with no design check. The owner's review found:
   opaque plaque below it: every plaque on a desktop; on a phone only the
   current region and the one lit last, the rest on hover or focus. A click
   anywhere in a province follows its link. Without WebGL (and until the 3D map
-  is ready) the map draws itself flat in SVG, and Ge-chan stands by Continue.
+  is ready) the map draws itself flat in SVG with Ge-chan standing at her capital.
   Top left: the planet chip (small planet art, the planet name, a chevron; opens
   the star chart) with "N of 15 lanterns lit" under it. Top right: Word list
   and Grammar as 44px icon buttons (labelled buttons on desktop). Bottom, in

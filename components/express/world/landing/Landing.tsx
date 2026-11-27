@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { ChevronRightIcon } from "@/components/icons";
-import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { PlanetStill } from "@/components/express/world/art/PlanetGlobe";
 import { WorldButton, WorldLink } from "@/components/express/world/ui/controls";
 import { parseWorldNodeId, useArrival, useStoredProgress } from "@/components/express/world/world-helpers";
@@ -15,7 +14,7 @@ import { isPlanetOpen } from "@/lib/express/world/progress";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 import { ArrivalScene, arrivalSeen } from "./ArrivalScene";
-import { ProvinceMap, useFlatMap } from "./ProvinceMap";
+import { ProvinceMap } from "./ProvinceMap";
 
 export const STAR_CHART_HREF = "/express/chart";
 
@@ -36,8 +35,6 @@ export function Landing({ planetId }: { planetId: string }) {
     : null;
 
   const stored = useStoredProgress(planet?.id ?? null);
-  // Over the 3D map Ge-chan stands in her province; drawn flat, she stands by Continue.
-  const flat = useFlatMap(planet?.id ?? planetId);
 
   const landing = useMemo(() => {
     if (!data || !planet || !stored) return null;
@@ -117,16 +114,8 @@ export function Landing({ planetId }: { planetId: string }) {
       </header>
 
       <div data-landing-bottom="" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end gap-1 px-4 pb-4 md:inset-x-auto md:left-1/2 md:w-[min(560px,100%)] md:-translate-x-1/2 lg:left-[max(1rem,calc(100%-588px))] lg:w-[520px] lg:translate-x-0 lg:pb-10">
-        {flat ? (
-          <CastFigure castId="ge-chan" mood={allLit ? "cheer" : "neutral"} priority className="-mb-1 h-[clamp(132px,21dvh,177px)] w-auto shrink-0 lg:h-[210px]" />
-        ) : null}
         <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-3 pb-1">
-          <p
-            className={cn(
-              "relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-xs:text-(length:--type-micro) md:text-(length:--type-body)",
-              flat && "before:absolute before:bottom-5 before:-left-1.5 before:size-3 before:rotate-45 before:bg-on-night",
-            )}
-          >
+          <p className="relative m-0 rounded-2xl bg-on-night px-3.5 py-3 text-(length:--type-label) leading-snug text-night max-xs:text-(length:--type-micro) md:text-(length:--type-body)">
             {line}
           </p>
           <ContinueButton target={landing.target} />

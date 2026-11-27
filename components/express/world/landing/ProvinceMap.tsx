@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { hasDiorama } from "@/components/express/world/stage/biomes";
 import { clearDiorama, setDiorama, useDioramaFailed, useStageStatus, type DioramaStop } from "@/components/express/world/stage/planet-anchors";
 import { routePath, type LandingRegion } from "@/lib/express/world/landing";
@@ -144,6 +145,13 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
           <>
             <FlatMap layout={layouts.phone} regions={regions} className="lg:hidden" hideWhenPainted={!flat} />
             <FlatMap layout={layouts.desktop} regions={regions} className="hidden lg:block" hideWhenPainted={!flat} />
+            {/* Ge-chan at her capital wherever the map is drawn flat: always without WebGL, and until the 3D Ge-chan stands there. */}
+            <GeChanAt
+              phone={layouts.phone.capitals[anchor]}
+              desktop={layouts.desktop.capitals[anchor]}
+              cheer={allLit}
+              hideWhenPainted={!flat}
+            />
             <PointerLayer layout={layouts.phone} links={links} className="lg:hidden" />
             <PointerLayer layout={layouts.desktop} links={links} className="hidden lg:block" />
             <ol aria-label={t("Provinces, from the first region up")} className="m-0 list-none p-0">
@@ -218,6 +226,44 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
           </>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+/** The flat map's Ge-chan, standing just beside her capital's badge (to its left near the east coast). */
+function GeChanAt({
+  phone,
+  desktop,
+  cheer,
+  hideWhenPainted,
+}: {
+  phone: { x: number; y: number } | undefined;
+  desktop: { x: number; y: number } | undefined;
+  cheer: boolean;
+  hideWhenPainted: boolean;
+}) {
+  if (!phone || !desktop) return null;
+  const leftM = phone.x > 70;
+  const leftD = desktop.x > 85;
+  const vars: Vars = {
+    "--gxm": `calc(${phone.x}% ${leftM ? "-" : "+"} 30px)`,
+    "--gym": `${phone.y + 26}px`,
+    "--gxd": `calc(${desktop.x}% ${leftD ? "-" : "+"} 36px)`,
+    "--gyd": `${desktop.y + 30}px`,
+  };
+  return (
+    <div
+      aria-hidden="true"
+      data-ge-chan-group=""
+      className={cn(
+        "pointer-events-none absolute top-(--gym) left-(--gxm) z-10 -translate-y-full transition-opacity duration-500 lg:top-(--gyd) lg:left-(--gxd)",
+        leftM && "max-lg:-translate-x-full",
+        leftD && "lg:-translate-x-full",
+        hideWhenPainted && "group-data-[diorama=ready]/map:opacity-0",
+      )}
+      style={vars}
+    >
+      <CastFigure castId="ge-chan" mood={cheer ? "cheer" : "neutral"} className="h-24 w-auto lg:h-32" />
     </div>
   );
 }

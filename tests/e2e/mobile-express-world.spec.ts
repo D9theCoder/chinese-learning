@@ -38,7 +38,7 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.locator("[data-province]")).toHaveCount(15);
   await expect(page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ })).toBeVisible();
   await expect(page.getByText("0 of 15 lanterns lit")).toBeVisible();
-  // Ge-chan stands in her province on the 3D map; drawn flat, she stands by Continue.
+  // Ge-chan stands in her province: in 3D on the painted map, as her figure on the flat one.
   const map = page.locator("[data-province-map]");
   if ((await map.getAttribute("data-province-map")) === "flat") await expect(page.locator('[data-cast="ge-chan"]')).toBeVisible();
   else await expect(page.locator("[data-province-map] [data-diorama=ready]")).toBeAttached({ timeout: 15000 });
