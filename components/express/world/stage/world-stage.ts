@@ -296,9 +296,10 @@ void main() {
 `;
 
 /**
- * The part of the ground sky that holds still: gradient, sun and ridges, painted
- * only when its colours or the parallax change. Alpha is how clear of the ridges
- * a pixel is, so stars added later still set behind them.
+ * The part of the ground sky that holds still: gradient, clouds, sun, three
+ * ridges with their tree lines, a far pagoda and village lights, painted only
+ * when its colours or the parallax change. Alpha is how clear of cloud and
+ * ridge a pixel is, so stars added later still set behind them.
  */
 const GROUND_STILL = /* glsl */ `
 precision highp float;
@@ -310,6 +311,30 @@ uniform vec3 uHorizon;
 uniform vec3 uGlow;
 uniform vec3 uRidge;
 ${GLSL_NOISE}
+
+/** A fringe of treetops along a ridge: uneven points, gathered into clumps. */
+float treeline(float x, float pitch) {
+  float at = x * pitch + noise(vec2(x * pitch * 0.37, 4.0));
+  float tip = 1.0 - abs(fract(at) - 0.5) * 2.0;
+  float tall = 0.3 + hash12(vec2(floor(at), 2.0));
+  return tip * tall * smoothstep(0.35, 0.65, noise(vec2(x * 7.0, 8.0))) / pitch;
+}
+
+/** A pagoda's silhouette, its foot at the origin and one unit high: four flared tiers and a spire. */
+float pagoda(vec2 q) {
+  float inside = 0.0;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    vec2 t = q - vec2(0.0, fi * 0.2);
+    float wall = step(abs(t.x), 0.105 - fi * 0.015) * step(0.0, t.y) * step(t.y, 0.13);
+    float eave = step(0.12, t.y) * step(t.y, 0.2);
+    float reach = (0.2 - fi * 0.028) * (1.0 - (t.y - 0.12) * 7.0);
+    eave *= step(abs(t.x), reach + 0.03 * step(t.y, 0.14) * step(reach - 0.02, abs(t.x)));
+    inside = max(inside, max(wall, eave));
+  }
+  return max(inside, step(abs(q.x), 0.012) * step(0.8, q.y) * step(q.y, 1.0));
+}
+
 void main() {
   float aspect = uRes.x / uRes.y;
   vec2 p = vec2(vUv.x * aspect, vUv.y);
@@ -321,10 +346,34 @@ void main() {
   col += uGlow * exp(-d * 3.4) * 0.5;
   col = mix(col, uGlow, smoothstep(0.034, 0.028, d) * 0.85);
   float x = p.x;
-  float h1 = hy + 0.1 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0));
-  float h2 = hy + 0.015 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0));
-  vec3 far = mix(uRidge, uHorizon, 0.5);
+
+  // Long bars of cloud, warm underneath where the low light reaches them.
+  vec2 cp = vec2(x * 1.5 + uParallax.x * 0.008, p.y * 8.0);
+  cp.x += noise(cp * 0.7) * 0.8;
+  float body = fbm(cp);
+  float band = smoothstep(hy + 0.07, hy + 0.22, p.y) * (1.0 - smoothstep(0.66, 0.92, p.y));
+  float cloud = smoothstep(0.5, 0.74, body) * band;
+  float underlit = clamp((body - fbm(cp - vec2(0.0, 0.22))) * 4.0 + 0.35, 0.0, 1.0);
+  vec3 cloudTone = mix(mix(uTop, uHorizon, 0.45) * 0.86, uHorizon * 0.7 + uGlow * 0.45, underlit * (1.0 - t * 0.7));
+  col = mix(col, cloudTone, cloud * 0.62);
+
+  float h0 = hy + 0.16 + 0.13 * fbm(vec2(x * 0.8 + uParallax.x * 0.01, 17.0));
+  float h1 = hy + 0.09 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0)) + treeline(x + uParallax.x * 0.015, 85.0) * 0.55;
+  float h2 = hy + 0.01 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0)) + treeline(x + uParallax.x * 0.02, 46.0) * 0.8;
+  vec3 farthest = mix(uRidge, uHorizon, 0.74);
+  vec3 far = mix(uRidge, uHorizon, 0.46);
   vec3 near = uRidge * 0.72;
+
+  float hazeCover = smoothstep(h0 + 0.0015, h0 - 0.0015, p.y);
+  col = mix(col, farthest, hazeCover);
+  // Mist lying in the far valley.
+  col = mix(col, uHorizon, exp(-pow((p.y - h1 - 0.012) / 0.03, 2.0)) * 0.3);
+  // A pagoda on the middle ridge.
+  float tall = 0.085;
+  vec2 stand = vec2(aspect * 0.24 - uParallax.x * 0.02, hy + 0.09 + 0.11 * fbm(vec2(aspect * 0.24 * 1.3, 3.0)) - 0.008);
+  float tower = pagoda((p - stand) / tall);
+  col = mix(col, far * 0.88, tower);
+
   float farCover = smoothstep(h1 + 0.0015, h1 - 0.0015, p.y);
   float haze = exp(-pow((p.y - h2 - 0.015) / 0.045, 2.0)) * 0.4;
   float nearCover = smoothstep(h2 + 0.0015, h2 - 0.0015, p.y);
@@ -333,9 +382,18 @@ void main() {
   col = mix(col, mix(uHorizon, far, 0.5), haze);
   col = mix(col, near, nearCover);
   col = mix(col, uRidge * 0.42, floorCover);
+
+  // Lit windows of a village in the near hills.
+  vec2 g = vec2(x + uParallax.x * 0.02, p.y) * vec2(150.0, 190.0);
+  vec2 lamp = fract(g) - 0.5 - (hash22(floor(g) + 7.0) - 0.5) * 0.8;
+  float village = smoothstep(0.58, 0.72, noise(vec2((x + uParallax.x * 0.02) * 5.0, 21.0)));
+  float lit = step(0.91, hash12(floor(g) + 3.0)) * (1.0 - smoothstep(0.14, 0.34, length(lamp)));
+  col += uGlow * lit * village * nearCover * smoothstep(hy - 0.02, hy + 0.01, p.y) * 0.75;
+
   // Dithered here, so the cached gradient does not band.
   col += (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
-  gl_FragColor = vec4(col, (1.0 - farCover) * (1.0 - haze) * (1.0 - nearCover) * (1.0 - floorCover));
+  float clear = (1.0 - cloud * 0.8) * (1.0 - hazeCover) * (1.0 - tower) * (1.0 - farCover) * (1.0 - haze) * (1.0 - nearCover) * (1.0 - floorCover);
+  gl_FragColor = vec4(col, clear);
 }
 `;
 
