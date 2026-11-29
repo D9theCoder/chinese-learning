@@ -94,10 +94,33 @@ rebase onto `master` after its squash merge: `git rebase --onto origin/master 9e
 Do not push the new branch: Vercel would deploy MiniMax outputs.
 
 Steps (tick when done):
-- [ ] PR #125 merged to master, new branch rebased
-- [ ] MiniMax notebook and `scripts/art/h3_colab/`
-- [ ] Art: world 1 (15 chapters)
-- [ ] Painted renderer: chapter map, stage trail, stage scenes, boss, per chapter
-- [ ] Verify world 1 (phone, desktop, reduced motion, progress states, tests), commit
-- [ ] Worlds 2 to 5, one at a time: art, content shells, unlock, verify, commit
+- [x] PR #125 merged to master, new branch rebased (squash commit 3f214de)
+- [x] MiniMax notebook and `scripts/art/h3_colab/` (2bdce21)
+- [x] Prompts for all 75 chapters and the shared sets: `chapters.py`, `jobs.py`
+      (828da81); `generate.py` runs detached, `matte.py` cuts on the VM
+- [x] Painted renderer: map, per-chapter trail, backdrop, boss, stills (55ff96f);
+      `pack_chapters.py` turns the VM output into `public/world/painted/`
+- [x] Preview worlds 2 to 5 (status "preview", `chapters.json`, preview screens) (9320675)
+- [ ] Art on Colab: all worlds in one session, then `colab stop` (owner: keep
+      compute units). G4 was "Service Unavailable" from 2026-11-29 17:1x; H100 not
+      entitled; retry script in the session scratchpad tries G4 then A100.
+- [ ] Pack art, commit one world at a time, verify each (phone, desktop, reduced
+      motion, progress states, tests)
 - [ ] Rules files (AGENTS.md, CLAUDE.md, DESIGN.md) updated to painted art
+
+## Art run, how to resume
+
+```
+python3 scripts/art/h3_colab/jobs.py jobs.json --style     # 478 jobs
+colab new --gpu G4 -s h3                                   # A100 if G4 stays unavailable
+colab exec -s h3 -f scripts/art/h3_colab/setup.py --timeout 2400
+colab exec -s h3 -f scripts/art/h3_colab/serve.py --timeout 420   # check images.image_N names
+# upload style.png (set1/house.png with magenta turned grey) to /content/ComfyUI/input/,
+# jobs.json to /content/, generate.py and matte.py to /content/, then run detached:
+#   nohup python -u /content/generate.py >> /content/gen.log 2>&1 &
+```
+Pilot first (hsk-3 r11, hsk-4 r14, a shared set, white/translucent/black subjects),
+check mattes, then batch. Download `/content/cut` and `/content/raw` plus the
+`*.png.json` provenance into `/home/kevin/coding/express-art-inbox/express-chapters/`,
+then `colab stop -s h3`. Placeholder files `public/world/painted/hsk-1/r01/backdrop.webp`
+and `hsk-1/shared/water.webp` are untracked stand-ins: the pack overwrites them.
