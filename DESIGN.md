@@ -1329,7 +1329,10 @@ Requested by the owner.
   icon): to dark, the sun sinks behind the front cloud bank, the sky deepens, the
   clouds part and the moon rises through them before the stars come out; to light,
   the order reverses. The page cross-fades through a view transition while the
-  switch keeps animating live. Settings offers the same preference as a segmented
+  switch keeps animating live. The scene's ambient life (turning rays, birds,
+  wisps, twinkling stars) plays only while a mouse hovers the switch or it has
+  keyboard focus; at rest, and on touch screens, the picture is still, so an idle
+  page does no animation work (2026-11-29). Settings offers the same preference as a segmented
   **Appearance** control. Choosing the device's own theme from the header returns
   to Match device.
   **Sky palette (2026-11-19).** The switch's scene is an illustration with its own
