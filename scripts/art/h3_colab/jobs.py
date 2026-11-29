@@ -36,7 +36,13 @@ EDIT_KEEP = (
 DARK_GROUND = ("salt", "paper crane", "snowman", "cocoon", "fog", "mist", "ghost", "jelly", "silk wraith", "white", "snow")
 
 
-def background(subject: str) -> str:
+# Sheets holding both near-black and near-white objects need a ground between the two.
+GROUND_FOR = {"hsk-4__r14__props": "medium grey"}
+
+
+def background(subject: str, name: str = "") -> str:
+    if name in GROUND_FOR:
+        return GROUND_FOR[name]
     return "dark grey" if any(word in subject.lower() for word in DARK_GROUND) else "light grey"
 
 
@@ -44,8 +50,24 @@ def seed(name: str) -> int:
     return zlib.crc32(name.encode())
 
 
+# Pictures painted again from a new seed after review.
+TAKES = {"hsk-1__r05__backdrop": 2, "hsk-1__r09__backdrop": 2, "hsk-1__r12__backdrop": 2}
+
+
 def job(name: str, prompt: str, size: int, kind: str, refs: list[str] | None = None) -> dict:
-    return {"name": name, "prompt": prompt, "seed": seed(name), "width": size, "height": size, "refs": refs or [], "kind": kind}
+    take = f"~{TAKES[name]}" if name in TAKES else ""
+    return {"name": name, "prompt": prompt, "seed": seed(name + take), "width": size, "height": size, "refs": refs or [], "kind": kind}
+
+
+# A light that names the sky or water gets a patch of it painted behind a single object.
+SCENERY = ("sky", "cloud", "water", "sea", "firework", "star", "moon", "snow", "mist", "fog", "spray", "rain", "aurora", "milky")
+
+
+def object_mood(light: str, stays: str) -> str:
+    """How the chapter's time of day colours an object; `stays` is its subject and verb."""
+    if any(word in light for word in SCENERY):
+        return f"{floor_mood(light)} {stays.capitalize()} clearly lit and readable, with nothing painted behind."
+    return f"Colour mood of {light}, while {stays} clearly lit and readable."
 
 
 def plain(colour: str) -> str:
@@ -59,8 +81,8 @@ def single(name: str, subject: str, palette: str, light: str, size: int, refs: l
     prompt = (
         f"{STYLE} {STYLE_REF + ' ' if refs else ''}A single isolated game sprite of {subject}. Slightly raised "
         f"three-quarter view. The whole object is visible and centred with a wide empty margin on every side. "
-        f"{plain(background(subject))} Colour palette: {palette}. Colour mood of {light}, while the object itself "
-        f"stays clearly lit and readable. {NO_TEXT}"
+        f"{plain(background(subject))} Colour palette: {palette}. {object_mood(light, 'the object itself stays')} "
+        f"{NO_TEXT}"
     )
     return job(name, prompt, size, "cut", refs)
 
@@ -72,19 +94,31 @@ def sheet(name: str, items: tuple, palette: str, light: str, refs: list[str]) ->
         f"{STYLE} {STYLE_REF + ' ' if refs else ''}A game sprite sheet of exactly four separate objects in a two by "
         f"two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object "
         f"touches another or the edges. {listing} All four are drawn in the same slightly raised three-quarter view "
-        f"and painting style. {plain(background(' '.join(items)))} There are no grid lines. Colour palette: {palette}. "
-        f"Colour mood of {light}, while the objects stay clearly lit and readable. {NO_TEXT}"
+        f"and painting style. {plain(background(' '.join(items), name))} There are no grid lines. Colour palette: {palette}. "
+        f"{object_mood(light, 'the objects stay')} {NO_TEXT}"
     )
     return job(name, prompt, 2048, "sheet", refs)
 
 
 def texture(name: str, subject: str, extra: str) -> dict:
+    # Asking for a "tileable texture" got a picture of copied tiles, and a world palette
+    # that names sails or roof tiles got them painted in. Ask for one plain surface.
     prompt = (
-        f"A seamless tileable texture for a hand painted game: {subject}. Viewed straight down from directly above, "
-        f"filling the whole picture edge to edge, flat even lighting, no shadows, no horizon, no perspective, no "
-        f"objects larger than small details, detail spread evenly with no central focus. {extra} Soft painted shapes. {NO_TEXT}"
+        f"A close-up painting of a plain ground surface for a hand painted game: {subject}. The camera looks straight "
+        f"down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from "
+        f"overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the "
+        f"picture, spread unevenly and naturally, with flat even lighting. {extra} Soft painted brush shapes, low "
+        f"contrast. {NO_TEXT}"
     )
     return job(name, prompt, 1024, "plate")
+
+
+# Chapters whose time of day is dark get a dimmer floor.
+DIM = ("night", "moonlit", "twilight", "dusk", "evening", "blue hour", "cave", "stormy", "starry", "aurora")
+
+
+def floor_mood(light: str) -> str:
+    return "Cool, slightly dim colours." if any(word in light for word in DIM) else "Soft, warm colours."
 
 
 def backdrop(name: str, world: dict, scene: str, light: str, ground: str) -> dict:
@@ -107,7 +141,10 @@ def boss(prefix: str, creature: str, palette: str, refs: list[str]) -> list[dict
     )
     calm = EDIT_KEEP.format(
         what="character",
-        change="its mood is now calm, friendly and happy, with soft closed smiling eyes, a warm smile and relaxed arms",
+        change=(
+            "its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, "
+            "and everything it holds or carries stay exactly where they are"
+        ),
     )
     return [
         job(f"{prefix}__boss", fierce, 1536, "cut", refs),
@@ -118,27 +155,28 @@ def boss(prefix: str, creature: str, palette: str, refs: list[str]) -> list[dict
 def shared(world_id: str, refs: list[str]) -> list[dict]:
     world = WORLDS[world_id]
     prefix = f"{world_id}__shared"
-    jobs = [texture(f"{prefix}__water", world["water"], f"Colour palette: {world['palette']}.")]
+    jobs = [texture(f"{prefix}__water", world["water"], "Nothing floats on it.")]
     if world_id == "hsk-1":
         return jobs
     light = "soft daylight"
+    tones = world.get("tones", world["palette"])
     off, on = world["marker"]
     jobs += [
-        texture(f"{prefix}__path", world["path"], f"Colour palette: {world['palette']}."),
+        texture(f"{prefix}__path", world["path"], "Nothing lies on it."),
         single(
             f"{prefix}__pad",
             f"one flat round stepping stone made of {world['stone']}: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse",
-            world["palette"], light, 1024, refs,
+            tones, light, 1024, refs,
         ),
         single(
             f"{prefix}__platform",
             f"one large round raised arena platform made of {world['stone']}, with a carved rim and a flat empty top face that appears as a wide ellipse",
-            world["palette"], light, 1536, refs,
+            tones, light, 1536, refs,
         ),
-        single(f"{prefix}__marker_off", off, world["palette"], light, 1024, refs),
+        single(f"{prefix}__marker_off", off, tones, light, 1024, refs),
         job(f"{prefix}__marker_on", EDIT_KEEP.format(what="object", change=on), 1024, "cut", [f"out:{prefix}__marker_off"]),
-        sheet(f"{prefix}__clutter", world["clutter"], world["palette"], light, refs),
-        sheet(f"{prefix}__extras", world["extras"], world["palette"], light, refs),
+        sheet(f"{prefix}__clutter", world["clutter"], tones, light, refs),
+        sheet(f"{prefix}__extras", world["extras"], tones, light, refs),
     ]
     return jobs
 
@@ -147,14 +185,15 @@ def chapter(world_id: str, row: tuple, refs: list[str]) -> list[dict]:
     world = WORLDS[world_id]
     cid, _title, _boss, light, ground, scene, landmark, house, hut, plant, prop, creature = row
     prefix = f"{world_id}__{cid}"
+    tones = world.get("tones", world["palette"])
     jobs = [backdrop(f"{prefix}__backdrop", world, scene, light, ground)]
     # The Hello Gate keeps the painted set it already has.
     if prefix == "hsk-1__r01":
         return jobs
     jobs += [
-        texture(f"{prefix}__ground", ground, f"Colours muted so that game sprites placed on it stand out. Colour mood of {light}."),
-        single(f"{prefix}__landmark", landmark, world["palette"], light, 1536, refs),
-        sheet(f"{prefix}__props", (house, hut, plant, prop), world["palette"], light, refs),
+        texture(f"{prefix}__ground", ground, f"Muted colours, so that game sprites placed on it stand out. {floor_mood(light)}"),
+        single(f"{prefix}__landmark", landmark, tones, light, 1536, refs),
+        sheet(f"{prefix}__props", (house, hut, plant, prop), tones, light, refs),
         *boss(prefix, creature, world["palette"], refs),
     ]
     return jobs

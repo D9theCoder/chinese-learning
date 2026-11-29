@@ -4,8 +4,11 @@
 #   background colour taken back out of the soft edge pixels;
 # - every picture is also saved as a small raw archive, /content/raw/NAME.webp.
 # Skips what it has already done.
-#     pip install -q "rembg[gpu]" && python -u /content/matte.py
+#     pip install -q "rembg[gpu]" && python -u /content/matte.py [NAME ...] [--cpu]
+# Names limit the run to those pictures. --cpu leaves the GPU to a generate.py that
+# is still running.
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +18,8 @@ from rembg import new_session, remove
 out, cut, raw = Path("/content/out"), Path("/content/cut"), Path("/content/raw")
 cut.mkdir(exist_ok=True)
 raw.mkdir(exist_ok=True)
-session = new_session("birefnet-general")
+only = {arg for arg in sys.argv[1:] if not arg.startswith("--")}
+session = new_session("birefnet-general", providers=["CPUExecutionProvider"] if "--cpu" in sys.argv else None)
 
 
 def ground_colour(rgb: np.ndarray) -> np.ndarray:
@@ -39,7 +43,7 @@ def matte(image: Image.Image) -> Image.Image:
 for source in sorted(out.glob("*.png")):
     name = source.stem
     note = out / f"{name}.png.json"
-    if not note.exists():
+    if not note.exists() or (only and name not in only):
         continue
     kind = json.loads(note.read_text())["job"].get("kind", "plate")
     stamp = source.stat().st_mtime

@@ -2,8 +2,9 @@
 # settings of the official MiniMax-H3-Image template (6 steps, cfg 1, euler/simple).
 # A job: {"name", "prompt", "seed", "width", "height", "refs": ["file.png", "out:NAME"]}
 # Refs are <Picture 1>, <Picture 2>, ... in the prompt, in order.
-# Made for unattended runs: a job that already has its picture is skipped, and one
-# that fails is logged and left for the next pass. Run it detached on the VM:
+# Made for unattended runs: a job whose picture was made from the same prompt and
+# seed is skipped (so editing a prompt remakes just that picture), and one that
+# fails is logged and left for the next pass. Run it detached on the VM:
 #     nohup python -u /content/generate.py >> /content/gen.log 2>&1 &
 import json, shutil, time, requests
 from pathlib import Path
@@ -63,10 +64,22 @@ def run(job):
     (out / f"{job['name']}.png.json").write_text(json.dumps({"tool": f"ComfyUI, {MODEL} (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder", "seconds": round(time.time() - started), "job": job, "api_prompt": prompt}, indent=1))
     print(f"{job['name']} done in {time.time() - started:.0f}s", flush=True)
 
+def current(job):
+    """Whether the picture on disk was made from this prompt and seed."""
+    note = out / f"{job['name']}.png.json"
+    if not (out / f"{job['name']}.png").exists() or not note.exists():
+        return False
+    made_from = json.loads(note.read_text())["job"]
+    return (made_from["prompt"], made_from["seed"]) == (job["prompt"], job["seed"])
+
 jobs = json.loads(Path("/content/jobs.json").read_text())
+remade = set()
 for number, job in enumerate(jobs, start=1):
-    if (out / f"{job['name']}.png").exists() and not job.get("redo"):
+    # An edit of a picture that was just remade has to be made again too.
+    stale = any(ref[4:] in remade for ref in job.get("refs", []) if ref.startswith("out:"))
+    if current(job) and not stale and not job.get("redo"):
         continue
+    remade.add(job["name"])
     print(f"[{number}/{len(jobs)}]", end=" ", flush=True)
     try:
         run(job)
