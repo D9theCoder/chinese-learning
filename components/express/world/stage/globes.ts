@@ -336,6 +336,7 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
   let dpr = 1;
   let disposed = false;
   let motion = true;
+  let drawnAt = 0;
 
   /**
    * The map for a globe of this size, loading the large one on demand. A map
@@ -556,6 +557,11 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
     },
     draw(time) {
       if (!globes.length) return;
+      // The light's swing was tuned per thirtieth of a second: count those, so it
+      // takes as long at any frame rate.
+      const now = performance.now();
+      const beats = Math.min(3, (now - drawnAt) * 0.03);
+      drawnAt = now;
       // Smaller globes first, so a larger planet passes in front of the rest.
       const order = [...globes].sort((a, b) => a.at.r - b.at.r);
       order.forEach((globe, index) => {
@@ -575,8 +581,8 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
         // Behind a landing's path the ring stays quiet.
         (uniforms.uRing.value as number[])[2] = (globe.look.ring?.opacity ?? 0);
         uniforms.uAlpha.value = globe.alpha;
-        globe.light.lerp(SUN, motion ? globe.lightEase : 1);
-        globe.lightEase = Math.min(1, globe.lightEase + 0.08);
+        globe.light.lerp(SUN, motion ? 1 - Math.pow(1 - globe.lightEase, beats) : 1);
+        globe.lightEase = Math.min(1, globe.lightEase + 0.08 * beats);
         (uniforms.uLight.value as Vector3).copy(globe.light).lerp(ECLIPSE, globe.locked).normalize();
         globe.mesh.position.set(at.x, height - at.y, 0);
         const size = at.r * 2 * EXTENT;
