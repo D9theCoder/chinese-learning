@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { corpusUrl } from "@/lib/corpus/urls";
-import { cachedSource } from "@/lib/storage/source-cache";
+import { cachedSource, onSourceCacheCleared } from "@/lib/storage/source-cache";
+import { readLanguage } from "@/lib/i18n";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
@@ -37,6 +38,42 @@ export function pickExamples(sentences: readonly SourceObject[], hanzi: string, 
     .map(({ sentence }) => sentence);
 }
 
+/**
+ * Examples already picked in this tab, so a prefetched or reopened word draws
+ * them with the sheet's first frame instead of growing a moment later.
+ */
+const picked = new Map<string, SourceObject[]>();
+let clearings = 0;
+// Losing access to the private source drops these with the stored responses.
+onSourceCacheCleared(() => {
+  clearings++;
+  picked.clear();
+});
+
+const exampleKey = (hanzi: string, lessonNumber: number | undefined) => `${readLanguage()}|${hanzi}:${lessonNumber ?? ""}`;
+
+async function loadExamples(hanzi: string, lessonNumber: number | undefined, key: string) {
+  const startedAt = clearings;
+  const query = new URLSearchParams({ kind: "sentences", language: "hanzi", match: "contains", q: hanzi, limit: "50" });
+  const response = await cachedSource(corpusUrl.search(query));
+  if (!response.ok) throw new Error("Search is unavailable");
+  const value = object(await response.json());
+  const examples = pickExamples(records(value.data), hanzi, lessonNumber);
+  const previous = picked.get(key);
+  // The same array when nothing changed, so a revalidation redraws nothing.
+  if (previous && JSON.stringify(previous) === JSON.stringify(examples)) return previous;
+  // A lookup that was already in flight when the cache was cleared is not kept.
+  if (startedAt === clearings) picked.set(key, examples);
+  return examples;
+}
+
+/** Starts the lookup as a word is pressed, ahead of the click that opens its sheet. */
+export function prefetchExamples(hanzi: string | undefined, lessonNumber: number | undefined) {
+  if (!hanzi) return;
+  const key = exampleKey(hanzi, lessonNumber);
+  if (!picked.has(key)) void loadExamples(hanzi, lessonNumber, key).catch(() => {});
+}
+
 /** Example sentences for the vocabulary sheet, read from the corpus search index. */
 export function VocabularyExamples({
   hanzi,
@@ -59,26 +96,29 @@ export function VocabularyExamples({
   onCount?: (count: number) => void;
 }) {
   const [loaded, setLoaded] = useState<{ key: string; examples: SourceObject[] } | null>(null);
-  const key = `${hanzi}:${lessonNumber ?? ""}`;
+  const key = exampleKey(hanzi, lessonNumber);
   useEffect(() => {
     if (!hanzi) return;
-    const controller = new AbortController();
-    const query = new URLSearchParams({ kind: "sentences", language: "hanzi", match: "contains", q: hanzi, limit: "50" });
-    cachedSource(corpusUrl.search(query))
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Search is unavailable");
-        const value = object(await response.json());
-        if (!controller.signal.aborted) setLoaded({ key, examples: pickExamples(records(value.data), hanzi, lessonNumber) });
+    let current = true;
+    loadExamples(hanzi, lessonNumber, key)
+      .then((examples) => {
+        if (current) setLoaded({ key, examples });
       })
       .catch(() => {
-        // Examples are optional: offline or unavailable search shows none.
-        if (!controller.signal.aborted) setLoaded({ key, examples: [] });
+        // Examples are optional: offline or unavailable search shows none, and
+        // keeps whatever this tab already drew for the word.
+        if (current) setLoaded({ key, examples: picked.get(key) ?? [] });
       });
-    return () => controller.abort();
+    return () => {
+      current = false;
+    };
   }, [hanzi, lessonNumber, key]);
-  const examples = loaded?.key === key ? loaded.examples : [];
-  const count = loaded?.key === key ? examples.length : null;
-  useEffect(() => {
+  const known = loaded?.key === key ? loaded.examples : picked.get(key);
+  const examples = known ?? [];
+  const count = known ? known.length : null;
+  // Reported before paint: the sheet measures itself with these examples in
+  // place and pages them away, if it must, before they are ever seen.
+  useLayoutEffect(() => {
     if (count !== null) onCount?.(count);
   }, [count, onCount]);
   if (hidden || !examples.length) return null;

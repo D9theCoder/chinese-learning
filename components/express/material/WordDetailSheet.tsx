@@ -53,47 +53,54 @@ export function WordDetailSheet({
   const [examplesPage, setExamplesPage] = useState(false);
   const [exampleCount, setExampleCount] = useState(0);
 
-  const selectedId = entry?.locator.itemId ?? "";
-  const [prevId, setPrevId] = useState(selectedId);
-  if (selectedId !== prevId) {
-    setPrevId(selectedId);
-    setSheetPracticeChar(null);
-    setEnrollNotice(null);
-    setExamplesPage(false);
-    setExampleCount(0);
+  // The sheet stays mounted while it slides away, so it keeps drawing the word
+  // it had. State resets when a word opens, never as one closes.
+  const [shown, setShown] = useState(entry);
+  const openId = entry?.locator.itemId ?? null;
+  const [prevOpenId, setPrevOpenId] = useState(openId);
+  if (openId !== prevOpenId) {
+    setPrevOpenId(openId);
+    if (openId !== null) {
+      setSheetPracticeChar(null);
+      setEnrollNotice(null);
+      setExamplesPage(false);
+      setExampleCount(0);
+    }
   }
+  if (entry && entry !== shown) setShown(entry);
+  const selectedId = shown?.locator.itemId ?? "";
 
   const sheetOverflow = useSheetOverflow(sheetRef, selectedId, Boolean(entry) && !sheetPracticeChar);
   const compactSheet = useCompactSheet() || sheetOverflow;
   const trimExamples = useTrimmedExamples(sheetRef, compactSheet && examplesPage, selectedId);
 
   const selectedHanziChars = useMemo(
-    () => (entry ? characters(text(entry.record.hanzi) ?? "") : []),
-    [entry],
+    () => (shown ? characters(text(shown.record.hanzi) ?? "") : []),
+    [shown],
   );
   const writing = useWritingProgress(selectedHanziChars);
 
-  const selectedHanzi = entry ? (text(entry.record.hanzi) ?? t("Vocabulary")) : "";
-  const selectedPinyin = entry ? text(entry.record.pinyin) : undefined;
-  const selectedMeaning = entry
-    ? (text(object(entry.record.definitions).en) ?? entry.english.text)
+  const selectedHanzi = shown ? (text(shown.record.hanzi) ?? t("Vocabulary")) : "";
+  const selectedPinyin = shown ? text(shown.record.pinyin) : undefined;
+  const selectedMeaning = shown
+    ? (text(object(shown.record.definitions).en) ?? shown.english.text)
     : undefined;
-  const selectedMeasureWords = entry ? strings(entry.record.measure_words) : [];
-  const selectedPartsOfSpeech = entry
-    ? strings(entry.record.part_of_speech).map((value) => partOfSpeechName(value, t))
+  const selectedMeasureWords = shown ? strings(shown.record.measure_words) : [];
+  const selectedPartsOfSpeech = shown
+    ? strings(shown.record.part_of_speech).map((value) => partOfSpeechName(value, t))
     : [];
-  const selectedOccurrences = entry ? records(entry.record.source_occurrences) : [];
-  const selectedLessonHref = entry
-    ? (entry.sourceHref ??
+  const selectedOccurrences = shown ? records(shown.record.source_occurrences) : [];
+  const selectedLessonHref = shown
+    ? (shown.sourceHref ??
       (selectedOccurrences[0]
         ? lessonSourceHref(Number(selectedOccurrences[0].lesson_number), String(selectedOccurrences[0].id))
         : null))
     : null;
 
   async function enrollSelected() {
-    if (!entry) return;
-    const id = text(entry.record.id) ?? entry.locator.itemId;
-    const hanzi = text(entry.record.hanzi);
+    if (!shown) return;
+    const id = text(shown.record.id) ?? shown.locator.itemId;
+    const hanzi = text(shown.record.hanzi);
     if (!id || !hanzi) return;
     if (!/^[a-f0-9]{64}$/.test(revision)) {
       setEnrollNotice({
@@ -116,8 +123,8 @@ export function WordDetailSheet({
         {
           id,
           hanzi,
-          pinyin: text(entry.record.pinyin),
-          meaning: text(object(entry.record.definitions).en) ?? entry.english.text ?? undefined,
+          pinyin: text(shown.record.pinyin),
+          meaning: text(object(shown.record.definitions).en) ?? shown.english.text ?? undefined,
         },
         revision,
       );
@@ -137,15 +144,11 @@ export function WordDetailSheet({
     <StudySheet
       open={Boolean(entry)}
       onOpenChange={(open) => {
-        if (!open) {
-          setSheetPracticeChar(null);
-          onClose();
-        }
+        if (!open) onClose();
       }}
       onEscapeKeyDown={(event) => {
         if (entry) {
           event.preventDefault();
-          setSheetPracticeChar(null);
           onClose();
         }
       }}
@@ -161,7 +164,7 @@ export function WordDetailSheet({
             <CloseIcon size={18} aria-hidden="true" />
           </Button>
         </SheetClose>
-        {entry ? (
+        {shown ? (
           <>
             <div className="flex items-baseline flex-wrap gap-y-0.5 gap-x-3 pr-11 mb-4">
               <SheetTitle className="text-(length:--type-lesson-title) font-[450]" lang="zh-Hans">
@@ -185,7 +188,7 @@ export function WordDetailSheet({
                   ) : null}
                 </span>
               ) : null}
-              {text(entry.record.hanzi) ? (
+              {text(shown.record.hanzi) ? (
                 <SoundButton id={`world-word-sheet:${selectedId}`} hanzi={selectedHanzi} />
               ) : null}
             </div>
@@ -217,10 +220,10 @@ export function WordDetailSheet({
                     <T>Back to word</T>
                   </Button>
                 ) : null}
-                {text(entry.record.hanzi) ? (
+                {text(shown.record.hanzi) ? (
                   <VocabularyExamples
                     hanzi={selectedHanzi}
-                    lessonNumber={entry.locator.lessonNumber}
+                    lessonNumber={shown.locator.lessonNumber}
                     pronunciation
                     hidden={compactSheet && !examplesPage}
                     tight={compactSheet}
@@ -283,8 +286,8 @@ export function WordDetailSheet({
                       </div>
                     ) : null}
                     <SourceDetails
-                      source={entry.source}
-                      verification={entry.verification}
+                      source={shown.source}
+                      verification={shown.verification}
                       id={selectedId}
                     />
                   </>

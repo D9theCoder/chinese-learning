@@ -24,9 +24,16 @@ export const sourceCache = new SourceCache();
 const pending = new Map<string, Promise<Response>>();
 let generation = 0;
 
+const clearListeners = new Set<() => void>();
+/** For in-memory copies of source content: they must go when the stored ones do. */
+export function onSourceCacheCleared(listener: () => void) {
+  clearListeners.add(listener);
+}
+
 export async function clearSourceCache() {
   generation++;
   pending.clear();
+  for (const listener of clearListeners) listener();
   await sourceCache.transaction("rw", sourceCache.responses, sourceCache.metadata, async () => {
     await sourceCache.responses.clear();
     const previous = await sourceCache.metadata.get("generation");

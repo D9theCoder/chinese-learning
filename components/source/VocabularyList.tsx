@@ -27,7 +27,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 import { lessonSourceHref } from "@/lib/corpus/ids";
 import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
-import { VocabularyExamples } from "@/components/source/VocabularyExamples";
+import { prefetchExamples, VocabularyExamples } from "@/components/source/VocabularyExamples";
 import { useCompactSheet, useSheetOverflow, useTrimmedExamples, wordSheetClass, wordSheetCloseClass, wordSheetWritingClass } from "@/components/source/sheet-layout";
 
 function DockTitle({ className, ...props }: ComponentProps<"h2">) {
@@ -41,6 +41,13 @@ const vocabularyEntryClass =
   "flex items-center gap-2 border-b border-b-vocabulary-border min-w-0 last:border-b-0";
 
 const vocabularyStackedClass = "flex items-center gap-2 border-b border-b-vocabulary-border last:border-b-0";
+
+/** The word's own lesson, which its examples are picked from first. */
+function lessonNumberOf(entry: SourceObject | null | undefined) {
+  if (entry?.lesson_number !== undefined) return Number(entry.lesson_number);
+  const first = records(entry?.source_occurrences)[0];
+  return first ? Number(first.lesson_number) : undefined;
+}
 
 export type VocabularyProgress = {
   writing: ReturnType<typeof useWritingProgress>;
@@ -119,8 +126,11 @@ function VocabularyRows({
     [selected?.id],
   );
   function setSelected(entry: SourceObject | null) {
-    setPractice(null);
-    setSheetPage(null);
+    // Reset on the way in only: a closing sheet keeps what it was showing.
+    if (entry) {
+      setPractice(null);
+      setSheetPage(null);
+    }
     const id = entry?.id === undefined ? null : String(entry.id);
     if (controlled) onSelectedChange(id);
     else setOpenId(id);
@@ -221,9 +231,7 @@ function VocabularyRows({
   const selectedMeasureWords = strings(selected?.measure_words);
   const selectedPartsOfSpeech = strings(selected?.part_of_speech).map((value) => partOfSpeechName(value, t));
   const selectedOccurrences = records(selected?.source_occurrences);
-  const selectedLessonNumber =
-    selected?.lesson_number !== undefined ? Number(selected.lesson_number)
-    : selectedOccurrences[0] ? Number(selectedOccurrences[0].lesson_number) : undefined;
+  const selectedLessonNumber = lessonNumberOf(selected);
   const selectedLessonHref = selected
     ? (sourceLinks[String(selected.id)] ??
       (selectedOccurrences[0] ? lessonSourceHref(Number(selectedOccurrences[0].lesson_number), String(selectedOccurrences[0].id)) : null))
@@ -434,6 +442,7 @@ function VocabularyRows({
                   if (node && String(entry.id) === activeId) trigger.current = node;
                 }}
                 aria-current={docked && String(entry.id) === activeId ? "true" : undefined}
+                onPointerDown={() => prefetchExamples(text(entry.hanzi), lessonNumberOf(entry))}
                 onClick={(event) => {
                   trigger.current = event.currentTarget;
                   if (docked) setSelected(entry);

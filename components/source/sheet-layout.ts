@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore, type RefObject } from "react";
 
 /**
  * A phone-width viewport too short for the whole word sheet. Below it the
@@ -29,14 +29,15 @@ export function useCompactSheet() {
  * True once the sheet's content has been found taller than the sheet (any
  * viewport, any word), for the entry named by `resetKey`. The caller then pages
  * its content instead of letting the sheet scroll. It stays true until the key
- * changes, so paging never flickers back as pages get shorter.
+ * changes, so paging never flickers back as pages get shorter. Measured in a
+ * layout effect: the overflowing layout is replaced before it is ever painted.
  */
 export function useSheetOverflow(ref: RefObject<HTMLElement | null>, resetKey: string, enabled: boolean) {
   const [found, setFound] = useState<string | null>(null);
   const overflowed = found === resetKey;
   // Deliberately runs after every render: the sheet's height changes as examples load and pages swap.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!enabled || !element || overflowed) return;
     if (element.scrollHeight > element.clientHeight + 1) setFound(resetKey);
@@ -50,9 +51,9 @@ export function useSheetOverflow(ref: RefObject<HTMLElement | null>, resetKey: s
  */
 export function useTrimmedExamples(ref: RefObject<HTMLElement | null>, active: boolean, key: string) {
   const [trimmed, setTrimmed] = useState<string | null>(null);
-  // Same as above: measured after every render, and it can only turn on once per word.
+  // Same as above: measured before paint after every render, and it can only turn on once per word.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!active || !element || trimmed === key) return;
     if (element.scrollHeight > element.clientHeight + 1) setTrimmed(key);

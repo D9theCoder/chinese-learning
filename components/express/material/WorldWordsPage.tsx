@@ -26,6 +26,7 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { PaperFind } from "./PaperFind";
+import { prefetchExamples } from "@/components/source/VocabularyExamples";
 import { WordDetailSheet } from "./WordDetailSheet";
 import { PageHeading } from "./material-shared";
 import { useResource } from "../use-resource";
@@ -362,6 +363,7 @@ export function ExpressWorldWords() {
                                 variant="ghost"
                                 aria-label={t("Details for {word}", { word: hanzi })}
                                 className="h-auto min-h-11 w-fit flex-wrap items-baseline justify-start gap-x-3 px-0! py-0! text-left font-normal"
+                                onPointerDown={() => prefetchExamples(text(entry.record.hanzi), entry.locator.lessonNumber)}
                                 onClick={(event) => handleOpenDetails(entry, event.currentTarget)}
                               >
                                 <span className="zh text-(length:--type-chinese) leading-tight" lang="zh-Hans">{hanzi}</span>
