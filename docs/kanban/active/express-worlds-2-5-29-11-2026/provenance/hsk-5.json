@@ -1,0 +1,825 @@
+{
+ "pictures": {
+  "hsk-5__r01__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a meadow entrance under an arch of blossoms at plum dusk. Time and weather: plum-violet dusk. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of grass scattered with pink petals with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 739330350,
+   "width": 1536
+  },
+  "hsk-5__r01__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a graceful guardian spirit in armour of layered pink petals with a blossom staff. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2751565538,
+   "width": 1536
+  },
+  "hsk-5__r01__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r01__boss"
+   ],
+   "seed": 1922509278,
+   "width": 1536
+  },
+  "hsk-5__r01__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of grass scattered with pink petals, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1087323338,
+   "width": 1024
+  },
+  "hsk-5__r01__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall arch woven from flowering branches with silk ribbons. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of plum-violet dusk, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 288630848,
+   "width": 1536
+  },
+  "hsk-5__r01__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a pink-roofed cottage. Top right: a ribbon-hung kiosk. Bottom left: flowering cherry shrub. Bottom right: baskets of petals and silk ribbons. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of plum-violet dusk, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3555463078,
+   "width": 2048
+  },
+  "hsk-5__r02__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a silkworm house among rows of mulberry trees, seen from the front under a wide morning sky with soft distant hills. Time and weather: fresh green morning. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of orchard grass with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2172626880,
+   "width": 1536
+  },
+  "hsk-5__r02__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a chubby greedy silkworm spirit munching a giant mulberry leaf. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2515113087,
+   "width": 1536
+  },
+  "hsk-5__r02__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r02__boss"
+   ],
+   "seed": 84540206,
+   "width": 1536
+  },
+  "hsk-5__r02__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of orchard grass, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2034368527,
+   "width": 1024
+  },
+  "hsk-5__r02__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a silkworm house with stacked bamboo trays and open shutters. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of fresh green morning, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2295746113,
+   "width": 1536
+  },
+  "hsk-5__r02__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: an orchard keeper's house. Top right: a leaf storage shed. Bottom left: mulberry trees. Bottom right: baskets of mulberry leaves and silkworm trays. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of fresh green morning, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1566771269,
+   "width": 2048
+  },
+  "hsk-5__r03__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: wooden barns full of white silk cocoons in warm lamplight. Time and weather: warm lamplight. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of straw-covered barn floor with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1954410735,
+   "width": 1536
+  },
+  "hsk-5__r03__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a big round silk cocoon spirit with sleepy eyes peeking out and silk threads. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 866033611,
+   "width": 1536
+  },
+  "hsk-5__r03__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r03__boss"
+   ],
+   "seed": 2662119233,
+   "width": 1536
+  },
+  "hsk-5__r03__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of straw-covered barn floor, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1849234508,
+   "width": 1024
+  },
+  "hsk-5__r03__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large wooden barn with racks of white cocoons. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of warm lamplight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1230541185,
+   "width": 1536
+  },
+  "hsk-5__r03__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a spinner's cottage. Top right: a drying loft. Bottom left: dried flower bunches. Bottom right: baskets heaped with white cocoons. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of warm lamplight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2445871323,
+   "width": 2048
+  },
+  "hsk-5__r04__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a clear brook with water-powered silk reeling wheels. Time and weather: clear sunny noon. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pebbly brook bank with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1564927340,
+   "width": 1536
+  },
+  "hsk-5__r04__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a friendly violet spider spirit spinning thread on a spindle. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4130971973,
+   "width": 1536
+  },
+  "hsk-5__r04__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r04__boss"
+   ],
+   "seed": 3929300686,
+   "width": 1536
+  },
+  "hsk-5__r04__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of pebbly brook bank, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 173570437,
+   "width": 1024
+  },
+  "hsk-5__r04__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a silk reeling water wheel with glistening threads over a brook. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of clear sunny noon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1617134594,
+   "width": 1536
+  },
+  "hsk-5__r04__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a reeling workshop. Top right: a thread drying frame. Bottom left: iris flowers by water. Bottom right: spools of raw silk and a copper basin. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of clear sunny noon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2601255362,
+   "width": 2048
+  },
+  "hsk-5__r05__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a dye yard with big vats of bright colours and dripping cloth. Time and weather: vivid afternoon sun. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of stone yard with dye splashes with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2630367916,
+   "width": 1536
+  },
+  "hsk-5__r05__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a jolly round frog spirit splashed in many dye colours. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1347332849,
+   "width": 1536
+  },
+  "hsk-5__r05__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r05__boss"
+   ],
+   "seed": 1905332897,
+   "width": 1536
+  },
+  "hsk-5__r05__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of stone yard with dye splashes, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 488861126,
+   "width": 1024
+  },
+  "hsk-5__r05__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a row of large dye vats under a high wooden frame. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of vivid afternoon sun, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2716687298,
+   "width": 1536
+  },
+  "hsk-5__r05__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a dyer's house. Top right: a dye mixing shed. Bottom left: indigo and safflower plants. Bottom right: buckets of dye and stirring paddles. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of vivid afternoon sun, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1470497116,
+   "width": 2048
+  },
+  "hsk-5__r06__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: fields of long coloured silk banners drying on tall racks in the wind. Time and weather: windy bright afternoon. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of short meadow grass with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 86662317,
+   "width": 1536
+  },
+  "hsk-5__r06__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a flowing wraith spirit made of billowing silk banners with a gentle masked face. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1638314092,
+   "width": 1536
+  },
+  "hsk-5__r06__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r06__boss"
+   ],
+   "seed": 101695569,
+   "width": 1536
+  },
+  "hsk-5__r06__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of short meadow grass, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 615403779,
+   "width": 1024
+  },
+  "hsk-5__r06__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of tall wooden drying racks with long flowing silk banners. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of windy bright afternoon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 940522947,
+   "width": 1536
+  },
+  "hsk-5__r06__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a cloth keeper's house. Top right: a folding table pavilion. Bottom left: tall grass tufts. Bottom right: folded bolts of silk on a cart. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of windy bright afternoon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3643344575,
+   "width": 2048
+  },
+  "hsk-5__r07__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a great loom pavilion with silk streaming from it at golden hour. Time and weather: golden hour. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of inlaid stone terrace with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3299115885,
+   "width": 1536
+  },
+  "hsk-5__r07__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a quick little imp spirit riding a wooden weaving shuttle. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3352411096,
+   "width": 1536
+  },
+  "hsk-5__r07__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r07__boss"
+   ],
+   "seed": 2645199934,
+   "width": 1536
+  },
+  "hsk-5__r07__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of inlaid stone terrace, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 869614912,
+   "width": 1024
+  },
+  "hsk-5__r07__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a grand pavilion housing an enormous wooden loom with silk streaming out. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of golden hour, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4186038787,
+   "width": 1536
+  },
+  "hsk-5__r07__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a weaver's house. Top right: a thread storeroom. Bottom left: golden osmanthus tree. Bottom right: shuttles, thread cones and a woven mat. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of golden hour, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 360908321,
+   "width": 2048
+  },
+  "hsk-5__r08__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a garden of flower beds that look embroidered. Time and weather: soft spring morning. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of stitched-looking flower lawn with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1465677739,
+   "width": 1536
+  },
+  "hsk-5__r08__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a cute hedgehog spirit whose spines are silver needles with coloured threads. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 832162609,
+   "width": 1536
+  },
+  "hsk-5__r08__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r08__boss"
+   ],
+   "seed": 4013822799,
+   "width": 1536
+  },
+  "hsk-5__r08__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of stitched-looking flower lawn, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3966536337,
+   "width": 1024
+  },
+  "hsk-5__r08__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a round embroidery frame arch with a huge stitched flower. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft spring morning, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1786320581,
+   "width": 1536
+  },
+  "hsk-5__r08__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: an embroidery studio. Top right: a thread arbour. Bottom left: bright flower beds. Bottom right: an embroidery hoop, pincushion and coloured thread. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft spring morning, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3433239693,
+   "width": 2048
+  },
+  "hsk-5__r09__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: terraces of huge peonies under a pink sunrise. Time and weather: pink sunrise. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of terraced soil with petals with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2530388075,
+   "width": 1536
+  },
+  "hsk-5__r09__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a proud peacock spirit with a tail of peony blossoms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2549006469,
+   "width": 1536
+  },
+  "hsk-5__r09__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r09__boss"
+   ],
+   "seed": 1956339488,
+   "width": 1536
+  },
+  "hsk-5__r09__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of terraced soil with petals, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 4212629202,
+   "width": 1024
+  },
+  "hsk-5__r09__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a terrace pavilion surrounded by giant peony blooms. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of pink sunrise, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2885142789,
+   "width": 1536
+  },
+  "hsk-5__r09__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a gardener's lodge. Top right: a flower shade trellis. Bottom left: giant peonies. Bottom right: porcelain vases of cut peonies. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of pink sunrise, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 594963,
+   "width": 2048
+  },
+  "hsk-5__r10__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: rolling lavender hills with windmills. Time and weather: sunny violet day. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of lavender field soil with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1983568513,
+   "width": 1536
+  },
+  "hsk-5__r10__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a regal round bee queen spirit with a tiny crown and honey dipper. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3470558664,
+   "width": 1536
+  },
+  "hsk-5__r10__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r10__boss"
+   ],
+   "seed": 883211316,
+   "width": 1536
+  },
+  "hsk-5__r10__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of lavender field soil, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3094758327,
+   "width": 1024
+  },
+  "hsk-5__r10__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a violet-roofed windmill on a lavender hill. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of sunny violet day, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1260370927,
+   "width": 1536
+  },
+  "hsk-5__r10__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a beekeeper's cottage. Top right: a row of wooden beehives. Bottom left: lavender bushes. Bottom right: honey jars and a smoker. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of sunny violet day, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 138222459,
+   "width": 2048
+  },
+  "hsk-5__r11__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a meadow in a whirling storm of petals under violet clouds. Time and weather: stormy violet sky full of petals. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wind-swept petal carpet with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3082028353,
+   "width": 1536
+  },
+  "hsk-5__r11__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a swirling nine-tail-inspired fox spirit made partly of petals and wind. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1756073596,
+   "width": 1536
+  },
+  "hsk-5__r11__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r11__boss"
+   ],
+   "seed": 2936139867,
+   "width": 1536
+  },
+  "hsk-5__r11__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of wind-swept petal carpet, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2936887284,
+   "width": 1024
+  },
+  "hsk-5__r11__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an old stone pagoda in a swirl of petals. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2324784175,
+   "width": 1536
+  },
+  "hsk-5__r11__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a shuttered storm cottage. Top right: a wind shelter. Bottom left: bending blossom tree. Bottom right: overturned baskets and flying ribbons. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3298237413,
+   "width": 2048
+  },
+  "hsk-5__r12__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a street of tailor shops with fabric rolls and dress forms in evening lamps, no signs with writing. Time and weather: lantern-lit evening. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of cobbled shop lane with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 777413440,
+   "width": 1536
+  },
+  "hsk-5__r12__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a dapper dress-form mannequin spirit with a tape measure scarf and pincushion hat. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1497601249,
+   "width": 1536
+  },
+  "hsk-5__r12__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r12__boss"
+   ],
+   "seed": 3634307755,
+   "width": 1536
+  },
+  "hsk-5__r12__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of cobbled shop lane, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2524998449,
+   "width": 1024
+  },
+  "hsk-5__r12__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tailor's shop with a wide window of colourful gowns. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of lantern-lit evening, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 326304302,
+   "width": 1536
+  },
+  "hsk-5__r12__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a button shop. Top right: a fabric stall. Bottom left: potted azalea. Bottom right: fabric rolls, scissors and a measuring ribbon. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of lantern-lit evening, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1243094022,
+   "width": 2048
+  },
+  "hsk-5__r13__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a Silk Road caravan camp with tents and camels at sunset. Time and weather: desert-edge sunset. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of sandy ground with dry grass with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4023958656,
+   "width": 1536
+  },
+  "hsk-5__r13__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a cheerful camel trader spirit laden with silk bales and a bell collar. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4281638741,
+   "width": 1536
+  },
+  "hsk-5__r13__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r13__boss"
+   ],
+   "seed": 1127902916,
+   "width": 1536
+  },
+  "hsk-5__r13__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of sandy ground with dry grass, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2180743026,
+   "width": 1024
+  },
+  "hsk-5__r13__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large striped caravan tent with carpets and goods. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of desert-edge sunset, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3539852782,
+   "width": 1536
+  },
+  "hsk-5__r13__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small trade tent. Top right: a well with a wooden frame. Bottom left: desert tamarisk shrub. Bottom right: rolled carpets, silk bales and water jars. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of desert-edge sunset, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2259819672,
+   "width": 2048
+  },
+  "hsk-5__r14__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a bridge formed by flying magpies across a starry river of stars. Time and weather: starry night with the Milky Way. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pale stone with starlight with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3336808707,
+   "width": 1536
+  },
+  "hsk-5__r14__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a royal magpie spirit with a crown and long iridescent tail. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 982753755,
+   "width": 1536
+  },
+  "hsk-5__r14__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r14__boss"
+   ],
+   "seed": 933398347,
+   "width": 1536
+  },
+  "hsk-5__r14__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of pale stone with starlight, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3852079803,
+   "width": 1024
+  },
+  "hsk-5__r14__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an arched bridge made of many magpies under the Milky Way. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4224108653,
+   "width": 1536
+  },
+  "hsk-5__r14__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a star-watching pavilion. Top right: a wishing tree shelter. Bottom left: silver moon flowers. Bottom right: a table with fruit offerings and a needle case. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2356614529,
+   "width": 2048
+  },
+  "hsk-5__r15__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Silk Meadow: a high meadow under a silk-like aurora with a giant moth silhouette of light. Time and weather: aurora sky like flowing silk. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of shimmering meadow with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 124614339,
+   "width": 1536
+  },
+  "hsk-5__r15__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a majestic giant silk moth spirit with wide patterned wings and gentle large eyes. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2632231535,
+   "width": 1536
+  },
+  "hsk-5__r15__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-5__r15__boss"
+   ],
+   "seed": 2886191908,
+   "width": 1536
+  },
+  "hsk-5__r15__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of shimmering meadow, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 4074833656,
+   "width": 1024
+  },
+  "hsk-5__r15__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a celestial loom tower with ribbons rising into an aurora. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 977803181,
+   "width": 1536
+  },
+  "hsk-5__r15__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a moon-silk house. Top right: a floating lantern kiosk. Bottom left: glowing night blossoms. Bottom right: a golden spindle and starry silk bolts. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1088230687,
+   "width": 2048
+  },
+  "hsk-5__shared__clutter": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small cluster of lilac grey rocks. Top right: a tuft of soft meadow grass. Bottom left: a small patch of pink and violet flowers. Bottom right: a scatter of fallen petals and pebbles. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3743806677,
+   "width": 2048
+  },
+  "hsk-5__shared__extras": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a short fence section of carved wood draped with a silk ribbon. Top right: a small stone lamp with a petal shaped cap. Bottom left: a round flowering shrub. Bottom right: a stack of silk bolts and a basket. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1981348917,
+   "width": 2048
+  },
+  "hsk-5__shared__marker_off": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a slender carved post with a closed, unlit flower bud lantern hanging from it. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2817361196,
+   "width": 1024
+  },
+  "hsk-5__shared__marker_on": {
+   "height": 1024,
+   "prompt": "Edit <Picture 1>. Keep exactly the same object with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: the flower bud lantern has now opened its petals wide and glows warm pink.",
+   "refs": [
+    "out:hsk-5__shared__marker_off"
+   ],
+   "seed": 2333259158,
+   "width": 1024
+  },
+  "hsk-5__shared__pad": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one flat round stepping stone made of pale rose stone with a carved petal rim: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4178400965,
+   "width": 1024
+  },
+  "hsk-5__shared__path": {
+   "height": 1024,
+   "prompt": "A flat painted texture of pale rose coloured paving stones scattered with petals, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting.  Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 811479007,
+   "width": 1024
+  },
+  "hsk-5__shared__platform": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one large round raised arena platform made of pale rose stone with a carved petal rim, with a carved rim and a flat empty top face that appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: plum violet, blush pink, soft lavender, flowing silk fabric, warm golden accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2324929856,
+   "width": 1536
+  },
+  "hsk-5__shared__water": {
+   "height": 1024,
+   "prompt": "A flat painted texture of a soft sea of pink and violet evening clouds seen from above, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting.  Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2111556778,
+   "width": 1024
+  }
+ },
+ "tools": [
+  "ComfyUI, minimax_h3_image_pruned_int8_convrot.safetensors (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder"
+ ]
+}
