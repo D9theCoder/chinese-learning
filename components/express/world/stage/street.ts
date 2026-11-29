@@ -39,6 +39,7 @@ import {
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { loadModel, NOISE, seeded, UV_VERTEX } from "./kit";
+import { paintToon } from "./toon";
 
 /**
  * A planet's living lesson street (owner, 2026-11-26 & 2026-11-27: "the actual
@@ -365,6 +366,7 @@ function makeWillowWindMaterial(source: MeshToonMaterial, timeUniform: { value: 
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-willow-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -390,6 +392,7 @@ function makePineWindMaterial(source: MeshToonMaterial, timeUniform: { value: nu
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-pine-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -412,6 +415,7 @@ function makeRopeWindMaterial(source: MeshToonMaterial, timeUniform: { value: nu
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-rope-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -441,6 +445,7 @@ function makeBannerWindMaterial(
   mat.side = DoubleSide;
   mat.customProgramCacheKey = () => "street-banner-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
