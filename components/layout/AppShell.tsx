@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useChromeSize(header, nav);
   const current = (item: Destination) => (matchesDestination(pathname, item) ? ("page" as const) : undefined);
   return (
-    <TutorProvider disabled={worldScreen}>
+    <>
       <a
         className="fixed top-2 left-3 z-[100] bg-surface p-3 -translate-y-[150%] focus:translate-y-0"
         href="#main"
@@ -120,7 +120,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         ))}
       </SlidingGroup>
-      {tutorEnabled && !worldScreen ? <Tutor /> : null}
-    </TutorProvider>
+      {/* Mounted across navigations, so a conversation survives them; world screens only close it. */}
+      {tutorEnabled ? <TutorProvider disabled={worldScreen}>{worldScreen ? null : <Tutor />}</TutorProvider> : null}
+    </>
   );
 }

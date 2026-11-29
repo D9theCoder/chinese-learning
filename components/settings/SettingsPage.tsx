@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -24,7 +25,6 @@ import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
 import { AudioCredits } from "./AudioCredits";
-import { TutorSetting } from "./TutorSetting";
 import { tutorEnabled } from "@/lib/tutor/enabled";
 import { recordExportInitiated } from "@/lib/backup/status";
 import { LanguageSetting } from "./LanguageSetting";
@@ -32,6 +32,8 @@ import type { Params } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
+// The tutor is off in most builds; its settings load only where the section renders.
+const TutorSetting = dynamic(() => import("./TutorSetting").then((module) => module.TutorSetting));
 const cellClass = "border border-border px-2 py-1.5 text-left";
 const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 type SectionMeta = { id: string; label: string; icon: ComponentType<IconProps> };
