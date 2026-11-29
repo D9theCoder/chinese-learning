@@ -160,18 +160,25 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
             const place: CSSProperties = { left: pct(spot.x, layout.width), top: pct(spot.y, layout.height) };
             return (
               <li key={planet.id} className="pointer-events-none absolute inset-0">
-                {open || preview ? (
+                {preview && !isCurrent ? (
                   <Link
-                    href={preview ? `/express/${planet.id}` : "/express"}
+                    href={`/express/${planet.id}`}
+                    transitionTypes={["world-in"]}
+                    aria-label={t("{title}, lessons coming later", { title: planet.title })}
+                    className={cn(
+                      "pointer-events-auto absolute block -translate-1/2 rounded-full transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow",
+                      traveling && "opacity-0",
+                    )}
+                    style={{ ...place, width: `max(44px, ${pct(spot.size, layout.width)})`, aspectRatio: "1" }}
+                  >
+                    <PlanetGlobe planetId={planet.id} hidden={traveling} className="absolute inset-0 size-full" />
+                  </Link>
+                ) : open ? (
+                  <Link
+                    href="/express"
                     transitionTypes={["world-in"]}
                     onClick={isCurrent ? onTravel : undefined}
-                    aria-label={
-                      isCurrent
-                        ? t("{title}, you are here", { title: planet.title })
-                        : preview
-                          ? t("{title}, lessons coming later", { title: planet.title })
-                          : planet.title
-                    }
+                    aria-label={isCurrent ? t("{title}, you are here", { title: planet.title }) : planet.title}
                     aria-current={isCurrent ? "location" : undefined}
                     className={cn(
                       "pointer-events-auto absolute block -translate-1/2 rounded-full transition-transform duration-500 ease-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow",
