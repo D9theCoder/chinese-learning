@@ -2,6 +2,9 @@
 # settings of the official MiniMax-H3-Image template (6 steps, cfg 1, euler/simple).
 # A job: {"name", "prompt", "seed", "width", "height", "refs": ["file.png", "out:NAME"]}
 # Refs are <Picture 1>, <Picture 2>, ... in the prompt, in order.
+# Made for unattended runs: a job that already has its picture is skipped, and one
+# that fails is logged and left for the next pass. Run it detached on the VM:
+#     nohup python -u /content/generate.py >> /content/gen.log 2>&1 &
 import json, shutil, time, requests
 from pathlib import Path
 
@@ -31,23 +34,41 @@ def graph(job):
         nodes["4"]["inputs"][f"images.image_{index}"] = [str(10 + index), 0]
     return nodes
 
-for job in json.loads(Path("/content/jobs.json").read_text()):
+def run(job):
     target = out / f"{job['name']}.png"
-    if target.exists() and not job.get("redo"):
-        print(job["name"], "kept"); continue
+    missing = [ref for ref in job.get("refs", []) if ref.startswith("out:") and not (out / f"{ref[4:]}.png").exists()]
+    if missing:
+        print(job["name"], "SKIPPED, no source", missing); return
     prompt = graph(job)
     started = time.time()
     reply = requests.post(f"{API}/prompt", json={"prompt": prompt}, timeout=60).json()
     if "prompt_id" not in reply:
-        print(job["name"], "REJECTED", json.dumps(reply)[:1500]); continue
-    while True:
-        done = requests.get(f"{API}/history/{reply['prompt_id']}", timeout=30).json().get(reply["prompt_id"])
-        if done:
-            break
+        print(job["name"], "REJECTED", json.dumps(reply)[:1500]); return
+    done, errors = None, 0
+    while not done:
         time.sleep(3)
+        try:
+            done = requests.get(f"{API}/history/{reply['prompt_id']}", timeout=60).json().get(reply["prompt_id"])
+        except requests.RequestException as error:
+            errors += 1
+            if errors > 40:
+                print(job["name"], "LOST", error); return
+        if time.time() - started > 900:
+            print(job["name"], "TIMED OUT"); return
     images = done.get("outputs", {}).get("8", {}).get("images", [])
     if not images:
-        print(job["name"], "FAILED", json.dumps(done.get("status"))[:1800]); continue
+        print(job["name"], "FAILED", json.dumps(done.get("status"))[:1800]); return
     shutil.copy(Path("/content/ComfyUI/output") / images[0]["subfolder"] / images[0]["filename"], target)
-    (out / f"{job['name']}.png.json").write_text(json.dumps({"tool": "ComfyUI, MiniMax-H3-Image pruned bf16 (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder", "api_prompt": prompt}, indent=1))
+    (out / f"{job['name']}.png.json").write_text(json.dumps({"tool": "ComfyUI, MiniMax-H3-Image pruned bf16 (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder", "seconds": round(time.time() - started), "job": job, "api_prompt": prompt}, indent=1))
     print(f"{job['name']} done in {time.time() - started:.0f}s", flush=True)
+
+jobs = json.loads(Path("/content/jobs.json").read_text())
+for number, job in enumerate(jobs, start=1):
+    if (out / f"{job['name']}.png").exists() and not job.get("redo"):
+        continue
+    print(f"[{number}/{len(jobs)}]", end=" ", flush=True)
+    try:
+        run(job)
+    except Exception as error:  # one bad job must not stop the rest
+        print(job["name"], "ERROR", repr(error)[:600], flush=True)
+print("ALL DONE", len(list(out.glob("*.png"))), "pictures", flush=True)
