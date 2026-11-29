@@ -55,7 +55,8 @@ const fakeCanvasContext = {
 beforeEach(async () => {
   delete document.documentElement.dataset.celebrations;
   stubMatchMedia(false);
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(fakeCanvasContext);
+  // `as never`: PixiJS brings WebGPU types, which add a `getContext` overload.
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(fakeCanvasContext as never);
   await db.quizSessions.clear();
   await db.quizResults.clear();
 });
