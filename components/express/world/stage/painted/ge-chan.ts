@@ -11,7 +11,6 @@ const MANIFEST = "/world/cast/ge-chan-puppet.json";
 const HEIGHT = 96;
 /** A warm touch so the clean illustration sits in the dusk light. */
 const TINT = 0xfff3e6;
-const BLEND_SECONDS = 0.22;
 const HOP_PERIOD = 0.6;
 
 const IDLE: GeChanExpression = { clip: "idle", eyes: "eye-neutral", mouth: "mouth-smile", blink: true };
@@ -20,13 +19,6 @@ const HOP: GeChanExpression = { clip: "hop", eyes: "eye-happy", mouth: "mouth-op
 
 type Pose = ReturnType<typeof evaluatePuppetPose>;
 type Point = readonly [number, number];
-
-function mix(from: Pose, to: Pose, t: number): Pose {
-  const eased = 1 - (1 - t) ** 3;
-  const pose = { ...to };
-  for (const key of Object.keys(pose) as (keyof Pose)[]) pose[key] = from[key] + (to[key] - from[key]) * eased;
-  return pose;
-}
 
 export async function createGeChan(): Promise<PaintedGeChan> {
   const response = await fetch(MANIFEST);
@@ -116,10 +108,7 @@ export async function createGeChan(): Promise<PaintedGeChan> {
 
   let progress: number | null = null;
   let cheering = false;
-  let playing: GeChanExpression | null = null;
-  let shown = evaluatePuppetPose(IDLE.clip, 0, false);
-  let blend: { from: Pose; since: number } | null = null;
-  apply(shown);
+  apply(evaluatePuppetPose(IDLE.clip, 0, false));
 
   return {
     view,
@@ -130,23 +119,14 @@ export async function createGeChan(): Promise<PaintedGeChan> {
       cheering = on;
     },
     update(time, animated) {
+      // Poses change at once. An eased change would run on the stage clock, which
+      // stands still on software renderers and with ambient motion off.
       const expression = progress !== null ? HOP : cheering ? CHEER : IDLE;
-      if (expression !== playing) {
-        // The first pose is taken at once; later changes ease across.
-        blend = playing && animated ? { from: shown, since: time } : null;
-        playing = expression;
-      }
-      let pose =
+      apply(
         progress !== null
           ? evaluatePuppetPose(HOP.clip, progress * HOP_PERIOD, animated)
-          : evaluatePuppetPose(expression.clip, time, animated);
-      if (blend) {
-        const t = Math.min(1, Math.max(0, (time - blend.since) / BLEND_SECONDS));
-        if (t < 1 && animated) pose = mix(blend.from, pose, t);
-        else blend = null;
-      }
-      shown = pose;
-      apply(pose);
+          : evaluatePuppetPose(expression.clip, time, animated),
+      );
       const face = faceAtTime(expression, time, animated);
       eyes.texture = cell(face.eyes);
       mouth.texture = cell(face.mouth);

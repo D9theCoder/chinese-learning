@@ -122,7 +122,7 @@ const ARENA = [
 ] as const;
 
 function planBoss(index: number, point: Point, desktop: boolean): BossPlan {
-  const bossScale = desktop ? 0.92 : 0.85;
+  const bossScale = desktop ? 1.06 : 1;
   // The boss's link is centred on his body; his feet and platform are below it.
   const x = point.x;
   const y = point.y + (desktop ? 80 : 72);
@@ -140,10 +140,11 @@ const LANDMARKS: Record<string, { name: string; phone: Spot[]; desktop: Spot[] }
   // The Hello Gate stands where the road comes into town, below the first stop.
   "hsk-1-r01": {
     name: "gate",
+    // Only a strip of ground lies below the first stop: small enough to show whole.
     phone: [
-      { dx: -204, dy: 96, scale: 0.64 },
-      { dx: -208, dy: 104, scale: 0.56 },
-      { dx: -214, dy: 112, scale: 0.48 },
+      { dx: -204, dy: 58, scale: 0.56 },
+      { dx: -210, dy: 58, scale: 0.5 },
+      { dx: -214, dy: 58, scale: 0.44 },
     ],
     desktop: [
       { dx: 292, dy: 146, scale: 1.04 },
@@ -160,9 +161,8 @@ function planGate(input: PlanInput, keep: readonly Box[]): Placed | null {
   const frame = landmark && input.frames[landmark.name];
   if (!landmark || !first || !frame) return null;
   for (const spot of input.desktop ? landmark.desktop : landmark.phone) {
-    let y = first.y + spot.dy;
-    // On a short window the gate climbs to stay in view; the phone's trail scrolls instead.
-    if (input.desktop) y = Math.min(y, input.floor - 8);
+    // Where there is little ground below, the gate climbs to keep its feet in view.
+    const y = Math.min(first.y + spot.dy, input.floor - 8);
     const gate = { name: landmark.name, x: first.x + spot.dx, y, scale: spot.scale };
     const box = spriteBox(frame, gate.x, gate.y, gate.scale);
     // The frame's corners are empty: only its middle must stay off the stops.

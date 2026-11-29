@@ -6,9 +6,6 @@ import type { PaintedActor } from "./types";
 // bends to swing the hanging arms and the tassel, so no layered parts are needed.
 
 const HOVER = 8;
-// The trail leaves little room above the boss's stop, so it floats over the
-// front of its platform rather than above the middle.
-const DROP = 36;
 const COLUMNS = 13;
 const ROWS = 15;
 
@@ -60,15 +57,14 @@ export function createBoss(sheet: Spritesheet, defeated: boolean): PaintedActor 
       const lunge = !defeated && animated && cycle > 4.7 ? Math.sin(((cycle - 4.7) / 0.8) * Math.PI) : 0;
       const lift = HOVER + bob * 4;
 
-      body.position.set(0, DROP - lift + lunge * 5);
-      shadow.position.set(0, DROP);
+      body.position.set(0, -lift + lunge * 5);
       body.rotation = Math.sin(t * 0.9) * 0.045;
       const breath = 1 + Math.sin(t * 2.2) * 0.012 + lunge * 0.07;
       body.scale.set(breath * (animated ? 1 + Math.sin(t * 3.2) * 0.006 : 1), breath);
 
       shadow.width = width * (0.62 - bob * 0.04);
       shadow.height = shadow.width * 0.34;
-      aura.position.set(0, DROP - lift - height * 0.5);
+      aura.position.set(0, -lift - height * 0.5);
       const pulse = 1 + Math.sin(t * 2.2) * 0.07 + lunge * 0.2;
       aura.width = aura.height = width * 1.7 * pulse;
       aura.alpha = (defeated ? 0.3 : 0.36) + lunge * 0.2;

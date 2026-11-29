@@ -38,8 +38,8 @@ function dusked(depth: number, shade = 0) {
   return (mix(0xb2) << 16) | (mix(0xbe) << 8) | mix(0xda);
 }
 const LAMPLIGHT = 0xffa640;
-/** The glow a lit post or arena lamp keeps at rest; the flare of catching light comes on top. */
-const REST_HALO = 0.5;
+/** A lamp at rest glows through the atmosphere; this halo is only the flare of catching light. */
+const REST_HALO = 0;
 
 /** A lantern post that can be dark, catching light or lit. */
 type Lamp = { lit: Sprite; unlit: Sprite | null; halo: Sprite; haloSize: number };
@@ -157,7 +157,6 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
         flat.addChild(ring);
       }
     }
-    shadow(x + 4, y + 2, 92 * bossScale, 34 * bossScale, 0.5);
     boss = createBoss(sheet, cleared);
     const holder = new Container();
     holder.position.set(x, y);
@@ -222,6 +221,7 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
   flat.addChild(geShadow);
   const rest: Point | undefined = plan.stands[anchor];
   if (rest) standing.addChild(geChan.view);
+  geChan.setCheer(cleared);
 
   stand.addChild(standing);
 

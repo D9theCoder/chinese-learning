@@ -49,8 +49,8 @@ SPRITES: dict[str, tuple[int, tuple[float, float], list[tuple[float, float]]]] =
     "tuft": (28, (0.5, 0.92), []),
     "flowers": (32, (0.5, 0.9), []),
     "pebbles": (32, (0.5, 0.7), []),
-    "boss": (84, (0.5, 0.98), []),
-    "boss_defeated": (84, (0.5, 0.98), []),
+    "boss": (104, (0.5, 0.98), []),
+    "boss_defeated": (104, (0.5, 0.98), []),
 }
 # The brightest greenery is dimmed into the dusk.
 DIM = {"bush": 0.78, "tuft": 0.9, "flowers": 0.9, "rock": 0.92}
