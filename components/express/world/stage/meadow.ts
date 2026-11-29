@@ -281,6 +281,7 @@ void main() {
 /** Still dusk water: the sky in it, slow rings from two spots, a lantern glint, a pale shore. */
 const WATER_FRAGMENT = /* glsl */ `
 uniform float uTime;
+uniform float uSpark;
 uniform vec3 uDeep;
 uniform vec3 uSky;
 uniform vec3 uGlint;
@@ -315,7 +316,7 @@ void main() {
   // Stars of light on the ripples.
   vec2 sg = q * 26.0;
   float spark = step(0.94, fract(sin(dot(floor(sg), vec2(12.9898, 78.233))) * 43758.5453)) * (1.0 - smoothstep(0.1, 0.28, length(fract(sg) - 0.5)));
-  col += uSky * spark * (0.35 + 0.35 * sin(uTime * 2.0 + floor(sg).x * 3.0)) * step(r, 0.8);
+  col += uSky * uSpark * spark * (0.35 + 0.35 * sin(uTime * 2.0 + floor(sg).x * 3.0)) * step(r, 0.8);
   col = mix(col, uShore, smoothstep(0.8, 0.95, r) * 0.7);
   gl_FragColor = vec4(col, 1.0 - smoothstep(0.95, 1.0, r));
 }
@@ -330,6 +331,7 @@ export function makePond(kit: RegionKit, radius: number, depth: number) {
     fragmentShader: WATER_FRAGMENT,
     uniforms: {
       uTime: { value: 0 },
+      uSpark: { value: 1 },
       uDeep: { value: new Color("#173a4f") },
       uSky: { value: new Color(kit.light.sky).lerp(new Color("#4f7fae"), 0.72) },
       uGlint: { value: new Color(kit.street.lamp) },
@@ -347,8 +349,10 @@ export function makePond(kit: RegionKit, radius: number, depth: number) {
   group.add(mesh);
   return {
     group,
-    setTime: (time: number) => {
+    setTime: (time: number, animated = true) => {
       material.uniforms.uTime.value = time;
+      // Sparkles belong to moving water only; a still frame leaves them out.
+      material.uniforms.uSpark.value = animated ? 1 : 0;
     },
     dispose: () => (geometry.dispose(), material.dispose()),
   };

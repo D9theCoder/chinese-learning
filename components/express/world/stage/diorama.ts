@@ -251,7 +251,7 @@ type Built = {
   shadow: Mesh | null;
   boss: BossRig | null;
   /** Water, mist and anything else that moves with the clock. */
-  tickers: { setTime(time: number): void }[];
+  tickers: { setTime(time: number, animated?: boolean): void }[];
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
@@ -1090,7 +1090,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const resting = current === built && !leaving && !shifted && !current.hop && current.ignitions.every((ignition) => ignition.progress >= 1);
       shifted = false;
       if (current.boss) animateBoss(current.boss, time);
-      for (const ticker of current.tickers) ticker.setTime(time);
+      for (const ticker of current.tickers) ticker.setTime(time, motion);
       if (current.mascotPuppet) {
         animateGeChanPuppet(current.mascotPuppet, time, { animated: motion, deterministic: false });
       }
