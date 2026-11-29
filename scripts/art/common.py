@@ -649,7 +649,7 @@ def bake_corner_shading(
     seen: dict[tuple, float] = {}
 
     for polygon in mesh.polygons:
-        lamp = "paper" in names[polygon.material_index] if names else False
+        lamp = any(word in names[polygon.material_index] for word in ("lantern_paper", "ember")) if names else False
         centre = Vector(polygon.center)
         for loop_index in polygon.loop_indices:
             vertex = mesh.loops[loop_index].vertex_index

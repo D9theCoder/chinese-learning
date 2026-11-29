@@ -29,6 +29,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
+    bake_corner_shading,
     catmull_rom_samples,
     clear_scene,
     count_triangles,
@@ -42,6 +43,7 @@ from common import (
     make_material,
     make_swept_clump,
     render_turntable_previews,
+    slim_glb,
 )
 
 OUT_GLB = "public/world/models/boss-hsk1.glb"
@@ -52,6 +54,8 @@ BODY_RADII = (0.43, 0.40, 0.33)
 # The body's silhouette is a little fuller than an ellipsoid (cos^0.84).
 BODY_POWER = 0.84
 PLEATS = 10
+# Raised from 10k on 2026-11-29 for the owner's call for more detail.
+BUDGET = 20000
 
 # The gate roof: ridge height, half width and half depth.
 EAVE_RIDGE_Z = 1.215
@@ -177,6 +181,38 @@ def build_body(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
             ctrl.append((p.x, p.y, p.z, 0.013, 0.013))
         parts.append(make_swept_clump(f"rib_{k}", ctrl, ring_segments=5, mat=mats["gold"]))
 
+    # Gold studs along every rib, and a cloud scroll on each flank.
+    for k in range(1, 8):
+        az = math.radians(45.0 * k)
+        for el in (-48.0, -22.0, 22.0, 48.0):
+            p = project_to_lantern(az, math.radians(el), 0.016)
+            parts.append(make_ellipsoid(f"stud_{k}_{int(el)}", (0.016, 0.016, 0.016), tuple(p), segments=6, rings=4, mat=mats["gold"]))
+    for sx in (1.0, -1.0):
+        for lift, size in ((-6.0, 1.0), (-34.0, 0.7)):
+            curl = []
+            for i in range(15):
+                t = i / 14.0
+                turn = math.pi * 2.6 * t
+                reach = 9.5 * size * (1.0 - 0.72 * t)
+                az = sx * math.radians(67.5 + reach * math.cos(turn))
+                el = math.radians(lift + reach * 0.72 * math.sin(turn))
+                curl.append((az, el, 0.0085 * (1.0 - 0.55 * t)))
+            parts.append(surface_tube(f"cloud_{int(sx)}_{int(lift)}", curl, 0.006, mats["gold"], subdivisions=2, ring_segments=5))
+    # Thin gold hoops above and below the face.
+    for el in (62.0, -61.0):
+        hoop = []
+        for i in range(25):
+            p = project_to_lantern(math.tau * i / 24, math.radians(el), 0.004)
+            hoop.append((p.x, p.y, p.z, 0.0085, 0.0085))
+        parts.append(make_swept_clump(f"hoop_{int(el)}", hoop, ring_segments=5, mat=mats["gold"], cap_start=False, cap_end=False))
+
+    # Bead strings hanging from the lower collar, clear of the face and tassel.
+    for k in range(10):
+        ang = math.tau * k / 10.0
+        x, y = 0.196 * math.cos(ang), 0.196 * math.sin(ang)
+        for j, (z, r, key) in enumerate(((0.392, 0.012, "gold"), (0.368, 0.014, "lacquer_red"), (0.342, 0.011, "gold"))):
+            parts.append(make_ellipsoid(f"fringe_{k}_{j}", (r, r, r), (x, y, z), segments=6, rings=4, mat=mats[key]))
+
     # Lower collar: stepped lacquer and gold, with a ring of gold beads.
     parts.append(make_lathe(
         "body_bot_cap",
@@ -262,6 +298,21 @@ def build_eave(mats: dict[str, bpy.types.Material]) -> list[bpy.types.Object]:
         make_swept_clump("eave_ridge", ridge, ring_segments=6, mat=mats["gold"]),
         make_swept_clump("eave_trim", trim, ring_segments=6, mat=mats["gold"]),
     ]
+    # Rows of round tiles down both slopes, each ending in a gold eave tile.
+    for i in range(11):
+        u = -0.85 + 1.7 * i / 10
+        flare = 1.0 + 0.12 * abs(u) ** 3
+        for face in (-1.0, 1.0):
+            row = [(u * EAVE_HALF_W, face * v * EAVE_HALF_D * flare, eave_top_z(u, v) + 0.006, 0.012, 0.012) for v in (0.08, 0.4, 0.72, 1.0)]
+            parts.append(make_swept_clump(f"tile_{i}_{int(face)}", row, ring_segments=5, mat=mats["slate"]))
+            parts.append(make_ellipsoid(f"tile_end_{i}_{int(face)}", (0.014, 0.008, 0.014), (u * EAVE_HALF_W, face * EAVE_HALF_D * flare, eave_top_z(u, 1.0) + 0.002), segments=6, rings=4, mat=mats["gold"]))
+    # A small curled beast at each end of the ridge, and a pearl at its middle.
+    for sx in (-1.0, 1.0):
+        z = eave_top_z(0.78, 0.0)
+        curl = [(sx * 0.265, 0.0, z + 0.012, 0.020, 0.018), (sx * 0.292, 0.0, z + 0.050, 0.017, 0.015),
+                (sx * 0.270, 0.0, z + 0.078, 0.012, 0.011), (sx * 0.242, 0.0, z + 0.066, 0.004, 0.004)]
+        parts.append(make_swept_clump(f"beast_{int(sx)}", catmull_rom_samples(curl, 3), ring_segments=6, mat=mats["gold_deep"]))
+    parts.append(make_ellipsoid("ridge_pearl", (0.026, 0.026, 0.026), (0.0, 0.0, EAVE_RIDGE_Z + 0.03), segments=8, rings=6, mat=mats["lacquer_red"]))
     return parts
 
 
@@ -283,6 +334,12 @@ def build_crown(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
             center=(0.176 * math.cos(ang), 0.176 * math.sin(ang), 0.0),
             mat=mats["gold"],
         ))
+    # Crossed bars between the struts, a window screen round the core.
+    for k in range(8):
+        a0, a1 = math.tau * (k + 0.5) / 8.0, math.tau * (k + 1.5) / 8.0
+        for z0, z1 in ((1.058, 1.106), (1.106, 1.058)):
+            bar = [(0.176 * math.cos(a0 + (a1 - a0) * t), 0.176 * math.sin(a0 + (a1 - a0) * t), z0 + (z1 - z0) * t, 0.0045, 0.0045) for t in (0.0, 0.5, 1.0)]
+            parts.append(make_swept_clump(f"screen_{k}_{int(z0 * 1000)}", bar, ring_segments=4, mat=mats["gold"]))
     # Cap above the gallery, carrying the roof.
     parts.append(make_lathe("crown_flange_high", [(0.0, 1.118), (0.236, 1.122), (0.244, 1.140), (0.205, 1.146)], segments=24, mat=mats["gold"], cap_bottom=True, cap_top=False))
     parts.append(make_lathe("crown_cap", [(0.205, 1.144), (0.196, 1.176), (0.0, 1.190)], segments=24, mat=mats["lacquer"], cap_bottom=False, cap_top=False))
@@ -339,7 +396,10 @@ def build_horns(mats: dict[str, bpy.types.Material]) -> tuple[bpy.types.Object, 
             (sx * 0.386, -0.010, 1.436, 0.016, 0.016),
             (sx * 0.336, 0.000, 1.482, 0.004, 0.004),
         ]
-        horn = make_swept_clump(f"horn_{side}", catmull_rom_samples(ctrl, 3), ring_segments=8, mat=mats["gold"])
+        pieces = [make_swept_clump(f"horn_{side}_stem", catmull_rom_samples(ctrl, 3), ring_segments=8, mat=mats["gold"])]
+        for i, (x, y, z, r, _) in enumerate(ctrl[:3]):
+            pieces.append(make_ellipsoid(f"horn_{side}_band_{i}", (r * 1.22, r * 1.22, r * 0.42), (x, y, z), rotation=(0.0, sx * 0.5 * i, 0.0), segments=8, rings=4, mat=mats["gold_deep"]))
+        horn = join_objects(pieces, f"horn_{side}")
         set_origin(horn, base)
         horns[side] = horn
     return horns["l"], horns["r"]
@@ -364,7 +424,14 @@ def build_bells(mats: dict[str, bpy.types.Material]) -> tuple[bpy.types.Object, 
             cap_bottom=False,
         )
         clapper = make_ellipsoid(f"bell_clapper_{side}", radii=(0.012, 0.012, 0.012), location=(x, y, top - 0.106), segments=6, rings=4, mat=mats["lacquer_red"])
-        obj = join_objects([cord, bell, clapper], f"bell_{side}")
+        lip = make_lathe(f"bell_lip_{side}", [(0.037, top - 0.094), (0.042, top - 0.098), (0.036, top - 0.103)], segments=12, center=(x, y, 0.0), mat=mats["gold_deep"], cap_bottom=False, cap_top=False)
+        # A paper wind slip on a thread under the clapper.
+        thread = make_lathe(f"bell_thread_{side}", [(0.003, top - 0.136), (0.003, top - 0.106)], segments=4, center=(x, y, 0.0), mat=mats["gold_deep"])
+        slip = bmesh.new()
+        slip.faces.new([slip.verts.new(p) for p in ((x - 0.017, y, top - 0.136), (x + 0.017, y, top - 0.136), (x + 0.017, y, top - 0.206), (x, y, top - 0.192), (x - 0.017, y, top - 0.206))])
+        back = bmesh.new()
+        back.faces.new([back.verts.new(p) for p in ((x - 0.017, y + 0.003, top - 0.206), (x, y + 0.003, top - 0.192), (x + 0.017, y + 0.003, top - 0.206), (x + 0.017, y + 0.003, top - 0.136), (x - 0.017, y + 0.003, top - 0.136))])
+        obj = join_objects([cord, bell, clapper, lip, thread, make_bmesh_object(f"bell_slip_{side}", slip, mat=mats["talisman_paper"], smooth=False), make_bmesh_object(f"bell_slip_b_{side}", back, mat=mats["talisman_paper"], smooth=False)], f"bell_{side}")
         set_origin(obj, (x, y, top))
         bells[side] = obj
     return bells["l"], bells["r"]
@@ -409,6 +476,10 @@ def build_talisman(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
             subdivisions=1,
             ring_segments=5,
         ))
+    # A cinnabar border down both long edges and a bar at the foot.
+    for sx in (-1.0, 1.0):
+        parts.append(surface_tube(f"talisman_edge_{int(sx)}", [(sx * half_w * 0.76, el, 0.0030) for el in els], 0.023, mats["talisman_seal"], subdivisions=1, ring_segments=4))
+    parts.append(surface_tube("talisman_foot", [(a, math.radians(22.5), 0.0034) for a in (-half_w * 0.76, 0.0, half_w * 0.76)], 0.024, mats["talisman_seal"], subdivisions=1, ring_segments=4))
     # Gold clip at the top.
     clip_at = project_to_lantern(0.0, math.radians(58.5), 0.024)
     parts.append(make_ellipsoid("talisman_clip", radii=(0.05, 0.016, 0.014), location=tuple(clip_at), segments=8, rings=4, mat=mats["gold"]))
@@ -576,7 +647,23 @@ def build_ropes(mats: dict[str, bpy.types.Material]) -> tuple[bpy.types.Object, 
             pleat_count=8,
             pleat_depth=0.007,
         )
-        rope = join_objects([knob, cord, bead, tassel_cone], f"rope_{side}")
+        braid = []
+        path = catmull_rom_samples(ctrl, 8)
+        for strand in range(2):
+            wound = []
+            for i, (x, y, z, r, _) in enumerate(path):
+                turn = i * 0.85 + math.pi * strand
+                wound.append((x + 0.019 * math.cos(turn) * 0.5, y + 0.021 * math.sin(turn), z + 0.019 * math.cos(turn) * 0.8, 0.007, 0.007))
+            braid.append(make_swept_clump(f"rope_braid_{side}_{strand}", wound, ring_segments=4, mat=mats["gold_deep"]))
+        threads = []
+        for k in range(14):
+            ang = math.tau * k / 14.0
+            c, d = math.cos(ang), math.sin(ang)
+            tail = [(sx * 0.558 + 0.044 * c, -0.030 + 0.044 * d, 0.360, 0.008, 0.008), (sx * 0.558 + 0.070 * c, -0.030 + 0.070 * d, 0.318, 0.007, 0.007),
+                    (sx * 0.558 + 0.078 * c, -0.030 + 0.078 * d, 0.272 - 0.020 * (k % 2), 0.002, 0.002)]
+            threads.append(make_swept_clump(f"rope_thread_{side}_{k}", tail, ring_segments=4, mat=mats["gold" if k % 2 else "gold_deep"]))
+        wrap = make_lathe(f"rope_wrap_{side}", [(0.030, 0.424), (0.034, 0.432), (0.028, 0.440)], segments=10, center=(sx * 0.558, -0.030, 0.0), mat=mats["lacquer_red"], cap_bottom=False, cap_top=False)
+        rope = join_objects([knob, cord, bead, tassel_cone, wrap, *braid, *threads], f"rope_{side}")
         set_origin(rope, socket)
         ropes[side] = rope
     return ropes["l"], ropes["r"]
@@ -604,6 +691,11 @@ def build_tassel(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
         ]
         mat = mats["cinnabar"] if i % 2 == 1 else mats["gold"]
         parts.append(make_swept_clump(f"tail_strand_{i}", catmull_rom_samples(ctrl, 3), ring_segments=6, mat=mat))
+        # Two finer threads beside each swooping strand.
+        for j, spread in enumerate((-0.026, 0.026)):
+            fine = [(0.0, 0.0, 0.288, 0.007, 0.007), (dx * 0.35 + spread * 0.7, dy * 0.35, 0.205, 0.009, 0.009),
+                    (dx * 0.8 + spread, dy * 0.8, (0.20 + dz) * 0.5, 0.007, 0.007), (dx + spread * 1.1, dy, dz + 0.012, 0.002, 0.002)]
+            parts.append(make_swept_clump(f"tail_fine_{i}_{j}", catmull_rom_samples(fine, 3), ring_segments=4, mat=mats["gold_deep" if i % 2 == 0 else "lacquer_red"]))
     tassel = join_objects(parts, "tassel")
     set_origin(tassel, attach)
     return tassel
@@ -645,8 +737,8 @@ def main() -> None:
     objs = [body, inner_flame, crown, horn_l, horn_r, bell_l, bell_r, talisman, face_fierce, face_friendly, rope_l, rope_r, tassel]
     tris = count_triangles(objs)
     print("Triangles by node: " + ", ".join(f"{o.name} {count_triangles([o])}" for o in objs))
-    print(f"Boss HSK-1 triangle count: {tris} (budget <= 10000)")
-    assert tris <= 10000, f"Exceeded 10k triangle budget: {tris}"
+    print(f"Boss HSK-1 triangle count: {tris} (budget <= {BUDGET})")
+    assert tris <= BUDGET, f"Exceeded the triangle budget: {tris}"
 
     # Previews: the fierce boss turning, then the redeemed face from the front.
     face_friendly.hide_render = True
@@ -672,9 +764,14 @@ def main() -> None:
     face_fierce.hide_render = False
     make_contact_sheet(paths, os.path.join(PREVIEW_DIR, "contact.png"), cols=3)
 
-    export_glb(OUT_GLB, export_animations=False)
+    # Soft shading in the corners; the faces stay flat and clean.
+    for obj in objs:
+        if not obj.name.startswith("face_") and obj.name != "inner_flame":
+            bake_corner_shading(obj, ground=False, reach=0.12, floor=0.55, jitter=0.0)
+    export_glb(OUT_GLB, export_animations=False, vertex_colors=True)
+    slim_glb(OUT_GLB)
     summary = inspect_glb(OUT_GLB)
-    assert summary["triangles"] <= 10000, f"GLB tris exceeded 10k: {summary['triangles']}"
+    assert summary["triangles"] <= BUDGET, f"GLB tris over budget: {summary['triangles']}"
     expected_nodes = {
         "body", "inner_flame", "crown", "horn_l", "horn_r", "bell_l", "bell_r",
         "talisman", "face_fierce", "face_friendly", "rope_l", "rope_r", "tassel",
