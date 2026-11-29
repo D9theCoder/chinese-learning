@@ -35,8 +35,8 @@ SPRITES: dict[str, tuple[int, tuple[float, float], list[tuple[float, float]]]] =
     "house": (150, (0.5, 0.8), [(0.05, 0.53), (0.5, 0.68), (0.95, 0.51)]),
     "willow": (128, (0.49, 0.96), []),
     "gate": (230, (0.54, 0.9), [(0.18, 0.31), (0.37, 0.38), (0.83, 0.23), (0.92, 0.32), (0.81, 0.36), (0.05, 0.53), (0.18, 0.59), (0.32, 0.54)]),
-    "boss": (124, (0.5, 0.98), []),
-    "boss_defeated": (124, (0.5, 0.98), []),
+    "boss": (84, (0.5, 0.98), []),
+    "boss_defeated": (84, (0.5, 0.98), []),
 }
 # Stand-ins until their painted versions exist.
 STAND_INS = {"platform": "pad"}
