@@ -51,7 +51,7 @@ def seed(name: str) -> int:
 
 
 # Pictures painted again from a new seed after review.
-TAKES = {"hsk-1__r05__backdrop": 2, "hsk-1__r09__backdrop": 2, "hsk-1__r12__backdrop": 2}
+TAKES = {"hsk-1__r05__backdrop": 2, "hsk-1__r09__backdrop": 2, "hsk-1__r12__backdrop": 2, "hsk-5__r02__backdrop": 2, "hsk-4__r02__ground": 3}
 
 
 def job(name: str, prompt: str, size: int, kind: str, refs: list[str] | None = None) -> dict:
