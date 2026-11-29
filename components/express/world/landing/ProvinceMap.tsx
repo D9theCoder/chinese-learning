@@ -222,7 +222,8 @@ export function ProvinceMap({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "pointer-events-none absolute top-full z-0 mt-1 w-32 rounded-lg bg-night px-2.5 py-1.5 text-center leading-snug shadow-lg",
+                        // A plaque widens for a long word (Chrysanthemum) instead of splitting it.
+                        "pointer-events-none absolute top-full z-0 mt-1 w-32 min-w-min rounded-lg bg-night px-2.5 py-1.5 text-center leading-snug wrap-normal shadow-lg",
                         // On a phone, plaques by the coast lean inward so they stay on the screen.
                         phoneX < 30 ? "left-0" : phoneX > 70 ? "right-0" : "left-1/2 -translate-x-1/2",
                         "sm:right-auto sm:left-1/2 sm:-translate-x-1/2",
