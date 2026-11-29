@@ -33,6 +33,8 @@ export type TrailPlan = {
   width: number;
   height: number;
   floor: number;
+  /** How far down the ground is dressed: past the floor, so a taller window finds it unchanged. */
+  reach: number;
   points: Point[];
   /** Pads under every stop but the boss. */
   pads: (Point & { index: number; scale: number })[];
@@ -254,8 +256,8 @@ const FLAT: Kind[] = [
 
 type Standing = { x: number; y: number; r: number };
 
-function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Point[], seeds: Standing[]): Prop[] {
-  const { width, floor, desktop, frames } = input;
+function planScenery(input: PlanInput, reach: number, keep: readonly Box[], path: readonly Point[], seeds: Standing[]): Prop[] {
+  const { width, desktop, frames } = input;
   const random = seededRandom(`${input.regionKey}:${desktop ? "d" : "p"}`);
   const samples = samplePath(path, 12);
   const placed: Standing[] = [...seeds];
@@ -266,7 +268,7 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
   const tryPlace = (kind: Kind, x: number, y: number): boolean => {
     const frame = frames[kind.name];
     if (!frame) return false;
-    const scale = between(...kind.scale) * shrink * (0.86 + 0.2 * depthAt(y, floor));
+    const scale = between(...kind.scale) * shrink * (0.86 + 0.2 * depthAt(y, reach));
     const radius = kind.radius * scale;
     const box = spriteBox(frame, x, y, scale);
     const air = (box.x1 - box.x0) * (kind.air ?? 0);
@@ -277,8 +279,8 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
     const seen = Math.min(width, solid.x1) - Math.max(0, solid.x0);
     if (seen < (solid.x1 - solid.x0) * 0.34) return false;
     if (keep.some((other) => overlaps(solid, other))) return false;
-    const reach = kind.clear * shrink;
-    if (samples.some((p) => Math.hypot(p.x - x, (p.y - y) / SQUASH) < reach)) return false;
+    const clear = kind.clear * shrink;
+    if (samples.some((p) => Math.hypot(p.x - x, (p.y - y) / SQUASH) < clear)) return false;
     // Nothing it raises may hang over the path either.
     if (!kind.flat && samples.some((p) => p.x > solid.x0 - 18 && p.x < solid.x1 + 18 && p.y > solid.y0 - 8 && p.y < solid.y1 + 14)) return false;
     if (placed.some((other) => Math.hypot(other.x - x, (other.y - y) / SQUASH) < other.r + radius)) return false;
@@ -290,7 +292,7 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
   /** Jittered grid cells over the whole ground, in a seeded order. */
   const cells = (stepX: number, stepY: number): Point[] => {
     const out: Point[] = [];
-    for (let gy = -10; gy < floor + 150; gy += stepY) {
+    for (let gy = -10; gy < reach; gy += stepY) {
       for (let gx = -70; gx < width + 90; gx += stepX) out.push({ x: gx + between(-0.4, 0.4) * stepX, y: gy + between(-0.4, 0.4) * stepY });
     }
     for (let i = out.length - 1; i > 0; i--) {
@@ -324,7 +326,8 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
     for (let i = 0; i < 3 && small.length; i++) tryPlace(small[Math.floor(random() * small.length)], at.x + between(-90, 90) * shrink, at.y + between(6, 34));
   };
 
-  const area = Math.max(1, (width * floor) / (desktop ? 720_000 : 270_000));
+  // Caps grow with the ground dressed, so it is as dense on any trail.
+  const area = Math.max(1, (width * reach) / (desktop ? 720_000 : 270_000));
   fill(HOUSES, desktop ? 118 : 58, desktop ? 96 : 62, Math.round((desktop ? 8 : 5) * area), garden);
   fill(TREES, desktop ? 84 : 52, desktop ? 72 : 56, Math.round((desktop ? 9 : 7) * area));
   fill(SMALL, 56, 48, Math.round((desktop ? 28 : 12) * area));
@@ -333,11 +336,11 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
 }
 
 /** Soft blotches of darker and mossier ground, so the tile does not repeat to the eye. */
-function planPatches(input: PlanInput): Patch[] {
+function planPatches(input: PlanInput, reach: number): Patch[] {
   const random = seededRandom(`${input.regionKey}:ground`);
   const tones: Patch["tone"][] = ["deep", "moss", "dusk"];
   const out: Patch[] = [];
-  for (let y = -80; y < input.floor + 200; y += 170) {
+  for (let y = -80; y < reach + 100; y += 170) {
     for (let x = -60; x < input.width + 160; x += 230) {
       const rx = 80 + random() * 110;
       out.push({ x: x + (random() - 0.5) * 150, y: y + (random() - 0.5) * 120, rx, ry: rx * (0.45 + random() * 0.2), tone: tones[Math.floor(random() * tones.length)] });
@@ -404,7 +407,11 @@ export function planTrail(input: PlanInput): TrailPlan {
     seeds.push({ x: gate.x, y: gate.y, r: gateFrame.w * gate.scale * 0.4 });
   }
 
+  // Seeded over a fixed depth below the trail, whatever the window shows of it.
+  const reach = Math.max(input.height + 360, input.floor);
+
   return {
+    reach,
     width: input.width,
     height: input.height,
     floor: input.floor,
@@ -414,8 +421,8 @@ export function planTrail(input: PlanInput): TrailPlan {
     boss,
     stands,
     gate,
-    props: planScenery(input, keep, path, seeds),
-    patches: planPatches(input),
+    props: planScenery(input, reach, keep, path, seeds),
+    patches: planPatches(input, reach),
     path,
     lead,
   };

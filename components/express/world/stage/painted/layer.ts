@@ -281,7 +281,9 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
     draw(time) {
       const current = built ?? leaving;
       if (!host || !current || !target || !shown) return;
-      current.scene.update(time, motion);
+      // Motion off with the clock past zero is the frozen screenshot clock: the actors
+      // pose at that second, as the stage's figures do. Reduced motion draws at zero.
+      current.scene.update(time, motion || time > 0);
       host.paint(picture, target);
       shown.alpha = alpha;
       host.draw(shown, crop);

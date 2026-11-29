@@ -170,6 +170,13 @@ describe("painted trail layout", () => {
     expect(planTrail(input("hsk-1-r02", true, 1225)).props).not.toEqual(first.props);
   });
 
+  it("leaves the scenery alone when only the window's height changes", () => {
+    const first = planTrail(input("hsk-1-r01", true, 1225, 5, 743));
+    const taller = planTrail(input("hsk-1-r01", true, 1225, 5, 860));
+    expect(taller.props).toEqual(first.props);
+    expect(taller.gate).toEqual(first.gate);
+  });
+
   it("places only what the sheet holds, with flat things marked", () => {
     const few = { pad: FRAMES.pad, platform: FRAMES.platform, post_lit: FRAMES.post_lit, house: FRAMES.house };
     const plan = planTrail(input("hsk-1-r01", true, 1225, 5, undefined, few));

@@ -38,6 +38,8 @@ function dusked(depth: number, shade = 0) {
   return (mix(0xb2) << 16) | (mix(0xbe) << 8) | mix(0xda);
 }
 const LAMPLIGHT = 0xffa640;
+/** The glow a lit post or arena lamp keeps at rest; the flare of catching light comes on top. */
+const REST_HALO = 0.5;
 
 /** A lantern post that can be dark, catching light or lit. */
 type Lamp = { lit: Sprite; unlit: Sprite | null; halo: Sprite; haloSize: number };
@@ -84,7 +86,7 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
   };
 
   /* Ground: the tile, then soft blotches to break it up. */
-  const floor = new TilingSprite({ texture: art.ground, width: plan.width + 1200, height: plan.floor + 1200 });
+  const floor = new TilingSprite({ texture: art.ground, width: plan.width + 1200, height: plan.reach + 1200 });
   floor.position.set(-600, -600);
   floor.tileScale.set(512 / art.ground.width);
   floor.tint = 0xdfe9f4;
@@ -209,7 +211,7 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
     }
     const w = frame.w * prop.scale;
     // Further things sit back into the cool of the evening.
-    item.tint = dusked(depthAt(prop.y, plan.floor), Math.abs(Math.sin(prop.x * 12.9898 + prop.y * 78.233)));
+    item.tint = dusked(depthAt(prop.y, plan.reach), Math.abs(Math.sin(prop.x * 12.9898 + prop.y * 78.233)));
     const trunk = prop.name === "willow" || prop.name === "bamboo";
     shadow(prop.x + w * 0.07, prop.y + 2, w * (trunk ? 0.72 : 1.06), w * (trunk ? 0.24 : 0.46), trunk ? 0.55 : 0.7);
     stands(item, prop.y);
@@ -244,7 +246,7 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
     target.lit.visible = on > 0;
     if (target.unlit) target.unlit.visible = on < 1;
     target.halo.visible = on > 0;
-    target.halo.alpha = 0.5 * on + 0.45 * flare;
+    target.halo.alpha = REST_HALO * on + 0.45 * flare;
     const size = target.haloSize * (0.7 + 0.3 * on) * (1 + 0.9 * flare);
     target.halo.setSize(size, size);
   };
@@ -277,7 +279,8 @@ export function buildScene(plan: TrailPlan, stops: readonly DioramaStop[], ancho
       geChan.view.position.set(here.x, here.y - here.lift);
       // Sorted by the ground under her, not by how high she is.
       geChan.view.zIndex = here.y + 1;
-      geChan.setHop(at ? at.progress : null);
+      // Still on her pad until the hop starts.
+      geChan.setHop(at && hop && hop.delay <= 0 ? at.progress : null);
       const small = 1 - (here.lift / 52) * 0.35;
       geShadow.position.set(here.x + 2, here.y + 2);
       geShadow.setSize(56 * small, 24 * small);
