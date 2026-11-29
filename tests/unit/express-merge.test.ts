@@ -22,3 +22,17 @@ describe("glows over a backdrop", () => {
     expect(pair(new MeshBasicMaterial({ transparent: true, blending: NormalBlending }))).toBe(2);
   });
 });
+
+describe("hidden scenery", () => {
+  it("is not moved out of its hidden group", () => {
+    const root = new Group();
+    const hidden = new Group();
+    hidden.visible = false;
+    const material = new MeshBasicMaterial();
+    hidden.add(new Mesh(new PlaneGeometry(1, 1), material), new Mesh(new PlaneGeometry(1, 1), material));
+    root.add(hidden);
+    mergeStatic(root, new Set(), []);
+    expect(root.children).toEqual([hidden]);
+    expect(hidden.children).toHaveLength(2);
+  });
+});
