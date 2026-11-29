@@ -127,7 +127,7 @@ export function contactShadows(spots: readonly { x: number; z: number; r: number
  * sunlit moss on top. Radius and height in ground units; `jitter` (0 to 1)
  * gives each a slightly uneven crown.
  */
-export function makeMound(kit: RegionKit, radius: number, height: number, depth: number, random: () => number) {
+export function makeMound(kit: RegionKit, radius: number, height: number, depth: number, random: () => number, shared?: MeshToonMaterial) {
   const geometry = new SphereGeometry(1, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2);
   const position = geometry.getAttribute("position") as BufferAttribute;
   const colors = new Float32Array(position.count * 3);
@@ -149,12 +149,13 @@ export function makeMound(kit: RegionKit, radius: number, height: number, depth:
   }
   geometry.setAttribute("color", new BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
-  const material = new MeshToonMaterial({ vertexColors: true });
+  // Mounds that share a material can be drawn together; the caller then disposes it.
+  const material = shared ?? new MeshToonMaterial({ vertexColors: true });
   const mesh = new Mesh(geometry, material);
   mesh.scale.set(radius, height, depth);
   // Sunk a hair so its foot never shows a seam above the ground.
   mesh.position.y = -0.01;
-  return { mesh, dispose: () => (geometry.dispose(), material.dispose()) };
+  return { mesh, dispose: () => (geometry.dispose(), shared ? undefined : material.dispose()) };
 }
 
 const WATER_VERTEX = /* glsl */ `

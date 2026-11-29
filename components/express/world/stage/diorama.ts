@@ -36,6 +36,7 @@ import {
 } from "./ge-chan-puppet";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
+import { mergeStatic } from "./merge";
 import { buildCountry, type Country } from "./country";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
@@ -708,6 +709,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     };
 
     // Relief first: one pond and a scatter of low grassy mounds, so the ground is not one flat sheet.
+    const moundMaterial = new MeshToonMaterial({ vertexColors: true });
+    disposables.push(moundMaterial);
     let pond: ReturnType<typeof makePond> | null = null;
     for (let attempt = 0; attempt < 40 && !pond && !country; attempt++) {
       const radius = 1.05 + random() * 0.45;
@@ -744,7 +747,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         const y = gy + (random() - 0.5) * 90;
         if (!fits(x, y, radius * K, height * K * COS, 0.9)) continue;
         const at = groundAt(x, y);
-        const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+        const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random, moundMaterial);
         mound.mesh.position.x = at.x;
         mound.mesh.position.z = at.z;
         mound.mesh.rotation.y = random() * Math.PI;
@@ -801,7 +804,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           const height = 0.2 + random() * 0.14;
           if (country.provinceAt(x, y) !== index || !fits(x, y, radius * K, height * K * COS, 0.9)) continue;
           const at = groundAt(x, y);
-          const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+          const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random, moundMaterial);
           mound.mesh.position.x = at.x;
           mound.mesh.position.z = at.z;
           mound.mesh.rotation.y = random() * Math.PI;
@@ -870,6 +873,14 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     const shadows = contactShadows(shadowSpots);
     root.add(shadows.mesh);
     disposables.push(shadows);
+
+    // Everything placed and still from here on is drawn in one call per material.
+    const moving = new Set<Object3D>([mascotAnchor, shadow]);
+    if (boss) moving.add(boss.root);
+    if (country) moving.add(country.group);
+    if (pond) moving.add(pond.group);
+    for (const ignition of ignitions) for (const halo of ignition.halos) moving.add(halo.mesh);
+    mergeStatic(root, moving, disposables);
 
     const next: Built = {
       signature,
