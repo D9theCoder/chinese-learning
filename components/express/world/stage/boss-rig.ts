@@ -1,5 +1,6 @@
 import type { Material, Mesh, MeshToonMaterial, Object3D } from "three";
 import type { BossPose } from "@/lib/express/world/boss-pose";
+import { mergeStatic } from "./merge";
 
 /**
  * The Gate Lantern's moving parts, found by the node and material names
@@ -70,6 +71,19 @@ export function rigBoss(root: Object3D, pose: BossPose, disposables: { dispose()
   }
   setBossPose(rig, pose);
   return rig;
+}
+
+/**
+ * Draws the boss in few calls: what holds still against its root is joined per
+ * material, and each part that swings or is swapped is joined within itself, so
+ * the arms, bells and faces still move. Call it after `outline()`, so the ink
+ * shells are joined too and the same meshes keep their line.
+ */
+export function mergeBoss(rig: BossRig, disposables: { dispose(): void }[]) {
+  const parts = [...rig.bells, ...rig.ropes].map((part) => part.object);
+  for (const face of [rig.faces.fierce, rig.faces.friendly]) if (face) parts.push(face);
+  mergeStatic(rig.root, new Set(parts), disposables);
+  for (const part of parts) mergeStatic(part, new Set(), disposables);
 }
 
 /** Shows the pose's face and sets the arms; the glow and swing follow in `animateBoss`. */

@@ -25,7 +25,7 @@ import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { bossPose } from "@/lib/express/world/boss-pose";
 import type { GeChanExpression } from "@/lib/express/world/ge-chan-pose";
-import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
+import { animateBoss, mergeBoss, rigBoss, type BossRig } from "./boss-rig";
 import {
   animateGeChanPuppet,
   createGeChanPuppet,
@@ -655,6 +655,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       boss = rigBoss(model, bossPose({ phase: "rest", total: 0, answered: 0, defeated }), disposables);
       // A thin warm rim rather than the cast's ink line (Neon, 2026-11-27).
       disposables.push(outline(model, 0.004, "#3a1618"));
+      mergeBoss(boss, disposables);
       root.add(model);
     }
 
