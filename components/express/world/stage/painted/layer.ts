@@ -3,7 +3,7 @@ import type { WebGLRenderer } from "three";
 import type { DioramaLayer } from "../diorama";
 import { chapterOf } from "@/lib/express/world/art";
 import { hasModels } from "../biomes";
-import { currentDiorama, markDioramaFailed, type DioramaSpec } from "../planet-anchors";
+import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec } from "../planet-anchors";
 import { markPaintedFailed, paintedPlanet } from "./art";
 import { loadMapPack, loadTrailPack, unloadPack, type MapPack, type TrailPack } from "./assets";
 import { createBrushes, type Brushes } from "./brushes";
@@ -80,6 +80,8 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
   let alpha = 0;
   let motion = true;
   let disposed = false;
+  /** The renderer or Ge-chan would not start, so no screen can be painted. */
+  let broken = false;
 
   /** Painted art that cannot load: Lantern Haven's 3D scene takes over, another world's screens draw flat. */
   const fail = (planetId: string, message: string, error: unknown) => {
@@ -96,7 +98,9 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
       onChange();
     })
     .catch((error: unknown) => {
-      if (!disposed) fail(currentDiorama()?.planetId ?? "hsk-1", "The painted scene could not start", error);
+      if (disposed) return;
+      broken = true;
+      fail(currentDiorama()?.planetId ?? "hsk-1", "The painted scene could not start", error);
     });
 
   const fetchPack = (next: DioramaSpec, key: string) => {
@@ -128,9 +132,13 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
     }
   };
 
+  /** The screen asking for paint, unless its planet draws flat. */
   const spec = () => {
     const asked = currentDiorama();
-    return asked && paintedPlanet(asked.planetId) ? asked : null;
+    if (!asked || !paintedPlanet(asked.planetId) || dioramaFailed(asked.planetId)) return null;
+    if (!broken) return asked;
+    markDioramaFailed(asked.planetId);
+    return null;
   };
 
   /** The offscreen picture and the gradients over it, made with the first build. */
