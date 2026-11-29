@@ -14,7 +14,7 @@
 - Worlds 2 to 5: 15 chapters each, 6 stages, a shadow duel and a boss. Opening a
   stage shows its scene with "lessons coming later". Build everything except course
   content and dialogue.
-- Order: **world 1 first, then stop.** Worlds 2 to 5 wait.
+- Order: world 1 first. Worlds 2 to 5 follow (owner changed this later on 2026-11-29).
 - "i agree with everything, for now": the chapter table below is the agreed look.
 
 ## Within a world, and per chapter
@@ -78,5 +78,26 @@ Looks and bosses by chapter, in order:
 
 ## Status
 
-2026-11-29: world 1 not started. The owner is away and asked for every task to be
+2026-11-29: see the work plan below. The owner is away and asked for every task to be
 finished without questions.
+
+## Work plan (updated 2026-11-29, owner away 3+ hours)
+
+Owner, in order: "complete all tasks until all chapter 1 is completed, i wont be
+able to answer", then "since i would be afk for a long time (possibly 3 or more
+hours), you can also do chapter 2-5". Read as: all of world 1, then worlds 2 to 5
+(chapter = world, as in "world 2-5 can wait"). World 1 first and end to end; then
+one world at a time, each complete before the next.
+
+Branch `feat/express-chapter-worlds` (from `feat/express-painted-world`, PR #125;
+rebase onto `master` after its squash merge: `git rebase --onto origin/master 9e7a245`).
+Do not push the new branch: Vercel would deploy MiniMax outputs.
+
+Steps (tick when done):
+- [ ] PR #125 merged to master, new branch rebased
+- [ ] MiniMax notebook and `scripts/art/h3_colab/`
+- [ ] Art: world 1 (15 chapters)
+- [ ] Painted renderer: chapter map, stage trail, stage scenes, boss, per chapter
+- [ ] Verify world 1 (phone, desktop, reduced motion, progress states, tests), commit
+- [ ] Worlds 2 to 5, one at a time: art, content shells, unlock, verify, commit
+- [ ] Rules files (AGENTS.md, CLAUDE.md, DESIGN.md) updated to painted art
