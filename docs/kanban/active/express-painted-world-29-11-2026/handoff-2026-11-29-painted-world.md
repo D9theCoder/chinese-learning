@@ -44,6 +44,24 @@ props (`provenance/qwen/`). Qwen's licence allows research or evaluation only; t
 owner permitted it because the app is not being published. Check that again before
 publishing or public hosting.
 
+## Slice state (2026-11-29)
+
+Built and checked on a production build with software WebGL, phone and desktop:
+fresh, part-done, cleared and reduced-motion states, the hop, leaving and
+returning, a lost and restored context, and the 13 Express browser tests (which
+run the default 3D art). The default 3D trail renders the same as before the
+painted work (at most 38 pixels differ, by under 16 levels).
+
+Not in the slice: moving water (the pond is a still sprite), parallax beyond the
+fireflies, the bridge (painted, not placed), sound. Not tried on a real phone.
+
+## More 3D detail (owner direction, 2026-11-29)
+
+"you can also additionally increase the detail for all the non image generated
+assets and the shaders too (for blender + three js)". That is the script-built
+Blender models and the three.js shaders and scenes of the default 3D world. One
+item per commit, rendered and checked before reporting.
+
 ## Performance work owed
 
 Branch `perf/performance-optimization` holds the earlier performance pass. Still
