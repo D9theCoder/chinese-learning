@@ -1,0 +1,721 @@
+{
+ "pictures": {
+  "hsk-1__r01__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a lantern town entrance with a great red gate and a drum tower, lanterns strung overhead. Time and weather: warm dusk with an orange horizon and the first stars. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark green grass with small stones with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4162848169,
+   "width": 1536
+  },
+  "hsk-1__r02__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a long arched stone bridge over a river lined with many plain colourful pennant flags, small boats below. Time and weather: golden late afternoon with long warm light. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of sunlit grassy riverbank with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1640129448,
+   "width": 1536
+  },
+  "hsk-1__r02__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a guardian warrior spirit whose armour is layered from many plain coloured pennants, round helmet, holding a flag pole. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2532290304,
+   "width": 1536
+  },
+  "hsk-1__r02__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r02__boss"
+   ],
+   "seed": 1979833569,
+   "width": 1536
+  },
+  "hsk-1__r02__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: sunlit grassy riverbank. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1626246932,
+   "width": 1024
+  },
+  "hsk-1__r02__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a high arched stone bridge crowded with colourful triangular pennants on tall poles, no emblems. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of golden late afternoon with long warm light, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1558643398,
+   "width": 1536
+  },
+  "hsk-1__r02__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a riverside boathouse with a tiled roof and a wooden jetty. Top right: a flag maker's stall with bolts of coloured cloth. Bottom left: a row of reeds and cattails. Bottom right: a small wooden rowing boat with coloured pennants. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of golden late afternoon with long warm light, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2648335059,
+   "width": 2048
+  },
+  "hsk-1__r03__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a narrow lantern alley with blank wooden name tags hanging on strings overhead. Time and weather: blue hour, deep blue sky with warm lantern windows. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark wet cobblestones between narrow houses with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2689383528,
+   "width": 1536
+  },
+  "hsk-1__r03__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a curious lantern spirit draped from head to foot in blank wooden name tags on red strings, holding a calligraphy brush. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 815310004,
+   "width": 1536
+  },
+  "hsk-1__r03__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r03__boss"
+   ],
+   "seed": 3986985102,
+   "width": 1536
+  },
+  "hsk-1__r03__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: dark wet cobblestones between narrow houses. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2006293335,
+   "width": 1024
+  },
+  "hsk-1__r03__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall wooden name board wall under a small tiled roof, covered in many blank hanging wooden tags with red tassels. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of blue hour, deep blue sky with warm lantern windows, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2640960774,
+   "width": 1536
+  },
+  "hsk-1__r03__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a narrow two-storey calligraphy shop with paper lattice windows. Top right: a tiny ink and brush stall with blank scrolls. Bottom left: potted bamboo in blue ceramic pots. Bottom right: a wooden rack of blank name tags with red cords. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of blue hour, deep blue sky with warm lantern windows, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1366319693,
+   "width": 2048
+  },
+  "hsk-1__r04__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a blooming scholar's garden with flower beds, a moon gate and an open book pavilion. Time and weather: bright clear morning with blue sky. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of neat garden lawn with flower petals and stepping stones with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2306320875,
+   "width": 1536
+  },
+  "hsk-1__r04__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a cheerful gardener spirit made of a big terracotta flowerpot with leafy hair and flowers, holding giant garden shears. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4114586170,
+   "width": 1536
+  },
+  "hsk-1__r04__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r04__boss"
+   ],
+   "seed": 2570877185,
+   "width": 1536
+  },
+  "hsk-1__r04__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: neat garden lawn scattered with small flower petals. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 334821022,
+   "width": 1024
+  },
+  "hsk-1__r04__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an open hexagonal reading pavilion with shelves of blank books and a curved green-tiled roof. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of bright clear morning with blue sky, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3025324165,
+   "width": 1536
+  },
+  "hsk-1__r04__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a garden study house with round lattice windows. Top right: a stone study table with stools and open blank books. Bottom left: a flower bed of peonies and chrysanthemums. Bottom right: a watering can beside flower pots and gardening tools. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of bright clear morning with blue sky, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1538616148,
+   "width": 2048
+  },
+  "hsk-1__r05__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a traditional courtyard home around a persimmon tree with a big round dinner table, doors open and glowing. Time and weather: warm evening, amber sky, cosy window light. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of grey brick courtyard paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4154750622,
+   "width": 1536
+  },
+  "hsk-1__r05__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a stout friendly stone guardian lion come alive, with a curly mane and a red ribbon collar. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1397264782,
+   "width": 1536
+  },
+  "hsk-1__r05__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r05__boss"
+   ],
+   "seed": 43595118,
+   "width": 1536
+  },
+  "hsk-1__r05__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: grey brick courtyard paving. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 76538589,
+   "width": 1024
+  },
+  "hsk-1__r05__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large persimmon tree full of orange fruit over a round wooden dinner table set with dishes and stools. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of warm evening, amber sky, cosy window light, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1977358149,
+   "width": 1536
+  },
+  "hsk-1__r05__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a siheyuan courtyard wing with red doors and paper windows. Top right: a small kitchen house with a steaming chimney. Bottom left: a potted kumquat tree and chrysanthemum pots. Bottom right: a laundry line on bamboo poles with children's clothes and a wooden washtub. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of warm evening, amber sky, cosy window light, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2535418826,
+   "width": 2048
+  },
+  "hsk-1__r06__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a crowded-looking night market street of striped awning stalls piled with fruit and bread, no people. Time and weather: busy night market, dark navy sky, many lanterns. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wet dark flagstones reflecting warm light with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3508211754,
+   "width": 1536
+  },
+  "hsk-1__r06__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a shrewd merchant spirit whose body is a giant wooden abacus with beads, small arms holding a coin string, wearing a round cap. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1654688531,
+   "width": 1536
+  },
+  "hsk-1__r06__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r06__boss"
+   ],
+   "seed": 1963452318,
+   "width": 1536
+  },
+  "hsk-1__r06__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: wet dark flagstones reflecting warm light. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1023598104,
+   "width": 1024
+  },
+  "hsk-1__r06__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a grand two-tier market stall with striped awnings, baskets of fruit and hanging lanterns. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of busy night market, dark navy sky, many lanterns, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3963515204,
+   "width": 1536
+  },
+  "hsk-1__r06__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a bakery stall with steamed buns in bamboo baskets. Top right: a fruit cart heaped with bananas, apples and oranges. Bottom left: potted lucky bamboo. Bottom right: a wooden balance scale with a string of old copper coins and wicker baskets. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of busy night market, dark navy sky, many lanterns, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 428895273,
+   "width": 2048
+  },
+  "hsk-1__r07__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a sunny town square with a great compass pattern on the ground, blank signposts and a bank building. Time and weather: sunny noon with a bright blue sky and white clouds. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pale paved square with a large compass rose pattern with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 278253546,
+   "width": 1536
+  },
+  "hsk-1__r07__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a tall walking signpost golem with many blank arrow boards as arms, a round brass compass face. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3302457511,
+   "width": 1536
+  },
+  "hsk-1__r07__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r07__boss"
+   ],
+   "seed": 4003638257,
+   "width": 1536
+  },
+  "hsk-1__r07__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: pale paved square of large light stones. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 712624731,
+   "width": 1024
+  },
+  "hsk-1__r07__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a stately old bank building with round windows, stone columns and a tiled roof. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 766553732,
+   "width": 1536
+  },
+  "hsk-1__r07__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a post office house with a green door. Top right: a blank wooden signpost with many arrow boards. Bottom left: a round trimmed topiary tree in a stone planter. Bottom right: a large folded paper map on an easel and a brass compass. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3577375927,
+   "width": 2048
+  },
+  "hsk-1__r08__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a party square with seven giant lanterns in seven different colours hanging in a row. Time and weather: festival night, deep purple-blue sky with fireworks. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of festive stone paving scattered with confetti with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2204973868,
+   "width": 1536
+  },
+  "hsk-1__r08__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a jolly round party lantern spirit with a paper crown, ribbons streaming, holding a festival noisemaker. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 849342542,
+   "width": 1536
+  },
+  "hsk-1__r08__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r08__boss"
+   ],
+   "seed": 2620798080,
+   "width": 1536
+  },
+  "hsk-1__r08__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: festive stone paving scattered with confetti. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4123002250,
+   "width": 1024
+  },
+  "hsk-1__r08__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an arch holding seven giant paper lanterns, each a different bright colour, with ribbons. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3192412738,
+   "width": 1536
+  },
+  "hsk-1__r08__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a party hall with garlands and glowing windows. Top right: a table with a round celebration cake and cups. Bottom left: a bouquet of red and gold festival flowers. Bottom right: a stack of wrapped gift boxes with ribbons and a drum. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of festival night, deep purple-blue sky with fireworks, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 203062811,
+   "width": 2048
+  },
+  "hsk-1__r09__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a harbour cove with a stone clocktower with a big plain clock dial over the water at sunset. Time and weather: sunset over calm water, orange and violet sky. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of weathered wooden quay boards laid side by side with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1830735717,
+   "width": 1536
+  },
+  "hsk-1__r09__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a big antique bronze bell spirit with a clock face on its belly and small mallet hands. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2498296826,
+   "width": 1536
+  },
+  "hsk-1__r09__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r09__boss"
+   ],
+   "seed": 127105263,
+   "width": 1536
+  },
+  "hsk-1__r09__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: weathered wooden quay boards laid side by side. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3803910601,
+   "width": 1024
+  },
+  "hsk-1__r09__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall stone clocktower with a large round clock face with plain tick marks and no numbers, bronze roof. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of sunset over calm water, orange and violet sky, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2143716738,
+   "width": 1536
+  },
+  "hsk-1__r09__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a lamp keeper's cottage by the water. Top right: a stone sundial on a pedestal. Bottom left: a wind-bent pine. Bottom right: a large wooden hourglass and a stack of crates. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3232792197,
+   "width": 2048
+  },
+  "hsk-1__r10__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: rolling green hills with a clear stream, stepping stones, kites in the sky and a small tea house. Time and weather: breezy spring afternoon, soft blue sky with moving clouds. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of lush spring meadow grass with tiny flowers with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2718668294,
+   "width": 1536
+  },
+  "hsk-1__r10__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a playful wind sprite riding a paper kite body, swirling pale green breeze tails, mischievous face. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3453664951,
+   "width": 1536
+  },
+  "hsk-1__r10__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r10__boss"
+   ],
+   "seed": 1202494459,
+   "width": 1536
+  },
+  "hsk-1__r10__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: lush spring meadow grass with tiny flowers. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2715471020,
+   "width": 1024
+  },
+  "hsk-1__r10__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a wooden windmill on a green hill beside a stream with a little footbridge. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2670655336,
+   "width": 1536
+  },
+  "hsk-1__r10__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a thatched roadside tea house. Top right: a picnic blanket with a basket and teapot. Bottom left: a blossoming wildflower clump and tall grass. Bottom right: a bundle of bright paper kites on a stake. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3364123117,
+   "width": 2048
+  },
+  "hsk-1__r11__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a student quarter lane with dormitory blocks with lit windows, a canteen with steaming baskets and workshops. Time and weather: early evening, lilac sky, lamps just lit. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of smooth campus lane paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1669679558,
+   "width": 1536
+  },
+  "hsk-1__r11__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a town crier lamp spirit: a tall brass street lamp with a glowing head, holding a hand bell and a rolled blank scroll. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1806546179,
+   "width": 1536
+  },
+  "hsk-1__r11__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r11__boss"
+   ],
+   "seed": 3691632532,
+   "width": 1536
+  },
+  "hsk-1__r11__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: campus lane paving of small rounded grey and warm tan stones. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3064060143,
+   "width": 1024
+  },
+  "hsk-1__r11__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a long canteen building with a wide serving window and stacks of steaming bamboo baskets. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of early evening, lilac sky, lamps just lit, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1587554472,
+   "width": 1536
+  },
+  "hsk-1__r11__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a three-storey dormitory house with many lit windows. Top right: a craft workshop shed with tools. Bottom left: a row of young ginkgo trees. Bottom right: a bicycle leaning on a bench with satchels and books. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of early evening, lilac sky, lamps just lit, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 70152563,
+   "width": 2048
+  },
+  "hsk-1__r12__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a hillside terrace teahouse with club tables: a go board, painting easels and musical instruments. Time and weather: twilight, rose and indigo sky. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of terraced wooden deck planks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 400069040,
+   "width": 1536
+  },
+  "hsk-1__r12__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: an enthusiastic teapot spirit with many arms holding a paintbrush, a flute, a racket and a go stone. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1514516382,
+   "width": 1536
+  },
+  "hsk-1__r12__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r12__boss"
+   ],
+   "seed": 2878801252,
+   "width": 1536
+  },
+  "hsk-1__r12__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: terraced wooden deck planks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2402083882,
+   "width": 1024
+  },
+  "hsk-1__r12__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a two-tier teahouse with open balconies and hanging lanterns. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of twilight, rose and indigo sky, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3343011497,
+   "width": 1536
+  },
+  "hsk-1__r12__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a music pavilion with a zither and drums. Top right: a painting easel with a blank canvas and brushes. Bottom left: a camellia bush. Bottom right: a low table with a go board, stones and a tea set. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of twilight, rose and indigo sky, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2325837456,
+   "width": 2048
+  },
+  "hsk-1__r13__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a canal lane with a semicircular moon bridge, different little flats and stacked moving crates. Time and weather: moonlit night with a huge full moon. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of canal-side stone paving in cool moonlight with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1005187079,
+   "width": 1536
+  },
+  "hsk-1__r13__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a plump old toad landlord spirit in a silk vest holding a huge ring of brass keys. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4231177258,
+   "width": 1536
+  },
+  "hsk-1__r13__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r13__boss"
+   ],
+   "seed": 808601867,
+   "width": 1536
+  },
+  "hsk-1__r13__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: canal-side stone paving in cool moonlight. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2555900009,
+   "width": 1024
+  },
+  "hsk-1__r13__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a graceful semicircular white stone moon bridge over a canal with its reflection. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of moonlit night with a huge full moon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 114069865,
+   "width": 1536
+  },
+  "hsk-1__r13__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a narrow canal flat with a balcony and plain door. Top right: a small cosy cottage with a round window. Bottom left: a lotus cluster on water. Bottom right: a pile of moving crates, a bed roll and a potted plant tied with rope. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of moonlit night with a huge full moon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1175156238,
+   "width": 2048
+  },
+  "hsk-1__r14__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a snowy bazaar with stalls of knitted sweaters, glowing braziers and frost-covered lanterns. Time and weather: snowy winter night with falling snow. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of fresh white snow with footprints with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 315811204,
+   "width": 1536
+  },
+  "hsk-1__r14__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a round snowman peddler spirit with a knitted scarf and a huge pack of goods on its back. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 966105764,
+   "width": 1536
+  },
+  "hsk-1__r14__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r14__boss"
+   ],
+   "seed": 1152032900,
+   "width": 1536
+  },
+  "hsk-1__r14__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: fresh powdery white snow with soft blue shadows. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4231437728,
+   "width": 1024
+  },
+  "hsk-1__r14__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large snow-covered bazaar tent with racks of colourful knitted sweaters and scarves. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of snowy winter night with falling snow, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 804750570,
+   "width": 1536
+  },
+  "hsk-1__r14__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a snow-roofed cabin with warm windows. Top right: a glowing iron brazier with roasting sweet potatoes. Bottom left: a frosted plum tree with red blossoms. Bottom right: a sled stacked with parcels and woollen hats. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of snowy winter night with falling snow, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1288601367,
+   "width": 2048
+  },
+  "hsk-1__r15__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Lantern Haven: a harvest gate wrapped in wheat sheaves with granaries and workshops among golden fields. Time and weather: golden autumn dawn, glowing amber sky. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of golden stubble field and straw with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3546036804,
+   "width": 1536
+  },
+  "hsk-1__r15__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a giant harvest spirit made of bound golden wheat sheaves with a straw hat and a sickle of woven straw. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2682425616,
+   "width": 1536
+  },
+  "hsk-1__r15__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-1__r15__boss"
+   ],
+   "seed": 3742362859,
+   "width": 1536
+  },
+  "hsk-1__r15__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: golden stubble field and straw. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3947727331,
+   "width": 1024
+  },
+  "hsk-1__r15__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a great wooden festival gate wrapped in golden wheat sheaves and hung with dried corn. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of golden autumn dawn, glowing amber sky, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4000930602,
+   "width": 1536
+  },
+  "hsk-1__r15__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a round granary with a conical straw roof. Top right: an open workshop with a millstone. Bottom left: a pumpkin patch and tall golden grain. Bottom right: a hay cart with baskets of fruit and farm tools. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: warm glowing red paper lanterns, dark blue-grey curved tiled roofs, red timber, deep teal-green shadows. Colour mood of golden autumn dawn, glowing amber sky, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2154069897,
+   "width": 2048
+  },
+  "hsk-1__shared__water": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: a calm dark teal river with soft warm lantern reflections and gentle ripples. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing floats on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2850717741,
+   "width": 1024
+  }
+ },
+ "tools": [
+  "ComfyUI, minimax_h3_image_pruned_int8_convrot.safetensors (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder"
+ ]
+}
