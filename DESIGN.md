@@ -509,22 +509,27 @@ in line with this section; **where they still differ, this section wins**.
   The player's own wash is only a soft dusk behind the question column. The sky stays
   the size of the screen while a long page (results, an answer key) scrolls over it.
   Without WebGL, the lesson screens show the planet's static ground backdrop.
-- **Art is 3D and raster, never hand-drawn SVG** (CLAUDE.md "Express world art"):
-  chibi GLB characters and bosses built by script in Blender, three.js planets and
-  scenes, raster plates from the image co-worker. The v2 SVG art and its WebP stills
-  stay only until each replacement ships.
 - **Every screen change animates** (React `<ViewTransition>` on route changes: the
   camera pulls back from the planet into the chart, dives into a planet, a stage pad
   grows into its level; reverse on back; a short crossfade under reduced motion).
-- **Painted 2.5D trail, on trial** (owner, 2026-11-29;
-  `docs/kanban/active/express-painted-world-29-11-2026/`). `?art=painted` draws the
-  `hsk-1` region trails with hand-painted sprites in PixiJS, in the stage's one canvas,
-  and `?art=3d` switches back; the 3D scene stays the default until the owner has
-  compared them on a phone. This reverses the 3D-only art rule above for the painted
-  scenes. The art is one painted style that matches Ge-chan's illustration: a dusk river
-  town, warm lantern light on cool blue-green ground, light from the upper left. The
-  scene keeps the 3D trail's states, motion and reduced-motion rules, and adds lantern
-  glow and fireflies (fireflies are hidden at rest).
+- **Art is painted raster, never hand-drawn SVG** (owner, 2026-11-29;
+  `docs/kanban/active/express-worlds-2-5-29-11-2026/`). Every chapter of every world has
+  its own painted style: its own backdrop, ground, landmark, buildings, plant, prop and
+  boss (fierce, calm once beaten, and an ink-violet shadow for duels). A world keeps its
+  colour family, path, level pads and progress marker (Lantern Haven's lanterns, Bamboo
+  Reach's bamboo lamps, Jade Harbour's sails, Ink Spire's sealed tablets, Silk Meadow's
+  blossom lanterns). No writing is painted into the art: name tags, signs and flags are
+  blank. The images come from an image model on Colab; `scripts/art/h3_colab/` holds the
+  prompts, the matting and the packer. PixiJS draws the trail and the chapter map in the
+  stage's one canvas; three.js draws the lesson backdrop and the boss boards in the same
+  canvas. The star chart's planets stay 3D globes, and Ge-chan stays the 2D puppet.
+- **The earlier 3D Lantern Haven stays as a fallback** (`?art=3d`, and when painted art
+  cannot load). The 3D descriptions in this section describe that fallback; the painted
+  screens keep their states, motion and reduced-motion rules. Anything that glows or
+  drifts only while moving (motes, fireflies) is hidden at rest.
+- **Worlds 2 to 5 are previews** until they have lessons: all 15 chapters open, each
+  with six levels, one shadow duel and a boss. A stage shows its painted scene and one
+  plain line, "Lessons coming later". No progress, scores or dialogue.
 - **Frame rate follows the device** (owner, 2026-11-29). With a mouse or trackpad as
   the primary pointer, the stage asks for the discrete GPU and draws every display
   frame. Phones and tablets keep ambient life to about 30fps to spare the battery.
@@ -715,12 +720,12 @@ CI with no design check. The owner's review found:
   points as plain sections with the inline try-it. No tags, panels, chips or
   pills.
 
-**Art and motion.** Planets, bosses and the supporting cast are 3D (owner
-direction 2026-11-26): models built by Blender script (`public/world/models/`,
-scripts in `scripts/art/`). Ge-chan is a 2D layered anime-chibi puppet (owner
-direction 2026-11-27: "lets just use 2d instead of 3d"), packed from the
-co-worker's illustration and expression sheet and animated in three.js
-wherever a scene has a 3D stage (the region diorama, the province map). Flat screens show them as 3D-style
+**Art and motion.** Bosses and scenery are painted raster art, one set per chapter
+(owner, 2026-11-29; see Express living worlds). Planets are 3D globes, and the supporting
+cast are 3D models. Ge-chan is a 2D layered anime-chibi puppet (owner direction
+2026-11-27: "lets just use 2d instead of 3d"), packed from the co-worker's illustration
+and expression sheet, animated in three.js over 3D scenes and by PixiJS over painted ones.
+Flat screens show them as 3D-style
 stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
 `bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
 picture). The stills are the co-worker's generated turnarounds (provenance in
@@ -732,8 +737,8 @@ commit (CLAUDE.md "Complex SVG work"), in traceable folders under
 `components/express/world/art/`, each with a README listing its parts, layers
 and motion: today that is `frames/brush-ring/` (computed from a width profile,
 not drawn by hand). Colours inside the art are palette literals, not variables.
-The boss fight's shield and reveal effects are 3D, not SVG (see below), and the
-characters' and boss's stills are rendered images.
+The boss fight's shield and reveal effects are 3D, not SVG (see below). The
+characters' stills are images, and each boss's still is its chapter's painting.
 
 The boss is 3D (owner direction 2026-11-26): the Hello Gate Watch-Lantern
 (`scripts/art/build_boss_hsk1.py`). On duel and boss screens the world stage

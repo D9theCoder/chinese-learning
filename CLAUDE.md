@@ -17,31 +17,29 @@ parameters, so what it can act on is what is already in the transcript.
 - Show it the real code first. Read or print the current files before the call, so its
   answer fits what exists rather than what it guesses.
 
-### Express world art (3D and raster, owner direction 2026-11-26)
+### Express world art (painted, owner direction 2026-11-29)
 
 Hand-drawn SVG characters and planets are retired for the Express world (see the
 active handoff in `docs/kanban/active/`). Icons and small UI glyphs stay SVG.
 
-**Painted 2.5D trial (owner direction 2026-11-29).** The hsk-1 region trails can be
-drawn with painted sprites in PixiJS (`?art=painted`; the 3D scene stays the default).
-For that art, rules 1 and 2 give way: an image model paints it (`antigravity`
-`gemini-4-hydrogen`, medium, or the owner's Qwen-Image 2.1 notebook on Colab via
-`scripts/art/qwen_colab/`, whose licence is research-only: see its provenance note),
-the scripts in `scripts/art/` cut and pack it, and characters are rigged in code. Rules 3 to 6 still
-apply. Never destroy the PixiJS renderer: it shares three.js's WebGL context.
+**Painted art everywhere.** Every chapter of every world has its own painted set
+(backdrop, ground, landmark, props, boss). An image model paints it
+(`MiniMaxAI/MiniMax-H3-Image` on Colab, whose community licence excludes the EU,
+UK, South Korea and the US for the model and its outputs: raise it again before
+publishing or public hosting); the prompts, matting and packing are in
+`scripts/art/h3_colab/`. PixiJS draws the trails and chapter maps into three.js's
+WebGL context, so never destroy the PixiJS renderer. The earlier 3D Lantern Haven
+(`?art=3d`) is a fallback; rules 1 and 2 apply only to it and to the 3D planets.
 
-1. **The co-worker draws the concepts.** The Neon co-worker (Antigravity
-   `gemini-4-neon`) generates concept sheets (turnarounds, expression sheets, biome
-   and boss concepts) and shippable raster plates with its image tool. Treat it as a
-   peer: ask it to review direction and milestones, and revise when it objects with a
-   reason.
+1. **The co-worker draws the concepts** for 3D work. The Neon co-worker (Antigravity
+   `gemini-4-neon`) generates concept sheets and raster plates with its image tool.
+   Treat it as a peer: ask it to review direction and milestones, and revise when it
+   objects with a reason.
 2. **The agents build the 3D.** Claude or the Neon co-worker, whichever holds the
-   item, builds characters, bosses and props as chibi GLB models from Python scripts
-   run in headless Blender (`scripts/art/`), never by hand in a GUI, and the other
-   reviews the renders. The owner does no modelling.
-   Faces change expression through swapped eye and mouth textures. Toon shading,
-   outlines and lighting live in three.js, because glTF does not carry Blender
-   shaders. Planets, skies and environments are three.js scenes, shaders and canvas.
+   item, builds characters and props as chibi GLB models from Python scripts run in
+   headless Blender (`scripts/art/`), never by hand in a GUI, and the other reviews
+   the renders. The owner does no modelling. Toon shading, outlines and lighting live
+   in three.js. Planets, skies and environments are three.js scenes, shaders and canvas.
 3. **One item per commit.** One character, boss, planet or environment per commit, so
    a bad one can be reverted alone. Keep every raster's provenance.
 4. **Render before reporting.** Typecheck and lint do not show a misplaced shape.
