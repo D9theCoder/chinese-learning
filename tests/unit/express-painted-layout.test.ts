@@ -257,12 +257,16 @@ describe("a chapter's own landmark", () => {
       stops: stopsOf(model),
       frames,
     };
-    const gate = planTrail(plan).gate;
+    const { gate, path } = planTrail(plan);
     expect(gate).not.toBeNull();
     const box = spriteBox(frames.gate!, gate!.x, gate!.y, gate!.scale);
     expect(box.x0).toBeGreaterThanOrEqual(0);
     expect(box.x1).toBeLessThanOrEqual(width);
     const solid = { x0: box.x0 + 4, y0: box.y0 + 3, x1: box.x1 - 4, y1: box.y1 };
     expect(keepOut(plan).filter((other) => overlaps(solid, other))).toEqual([]);
+    // Nor does the road, from the way in below the first stop, run under its body.
+    const body = middle(box);
+    const under = samplePath(path).filter((at) => at.x > body.x0 && at.x < body.x1 && at.y > body.y0 && at.y < body.y1);
+    expect(under).toEqual([]);
   });
 });
