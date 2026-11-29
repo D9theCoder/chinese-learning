@@ -3,7 +3,7 @@ import { contrast, read, resolve, tokens } from "./ui-audit-contrast";
 
 const base = read("app/styles/base.css");
 const light = tokens(base, ":root {");
-const dark = { ...light, ...tokens(base, ':root[data-theme="dark"]:not(:has([data-world-screen]))') };
+const dark = { ...light, ...tokens(base, ':root[data-theme="dark"]:not([data-world])') };
 const world = { ...tokens(read("components/express/world/player/world-player.css"), ".world-player {") };
 
 // DESIGN.md "Dark pressable edges": a dark edge is lighter than its face, 1.5:1 or more.
@@ -41,6 +41,6 @@ describe("A1: dark pressable edges", () => {
   });
 
   it("gives dark secondary buttons the control border, not the faint border", () => {
-    expect(base).toMatch(/:where\(:root\[data-theme="dark"\]:not\(:has\(\[data-world-screen\]\)\)\) \[data-slot="button"\]\[data-variant="secondary"\] \{\s*border-color: var\(--control-border\);/);
+    expect(base).toMatch(/:where\(:root\[data-theme="dark"\]:not\(\[data-world\]\)\) \[data-slot="button"\]\[data-variant="secondary"\] \{\s*border-color: var\(--control-border\);/);
   });
 });

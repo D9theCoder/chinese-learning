@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandMark, BrandWordmark, brandName } from "@/components/brand/BrandMark";
 import { HeaderSearch, TodayStrip } from "@/components/layout/StudyBar";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
+import { Suspense, useEffect, useInsertionEffect, useRef, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import { PreferenceAttributes } from "./PreferenceAttributes";
@@ -51,6 +51,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   // World screens show only the main navigation (world-chrome.css restyles it);
   // the header and the tutor are not rendered at all.
   const worldScreen = isWorldScreenPath(pathname);
+  // World styles key off <html data-world>. A root `:has()` would restyle the whole page on every
+  // DOM change. Set in the insertion phase, so no layout effect measures the other chrome.
+  useInsertionEffect(() => {
+    document.documentElement.toggleAttribute("data-world", worldScreen);
+  }, [worldScreen]);
   const t = useT();
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);

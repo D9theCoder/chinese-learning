@@ -79,6 +79,7 @@ describe("Express world chrome", () => {
       route.pathname = pathname;
       const { container } = render(<AppShell><h1>World</h1></AppShell>);
       expect(container.querySelector("main[data-world-screen]")).not.toBeNull();
+      expect(document.documentElement.hasAttribute("data-world")).toBe(true);
       expect(container.querySelector("header")).toBeNull();
       expect(screen.getByRole("navigation", { name: "Mobile navigation" })).toBeTruthy();
       expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeTruthy();
@@ -89,6 +90,7 @@ describe("Express world chrome", () => {
     route.pathname = pathname;
     const { container } = render(<AppShell><h1>Paper</h1></AppShell>);
     expect(container.querySelector("main[data-world-screen]")).toBeNull();
+    expect(document.documentElement.hasAttribute("data-world")).toBe(false);
     expect(container.querySelector("header")).not.toBeNull();
   });
 });
