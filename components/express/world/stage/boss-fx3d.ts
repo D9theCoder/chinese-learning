@@ -74,14 +74,44 @@ float noise(vec2 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
+/** A soft-edged box: 1 inside |p - c| < half. */
+float box(vec2 p, vec2 c, vec2 half_) {
+  vec2 d = abs(p - c) - half_;
+  vec2 w = fwidth(p);
+  return (1.0 - smoothstep(-w.x, w.x, d.x)) * (1.0 - smoothstep(-w.y, w.y, d.y));
+}
 void main() {
   vec2 uv = vUv;
-  vec3 col = uPaper * (0.9 + 0.1 * noise(uv * vec2(18.0, 30.0) + uSeed));
-  // A cinnabar seal: a round stamp at the top and a column of brush marks under it.
-  float stamp = 1.0 - smoothstep(0.13, 0.16, length((uv - vec2(0.5, 0.82)) * vec2(1.0, 1.7)));
-  float column = step(abs(uv.x - 0.5), 0.1) * step(0.16, uv.y) * step(uv.y, 0.66);
-  float marks = step(0.45, fract(uv.y * 7.0 + uSeed * 0.37)) * column;
-  col = mix(col, uSeal, max(stamp, marks * 0.9));
+  // Fibrous paper, a little darker towards its edges.
+  vec3 col = uPaper * (0.88 + 0.1 * noise(uv * vec2(18.0, 30.0) + uSeed) + 0.06 * noise(uv * vec2(70.0, 9.0) + uSeed));
+  col *= 0.9 + 0.14 * smoothstep(0.0, 0.45, min(uv.x, 1.0 - uv.x));
+  // A ruled frame with a square knot in each corner.
+  float frame = box(uv, vec2(0.5), vec2(0.38, 0.43)) - box(uv, vec2(0.5), vec2(0.34, 0.405));
+  col = mix(col, uSeal, clamp(frame, 0.0, 1.0) * 0.85);
+  vec2 corner = vec2(abs(uv.x - 0.5), abs(uv.y - 0.5));
+  col = mix(col, uSeal, box(corner, vec2(0.36, 0.42), vec2(0.065, 0.04)));
+  // The seal: a ringed stamp with a cross at its heart.
+  vec2 at = (uv - vec2(0.5, 0.80)) * vec2(1.0, 1.7);
+  float r = length(at);
+  float ring = (1.0 - smoothstep(0.17, 0.19, r)) * smoothstep(0.11, 0.13, r);
+  float heart = max(box(at, vec2(0.0), vec2(0.095, 0.024)), box(at, vec2(0.0), vec2(0.026, 0.095)));
+  col = mix(col, uSeal, max(ring, heart));
+  // Three knots of brush strokes down the middle (marks, not writing).
+  float ink = 0.0;
+  for (int g = 0; g < 3; g++) {
+    vec2 c = vec2(0.5, 0.60 - float(g) * 0.15);
+    for (int k = 0; k < 3; k++) {
+      float h = hash(vec2(float(g) * 3.0 + float(k), floor(uSeed) + 1.0));
+      vec2 off = vec2((hash(vec2(h, 2.0)) - 0.5) * 0.16, (float(k) - 1.0) * 0.038);
+      vec2 size = h > 0.35 ? vec2(0.09 + h * 0.07, 0.011) : vec2(0.028, 0.036);
+      ink = max(ink, box(uv, c + off, size));
+    }
+    ink = max(ink, box(uv, c + vec2((hash(vec2(float(g), floor(uSeed) + 7.0)) - 0.5) * 0.2, 0.0), vec2(0.022, 0.052)));
+  }
+  col = mix(col, uSeal * 0.82, ink);
+  // A zigzag hem at the foot.
+  float zig = abs(uv.y - 0.145 - abs(fract(uv.x * 5.0) - 0.5) * 0.05);
+  col = mix(col, uSeal, (1.0 - smoothstep(0.008, 0.018, zig)) * step(0.2, uv.x) * step(uv.x, 0.8));
   float border = 1.0 - smoothstep(0.035, 0.06, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
   col = mix(col, uEdge, border * 0.55);
   if (!gl_FrontFacing) col *= 0.72;
@@ -109,9 +139,13 @@ void main() {
   if (along > head || along < head - 1.0) discard;
   float taper = sin(3.1415927 * clamp(along, 0.0, 1.0));
   float across = abs(vUv.y - 0.5) * 2.0;
-  float body = 1.0 - smoothstep(taper * 0.75, taper * 0.95, across);
+  // Bristles: uneven streaks along the stroke, dry towards its tail and edges.
+  float lane = floor(vUv.y * 22.0);
+  float bristle = fract(sin(lane * 91.7) * 43758.5453);
+  float body = 1.0 - smoothstep(taper * (0.55 + 0.35 * bristle), taper * (0.8 + 0.35 * bristle), across);
   float tail = smoothstep(head - 1.0, head - 0.4, along);
-  gl_FragColor = vec4(uColor, body * tail * uAlpha);
+  float dry = mix(1.0, 0.55 + 0.45 * step(0.35, fract(bristle * 7.0 + along * (1.0 + bristle))), smoothstep(head - 0.15, head - 0.8, along));
+  gl_FragColor = vec4(uColor, body * tail * dry * uAlpha);
 }
 `;
 
