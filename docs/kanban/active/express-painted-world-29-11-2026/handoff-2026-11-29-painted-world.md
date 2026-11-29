@@ -35,6 +35,15 @@ scene stays the default until the owner has compared the two on a phone.
 Not in the slice: Spine or Rive (their editors are manual and Spine needs a
 licence; rig in code the way Ge-chan is), and sound (no licensed assets yet).
 
+## Art status (2026-11-29)
+
+The slice's art set is complete. Gate, house, pad, posts, ground and path are Gemini
+art. Gemini's image quota then ran out, and the owner asked for their Qwen-Image 2.1
+Colab notebook instead: boss, platform, tea house, stall, bridge, pond, plants and
+props (`provenance/qwen/`). Qwen's licence allows research or evaluation only; the
+owner permitted it because the app is not being published. Check that again before
+publishing or public hosting.
+
 ## Performance work owed
 
 Branch `perf/performance-optimization` holds the earlier performance pass. Still

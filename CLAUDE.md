@@ -24,9 +24,10 @@ active handoff in `docs/kanban/active/`). Icons and small UI glyphs stay SVG.
 
 **Painted 2.5D trial (owner direction 2026-11-29).** The hsk-1 region trails can be
 drawn with painted sprites in PixiJS (`?art=painted`; the 3D scene stays the default).
-For that art, rules 1 and 2 give way: an image-capable delegate paints it (so far
-`antigravity` `gemini-4-hydrogen`, medium, as the owner asked), the scripts in
-`scripts/art/` cut and pack it, and characters are rigged in code. Rules 3 to 6 still
+For that art, rules 1 and 2 give way: an image model paints it (`antigravity`
+`gemini-4-hydrogen`, medium, or the owner's Qwen-Image 2.1 notebook on Colab via
+`scripts/art/qwen_colab/`, whose licence is research-only: see its provenance note),
+the scripts in `scripts/art/` cut and pack it, and characters are rigged in code. Rules 3 to 6 still
 apply. Never destroy the PixiJS renderer: it shares three.js's WebGL context.
 
 1. **The co-worker draws the concepts.** The Neon co-worker (Antigravity

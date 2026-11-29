@@ -1,7 +1,8 @@
 """Cut painted sprite sheets drawn on a flat key colour into trimmed RGBA sprites.
 
 The image model returns no real transparency, so each sheet is painted on pure
-magenta (#FF00FF), or pure green (#00FF00) for art that has pink or violet in it.
+magenta (#FF00FF), or pure green (#00FF00) for art that has red, pink or violet in
+it, or pure blue (#0000FF) for art that has both.
 This keys that colour out with a soft edge, removes the spill left on outlines,
 and splits the sheet into its separate objects, listed left to right, top to
 bottom.
@@ -12,7 +13,8 @@ bottom.
 
 Names are given to the objects in reading order; unnamed ones are numbered.
 --foliage takes a comma-separated list of names whose leaves need their tint capped
-(magenta sheets only). --key green keys a green sheet.
+(magenta sheets only). --key green or --key blue keys such a sheet. --grid 2x2 takes everything in
+each cell of an evenly laid sheet as one sprite (for clusters with loose pieces).
 """
 
 import json
@@ -25,7 +27,7 @@ from PIL import Image, ImageFilter
 
 # A pixel's "keyness" is how far it leans to the key colour: for magenta, red and
 # blue both above green; for green, green above both.
-KEYS = {"magenta": (255.0, 0.0, 255.0), "green": (0.0, 255.0, 0.0)}
+KEYS = {"magenta": (255.0, 0.0, 255.0), "green": (0.0, 255.0, 0.0), "blue": (0.0, 0.0, 255.0)}
 KEY_FULL = 150.0  # at or above this the pixel is background
 KEY_NONE = 60.0  # at or below this the pixel is the object
 TINTED = 8.0  # above this, a pixel near the background carries some of it
@@ -62,7 +64,9 @@ def clamp_foliage(rgba: np.ndarray) -> None:
 
 def keyness(colour: np.ndarray, key: str) -> np.ndarray:
     r, g, b = colour[..., 0], colour[..., 1], colour[..., 2]
-    return np.minimum(r, b) - g if key == "magenta" else g - np.maximum(r, b)
+    if key == "magenta":
+        return np.minimum(r, b) - g
+    return g - np.maximum(r, b) if key == "green" else b - np.maximum(r, g)
 
 
 def key_out(rgb: np.ndarray, key: str) -> np.ndarray:
@@ -157,6 +161,11 @@ def main() -> None:
         at = args.index("--foliage")
         foliage = set(args[at + 1].split(","))
         del args[at : at + 2]
+    grid = None
+    if "--grid" in args:
+        at = args.index("--grid")
+        grid = tuple(int(n) for n in args[at + 1].split("x"))
+        del args[at : at + 2]
     key = "magenta"
     if "--key" in args:
         at = args.index("--key")
@@ -169,7 +178,17 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     solid = rgba[..., 3] > 24
     # Objects smaller than a thousandth of the sheet are stray specks.
-    boxes = reading_order(components(solid, step=4, min_area=solid.size // 1000))
+    if grid:
+        columns, rows = grid
+        height, width = solid.shape
+        boxes = []
+        for row in range(rows):
+            for column in range(columns):
+                x0, x1 = column * width // columns, (column + 1) * width // columns
+                y0, y1 = row * height // rows, (row + 1) * height // rows
+                boxes.append((x0, y0, x1, y1))
+    else:
+        boxes = reading_order(components(solid, step=4, min_area=solid.size // 1000))
     report = []
     for index, (x0, y0, x1, y1) in enumerate(boxes):
         name = names[index] if index < len(names) else f"item-{index + 1}"

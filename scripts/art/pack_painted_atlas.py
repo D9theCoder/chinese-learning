@@ -1,9 +1,9 @@
 """Pack the painted Lantern Haven sprites into the atlas the PixiJS trail loads.
 
 CUT_DIR holds the sprites cut by cut_painted_sprites.py, one PNG per name in
-SPRITES (a missing "still" sprite is taken from public/world/cast instead). It
-also holds ground.png, the seamless ground tile, and path.png, the cut path
-strip.
+SPRITES, plus ground.png (the ground tile) and path.png (the cut path strip).
+Where each sprite came from is recorded beside the painted-world handoff
+(docs/kanban/active/express-painted-world-29-11-2026/provenance/).
 
     python3 scripts/art/pack_painted_atlas.py CUT_DIR
 
@@ -30,28 +30,42 @@ GAP = 2
 # (a pad's anchor is the middle of its top disc), and is what depth sorting uses.
 SPRITES: dict[str, tuple[int, tuple[float, float], list[tuple[float, float]]]] = {
     "pad": (76, (0.5, 0.38), []),
-    "platform": (184, (0.5, 0.38), []),
+    "platform": (184, (0.5, 0.43), []),
     "post_lit": (28, (0.24, 0.97), [(0.74, 0.45)]),
     "post_unlit": (28, (0.24, 0.97), []),
-    "house": (150, (0.5, 0.8), [(0.05, 0.53), (0.5, 0.68), (0.95, 0.51)]),
-    "willow": (128, (0.49, 0.96), []),
     "gate": (230, (0.54, 0.9), [(0.18, 0.31), (0.37, 0.38), (0.83, 0.23), (0.92, 0.32), (0.81, 0.36), (0.05, 0.53), (0.18, 0.59), (0.32, 0.54)]),
+    "house": (150, (0.5, 0.8), [(0.05, 0.53), (0.5, 0.68), (0.95, 0.51)]),
+    "house2": (140, (0.49, 0.8), [(0.07, 0.65), (0.45, 0.8), (0.94, 0.62)]),
+    "stall": (118, (0.5, 0.77), [(0.88, 0.46)]),
+    "willow": (136, (0.49, 0.96), []),
+    "bamboo": (94, (0.5, 0.93), []),
+    "bridge": (150, (0.5, 0.65), []),
+    "pond": (128, (0.5, 0.52), []),
+    "stone_lantern": (28, (0.5, 0.94), []),
+    "barrels": (30, (0.5, 0.94), []),
+    "fence": (52, (0.5, 0.82), []),
+    "bush": (46, (0.5, 0.85), []),
+    "rock": (40, (0.5, 0.82), []),
+    "tuft": (28, (0.5, 0.92), []),
+    "flowers": (32, (0.5, 0.9), []),
+    "pebbles": (32, (0.5, 0.7), []),
     "boss": (84, (0.5, 0.98), []),
     "boss_defeated": (84, (0.5, 0.98), []),
 }
-# Stand-ins until their painted versions exist.
-STAND_INS = {"platform": "pad"}
-STILLS = {"boss": "boss-hsk1.webp", "boss_defeated": "boss-hsk1-defeated.webp"}
+# The brightest greenery is dimmed into the dusk.
+DIM = {"bush": 0.78, "tuft": 0.9, "flowers": 0.9, "rock": 0.92}
 
 
 def source(cut: Path, name: str) -> Image.Image:
-    for candidate in (cut / f"{name}.png", cut / f"{STAND_INS.get(name, name)}.png"):
-        if candidate.exists():
-            return Image.open(candidate).convert("RGBA")
-    if name in STILLS:
-        still = Image.open(ROOT / "public/world/cast" / STILLS[name]).convert("RGBA")
-        return still.crop(still.getchannel("A").getbbox())
-    sys.exit(f"missing sprite: {cut / (name + '.png')}")
+    path = cut / f"{name}.png"
+    if not path.exists():
+        sys.exit(f"missing sprite: {path}")
+    image = Image.open(path).convert("RGBA")
+    if name in DIM:
+        red, green, blue, alpha = image.split()
+        shaded = [band.point([round(value * DIM[name]) for value in range(256)]) for band in (red, green, blue)]
+        image = Image.merge("RGBA", (*shaded, alpha))
+    return image
 
 
 def seamless(tile: Image.Image, margin: int = 96) -> Image.Image:
