@@ -73,7 +73,7 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
   }
 
   const explain = notice
-    ? t("{title} opens later. {current} is the only planet for now.", { title: notice.title, current: current.title })
+    ? t("{title} opens later.", { title: notice.title })
     : "";
 
   return (
