@@ -37,7 +37,16 @@ export function useFlatMap(planetId: string) {
  * drawing also shows until the 3D map is ready. Every province is one link
  * named by its region and state; clicking anywhere in a province follows it.
  */
-export function ProvinceMap({ planetId, regions }: { planetId: string; regions: readonly LandingRegion[] }) {
+export function ProvinceMap({
+  planetId,
+  regions,
+  preview = false,
+}: {
+  planetId: string;
+  regions: readonly LandingRegion[];
+  /** A world with no lessons yet: every province in colour, no lantern lit. */
+  preview?: boolean;
+}) {
   const t = useT();
   const flat = useFlatMap(planetId);
   const scroller = useRef<HTMLDivElement>(null);
@@ -109,7 +118,7 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
       stops: regions.map(
         (region, index): DioramaStop => ({
           kind: "level",
-          state: region.state === "lit" ? "done" : region.state === "current" ? "next" : "todo",
+          state: region.state === "current" ? "next" : region.state === "lit" && !preview ? "done" : "todo",
           label: {
             phone: roomy || region.state === "current" || index === lastLit ? "below" : "none",
             desktop: "below",
@@ -125,10 +134,12 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
       },
     });
     return () => clearDiorama(element);
-  }, [planetId, regions, layouts, anchor, allLit, lastLit, roomy]);
+  }, [planetId, regions, layouts, anchor, allLit, lastLit, roomy, preview]);
 
   const label = (region: LandingRegion) =>
-    region.state === "lit"
+    preview
+      ? t("{title}, lessons coming later", { title: region.title })
+      : region.state === "lit"
       ? t("{title}, lantern lit", { title: region.title })
       : region.state === "current"
         ? t("{title}, current region, {done} of {total} levels done", {
@@ -211,7 +222,8 @@ export function ProvinceMap({ planetId, regions }: { planetId: string; regions: 
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "pointer-events-none absolute top-full z-0 mt-1 w-32 rounded-lg bg-night px-2.5 py-1.5 text-center leading-snug shadow-lg",
+                        // A plaque widens for a long word (Chrysanthemum) instead of splitting it.
+                        "pointer-events-none absolute top-full z-0 mt-1 w-32 min-w-min rounded-lg bg-night px-2.5 py-1.5 text-center leading-snug wrap-normal shadow-lg",
                         // On a phone, plaques by the coast lean inward so they stay on the screen.
                         phoneX < 30 ? "left-0" : phoneX > 70 ? "right-0" : "left-1/2 -translate-x-1/2",
                         "sm:right-auto sm:left-1/2 sm:-translate-x-1/2",

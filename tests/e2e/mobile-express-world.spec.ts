@@ -53,21 +53,32 @@ test("World map, region path, word list, and grammar screens work interactively"
   await expect(page.getByRole("link", { name: "Word list" })).toHaveAttribute("href", "/express/words");
   await expect(page.getByRole("link", { name: "Grammar" })).toHaveAttribute("href", "/express/grammar");
 
-  // The star chart: the planet chip opens it; a locked planet explains itself and never navigates.
+  // The star chart: the planet chip opens it; a preview world can be entered, a locked one explains itself.
   await page.getByRole("link", { name: /^Lantern Haven, open the star chart$/ }).click();
   await expect(page).toHaveURL(/\/express\/chart$/);
   await expect(page.getByRole("heading", { name: "Star chart", level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "Lantern Haven, you are here" })).toBeVisible();
-  const lockedHsk2 = page.getByRole("button", { name: /Bamboo Reach, coming later/ });
-  await lockedHsk2.focus();
-  await expect(lockedHsk2).toBeFocused();
-  await lockedHsk2.click();
+  await expect(page.getByRole("link", { name: "Bamboo Reach, lessons coming later" })).toHaveAttribute("href", "/express/hsk-2");
+  const lockedHsk6 = page.getByRole("button", { name: /Moon Archive, coming later/ });
+  await lockedHsk6.focus();
+  await expect(lockedHsk6).toBeFocused();
+  await lockedHsk6.click();
   await expect(page).toHaveURL(/\/express\/chart$/);
-  await expect(page.getByRole("status").filter({ hasText: /Bamboo Reach opens later/ })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /Moon Archive opens later/ })).toBeVisible();
 
   // A locked planet's address cannot be entered: it lands on the star chart.
-  await page.goto("/express/hsk-2/r01");
+  await page.goto("/express/hsk-6/r01");
   await expect(page).toHaveURL(/\/express\/chart$/);
+
+  // A preview world: its 15 chapters, a chapter's stops, and a stage that says lessons come later.
+  await page.goto("/express/hsk-2");
+  await expect(page.locator("[data-province]")).toHaveCount(15);
+  await page.getByRole("link", { name: "Explore Bamboo Gate" }).click();
+  await expect(page.getByRole("heading", { name: "Bamboo Gate", level: 1 })).toBeVisible();
+  await expect(page.locator("a[data-stop]")).toHaveCount(8);
+  await page.goto("/express/hsk-2/r01/boss");
+  await expect(page.getByRole("heading", { name: "The Bundle Guardian" })).toBeVisible();
+  await expect(page.getByText("Lessons coming later")).toBeVisible();
 
   // 2. Region (/express/hsk-1/r01): a trail of stops to the boss, Ge-chan beside the next one.
   await page.goto("/express/hsk-1/r01");

@@ -5,6 +5,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { BossStill } from "@/components/express/world/cast/BossStill";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { hasDiorama } from "@/components/express/world/stage/biomes";
+import { chapterOf } from "@/lib/express/world/art";
 import {
   clearDiorama,
   setDiorama,
@@ -98,7 +99,7 @@ export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; plane
 
         <ol aria-label={t("Path to the boss, from the first level up")} className="m-0 list-none p-0">
           {trail.stops.map((stop, index) => (
-            <Stop key={stop.key} stop={stop} flat={flat} phone={trail.phone.points[index]} desktop={trail.desktop.points[index]} />
+            <Stop key={stop.key} stop={stop} flat={flat} planetId={planetId} chapter={chapterOf(regionKey) ?? "r01"} phone={trail.phone.points[index]} desktop={trail.desktop.points[index]} />
           ))}
         </ol>
 
@@ -151,7 +152,21 @@ const tileSize = (stop: TrailStop) => (stop.kind === "boss" ? "size-24" : stop.n
 /** Over a 3D pad the link is the pad's top, seen at an angle; over the boss, the boss himself. */
 const padSize = (stop: TrailStop) => (stop.kind === "boss" ? "h-32 w-24" : "h-12 w-17");
 
-function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; phone: { x: number; y: number }; desktop: { x: number; y: number } }) {
+function Stop({
+  stop,
+  flat,
+  planetId,
+  chapter,
+  phone,
+  desktop,
+}: {
+  stop: TrailStop;
+  flat: boolean;
+  planetId: string;
+  chapter: string;
+  phone: { x: number; y: number };
+  desktop: { x: number; y: number };
+}) {
   const vars: Vars = { "--xm": `${phone.x}%`, "--ym": `${phone.y}px`, "--xd": `${desktop.x}%`, "--yd": `${desktop.y}px` };
   const tone = stop.kind === "boss" ? "boss" : stop.next ? "gold" : stop.state === "done" ? "paper" : "night";
   const shared = {
@@ -178,9 +193,9 @@ function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; 
           {stop.kind === "level" ? (
             <span aria-hidden="true">{stop.index}</span>
           ) : stop.kind === "duel" ? (
-            <BossStill state="shadow" className="size-12" />
+            <BossStill planetId={planetId} chapter={chapter} state="shadow" className="size-12" />
           ) : (
-            <BossStill state={stop.state === "defeated" ? "defeated" : "active"} className="size-21" />
+            <BossStill planetId={planetId} chapter={chapter} state={stop.state === "defeated" ? "defeated" : "active"} className="size-21" />
           )}
         </WorldLink>
       ) : (
@@ -199,7 +214,7 @@ function Stop({ stop, flat, phone, desktop }: { stop: TrailStop; flat: boolean; 
                 stop.state === "done" || stop.state === "scored" ? "bg-on-night text-night-deep" : "bg-night text-on-night ring-1 ring-gold-deep",
               )}
             >
-              {stop.kind === "level" ? stop.index : <BossStill state="shadow" className="size-7" />}
+              {stop.kind === "level" ? stop.index : <BossStill planetId={planetId} chapter={chapter} state="shadow" className="size-7" />}
             </span>
           )}
         </Link>

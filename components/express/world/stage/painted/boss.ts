@@ -1,4 +1,5 @@
-import { Container, MeshPlane, Sprite, type Spritesheet } from "pixi.js";
+import { Container, MeshPlane, Sprite } from "pixi.js";
+import type { Sheet } from "./assets";
 import { softDot } from "./soft";
 import type { PaintedActor } from "./types";
 
@@ -25,7 +26,7 @@ export function swingWeights(u: number, v: number): { arm: number; tassel: numbe
   return { arm: Math.min(1, side) * smooth(0.42, 0.82, v), tassel: middle * smooth(0.8, 0.97, v) };
 }
 
-export function createBoss(sheet: Spritesheet, defeated: boolean): PaintedActor {
+export function createBoss(sheet: Sheet, defeated: boolean): PaintedActor {
   const texture = sheet.textures[defeated ? "boss_defeated" : "boss"];
   const view = new Container();
 

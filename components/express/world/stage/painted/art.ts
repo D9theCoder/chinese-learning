@@ -1,14 +1,15 @@
-import type { DioramaSpec } from "../planet-anchors";
+import { paintedPlanets } from "@/lib/express/world/art";
+import { hasModels } from "../biomes";
 
 /**
- * Which art a region trail wears (owner, 2026-11-29: painted 2.5D is on trial
- * beside the 3D). `?art=painted` or `?art=3d` picks one and this device keeps
+ * Which art a world screen wears. Painted is the look (owner, 2026-11-29: every
+ * chapter its own painted style); Lantern Haven's earlier 3D models remain as
+ * the fallback, and `?art=3d` or `?art=painted` picks one and this device keeps
  * the choice. Free of PixiJS, so the stage can ask without loading it.
  */
 const KEY = "express-art";
-const paintedPlanets = new Set(["hsk-1"]);
 let seen: string | null = null;
-let painted = false;
+let painted = true;
 let failed = false;
 
 function chosen() {
@@ -18,17 +19,17 @@ function chosen() {
   const asked = new URLSearchParams(search).get("art");
   try {
     if (asked === "painted" || asked === "3d") window.localStorage.setItem(KEY, asked);
-    painted = (asked ?? window.localStorage.getItem(KEY)) === "painted";
+    painted = (asked ?? window.localStorage.getItem(KEY)) !== "3d";
   } catch {
-    painted = asked === "painted";
+    painted = asked !== "3d";
   }
   return painted;
 }
 
-/** Whether the painted layer draws this trail. A planet's landing map stays 3D. */
-export const paintedFor = (spec: DioramaSpec) => !failed && !spec.map && paintedPlanets.has(spec.planetId) && chosen();
+/** Whether this planet's screens are painted. A world without 3D models always is. */
+export const paintedPlanet = (planetId: string) => paintedPlanets.has(planetId) && (!hasModels(planetId) || (!failed && chosen()));
 
-/** The painted scene could not start: the 3D one takes over for this session. */
+/** The painted art could not start or load: the 3D scene takes over for this session. */
 export function markPaintedFailed() {
   failed = true;
 }

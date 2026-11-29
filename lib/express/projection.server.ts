@@ -233,7 +233,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
   async function region(planetId: string, order: number): Promise<RegionResponse> {
     const planet = (await planets()).find((entry) => entry.id === planetId);
     if (!planet) throw new ExpressRequestError("This planet is unavailable.", 404);
-    if (planet.status === "locked") throw new ExpressRequestError("This planet is locked.", 403);
+    if (planet.status !== "published") throw new ExpressRequestError("This planet is locked.", 403);
     const ref = planet.regions.find((entry) => entry.order === order);
     if (!ref) throw new ExpressRequestError("This region is unavailable.", 404);
     const summary = { id: planet.id, hskLevel: planet.hskLevel, title: planet.title, status: planet.status, artId: planet.artId };

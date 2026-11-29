@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Starfield } from "@/components/express/world/ui/Starfield";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { parseWorldPath } from "@/lib/express/routes";
+import { backdropArt, paintedPlanets } from "@/lib/express/world/art";
 import { motionAllowed } from "@/lib/express/world/motion";
+import { regionKey } from "@/lib/express/world/planets";
 import planetFile from "@/lib/express/world/planets.json";
 import { biomeFor, groundBackdrop } from "./biomes";
 import { setStageStatus, useStreetOverride } from "./planet-anchors";
@@ -24,8 +27,10 @@ export function sceneForPath(pathname: string | null): StageScene | null {
   const world = parseWorldPath(path);
   if (!world) return null;
   if (world.kind === "planet") return { kind: "ground", planetId: world.planetId };
-  // A region stands on its ground; its levels, duels and boss in the planet's town.
-  return world.kind === "region" ? { kind: "ground", planetId: world.planetId } : { kind: "street", planetId: world.planetId };
+  // A region stands on its ground; its levels, duels and boss in its chapter's scene.
+  return world.kind === "region"
+    ? { kind: "ground", planetId: world.planetId }
+    : { kind: "street", planetId: world.planetId, chapter: regionKey(world.order) };
 }
 
 /** True on a planet's landing (`/express` or `/express/<planet>`). */
@@ -36,11 +41,13 @@ function isLandingPath(pathname: string | null) {
   return segments.length === 2 && parseWorldPath(segments.slice(1))?.kind === "planet";
 }
 
-const sceneKey = (scene: StageScene) => (scene.kind === "chart" ? "chart" : `${scene.kind}:${scene.planetId ?? ""}`);
+const sceneKey = (scene: StageScene) =>
+  scene.kind === "chart" ? "chart" : `${scene.kind}:${scene.planetId ?? ""}:${scene.kind === "street" ? (scene.chapter ?? "") : ""}`;
 function sceneFromKey(key: string): StageScene {
   if (key === "chart") return { kind: "chart" };
-  const [kind, planetId] = key.split(":");
-  return { kind: kind === "ground" || kind === "street" ? kind : "orbit", planetId: planetId || null };
+  const [kind, planetId, chapter] = key.split(":");
+  if (kind === "street") return { kind, planetId: planetId || null, chapter: chapter || undefined };
+  return { kind: kind === "ground" ? "ground" : "orbit", planetId: planetId || null };
 }
 
 /** The loading state of a world screen: the sky stays, nothing else flashes in. */
@@ -146,7 +153,10 @@ function WorldSky({ scene }: { scene: StageScene }) {
           goes, so the canvas is not resized and repainted mid-scroll. */}
       <div className="sticky top-0 h-full max-h-lvh">
         {status === "failed" ? (
-          scene.kind === "ground" || scene.kind === "street" ? (
+          scene.kind === "street" && scene.planetId && paintedPlanets.has(scene.planetId) ? (
+            // Without WebGL a lesson still stands in its chapter: the painting itself.
+            <Image src={backdropArt(scene.planetId, scene.chapter ?? "r01")} alt="" fill unoptimized className="object-cover object-[50%_55%] brightness-75" data-ground-backdrop="" />
+          ) : scene.kind === "ground" || scene.kind === "street" ? (
             <GroundBackdrop planetId={scene.planetId} />
           ) : (
             <Starfield className="absolute inset-0 size-full" />

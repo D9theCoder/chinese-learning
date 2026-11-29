@@ -47,7 +47,8 @@ test("Express world API lists planets and serves authored and locked regions", a
   const list = (await planets.json()).data.planets as { id: string; status: string; regions: unknown[] }[];
   expect(list[0]).toMatchObject({ id: "hsk-1", status: "published" });
   expect(list[0].regions).toHaveLength(15);
-  expect(list.slice(1).every((planet) => planet.status === "locked" && planet.regions.length === 0)).toBe(true);
+  expect(list.slice(1).map((planet) => planet.status)).toEqual(["preview", "preview", "preview", "preview", "locked"]);
+  expect(list.slice(1).every((planet) => planet.regions.length === 0)).toBe(true);
 
   const authored = await request.get("/api/corpus/express/regions/hsk-1/r01");
   expect(authored.status()).toBe(200);

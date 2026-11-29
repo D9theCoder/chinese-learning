@@ -50,7 +50,7 @@ export function buildLessonLevels(
   }));
 
   return buildPlanets(configs, shapes).map((planet) => {
-    if (planet.status === "locked") {
+    if (planet.status !== "published") {
       return {
         id: planet.id,
         hskLevel: planet.hskLevel,

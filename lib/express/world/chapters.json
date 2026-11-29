@@ -1,0 +1,250 @@
+{
+  "hsk-2": [
+    {
+      "title": "Bamboo Gate",
+      "boss": "The Bundle Guardian"
+    },
+    {
+      "title": "Water Wheel Gorge",
+      "boss": "The Wheel Golem"
+    },
+    {
+      "title": "Stilt Village",
+      "boss": "The Thatch Rooster"
+    },
+    {
+      "title": "Tea Terraces",
+      "boss": "The Teapot Elder"
+    },
+    {
+      "title": "Panda Hollow",
+      "boss": "The Napping Panda King"
+    },
+    {
+      "title": "Rain Bridge",
+      "boss": "The Umbrella Spirit"
+    },
+    {
+      "title": "Firefly Marsh",
+      "boss": "The Marsh Heron"
+    },
+    {
+      "title": "Monkey Cliffs",
+      "boss": "The Peach Thief"
+    },
+    {
+      "title": "Flute Grove",
+      "boss": "The Hollow Flute"
+    },
+    {
+      "title": "Waterfall Shrine",
+      "boss": "The Shrine Turtle"
+    },
+    {
+      "title": "Mushroom Glen",
+      "boss": "The Mushroom Matron"
+    },
+    {
+      "title": "Weavers' Yard",
+      "boss": "The Basket Golem"
+    },
+    {
+      "title": "Kite Ridge",
+      "boss": "The Centipede Kite"
+    },
+    {
+      "title": "Amber Grove",
+      "boss": "The Straw Scarecrow"
+    },
+    {
+      "title": "Cloud Summit",
+      "boss": "The Wind-Chime Spirit"
+    }
+  ],
+  "hsk-3": [
+    {
+      "title": "Arrival Quay",
+      "boss": "The Anchor Brute"
+    },
+    {
+      "title": "Fish Market",
+      "boss": "The Gull Baron"
+    },
+    {
+      "title": "Lighthouse Point",
+      "boss": "The Beacon Keeper"
+    },
+    {
+      "title": "Shipwright's Yard",
+      "boss": "The Wooden Figurehead"
+    },
+    {
+      "title": "Pearl Cove",
+      "boss": "The Pearl Clam"
+    },
+    {
+      "title": "Canal Quarter",
+      "boss": "The Ferry-Pole Spirit"
+    },
+    {
+      "title": "Salt Pans",
+      "boss": "The Salt Golem"
+    },
+    {
+      "title": "Spice Pier",
+      "boss": "The Spice Merchant"
+    },
+    {
+      "title": "Mangrove Walk",
+      "boss": "The Mangrove Crab"
+    },
+    {
+      "title": "Storm Breakwater",
+      "boss": "The Storm Drum"
+    },
+    {
+      "title": "Fog Anchorage",
+      "boss": "The Fog Siren"
+    },
+    {
+      "title": "Dragon Boat Course",
+      "boss": "The Dragon-Boat Head"
+    },
+    {
+      "title": "Tide Pools",
+      "boss": "The Octopus Scholar"
+    },
+    {
+      "title": "Moonlit Harbour",
+      "boss": "The Moon Jelly"
+    },
+    {
+      "title": "Tide Bell Arch",
+      "boss": "The Tide Bell"
+    }
+  ],
+  "hsk-4": [
+    {
+      "title": "Inkstone Landing",
+      "boss": "The Inkstone Sage"
+    },
+    {
+      "title": "Brush Grove",
+      "boss": "The Brush Sprite"
+    },
+    {
+      "title": "Rice-Paper Terraces",
+      "boss": "The Paper Crane"
+    },
+    {
+      "title": "Ink Waterfall",
+      "boss": "The Ink Carp"
+    },
+    {
+      "title": "Cliff Library",
+      "boss": "The Scroll Serpent"
+    },
+    {
+      "title": "Seal Carver's Steps",
+      "boss": "The Seal Giant"
+    },
+    {
+      "title": "Plum Ridge",
+      "boss": "The Plum Spirit"
+    },
+    {
+      "title": "Pine Pass",
+      "boss": "The Pine Hermit"
+    },
+    {
+      "title": "Orchid Valley",
+      "boss": "The Orchid Mantis"
+    },
+    {
+      "title": "Chrysanthemum Hermitage",
+      "boss": "The Chrysanthemum Recluse"
+    },
+    {
+      "title": "Chess Cliff",
+      "boss": "The Go-Stone Twins"
+    },
+    {
+      "title": "Zither Lake",
+      "boss": "The Zither Ghost"
+    },
+    {
+      "title": "Poem Cave",
+      "boss": "The Echo Stone"
+    },
+    {
+      "title": "Night Ink",
+      "boss": "The Ink Shadow"
+    },
+    {
+      "title": "The Brush Peak",
+      "boss": "The Runaway Brush"
+    }
+  ],
+  "hsk-5": [
+    {
+      "title": "Blossom Gate",
+      "boss": "The Petal Warden"
+    },
+    {
+      "title": "Mulberry Orchard",
+      "boss": "The Greedy Silkworm"
+    },
+    {
+      "title": "Cocoon Barns",
+      "boss": "The Giant Cocoon"
+    },
+    {
+      "title": "Reeling Brook",
+      "boss": "The Spindle Spider"
+    },
+    {
+      "title": "Dye Yards",
+      "boss": "The Dye Frog"
+    },
+    {
+      "title": "Drying Fields",
+      "boss": "The Silk Wraith"
+    },
+    {
+      "title": "Loom Pavilion",
+      "boss": "The Shuttle Imp"
+    },
+    {
+      "title": "Embroidery Garden",
+      "boss": "The Needle Hedgehog"
+    },
+    {
+      "title": "Peony Terraces",
+      "boss": "The Peony Peacock"
+    },
+    {
+      "title": "Lavender Hills",
+      "boss": "The Bee Queen"
+    },
+    {
+      "title": "Petal Storm",
+      "boss": "The Whirlwind Fox"
+    },
+    {
+      "title": "Tailors' Street",
+      "boss": "The Mannequin Tailor"
+    },
+    {
+      "title": "Caravan Camp",
+      "boss": "The Camel Trader"
+    },
+    {
+      "title": "Magpie Bridge",
+      "boss": "The Magpie King"
+    },
+    {
+      "title": "Weaver's Sky",
+      "boss": "The Great Silk Moth"
+    }
+  ]
+}

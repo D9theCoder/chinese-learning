@@ -95,7 +95,7 @@ describe("region resource", () => {
   it("lists planets with derived regions", async () => {
     const planets = await service.planets();
     expect(planets.map((planet) => [planet.id, planet.status, planet.regions.length])).toEqual([
-      ["hsk-1", "published", 15], ["hsk-2", "locked", 0], ["hsk-3", "locked", 0], ["hsk-4", "locked", 0], ["hsk-5", "locked", 0], ["hsk-6", "locked", 0],
+      ["hsk-1", "published", 15], ["hsk-2", "preview", 0], ["hsk-3", "preview", 0], ["hsk-4", "preview", 0], ["hsk-5", "preview", 0], ["hsk-6", "locked", 0],
     ]);
   });
 

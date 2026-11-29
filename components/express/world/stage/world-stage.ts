@@ -16,10 +16,12 @@ import {
   WebGLRenderTarget,
   WebGLRenderer,
 } from "three";
-import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
+import { backdropArt } from "@/lib/express/world/art";
+import { biomeFor, chartSky, hasModels, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
 import { combineDioramas } from "./ground-layers";
-import { markPaintedFailed, paintedFor } from "./painted/art";
+import { markPaintedFailed, paintedPlanet } from "./painted/art";
+import type { BackdropLayer } from "./painted/backdrop";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
 import {
@@ -45,8 +47,8 @@ export type StageScene =
   | { kind: "chart" }
   | { kind: "orbit"; planetId: string | null }
   | { kind: "ground"; planetId: string | null }
-  /** A lesson in the planet's town: its ground sky with the street built from its kit. */
-  | { kind: "street"; planetId: string | null };
+  /** A lesson in a chapter: its painted backdrop, or the planet's 3D street. */
+  | { kind: "street"; planetId: string | null; chapter?: string };
 
 export type WorldStage = {
   setScene(scene: StageScene, options?: { instant?: boolean }): void;
@@ -435,7 +437,10 @@ function targetsFor(scene: StageScene): Targets {
 const surfaceOf = (scene: StageScene) => (scene.kind === "street" ? "ground" : scene.kind);
 
 const sameScene = (a: StageScene | null, b: StageScene) =>
-  !!a && a.kind === b.kind && (a.kind === "chart" || b.kind === "chart" || a.planetId === b.planetId);
+  !!a &&
+  a.kind === b.kind &&
+  (a.kind === "chart" || b.kind === "chart" || a.planetId === b.planetId) &&
+  (a.kind !== "street" || b.kind !== "street" || a.chapter === b.chapter);
 
 /** The rectangle covering two boxes, a pixel wider all round for antialiased edges. */
 function unionBox(a: FigureBox, b: FigureBox) {
@@ -599,7 +604,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const ensureDiorama = () => {
     const spec = currentDiorama();
     if (!spec) return;
-    const kind = paintedFor(spec) ? "painted" : "three";
+    const kind = paintedPlanet(spec.planetId) ? "painted" : "three";
     if (dioramaChunks[kind] === "ready" || dioramaChunks[kind] === "loading") return;
     // Without the diorama's code no region can be laid in 3D: each trail that
     // asks is told so, and draws itself flat (a reload tries afresh).
@@ -645,6 +650,26 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       })
       .catch(() => {
         // Left loading: a chunk that failed once is not asked for every frame.
+      });
+  };
+  // A chapter's painted backdrop, loaded the first time a lesson needs one.
+  let backdrop: BackdropLayer | null = null;
+  let backdropLoading = false;
+  let backdropWanted: { url: string; mote: Rgb } | null = null;
+  const ensureBackdrop = () => {
+    if (backdrop || backdropLoading || !backdropWanted) return;
+    backdropLoading = true;
+    import("./painted/backdrop")
+      .then(({ createBackdrop }) => {
+        if (disposed) return;
+        backdrop = createBackdrop(renderer, () => redraw());
+        backdrop.setMotion(motion);
+        backdrop.resize(width, height);
+        backdrop.show(backdropWanted?.url ?? null, backdropWanted?.mote ?? [1, 0.8, 0.5]);
+        request();
+      })
+      .catch(() => {
+        // Left loading: the screens keep the sky.
       });
   };
   // The boss on a duel or boss screen, loaded the first time one marks its square.
@@ -739,6 +764,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.resize(w, h, dpr);
     diorama.resize(w, h, dpr);
     street?.resize(w, h, dpr);
+    backdrop?.resize(w, h);
     boss?.resize(w, h, dpr);
     figure?.resize(w, h, dpr);
     syncPlates();
@@ -788,6 +814,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     if (globes.step(dt)) moving = true;
     if (diorama.step(dt)) moving = true;
     if (street?.step(dt)) moving = true;
+    if (backdrop?.step(dt)) moving = true;
     return moving;
   };
 
@@ -835,6 +862,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     // Planets turn, the street breathes and characters idle with the clock; motion off holds still.
     const time = frozen ?? (motion ? clock : 0);
     street?.draw(time);
+    backdrop?.draw(time);
     diorama.draw(time);
     globes.draw(time);
     boss?.draw(frozen ?? bossClock, motion && frozen === null);
@@ -867,6 +895,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     // move them without telling anyone.
     ensureDiorama();
     ensureStreet();
+    ensureBackdrop();
     ensureBoss();
     ensureFigure();
     const globesMoved = globes.measure();
@@ -884,7 +913,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     // still sky at ~25fps, redrawn only where it was and where it is. A slow
     // GPU paces the street from the frame time observed after a draw, so input
     // never stalls. Transitions and moving planets always get every frame.
-    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : everyFrame ? 0 : 32;
+    const ambientMs = (street?.active() || backdrop?.active()) && swapMs > 28 ? Math.min(160, swapMs * 2.2) : everyFrame ? 0 : 32;
     const spriteIdling = bossIdling || figureIdling;
     if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > (everyFrame ? 0 : 40))) {
       const staticBg = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live;
@@ -939,6 +968,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     diorama.measure();
     diorama.settle();
     street?.settle();
+    backdrop?.settle();
     boss?.measure();
     figure?.measure();
     draw();
@@ -958,6 +988,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
+    backdrop?.restore();
     diorama.restore();
     figure?.restore();
     redraw();
@@ -984,15 +1015,20 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       current = next;
       target = targetsFor(next);
       // From a planet's landing, fetch its region models while the learner reads.
-      if (next.kind !== "chart" && next.planetId && hasDiorama(next.planetId) && !prefetch) {
+      if (next.kind !== "chart" && next.planetId && hasModels(next.planetId) && !paintedPlanet(next.planetId) && !prefetch) {
         const planetId = next.planetId;
         prefetch = setTimeout(() => {
           import("./kit").then(({ prefetchKit }) => prefetchKit(planetId)).catch(() => {});
         }, 1500);
       }
-      streetPlanet = next.kind === "street" && next.planetId && hasDiorama(next.planetId) ? next.planetId : null;
+      const lesson = next.kind === "street" ? next.planetId : null;
+      const painted = lesson !== null && paintedPlanet(lesson);
+      streetPlanet = lesson && !painted && hasModels(lesson) ? lesson : null;
       street?.show(streetPlanet);
       ensureStreet();
+      backdropWanted = painted && next.kind === "street" ? { url: backdropArt(lesson, next.chapter ?? "r01"), mote: biomeFor(lesson).ground.mote } : null;
+      backdrop?.show(backdropWanted?.url ?? null, backdropWanted?.mote ?? [1, 0.8, 0.5]);
+      ensureBackdrop();
       wantPlate();
       if (options?.instant || !previous || !motion) {
         settle();
@@ -1017,6 +1053,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       globes.setMotion(value);
       diorama.setMotion(value);
       street?.setMotion(value);
+      backdrop?.setMotion(value);
       if (!value) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
@@ -1038,6 +1075,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       globes.dispose();
       diorama.dispose();
       street?.dispose();
+      backdrop?.dispose();
       boss?.dispose();
       figure?.dispose();
       if (prefetch) clearTimeout(prefetch);

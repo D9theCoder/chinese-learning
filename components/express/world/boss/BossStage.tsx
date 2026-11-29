@@ -24,6 +24,7 @@ export type BossPoseName = "idle" | "defeated" | "triumphant";
  */
 export function BossStage({
   planetId,
+  chapter = "r01",
   shadow = false,
   pose = "idle",
   shield,
@@ -32,6 +33,8 @@ export function BossStage({
   className,
 }: {
   planetId: string;
+  /** The chapter whose boss this is, `r01` to `r15`. */
+  chapter?: string;
   shadow?: boolean;
   pose?: BossPoseName;
   /** One card per question; the first `cracked` are burned. */
@@ -52,13 +55,14 @@ export function BossStage({
     if (!anchor) return;
     setBossAnchor(anchor, {
       planetId,
+      chapter,
       shadow,
       pose,
       shield: count > 0 ? { count, cracked } : null,
       intro,
       reaction: reactionKind !== null && beat !== null ? { kind: reactionKind, beat } : null,
     });
-  }, [anchor, planetId, shadow, pose, count, cracked, intro, reactionKind, beat]);
+  }, [anchor, planetId, chapter, shadow, pose, count, cracked, intro, reactionKind, beat]);
   useEffect(() => {
     if (!anchor) return;
     return () => {
@@ -71,8 +75,8 @@ export function BossStage({
     <div
       data-boss-stage=""
       data-shadow={shadow ? "" : undefined}
-      data-boss-art={shadow ? undefined : "hsk-1"}
-      data-boss-shadow={shadow ? "hsk-1" : undefined}
+      data-boss-art={shadow ? undefined : planetId}
+      data-boss-shadow={shadow ? planetId : undefined}
       data-state={pose}
       data-painted={painted ? "" : undefined}
       className={cn("relative aspect-square", className)}
@@ -85,6 +89,8 @@ export function BossStage({
       >
         {painted ? null : (
           <BossStill
+            planetId={planetId}
+            chapter={chapter}
             marked={false}
             state={shadow ? "shadow" : pose === "defeated" ? "defeated" : "active"}
             className="absolute top-[12.5%] left-[12.5%] size-[75%]"

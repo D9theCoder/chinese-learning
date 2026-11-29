@@ -73,7 +73,7 @@ export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
   }
 
   const explain = notice
-    ? t("{title} opens later. {current} is the only planet for now.", { title: notice.title, current: current.title })
+    ? t("{title} opens later.", { title: notice.title })
     : "";
 
   return (
@@ -154,11 +154,26 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
             const spot = layout.slots[slot];
             const isCurrent = planet.id === currentId;
             const open = isPlanetOpen(planet);
+            // A preview world is walked through like any other; its lessons come later.
+            const preview = planet.status === "preview";
             const labelOffset = isCurrent ? layout.frame / 2 + 3 : spot.size / 2 + 6;
             const place: CSSProperties = { left: pct(spot.x, layout.width), top: pct(spot.y, layout.height) };
             return (
               <li key={planet.id} className="pointer-events-none absolute inset-0">
-                {open ? (
+                {preview && !isCurrent ? (
+                  <Link
+                    href={`/express/${planet.id}`}
+                    transitionTypes={["world-in"]}
+                    aria-label={t("{title}, lessons coming later", { title: planet.title })}
+                    className={cn(
+                      "pointer-events-auto absolute block -translate-1/2 rounded-full transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow",
+                      traveling && "opacity-0",
+                    )}
+                    style={{ ...place, width: `max(44px, ${pct(spot.size, layout.width)})`, aspectRatio: "1" }}
+                  >
+                    <PlanetGlobe planetId={planet.id} hidden={traveling} className="absolute inset-0 size-full" />
+                  </Link>
+                ) : open ? (
                   <Link
                     href="/express"
                     transitionTypes={["world-in"]}
@@ -207,7 +222,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     {planet.title}
                   </p>
                   <p className="m-0 mt-1 text-(length:--type-micro) text-on-night-muted">
-                    {isCurrent ? t("You are here") : open ? "" : t("Coming later")}
+                    {isCurrent ? t("You are here") : open ? "" : preview ? t("Lessons coming later") : t("Coming later")}
                   </p>
                 </div>
               </li>

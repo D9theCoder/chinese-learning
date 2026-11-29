@@ -1,10 +1,10 @@
 {
   "planets": [
     { "id": "hsk-1", "hskLevel": 1, "title": "Lantern Haven", "status": "published", "bookIds": ["dc2-ec1"], "artId": "planet-hsk-1" },
-    { "id": "hsk-2", "hskLevel": 2, "title": "Bamboo Reach", "status": "locked", "bookIds": [], "artId": "planet-hsk-2" },
-    { "id": "hsk-3", "hskLevel": 3, "title": "Jade Harbour", "status": "locked", "bookIds": [], "artId": "planet-hsk-3" },
-    { "id": "hsk-4", "hskLevel": 4, "title": "Ink Spire", "status": "locked", "bookIds": [], "artId": "planet-hsk-4" },
-    { "id": "hsk-5", "hskLevel": 5, "title": "Silk Meadow", "status": "locked", "bookIds": [], "artId": "planet-hsk-5" },
+    { "id": "hsk-2", "hskLevel": 2, "title": "Bamboo Reach", "status": "preview", "bookIds": [], "artId": "planet-hsk-2" },
+    { "id": "hsk-3", "hskLevel": 3, "title": "Jade Harbour", "status": "preview", "bookIds": [], "artId": "planet-hsk-3" },
+    { "id": "hsk-4", "hskLevel": 4, "title": "Ink Spire", "status": "preview", "bookIds": [], "artId": "planet-hsk-4" },
+    { "id": "hsk-5", "hskLevel": 5, "title": "Silk Meadow", "status": "preview", "bookIds": [], "artId": "planet-hsk-5" },
     { "id": "hsk-6", "hskLevel": 6, "title": "Moon Archive", "status": "locked", "bookIds": [], "artId": "planet-hsk-6" }
   ]
 }

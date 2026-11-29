@@ -1,0 +1,825 @@
+{
+ "pictures": {
+  "hsk-3__r01__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a busy-looking stone quay with moored junk boats and sails, no people. Time and weather: clear bright noon. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pale stone quay blocks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2139103434,
+   "width": 1536
+  },
+  "hsk-3__r01__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a burly brute spirit whose body is a huge iron anchor with chain arms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1262234370,
+   "width": 1536
+  },
+  "hsk-3__r01__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r01__boss"
+   ],
+   "seed": 3584270038,
+   "width": 1536
+  },
+  "hsk-3__r01__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: pale stone quay blocks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3087890300,
+   "width": 1024
+  },
+  "hsk-3__r01__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a harbour arrival gate of pale stone with a blue-tiled roof. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of clear bright noon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1118126500,
+   "width": 1536
+  },
+  "hsk-3__r01__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a harbour office with blue-tiled roof. Top right: a dock shed. Bottom left: a potted pine. Bottom right: coiled ropes, barrels and a gangplank. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of clear bright noon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1930023035,
+   "width": 2048
+  },
+  "hsk-3__r02__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: an open fish market with stalls, baskets of fish and gulls overhead. Time and weather: busy cool morning light. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wet stone floor of a market with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3865200331,
+   "width": 1536
+  },
+  "hsk-3__r02__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a pompous seagull baron with a little hat and monocle holding a fish like a sceptre. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2060726687,
+   "width": 1536
+  },
+  "hsk-3__r02__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r02__boss"
+   ],
+   "seed": 2721926182,
+   "width": 1536
+  },
+  "hsk-3__r02__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: wet stone floor of a market. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2172668857,
+   "width": 1024
+  },
+  "hsk-3__r02__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large fish market hall with a blue-tiled roof and awnings. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of busy cool morning light, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3678873509,
+   "width": 1536
+  },
+  "hsk-3__r02__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a fishmonger's stall. Top right: a salt fish drying rack. Bottom left: seaweed baskets. Bottom right: crates of silver fish on ice and a hanging scale. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of busy cool morning light, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4253472664,
+   "width": 2048
+  },
+  "hsk-3__r03__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a headland with a jade-tiled lighthouse pagoda above crashing blue waves. Time and weather: windy clear blue afternoon. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of grassy rocky headland with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 669817099,
+   "width": 1536
+  },
+  "hsk-3__r03__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a solemn beacon keeper spirit with a lantern-lamp head and a long keeper's coat. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3701684779,
+   "width": 1536
+  },
+  "hsk-3__r03__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r03__boss"
+   ],
+   "seed": 966262857,
+   "width": 1536
+  },
+  "hsk-3__r03__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: grassy rocky headland. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 2533056506,
+   "width": 1024
+  },
+  "hsk-3__r03__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall jade-green-tiled lighthouse pagoda with a glowing lamp room. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of windy clear blue afternoon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 449443941,
+   "width": 1536
+  },
+  "hsk-3__r03__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a keeper's white cottage. Top right: a signal flag shed. Bottom left: wind-bent coastal pine. Bottom right: a stack of oil barrels and a brass lamp. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of windy clear blue afternoon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 825022214,
+   "width": 2048
+  },
+  "hsk-3__r04__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a shipwright yard with a half-built wooden hull on a slipway. Time and weather: warm amber afternoon. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of sawdust-covered planks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 249007240,
+   "width": 1536
+  },
+  "hsk-3__r04__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a carved wooden ship figurehead come to life, a dragon-maiden bust with painted scales. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 419693733,
+   "width": 1536
+  },
+  "hsk-3__r04__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r04__boss"
+   ],
+   "seed": 1291905478,
+   "width": 1536
+  },
+  "hsk-3__r04__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: sawdust-covered planks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 4070191667,
+   "width": 1024
+  },
+  "hsk-3__r04__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large half-built wooden ship hull on a slipway with scaffolding. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of warm amber afternoon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 871558630,
+   "width": 1536
+  },
+  "hsk-3__r04__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a timber workshop with tools. Top right: a pitch-boiling shed. Bottom left: a stack of seasoned logs. Bottom right: saws, mallets and coils of rope on a bench. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of warm amber afternoon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1005182495,
+   "width": 2048
+  },
+  "hsk-3__r05__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a shallow turquoise cove with coral rocks, pearl divers' huts and drying nets. Time and weather: turquoise shallow-water daylight. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of white sand with shells with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3478737736,
+   "width": 1536
+  },
+  "hsk-3__r05__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a giant clam spirit with a glowing pearl and big friendly eyes inside its open shell. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3211988753,
+   "width": 1536
+  },
+  "hsk-3__r05__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r05__boss"
+   ],
+   "seed": 3601180073,
+   "width": 1536
+  },
+  "hsk-3__r05__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of pale white sand with faint ripple marks, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3856737904,
+   "width": 1024
+  },
+  "hsk-3__r05__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a pearl divers' pavilion on stilts over turquoise water. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4068225574,
+   "width": 1536
+  },
+  "hsk-3__r05__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a thatched diver's hut. Top right: a net drying rack. Bottom left: branching coral. Bottom right: baskets of oysters and pearls. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4148420225,
+   "width": 2048
+  },
+  "hsk-3__r06__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a canal quarter with white houses, stepping bridges and small ferries in light drizzle. Time and weather: soft drizzle, silver-blue sky. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of damp canal-side paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1455109449,
+   "width": 1536
+  },
+  "hsk-3__r06__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a lanky ferryman spirit made of a bamboo pole and straw rain cape with a wide hat. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2392528268,
+   "width": 1536
+  },
+  "hsk-3__r06__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r06__boss"
+   ],
+   "seed": 2705028953,
+   "width": 1536
+  },
+  "hsk-3__r06__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: damp canal-side paving. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 3698072245,
+   "width": 1024
+  },
+  "hsk-3__r06__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an arched canal bridge with steps and white walls. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1805538343,
+   "width": 1536
+  },
+  "hsk-3__r06__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a white canal house with a blue-tiled roof. Top right: a boat landing with steps. Bottom left: weeping willow over water. Bottom right: a moored ferry with a pole and paper umbrellas. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2043468130,
+   "width": 2048
+  },
+  "hsk-3__r07__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: shimmering salt pans with wooden windmills under a bright sky. Time and weather: white glaring midday sun. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pale salt flats in square pans with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2536893065,
+   "width": 1536
+  },
+  "hsk-3__r07__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a blocky golem made of glittering white salt crystals. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 686562872,
+   "width": 1536
+  },
+  "hsk-3__r07__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r07__boss"
+   ],
+   "seed": 983448374,
+   "width": 1536
+  },
+  "hsk-3__r07__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: pale salt flats in square pans. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3407286006,
+   "width": 1024
+  },
+  "hsk-3__r07__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a wooden salt windmill with canvas blades. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of white glaring midday sun, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2853211111,
+   "width": 1536
+  },
+  "hsk-3__r07__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a salt worker's stone house. Top right: a salt storage shed. Bottom left: tough coastal grass. Bottom right: white salt heaps with rakes and sacks. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of white glaring midday sun, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3043416572,
+   "width": 2048
+  },
+  "hsk-3__r08__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a spice pier with striped awnings, sacks and crates at sunset. Time and weather: orange sunset. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of worn timber pier planks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 80551503,
+   "width": 1536
+  },
+  "hsk-3__r08__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a rotund spice merchant spirit with a turban-like sack hat and swirling spice smoke. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3735318225,
+   "width": 1536
+  },
+  "hsk-3__r08__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r08__boss"
+   ],
+   "seed": 1208656967,
+   "width": 1536
+  },
+  "hsk-3__r08__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: worn timber pier planks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 346997031,
+   "width": 1024
+  },
+  "hsk-3__r08__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a merchant's warehouse with striped awnings and hanging dried goods. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of orange sunset, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 971538209,
+   "width": 1536
+  },
+  "hsk-3__r08__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a spice stall with bright powders. Top right: a stacked crate depot. Bottom left: potted pepper plants. Bottom right: open sacks of red, yellow and brown spices. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of orange sunset, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1816578896,
+   "width": 2048
+  },
+  "hsk-3__r09__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a mangrove forest boardwalk with tangled roots in calm water. Time and weather: cool green shade. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of mud and boardwalk planks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3309552015,
+   "width": 1536
+  },
+  "hsk-3__r09__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a big red mangrove crab spirit with mossy shell and large friendly claws. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2027119973,
+   "width": 1536
+  },
+  "hsk-3__r09__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r09__boss"
+   ],
+   "seed": 3551520808,
+   "width": 1536
+  },
+  "hsk-3__r09__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: mud and boardwalk planks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 64345444,
+   "width": 1024
+  },
+  "hsk-3__r09__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a huge mangrove tree with arching roots forming a tunnel. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of cool green shade, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4167475425,
+   "width": 1536
+  },
+  "hsk-3__r09__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a crabber's stilt hut. Top right: a boardwalk lookout. Bottom left: mangrove saplings. Bottom right: crab traps and a wooden bucket. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of cool green shade, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2699873230,
+   "width": 2048
+  },
+  "hsk-3__r10__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a stone breakwater lashed by storm waves with a warning drum tower. Time and weather: stormy sky with lightning far off. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark wet stone blocks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 632009573,
+   "width": 1536
+  },
+  "hsk-3__r10__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a thunder drum spirit: a big red drum body with storm-cloud shoulders and mallet arms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 568401960,
+   "width": 1536
+  },
+  "hsk-3__r10__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r10__boss"
+   ],
+   "seed": 2475690812,
+   "width": 1536
+  },
+  "hsk-3__r10__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: dark wet stone blocks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1085540353,
+   "width": 1024
+  },
+  "hsk-3__r10__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a warning drum tower on a stone breakwater. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 412013067,
+   "width": 1536
+  },
+  "hsk-3__r10__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a watch house with shutters. Top right: a stone signal fire platform. Bottom left: sea thrift on rocks. Bottom right: stacked sandbags, chains and a bronze gong. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2832778406,
+   "width": 2048
+  },
+  "hsk-3__r11__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: ghostly junk boats at anchor in thick white fog with faint lamps. Time and weather: white fog, muted silver light. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of foggy plank dock with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3827657893,
+   "width": 1536
+  },
+  "hsk-3__r11__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a gentle mist siren spirit made of swirling pale fog with a shell flute. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2274765724,
+   "width": 1536
+  },
+  "hsk-3__r11__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r11__boss"
+   ],
+   "seed": 137709395,
+   "width": 1536
+  },
+  "hsk-3__r11__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: foggy plank dock. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1473190978,
+   "width": 1024
+  },
+  "hsk-3__r11__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an old junk boat with faded sails looming in fog. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3640659403,
+   "width": 1536
+  },
+  "hsk-3__r11__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a fog bell house. Top right: a weathered dock hut. Bottom left: dune grass. Bottom right: an old anchor, lanterns and fishing nets. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1685242936,
+   "width": 2048
+  },
+  "hsk-3__r12__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a festival river course with colourful dragon boats and drums. Time and weather: festive bright noon. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of festival wharf paving with confetti with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2110196388,
+   "width": 1536
+  },
+  "hsk-3__r12__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a lively carved dragon boat head spirit with big eyes, whiskers and ribbons. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3061723393,
+   "width": 1536
+  },
+  "hsk-3__r12__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r12__boss"
+   ],
+   "seed": 2141951395,
+   "width": 1536
+  },
+  "hsk-3__r12__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: festival wharf paving with confetti. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1849827463,
+   "width": 1024
+  },
+  "hsk-3__r12__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a festival grandstand pavilion with banners and drums. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of festive bright noon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1088580554,
+   "width": 1536
+  },
+  "hsk-3__r12__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a boat club house. Top right: a drum stand. Bottom left: festival flower pots. Bottom right: long paddles and a painted racing drum. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of festive bright noon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3942499291,
+   "width": 2048
+  },
+  "hsk-3__r13__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: low-tide rock pools with starfish and anemones under a pink morning sky. Time and weather: pink morning at low tide. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of rocky tide pools with starfish with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3158955364,
+   "width": 1536
+  },
+  "hsk-3__r13__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a scholarly purple octopus with round spectacles holding scrolls and brushes in its arms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 269040309,
+   "width": 1536
+  },
+  "hsk-3__r13__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r13__boss"
+   ],
+   "seed": 3826178508,
+   "width": 1536
+  },
+  "hsk-3__r13__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: rocky tide pools with starfish. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 2033792196,
+   "width": 1024
+  },
+  "hsk-3__r13__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a sea cave arch over clear tide pools. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of pink morning at low tide, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2171384842,
+   "width": 1536
+  },
+  "hsk-3__r13__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a shell-collector's hut. Top right: a rock study platform. Bottom left: sea anemones and kelp. Bottom right: a basket of shells, starfish and a magnifying glass. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of pink morning at low tide, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 643285829,
+   "width": 2048
+  },
+  "hsk-3__r14__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a harbour at night with lantern-lit boats reflected in black water under a full moon. Time and weather: moonlit night with lamp reflections. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark quay stones with reflections with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2507325671,
+   "width": 1536
+  },
+  "hsk-3__r14__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a glowing translucent moon jellyfish spirit with soft ribbon tentacles. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3584951355,
+   "width": 1536
+  },
+  "hsk-3__r14__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r14__boss"
+   ],
+   "seed": 2425761859,
+   "width": 1536
+  },
+  "hsk-3__r14__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: dark quay stones with reflections. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 492329229,
+   "width": 1024
+  },
+  "hsk-3__r14__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a lantern-hung pleasure boat. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2824315273,
+   "width": 1536
+  },
+  "hsk-3__r14__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a night tea house on the quay. Top right: a lamp seller's cart. Bottom left: night-blooming water flowers. Bottom right: floating lotus lamps and a lantern stand. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 747817564,
+   "width": 2048
+  },
+  "hsk-3__r15__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Jade Harbour: a great natural sea arch at dawn with a huge bronze bell hanging inside it. Time and weather: radiant dawn over the sea. Colour palette: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of sunlit stone causeway with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1425809191,
+   "width": 1536
+  },
+  "hsk-3__r15__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a huge barnacle-covered bronze tide bell spirit with wave-shaped arms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: pale warm stone, blue-glazed roof tiles, jade green accents, white sails, bright sea light. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1943605135,
+   "width": 1536
+  },
+  "hsk-3__r15__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-3__r15__boss"
+   ],
+   "seed": 187923500,
+   "width": 1536
+  },
+  "hsk-3__r15__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: sunlit stone causeway. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 170085710,
+   "width": 1024
+  },
+  "hsk-3__r15__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a massive sea rock arch with a hanging bronze bell. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1775861321,
+   "width": 1536
+  },
+  "hsk-3__r15__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a bell keeper's shrine house. Top right: a stone offering pavilion. Bottom left: coastal blossom shrub. Bottom right: a bronze bell striker and sea shells. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3761818306,
+   "width": 2048
+  },
+  "hsk-3__shared__clutter": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small cluster of pale sea rocks. Top right: a tuft of coastal grass. Bottom left: a small patch of pink sea thrift flowers. Bottom right: a scatter of shells and pebbles. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3512289360,
+   "width": 2048
+  },
+  "hsk-3__shared__extras": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a short fence section of wooden posts joined by thick rope. Top right: a small stone lamp with a blue tiled cap. Bottom left: a round coastal shrub. Bottom right: a stack of wooden crates and a barrel. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3509340989,
+   "width": 2048
+  },
+  "hsk-3__shared__marker_off": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a short wooden mast on a stone base with its sail tightly furled and tied along the yard. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1372618986,
+   "width": 1024
+  },
+  "hsk-3__shared__marker_on": {
+   "height": 1024,
+   "prompt": "Edit <Picture 1>. Keep exactly the same object with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: the sail is now fully unfurled and open, white with a jade green band, filled by the wind.",
+   "refs": [
+    "out:hsk-3__shared__marker_off"
+   ],
+   "seed": 254879811,
+   "width": 1024
+  },
+  "hsk-3__shared__pad": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one flat round stepping stone made of pale cut harbour stone with a blue-glazed tile rim: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 30350707,
+   "width": 1024
+  },
+  "hsk-3__shared__path": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: pale flat flagstones with sandy joints. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing lies on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 312802093,
+   "width": 1024
+  },
+  "hsk-3__shared__platform": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one large round raised arena platform made of pale cut harbour stone with a blue-glazed tile rim, with a carved rim and a flat empty top face that appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: pale warm stone cream, glazed cobalt blue, jade green, clean white, bright sea light. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 391091795,
+   "width": 1536
+  },
+  "hsk-3__shared__water": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: bright turquoise sea water with gentle white foam ripples. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing floats on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 776643918,
+   "width": 1024
+  }
+ },
+ "tools": [
+  "ComfyUI, minimax_h3_image_pruned_int8_convrot.safetensors (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder"
+ ]
+}

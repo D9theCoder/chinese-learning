@@ -2,8 +2,9 @@
  * One built painted trail: the PixiJS display tree for a plan, and the few
  * things in it that change as Ge-chan hops and lanterns light.
  */
-import { Container, Mesh, MeshGeometry, Sprite, TilingSprite, type Spritesheet, type Texture } from "pixi.js";
+import { Container, Mesh, MeshGeometry, Sprite, TilingSprite, type Texture } from "pixi.js";
 import type { DioramaStop } from "../planet-anchors";
+import type { Sheet } from "./assets";
 import { createAtmosphere } from "./atmosphere";
 import { createBoss } from "./boss";
 import type { Brushes } from "./brushes";
@@ -13,7 +14,7 @@ import { ignitionLight, litLanterns, padColor, walkedTo, type Hop, type Ignition
 import type { PaintedActor, PaintedAtmosphere, PaintedGeChan } from "./types";
 
 export type Art = {
-  sheet: Spritesheet;
+  sheet: Sheet;
   frames: Frames;
   ground: Texture;
   path: Texture;

@@ -14,7 +14,7 @@
 - Worlds 2 to 5: 15 chapters each, 6 stages, a shadow duel and a boss. Opening a
   stage shows its scene with "lessons coming later". Build everything except course
   content and dialogue.
-- Order: **world 1 first, then stop.** Worlds 2 to 5 wait.
+- Order: world 1 first. Worlds 2 to 5 follow (owner changed this later on 2026-11-29).
 - "i agree with everything, for now": the chapter table below is the agreed look.
 
 ## Within a world, and per chapter
@@ -78,5 +78,69 @@ Looks and bosses by chapter, in order:
 
 ## Status
 
-2026-11-29: world 1 not started. The owner is away and asked for every task to be
-finished without questions.
+2026-11-29, late evening: done on `feat/express-chapter-worlds`, not pushed. All five
+worlds are painted, packed, committed one chapter per commit, and checked in a
+production build: all 75 trails, boss screens and shadow duels rendered without
+errors; maps on phone and desktop; world 1 also reduced motion, dark theme and a
+cleared chapter. The owner has not reviewed it. See "What is left".
+
+## Work plan (updated 2026-11-29, owner away 3+ hours)
+
+Owner, in order: "complete all tasks until all chapter 1 is completed, i wont be
+able to answer", then "since i would be afk for a long time (possibly 3 or more
+hours), you can also do chapter 2-5". Read as: all of world 1, then worlds 2 to 5
+(chapter = world, as in "world 2-5 can wait"). World 1 first and end to end; then
+one world at a time, each complete before the next.
+
+Branch `feat/express-chapter-worlds` (from `feat/express-painted-world`, PR #125;
+rebase onto `master` after its squash merge: `git rebase --onto origin/master 9e7a245`).
+Do not push the new branch: Vercel would deploy MiniMax outputs.
+Lifted 2026-11-30: the owner asked to merge. The repository is private and the
+deployed site asks for a Vercel login.
+
+Steps (tick when done):
+- [x] PR #125 merged to master, new branch rebased (squash commit 3f214de)
+- [x] MiniMax notebook and `scripts/art/h3_colab/` (2bdce21)
+- [x] Prompts for all 75 chapters and the shared sets: `chapters.py`, `jobs.py`
+      (828da81); `generate.py` runs detached, `matte.py` cuts on the VM
+- [x] Painted renderer: map, per-chapter trail, backdrop, boss, stills (55ff96f);
+      `pack_chapters.py` turns the VM output into `public/world/painted/`
+- [x] Preview worlds 2 to 5 (status "preview", `chapters.json`, preview screens) (9320675)
+- [x] Art on Colab: all worlds in one A100 session (G4 stayed "Service Unavailable"),
+      481 pictures, no failed jobs, stopped at 22:06; about 18 compute units
+- [x] Pack art, commit, verify each world
+- [x] Rules files (AGENTS.md, CLAUDE.md, DESIGN.md) updated to painted art
+
+## The art
+
+- Pipeline and how to repaint: `scripts/art/h3_colab/README.md`.
+- Source pictures, cut-outs and notes (outside git):
+  `/home/kevin/coding/express-art-inbox/express-chapters/{raw,cut,notes}/`.
+- Provenance: `provenance/<world>.json` holds the prompt and seed each picture was
+  really made from. `chapters.py` and `jobs.py` have since changed for some pictures
+  that were kept, so running them again would not repaint those exactly.
+- World 1 chapter 1 and its shared sprites are still the earlier painted set; only
+  its backdrop and water are new.
+- Hand repairs after matting: `rekey.py` on `hsk-3__r05__landmark`,
+  `hsk-4__r08__props:3` and `hsk-4__r14__props:3`.
+
+## What is left
+
+- Owner review of the look. Worth a glance: Ink Spire's unlit trail markers (the
+  agreed blank stone tablets) read like gravestones in rows; Bamboo Reach's path
+  planks read as flat stripes; some chapter floors (Lamplight Quarter, Moonlit
+  Harbour, Night Ink) are much darker than their neighbours.
+- A few reflections and glows were trimmed by matting (Moonbridge Lane's bridge,
+  Zither Lake's pavilion); the markers lost their painted glow, which the stage
+  draws itself.
+- No real device was tried and frame rates were not measured; the co-worker has not
+  reviewed the renders.
+- Check the MiniMax licence territories before the site or repository is made
+  public (the Vercel login removed, or access given to others).
+- Cast repaint: the owner picked anime cel over painted and soft-render looks
+  (2026-11-30). A-zhu and Xiao Deng's stills are in. Ge-chan is not: she waits on
+  blink, happy, surprised and worried edits (brief in
+  `express-art-inbox/cast-cel/edits-brief.md`), then
+  `scripts/art/pack_cel_cast.py ge-chan`, checked on the trail and on the live
+  figure of the level-clear and practice screens.
+- Lessons and dialogue for worlds 2 to 5.

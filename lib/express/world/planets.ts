@@ -17,7 +17,7 @@ export const bossNodeId = (region: string) => `${region}-boss`;
  * planet has no regions even if books were listed. An unmounted book on a
  * published planet is a configuration error. */
 export function deriveRegions(planet: PlanetConfig, books: readonly BookShape[]): RegionRef[] {
-  if (planet.status === "locked") return [];
+  if (planet.status !== "published") return [];
   const regions: RegionRef[] = [];
   for (const bookId of planet.bookIds) {
     const book = books.find((item) => item.id === bookId);

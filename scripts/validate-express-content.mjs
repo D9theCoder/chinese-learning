@@ -92,7 +92,7 @@ export function validateContent(inputs) {
     planetIds.add(planet.id);
     if (planet.id !== `hsk-${planet.hskLevel}`) errors.push(`planets.json: ${planet.id} does not match hskLevel ${planet.hskLevel}`);
     for (const bookId of planet.bookIds) if (!mountedBooks.has(bookId)) errors.push(`planets.json: ${planet.id} references unmounted book ${bookId}`);
-    if (planet.status === "locked" && planet.bookIds.length) errors.push(`planets.json: locked planet ${planet.id} must not list books`);
+    if (planet.status !== "published" && planet.bookIds.length) errors.push(`planets.json: ${planet.status} planet ${planet.id} must not list books`);
     if (planet.status === "published" && !planet.bookIds.length) errors.push(`planets.json: published planet ${planet.id} lists no books`);
   }
 
@@ -142,7 +142,7 @@ export function validateContent(inputs) {
     // Identity: the file must be the region the planet derives for it.
     const planet = planets.find((entry) => entry.id === data.planetId);
     if (!planet) { fail("", `unknown planet ${data.planetId}`); continue; }
-    if (planet.status !== "published") { fail("", `planet ${planet.id} is locked and cannot have content`); continue; }
+    if (planet.status !== "published") { fail("", `planet ${planet.id} is ${planet.status} and cannot have content`); continue; }
     const region = regionsByPlanet.get(planet.id)?.find((entry) => entry.id === data.id);
     if (!region) { fail("", `no region ${data.id} on planet ${planet.id}`); continue; }
     if (region.lessonId !== data.lessonId) fail("", `lessonId ${data.lessonId} does not match the region's lesson ${region.lessonId}`);

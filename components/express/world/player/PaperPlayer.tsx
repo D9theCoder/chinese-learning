@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 import { BossStage } from "@/components/express/world/boss/BossStage";
 import { RevealView } from "@/components/express/world/boss/RevealView";
+import { regionKey } from "@/lib/express/world/planets";
 import { CastFigure } from "@/components/express/world/cast/CastFigure";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
@@ -202,6 +203,7 @@ export function PaperPlayer({
           <div className="relative grid justify-items-center">
             <BossStage
               planetId={planetId}
+              chapter={regionKey(order)}
               shadow={!isBoss}
               shield={{ count: total, cracked }}
               intro
@@ -248,6 +250,7 @@ export function PaperPlayer({
         <section className="world-player-stage content-start!">
           <BossStage
             planetId={planetId}
+            chapter={regionKey(order)}
             shadow={!isBoss}
             shield={{ count: total, cracked }}
             className="mx-auto h-[clamp(120px,24dvh,230px)] w-auto"
@@ -291,6 +294,7 @@ export function PaperPlayer({
           key={runKey}
           graded={graded}
           planetId={planetId}
+          chapter={regionKey(order)}
           duel={!isBoss}
           story={region.story}
           planetTitle={planetTitle}
