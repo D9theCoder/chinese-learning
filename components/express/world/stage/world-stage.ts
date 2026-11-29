@@ -18,6 +18,8 @@ import {
 } from "three";
 import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
+import { combineDioramas } from "./ground-layers";
+import { markPaintedFailed, paintedFor } from "./painted/art";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
 import {
@@ -531,27 +533,38 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   groundScene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: GROUND_STILL, uniforms: { uRes, uParallax, uTop, uHorizon, uGlow, uRidge }, blending: NoBlending, depthTest: false, depthWrite: false })));
   // The planets, painted over the sky where the screen's anchors sit.
   const globes = createGlobeLayer(renderer, canvas, () => redraw());
-  // A region's 3D diorama, loaded once a trail asks for one.
-  let diorama: DioramaLayer | null = null;
-  let dioramaChunk: "idle" | "loading" | "failed" = "idle";
+  // A region's diorama, loaded once a trail asks for one: the 3D scene, or the
+  // painted one on trial (`painted/art.ts`).
+  const dioramaLayers: DioramaLayer[] = [];
+  const diorama = combineDioramas(dioramaLayers);
+  const dioramaChunks: Record<"three" | "painted", "idle" | "loading" | "ready" | "failed"> = { three: "idle", painted: "idle" };
   const ensureDiorama = () => {
     const spec = currentDiorama();
-    if (diorama || !spec) return;
+    if (!spec) return;
+    const kind = paintedFor(spec) ? "painted" : "three";
+    if (dioramaChunks[kind] === "ready" || dioramaChunks[kind] === "loading") return;
     // Without the diorama's code no region can be laid in 3D: each trail that
     // asks is told so, and draws itself flat (a reload tries afresh).
-    if (dioramaChunk === "failed") return markDioramaFailed(spec.planetId);
-    if (dioramaChunk === "loading") return;
-    dioramaChunk = "loading";
-    import("./diorama")
-      .then(({ createDiorama }) => {
+    if (dioramaChunks[kind] === "failed") return markDioramaFailed(spec.planetId);
+    dioramaChunks[kind] = "loading";
+    const load = kind === "painted" ? import("./painted/layer").then((m) => m.createPaintedDiorama) : import("./diorama").then((m) => m.createDiorama);
+    load
+      .then((create) => {
         if (disposed) return;
-        diorama = createDiorama(renderer, canvas, () => redraw());
-        diorama.setMotion(motion);
-        diorama.resize(width, height, uniforms.uDpr.value);
+        const layer = create(renderer, canvas, () => redraw());
+        layer.setMotion(motion);
+        layer.resize(width, height, uniforms.uDpr.value);
+        dioramaLayers.push(layer);
+        dioramaChunks[kind] = "ready";
         request();
       })
       .catch(() => {
-        dioramaChunk = "failed";
+        // The painted scene falls back to the 3D one.
+        if (kind === "painted") {
+          markPaintedFailed();
+          return request();
+        }
+        dioramaChunks[kind] = "failed";
         const now = currentDiorama();
         if (now) markDioramaFailed(now.planetId);
       });
@@ -666,7 +679,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     groundPainted = "";
     nebulaUniforms.uAspect.value.set(w / h, 1);
     globes.resize(w, h, dpr);
-    diorama?.resize(w, h, dpr);
+    diorama.resize(w, h, dpr);
     street?.resize(w, h, dpr);
     boss?.resize(w, h, dpr);
     figure?.resize(w, h, dpr);
@@ -715,7 +728,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       nebulaDirty = true;
     }
     if (globes.step(dt)) moving = true;
-    if (diorama?.step(dt)) moving = true;
+    if (diorama.step(dt)) moving = true;
     if (street?.step(dt)) moving = true;
     return moving;
   };
@@ -764,7 +777,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     // Planets turn, the street breathes and characters idle with the clock; motion off holds still.
     const time = frozen ?? (motion ? clock : 0);
     street?.draw(time);
-    diorama?.draw(time);
+    diorama.draw(time);
     globes.draw(time);
     boss?.draw(frozen ?? bossClock, motion && frozen === null);
     figure?.draw(frozen ?? (motion && !software ? figureClock : 0), {
@@ -799,7 +812,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     ensureBoss();
     ensureFigure();
     const globesMoved = globes.measure();
-    const dioramaMoved = diorama?.measure() ?? false;
+    const dioramaMoved = diorama.measure();
     const bossMoved = boss?.measure() ?? false;
     const figureMoved = figure?.measure() ?? false;
     const moved = globesMoved || dioramaMoved || bossMoved || figureMoved;
@@ -834,7 +847,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       needsDraw = false;
     }
     // Anchors are tracked every frame while mounted (scroll/CSS transforms under the sticky sky).
-    if (live || moving || globes.active() || diorama?.active() || boss?.active() || figure?.active()) {
+    if (live || moving || globes.active() || diorama.active() || boss?.active() || figure?.active()) {
       frame = requestAnimationFrame(tick);
     }
   };
@@ -865,8 +878,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     blend = shownSlot;
     globes.measure();
     globes.settle();
-    diorama?.measure();
-    diorama?.settle();
+    diorama.measure();
+    diorama.settle();
     street?.settle();
     boss?.measure();
     figure?.measure();
@@ -887,7 +900,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
-    diorama?.restore();
+    diorama.restore();
     figure?.restore();
     redraw();
   };
@@ -944,14 +957,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       if (motion === value) return;
       motion = value;
       globes.setMotion(value);
-      diorama?.setMotion(value);
+      diorama.setMotion(value);
       street?.setMotion(value);
       if (!value) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
         // Keep watching anchors so a still sky still follows layout and scrolling.
-        if (globes.active() || diorama?.active() || boss?.active() || figure?.active()) request();
+        if (globes.active() || diorama.active() || boss?.active() || figure?.active()) request();
       } else request();
     },
     setAmbient(value) {
@@ -965,7 +978,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       observer.disconnect();
       stopWatching();
       globes.dispose();
-      diorama?.dispose();
+      diorama.dispose();
       street?.dispose();
       boss?.dispose();
       figure?.dispose();
