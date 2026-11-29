@@ -2,7 +2,10 @@
  * The path's ribbon: a smooth curve through the plan's control points, widened
  * in ground space so it foreshortens as the ground does. Pure.
  */
-import { SQUASH, type Point } from "./layout";
+import type { Point } from "./layout";
+
+/** How much the ground is foreshortened: one ground px up the trail is this many screen px. */
+export const SQUASH = 0.62;
 
 export type Sample = {
   x: number;
@@ -85,23 +88,29 @@ export function ribbonIndices(count: number) {
   return out;
 }
 
+/** The walked way ends in a rounded head this long on the ground. */
+const HEAD = 22;
+
 /**
  * The part of the ribbon walked up to parameter `reached`, written into `out`
- * (the full ribbon's size): later pairs fold onto the end, drawing nothing.
+ * (the full ribbon's size): it rounds off at the end, and later pairs fold onto
+ * that point, drawing nothing.
  */
 export function walkedPositions(samples: readonly Sample[], half: number, reached: number, out: Float32Array) {
-  let end: Pick<Sample, "x" | "y" | "nx" | "ny"> | null = null;
+  const after = samples.findIndex((s) => s.t > reached);
+  let end: Pick<Sample, "x" | "y" | "nx" | "ny" | "length"> | undefined = samples[samples.length - 1];
+  if (after >= 0) {
+    const b = samples[after];
+    const a = samples[after - 1] ?? b;
+    const k = b.t === a.t ? 0 : Math.max(0, (reached - a.t) / (b.t - a.t));
+    const mix = (key: "x" | "y" | "nx" | "ny" | "length") => a[key] + (b[key] - a[key]) * k;
+    end = { x: mix("x"), y: mix("y"), nx: mix("nx"), ny: mix("ny"), length: mix("length") };
+  }
+  if (!end) return out;
   samples.forEach((s, i) => {
-    if (s.t <= reached) {
-      writePair(out, i, s, half);
-      return;
-    }
-    if (!end) {
-      const a = samples[i - 1] ?? s;
-      const k = s.t === a.t ? 0 : Math.max(0, (reached - a.t) / (s.t - a.t));
-      end = { x: a.x + (s.x - a.x) * k, y: a.y + (s.y - a.y) * k, nx: a.nx + (s.nx - a.nx) * k, ny: a.ny + (s.ny - a.ny) * k };
-    }
-    writePair(out, i, end, half);
+    if (after >= 0 && i >= after) return writePair(out, i, end, 0);
+    const into = Math.min(1, Math.max(0, (s.length - (end.length - HEAD)) / HEAD));
+    writePair(out, i, s, half * Math.sqrt(1 - into * into));
   });
   return out;
 }

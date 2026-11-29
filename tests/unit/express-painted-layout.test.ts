@@ -7,12 +7,11 @@ import {
   planTrail,
   plaqueBox,
   spriteBox,
-  SQUASH,
   type Box,
   type Frames,
   type PlanInput,
 } from "@/components/express/world/stage/painted/layout";
-import { ribbonPositions, samplePath, walkedPositions } from "@/components/express/world/stage/painted/path";
+import { ribbonPositions, samplePath, SQUASH, walkedPositions } from "@/components/express/world/stage/painted/path";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
 import { regionProgress } from "@/lib/express/world/progress";
 import { buildTrail, type Trail } from "@/lib/express/world/trail";
@@ -196,12 +195,18 @@ describe("painted path", () => {
     expect(samples.at(-1)!.length).toBeGreaterThan(200);
   });
 
-  it("walks only as far as asked, folding the rest onto the end", () => {
+  it("walks only as far as asked, rounding off and folding the rest onto the end", () => {
     const samples = samplePath(points, 10);
     const full = ribbonPositions(samples, 20);
     const walked = walkedPositions(samples, 20, 1, new Float32Array(full.length));
-    expect(walked.slice(0, 11 * 4)).toEqual(full.slice(0, 11 * 4));
-    expect([...walked.slice(-4)]).toEqual([...full.slice(10 * 4, 11 * 4)]);
-    expect(walkedPositions(samples, 20, 2, new Float32Array(full.length))).toEqual(full);
+    // The way well behind the head is the full ribbon.
+    expect(walked.slice(0, 5 * 4)).toEqual(full.slice(0, 5 * 4));
+    // The head closes to a point at the stop reached, and nothing is drawn beyond it.
+    for (const pair of [walked.slice(10 * 4, 11 * 4), walked.slice(-4)]) {
+      expect(pair[0]).toBeCloseTo(points[1].x);
+      expect(pair[2]).toBeCloseTo(points[1].x);
+      expect(pair[1]).toBeCloseTo(points[1].y);
+      expect(pair[3]).toBeCloseTo(points[1].y);
+    }
   });
 });

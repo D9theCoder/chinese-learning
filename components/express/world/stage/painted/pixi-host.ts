@@ -1,4 +1,4 @@
-import { WebGLRenderer as PixiRenderer, type Container } from "pixi.js";
+import { WebGLRenderer as PixiRenderer, type Container, type RenderTexture } from "pixi.js";
 import { Vector2, Vector4, type WebGLRenderer } from "three";
 
 /** A rectangle in CSS px from the canvas's top-left corner. */
@@ -15,6 +15,8 @@ export type Crop = { left: number; top: number; right: number; bottom: number };
 export type PaintedHost = {
   /** Draws `root` (in canvas pixels) inside `crop`, keeping the stage's own scissor. */
   draw(root: Container, crop: Crop): void;
+  /** Draws `root` into an offscreen texture, cleared first. The stage's scissor does not clip it. */
+  paint(root: Container, target: RenderTexture): void;
 };
 
 const hosts = new WeakMap<WebGLRenderer, Promise<PaintedHost>>();
@@ -49,6 +51,15 @@ async function createHost(three: WebGLRenderer): Promise<PaintedHost> {
   three.resetState();
 
   return {
+    paint(root, target) {
+      const scissored = three.getScissorTest();
+      pixi.resetState();
+      gl.disable(gl.SCISSOR_TEST);
+      pixi.render({ container: root, target, clear: true, clearColor: [0, 0, 0, 0] });
+      gl.bindVertexArray(null);
+      three.resetState();
+      three.setScissorTest(scissored);
+    },
     draw(root, crop) {
       three.getDrawingBufferSize(buffer);
       if (pixi.screen.width !== buffer.x || pixi.screen.height !== buffer.y) pixi.resize(buffer.x, buffer.y);

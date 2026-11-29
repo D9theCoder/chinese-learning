@@ -4,6 +4,7 @@
  * of PixiJS, so it can be tested; `layer.ts` only draws what is planned here.
  */
 import type { DioramaStop } from "../planet-anchors";
+import { samplePath, SQUASH } from "./path";
 
 export type Point = { x: number; y: number };
 export type Box = { x0: number; y0: number; x1: number; y1: number };
@@ -61,8 +62,6 @@ export type PlanInput = {
   frames: Frames;
 };
 
-/** How much the ground is foreshortened: one ground px up the trail is this many screen px. */
-export const SQUASH = 0.62;
 export const PAD_SCALE = 1.04;
 /** Ge-chan's drawn half width and height, and how high a hop lifts her. */
 export const GE_CHAN = { half: 34, height: 100, lift: 52 };
@@ -128,7 +127,7 @@ function planBoss(index: number, point: Point, desktop: boolean): BossPlan {
   return { index, x, y, platformScale: desktop ? 0.86 : 0.76, bossScale, arena: ARENA.map(([dx, dy]) => ({ name: "post_lit", x: x + dx, y: y + dy, scale: 0.9 })) };
 }
 
-/* ---- The path -------------------------------------------------------------- */
+/* ---- Landmark and path ----------------------------------------------------- */
 
 /**
  * Hand-composed landmarks, per region and layout: the gate's spot from the
@@ -212,20 +211,6 @@ function planPost(point: Point, right: boolean, keep: readonly Box[], samples: r
   return { name: "post_lit", ...(clear ?? spots[0]), scale: 0.92 };
 }
 
-/** Points every few px along straight runs between the path's controls: near enough its curve. */
-function pathSamples(path: readonly Point[]): Point[] {
-  const out: Point[] = [];
-  for (let i = 0; i + 1 < path.length; i++) {
-    const a = path[i];
-    const b = path[i + 1];
-    const steps = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 10));
-    for (let s = 0; s < steps; s++) out.push({ x: a.x + ((b.x - a.x) * s) / steps, y: a.y + ((b.y - a.y) * s) / steps });
-  }
-  const end = path[path.length - 1];
-  if (end) out.push(end);
-  return out;
-}
-
 /* ---- Scenery --------------------------------------------------------------- */
 
 type Kind = {
@@ -250,8 +235,8 @@ const HOUSES: Kind[] = [
   { name: "stall", radius: 36, clear: 70, scale: [0.9, 1.05], air: 0.06 },
 ];
 const TREES: Kind[] = [
-  { name: "willow", radius: 26, clear: 66, scale: [0.84, 1.08], air: 0.13 },
-  { name: "bamboo", radius: 20, clear: 60, scale: [0.85, 1.1], air: 0.14 },
+  { name: "willow", radius: 34, clear: 66, scale: [0.72, 1.16], air: 0.13 },
+  { name: "bamboo", radius: 22, clear: 60, scale: [0.82, 1.14], air: 0.14 },
 ];
 const SMALL: Kind[] = [
   { name: "bush", radius: 16, clear: 44, scale: [0.8, 1.15], air: 0.08 },
@@ -272,7 +257,7 @@ type Standing = { x: number; y: number; r: number };
 function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Point[], seeds: Standing[]): Prop[] {
   const { width, floor, desktop, frames } = input;
   const random = seededRandom(`${input.regionKey}:${desktop ? "d" : "p"}`);
-  const samples = pathSamples(path);
+  const samples = samplePath(path, 12);
   const placed: Standing[] = [...seeds];
   const props: Prop[] = [];
   const shrink = desktop ? 1 : 0.82;
@@ -341,7 +326,7 @@ function planScenery(input: PlanInput, keep: readonly Box[], path: readonly Poin
 
   const area = Math.max(1, (width * floor) / (desktop ? 720_000 : 270_000));
   fill(HOUSES, desktop ? 118 : 58, desktop ? 96 : 62, Math.round((desktop ? 8 : 5) * area), garden);
-  fill(TREES, desktop ? 84 : 52, desktop ? 72 : 56, Math.round((desktop ? 14 : 8) * area));
+  fill(TREES, desktop ? 84 : 52, desktop ? 72 : 56, Math.round((desktop ? 9 : 7) * area));
   fill(SMALL, 56, 48, Math.round((desktop ? 28 : 12) * area));
   fill(FLAT, 60, 52, Math.round((desktop ? 44 : 22) * area));
   return props;
@@ -375,7 +360,10 @@ export function planTrail(input: PlanInput): TrailPlan {
     if (stops[index] && stops[index].kind !== "boss") pads.push({ index, x: point.x, y: point.y, scale: PAD_SCALE });
   });
 
-  const stands = points.map((point, index) => (boss && index === boss.index ? { x: boss.x - 54, y: boss.y + 30 } : point));
+  // On the boss's stop she waits at his side, at the front of the platform; on the
+  // wide screen lower, under the plaque that sits to his left.
+  const beside = boss && { x: boss.x - (desktop ? 70 : 72), y: boss.y + (desktop ? 62 : 32) };
+  const stands = points.map((point, index) => (beside && boss && index === boss.index ? beside : point));
 
   // Everything the scenery must never cover.
   const keep: Box[] = [];
@@ -394,17 +382,17 @@ export function planTrail(input: PlanInput): TrailPlan {
     if (platform) keep.push(spriteBox(platform, boss.x, boss.y, boss.platformScale));
     keep.push({ x0: boss.x - 70, y0: boss.y - 180, x1: boss.x + 70, y1: boss.y + 8 }, geChanBox(stands[boss.index]));
   }
-  const post = frames.post_lit;
   // The landmark is composed by hand and keeps one spot whatever the progress, so it
   // answers to the stops and not to the plaques, which move as levels are done (and lie over the canvas anyway).
   const solid = points.flatMap((point, index) => (stops[index]?.kind === "boss" ? [] : [padBox(point), geChanBox(point)]));
   const gate = planGate(input, solid);
   const { path, lead } = planPath(points, boss, gate, input.floor);
-  const samples = pathSamples(path);
+  const samples = samplePath(path, 12);
   // Opposite the plaque; the lamp hangs to the post's right.
   const posts: TrailPlan["posts"] = pads.map(({ index }) => ({ index, ...planPost(points[index], sideOf(stops[index]) === "left", keep, samples) }));
 
   // Posts and arena lamps are things scenery stands clear of; so is the gate.
+  const post = frames.post_lit;
   const seeds: Standing[] = [];
   for (const item of [...posts, ...(boss?.arena ?? [])]) {
     seeds.push({ x: item.x, y: item.y, r: 12 });
