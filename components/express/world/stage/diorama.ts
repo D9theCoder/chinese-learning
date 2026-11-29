@@ -251,6 +251,8 @@ type Built = {
   /** Lanterns lighting up now: the stops just done, and the boss arena once cleared. */
   ignitions: Ignition[];
   ready: boolean;
+  /** The trail's laid-out width this was built for. */
+  width: number;
 };
 
 /**
@@ -360,7 +362,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     const [kitModel, mascotAssets, bossModel] = loaded;
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const layout = desktop ? spec.desktop : spec.phone;
-    const widthPx = spec.element.getBoundingClientRect().width;
+    // The laid-out width: a box measured on screen also carries CSS transforms.
+    const widthPx = parseFloat(getComputedStyle(spec.element).width) || spec.element.offsetWidth;
     const points: Placed[] = layout.points.map((point) => ({ x: (point.x / 100) * widthPx, y: point.y }));
     const disposables: { dispose(): void }[] = [];
     const root = new Group();
@@ -908,6 +911,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       path: country ? null : pathMaterial,
       ignitions,
       ready: true,
+      width: widthPx,
     };
 
     if (hopPlan && previous !== null) {
@@ -930,7 +934,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
   const signatureOf = (spec: DioramaSpec) => {
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
-    const widthPx = Math.round(spec.element.getBoundingClientRect().width);
+    // Not the box on screen: content arriving under a CSS scale would rebuild the region at every step.
+    const widthPx = spec.element.offsetWidth;
     const height = desktop ? spec.desktop.height : spec.phone.height;
     return [spec.planetId, spec.regionKey, desktop ? "d" : "p", widthPx, height, spec.anchor, spec.cleared, spec.stops.map((stop) => `${stop.kind}:${stop.state}`).join(",")].join("|");
   };
@@ -956,13 +961,17 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const canvasRect = canvas.getBoundingClientRect();
       const box = spec.element.getBoundingClientRect();
       const crop = spec.scroller.getBoundingClientRect();
-      const origin = `${(box.left - canvasRect.left).toFixed(1)},${(box.top - canvasRect.top).toFixed(1)}`;
+      // While a CSS transform scales the trail, the region built for its laid-out width scales with it.
+      const grown = built.signature === signature ? box.width / built.width : 1;
+      const scale = Math.abs(grown - 1) < 0.001 ? 1 : grown;
+      const origin = `${(box.left - canvasRect.left).toFixed(1)},${(box.top - canvasRect.top).toFixed(1)},${scale.toFixed(3)}`;
       const cropKey = `${crop.left - canvasRect.left},${crop.top - canvasRect.top},${crop.right - canvasRect.left},${crop.bottom - canvasRect.top}`;
       if (origin !== lastOrigin || cropKey !== lastCrop) {
         shifted ||= origin !== lastOrigin;
         lastOrigin = origin;
         lastCrop = cropKey;
         built.root.position.set(box.left - canvasRect.left, -(box.top - canvasRect.top), 0);
+        built.root.scale.setScalar(K * scale);
         compositeUniforms.uCrop.value = [crop.left - canvasRect.left, crop.top - canvasRect.top, crop.right - canvasRect.left, crop.bottom - canvasRect.top];
         changed = true;
       }
