@@ -516,6 +516,15 @@ in line with this section; **where they still differ, this section wins**.
 - **Every screen change animates** (React `<ViewTransition>` on route changes: the
   camera pulls back from the planet into the chart, dives into a planet, a stage pad
   grows into its level; reverse on back; a short crossfade under reduced motion).
+- **Painted 2.5D trail, on trial** (owner, 2026-11-29;
+  `docs/kanban/active/express-painted-world-29-11-2026/`). `?art=painted` draws the
+  `hsk-1` region trails with hand-painted sprites in PixiJS, in the stage's one canvas,
+  and `?art=3d` switches back; the 3D scene stays the default until the owner has
+  compared them on a phone. This reverses the 3D-only art rule above for the painted
+  scenes. The art is one painted style that matches Ge-chan's illustration: a dusk river
+  town, warm lantern light on cool blue-green ground, light from the upper left. The
+  scene keeps the 3D trail's states, motion and reduced-motion rules, and adds lantern
+  glow and fireflies (fireflies are hidden at rest).
 - **Frame rate follows the device** (owner, 2026-11-29). With a mouse or trackpad as
   the primary pointer, the stage asks for the discrete GPU and draws every display
   frame. Phones and tablets keep ambient life to about 30fps to spare the battery.
