@@ -35,7 +35,7 @@ import {
   type GeChanPuppetAssets,
 } from "./ge-chan-puppet";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
-import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
+import { contactShadows, makeMound, makeMoundMaterial, makePond, makeTufts, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
 import { mergeStatic } from "./merge";
 import { createStillCache } from "./still-cache";
 import { buildCountry, type Country } from "./country";
@@ -99,7 +99,7 @@ void main() {
 }
 `;
 
-/** The path: packed earth with stepping stones; walked ground warm, the way ahead dim. */
+/** The path: packed earth laid with cobbles and edge stones; walked ground warm, the way ahead dim. */
 const PATH_FRAGMENT = /* glsl */ `
 uniform vec3 uDirt;
 uniform vec3 uWalked;
@@ -112,18 +112,27 @@ ${NOISE}
 void main() {
   float edge = abs(vSide);
   float grain = fbm2(vXZ * 3.0);
-  vec3 dirt = uDirt * (0.82 + 0.3 * grain);
+  vec3 dirt = uDirt * (0.82 + 0.3 * grain) * (0.92 + 0.16 * noise2(vXZ * 17.0));
   dirt *= mix(1.0, 0.6, smoothstep(0.55, 1.0, edge));
-  // Flat stones set into the path.
-  vec2 cell = vec2(vProg * 5.0, vSide * 1.2);
-  vec2 f = fract(cell) - 0.5;
-  float stone = 1.0 - smoothstep(0.28, 0.36, length(f * vec2(1.0, 1.6)));
-  dirt = mix(dirt, dirt * 1.35 + 0.03, stone * 0.55 * (1.0 - smoothstep(0.5, 0.9, edge)));
+  // Rounded cobbles in staggered courses, each its own tone, lit along the top.
+  vec2 at = vXZ * vec2(7.0, 8.5) + (vec2(noise2(vXZ * 5.0), noise2(vXZ * 5.0 + 9.0)) - 0.5) * 0.7;
+  float row = floor(at.y);
+  at.x += hash12(vec2(row, 3.0)) * 5.0;
+  vec2 id = vec2(floor(at.x), row);
+  vec2 f = fract(at) - 0.5;
+  float stone = (1.0 - smoothstep(0.34, 0.46, length(f * vec2(1.0, 1.08)))) * step(0.12, hash12(id + 5.0));
+  stone *= 1.0 - smoothstep(0.55, 0.75, edge);
+  vec3 cobble = dirt * (1.1 + 0.42 * hash12(id) - 0.5 * f.y) + 0.02;
+  dirt = mix(dirt * (1.0 - 0.18 * (1.0 - smoothstep(0.55, 0.75, edge))), cobble, stone * 0.85);
+  // A line of larger stones along each edge.
+  vec2 kerbAt = vec2(vXZ.x * 5.2 + vXZ.y * 2.6, (edge - 0.82) * 4.2);
+  float kerb = (1.0 - smoothstep(0.34, 0.46, abs(kerbAt.y))) * (1.0 - smoothstep(0.36, 0.47, abs(fract(kerbAt.x) - 0.5)));
+  dirt = mix(dirt, uDirt * (1.05 + 0.5 * hash12(vec2(floor(kerbAt.x), sign(vSide)))), kerb * 0.8);
   // Walked up to the stop reached; on a map, each road from a lit capital to the next.
   float walked = max(1.0 - smoothstep(uReached - 0.04, uReached + 0.04, vProg), vLit);
   vec3 col = mix(dirt * 0.62, mix(dirt, uWalked, 0.5), walked);
   // A thread of gold dust down the middle of the walked way.
-  col += uWalked * walked * (1.0 - smoothstep(0.0, 0.16, edge)) * 0.35;
+  col += uWalked * walked * (1.0 - smoothstep(0.0, 0.16, edge)) * 0.3;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -721,7 +730,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     };
 
     // Relief first: one pond and a scatter of low grassy mounds, so the ground is not one flat sheet.
-    const moundMaterial = new MeshToonMaterial({ vertexColors: true });
+    const moundMaterial = makeMoundMaterial();
     disposables.push(moundMaterial);
     let pond: ReturnType<typeof makePond> | null = null;
     for (let attempt = 0; attempt < 40 && !pond && !country; attempt++) {
@@ -881,6 +890,22 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         placed.push({ x, y, r: radiusPx });
         shadowSpots.push({ x: at.x, z: at.z, r: prop.radius * size * 0.8 });
       }
+    }
+    // Standing tufts and blooms in whatever ground is left clear.
+    if (!country) {
+      const spots: { x: number; z: number; size: number }[] = [];
+      for (let gy = -120; gy < layout.height + 220; gy += 34) {
+        for (let gx = -40; gx < widthPx + 60; gx += 38) {
+          const x = gx + (random() - 0.5) * 34;
+          const y = gy + (random() - 0.5) * 30;
+          if (random() < 0.45 || !fits(x, y, 7, 8, 0.8)) continue;
+          const at = groundAt(x, y);
+          spots.push({ x: at.x, z: at.z, size: 0.75 + random() * 0.6 });
+        }
+      }
+      const tufts = makeTufts(kit, spots, random);
+      root.add(tufts.group);
+      disposables.push(tufts);
     }
     const shadows = contactShadows(shadowSpots);
     root.add(shadows.mesh);
