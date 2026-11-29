@@ -5,6 +5,9 @@ Run after `blender -b --python scripts/art/render_cast_stills.py`:
 
 Ge-chan is a 2D puppet (owner, 2026-11-27): her stills and provenance come from
 `scripts/art/pack_ge_chan_puppet.py`, never from here.
+
+Superseded 2026-11-30: A-zhu and Xiao Deng's stills are anime cel art packed by
+`scripts/art/pack_cel_cast.py`. Running this brings the 3D renders back.
 """
 
 import datetime
