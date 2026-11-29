@@ -1,3 +1,5 @@
+import { paintedPlanets } from "@/lib/express/world/art";
+
 /**
  * The colours of each planet's sky, from orbit and from the ground.
  *
@@ -256,4 +258,8 @@ export const regionKits: Record<string, RegionKit> = {
   },
 };
 
-export const hasDiorama = (planetId: string) => planetId in regionKits;
+/** Whether a planet's screens are drawn on the stage: from its 3D models or its painted art. */
+export const hasDiorama = (planetId: string) => planetId in regionKits || paintedPlanets.has(planetId);
+
+/** Whether a planet has 3D models to draw with, or to fall back to. */
+export const hasModels = (planetId: string) => planetId in regionKits;

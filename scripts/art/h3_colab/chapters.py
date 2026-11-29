@@ -11,7 +11,7 @@ from typing import Any
 # Per world: the colour family and the things every chapter of that world shares.
 # marker: (not reached, reached). clutter: rock, tuft, flowers, pebbles.
 # extras: fence, small lamp, bush, stacked containers. World 1 reuses its painted
-# set (public/world/painted/lantern-haven) and needs only the water.
+# set (packed by pack_chapters.py) and needs only the water.
 WORLDS: dict[str, dict[str, Any]] = {
     "hsk-1": {
         "name": "Lantern Haven",

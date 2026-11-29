@@ -209,6 +209,8 @@ export function useStreetOverride() {
  */
 export type BossAnchorSpec = {
   planetId: string;
+  /** The chapter whose boss stands here, `r01` to `r15`. */
+  chapter: string;
   /** A shadow duel: the boss's ink-violet shadow. */
   shadow: boolean;
   /** At rest, beaten (redeemed), or having survived the paper. */

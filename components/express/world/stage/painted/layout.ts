@@ -136,10 +136,12 @@ function planBoss(index: number, point: Point, desktop: boolean): BossPlan {
  * first stop. Each list is tried in order until one stays clear of the stops.
  */
 type Spot = { dx: number; dy: number; scale: number };
-const LANDMARKS: Record<string, { name: string; phone: Spot[]; desktop: Spot[] }> = {
+type Landmark = { name: string; through: boolean; phone: Spot[]; desktop: Spot[] };
+const LANDMARKS: Record<string, Landmark> = {
   // The Hello Gate stands where the road comes into town, below the first stop.
   "hsk-1-r01": {
     name: "gate",
+    through: true,
     // Only a strip of ground lies below the first stop: small enough to show whole.
     phone: [
       { dx: -204, dy: 58, scale: 0.56 },
@@ -155,15 +157,39 @@ const LANDMARKS: Record<string, { name: string; phone: Spot[]; desktop: Spot[] }
   },
 };
 
+/**
+ * Every other chapter's own landmark (packed under the same frame name) stands
+ * beside the road, not over it: `dx` is measured toward the roomier side.
+ */
+const CHAPTER_LANDMARK: Landmark = {
+  name: "gate",
+  through: false,
+  phone: [
+    { dx: 190, dy: 52, scale: 0.62 },
+    { dx: 204, dy: 40, scale: 0.52 },
+    { dx: 214, dy: 20, scale: 0.44 },
+    { dx: -150, dy: 56, scale: 0.46 },
+  ],
+  desktop: [
+    { dx: 288, dy: 104, scale: 1.02 },
+    { dx: 318, dy: 60, scale: 0.84 },
+    { dx: -300, dy: 64, scale: 0.82 },
+    { dx: 340, dy: 40, scale: 0.66 },
+  ],
+};
+
+const landmarkFor = (input: PlanInput) => LANDMARKS[input.regionKey] ?? CHAPTER_LANDMARK;
+
 function planGate(input: PlanInput, keep: readonly Box[]): Placed | null {
-  const landmark = LANDMARKS[input.regionKey];
+  const landmark = landmarkFor(input);
   const first = input.points[0];
-  const frame = landmark && input.frames[landmark.name];
-  if (!landmark || !first || !frame) return null;
+  const frame = input.frames[landmark.name];
+  if (!first || !frame) return null;
+  const toward = landmark.through || first.x < input.width / 2 ? 1 : -1;
   for (const spot of input.desktop ? landmark.desktop : landmark.phone) {
     // Where there is little ground below, the gate climbs to keep its feet in view.
     const y = Math.min(first.y + spot.dy, input.floor - 8);
-    const gate = { name: landmark.name, x: first.x + spot.dx, y, scale: spot.scale };
+    const gate = { name: landmark.name, x: first.x + toward * spot.dx, y, scale: spot.scale };
     const box = spriteBox(frame, gate.x, gate.y, gate.scale);
     // The frame's corners are empty: only its middle must stay off the stops.
     const solid = { x0: box.x0 + 4, y0: box.y0 + 3, x1: box.x1 - 4, y1: box.y1 };
@@ -173,10 +199,12 @@ function planGate(input: PlanInput, keep: readonly Box[]): Placed | null {
 }
 
 /** The path: in through the gate (or from below), over every stop, up to the boss's platform. */
-function planPath(points: readonly Point[], boss: BossPlan | null, gate: Placed | null, floor: number): { path: Point[]; lead: number } {
+function planPath(points: readonly Point[], boss: BossPlan | null, gate: Placed | null, floor: number, through: boolean): { path: Point[]; lead: number } {
   const first = points[0];
   if (!first) return { path: [], lead: 0 };
-  const entry: Point[] = gate
+  // A landmark beside the road: the way comes up from the other side of it.
+  const from = gate && !through && gate.x < first.x ? 1 : -1;
+  const entry: Point[] = gate && through
     ? [
         { x: gate.x + 40 * gate.scale, y: Math.max(floor, gate.y) + 110 },
         // Through the opening; where the gate's foot is out of sight, the way still shows between its pillars.
@@ -184,8 +212,8 @@ function planPath(points: readonly Point[], boss: BossPlan | null, gate: Placed 
         { x: (gate.x + first.x) / 2, y: first.y + Math.max(14, (gate.y - first.y) * 0.42) },
       ]
     : [
-        { x: first.x - 70, y: Math.max(floor, first.y) + 130 },
-        { x: first.x - 34, y: first.y + 76 },
+        { x: first.x + from * 70, y: Math.max(floor, first.y) + 130 },
+        { x: first.x + from * 34, y: first.y + 76 },
       ];
   const stops = points.map((point, index) =>
     // The way ends at the front of the platform, not under the boss.
@@ -389,7 +417,7 @@ export function planTrail(input: PlanInput): TrailPlan {
   // answers to the stops and not to the plaques, which move as levels are done (and lie over the canvas anyway).
   const solid = points.flatMap((point, index) => (stops[index]?.kind === "boss" ? [] : [padBox(point), geChanBox(point)]));
   const gate = planGate(input, solid);
-  const { path, lead } = planPath(points, boss, gate, input.floor);
+  const { path, lead } = planPath(points, boss, gate, input.floor, landmarkFor(input).through);
   const samples = samplePath(path, 12);
   // Opposite the plaque; the lamp hangs to the post's right.
   const posts: TrailPlan["posts"] = pads.map(({ index }) => ({ index, ...planPost(points[index], sideOf(stops[index]) === "left", keep, samples) }));

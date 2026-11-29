@@ -31,6 +31,7 @@ const PLAYBACK_ROWS = 3;
 export function RevealView({
   graded,
   planetId,
+  chapter,
   duel,
   story,
   planetTitle,
@@ -41,6 +42,7 @@ export function RevealView({
 }: {
   graded: GradedPaper;
   planetId: string;
+  chapter?: string;
   duel: boolean;
   story?: { afterWin: string; afterLoss: string };
   planetTitle: string;
@@ -105,6 +107,7 @@ export function RevealView({
 
       <BossStage
         planetId={planetId}
+        chapter={chapter}
         shadow={duel}
         pose={pose}
         shield={{ count: graded.results.length, cracked: graded.results.length }}

@@ -145,7 +145,18 @@ describe("painted trail layout", () => {
       expect(Math.abs(plan.path[1].x - plan.gate!.x)).toBeLessThan(12);
       expect(plan.path[plan.lead]).toEqual(asked.points[0]);
     }
-    expect(planTrail(input("hsk-1-r02", false, 412)).gate).toBeNull();
+  });
+
+  it("stands every other chapter's landmark beside the road, not over it", () => {
+    for (const [desktop, width] of [[false, 412], [true, 1225]] as const) {
+      const asked = input("hsk-1-r02", desktop, width);
+      const plan = planTrail(asked);
+      expect(plan.gate?.name).toBe("gate");
+      // The way comes in from the other side and never passes under the landmark's middle.
+      const half = (FRAMES.gate!.w * plan.gate!.scale) / 2;
+      for (const point of plan.path) expect(Math.abs(point.x - plan.gate!.x) > half * 0.6 || Math.abs(point.y - plan.gate!.y) > 40).toBe(true);
+      expect(plan.path[plan.lead]).toEqual(asked.points[0]);
+    }
   });
 
   it("leaves the gate where it is as levels are done", () => {

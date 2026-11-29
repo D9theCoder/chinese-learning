@@ -5,24 +5,31 @@ import {
   DirectionalLight,
   Group,
   HemisphereLight,
+  LinearMipmapLinearFilter,
   Mesh,
+  MeshBasicMaterial,
   NormalBlending,
   OrthographicCamera,
   PerspectiveCamera,
+  PlaneGeometry,
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
+  TextureLoader,
   WebGLRenderTarget,
   type Material,
   type MeshToonMaterial,
+  type Texture,
   type WebGLRenderer,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { bossArt } from "@/lib/express/world/art";
 import { bossPose, type BossPose } from "@/lib/express/world/boss-pose";
 import { regionKits } from "./biomes";
 import { createBossEffects } from "./boss-fx3d";
 import { animateBoss, mergeBoss, rigBoss, setBossPose, type BossRig } from "./boss-rig";
 import { loadModel, outline } from "./kit";
+import { paintedPlanet } from "./painted/art";
 import { currentBossAnchors, setBossPainted, type BossAnchorSpec } from "./planet-anchors";
 
 /**
@@ -109,7 +116,16 @@ type Built = {
   holder: Group;
   rig: BossRig;
   disposables: { dispose(): void }[];
+  /** The painted boss's two faces, which flash on a hit; null for the 3D one. */
+  painted: MeshBasicMaterial[] | null;
 };
+
+/** One boss: each chapter has its own, and its shadow. */
+const keyOf = (spec: BossAnchorSpec) => `${spec.planetId}:${spec.chapter}:${spec.shadow ? "shadow" : "boss"}`;
+
+/** The painting's side in the boss scene, its middle's height. */
+const PAINTED_SIZE = 1.72;
+const PAINTED_CENTRE = 0.82;
 
 export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElement, onChange: () => void): BossLayer {
   const target = new WebGLRenderTarget(2, 2, { samples: 4, colorSpace: SRGBColorSpace });
@@ -178,7 +194,78 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     for (const item of old.disposables) item.dispose();
   };
 
+  /** The built boss takes the scene from the last one. */
+  const place = (next: Built, shadow: boolean) => {
+    scene.add(next.holder);
+    const previous = built;
+    built = next;
+    if (previous) teardown(previous);
+    rim.color.set(shadow ? "#8f72d4" : "#ffd27a");
+    rim.intensity = shadow ? 2.4 : 1.6;
+    lastSpec = "";
+    onChange();
+  };
+
+  /**
+   * A chapter's painted boss: its fierce and calm paintings on two flat
+   * boards that bob and sway as the 3D boss does, under the same shield and
+   * reveal effects. A duel shows the shadow painting.
+   */
+  const buildPainted = async (spec: BossAnchorSpec, key: string) => {
+    building = key;
+    const loader = new TextureLoader();
+    const load = async (url: string) => {
+      const texture = await loader.loadAsync(url);
+      texture.colorSpace = SRGBColorSpace;
+      texture.minFilter = LinearMipmapLinearFilter;
+      return texture;
+    };
+    const urls = spec.shadow
+      ? [bossArt(spec.planetId, spec.chapter, "boss-shadow"), bossArt(spec.planetId, spec.chapter, "boss-shadow")]
+      : [bossArt(spec.planetId, spec.chapter, "boss"), bossArt(spec.planetId, spec.chapter, "boss-calm")];
+    let textures: Texture[];
+    try {
+      textures = await Promise.all(urls.map(load));
+    } catch {
+      if (building === key) building = null;
+      // The screen keeps the boss's still; nothing asks for these again this session.
+      failed.add(key);
+      onChange();
+      return;
+    }
+    if (disposed || building !== key) {
+      for (const texture of textures) texture.dispose();
+      return;
+    }
+    building = null;
+    const geometry = new PlaneGeometry(PAINTED_SIZE, PAINTED_SIZE);
+    geometry.translate(0, PAINTED_CENTRE, 0);
+    const root = new Group();
+    const materials = textures.map((map) => new MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
+    const [fierce, calm] = materials.map((material) => {
+      const mesh = new Mesh(geometry, material);
+      root.add(mesh);
+      return mesh;
+    });
+    const rig: BossRig = {
+      root,
+      restY: 0,
+      restYaw: 0,
+      pose: poseFor(spec, null),
+      faces: { fierce, friendly: calm },
+      ember: null,
+      core: null,
+      bells: [],
+      ropes: [],
+    };
+    setBossPose(rig, rig.pose);
+    const holder = new Group();
+    holder.add(root);
+    place({ key, holder, rig, painted: materials, disposables: [geometry, ...materials, ...textures] }, spec.shadow);
+  };
+
   const build = async (spec: BossAnchorSpec, key: string) => {
+    if (paintedPlanet(spec.planetId)) return buildPainted(spec, key);
     const kit = regionKits[spec.planetId];
     if (!kit) return;
     building = key;
@@ -188,7 +275,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     } catch {
       if (building === key) building = null;
       // The screen keeps the boss's still; nothing asks for the model again this session.
-      failed.add(spec.planetId);
+      failed.add(key);
       onChange();
       return;
     }
@@ -228,14 +315,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     // The rig bobs and sways the model about its own origin; the holder stays put.
     const holder = new Group();
     holder.add(root);
-    scene.add(holder);
-    const previous = built;
-    built = { key, holder, rig, disposables };
-    if (previous) teardown(previous);
-    rim.color.set(spec.shadow ? "#8f72d4" : "#ffd27a");
-    rim.intensity = spec.shadow ? 2.4 : 1.6;
-    lastSpec = "";
-    onChange();
+    place({ key, holder, rig, painted: null, disposables }, spec.shadow);
   };
 
   /** The first anchor that is on the page and has a size (a hidden layout's measures zero). */
@@ -267,11 +347,11 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
         y: box.top - canvasBox.top + (box.height - size) / 2,
         size,
       };
-      if (!regionKits[spec.planetId] || failed.has(spec.planetId)) {
+      const key = keyOf(spec);
+      if ((!paintedPlanet(spec.planetId) && !regionKits[spec.planetId]) || failed.has(key)) {
         markPainted(null);
         return false;
       }
-      const key = `${spec.planetId}:${spec.shadow ? "shadow" : "boss"}`;
       if (built?.key !== key) {
         if (building !== key) void build(spec, key);
         markPainted(null);
@@ -307,7 +387,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     },
     draw(time, live) {
       if (renderer.getContext().isContextLost()) return;
-      if (!anchor || !built || built.key !== `${anchor.spec.planetId}:${anchor.spec.shadow ? "shadow" : "boss"}`) return;
+      if (!anchor || !built || built.key !== keyOf(anchor.spec)) return;
       // Past 2x the boss is no sharper at this size, only dearer to draw.
       const pixels = Math.max(2, Math.round(anchor.size * Math.min(dpr, 2)));
       if (target.width !== pixels || target.height !== pixels) target.setSize(pixels, pixels);
@@ -318,6 +398,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       // A reveal beat: a hit knocks the boss back with a flash of its core,
       // a partial hit less so, and a whiff makes it dodge aside.
       const beat = effects.reaction(now, live);
+      for (const material of built.painted ?? []) material.color.setScalar(1);
       built.holder.position.set(0, 0, 0);
       built.holder.rotation.set(0, 0, 0);
       if (beat) {
@@ -333,6 +414,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
           const flash = 2.4 * strength * (1 - beat.progress);
           if (built.rig.core) built.rig.core.emissiveIntensity += flash;
           if (built.rig.ember) built.rig.ember.emissiveIntensity += flash;
+          for (const material of built.painted ?? []) material.color.setScalar(1 + flash * 0.6);
         }
       }
       effects.update(now, time, live, pixels);

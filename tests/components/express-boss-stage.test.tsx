@@ -16,6 +16,7 @@ describe("BossStage", () => {
     expect(stage.getAttribute("data-state")).toBe("triumphant");
     expect(currentBossAnchors().get(anchorElement())).toEqual({
       planetId: "hsk-1",
+      chapter: "r01",
       shadow: false,
       pose: "triumphant",
       shield: null,

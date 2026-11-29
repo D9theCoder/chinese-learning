@@ -38,7 +38,7 @@ import { contactShadows, makeMound, makeMoundMaterial, makePond, makeTufts, MEAD
 import { GLOW_BLENDING, mergeStatic } from "./merge";
 import { createStillCache } from "./still-cache";
 import { buildCountry, type Country } from "./country";
-import { paintedFor } from "./painted/art";
+import { paintedPlanet } from "./painted/art";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
 /**
@@ -969,7 +969,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     measure() {
       const spec = currentDiorama();
       let changed = false;
-      if (!spec || !regionKits[spec.planetId] || dioramaFailed(spec.planetId) || paintedFor(spec)) {
+      if (!spec || !regionKits[spec.planetId] || dioramaFailed(spec.planetId) || paintedPlanet(spec.planetId)) {
         if (built) {
           leaving = built;
           built = null;
@@ -1154,7 +1154,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     },
     active() {
       const asked = currentDiorama();
-      return Boolean(built || leaving || (asked && !paintedFor(asked)));
+      return Boolean(built || leaving || (asked && !paintedPlanet(asked.planetId)));
     },
     dispose() {
       disposed = true;
