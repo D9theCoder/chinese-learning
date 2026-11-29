@@ -8,9 +8,11 @@ import json
 import math
 import os
 import struct
+import numpy as np
 import bpy
 import bmesh
 from mathutils import Euler, Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 
 def clear_scene() -> None:
@@ -586,7 +588,103 @@ def make_contact_sheet(image_paths: list[str], out_path: str, cols: int = 3) -> 
     bpy.data.images.remove(sheet_img)
 
 
-def export_glb(filepath: str, export_animations: bool = False, selected_only: bool = False) -> None:
+def _hemisphere(count: int) -> list[Vector]:
+    """Evenly spread, cosine-weighted directions around +Z (a Fibonacci spiral)."""
+    out = []
+    for i in range(count):
+        u = (i + 0.5) / count
+        r = math.sqrt(u)
+        ang = i * 2.399963229728653
+        out.append(Vector((r * math.cos(ang), r * math.sin(ang), math.sqrt(1.0 - u))))
+    return out
+
+
+def bake_corner_shading(
+    obj: bpy.types.Object,
+    ground: bool = True,
+    reach: float = 0.5,
+    floor: float = 0.42,
+    rise: float = 1.1,
+    jitter: float = 0.09,
+    samples: int = 28,
+) -> None:
+    """Paint soft shading into a mesh's face corners (exported as glTF COLOR_0).
+
+    Three things multiply the material colour: ambient occlusion from the mesh
+    itself (and the ground under it), a little less light near the ground, and a
+    small tone of its own for every loose part (each tile, stone or plank).
+    Occluded corners lean cool, as dusk shadows do. Lamp paper stays clean.
+    """
+    mesh = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.verts.ensure_lookup_table()
+    bvh = BVHTree.FromBMesh(bm)
+    # Loose parts, found by walking shared edges.
+    part = [-1] * len(bm.verts)
+    parts = 0
+    for start in bm.verts:
+        if part[start.index] >= 0:
+            continue
+        stack = [start]
+        part[start.index] = parts
+        while stack:
+            vert = stack.pop()
+            for edge in vert.link_edges:
+                other = edge.other_vert(vert)
+                if part[other.index] < 0:
+                    part[other.index] = parts
+                    stack.append(other)
+        parts += 1
+    bm.free()
+
+    tones = [1.0 - jitter * (((i * 2654435761) % 997) / 996.0) for i in range(parts)]
+    directions = _hemisphere(samples)
+    corner_normals = mesh.corner_normals
+    names = [m.name if m else "" for m in mesh.materials]
+    existing = mesh.color_attributes.get("Color")
+    if existing:
+        mesh.color_attributes.remove(existing)
+    colors = mesh.color_attributes.new(name="Color", type="FLOAT_COLOR", domain="CORNER")
+    seen: dict[tuple, float] = {}
+
+    for polygon in mesh.polygons:
+        lamp = "paper" in names[polygon.material_index] if names else False
+        centre = Vector(polygon.center)
+        for loop_index in polygon.loop_indices:
+            vertex = mesh.loops[loop_index].vertex_index
+            at = mesh.vertices[vertex].co
+            normal = Vector(corner_normals[loop_index].vector)
+            # Sampled a step in from the corner, so a wall's edge is not read as buried.
+            point = at.lerp(centre, 0.2) + normal * 0.006
+            key = (round(point.x, 3), round(point.y, 3), round(point.z, 3), round(normal.x, 2), round(normal.y, 2), round(normal.z, 2))
+            openness = seen.get(key)
+            if openness is None:
+                turn = Vector((0.0, 0.0, 1.0)).rotation_difference(normal)
+                blocked = 0.0
+                for direction in directions:
+                    ray = turn @ direction
+                    hit = bvh.ray_cast(point, ray, reach)
+                    distance = hit[3] if hit[0] is not None else None
+                    if ground and ray.z < -1e-4:
+                        to_ground = max(point.z, 0.0) / -ray.z
+                        if to_ground < reach and (distance is None or to_ground < distance):
+                            distance = to_ground
+                    if distance is not None:
+                        blocked += 1.0 - 0.55 * (distance / reach)
+                openness = 1.0 - blocked / samples
+                seen[key] = openness
+            height = min(1.0, max(0.0, at.z / rise)) if ground else 1.0
+            light = 1.0 if lamp else (floor + (1.0 - floor) * openness) * (0.84 + 0.16 * height) * tones[part[vertex]]
+            cool = 0.0 if lamp else (1.0 - openness) * 0.22
+            colors.data[loop_index].color = (light * (1.0 - cool), light * (1.0 - cool * 0.6), light, 1.0)
+
+    mesh.color_attributes.active_color = colors
+    mesh.color_attributes.render_color_index = mesh.color_attributes.find("Color")
+    mesh.update()
+
+
+def export_glb(filepath: str, export_animations: bool = False, selected_only: bool = False, vertex_colors: bool = False) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
     kwargs = dict(
         filepath=os.path.abspath(filepath),
@@ -599,11 +697,82 @@ def export_glb(filepath: str, export_animations: bool = False, selected_only: bo
         export_materials="EXPORT",
         export_animations=export_animations,
     )
+    if vertex_colors:
+        kwargs["export_vertex_color"] = "ACTIVE"
     if export_animations:
         kwargs["export_animation_mode"] = "NLA_TRACKS"
         kwargs["export_bake_animation"] = True
         kwargs["export_anim_single_armature"] = True
     bpy.ops.export_scene.gltf(**kwargs)
+
+
+def slim_glb(filepath: str) -> None:
+    """Store a static GLB's normals and corner colours in one byte a channel.
+
+    Normals become signed bytes (KHR_mesh_quantization, which three.js reads
+    without a decoder) and colours unsigned bytes; positions stay floats, since
+    the street's wind shaders measure them in metres. Cuts the file by about a third.
+    """
+    with open(filepath, "rb") as f:
+        data = f.read()
+    json_length = struct.unpack_from("<I", data, 12)[0]
+    gltf = json.loads(data[20 : 20 + json_length])
+    binary = data[28 + json_length :]
+    assert not gltf.get("skins") and not gltf.get("animations") and not gltf.get("images"), "slim_glb is for static meshes"
+
+    sizes = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+    widths = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+    primitives = [p for mesh in gltf["meshes"] for p in mesh["primitives"]]
+    normals = {p["attributes"]["NORMAL"] for p in primitives if "NORMAL" in p["attributes"]}
+    colours = {p["attributes"]["COLOR_0"] for p in primitives if "COLOR_0" in p["attributes"]}
+
+    out = bytearray()
+    views = []
+    for index, accessor in enumerate(gltf["accessors"]):
+        view = gltf["bufferViews"][accessor["bufferView"]]
+        assert "byteStride" not in view
+        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        count, width = accessor["count"], widths[accessor["type"]]
+        raw = binary[start : start + count * width * sizes[accessor["componentType"]]]
+        stride = None
+        if index in normals and accessor["componentType"] == 5126:
+            values = np.frombuffer(raw, np.float32).reshape(count, 3)
+            packed = np.zeros((count, 4), np.int8)
+            packed[:, :3] = np.clip(np.round(values * 127.0), -127, 127)
+            raw, stride = packed.tobytes(), 4
+            accessor.update(componentType=5120, normalized=True)
+        elif index in colours and accessor["componentType"] in (5123, 5126):
+            kind = np.uint16 if accessor["componentType"] == 5123 else np.float32
+            scale = 65535.0 if kind is np.uint16 else 1.0
+            values = np.frombuffer(raw, kind).reshape(count, width).astype(np.float32) / scale
+            packed = np.full((count, 4), 255, np.uint8)
+            packed[:, :width] = np.clip(np.round(values * 255.0), 0, 255)
+            raw, stride = packed.tobytes(), 4
+            accessor.update(componentType=5121, type="VEC4", normalized=True)
+        out.extend(b"\0" * (-len(out) % 4))
+        entry = {"buffer": 0, "byteOffset": len(out), "byteLength": len(raw)}
+        if stride:
+            entry["byteStride"] = stride
+        if "target" in view:
+            entry["target"] = view["target"]
+        out.extend(raw)
+        accessor["bufferView"] = len(views)
+        accessor.pop("byteOffset", None)
+        views.append(entry)
+
+    out.extend(b"\0" * (-len(out) % 4))
+    gltf["bufferViews"] = views
+    gltf["buffers"] = [{"byteLength": len(out)}]
+    for key in ("extensionsUsed", "extensionsRequired"):
+        gltf[key] = sorted(set(gltf.get(key, [])) | {"KHR_mesh_quantization"})
+    text = json.dumps(gltf, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    with open(filepath, "wb") as f:
+        f.write(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(out)))
+        f.write(struct.pack("<II", len(text), 0x4E4F534A))
+        f.write(text)
+        f.write(struct.pack("<II", len(out), 0x004E4942))
+        f.write(out)
 
 
 def inspect_glb(filepath: str) -> dict:
