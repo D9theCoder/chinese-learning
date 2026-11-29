@@ -80,8 +80,9 @@ Looks and bosses by chapter, in order:
 
 2026-11-29, late evening: done on `feat/express-chapter-worlds`, not pushed. All five
 worlds are painted, packed, committed one chapter per commit, and checked in a
-production build on phone and desktop (world 1 also reduced motion, dark theme and
-a cleared chapter). The owner has not reviewed it. See "What is left".
+production build: all 75 trails, boss screens and shadow duels rendered without
+errors; maps on phone and desktop; world 1 also reduced motion, dark theme and a
+cleared chapter. The owner has not reviewed it. See "What is left".
 
 ## Work plan (updated 2026-11-29, owner away 3+ hours)
 
