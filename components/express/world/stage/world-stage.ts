@@ -1,6 +1,7 @@
 "use client";
 import {
   LinearFilter,
+  NearestFilter,
   Mesh,
   NoBlending,
   OrthographicCamera,
@@ -169,6 +170,7 @@ uniform vec3 uRidge;
 uniform vec3 uMote;
 uniform float uMoteDrift;
 uniform float uGroundStars;
+uniform sampler2D uGround;
 ${GLSL_NOISE}
 
 float starLayer(vec2 px, float cell, float density, float seed, float bright, out float glint) {
@@ -248,24 +250,11 @@ vec3 orbitSky(vec2 px, vec2 p, float aspect) {
 }
 
 vec3 groundSky(vec2 px, vec2 p, float aspect) {
-  float hy = 0.31;
-  float t = clamp((p.y - hy) / (1.0 - hy), 0.0, 1.0);
-  vec3 col = mix(uHorizon, uTop, pow(t, 0.5));
-  vec2 sun = vec2(aspect * 0.7 - uParallax.x * 0.01, hy + 0.1);
-  float d = length(p - sun);
-  col += uGlow * exp(-d * 3.4) * 0.5;
-  col = mix(col, uGlow, smoothstep(0.034, 0.028, d) * 0.85);
+  // The sky's still picture, and how much of a star shows through its ridges.
+  vec4 still = texture2D(uGround, vUv);
+  vec3 col = still.rgb;
   float g;
-  col += vec3(0.95) * starLayer(px, 46.0, 0.3, 51.0, 0.9, g) * uGroundStars * smoothstep(0.5, 1.0, p.y);
-  float x = p.x;
-  float h1 = hy + 0.1 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0));
-  float h2 = hy + 0.015 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0));
-  vec3 far = mix(uRidge, uHorizon, 0.5);
-  vec3 near = uRidge * 0.72;
-  col = mix(col, far, smoothstep(h1 + 0.0015, h1 - 0.0015, p.y));
-  col = mix(col, mix(uHorizon, far, 0.5), exp(-pow((p.y - h2 - 0.015) / 0.045, 2.0)) * 0.4);
-  col = mix(col, near, smoothstep(h2 + 0.0015, h2 - 0.0015, p.y));
-  col = mix(col, uRidge * 0.42, smoothstep(hy + 0.02, hy - 0.12, p.y));
+  col += vec3(0.95) * starLayer(px, 46.0, 0.3, 51.0, 0.9, g) * uGroundStars * smoothstep(0.5, 1.0, p.y) * still.a;
   // Drifting motes: lanterns rise, petals and snow fall.
   for (int layer = 0; layer < 2; layer++) {
     float fl = float(layer);
@@ -301,6 +290,50 @@ void main() {
   }
   col += (hash12(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+/**
+ * The part of the ground sky that holds still: gradient, sun and ridges, painted
+ * only when its colours or the parallax change. Alpha is how clear of the ridges
+ * a pixel is, so stars added later still set behind them.
+ */
+const GROUND_STILL = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform vec2 uRes;
+uniform vec2 uParallax;
+uniform vec3 uTop;
+uniform vec3 uHorizon;
+uniform vec3 uGlow;
+uniform vec3 uRidge;
+${GLSL_NOISE}
+void main() {
+  float aspect = uRes.x / uRes.y;
+  vec2 p = vec2(vUv.x * aspect, vUv.y);
+  float hy = 0.31;
+  float t = clamp((p.y - hy) / (1.0 - hy), 0.0, 1.0);
+  vec3 col = mix(uHorizon, uTop, pow(t, 0.5));
+  vec2 sun = vec2(aspect * 0.7 - uParallax.x * 0.01, hy + 0.1);
+  float d = length(p - sun);
+  col += uGlow * exp(-d * 3.4) * 0.5;
+  col = mix(col, uGlow, smoothstep(0.034, 0.028, d) * 0.85);
+  float x = p.x;
+  float h1 = hy + 0.1 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0));
+  float h2 = hy + 0.015 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0));
+  vec3 far = mix(uRidge, uHorizon, 0.5);
+  vec3 near = uRidge * 0.72;
+  float farCover = smoothstep(h1 + 0.0015, h1 - 0.0015, p.y);
+  float haze = exp(-pow((p.y - h2 - 0.015) / 0.045, 2.0)) * 0.4;
+  float nearCover = smoothstep(h2 + 0.0015, h2 - 0.0015, p.y);
+  float floorCover = smoothstep(hy + 0.02, hy - 0.12, p.y);
+  col = mix(col, far, farCover);
+  col = mix(col, mix(uHorizon, far, 0.5), haze);
+  col = mix(col, near, nearCover);
+  col = mix(col, uRidge * 0.42, floorCover);
+  // Dithered here, so the cached gradient does not band.
+  col += (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
+  gl_FragColor = vec4(col, (1.0 - farCover) * (1.0 - haze) * (1.0 - nearCover) * (1.0 - floorCover));
 }
 `;
 
@@ -387,6 +420,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new PlaneGeometry(2, 2);
   const nebulaTarget = new WebGLRenderTarget(2, 2, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
+  const groundTarget = new WebGLRenderTarget(2, 2, { minFilter: NearestFilter, magFilter: NearestFilter, depthBuffer: false });
+  /** What the ground sky's still picture was last painted with; "" to paint it again. */
+  let groundPainted = "";
   const nebulaUniforms = {
     uAspect: { value: new Vector2(1, 1) },
     uHue: { value: new Vector3() },
@@ -462,6 +498,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   nebulaScene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: NEBULA, uniforms: nebulaUniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
   const uniforms = {
     uNebula: { value: nebulaTarget.texture },
+    uGround: { value: groundTarget.texture },
     uRes: { value: new Vector2(1, 1) },
     uDpr: { value: 1 },
     uTime: { value: 0 },
@@ -478,6 +515,9 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const scene = new Scene();
   scene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: COMPOSITE, uniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
+  const groundScene = new Scene();
+  const { uRes, uParallax, uTop, uHorizon, uGlow, uRidge } = uniforms;
+  groundScene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: GROUND_STILL, uniforms: { uRes, uParallax, uTop, uHorizon, uGlow, uRidge }, blending: NoBlending, depthTest: false, depthWrite: false })));
   // The planets, painted over the sky where the screen's anchors sit.
   const globes = createGlobeLayer(renderer, canvas, () => redraw());
   // A region's 3D diorama, loaded once a trail asks for one.
@@ -609,6 +649,10 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uRes.value.set(w, h);
     uniforms.uDpr.value = dpr;
     nebulaTarget.setSize(Math.max(2, Math.round((w * dpr) / 2)), Math.max(2, Math.round((h * dpr) / 2)));
+    // One texel per canvas pixel, so the ridge lines stay sharp.
+    const drawn = renderer.getDrawingBufferSize(new Vector2());
+    groundTarget.setSize(drawn.x, drawn.y);
+    groundPainted = "";
     nebulaUniforms.uAspect.value.set(w / h, 1);
     globes.resize(w, h, dpr);
     diorama?.resize(w, h, dpr);
@@ -696,6 +740,15 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uMote.value.set(live.mote[0], live.mote[1], live.mote[2]);
     uniforms.uMoteDrift.value = state.drift;
     uniforms.uGroundStars.value = state.groundStars;
+    if (state.mode > 0.001) {
+      const painted = `${live.top}|${live.horizon}|${live.glow}|${live.ridge}|${parallax.x.toFixed(3)}`;
+      if (painted !== groundPainted) {
+        renderer.setRenderTarget(groundTarget);
+        renderer.render(groundScene, camera);
+        renderer.setRenderTarget(null);
+        groundPainted = painted;
+      }
+    }
     renderer.render(scene, camera);
     // Planets turn, the street breathes and characters idle with the clock; motion off holds still.
     const time = frozen ?? (motion ? clock : 0);
@@ -818,6 +871,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const onRestored = () => {
     nebulaDirty = true;
+    groundPainted = "";
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
@@ -908,6 +962,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       nebulaTarget.dispose();
+      groundTarget.dispose();
       for (const slot of slots) slot.texture?.dispose();
       quad.dispose();
       scene.traverse((object) => {
