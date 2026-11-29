@@ -78,8 +78,10 @@ Looks and bosses by chapter, in order:
 
 ## Status
 
-2026-11-29: see the work plan below. The owner is away and asked for every task to be
-finished without questions.
+2026-11-29, late evening: done on `feat/express-chapter-worlds`, not pushed. All five
+worlds are painted, packed, committed one chapter per commit, and checked in a
+production build on phone and desktop (world 1 also reduced motion, dark theme and
+a cleared chapter). The owner has not reviewed it. See "What is left".
 
 ## Work plan (updated 2026-11-29, owner away 3+ hours)
 
@@ -101,26 +103,34 @@ Steps (tick when done):
 - [x] Painted renderer: map, per-chapter trail, backdrop, boss, stills (55ff96f);
       `pack_chapters.py` turns the VM output into `public/world/painted/`
 - [x] Preview worlds 2 to 5 (status "preview", `chapters.json`, preview screens) (9320675)
-- [ ] Art on Colab: all worlds in one session, then `colab stop` (owner: keep
-      compute units). G4 was "Service Unavailable" from 2026-11-29 17:1x; H100 not
-      entitled; retry script in the session scratchpad tries G4 then A100.
-- [ ] Pack art, commit one world at a time, verify each (phone, desktop, reduced
-      motion, progress states, tests)
-- [ ] Rules files (AGENTS.md, CLAUDE.md, DESIGN.md) updated to painted art
+- [x] Art on Colab: all worlds in one A100 session (G4 stayed "Service Unavailable"),
+      481 pictures, no failed jobs, stopped at 22:06; about 18 compute units
+- [x] Pack art, commit, verify each world
+- [x] Rules files (AGENTS.md, CLAUDE.md, DESIGN.md) updated to painted art
 
-## Art run, how to resume
+## The art
 
-```
-python3 scripts/art/h3_colab/jobs.py jobs.json --style     # 478 jobs
-colab new --gpu G4 -s h3                                   # A100 if G4 stays unavailable
-colab exec -s h3 -f scripts/art/h3_colab/setup.py --timeout 2400
-colab exec -s h3 -f scripts/art/h3_colab/serve.py --timeout 420   # check images.image_N names
-# upload style.png (set1/house.png with magenta turned grey) to /content/ComfyUI/input/,
-# jobs.json to /content/, generate.py and matte.py to /content/, then run detached:
-#   nohup python -u /content/generate.py >> /content/gen.log 2>&1 &
-```
-Pilot first (hsk-3 r11, hsk-4 r14, a shared set, white/translucent/black subjects),
-check mattes, then batch. Download `/content/cut` and `/content/raw` plus the
-`*.png.json` provenance into `/home/kevin/coding/express-art-inbox/express-chapters/`,
-then `colab stop -s h3`. Placeholder files `public/world/painted/hsk-1/r01/backdrop.webp`
-and `hsk-1/shared/water.webp` are untracked stand-ins: the pack overwrites them.
+- Pipeline and how to repaint: `scripts/art/h3_colab/README.md`.
+- Source pictures, cut-outs and notes (outside git):
+  `/home/kevin/coding/express-art-inbox/express-chapters/{raw,cut,notes}/`.
+- Provenance: `provenance/<world>.json` holds the prompt and seed each picture was
+  really made from. `chapters.py` and `jobs.py` have since changed for some pictures
+  that were kept, so running them again would not repaint those exactly.
+- World 1 chapter 1 and its shared sprites are still the earlier painted set; only
+  its backdrop and water are new.
+- Hand repairs after matting: `rekey.py` on `hsk-3__r05__landmark`,
+  `hsk-4__r08__props:3` and `hsk-4__r14__props:3`.
+
+## What is left
+
+- Owner review of the look. Worth a glance: Ink Spire's unlit trail markers (the
+  agreed blank stone tablets) read like gravestones in rows; Bamboo Reach's path
+  planks read as flat stripes; some chapter floors (Lamplight Quarter, Moonlit
+  Harbour, Night Ink) are much darker than their neighbours.
+- A few reflections and glows were trimmed by matting (Moonbridge Lane's bridge,
+  Zither Lake's pavilion); the markers lost their painted glow, which the stage
+  draws itself.
+- No real device was tried and frame rates were not measured; the co-worker has not
+  reviewed the renders.
+- Check the MiniMax licence territories before pushing, publishing or hosting.
+- Lessons and dialogue for worlds 2 to 5.
