@@ -16,7 +16,8 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public/world/painted/lantern-haven"
@@ -51,6 +52,33 @@ def source(cut: Path, name: str) -> Image.Image:
         still = Image.open(ROOT / "public/world/cast" / STILLS[name]).convert("RGBA")
         return still.crop(still.getchannel("A").getbbox())
     sys.exit(f"missing sprite: {cut / (name + '.png')}")
+
+
+def seamless(tile: Image.Image, margin: int = 96) -> Image.Image:
+    """Fade the tile's edges into a half-offset copy, whose own edges wrap exactly."""
+    pixels = np.asarray(tile, dtype=np.float32)
+    height, width = pixels.shape[:2]
+    offset = np.roll(pixels, (height // 2, width // 2), axis=(0, 1))
+
+    def edge(length: int) -> np.ndarray:
+        at = np.arange(length)
+        return np.clip(1.0 - np.minimum(at, length - 1 - at) / margin, 0.0, 1.0)
+
+    weight = np.maximum(edge(height)[:, None], edge(width)[None, :])[..., None]
+    return Image.fromarray((pixels * (1 - weight) + offset * weight).round().astype(np.uint8))
+
+
+def calm(tile: Image.Image, keep: float = 0.4, radius: int = 40) -> Image.Image:
+    """Flatten the tile's large light and dark patches, which show as a repeating pattern."""
+    width, height = tile.size
+    around = Image.new("RGB", (width * 3, height * 3))
+    for x in range(3):
+        for y in range(3):
+            around.paste(tile, (x * width, y * height))
+    soft = around.filter(ImageFilter.GaussianBlur(radius)).crop((width, height, width * 2, height * 2))
+    pixels, patches = np.asarray(tile, dtype=np.float32), np.asarray(soft, dtype=np.float32)
+    mean = patches.mean(axis=(0, 1))
+    return Image.fromarray(np.clip(pixels - (1 - keep) * (patches - mean), 0, 255).round().astype(np.uint8))
 
 
 def main() -> None:
@@ -97,7 +125,7 @@ def main() -> None:
     atlas.save(OUT / "atlas.webp", quality=88, method=6)
     meta = {"image": "atlas.webp", "scale": str(SCALE), "size": {"w": atlas.width, "h": atlas.height}}
     (OUT / "atlas.json").write_text(json.dumps({"frames": frames, "meta": meta, "lights": lights}, indent=1) + "\n")
-    Image.open(cut / "ground.png").convert("RGB").save(OUT / "ground.webp", quality=82, method=6)
+    calm(seamless(Image.open(cut / "ground.png").convert("RGB"))).save(OUT / "ground.webp", quality=82, method=6)
     path = Image.open(cut / "path.png").convert("RGBA")
     path.resize((512, round(path.height * 512 / path.width)), Image.Resampling.LANCZOS).save(OUT / "path.webp", quality=86, method=6)
     for file in sorted(OUT.iterdir()):
