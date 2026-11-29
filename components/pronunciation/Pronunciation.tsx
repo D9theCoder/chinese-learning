@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CloseIcon, SpeakerIcon, StopIcon } from "@/components/icons";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -68,29 +68,25 @@ export function DevicePronunciationProvider({ children, scope }: { children: Rea
       unsubscribe();
     };
   }, [scope]);
-  return (
-    <SpeechContext.Provider
-      value={{
-        state,
-        recording,
-        speak: (id, value) => {
-          recordings.current?.stop();
-          adapter.current?.speak(id, value);
-        },
-        stop: () => {
-          adapter.current?.stop();
-          recordings.current?.stop();
-        },
-        playRecording: (id, src) => {
-          adapter.current?.stop();
-          recordings.current?.play(id, src);
-        },
-        recheck: () => adapter.current?.discover(),
-      }}
-    >
-      {children}
-    </SpeechContext.Provider>
-  );
+  // The controls only touch refs, so they are made once; the value changes only
+  // with what a listener can see.
+  const [controls] = useState(() => ({
+    speak: (id: string, value: string) => {
+      recordings.current?.stop();
+      adapter.current?.speak(id, value);
+    },
+    stop: () => {
+      adapter.current?.stop();
+      recordings.current?.stop();
+    },
+    playRecording: (id: string, src: string | readonly string[]) => {
+      adapter.current?.stop();
+      recordings.current?.play(id, src);
+    },
+    recheck: () => adapter.current?.discover(),
+  }));
+  const value = useMemo(() => ({ state, recording, ...controls }), [state, recording, controls]);
+  return <SpeechContext.Provider value={value}>{children}</SpeechContext.Provider>;
 }
 
 /**
@@ -203,21 +199,45 @@ export function PronunciationNotice({ required = false }: { required?: boolean }
   );
 }
 export function SoundButton({ id, hanzi }: { id: string; hanzi: string }) {
-  const t = useT();
   const speech = useContext(SpeechContext);
-  const active = speech?.state.active === id;
+  return (
+    <SoundControl
+      id={id}
+      hanzi={hanzi}
+      active={speech?.state.active === id}
+      available={Boolean(speech?.state.available)}
+      speak={speech?.speak}
+    />
+  );
+}
+
+// A word list holds hundreds of these: only the one whose state changed redraws.
+const SoundControl = memo(function SoundControl({
+  id,
+  hanzi,
+  active,
+  available,
+  speak,
+}: {
+  id: string;
+  hanzi: string;
+  active: boolean;
+  available: boolean;
+  speak: ((id: string, value: string) => void) | undefined;
+}) {
+  const t = useT();
   return (
     <Button
       variant={active ? "default" : "ghost"}
       size="icon"
       className="express-sound"
-      disabled={!speech?.state.available}
-      onClick={() => speech?.speak(id, hanzi)}
+      disabled={!available}
+      onClick={() => speak?.(id, hanzi)}
       aria-label={active ? `Stop pronunciation of ${hanzi}` : `Device pronunciation: ${hanzi}`}
       aria-pressed={active}
-      title={speech?.state.available ? t("Device pronunciation") : t("Pronunciation unavailable")}
+      title={available ? t("Device pronunciation") : t("Pronunciation unavailable")}
     >
       {active ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
     </Button>
   );
-}
+});
