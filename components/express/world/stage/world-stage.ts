@@ -405,18 +405,29 @@ function softwareRenderer(renderer: WebGLRenderer) {
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
+/**
+ * A computer, by its primary pointer. It gets frame rate over battery: the
+ * discrete GPU is asked for and the world draws every display frame, where a
+ * phone or tablet keeps to about 30fps (owner, 2026-11-29). The browser and
+ * system still choose the card.
+ */
+const onDesktop = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 /** Returns null when WebGL is unavailable; the host keeps its static ground then. */
 export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   let renderer: WebGLRenderer;
+  const desktop = onDesktop();
   try {
     // preserveDrawingBuffer keeps the last frame readable, so a view-transition
     // snapshot of the page never catches a cleared (black) canvas.
-    renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
+    renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: desktop ? "high-performance" : "low-power", preserveDrawingBuffer: true });
   } catch {
     return null;
   }
   renderer.outputColorSpace = SRGBColorSpace;
   const software = softwareRenderer(renderer);
+  /** Draw on every display frame; never where every frame costs the CPU a recomposite. */
+  const everyFrame = desktop && !software;
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new PlaneGeometry(2, 2);
   const nebulaTarget = new WebGLRenderTarget(2, 2, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
@@ -797,13 +808,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       swapMs = swapMs * 0.6 + Math.min(200, now - lastDraw) * 0.4;
       didDraw = false;
     }
-    // Ambient sky and street run at ~30fps; a slow GPU paces them from the
-    // frame time observed after a draw, so input never stalls. Transitions and
-    // moving planets get every frame; a boss or figure idling alone in front
-    // of a still sky gets ~25fps, redrawn only where it was and where it is.
-    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : 32;
+    // A desktop draws ambient life every display frame. Elsewhere the sky and
+    // street run at ~30fps, and a boss or figure idling alone in front of a
+    // still sky at ~25fps, redrawn only where it was and where it is. A slow
+    // GPU paces the street from the frame time observed after a draw, so input
+    // never stalls. Transitions and moving planets always get every frame.
+    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : everyFrame ? 0 : 32;
     const spriteIdling = bossIdling || figureIdling;
-    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > 40)) {
+    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > (everyFrame ? 0 : 40))) {
       const staticBg = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live;
       const bossBox = squareToBox(boss?.box() ?? null);
       const figureBox = figure?.box() ?? null;

@@ -516,6 +516,10 @@ in line with this section; **where they still differ, this section wins**.
 - **Every screen change animates** (React `<ViewTransition>` on route changes: the
   camera pulls back from the planet into the chart, dives into a planet, a stage pad
   grows into its level; reverse on back; a short crossfade under reduced motion).
+- **Frame rate follows the device** (owner, 2026-11-29). With a mouse or trackpad as
+  the primary pointer, the stage asks for the discrete GPU and draws every display
+  frame. Phones and tablets keep ambient life to about 30fps to spare the battery.
+  Resolution is capped at 1.5x on both.
 - **Pinyin is chosen, not typed,** in normal levels; typing stays for boss fights.
 - **Dialogues are chat scenes** (speaker portraits, alternating bubbles, sound in the
   bubble); **study tips are cards spoken by their character** with sound and a small
