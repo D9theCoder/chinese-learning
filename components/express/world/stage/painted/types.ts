@@ -16,6 +16,8 @@ export type PaintedActor = {
 export type PaintedGeChan = PaintedActor & {
   /** How far through one hop, 0 to 1, or null on the ground. The layer moves `view`; this poses the body. */
   setHop(progress: number | null): void;
+  /** Celebrating on a cleared region. */
+  setCheer(on: boolean): void;
 };
 
 export type PaintedAtmosphere = {
