@@ -1,0 +1,825 @@
+{
+ "pictures": {
+  "hsk-4__r01__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a landing stage shaped like a giant inkstone by misty water. Time and weather: pale misty morning. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of parchment ground with ink splashes with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2189023423,
+   "width": 1536
+  },
+  "hsk-4__r01__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a wise old sage spirit whose body is a round black inkstone with a long white beard. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1067762317,
+   "width": 1536
+  },
+  "hsk-4__r01__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r01__boss"
+   ],
+   "seed": 4113687197,
+   "width": 1536
+  },
+  "hsk-4__r01__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of aged parchment paper with a few faint ink flecks, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3720404412,
+   "width": 1024
+  },
+  "hsk-4__r01__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a giant carved stone inkstone used as a dock with an ink pool. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3210525137,
+   "width": 1536
+  },
+  "hsk-4__r01__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: an ink maker's hut with grey roof. Top right: a boat shelter. Bottom left: ink-painted reeds. Bottom right: stacked ink sticks and a brush rest. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 242931235,
+   "width": 2048
+  },
+  "hsk-4__r02__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a grove of trees shaped like giant calligraphy brushes in mist. Time and weather: light drifting mist. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of pale ground with grey ink grass with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 463191742,
+   "width": 1536
+  },
+  "hsk-4__r02__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a small lively brush sprite with a brush-tip hairdo trailing ink strokes. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 239917072,
+   "width": 1536
+  },
+  "hsk-4__r02__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r02__boss"
+   ],
+   "seed": 2192519277,
+   "width": 1536
+  },
+  "hsk-4__r02__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of pale grey sandstone with a fine even grain, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1715852173,
+   "width": 1024
+  },
+  "hsk-4__r02__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a towering giant calligraphy brush standing like a tree. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 650043344,
+   "width": 1536
+  },
+  "hsk-4__r02__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a brush maker's cottage. Top right: a drying rack pavilion. Bottom left: ink bamboo. Bottom right: a rack of brushes and a water jar. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2163593664,
+   "width": 2048
+  },
+  "hsk-4__r03__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: stepped terraces that look like layered sheets of rice paper. Time and weather: bright white soft light. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of cream paper-textured terraces with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3658834302,
+   "width": 1536
+  },
+  "hsk-4__r03__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a cute chubby baby crane folded from white origami paper with ink wash patterns: a single round bird with a short orange beak, small folded paper wings and two thin legs. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2822493092,
+   "width": 1536
+  },
+  "hsk-4__r03__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r03__boss"
+   ],
+   "seed": 420117506,
+   "width": 1536
+  },
+  "hsk-4__r03__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of cream sandstone with a fine even grain, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 4080465210,
+   "width": 1024
+  },
+  "hsk-4__r03__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a pavilion built of paper screens with curling roof. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of bright white soft light, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3878682640,
+   "width": 1536
+  },
+  "hsk-4__r03__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a paper mill house. Top right: a paper vat shed. Bottom left: paper mulberry shrub. Bottom right: stacks of fresh paper sheets and drying frames. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of bright white soft light, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1281347934,
+   "width": 2048
+  },
+  "hsk-4__r04__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a black ink waterfall pouring between grey peaks. Time and weather: dark dramatic spray. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wet black rock with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4079908093,
+   "width": 1536
+  },
+  "hsk-4__r04__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a large black and white ink carp spirit with flowing fins leaping. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1839000874,
+   "width": 1536
+  },
+  "hsk-4__r04__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r04__boss"
+   ],
+   "seed": 1838323085,
+   "width": 1536
+  },
+  "hsk-4__r04__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: wet black rock. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 2539100403,
+   "width": 1024
+  },
+  "hsk-4__r04__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a high cliff with a waterfall of black ink and a small bridge. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3456832915,
+   "width": 1536
+  },
+  "hsk-4__r04__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a cliff hermit hut. Top right: a stone viewing pavilion. Bottom left: dripping ink-painted pine. Bottom right: a bucket of ink and a wooden ladle. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1184553031,
+   "width": 2048
+  },
+  "hsk-4__r05__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: hanging pavilions of a library built into a cliff, full of scrolls. Time and weather: warm parchment afternoon. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of stone ledge paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 849390397,
+   "width": 1536
+  },
+  "hsk-4__r05__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a long friendly serpent made of an unrolling paper scroll with ink patterns. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3421234846,
+   "width": 1536
+  },
+  "hsk-4__r05__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r05__boss"
+   ],
+   "seed": 4130855394,
+   "width": 1536
+  },
+  "hsk-4__r05__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: stone ledge paving. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 2150403248,
+   "width": 1024
+  },
+  "hsk-4__r05__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a multi-storey cliff library pavilion on wooden stilts with scroll shelves. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of warm parchment afternoon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 260426323,
+   "width": 1536
+  },
+  "hsk-4__r05__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a scribe's study house. Top right: a scroll storage box pavilion. Bottom left: hanging vines painted in ink. Bottom right: a pile of tied scrolls and a lamp. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of warm parchment afternoon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2318457049,
+   "width": 2048
+  },
+  "hsk-4__r06__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: stone stairs lined with giant carved seals under a reddish evening sky. Time and weather: red-tinted evening. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of carved stone stairs with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2873281852,
+   "width": 1536
+  },
+  "hsk-4__r06__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a heavy giant spirit made of stacked stone seal blocks with a vermilion stamp fist. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4194565123,
+   "width": 1536
+  },
+  "hsk-4__r06__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r06__boss"
+   ],
+   "seed": 2175339282,
+   "width": 1536
+  },
+  "hsk-4__r06__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of carved stone stairs, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 3114381429,
+   "width": 1024
+  },
+  "hsk-4__r06__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a gate formed by two giant carved stone seals with vermilion bases. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of red-tinted evening, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2523376722,
+   "width": 1536
+  },
+  "hsk-4__r06__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a seal carver's workshop. Top right: a stone stamping table. Bottom left: red-leaved maple in ink style. Bottom right: carving knives, stone blocks and a vermilion paste box. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of red-tinted evening, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 79683386,
+   "width": 2048
+  },
+  "hsk-4__r07__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a snowy ridge with gnarled plum trees in vermilion blossom. Time and weather: snowy white winter light. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of snow with grey rocks with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1791759100,
+   "width": 1536
+  },
+  "hsk-4__r07__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a graceful plum blossom spirit with branch antlers and red petals. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1551169463,
+   "width": 1536
+  },
+  "hsk-4__r07__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r07__boss"
+   ],
+   "seed": 437012349,
+   "width": 1536
+  },
+  "hsk-4__r07__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of snow with grey rocks, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2933564470,
+   "width": 1024
+  },
+  "hsk-4__r07__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an ancient gnarled plum tree in full vermilion blossom. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1474917266,
+   "width": 1536
+  },
+  "hsk-4__r07__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a snow-covered pavilion. Top right: a thatched retreat. Bottom left: plum blossom branches. Bottom right: a wine jar and a stone stool in snow. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3356876708,
+   "width": 2048
+  },
+  "hsk-4__r08__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a mountain pass with twisted pines and drifting clouds. Time and weather: windy sky with fast clouds. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of rocky pass paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4180993594,
+   "width": 1536
+  },
+  "hsk-4__r08__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: an old hermit spirit with a pine-bark body and a beard of pine needles. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2856093534,
+   "width": 1536
+  },
+  "hsk-4__r08__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r08__boss"
+   ],
+   "seed": 1754847244,
+   "width": 1536
+  },
+  "hsk-4__r08__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of rocky pass paving, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1902341095,
+   "width": 1024
+  },
+  "hsk-4__r08__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a stone pass gate beneath a twisted ancient pine. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3289483092,
+   "width": 1536
+  },
+  "hsk-4__r08__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a waystation hut. Top right: a stone milestone shelter. Bottom left: twisted ink pines. Bottom right: a traveller's pack, staff and straw hat. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 288738568,
+   "width": 2048
+  },
+  "hsk-4__r09__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a quiet valley of orchids in soft rain. Time and weather: soft grey-green rain. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of damp mossy stone with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 951728634,
+   "width": 1536
+  },
+  "hsk-4__r09__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: an elegant orchid mantis spirit in pale petals. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 206277866,
+   "width": 1536
+  },
+  "hsk-4__r09__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r09__boss"
+   ],
+   "seed": 4080899171,
+   "width": 1536
+  },
+  "hsk-4__r09__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of damp mossy stone, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1712881572,
+   "width": 1024
+  },
+  "hsk-4__r09__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a round moon window pavilion surrounded by orchids. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 94328980,
+   "width": 1536
+  },
+  "hsk-4__r09__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: an orchid grower's cottage. Top right: a bamboo plant stand. Bottom left: orchid clumps. Bottom right: ceramic orchid pots and a watering gourd. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3718237590,
+   "width": 2048
+  },
+  "hsk-4__r10__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a recluse's hermitage among golden chrysanthemums. Time and weather: autumn golden haze. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of golden leaf-strewn path with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3629271824,
+   "width": 1536
+  },
+  "hsk-4__r10__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a relaxed recluse spirit with a chrysanthemum-petal mane holding a wine gourd. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1434044839,
+   "width": 1536
+  },
+  "hsk-4__r10__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r10__boss"
+   ],
+   "seed": 3003283319,
+   "width": 1536
+  },
+  "hsk-4__r10__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of golden leaf-strewn path, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 628728513,
+   "width": 1024
+  },
+  "hsk-4__r10__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a rustic hermitage with a brushwood fence and golden chrysanthemums. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of autumn golden haze, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3849792126,
+   "width": 1536
+  },
+  "hsk-4__r10__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a thatched study hut. Top right: a wine gourd arbour. Bottom left: golden chrysanthemum bushes. Bottom right: a low table with wine cups and a zither case. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of autumn golden haze, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3584803582,
+   "width": 2048
+  },
+  "hsk-4__r11__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a flat cliff top with a giant go board and huge stones among clouds. Time and weather: still grey noon. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of flat cliff stone with a grid with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 433886416,
+   "width": 1536
+  },
+  "hsk-4__r11__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: twin round go-stone spirits side by side, one black and one white, with stubby limbs. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4077830675,
+   "width": 1536
+  },
+  "hsk-4__r11__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r11__boss"
+   ],
+   "seed": 682048280,
+   "width": 1536
+  },
+  "hsk-4__r11__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of flat cliff stone with a grid, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 839038594,
+   "width": 1024
+  },
+  "hsk-4__r11__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a giant stone go board on a cliff with enormous black and white stones. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of still grey noon, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 620361150,
+   "width": 1536
+  },
+  "hsk-4__r11__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a players' pavilion. Top right: a stone tea shelter. Bottom left: cliff juniper. Bottom right: two bowls of go stones on a low table. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of still grey noon, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 419545696,
+   "width": 2048
+  },
+  "hsk-4__r12__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a mirror-calm lake with a water pavilion and a zigzag bridge at dusk. Time and weather: mirror-calm dusk. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of lakeside stone embankment with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2151609041,
+   "width": 1536
+  },
+  "hsk-4__r12__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a serene translucent ghost musician spirit floating with a zither. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3269908622,
+   "width": 1536
+  },
+  "hsk-4__r12__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r12__boss"
+   ],
+   "seed": 1597630952,
+   "width": 1536
+  },
+  "hsk-4__r12__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of lakeside stone embankment, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 193956423,
+   "width": 1024
+  },
+  "hsk-4__r12__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a water pavilion on a zigzag bridge reflected in still water. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of mirror-calm dusk, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3172701119,
+   "width": 1536
+  },
+  "hsk-4__r12__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a musician's lake house. Top right: a moored flat boat. Bottom left: lotus leaves in ink wash. Bottom right: a zither on a stand with incense. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of mirror-calm dusk, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2542716291,
+   "width": 2048
+  },
+  "hsk-4__r13__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a cave with lamp-lit carved walls and hanging scrolls, no writing. Time and weather: lamp-lit cave glow. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of cave floor with flat stones with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1102064913,
+   "width": 1536
+  },
+  "hsk-4__r13__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a round echo stone spirit with a wide open mouth and ripples of sound. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1687278394,
+   "width": 1536
+  },
+  "hsk-4__r13__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r13__boss"
+   ],
+   "seed": 3298600327,
+   "width": 1536
+  },
+  "hsk-4__r13__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of cave floor with flat stones, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 485793284,
+   "width": 1024
+  },
+  "hsk-4__r13__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a great carved cave mouth with stone lamps. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of lamp-lit cave glow, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2090159231,
+   "width": 1536
+  },
+  "hsk-4__r13__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a stone cell hermitage. Top right: a carving scaffold. Bottom left: cave ferns. Bottom right: oil lamps, chisels and a stone tablet. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of lamp-lit cave glow, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1529136413,
+   "width": 2048
+  },
+  "hsk-4__r14__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a night landscape painted in white ink on black with a pale moon. Time and weather: night painted as white brushwork on black paper. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of black paper ground with white brush strokes with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1753954450,
+   "width": 1536
+  },
+  "hsk-4__r14__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a sly shadow spirit of swirling black ink with glowing white eyes and brush-stroke edges. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2704731572,
+   "width": 1536
+  },
+  "hsk-4__r14__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes, a warm smile and relaxed arms.",
+   "refs": [
+    "out:hsk-4__r14__boss"
+   ],
+   "seed": 2953071624,
+   "width": 1536
+  },
+  "hsk-4__r14__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of matte black paper with a few faint sweeping dry-brush streaks of pale grey ink, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Cool, slightly dim colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 2023093197,
+   "width": 1024
+  },
+  "hsk-4__r14__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a pagoda drawn in luminous white brush strokes. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of night painted as white brushwork on black paper, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1437489660,
+   "width": 1536
+  },
+  "hsk-4__r14__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small white-outlined house. Top right: a white-brushed boat. Bottom left: white-brushed bamboo. Bottom right: a glowing lantern and brush set in white strokes. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of night painted as white brushwork on black paper, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1373752324,
+   "width": 2048
+  },
+  "hsk-4__r15__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Ink Spire: a mountain peak shaped like a giant writing brush with an ink waterfall at sunrise. Time and weather: breaking sunrise through mist. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of summit stone with ink veins with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2835736402,
+   "width": 1536
+  },
+  "hsk-4__r15__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a mischievous giant calligraphy brush spirit running on little legs, flicking ink everywhere. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 121759232,
+   "width": 1536
+  },
+  "hsk-4__r15__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-4__r15__boss"
+   ],
+   "seed": 731971687,
+   "width": 1536
+  },
+  "hsk-4__r15__ground": {
+   "height": 1024,
+   "prompt": "A flat painted texture of summit stone with ink veins, seen straight from above and filling the whole square picture from edge to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. Muted, calm colours. Soft, warm colours. Soft painted brush shapes, low contrast. An empty surface.",
+   "refs": [],
+   "seed": 1877927822,
+   "width": 1024
+  },
+  "hsk-4__r15__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a soaring peak shaped like a giant upright writing brush with a spiral stair temple. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2485159484,
+   "width": 1536
+  },
+  "hsk-4__r15__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a summit temple. Top right: a stone shrine pavilion. Bottom left: summit pine. Bottom right: a huge inkwell and rolled scroll. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2638990490,
+   "width": 2048
+  },
+  "hsk-4__shared__clutter": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small cluster of ink painted rocks. Top right: a tuft of grey ink brush grass. Bottom left: a small patch of vermilion blossoms. Bottom right: a scatter of dark pebbles and ink splashes. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 813122100,
+   "width": 2048
+  },
+  "hsk-4__shared__extras": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a short low stone balustrade section. Top right: a small grey stone lantern. Bottom left: a round shrub painted in ink wash. Bottom right: a stack of ink jars. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4055775094,
+   "width": 2048
+  },
+  "hsk-4__shared__marker_off": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of an upright plain grey stone tablet on a small base, its face completely blank. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 943130290,
+   "width": 1024
+  },
+  "hsk-4__shared__marker_on": {
+   "height": 1024,
+   "prompt": "Edit <Picture 1>. Keep exactly the same object with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: a solid vermilion red square seal mark, with no characters inside it, is now stamped on the tablet's face and the tablet glows faintly.",
+   "refs": [
+    "out:hsk-4__shared__marker_off"
+   ],
+   "seed": 4000681680,
+   "width": 1024
+  },
+  "hsk-4__shared__pad": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one flat round stepping stone made of a grey stone disc like a round inkstone with soft ink wash shading: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1677899699,
+   "width": 1024
+  },
+  "hsk-4__shared__path": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: grey stone slabs with soft ink wash edges. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing lies on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2309354551,
+   "width": 1024
+  },
+  "hsk-4__shared__platform": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one large round raised arena platform made of a grey stone disc like a round inkstone with soft ink wash shading, with a carved rim and a flat empty top face that appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: Chinese ink wash painting: soft parchment cream, charcoal and grey washes, a few vermilion red accents. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1567694104,
+   "width": 1536
+  },
+  "hsk-4__shared__water": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: pale cream parchment with flowing grey ink wash swirls and soft mist. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing floats on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3551747387,
+   "width": 1024
+  }
+ },
+ "tools": [
+  "ComfyUI, minimax_h3_image_pruned_int8_convrot.safetensors (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder"
+ ]
+}
