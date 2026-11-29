@@ -37,6 +37,7 @@ import {
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
 import { mergeStatic } from "./merge";
+import { createStillCache } from "./still-cache";
 import { buildCountry, type Country } from "./country";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
@@ -224,6 +225,8 @@ export type DioramaLayer = {
   settle(): void;
   setMotion(allowed: boolean): void;
   resize(width: number, height: number, dpr: number): void;
+  /** Repaints the cached scenery after the WebGL context comes back. */
+  restore(): void;
   active(): boolean;
   dispose(): void;
 };
@@ -303,6 +306,9 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
   });
   const compositeScene = new Scene();
   compositeScene.add(new Mesh(quad, composite));
+  const cache = createStillCache(renderer, scene);
+  /** The trail moved since the last draw (it is scrolling), so a cached picture would be stale at once. */
+  let shifted = true;
 
   let width = 1;
   let height = 1;
@@ -317,6 +323,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
   const teardown = (old: Built) => {
     scene.remove(old.root);
+    cache.invalidate();
     for (const item of old.disposables) item.dispose();
     if (old.spec.element.dataset.diorama) delete old.spec.element.dataset.diorama;
   };
@@ -881,6 +888,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     if (pond) moving.add(pond.group);
     for (const ignition of ignitions) for (const halo of ignition.halos) moving.add(halo.mesh);
     mergeStatic(root, moving, disposables);
+    // Ignition halos only change while a frame is drawn directly, so the cache holds them.
+    cache.separate(root, [mascotAnchor, shadow, ...(boss ? [boss.root] : []), ...(pond ? [pond.group] : []), ...(country?.mist ?? [])], country ? [country.sea] : []);
 
     const next: Built = {
       signature,
@@ -949,6 +958,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const origin = `${(box.left - canvasRect.left).toFixed(1)},${(box.top - canvasRect.top).toFixed(1)}`;
       const cropKey = `${crop.left - canvasRect.left},${crop.top - canvasRect.top},${crop.right - canvasRect.left},${crop.bottom - canvasRect.top}`;
       if (origin !== lastOrigin || cropKey !== lastCrop) {
+        shifted ||= origin !== lastOrigin;
         lastOrigin = origin;
         lastCrop = cropKey;
         built.root.position.set(box.left - canvasRect.left, -(box.top - canvasRect.top), 0);
@@ -1037,7 +1047,13 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     },
     draw(time) {
       const current = built ?? leaving;
-      if (!current) return;
+      if (!current) {
+        cache.release();
+        return;
+      }
+      // Scrolling, a hop, a lighting lantern and leaving all repaint the scenery.
+      const resting = current === built && !leaving && !shifted && !current.hop && current.ignitions.every((ignition) => ignition.progress >= 1);
+      shifted = false;
       if (current.boss) animateBoss(current.boss, time);
       for (const ticker of current.tickers) ticker.setTime(time);
       if (current.mascotPuppet) {
@@ -1048,10 +1064,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       renderer.getClearColor(clearColor);
       const clearAlpha = renderer.getClearAlpha();
       const autoClear = renderer.autoClear;
-      renderer.setRenderTarget(target);
       renderer.setClearColor(0x000000, 0);
-      renderer.clear(true, true, false);
-      renderer.render(scene, camera);
+      cache.render(camera, target, resting);
       renderer.setRenderTarget(null);
       renderer.setClearColor(clearColor, clearAlpha);
       renderer.autoClear = false;
@@ -1081,6 +1095,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       if (!motion && built.mascotPuppet) {
         animateGeChanPuppet(built.mascotPuppet, 0, { animated: false, deterministic: true });
       }
+      cache.invalidate();
     },
     setMotion(allowed) {
       motion = allowed;
@@ -1093,9 +1108,14 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       camera.top = 0;
       camera.bottom = -height;
       camera.updateProjectionMatrix();
-      target.setSize(Math.max(2, Math.round(w * dpr)), Math.max(2, Math.round(h * dpr)));
+      const pixels = { w: Math.max(2, Math.round(w * dpr)), h: Math.max(2, Math.round(h * dpr)) };
+      target.setSize(pixels.w, pixels.h);
+      cache.resize(pixels.w, pixels.h);
       compositeUniforms.uRes.value = [w, h];
       lastOrigin = "";
+    },
+    restore() {
+      cache.invalidate();
     },
     active() {
       return Boolean(built || leaving || currentDiorama());
@@ -1104,6 +1124,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       disposed = true;
       if (built) teardown(built);
       if (leaving) teardown(leaving);
+      cache.dispose();
       target.dispose();
       composite.dispose();
       quad.dispose();

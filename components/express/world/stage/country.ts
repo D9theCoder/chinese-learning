@@ -40,6 +40,10 @@ export type ProvinceState = "lit" | "current" | "dim";
 
 export type Country = {
   group: Group;
+  /** The mist, which drifts with the clock over the land. */
+  mist: Mesh[];
+  /** The sea under the land, its swell moving with the clock. */
+  sea: Mesh<PlaneGeometry, ShaderMaterial>;
   /** True when a trail-px point is on land. */
   isLand(x: number, y: number): boolean;
   /** The province a trail-px point is in, or -1 for the sea. */
@@ -169,6 +173,7 @@ export function buildCountry(
   const group = new Group();
   const disposables: { dispose(): void }[] = [];
   const timed: ShaderMaterial[] = [];
+  const mists: Mesh[] = [];
   const gx = (x: number) => x / K;
   const gz = (y: number, h = 0) => (y / K + h * COS) / SIN;
 
@@ -249,6 +254,7 @@ export function buildCountry(
     const mistMesh = new Mesh(mistGeometry, mist);
     mistMesh.renderOrder = 3;
     group.add(mistMesh);
+    mists.push(mistMesh);
     timed.push(mist);
     disposables.push(mistGeometry, mist);
   });
@@ -322,6 +328,8 @@ export function buildCountry(
 
   return {
     group,
+    mist: mists,
+    sea: seaMesh,
     isLand: (x, y) => inside({ x, y }, shapes.coast),
     provinceAt: (x, y) => shapes.provinces.findIndex((outline) => inside({ x, y }, outline)),
     setTime(time) {

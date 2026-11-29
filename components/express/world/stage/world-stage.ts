@@ -821,6 +821,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
+    diorama?.restore();
     figure?.restore();
     redraw();
   };
