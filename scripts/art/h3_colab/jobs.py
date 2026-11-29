@@ -174,11 +174,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out", type=Path)
     parser.add_argument("--only", nargs="*", help="keep jobs whose name contains any of these")
+    parser.add_argument("--first", nargs="*", default=[], help="do jobs whose name contains any of these before the rest")
     parser.add_argument("--style", action="store_true", help="pass input/style.png as a painting style reference")
     args = parser.parse_args()
     jobs = all_jobs(args.style)
     if args.only:
         jobs = [j for j in jobs if any(part in j["name"] for part in args.only)]
+    jobs.sort(key=lambda j: not any(part in j["name"] for part in args.first))
     args.out.write_text(json.dumps(jobs, indent=1))
     print(f"{len(jobs)} jobs -> {args.out}")
 

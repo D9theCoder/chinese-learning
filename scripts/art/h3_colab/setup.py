@@ -12,7 +12,8 @@ def run(cmd, cwd=None):
         print(result.stdout[-2000:], result.stderr[-2000:])
         raise RuntimeError(f"failed: {' '.join(map(str, cmd))}")
 
-subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
+gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip()
+print("GPU", gpu)
 print("disk free GiB:", round(shutil.disk_usage("/content").free / 1024**3, 1))
 
 run([sys.executable, "-m", "pip", "install", "-q", "-U", "huggingface_hub", "requests"])
@@ -24,9 +25,12 @@ print("installed", flush=True)
 
 from huggingface_hub import hf_hub_download
 
-# The pruned BF16 image model (40 GB) fits a 96 GB card with room to spare.
+# The pruned BF16 image model (37 GB) fits a 96 GB card with room to spare; a
+# smaller card (A100, 40 GB) takes the int8 one. generate.py reads the choice.
+model = "minimax_h3_image_pruned_bf16.safetensors" if int(gpu.split(",")[-1]) > 70000 else "minimax_h3_image_pruned_int8_convrot.safetensors"
+Path("/content/model.txt").write_text(model)
 FILES = [
-    ("Comfy-Org/MiniMax-H3-Image", "diffusion_models/minimax_h3_image_pruned_bf16.safetensors"),
+    ("Comfy-Org/MiniMax-H3-Image", f"diffusion_models/{model}"),
     ("Comfy-Org/MiniMax-H3-Image", "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"),
     ("Comfy-Org/MiniMax-H3-Image", "vae/minimax_h3_image_vae_fp16.safetensors"),
 ]

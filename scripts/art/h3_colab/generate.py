@@ -10,7 +10,8 @@ from pathlib import Path
 
 API = "http://127.0.0.1:8188"
 out = Path("/content/out"); out.mkdir(exist_ok=True)
-MODEL = "minimax_h3_image_pruned_bf16.safetensors"
+CHOICE = Path("/content/model.txt")
+MODEL = CHOICE.read_text().strip() if CHOICE.exists() else "minimax_h3_image_pruned_bf16.safetensors"
 TEXT = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
 VAE = "minimax_h3_image_vae_fp16.safetensors"
 
@@ -59,7 +60,7 @@ def run(job):
     if not images:
         print(job["name"], "FAILED", json.dumps(done.get("status"))[:1800]); return
     shutil.copy(Path("/content/ComfyUI/output") / images[0]["subfolder"] / images[0]["filename"], target)
-    (out / f"{job['name']}.png.json").write_text(json.dumps({"tool": "ComfyUI, MiniMax-H3-Image pruned bf16 (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder", "seconds": round(time.time() - started), "job": job, "api_prompt": prompt}, indent=1))
+    (out / f"{job['name']}.png.json").write_text(json.dumps({"tool": f"ComfyUI, {MODEL} (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder", "seconds": round(time.time() - started), "job": job, "api_prompt": prompt}, indent=1))
     print(f"{job['name']} done in {time.time() - started:.0f}s", flush=True)
 
 jobs = json.loads(Path("/content/jobs.json").read_text())
