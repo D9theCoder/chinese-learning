@@ -95,6 +95,8 @@ one world at a time, each complete before the next.
 Branch `feat/express-chapter-worlds` (from `feat/express-painted-world`, PR #125;
 rebase onto `master` after its squash merge: `git rebase --onto origin/master 9e7a245`).
 Do not push the new branch: Vercel would deploy MiniMax outputs.
+Lifted 2026-11-30: the owner asked to merge. The repository is private and the
+deployed site asks for a Vercel login.
 
 Steps (tick when done):
 - [x] PR #125 merged to master, new branch rebased (squash commit 3f214de)
@@ -133,5 +135,12 @@ Steps (tick when done):
   draws itself.
 - No real device was tried and frame rates were not measured; the co-worker has not
   reviewed the renders.
-- Check the MiniMax licence territories before pushing, publishing or hosting.
+- Check the MiniMax licence territories before the site or repository is made
+  public (the Vercel login removed, or access given to others).
+- Cast repaint: the owner picked anime cel over painted and soft-render looks
+  (2026-11-30). A-zhu and Xiao Deng's stills are in. Ge-chan is not: she waits on
+  blink, happy, surprised and worried edits (brief in
+  `express-art-inbox/cast-cel/edits-brief.md`), then
+  `scripts/art/pack_cel_cast.py ge-chan`, checked on the trail and on the live
+  figure of the level-clear and practice screens.
 - Lessons and dialogue for worlds 2 to 5.
