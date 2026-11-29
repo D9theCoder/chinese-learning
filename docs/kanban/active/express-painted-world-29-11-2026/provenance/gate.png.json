@@ -1,0 +1,13 @@
+{
+  "tool": "generate_image (model id not exposed)",
+  "date": "2026-11-29",
+  "prompts": [
+    "A single two-pillar Chinese memorial gateway (paifang), in the exact hand-painted 2D game art style of the first reference image, viewed from a ~35-degree three-quarter top-down oblique camera angle with light from the upper left. Dark red timber pillars and crossbeams, curved dark slate-grey tiled roof, carved stone pillar bases, a few small lit warm-orange paper lanterns hanging under the eaves, and a completely BLANK wooden name plaque at the top center (strictly NO Chinese characters, NO text, NO writing anywhere). Completely open between the two pillars so the background shows through. Solid opaque silhouette with crisp dark ink outlines, filling most of the 1024x1024 frame with clear margin from all four edges. Placed on a completely flat, solid pure #FF00FF magenta background. Strictly NO cast shadow, NO ground under the gate, NO soft glow or halo around the hanging lanterns (sharp pure #FF00FF magenta directly touches their dark ink outlines), NO text, NO border."
+  ],
+  "references": [
+    "/home/kevin/coding/express-art-inbox/painted-lantern-haven/sheet-test.png",
+    "/home/kevin/coding/express-art-inbox/lantern-haven/biome.png"
+  ],
+  "postprocessing": "Converted 1024x1024 JPEG output from generate_image to 1024x1024 PNG with Pillow; no resizing or compositing.",
+  "purpose": "The Hello Gate (two-pillar Chinese paifang memorial gateway with blank wooden plaque and hanging paper lanterns) for Lantern Haven 2.5D game trail."
+}

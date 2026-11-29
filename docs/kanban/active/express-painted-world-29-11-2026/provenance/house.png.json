@@ -1,0 +1,13 @@
+{
+  "tool": "generate_image (model id not exposed)",
+  "date": "2026-11-29",
+  "prompts": [
+    "Redraw the single Chinese timber house from Row 1 Left of the first reference image, scaled up large to fill most of a 1024x1024 frame with clear empty margin from all four edges. Exact same ~35-degree three-quarter top-down oblique camera angle, light from the upper left, crisp dark ink outlines, dark slate-blue tiled roof, warm timber framing, plaster walls, small front steps, open doorway with warm interior light, and 3 hanging orange paper lanterns. Placed on a completely flat, solid pure #FF00FF magenta background. Strictly NO cast shadow, NO ground underneath, NO soft orange outer glow or halo around the hanging lanterns (sharp pure #FF00FF magenta directly touches their dark ink outlines), NO text, NO border."
+  ],
+  "references": [
+    "/home/kevin/coding/express-art-inbox/painted-lantern-haven/sheet-test.png",
+    "/home/kevin/coding/express-art-inbox/lantern-haven/biome.png"
+  ],
+  "postprocessing": "Converted 1024x1024 JPEG output from generate_image to 1024x1024 PNG with Pillow; no resizing or compositing.",
+  "purpose": "Large single Chinese timber house redrawn from sheet-test.png for Lantern Haven 2.5D game trail."
+}
