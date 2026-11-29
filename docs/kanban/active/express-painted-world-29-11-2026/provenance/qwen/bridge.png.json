@@ -1,0 +1,109 @@
+{
+ "tool": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder",
+ "api_prompt": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "qwen_image_2.1_bf16.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoaderGGUF",
+   "inputs": {
+    "clip_name": "qwen3vl_8b_heretic-Q4_K_M.gguf",
+    "type": "qwen_image"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+   }
+  },
+  "4": {
+   "class_type": "TextEncodeQwenImage21",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "prompt": "Image 1 is a style reference only; do not copy its object. Paint ONE new object in exactly the same style as the style reference: hand-painted anime game art, crisp dark ink outlines, soft cel shading, muted dusk colour palette, light from the upper left, 35 degree three-quarter top-down camera. The new object is a small arched stone bridge of plain neutral grey stone with low stone railings, spanning from lower left to upper right, no water under it. Centred, filling most of the frame without touching its edges, on a completely flat solid pure green #00FF00 background. No ground, no cast shadow, no glow halo, no text, no Chinese characters, nothing else in the picture.",
+    "negative_prompt": "",
+    "resolution": 1024,
+    "images.image_1": [
+     "11",
+     0
+    ]
+   }
+  },
+  "5": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+   }
+  },
+  "6": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": 5602,
+    "steps": 25,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "positive": [
+     "4",
+     0
+    ],
+    "negative": [
+     "4",
+     1
+    ],
+    "latent_image": [
+     "5",
+     0
+    ],
+    "denoise": 1
+   }
+  },
+  "7": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "6",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "7",
+     0
+    ],
+    "filename_prefix": "bridge"
+   }
+  },
+  "11": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "ref_house.png"
+   }
+  }
+ }
+}

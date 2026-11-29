@@ -21,7 +21,7 @@ import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { bossPose, type BossPose } from "@/lib/express/world/boss-pose";
 import { regionKits } from "./biomes";
 import { createBossEffects } from "./boss-fx3d";
-import { animateBoss, rigBoss, setBossPose, type BossRig } from "./boss-rig";
+import { animateBoss, mergeBoss, rigBoss, setBossPose, type BossRig } from "./boss-rig";
 import { loadModel, outline } from "./kit";
 import { currentBossAnchors, setBossPainted, type BossAnchorSpec } from "./planet-anchors";
 
@@ -224,6 +224,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
     } else {
       disposables.push(outline(root, 0.004, "#3a1618"));
     }
+    mergeBoss(rig, disposables);
     // The rig bobs and sways the model about its own origin; the holder stays put.
     const holder = new Group();
     holder.add(root);

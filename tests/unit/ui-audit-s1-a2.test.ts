@@ -20,7 +20,7 @@ describe("A2: selected state in dark", () => {
   it("the CSS applies the lift to segmented controls and quiz chips in dark only", () => {
     const ui = read("app/styles/ui.css");
     const quiz = read("components/quiz/quiz.css");
-    expect(ui).toMatch(/:root\[data-theme="dark"\]:not\(:has\(\[data-world-screen\]\)\) \[data-segmented\][^{]*\{\s*--slide-bg: color-mix\(in srgb, var\(--surface\) 70%, var\(--primary\)\);/);
+    expect(ui).toMatch(/:root\[data-theme="dark"\]:not\(\[data-world\]\) \[data-segmented\][^{]*\{\s*--slide-bg: color-mix\(in srgb, var\(--surface\) 70%, var\(--primary\)\);/);
     expect(quiz).toMatch(/:root\[data-theme="dark"\] \.quiz-chip\[data-slot="button"\]\[aria-pressed="true"\] \{\s*background: color-mix\(in srgb, var\(--surface\) 70%, var\(--primary\)\);/);
   });
 });

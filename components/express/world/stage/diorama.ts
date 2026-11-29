@@ -1,5 +1,4 @@
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   CatmullRomCurve3,
@@ -25,7 +24,7 @@ import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { bossPose } from "@/lib/express/world/boss-pose";
 import type { GeChanExpression } from "@/lib/express/world/ge-chan-pose";
-import { animateBoss, rigBoss, type BossRig } from "./boss-rig";
+import { animateBoss, mergeBoss, rigBoss, type BossRig } from "./boss-rig";
 import {
   animateGeChanPuppet,
   createGeChanPuppet,
@@ -35,8 +34,11 @@ import {
   type GeChanPuppetAssets,
 } from "./ge-chan-puppet";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
-import { contactShadows, makeMound, makePond, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
+import { contactShadows, makeMound, makeMoundMaterial, makePond, makeTufts, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
+import { GLOW_BLENDING, mergeStatic } from "./merge";
+import { createStillCache } from "./still-cache";
 import { buildCountry, type Country } from "./country";
+import { paintedFor } from "./painted/art";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec, type DioramaStop } from "./planet-anchors";
 
 /**
@@ -96,7 +98,7 @@ void main() {
 }
 `;
 
-/** The path: packed earth with stepping stones; walked ground warm, the way ahead dim. */
+/** The path: packed earth laid with cobbles and edge stones; walked ground warm, the way ahead dim. */
 const PATH_FRAGMENT = /* glsl */ `
 uniform vec3 uDirt;
 uniform vec3 uWalked;
@@ -109,18 +111,27 @@ ${NOISE}
 void main() {
   float edge = abs(vSide);
   float grain = fbm2(vXZ * 3.0);
-  vec3 dirt = uDirt * (0.82 + 0.3 * grain);
+  vec3 dirt = uDirt * (0.82 + 0.3 * grain) * (0.92 + 0.16 * noise2(vXZ * 17.0));
   dirt *= mix(1.0, 0.6, smoothstep(0.55, 1.0, edge));
-  // Flat stones set into the path.
-  vec2 cell = vec2(vProg * 5.0, vSide * 1.2);
-  vec2 f = fract(cell) - 0.5;
-  float stone = 1.0 - smoothstep(0.28, 0.36, length(f * vec2(1.0, 1.6)));
-  dirt = mix(dirt, dirt * 1.35 + 0.03, stone * 0.55 * (1.0 - smoothstep(0.5, 0.9, edge)));
+  // Rounded cobbles in staggered courses, each its own tone, lit along the top.
+  vec2 at = vXZ * vec2(7.0, 8.5) + (vec2(noise2(vXZ * 5.0), noise2(vXZ * 5.0 + 9.0)) - 0.5) * 0.7;
+  float row = floor(at.y);
+  at.x += hash12(vec2(row, 3.0)) * 5.0;
+  vec2 id = vec2(floor(at.x), row);
+  vec2 f = fract(at) - 0.5;
+  float stone = (1.0 - smoothstep(0.34, 0.46, length(f * vec2(1.0, 1.08)))) * step(0.12, hash12(id + 5.0));
+  stone *= 1.0 - smoothstep(0.55, 0.75, edge);
+  vec3 cobble = dirt * (1.1 + 0.42 * hash12(id) - 0.5 * f.y) + 0.02;
+  dirt = mix(dirt * (1.0 - 0.18 * (1.0 - smoothstep(0.55, 0.75, edge))), cobble, stone * 0.85);
+  // A line of larger stones along each edge.
+  vec2 kerbAt = vec2(vXZ.x * 5.2 + vXZ.y * 2.6, (edge - 0.82) * 4.2);
+  float kerb = (1.0 - smoothstep(0.34, 0.46, abs(kerbAt.y))) * (1.0 - smoothstep(0.36, 0.47, abs(fract(kerbAt.x) - 0.5)));
+  dirt = mix(dirt, uDirt * (1.05 + 0.5 * hash12(vec2(floor(kerbAt.x), sign(vSide)))), kerb * 0.8);
   // Walked up to the stop reached; on a map, each road from a lit capital to the next.
   float walked = max(1.0 - smoothstep(uReached - 0.04, uReached + 0.04, vProg), vLit);
   vec3 col = mix(dirt * 0.62, mix(dirt, uWalked, 0.5), walked);
   // A thread of gold dust down the middle of the walked way.
-  col += uWalked * walked * (1.0 - smoothstep(0.0, 0.16, edge)) * 0.35;
+  col += uWalked * walked * (1.0 - smoothstep(0.0, 0.16, edge)) * 0.3;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -223,6 +234,8 @@ export type DioramaLayer = {
   settle(): void;
   setMotion(allowed: boolean): void;
   resize(width: number, height: number, dpr: number): void;
+  /** Repaints the cached scenery after the WebGL context comes back. */
+  restore(): void;
   active(): boolean;
   dispose(): void;
 };
@@ -238,7 +251,7 @@ type Built = {
   shadow: Mesh | null;
   boss: BossRig | null;
   /** Water, mist and anything else that moves with the clock. */
-  tickers: { setTime(time: number): void }[];
+  tickers: { setTime(time: number, animated?: boolean): void }[];
   pads: Vector3[];
   /** `t` runs from 0 to the number of hops; each whole step is one pad further. */
   hop: { fromIndex: number; toIndex: number; t: number; delay: number } | null;
@@ -247,6 +260,8 @@ type Built = {
   /** Lanterns lighting up now: the stops just done, and the boss arena once cleared. */
   ignitions: Ignition[];
   ready: boolean;
+  /** The trail's laid-out width this was built for. */
+  width: number;
 };
 
 /**
@@ -302,6 +317,9 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
   });
   const compositeScene = new Scene();
   compositeScene.add(new Mesh(quad, composite));
+  const cache = createStillCache(renderer, scene);
+  /** The trail moved since the last draw (it is scrolling), so a cached picture would be stale at once. */
+  let shifted = true;
 
   let width = 1;
   let height = 1;
@@ -316,6 +334,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
   const teardown = (old: Built) => {
     scene.remove(old.root);
+    cache.invalidate();
     for (const item of old.disposables) item.dispose();
     if (old.spec.element.dataset.diorama) delete old.spec.element.dataset.diorama;
   };
@@ -352,7 +371,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     const [kitModel, mascotAssets, bossModel] = loaded;
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const layout = desktop ? spec.desktop : spec.phone;
-    const widthPx = spec.element.getBoundingClientRect().width;
+    // The laid-out width: a box measured on screen also carries CSS transforms.
+    const widthPx = parseFloat(getComputedStyle(spec.element).width) || spec.element.offsetWidth;
     const points: Placed[] = layout.points.map((point) => ({ x: (point.x / 100) * widthPx, y: point.y }));
     const disposables: { dispose(): void }[] = [];
     const root = new Group();
@@ -520,7 +540,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       fragmentShader: GLOW_FRAGMENT,
       uniforms: { uColor: { value: new Color("#ffb35c") }, uStrength: { value: 0.9 } },
       transparent: true,
-      blending: AdditiveBlending,
+      ...GLOW_BLENDING,
       depthWrite: false,
     });
     disposables.push(glowMaterial);
@@ -647,6 +667,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       boss = rigBoss(model, bossPose({ phase: "rest", total: 0, answered: 0, defeated }), disposables);
       // A thin warm rim rather than the cast's ink line (Neon, 2026-11-27).
       disposables.push(outline(model, 0.004, "#3a1618"));
+      mergeBoss(boss, disposables);
       root.add(model);
     }
 
@@ -708,6 +729,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     };
 
     // Relief first: one pond and a scatter of low grassy mounds, so the ground is not one flat sheet.
+    const moundMaterial = makeMoundMaterial();
+    disposables.push(moundMaterial);
     let pond: ReturnType<typeof makePond> | null = null;
     for (let attempt = 0; attempt < 40 && !pond && !country; attempt++) {
       const radius = 1.05 + random() * 0.45;
@@ -744,7 +767,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         const y = gy + (random() - 0.5) * 90;
         if (!fits(x, y, radius * K, height * K * COS, 0.9)) continue;
         const at = groundAt(x, y);
-        const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+        const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random, moundMaterial);
         mound.mesh.position.x = at.x;
         mound.mesh.position.z = at.z;
         mound.mesh.rotation.y = random() * Math.PI;
@@ -801,7 +824,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
           const height = 0.2 + random() * 0.14;
           if (country.provinceAt(x, y) !== index || !fits(x, y, radius * K, height * K * COS, 0.9)) continue;
           const at = groundAt(x, y);
-          const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random);
+          const mound = makeMound(kit, radius, height, radius * (0.72 + random() * 0.35), random, moundMaterial);
           mound.mesh.position.x = at.x;
           mound.mesh.position.z = at.z;
           mound.mesh.rotation.y = random() * Math.PI;
@@ -867,9 +890,35 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
         shadowSpots.push({ x: at.x, z: at.z, r: prop.radius * size * 0.8 });
       }
     }
+    // Standing tufts and blooms in whatever ground is left clear.
+    if (!country) {
+      const spots: { x: number; z: number; size: number }[] = [];
+      for (let gy = -120; gy < layout.height + 220; gy += 34) {
+        for (let gx = -40; gx < widthPx + 60; gx += 38) {
+          const x = gx + (random() - 0.5) * 34;
+          const y = gy + (random() - 0.5) * 30;
+          if (random() < 0.45 || !fits(x, y, 7, 8, 0.8)) continue;
+          const at = groundAt(x, y);
+          spots.push({ x: at.x, z: at.z, size: 0.75 + random() * 0.6 });
+        }
+      }
+      const tufts = makeTufts(kit, spots, random);
+      root.add(tufts.group);
+      disposables.push(tufts);
+    }
     const shadows = contactShadows(shadowSpots);
     root.add(shadows.mesh);
     disposables.push(shadows);
+
+    // Everything placed and still from here on is drawn in one call per material.
+    const moving = new Set<Object3D>([mascotAnchor, shadow]);
+    if (boss) moving.add(boss.root);
+    if (country) moving.add(country.group);
+    if (pond) moving.add(pond.group);
+    for (const ignition of ignitions) for (const halo of ignition.halos) moving.add(halo.mesh);
+    mergeStatic(root, moving, disposables);
+    // Ignition halos only change while a frame is drawn directly, so the cache holds them.
+    cache.separate(root, [mascotAnchor, shadow, ...(boss ? [boss.root] : []), ...(pond ? [pond.group] : []), ...(country?.mist ?? [])], country ? [country.sea] : []);
 
     const next: Built = {
       signature,
@@ -887,6 +936,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       path: country ? null : pathMaterial,
       ignitions,
       ready: true,
+      width: widthPx,
     };
 
     if (hopPlan && previous !== null) {
@@ -909,7 +959,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
 
   const signatureOf = (spec: DioramaSpec) => {
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
-    const widthPx = Math.round(spec.element.getBoundingClientRect().width);
+    // Not the box on screen: content arriving under a CSS scale would rebuild the region at every step.
+    const widthPx = spec.element.offsetWidth;
     const height = desktop ? spec.desktop.height : spec.phone.height;
     return [spec.planetId, spec.regionKey, desktop ? "d" : "p", widthPx, height, spec.anchor, spec.cleared, spec.stops.map((stop) => `${stop.kind}:${stop.state}`).join(",")].join("|");
   };
@@ -918,7 +969,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     measure() {
       const spec = currentDiorama();
       let changed = false;
-      if (!spec || !regionKits[spec.planetId] || dioramaFailed(spec.planetId)) {
+      if (!spec || !regionKits[spec.planetId] || dioramaFailed(spec.planetId) || paintedFor(spec)) {
         if (built) {
           leaving = built;
           built = null;
@@ -935,12 +986,17 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       const canvasRect = canvas.getBoundingClientRect();
       const box = spec.element.getBoundingClientRect();
       const crop = spec.scroller.getBoundingClientRect();
-      const origin = `${(box.left - canvasRect.left).toFixed(1)},${(box.top - canvasRect.top).toFixed(1)}`;
+      // While a CSS transform scales the trail, the region built for its laid-out width scales with it.
+      const grown = built.signature === signature ? box.width / built.width : 1;
+      const scale = Math.abs(grown - 1) < 0.001 ? 1 : grown;
+      const origin = `${(box.left - canvasRect.left).toFixed(1)},${(box.top - canvasRect.top).toFixed(1)},${scale.toFixed(3)}`;
       const cropKey = `${crop.left - canvasRect.left},${crop.top - canvasRect.top},${crop.right - canvasRect.left},${crop.bottom - canvasRect.top}`;
       if (origin !== lastOrigin || cropKey !== lastCrop) {
+        shifted ||= origin !== lastOrigin;
         lastOrigin = origin;
         lastCrop = cropKey;
         built.root.position.set(box.left - canvasRect.left, -(box.top - canvasRect.top), 0);
+        built.root.scale.setScalar(K * scale);
         compositeUniforms.uCrop.value = [crop.left - canvasRect.left, crop.top - canvasRect.top, crop.right - canvasRect.left, crop.bottom - canvasRect.top];
         changed = true;
       }
@@ -1026,9 +1082,15 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
     },
     draw(time) {
       const current = built ?? leaving;
-      if (!current) return;
+      if (!current) {
+        cache.release();
+        return;
+      }
+      // Scrolling, a hop, a lighting lantern and leaving all repaint the scenery.
+      const resting = current === built && !leaving && !shifted && !current.hop && current.ignitions.every((ignition) => ignition.progress >= 1);
+      shifted = false;
       if (current.boss) animateBoss(current.boss, time);
-      for (const ticker of current.tickers) ticker.setTime(time);
+      for (const ticker of current.tickers) ticker.setTime(time, motion);
       if (current.mascotPuppet) {
         animateGeChanPuppet(current.mascotPuppet, time, { animated: motion, deterministic: false });
       }
@@ -1037,10 +1099,8 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       renderer.getClearColor(clearColor);
       const clearAlpha = renderer.getClearAlpha();
       const autoClear = renderer.autoClear;
-      renderer.setRenderTarget(target);
       renderer.setClearColor(0x000000, 0);
-      renderer.clear(true, true, false);
-      renderer.render(scene, camera);
+      cache.render(camera, target, resting);
       renderer.setRenderTarget(null);
       renderer.setClearColor(clearColor, clearAlpha);
       renderer.autoClear = false;
@@ -1070,6 +1130,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       if (!motion && built.mascotPuppet) {
         animateGeChanPuppet(built.mascotPuppet, 0, { animated: false, deterministic: true });
       }
+      cache.invalidate();
     },
     setMotion(allowed) {
       motion = allowed;
@@ -1082,17 +1143,24 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       camera.top = 0;
       camera.bottom = -height;
       camera.updateProjectionMatrix();
-      target.setSize(Math.max(2, Math.round(w * dpr)), Math.max(2, Math.round(h * dpr)));
+      const pixels = { w: Math.max(2, Math.round(w * dpr)), h: Math.max(2, Math.round(h * dpr)) };
+      target.setSize(pixels.w, pixels.h);
+      cache.resize(pixels.w, pixels.h);
       compositeUniforms.uRes.value = [w, h];
       lastOrigin = "";
     },
+    restore() {
+      cache.invalidate();
+    },
     active() {
-      return Boolean(built || leaving || currentDiorama());
+      const asked = currentDiorama();
+      return Boolean(built || leaving || (asked && !paintedFor(asked)));
     },
     dispose() {
       disposed = true;
       if (built) teardown(built);
       if (leaving) teardown(leaving);
+      cache.dispose();
       target.dispose();
       composite.dispose();
       quad.dispose();

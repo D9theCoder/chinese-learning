@@ -1,0 +1,13 @@
+{
+  "tool": "generate_image (model id not exposed)",
+  "date": "2026-11-29",
+  "prompts": [
+    "A seamlessly tileable 2D straight top-down (90 degrees directly overhead) dusk grass and moss ground texture, 1024x1024, wrapping seamlessly across all four edges (top to bottom, left to right). Hand-painted soft anime-game illustration style matching the muted dusk mossy-green and deep teal-indigo palette of the second reference image. VERY low contrast and calm, smooth fine turf and short soft grass blades gently blended with subtle muted moss. Completely uniform flat ambient brightness across the entire square—no vignette, no spotlight, no gradient. Strictly NO distinct pebbles, NO flowers, NO blotches, NO repeating motifs inside the tile, NO outlines, NO magenta, NO objects, NO text, NO border."
+  ],
+  "references": [
+    "/home/kevin/coding/express-art-inbox/painted-lantern-haven/sheet-test.png",
+    "/home/kevin/coding/express-art-inbox/lantern-haven/biome.png"
+  ],
+  "postprocessing": "Converted 1024x1024 JPEG output from generate_image to 1024x1024 PNG with Pillow; no resizing or compositing.",
+  "purpose": "Seamless tileable top-down dusk grass/moss ground texture for Lantern Haven 2.5D game trail (weak: contains soft blotches and a visible 2x2 internal repeating motif; regeneration blocked by image quota)."
+}

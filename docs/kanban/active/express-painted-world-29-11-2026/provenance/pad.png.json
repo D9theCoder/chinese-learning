@@ -1,0 +1,13 @@
+{
+  "tool": "generate_image (model id not exposed)",
+  "date": "2026-11-29",
+  "prompts": [
+    "A single round raised stone stage pad in a hand-painted 2D anime-game illustration style matching the first reference image, viewed from the exact same ~35-degree three-quarter top-down oblique camera angle with light coming from the upper left. Neutral light warm-grey stone throughout, with a carved stone outer rim and a completely plain, flat, smooth top disc (no pattern, no symbols, no gold glow, no dark slate color—just clean neutral light warm-grey stone). Wide disc, clearly readable, centered and filling most of the 1024x1024 frame with clear empty margin around all four edges. Solid opaque silhouette with crisp dark ink outlines. Placed on a completely flat, solid pure #FF00FF magenta background. Strictly NO cast shadow, NO ground underneath, NO glow, NO text, NO border."
+  ],
+  "references": [
+    "/home/kevin/coding/express-art-inbox/painted-lantern-haven/sheet-test.png",
+    "/home/kevin/coding/express-art-inbox/lantern-haven/biome.png"
+  ],
+  "postprocessing": "Converted 1024x1024 JPEG output from generate_image to 1024x1024 PNG with Pillow; no resizing or compositing.",
+  "purpose": "Round raised stone stage pad in neutral light warm-grey stone with carved rim and plain flat top disc for Lantern Haven 2.5D game trail."
+}

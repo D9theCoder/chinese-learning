@@ -66,6 +66,13 @@ export function isWorldScreenPath(pathname: string | null): boolean {
   return isStarChartPath(path) || parseWorldPath(path) !== null;
 }
 
+/** `isWorldScreenPath` as one pattern, for the pre-paint script that cannot import it. */
+const worldScreenPattern = /^\/*express(\/+(chart|hsk-[1-9]\d?(\/+r(0[1-9]|[1-9]\d\d?)(\/+(boss|[la][1-9]\d?))?)?))?\/*$/;
+
+/** Inline, pre-paint: marks <html data-world> on a world screen, so its chrome and colours are
+ * right on the first frame. AppShell keeps the mark current across client navigation. */
+export const worldScreenScript = `if(${worldScreenPattern}.test(location.pathname))document.documentElement.setAttribute("data-world","")`;
+
 /** The star chart (`/express/chart`): the travel screen between planets. */
 export function isStarChartPath(path: string[]): boolean {
   return path.length === 1 && path[0] === "chart";

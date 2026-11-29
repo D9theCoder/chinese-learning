@@ -1,0 +1,13 @@
+{
+  "tool": "generate_image (model id not exposed)",
+  "date": "2026-11-29",
+  "prompts": [
+    "A straight horizontal dirt-and-cobblestone path strip running left to right, seamless from left edge to right edge, in the exact hand-painted 2D game art style of the first reference image, ~35-degree three-quarter top-down oblique view with light from the upper left. Warm muted dusk dirt packed with worn warm-grey cobblestones, bordered along the top and bottom edges by slightly irregular grassy-stone edges with crisp dark ink outlines. The path strip occupies about 1/3 of the frame height, centered vertically, spanning the full width from the left edge to the right edge of the 1024x1024 canvas. The entire area above and below the path strip is a completely flat, solid pure #FF00FF magenta background. Strictly NO cast shadow, NO glow, NO trees, NO props, NO text, NO border."
+  ],
+  "references": [
+    "/home/kevin/coding/express-art-inbox/painted-lantern-haven/sheet-test.png",
+    "/home/kevin/coding/express-art-inbox/lantern-haven/biome.png"
+  ],
+  "postprocessing": "Converted 1024x1024 JPEG output from generate_image to 1024x1024 PNG with Pillow; no resizing or compositing.",
+  "purpose": "Horizontal dirt-and-cobblestone path strip with grassy-stone edges on #FF00FF magenta for Lantern Haven 2.5D game trail (weak: strip height is ~55% of frame instead of ~1/3; regeneration blocked by image quota)."
+}

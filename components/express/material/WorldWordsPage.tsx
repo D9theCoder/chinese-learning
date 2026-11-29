@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { BookmarkIcon, ChevronRightIcon, SearchIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { PinyinText } from "@/components/ui/pinyin-text";
-import { Seal } from "@/components/ui/seal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
@@ -15,8 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SwitchField } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { T } from "@/components/ui/T";
-import { PronunciationNotice, SoundButton } from "@/components/pronunciation/Pronunciation";
-import { object, text } from "@/lib/corpus/content";
+import { PronunciationNotice } from "@/components/pronunciation/Pronunciation";
+import { text } from "@/lib/corpus/content";
 import { compactPinyin, compactPinyinQuery } from "@/lib/corpus/pinyin";
 import { expressUrl, worldHref } from "@/lib/express/routes";
 import type { LearningEntry, WorldWordsResponse } from "@/lib/express/types";
@@ -27,6 +24,7 @@ import { toggleStudyMark, useStudyMarks } from "@/lib/progress/study-marks";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { PaperFind } from "./PaperFind";
 import { WordDetailSheet } from "./WordDetailSheet";
+import { WordRegions } from "./WordRegions";
 import { PageHeading } from "./material-shared";
 import { useResource } from "../use-resource";
 
@@ -50,7 +48,7 @@ export function ExpressWorldWords() {
   const resource = useResource<WorldWordsResponse>(expressUrl({ kind: "worldWords" }));
   const data = resource.value?.data;
   const revision = resource.value?.corpus_revision ?? "";
-  useScrollMemory(Boolean(data));
+  const restoringScroll = useScrollMemory(Boolean(data));
 
   const study = useStudyMarks();
   const worldNodes = useLiveQuery(
@@ -73,6 +71,17 @@ export function ExpressWorldWords() {
   const [flagSaveError, setFlagSaveError] = useState<string | null>(null);
   const [selectedEntry, setSelectedEntry] = useState<LearningEntry | null>(null);
   const sheetTriggerRef = useRef<HTMLButtonElement | null>(null);
+  // "Go to": every region is drawn at its true height for the jump, and the
+  // browser remembers those heights once off-screen regions are skipped again.
+  const [goingTo, setGoingTo] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    if (goingTo === null) return;
+    document.getElementById(`world-region-${goingTo}`)?.scrollIntoView({ block: "start" });
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setGoingTo(null));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [goingTo]);
 
   const nodeRecords = useMemo(() => indexNodes(worldNodes ?? []), [worldNodes]);
 
@@ -103,7 +112,8 @@ export function ExpressWorldWords() {
     return count;
   }, [data, study.marks]);
 
-  const trimmedQuery = query.trim();
+  // Typing stays immediate; the several hundred rows below follow when the browser is free.
+  const trimmedQuery = useDeferredValue(query).trim();
   const compactQuery = useMemo(
     () => (trimmedQuery ? compactPinyinQuery(trimmedQuery) : undefined),
     [trimmedQuery],
@@ -145,22 +155,28 @@ export function ExpressWorldWords() {
     }
   }, [selectedEntry]);
 
-  async function handleToggleFlag(id: string) {
-    setSavingFlagId(id);
-    setFlagSaveError(null);
-    try {
-      await toggleStudyMark(id, "flagged");
-    } catch {
-      setFlagSaveError(t("Could not save flag. Check browser storage and retry."));
-    } finally {
-      setSavingFlagId(null);
-    }
-  }
+  // Stable across renders, so the memoised rows below stay put.
+  const handleToggleFlag = useCallback(
+    async (id: string) => {
+      setSavingFlagId(id);
+      setFlagSaveError(null);
+      try {
+        await toggleStudyMark(id, "flagged");
+      } catch {
+        setFlagSaveError(t("Could not save flag. Check browser storage and retry."));
+      } finally {
+        setSavingFlagId(null);
+      }
+    },
+    [t],
+  );
 
-  function handleOpenDetails(entry: LearningEntry, trigger: HTMLButtonElement) {
+  const handleOpenDetails = useCallback((entry: LearningEntry, trigger: HTMLButtonElement) => {
     sheetTriggerRef.current = trigger;
     setSelectedEntry(entry);
-  }
+  }, []);
+
+  const handleReveal = useCallback((id: string) => setRevealedIds((prev) => ({ ...prev, [id]: true })), []);
 
   if (resource.error) {
     return (
@@ -236,7 +252,7 @@ export function ExpressWorldWords() {
                 onValueChange={(value) => {
                   close();
                   // Scroll after the popover and the select have released their focus and scroll lock.
-                  window.setTimeout(() => document.getElementById(`world-region-${value}`)?.scrollIntoView({ block: "start" }), 450);
+                  window.setTimeout(() => setGoingTo(value), 450);
                 }}
               >
                 <SelectTrigger id="word-go-to">
@@ -293,120 +309,18 @@ export function ExpressWorldWords() {
           </Button>
         </StudyEmpty>
       ) : (
-        <div className="grid gap-8">
-          {filteredRegions.map((region) => {
-            const zhTitle = text(region.lessonTitle.zh);
-            const pyTitle = text(region.lessonTitle.pinyin);
-            const enTitle = text(region.lessonTitle.en);
-            const regionTitle = region.title ?? t("Region {order}", { order: region.order });
-            return (
-              <section key={region.id} id={`world-region-${region.order}`} aria-labelledby={`world-region-heading-${region.order}`} className="grid scroll-mt-20 gap-3">
-                <header className="grid gap-1">
-                  <h2 id={`world-region-heading-${region.order}`} className="m-0 flex items-center gap-2 text-(length:--type-title)">
-                    {regionTitle}
-                    {region.isCleared ? (
-                      <>
-                        <Seal data-size="sm" aria-hidden="true" />
-                        <span className="sr-only"><T>Cleared</T></span>
-                      </>
-                    ) : null}
-                  </h2>
-                  {zhTitle || pyTitle || enTitle ? (
-                    <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-(length:--type-label)">
-                      {zhTitle ? <span className="zh font-semibold" lang="zh-Hans">{zhTitle}</span> : null}
-                      {pyTitle ? <span className="pinyin"><PinyinText>{pyTitle}</PinyinText></span> : null}
-                      {enTitle ? <span className="text-muted-foreground">{enTitle}</span> : null}
-                    </p>
-                  ) : null}
-                  <p className="m-0 flex flex-wrap gap-x-4 text-(length:--type-label)">
-                    <Button asChild variant="link" className="h-auto min-h-11 p-0">
-                      <Link href={worldHref({ kind: "region", planetId: region.planetId, order: region.order })}>
-                        <T>Open region</T>
-                        <ChevronRightIcon size={16} aria-hidden="true" />
-                      </Link>
-                    </Button>
-                    <Button asChild variant="link" className="h-auto min-h-11 p-0">
-                      <Link href={`/express/words/${region.bookId}/${region.lessonNumber}`}>
-                        <T params={{ number: region.lessonNumber }}>{"Chapter {number}"}</T>
-                        {zhTitle ? ` · ${zhTitle}` : ""}
-                      </Link>
-                    </Button>
-                  </p>
-                </header>
-
-                {region.groups.map((group) => (
-                  <div key={group.id} className="grid gap-1">
-                    <h3 className="m-0 flex items-baseline justify-between gap-2 text-(length:--type-section)">
-                      {group.title}
-                      <span className="shrink-0 text-(length:--type-micro) font-normal whitespace-nowrap text-muted-foreground tabular-nums">
-                        {group.entries.length === 1 ? (
-                          <T params={{ count: group.entries.length }}>{"{count} word"}</T>
-                        ) : (
-                          <T params={{ count: group.entries.length }}>{"{count} words"}</T>
-                        )}
-                      </span>
-                    </h3>
-                    <ul className="m-0 list-none divide-y divide-vocabulary-border p-0">
-                      {group.entries.map((entry) => {
-                        const id = entry.locator.itemId;
-                        const hanzi = text(entry.record.hanzi) ?? t("Word");
-                        const pinyin = text(entry.record.pinyin);
-                        const meaning = text(object(entry.record.definitions).en) ?? entry.english.text;
-                        const flagged = Boolean(study.marks[id]?.flagged);
-                        const isRevealed = !hideMeanings || Boolean(revealedIds[id]);
-                        return (
-                          <li key={id} data-flagged={flagged} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-1 py-1.5">
-                            <div className="grid min-w-0">
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                aria-label={t("Details for {word}", { word: hanzi })}
-                                className="h-auto min-h-11 w-fit flex-wrap items-baseline justify-start gap-x-3 px-0! py-0! text-left font-normal"
-                                onClick={(event) => handleOpenDetails(entry, event.currentTarget)}
-                              >
-                                <span className="zh text-(length:--type-chinese) leading-tight" lang="zh-Hans">{hanzi}</span>
-                                {pinyin ? <span className="pinyin text-(length:--type-label)"><PinyinText>{pinyin}</PinyinText></span> : null}
-                              </Button>
-                              {isRevealed ? (
-                                <p className="m-0 -mt-1.5 pb-2 text-(length:--type-label)">
-                                  {meaning ?? <span className="text-muted-foreground"><T>Meaning not supplied</T></span>}
-                                </p>
-                              ) : (
-                                <Button
-                                  type="button"
-                                  variant="link"
-                                  className="h-auto min-h-11 w-fit p-0!"
-                                  onClick={() => setRevealedIds((prev) => ({ ...prev, [id]: true }))}
-                                >
-                                  <T>Reveal meaning</T>
-                                </Button>
-                              )}
-                            </div>
-                            <div className="flex items-center">
-                              <SoundButton id={`world-word:${id}`} hanzi={hanzi} />
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                data-flagged={flagged}
-                                aria-pressed={flagged}
-                                aria-label={flagged ? t("Unflag {word}", { word: hanzi }) : t("Flag {word}", { word: hanzi })}
-                                disabled={savingFlagId === id || study.isLoading || Boolean(study.error)}
-                                onClick={() => void handleToggleFlag(id)}
-                              >
-                                <BookmarkIcon size={20} fill={flagged ? "currentColor" : "none"} aria-hidden="true" />
-                              </Button>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </section>
-            );
-          })}
-        </div>
+        <WordRegions
+          regions={filteredRegions}
+          marks={study.marks}
+          hideMeanings={hideMeanings}
+          revealedIds={revealedIds}
+          savingFlagId={savingFlagId}
+          flagDisabled={study.isLoading || Boolean(study.error)}
+          skipOffscreen={!restoringScroll && goingTo === null}
+          onReveal={handleReveal}
+          onToggleFlag={handleToggleFlag}
+          onOpenDetails={handleOpenDetails}
+        />
       )}
 
       <PronunciationNotice />

@@ -58,7 +58,7 @@ export function mix(a: string, b: string, share: number): string {
 
 const base = read("app/styles/base.css");
 export const lightTokens = tokens(base, ":root {");
-export const darkTokens = { ...lightTokens, ...tokens(base, ':root[data-theme="dark"]:not(:has([data-world-screen]))') };
+export const darkTokens = { ...lightTokens, ...tokens(base, ':root[data-theme="dark"]:not([data-world])') };
 const quizCss = read("components/quiz/quiz.css");
 export const quizDark = { ...darkTokens, ...tokens(quizCss, ':root[data-theme="dark"] :is(.quiz-setup, .quiz-stage)') };
 export const worldTokens = tokens(read("components/express/world/player/world-player.css"), ".world-player {");

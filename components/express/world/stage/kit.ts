@@ -4,7 +4,6 @@ import {
   DataTexture,
   Mesh,
   MeshBasicMaterial,
-  MeshToonMaterial,
   NearestFilter,
   Object3D,
   RedFormat,
@@ -14,6 +13,7 @@ import {
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits } from "./biomes";
 import { loadGeChanPuppet } from "./ge-chan-puppet";
+import { ToonSurfaceMaterial } from "./toon";
 
 /**
  * What the planet's 3D scenes share: the model cache (a planet's kit, mascot
@@ -48,10 +48,10 @@ export function prefetchKit(planetId: string) {
   else loadModel(kit.mascot).catch(() => {});
 }
 
-/** Three soft bands of light, so the kit reads as painted rather than plastic. */
+/** Four soft bands of light, so the kit reads as painted rather than plastic. */
 function ramp() {
   if (!toonRamp) {
-    toonRamp = new DataTexture(new Uint8Array([96, 178, 255]), 3, 1, RedFormat);
+    toonRamp = new DataTexture(new Uint8Array([112, 164, 218, 255]), 4, 1, RedFormat);
     toonRamp.minFilter = NearestFilter;
     toonRamp.magFilter = NearestFilter;
     toonRamp.generateMipmaps = false;
@@ -92,7 +92,7 @@ export function outline(root: Object3D, width: number, color = "#1f2a44") {
 }
 
 function toonify(root: Object3D) {
-  const made = new Map<Material, MeshToonMaterial>();
+  const made = new Map<Material, ToonSurfaceMaterial>();
   root.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh) return;
@@ -100,8 +100,10 @@ function toonify(root: Object3D) {
       const existing = made.get(material);
       if (existing) return existing;
       const source = material as MeshStandardMaterial;
-      const toon = new MeshToonMaterial({
+      const toon = new ToonSurfaceMaterial({
         name: source.name,
+        // The shading baked into the model's corners.
+        vertexColors: source.vertexColors,
         color: source.color?.clone() ?? new Color(1, 1, 1),
         map: source.map ?? null,
         emissive: source.emissive?.clone() ?? new Color(0, 0, 0),

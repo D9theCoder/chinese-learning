@@ -3,7 +3,7 @@
 An orthographic view of the same globe the world stage draws
 (components/express/world/stage/globes.ts): the equirectangular surface map
 turned by the planet's tilt and resting spin, the same sun from the upper
-left, a soft terminator and the atmosphere at the limb. Clouds, night lights
+left, a soft terminator, relief, water glint and the atmosphere at the limb. Clouds, night lights
 and rings are left to the live globe.
 
     python3 scripts/art/planet_stills.py [path/to/express-art-inbox/planets]
@@ -84,11 +84,42 @@ def render(planet_id: str) -> Image.Image:
     xs = np.clip((u * mw).astype(int), 0, mw - 1)
     ys = np.clip(((1 - v) * mh).astype(int), 0, mh - 1)
     albedo = surface[ys, xs]
+
+    def tone(c):
+        return c @ np.array([0.299, 0.587, 0.114])
+
+    # Relief from the map's light and dark, as the live globe shades it. The
+    # live shader steps one texel of the 512px map.
+    east = np.stack([-qz, np.zeros_like(qz), qx], axis=-1) + np.array([1e-4, 0, 0])
+    east /= np.linalg.norm(east, axis=-1, keepdims=True)
+    q = np.stack([qx, qy, qz], axis=-1)
+    north = np.cross(east, q)
+
+    def to_view(v):
+        back = np.stack([c * v[..., 0] - s * v[..., 2], v[..., 1], s * v[..., 0] + c * v[..., 2]], axis=-1)
+        return back @ orient
+
+    step_x, step_y = mw // 512 or 1, mh // 256 or 1
+    here = tone(albedo)
+    rise_east = tone(surface[ys, (xs + step_x) % mw]) - here
+    rise_north = tone(surface[np.clip(ys - step_y, 0, mh - 1), xs]) - here
+    bumped = normal - (to_view(east) * rise_east[..., None] + to_view(north) * rise_north[..., None]) * (1.6 * z)[..., None]
+    bumped /= np.linalg.norm(bumped, axis=-1, keepdims=True)
+
     ndl = normal @ SUN
-    light = 0.78 * smoothstep(-0.2, 0.55, ndl) + 0.22 * smoothstep(0.02, 0.1, ndl)
+    lit = bumped @ SUN
+    light = 0.78 * smoothstep(-0.2, 0.55, lit) + 0.22 * smoothstep(0.02, 0.1, lit)
     col = albedo * (0.06 + 1.02 * light)[..., None]
+    dusk = np.exp(-(((ndl - 0.08) * 4.5) ** 2))
+    col += albedo * np.array([0.55, 0.24, 0.06]) * (dusk * 0.7)[..., None]
+    water = smoothstep(0.02, 0.16, (albedo[..., 1] + albedo[..., 2]) * 0.5 - albedo[..., 0]) * (1 - smoothstep(0.42, 0.7, here))
+    half = SUN + np.array([0, 0, 1])
+    shine = np.clip(normal @ (half / np.linalg.norm(half)), 0, 1)
+    col += np.array([1.0, 0.93, 0.8]) * ((shine**60 * 0.5 + shine**12 * 0.1) * water)[..., None]
     fres = (1 - z) ** 2.4
     col += atmos * (fres * (0.1 + 0.85 * smoothstep(-0.35, 0.6, ndl)))[..., None]
+    edge_line = smoothstep(0.93, 0.995, np.sqrt(r2)) * smoothstep(-0.1, 0.5, ndl)
+    col += (atmos * 0.45 + 0.55) * (edge_line * 0.42)[..., None]
     rgba = np.concatenate([np.clip(col, 0, 1), inside[..., None].astype(np.float32)], axis=-1)
     rgba[~inside, :3] = 0
     image = Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA")

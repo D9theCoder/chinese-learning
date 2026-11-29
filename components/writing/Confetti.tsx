@@ -202,16 +202,15 @@ export function Confetti({
     const limit = mode === "cannons" ? 3.5 : 1;
     let frame = 0;
     let last = performance.now();
-    let carry = 0;
     let elapsed = 0;
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      carry += dt;
       elapsed += dt;
-      while (carry >= STEP) {
-        for (const piece of pieces) step(piece, STEP);
-        carry -= STEP;
+      // Slices of at most STEP that add up to the whole frame, so the pieces
+      // move on every frame of a display of any refresh rate.
+      for (let left = dt; left > 1e-6; left -= STEP) {
+        for (const piece of pieces) step(piece, Math.min(STEP, left));
       }
       context.clearRect(0, 0, box.width, box.height);
       let alive = 0;

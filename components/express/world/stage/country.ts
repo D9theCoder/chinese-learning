@@ -14,6 +14,7 @@ import {
   Shape,
   ShaderMaterial,
   Vector2,
+  type WebGLProgramParametersWithUniforms,
 } from "three";
 import type { RegionKit } from "./biomes";
 import { NOISE } from "./kit";
@@ -40,6 +41,10 @@ export type ProvinceState = "lit" | "current" | "dim";
 
 export type Country = {
   group: Group;
+  /** The mist, which drifts with the clock over the land. */
+  mist: Mesh[];
+  /** The sea under the land, its swell moving with the clock. */
+  sea: Mesh<PlaneGeometry, ShaderMaterial>;
   /** True when a trail-px point is on land. */
   isLand(x: number, y: number): boolean;
   /** The province a trail-px point is in, or -1 for the sea. */
@@ -63,7 +68,10 @@ void main() {
 }
 `;
 
-/** A province's top: the meadow, nudged in hue per province; washed out until reached. */
+/**
+ * A province's top: the meadow, nudged in hue per province, with planted fields
+ * in a patchwork and flecks of wild growth; washed out until reached.
+ */
 const TOP_FRAGMENT = /* glsl */ `
 uniform vec3 uGrass;
 uniform vec3 uShade;
@@ -75,11 +83,50 @@ ${NOISE}
 ${MEADOW_GLSL}
 void main() {
   vec3 col = meadow(vXZ) * uTint;
+  // Fields: some cells of a slanted grid are ploughed in rows inside a low bank.
+  vec2 lot = mat2(0.94, 0.34, -0.34, 0.94) * (vXZ + (noise2(vXZ * 0.9) - 0.5) * 0.35) * vec2(0.62, 0.9);
+  vec2 id = floor(lot);
+  float pick = hash12(id + 21.0);
+  if (pick > 0.7) {
+    vec2 q = fract(lot) - 0.5;
+    float field = (1.0 - smoothstep(0.36, 0.40, abs(q.x))) * (1.0 - smoothstep(0.34, 0.38, abs(q.y)));
+    float bank = (1.0 - smoothstep(0.42, 0.46, abs(q.x))) * (1.0 - smoothstep(0.40, 0.44, abs(q.y))) - field;
+    float rows = 0.5 + 0.5 * sin((pick > 0.85 ? lot.x : lot.y) * 46.0);
+    vec3 crop = pick > 0.9 ? vec3(0.86, 0.68, 0.30) : (pick > 0.8 ? uMoss * 1.25 : uGrass * vec3(1.15, 1.18, 0.8));
+    col = mix(col, crop * (0.78 + 0.3 * rows) * uTint, field * 0.8);
+    col = mix(col, uShade * 0.75, max(bank, 0.0) * 0.7);
+  }
+  // Scrub: small dark crowns with a lit upper side.
+  vec2 scrub = vXZ * 3.4;
+  vec2 at = fract(scrub) - 0.5 - (vec2(hash12(floor(scrub) + 31.0), hash12(floor(scrub) + 37.0)) - 0.5) * 0.5;
+  float grows = step(0.9, hash12(floor(scrub) + 43.0)) * step(pick, 0.7);
+  float crown = grows * (1.0 - smoothstep(0.17, 0.21, length(at)));
+  col = mix(col, uShade * (at.y < -0.04 ? 1.15 : 0.66) * uTint, crown * 0.85);
   float luma = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(col, vec3(luma) * vec3(0.84, 0.92, 1.0) * 0.9, uDim * 0.38);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
+
+/** Rock strata and cracks in the cliffs, added to their toon shading. */
+function paintCliff(shader: WebGLProgramParametersWithUniforms) {
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <common>", "#include <common>\nvarying vec3 vCliff;")
+    .replace("#include <begin_vertex>", "#include <begin_vertex>\nvCliff = position;");
+  shader.fragmentShader = shader.fragmentShader
+    .replace("#include <common>", `#include <common>\nvarying vec3 vCliff;\n${NOISE}`)
+    .replace(
+      "#include <color_fragment>",
+      `#include <color_fragment>
+      if (vCliff.y < -${(BEVEL * 1.05).toFixed(4)}) {
+        float along = vCliff.x + vCliff.z;
+        float layer = vCliff.y * 17.0 + noise2(vec2(along * 2.4, 1.0)) * 1.3;
+        diffuseColor.rgb *= 0.8 + 0.34 * hash12(vec2(floor(layer), 3.0));
+        diffuseColor.rgb *= 1.0 - 0.3 * smoothstep(0.82, 1.0, fract(layer));
+        diffuseColor.rgb *= 1.0 - 0.35 * step(0.8, noise2(vec2(along * 13.0, vCliff.y * 3.0)));
+      }`,
+    );
+}
 
 const SEA_VERTEX = /* glsl */ `
 varying vec2 vXZ;
@@ -90,7 +137,10 @@ void main() {
 }
 `;
 
-/** Dusk water: deep far out, shallow and foaming along the coast, slow glints on the swell. */
+/**
+ * Dusk water: deep far out, shallow and laced with light along the coast, broken
+ * surf, drifting ripple crests and slow glints on the swell.
+ */
 const SEA_FRAGMENT = /* glsl */ `
 uniform sampler2D uShore;
 uniform vec2 uShoreSize;
@@ -111,11 +161,24 @@ void main() {
   // The mask is white everywhere it reaches; its alpha is the falloff.
   float near = texture2D(uShore, vec2(uv.x, 1.0 - uv.y)).a;
   vec3 col = mix(uDeep, uShallow, smoothstep(0.0, 0.45, near));
+  // Light moving over the sand in the shallows: thin lines where two drifts cross.
+  float webA = noise2(px * 0.055 + vec2(uTime * 0.22, uTime * 0.10));
+  float webB = noise2(px * 0.055 + 31.0 - vec2(uTime * 0.17, uTime * 0.14));
+  float web = 1.0 - smoothstep(0.0, 0.11, abs(webA - webB));
+  col += uFoam * web * smoothstep(0.14, 0.40, near) * 0.11;
   // A few swell lines running along the coast, drifting in.
   float band = sin(near * 34.0 - uTime * 1.3);
   col += uFoam * smoothstep(0.9, 1.0, band) * smoothstep(0.06, 0.18, near) * (1.0 - smoothstep(0.3, 0.4, near)) * 0.18;
-  // A thin line of surf at the foot of the cliffs.
-  col = mix(col, uFoam, smoothstep(0.44, 0.5, near) * 0.45);
+  // Surf at the foot of the cliffs, broken into lace.
+  float lace = noise2(px * 0.16 + vec2(uTime * 0.35, -uTime * 0.21));
+  col = mix(col, uFoam, smoothstep(0.43, 0.5, near + (lace - 0.5) * 0.09) * (0.32 + 0.34 * lace));
+  // Short ripple crests on the open water, each a thin dash that swells and fades.
+  vec2 wave = vec2(px.x * 0.022 + noise2(px * 0.012) * 2.0, px.y * 0.11);
+  vec2 id = floor(wave);
+  vec2 q = fract(wave) - vec2(0.5, 0.5 + (hash12(id) - 0.5) * 0.5);
+  float swell = 0.5 + 0.5 * sin(uTime * 0.9 + hash12(id + 5.0) * 6.2831);
+  float crest = (1.0 - smoothstep(0.04, 0.11, abs(q.y + q.x * q.x * 0.5))) * (1.0 - smoothstep(0.16, 0.42, abs(q.x)));
+  col += uSky * crest * swell * step(0.55, hash12(id + 9.0)) * (1.0 - smoothstep(0.12, 0.34, near)) * 0.13;
   // Long, thin glints on the open water.
   float glint = fbm2(px * vec2(0.01, 0.07) + vec2(uTime * 0.06, uTime * 0.02));
   col += uSky * smoothstep(0.7, 0.76, glint) * 0.16 * (1.0 - smoothstep(0.0, 0.3, near));
@@ -169,6 +232,7 @@ export function buildCountry(
   const group = new Group();
   const disposables: { dispose(): void }[] = [];
   const timed: ShaderMaterial[] = [];
+  const mists: Mesh[] = [];
   const gx = (x: number) => x / K;
   const gz = (y: number, h = 0) => (y / K + h * COS) / SIN;
 
@@ -215,6 +279,8 @@ export function buildCountry(
       },
     });
     const side = new MeshToonMaterial({ vertexColors: true });
+    side.customProgramCacheKey = () => "country-cliff";
+    side.onBeforeCompile = paintCliff;
     if (current) {
       side.emissive = new Color("#8a5a12");
       side.emissiveIntensity = 0.5;
@@ -249,6 +315,7 @@ export function buildCountry(
     const mistMesh = new Mesh(mistGeometry, mist);
     mistMesh.renderOrder = 3;
     group.add(mistMesh);
+    mists.push(mistMesh);
     timed.push(mist);
     disposables.push(mistGeometry, mist);
   });
@@ -322,6 +389,8 @@ export function buildCountry(
 
   return {
     group,
+    mist: mists,
+    sea: seaMesh,
     isLand: (x, y) => inside({ x, y }, shapes.coast),
     provinceAt: (x, y) => shapes.provinces.findIndex((outline) => inside({ x, y }, outline)),
     setTime(time) {

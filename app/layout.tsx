@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { LanguageRefresh } from "@/lib/i18n/LanguageRefresh";
 import { languageScript } from "@/lib/i18n";
 import { themeScript } from "@/lib/ui/theme";
+import { worldScreenScript } from "@/lib/express/routes";
 
 export const metadata: Metadata = {
   title: { default: "EZ Chinese", template: "%s | EZ Chinese" },
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: worldScreenScript }} />
         <script dangerouslySetInnerHTML={{ __html: languageScript }} />
         {/* Manifest fetches need credentials even for same-origin deployment auth. */}
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />

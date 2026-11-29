@@ -58,10 +58,10 @@
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(420ms + var(--star) * 110ms);
 }
 :root[data-theme="dark"] .sky[data-ready] .sky-sparkle {
-  animation: sparkle-twinkle 3.6s ease-in-out calc(1.6s + var(--star) * 0.9s) infinite;
+  animation: sparkle-twinkle 3.6s ease-in-out calc(1.6s + var(--star) * 0.9s) var(--sky-loops, 0);
 }
 :root[data-theme="dark"] .sky[data-ready] .sky-dust {
-  animation: dust-twinkle 4.2s ease-in-out calc(1.2s + var(--star) * 0.6s) infinite;
+  animation: dust-twinkle 4.2s ease-in-out calc(1.2s + var(--star) * 0.6s) var(--sky-loops, 0);
 }
 @keyframes sparkle-twinkle {
   0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
@@ -85,6 +85,16 @@
   100% { stroke-dashoffset: -1; opacity: 0; }
 }
 
+/* The scene's ambient life (turning rays, birds, wisps, twinkling stars) plays
+   only while the switch has the learner's attention: `--sky-loops` is 0 at
+   rest. These shapes live inside an SVG, so every frame is style, paint and
+   composite work on the main thread for the whole page; left running, it kept a
+   long word list busy without pause. The switch itself animates as before. */
+.theme-toggle:focus-visible .sky { --sky-loops: infinite; }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover .sky { --sky-loops: infinite; }
+}
+
 .sky-sun-halo { fill: #ffe9a8; opacity: 0.4; }
 .sky-sun-rays path { fill: #ffd979; opacity: 0.6; }
 
@@ -103,14 +113,14 @@
 .sky-wisp { fill: none; stroke-width: 1.1; stroke-linecap: round; opacity: 0.8; }
 .sky-bird path { fill: none; stroke: #2f6670; stroke-width: 0.55; stroke-linecap: round; stroke-linejoin: round; }
 .sky-bird { transform-box: fill-box; transform-origin: center; }
-:root:not([data-theme="dark"]) .sky[data-ready] .sky-sun-rays { animation: sun-turn 48s linear infinite; }
+:root:not([data-theme="dark"]) .sky[data-ready] .sky-sun-rays { animation: sun-turn 48s linear var(--sky-loops, 0); }
 :root:not([data-theme="dark"]) .sky[data-ready] .sky-bird {
   animation:
-    bird-flap 2.4s ease-in-out calc(var(--bird) * -0.9s) infinite,
-    bird-glide 7s ease-in-out calc(var(--bird) * -2.5s) infinite;
+    bird-flap 2.4s ease-in-out calc(var(--bird) * -0.9s) var(--sky-loops, 0),
+    bird-glide 7s ease-in-out calc(var(--bird) * -2.5s) var(--sky-loops, 0);
 }
 :root:not([data-theme="dark"]) .sky[data-ready] .sky-wisp {
-  animation: wisp-drift 9s ease-in-out calc(var(--wisp) * -3s) infinite alternate;
+  animation: wisp-drift 9s ease-in-out calc(var(--wisp) * -3s) var(--sky-loops, 0) alternate;
 }
 @keyframes sun-turn { to { transform: rotate(360deg); } }
 /* Two quick beats, then a long glide on open wings. */

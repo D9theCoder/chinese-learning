@@ -144,7 +144,7 @@
    contrast floor (4.5:1, tone colors included on dark-green selection).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
-:root[data-theme="dark"]:not(:has([data-world-screen])) {
+:root[data-theme="dark"]:not([data-world]) {
   color-scheme: dark;
   --background: #141311;
   --foreground: #e8e5df;
@@ -571,7 +571,7 @@ p {
    theme prefix is :where() so feature rules (quiz tiles and their result
    states) still outrank this one, and world screens, which look the same in
    both themes, are excluded. */
-:where(:root[data-theme="dark"]:not(:has([data-world-screen]))) [data-slot="button"][data-variant="secondary"] {
+:where(:root[data-theme="dark"]:not([data-world])) [data-slot="button"][data-variant="secondary"] {
   border-color: var(--control-border);
   border-bottom-color: var(--control-edge);
 }

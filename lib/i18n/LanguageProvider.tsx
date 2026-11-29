@@ -50,7 +50,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // The language the server rendered this document in, read from the cookie before anything rewrites it.
   const renderedWith = useRef<Language | null>(null);
   useLayoutEffect(() => {
-    document.documentElement.lang = language;
+    // Writing the same value still restyles everything under :lang().
+    if (document.documentElement.lang !== language) document.documentElement.lang = language;
     renderedWith.current ??= readLanguageCookie();
     // Hydration first renders the server snapshot ("en"); only the stored choice may touch the cookie,
     // or a returning Indonesian visitor would flip it to "en" and back on every load.

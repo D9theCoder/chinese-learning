@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -7,7 +8,7 @@ import { celebrationLevels, readPreference, savePreference, useAppPreferences, w
 import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/auto-queue.client";
 import { difficultyLabels } from "@/lib/quiz/labels";
 import { quizDifficulties, quizLengths, quizLives } from "@/lib/quiz/types";
-import { BackupError, MAX_BACKUP_BYTES, exportData, importData, parseBackup, previewBackup } from "@/lib/backup/backup";
+import { MAX_BACKUP_BYTES } from "@/lib/backup/limits";
 import { db } from "@/lib/storage/db.client";
 import type { BackupPreview } from "@/lib/backup/backup";
 import { Button } from "@/components/ui/button";
@@ -20,18 +21,21 @@ import { Input } from "@/components/ui/input";
 import { Icon } from "@/components/layout/Icon";
 import { ArrowLeftIcon, BookIcon, ChevronRightIcon, DownloadIcon, MessagesIcon, ReviewIcon, SpeakerIcon, ViewIcon, type IconProps } from "@/components/icons";
 import { InstallApp } from "@/components/offline/InstallApp";
-import { BackupStatus } from "./BackupStatus";
 import { AppearanceSetting } from "./AppearanceSetting";
 import { VoiceSetting } from "./VoiceSetting";
 import { AudioCredits } from "./AudioCredits";
-import { TutorSetting } from "./TutorSetting";
 import { tutorEnabled } from "@/lib/tutor/enabled";
-import { recordExportInitiated } from "@/lib/backup/status";
 import { LanguageSetting } from "./LanguageSetting";
 import type { Params } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
+// The router prefetches this page from every screen, so the backup code and its
+// schema library load only once Settings is actually shown or used.
+const BackupStatus = dynamic(() => import("./BackupStatus").then((module) => module.BackupStatus));
+const loadBackup = () => import("@/lib/backup/backup");
+// The tutor is off in most builds; its settings load only where the section renders.
+const TutorSetting = dynamic(() => import("./TutorSetting").then((module) => module.TutorSetting));
 const cellClass = "border border-border px-2 py-1.5 text-left";
 const headCellClass = `${cellClass} font-semibold text-muted-foreground`;
 type SectionMeta = { id: string; label: string; icon: ComponentType<IconProps> };
@@ -185,6 +189,7 @@ export function SettingsPage() {
   async function exportBackup() {
     setBusy(true);
     try {
+      const { exportData } = await loadBackup();
       const { text, exportedAt } = await exportData();
       const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
       const anchor = document.createElement("a");
@@ -193,6 +198,7 @@ export function SettingsPage() {
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       try {
+        const { recordExportInitiated } = await import("@/lib/backup/status");
         await recordExportInitiated(exportedAt);
         setMessage("Export download requested. Keep the file outside browser storage.", false);
       } catch {
@@ -208,12 +214,14 @@ export function SettingsPage() {
   async function restore() {
     if (!selection?.preview || !selection.file) return;
     setBusy(true);
+    let backup: Awaited<ReturnType<typeof loadBackup>> | undefined;
     try {
-      const count = await importData(selection.file, db, selection.preview.fingerprint);
+      backup = await loadBackup();
+      const count = await backup.importData(selection.file, db, selection.preview.fingerprint);
       setSelection(null);
       setMessage("Restored {count} records. Existing records with the same IDs were replaced.", false, { count });
     } catch (error) {
-      if (error instanceof BackupError && error.reason === "stale-preview") {
+      if (backup && error instanceof backup.BackupError && error.reason === "stale-preview") {
         // Local overlap changed since the preview: refresh it and require a
         // fresh confirmation before applying a changed replacement set.
         await previewSelection(selection.file, selection.name);
@@ -229,9 +237,10 @@ export function SettingsPage() {
   async function previewSelection(file: string, name: string, request = ++selectionRequest.current) {
     if (request !== selectionRequest.current) return;
     setSelection({ file, name, preview: null, error: null });
+    let backup: Awaited<ReturnType<typeof loadBackup>> | undefined;
     try {
-      const backup = parseBackup(file);
-      const preview = await previewBackup(backup);
+      backup = await loadBackup();
+      const preview = await backup.previewBackup(backup.parseBackup(file));
       if (request !== selectionRequest.current) return;
       setSelection({ file, name, preview, error: null });
     } catch (error) {
@@ -241,7 +250,7 @@ export function SettingsPage() {
         name,
         preview: null,
         error:
-          error instanceof BackupError && error.reason === "too-large"
+          backup && error instanceof backup.BackupError && error.reason === "too-large"
             ? "Choose a backup smaller than 50 MB."
             : "This backup could not be read. Its format or records failed validation.",
       });

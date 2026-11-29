@@ -1,7 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { db, type LearningDatabase, type StudyMark } from "@/lib/storage/db.client";
 import { isStudyMarkId } from "./ids";
 
@@ -37,12 +37,16 @@ export function useStudyMarks(ids?: readonly string[]) {
     [queryKey, retryKey],
   );
 
-  const requested = queryKey === undefined ? undefined : (JSON.parse(queryKey) as string[]);
-  const marks: StudyMarks = {};
-  for (const id of requested ?? []) marks[id] = { id, studied: false, flagged: false };
-  for (const record of result?.records ?? []) {
-    if (record) marks[record.id] = record;
-  }
+  // The same object until the stored marks change, so memoised lists can rely on it.
+  const marks = useMemo(() => {
+    const requested = queryKey === undefined ? undefined : (JSON.parse(queryKey) as string[]);
+    const marks: StudyMarks = {};
+    for (const id of requested ?? []) marks[id] = { id, studied: false, flagged: false };
+    for (const record of result?.records ?? []) {
+      if (record) marks[record.id] = record;
+    }
+    return marks;
+  }, [queryKey, result]);
   return {
     marks,
     isLoading: result === undefined,

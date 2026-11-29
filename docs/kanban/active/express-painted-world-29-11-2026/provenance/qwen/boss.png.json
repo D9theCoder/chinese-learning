@@ -1,0 +1,119 @@
+{
+ "tool": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder",
+ "api_prompt": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "qwen_image_2.1_bf16.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoaderGGUF",
+   "inputs": {
+    "clip_name": "qwen3vl_8b_heretic-Q4_K_M.gguf",
+    "type": "qwen_image"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+   }
+  },
+  "4": {
+   "class_type": "TextEncodeQwenImage21",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "prompt": "Image 1 is the character design to repaint; image 2 is the painting style. Repaint the lantern boss creature from image 1 in the hand-painted anime style of image 2, with crisp dark ink outlines and soft cel shading: a floating red paper lantern body, a golden pagoda crown with two horns and small bells, thick ink-brush eyebrows, sly glowing yellow eyes and a wide grin, a paper talisman on its forehead, two thin golden arms with tassels hanging clear of the body, and a hanging tassel below. Nearly front view, the whole creature visible, centred, on a completely flat solid pure green #00FF00 background. No ground, no shadow, no glow halo, no text.",
+    "negative_prompt": "",
+    "resolution": 1024,
+    "images.image_1": [
+     "11",
+     0
+    ],
+    "images.image_2": [
+     "12",
+     0
+    ]
+   }
+  },
+  "5": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+   }
+  },
+  "6": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": 5101,
+    "steps": 25,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "positive": [
+     "4",
+     0
+    ],
+    "negative": [
+     "4",
+     1
+    ],
+    "latent_image": [
+     "5",
+     0
+    ],
+    "denoise": 1
+   }
+  },
+  "7": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "6",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "7",
+     0
+    ],
+    "filename_prefix": "boss"
+   }
+  },
+  "11": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "ref_boss.png"
+   }
+  },
+  "12": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "ref_house.png"
+   }
+  }
+ }
+}

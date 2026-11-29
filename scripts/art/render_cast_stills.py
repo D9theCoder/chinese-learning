@@ -239,9 +239,7 @@ def lift_materials_for_toon(boss_mode: bool = False) -> None:
                 float(bsdf.inputs["Specular IOR Level"].default_value), 0.22
             )
         if boss_mode and mat.name.lower() == "ember":
-            bsdf.inputs["Base Color"].default_value = hex_to_linear_rgba("#ffe48a")
-            bsdf.inputs["Emission Color"].default_value = hex_to_linear_rgba("#ffae2b")
-            bsdf.inputs["Emission Strength"].default_value = 5.5
+            set_principled(mat.name, base="#ffe48a", emission="#ffae2b", strength=5.5)
         if not boss_mode and mat.name.lower() == "paper":
             # Give Xiao Deng's paper globe a gentle warm inner glow without blowing out shading
             bsdf.inputs["Emission Color"].default_value = hex_to_linear_rgba("#ffb84d")
@@ -574,7 +572,13 @@ def set_principled(mat_name: str, base: str | None = None, emission: str | None 
     if bsdf is None:
         return
     if base:
-        bsdf.inputs["Base Color"].default_value = hex_to_linear_rgba(base)
+        colour = bsdf.inputs["Base Color"]
+        if colour.is_linked:
+            # With baked corner colours the importer multiplies them by the
+            # material colour: recolour that factor and keep the shading.
+            mix = colour.links[0].from_node
+            colour = next(s for s in mix.inputs if s.type == "RGBA" and not s.is_linked)
+        colour.default_value = hex_to_linear_rgba(base)
     if emission:
         bsdf.inputs["Emission Color"].default_value = hex_to_linear_rgba(emission)
     if strength is not None:

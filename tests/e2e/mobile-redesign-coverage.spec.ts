@@ -182,6 +182,8 @@ test("Vocabulary search merges gongzuo into one row showing multiple senses and 
   await row.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  // Examples load after the sheet opens and can flip it to paged, so wait for them first.
+  await expect(dialog.getByText("Examples", { exact: true }).first()).toBeVisible();
   // A sheet taller than its viewport pages instead of scrolling; the lessons live one page in.
   const lessonsPage = dialog.getByRole("button", { name: "In your lessons", exact: true });
   if (await lessonsPage.count()) await lessonsPage.click();

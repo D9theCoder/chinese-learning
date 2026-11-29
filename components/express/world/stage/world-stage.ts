@@ -1,6 +1,7 @@
 "use client";
 import {
   LinearFilter,
+  NearestFilter,
   Mesh,
   NoBlending,
   OrthographicCamera,
@@ -17,6 +18,8 @@ import {
 } from "three";
 import { biomeFor, chartSky, hasDiorama, type Rgb } from "./biomes";
 import type { DioramaLayer } from "./diorama";
+import { combineDioramas } from "./ground-layers";
+import { markPaintedFailed, paintedFor } from "./painted/art";
 import type { StreetLayer } from "./street";
 import { createGlobeLayer } from "./globes";
 import {
@@ -169,6 +172,7 @@ uniform vec3 uRidge;
 uniform vec3 uMote;
 uniform float uMoteDrift;
 uniform float uGroundStars;
+uniform sampler2D uGround;
 ${GLSL_NOISE}
 
 float starLayer(vec2 px, float cell, float density, float seed, float bright, out float glint) {
@@ -248,24 +252,11 @@ vec3 orbitSky(vec2 px, vec2 p, float aspect) {
 }
 
 vec3 groundSky(vec2 px, vec2 p, float aspect) {
-  float hy = 0.31;
-  float t = clamp((p.y - hy) / (1.0 - hy), 0.0, 1.0);
-  vec3 col = mix(uHorizon, uTop, pow(t, 0.5));
-  vec2 sun = vec2(aspect * 0.7 - uParallax.x * 0.01, hy + 0.1);
-  float d = length(p - sun);
-  col += uGlow * exp(-d * 3.4) * 0.5;
-  col = mix(col, uGlow, smoothstep(0.034, 0.028, d) * 0.85);
+  // The sky's still picture, and how much of a star shows through its ridges.
+  vec4 still = texture2D(uGround, vUv);
+  vec3 col = still.rgb;
   float g;
-  col += vec3(0.95) * starLayer(px, 46.0, 0.3, 51.0, 0.9, g) * uGroundStars * smoothstep(0.5, 1.0, p.y);
-  float x = p.x;
-  float h1 = hy + 0.1 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0));
-  float h2 = hy + 0.015 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0));
-  vec3 far = mix(uRidge, uHorizon, 0.5);
-  vec3 near = uRidge * 0.72;
-  col = mix(col, far, smoothstep(h1 + 0.0015, h1 - 0.0015, p.y));
-  col = mix(col, mix(uHorizon, far, 0.5), exp(-pow((p.y - h2 - 0.015) / 0.045, 2.0)) * 0.4);
-  col = mix(col, near, smoothstep(h2 + 0.0015, h2 - 0.0015, p.y));
-  col = mix(col, uRidge * 0.42, smoothstep(hy + 0.02, hy - 0.12, p.y));
+  col += vec3(0.95) * starLayer(px, 46.0, 0.3, 51.0, 0.9, g) * uGroundStars * smoothstep(0.5, 1.0, p.y) * still.a;
   // Drifting motes: lanterns rise, petals and snow fall.
   for (int layer = 0; layer < 2; layer++) {
     float fl = float(layer);
@@ -301,6 +292,108 @@ void main() {
   }
   col += (hash12(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+/**
+ * The part of the ground sky that holds still: gradient, clouds, sun, three
+ * ridges with their tree lines, a far pagoda and village lights, painted only
+ * when its colours or the parallax change. Alpha is how clear of cloud and
+ * ridge a pixel is, so stars added later still set behind them.
+ */
+const GROUND_STILL = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform vec2 uRes;
+uniform vec2 uParallax;
+uniform vec3 uTop;
+uniform vec3 uHorizon;
+uniform vec3 uGlow;
+uniform vec3 uRidge;
+${GLSL_NOISE}
+
+/** A fringe of treetops along a ridge: uneven points, gathered into clumps. */
+float treeline(float x, float pitch) {
+  float at = x * pitch + noise(vec2(x * pitch * 0.37, 4.0));
+  float tip = 1.0 - abs(fract(at) - 0.5) * 2.0;
+  float tall = 0.3 + hash12(vec2(floor(at), 2.0));
+  return tip * tall * smoothstep(0.35, 0.65, noise(vec2(x * 7.0, 8.0))) / pitch;
+}
+
+/** A pagoda's silhouette, its foot at the origin and one unit high: four flared tiers and a spire. */
+float pagoda(vec2 q) {
+  float inside = 0.0;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    vec2 t = q - vec2(0.0, fi * 0.2);
+    float wall = step(abs(t.x), 0.105 - fi * 0.015) * step(0.0, t.y) * step(t.y, 0.13);
+    float eave = step(0.12, t.y) * step(t.y, 0.2);
+    float reach = (0.2 - fi * 0.028) * (1.0 - (t.y - 0.12) * 7.0);
+    eave *= step(abs(t.x), reach + 0.03 * step(t.y, 0.14) * step(reach - 0.02, abs(t.x)));
+    inside = max(inside, max(wall, eave));
+  }
+  return max(inside, step(abs(q.x), 0.012) * step(0.8, q.y) * step(q.y, 1.0));
+}
+
+void main() {
+  float aspect = uRes.x / uRes.y;
+  vec2 p = vec2(vUv.x * aspect, vUv.y);
+  float hy = 0.31;
+  float t = clamp((p.y - hy) / (1.0 - hy), 0.0, 1.0);
+  vec3 col = mix(uHorizon, uTop, pow(t, 0.5));
+  vec2 sun = vec2(aspect * 0.7 - uParallax.x * 0.01, hy + 0.1);
+  float d = length(p - sun);
+  col += uGlow * exp(-d * 3.4) * 0.5;
+  col = mix(col, uGlow, smoothstep(0.034, 0.028, d) * 0.85);
+  float x = p.x;
+
+  // Long bars of cloud, warm underneath where the low light reaches them.
+  vec2 cp = vec2(x * 1.5 + uParallax.x * 0.008, p.y * 8.0);
+  cp.x += noise(cp * 0.7) * 0.8;
+  float body = fbm(cp);
+  float band = smoothstep(hy + 0.07, hy + 0.22, p.y) * (1.0 - smoothstep(0.66, 0.92, p.y));
+  float cloud = smoothstep(0.5, 0.74, body) * band;
+  float underlit = clamp((body - fbm(cp - vec2(0.0, 0.22))) * 4.0 + 0.35, 0.0, 1.0);
+  vec3 cloudTone = mix(mix(uTop, uHorizon, 0.45) * 0.86, uHorizon * 0.7 + uGlow * 0.45, underlit * (1.0 - t * 0.7));
+  col = mix(col, cloudTone, cloud * 0.62);
+
+  float h0 = hy + 0.16 + 0.13 * fbm(vec2(x * 0.8 + uParallax.x * 0.01, 17.0));
+  float h1 = hy + 0.09 + 0.11 * fbm(vec2(x * 1.3 + uParallax.x * 0.02, 3.0)) + treeline(x + uParallax.x * 0.015, 85.0) * 0.55;
+  float h2 = hy + 0.01 + 0.07 * fbm(vec2(x * 2.4 + uParallax.x * 0.05, 9.0)) + treeline(x + uParallax.x * 0.02, 46.0) * 0.8;
+  vec3 farthest = mix(uRidge, uHorizon, 0.74);
+  vec3 far = mix(uRidge, uHorizon, 0.46);
+  vec3 near = uRidge * 0.72;
+
+  float hazeCover = smoothstep(h0 + 0.0015, h0 - 0.0015, p.y);
+  col = mix(col, farthest, hazeCover);
+  // Mist lying in the far valley.
+  col = mix(col, uHorizon, exp(-pow((p.y - h1 - 0.012) / 0.03, 2.0)) * 0.3);
+  // A pagoda on the middle ridge.
+  float tall = 0.085;
+  vec2 stand = vec2(aspect * 0.24 - uParallax.x * 0.02, hy + 0.09 + 0.11 * fbm(vec2(aspect * 0.24 * 1.3, 3.0)) - 0.008);
+  float tower = pagoda((p - stand) / tall);
+  col = mix(col, far * 0.88, tower);
+
+  float farCover = smoothstep(h1 + 0.0015, h1 - 0.0015, p.y);
+  float haze = exp(-pow((p.y - h2 - 0.015) / 0.045, 2.0)) * 0.4;
+  float nearCover = smoothstep(h2 + 0.0015, h2 - 0.0015, p.y);
+  float floorCover = smoothstep(hy + 0.02, hy - 0.12, p.y);
+  col = mix(col, far, farCover);
+  col = mix(col, mix(uHorizon, far, 0.5), haze);
+  col = mix(col, near, nearCover);
+  col = mix(col, uRidge * 0.42, floorCover);
+
+  // Lit windows of a village in the near hills.
+  vec2 g = vec2(x + uParallax.x * 0.02, p.y) * vec2(150.0, 190.0);
+  vec2 lamp = fract(g) - 0.5 - (hash22(floor(g) + 7.0) - 0.5) * 0.8;
+  float village = smoothstep(0.58, 0.72, noise(vec2((x + uParallax.x * 0.02) * 5.0, 21.0)));
+  float lit = step(0.91, hash12(floor(g) + 3.0)) * (1.0 - smoothstep(0.14, 0.34, length(lamp)));
+  col += uGlow * lit * village * nearCover * smoothstep(hy - 0.02, hy + 0.01, p.y) * 0.75;
+
+  // Dithered here, so the cached gradient does not band.
+  col += (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
+  float clear = (1.0 - cloud * 0.8) * (1.0 - hazeCover) * (1.0 - tower) * (1.0 - farCover) * (1.0 - haze) * (1.0 - nearCover) * (1.0 - floorCover);
+  gl_FragColor = vec4(col, clear);
 }
 `;
 
@@ -372,21 +465,35 @@ function softwareRenderer(renderer: WebGLRenderer) {
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
+/**
+ * A computer, by its primary pointer. It gets frame rate over battery: the
+ * discrete GPU is asked for and the world draws every display frame, where a
+ * phone or tablet keeps to about 30fps (owner, 2026-11-29). The browser and
+ * system still choose the card.
+ */
+const onDesktop = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 /** Returns null when WebGL is unavailable; the host keeps its static ground then. */
 export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   let renderer: WebGLRenderer;
+  const desktop = onDesktop();
   try {
     // preserveDrawingBuffer keeps the last frame readable, so a view-transition
     // snapshot of the page never catches a cleared (black) canvas.
-    renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
+    renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: desktop ? "high-performance" : "low-power", preserveDrawingBuffer: true });
   } catch {
     return null;
   }
   renderer.outputColorSpace = SRGBColorSpace;
   const software = softwareRenderer(renderer);
+  /** Draw on every display frame; never where every frame costs the CPU a recomposite. */
+  const everyFrame = desktop && !software;
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new PlaneGeometry(2, 2);
   const nebulaTarget = new WebGLRenderTarget(2, 2, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
+  const groundTarget = new WebGLRenderTarget(2, 2, { minFilter: NearestFilter, magFilter: NearestFilter, depthBuffer: false });
+  /** What the ground sky's still picture was last painted with; "" to paint it again. */
+  let groundPainted = "";
   const nebulaUniforms = {
     uAspect: { value: new Vector2(1, 1) },
     uHue: { value: new Vector3() },
@@ -462,6 +569,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   nebulaScene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: NEBULA, uniforms: nebulaUniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
   const uniforms = {
     uNebula: { value: nebulaTarget.texture },
+    uGround: { value: groundTarget.texture },
     uRes: { value: new Vector2(1, 1) },
     uDpr: { value: 1 },
     uTime: { value: 0 },
@@ -478,29 +586,43 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const scene = new Scene();
   scene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: COMPOSITE, uniforms, blending: NoBlending, depthTest: false, depthWrite: false })));
+  const groundScene = new Scene();
+  const { uRes, uParallax, uTop, uHorizon, uGlow, uRidge } = uniforms;
+  groundScene.add(new Mesh(quad, new ShaderMaterial({ vertexShader: VERTEX, fragmentShader: GROUND_STILL, uniforms: { uRes, uParallax, uTop, uHorizon, uGlow, uRidge }, blending: NoBlending, depthTest: false, depthWrite: false })));
   // The planets, painted over the sky where the screen's anchors sit.
   const globes = createGlobeLayer(renderer, canvas, () => redraw());
-  // A region's 3D diorama, loaded once a trail asks for one.
-  let diorama: DioramaLayer | null = null;
-  let dioramaChunk: "idle" | "loading" | "failed" = "idle";
+  // A region's diorama, loaded once a trail asks for one: the 3D scene, or the
+  // painted one on trial (`painted/art.ts`).
+  const dioramaLayers: DioramaLayer[] = [];
+  const diorama = combineDioramas(dioramaLayers);
+  const dioramaChunks: Record<"three" | "painted", "idle" | "loading" | "ready" | "failed"> = { three: "idle", painted: "idle" };
   const ensureDiorama = () => {
     const spec = currentDiorama();
-    if (diorama || !spec) return;
+    if (!spec) return;
+    const kind = paintedFor(spec) ? "painted" : "three";
+    if (dioramaChunks[kind] === "ready" || dioramaChunks[kind] === "loading") return;
     // Without the diorama's code no region can be laid in 3D: each trail that
     // asks is told so, and draws itself flat (a reload tries afresh).
-    if (dioramaChunk === "failed") return markDioramaFailed(spec.planetId);
-    if (dioramaChunk === "loading") return;
-    dioramaChunk = "loading";
-    import("./diorama")
-      .then(({ createDiorama }) => {
+    if (dioramaChunks[kind] === "failed") return markDioramaFailed(spec.planetId);
+    dioramaChunks[kind] = "loading";
+    const load = kind === "painted" ? import("./painted/layer").then((m) => m.createPaintedDiorama) : import("./diorama").then((m) => m.createDiorama);
+    load
+      .then((create) => {
         if (disposed) return;
-        diorama = createDiorama(renderer, canvas, () => redraw());
-        diorama.setMotion(motion);
-        diorama.resize(width, height, uniforms.uDpr.value);
+        const layer = create(renderer, canvas, () => redraw());
+        layer.setMotion(motion);
+        layer.resize(width, height, uniforms.uDpr.value);
+        dioramaLayers.push(layer);
+        dioramaChunks[kind] = "ready";
         request();
       })
       .catch(() => {
-        dioramaChunk = "failed";
+        // The painted scene falls back to the 3D one.
+        if (kind === "painted") {
+          markPaintedFailed();
+          return request();
+        }
+        dioramaChunks[kind] = "failed";
         const now = currentDiorama();
         if (now) markDioramaFailed(now.planetId);
       });
@@ -609,9 +731,13 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uRes.value.set(w, h);
     uniforms.uDpr.value = dpr;
     nebulaTarget.setSize(Math.max(2, Math.round((w * dpr) / 2)), Math.max(2, Math.round((h * dpr) / 2)));
+    // One texel per canvas pixel, so the ridge lines stay sharp.
+    const drawn = renderer.getDrawingBufferSize(new Vector2());
+    groundTarget.setSize(drawn.x, drawn.y);
+    groundPainted = "";
     nebulaUniforms.uAspect.value.set(w / h, 1);
     globes.resize(w, h, dpr);
-    diorama?.resize(w, h, dpr);
+    diorama.resize(w, h, dpr);
     street?.resize(w, h, dpr);
     boss?.resize(w, h, dpr);
     figure?.resize(w, h, dpr);
@@ -660,7 +786,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       nebulaDirty = true;
     }
     if (globes.step(dt)) moving = true;
-    if (diorama?.step(dt)) moving = true;
+    if (diorama.step(dt)) moving = true;
     if (street?.step(dt)) moving = true;
     return moving;
   };
@@ -696,11 +822,20 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     uniforms.uMote.value.set(live.mote[0], live.mote[1], live.mote[2]);
     uniforms.uMoteDrift.value = state.drift;
     uniforms.uGroundStars.value = state.groundStars;
+    if (state.mode > 0.001) {
+      const painted = `${live.top}|${live.horizon}|${live.glow}|${live.ridge}|${parallax.x.toFixed(3)}`;
+      if (painted !== groundPainted) {
+        renderer.setRenderTarget(groundTarget);
+        renderer.render(groundScene, camera);
+        renderer.setRenderTarget(null);
+        groundPainted = painted;
+      }
+    }
     renderer.render(scene, camera);
     // Planets turn, the street breathes and characters idle with the clock; motion off holds still.
     const time = frozen ?? (motion ? clock : 0);
     street?.draw(time);
-    diorama?.draw(time);
+    diorama.draw(time);
     globes.draw(time);
     boss?.draw(frozen ?? bossClock, motion && frozen === null);
     figure?.draw(frozen ?? (motion && !software ? figureClock : 0), {
@@ -735,7 +870,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     ensureBoss();
     ensureFigure();
     const globesMoved = globes.measure();
-    const dioramaMoved = diorama?.measure() ?? false;
+    const dioramaMoved = diorama.measure();
     const bossMoved = boss?.measure() ?? false;
     const figureMoved = figure?.measure() ?? false;
     const moved = globesMoved || dioramaMoved || bossMoved || figureMoved;
@@ -744,13 +879,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       swapMs = swapMs * 0.6 + Math.min(200, now - lastDraw) * 0.4;
       didDraw = false;
     }
-    // Ambient sky and street run at ~30fps; a slow GPU paces them from the
-    // frame time observed after a draw, so input never stalls. Transitions and
-    // moving planets get every frame; a boss or figure idling alone in front
-    // of a still sky gets ~25fps, redrawn only where it was and where it is.
-    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : 32;
+    // A desktop draws ambient life every display frame. Elsewhere the sky and
+    // street run at ~30fps, and a boss or figure idling alone in front of a
+    // still sky at ~25fps, redrawn only where it was and where it is. A slow
+    // GPU paces the street from the frame time observed after a draw, so input
+    // never stalls. Transitions and moving planets always get every frame.
+    const ambientMs = street?.active() && swapMs > 28 ? Math.min(160, swapMs * 2.2) : everyFrame ? 0 : 32;
     const spriteIdling = bossIdling || figureIdling;
-    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > 40)) {
+    if (moving || moved || needsDraw || (live && now - lastDraw > ambientMs) || (spriteIdling && now - lastDraw > (everyFrame ? 0 : 40))) {
       const staticBg = !moving && !globesMoved && !dioramaMoved && !needsDraw && !live;
       const bossBox = squareToBox(boss?.box() ?? null);
       const figureBox = figure?.box() ?? null;
@@ -769,7 +905,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       needsDraw = false;
     }
     // Anchors are tracked every frame while mounted (scroll/CSS transforms under the sticky sky).
-    if (live || moving || globes.active() || diorama?.active() || boss?.active() || figure?.active()) {
+    if (live || moving || globes.active() || diorama.active() || boss?.active() || figure?.active()) {
       frame = requestAnimationFrame(tick);
     }
   };
@@ -800,8 +936,8 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
     blend = shownSlot;
     globes.measure();
     globes.settle();
-    diorama?.measure();
-    diorama?.settle();
+    diorama.measure();
+    diorama.settle();
     street?.settle();
     boss?.measure();
     figure?.measure();
@@ -818,9 +954,11 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
   };
   const onRestored = () => {
     nebulaDirty = true;
+    groundPainted = "";
     globes.restore();
     // The street was painted once; a lost context took it, so paint it again.
     street?.restore();
+    diorama.restore();
     figure?.restore();
     redraw();
   };
@@ -877,14 +1015,14 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       if (motion === value) return;
       motion = value;
       globes.setMotion(value);
-      diorama?.setMotion(value);
+      diorama.setMotion(value);
       street?.setMotion(value);
       if (!value) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         settle();
         // Keep watching anchors so a still sky still follows layout and scrolling.
-        if (globes.active() || diorama?.active() || boss?.active() || figure?.active()) request();
+        if (globes.active() || diorama.active() || boss?.active() || figure?.active()) request();
       } else request();
     },
     setAmbient(value) {
@@ -898,7 +1036,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       observer.disconnect();
       stopWatching();
       globes.dispose();
-      diorama?.dispose();
+      diorama.dispose();
       street?.dispose();
       boss?.dispose();
       figure?.dispose();
@@ -907,6 +1045,7 @@ export function createWorldStage(canvas: HTMLCanvasElement): WorldStage | null {
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       nebulaTarget.dispose();
+      groundTarget.dispose();
       for (const slot of slots) slot.texture?.dispose();
       quad.dispose();
       scene.traverse((object) => {

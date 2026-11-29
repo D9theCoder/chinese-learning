@@ -98,9 +98,13 @@ export function useFragmentNavigation({
   useEffect(() => {
     const pending = pendingRef.current;
     if (!pending) return;
+    // This also runs on the very commit that asked for the slide, before it shows:
+    // keep waiting, or the target has no box to scroll to.
+    const slide = layout === "paged" ? findSlideForFragment(slides, pending.id) : null;
+    if (slide && slide.id !== activeSlideId) return;
     pendingRef.current = null;
     revealDomTarget(pending.id, pending.behavior);
-  }, [activeSlideId, layout, revealDomTarget]);
+  }, [activeSlideId, layout, slides, revealDomTarget]);
 }
 
 /** Lets fragment navigation use the reader's smooth scrolling. */

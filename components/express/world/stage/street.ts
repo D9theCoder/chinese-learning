@@ -39,6 +39,7 @@ import {
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { regionKits, type RegionKit } from "./biomes";
 import { loadModel, NOISE, seeded, UV_VERTEX } from "./kit";
+import { paintToon } from "./toon";
 
 /**
  * A planet's living lesson street (owner, 2026-11-26 & 2026-11-27: "the actual
@@ -141,7 +142,11 @@ void main() {
 }
 `;
 
-/** Grass verges, a worn dirt lane, warm pools under the lanterns, the far end lost in haze. */
+/**
+ * Grass verges, a paved lane with curb stones and fallen petals, warm pools
+ * under the lanterns that glint on the stones, the far end lost in haze. The
+ * ground is painted once into the baked street, so its detail costs no frames.
+ */
 const GROUND_FRAGMENT = /* glsl */ `
 uniform vec3 uGrass;
 uniform vec3 uShade;
@@ -155,21 +160,78 @@ uniform vec4 uPools[8];
 varying vec3 vWorld;
 varying float vDepth;
 ${NOISE}
+
+/** Paving stones in uneven courses: x is 1 on a stone, y its own tone, z its lit upper edge. */
+vec3 paving(vec2 p) {
+  p += (vec2(noise2(p * 2.3), noise2(p * 2.3 + 9.0)) - 0.5) * 0.09;
+  float row = floor(p.y * 3.2);
+  float wide = 2.3 + hash12(vec2(row, 5.0)) * 0.8;
+  float x = p.x * wide + hash12(vec2(row, 1.0)) * 7.0;
+  vec2 id = vec2(floor(x), row);
+  vec2 q = vec2(fract(x), fract(p.y * 3.2)) - 0.5;
+  vec2 size = vec2(0.44, 0.40) - vec2(hash12(id + 2.0), hash12(id + 4.0)) * 0.06;
+  vec2 d = abs(q) - size + 0.16;
+  float dist = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 0.16;
+  float soft = max(fwidth(p.y * 3.2), 0.025);
+  return vec3(1.0 - smoothstep(-soft, soft, dist), hash12(id), smoothstep(0.05, 0.38, q.y));
+}
+
+/** Short grass strokes in a jittered grid: +1 a lit blade, -1 a shaded one. */
+float blades(vec2 p) {
+  vec2 g = p * vec2(9.0, 6.0);
+  vec2 cell = floor(g);
+  float h = hash12(cell);
+  vec2 q = fract(g) - 0.5 - (vec2(hash12(cell + 3.1), hash12(cell + 7.7)) - 0.5) * 0.5;
+  q.x += q.y * (h - 0.5) * 0.9;
+  float blade = (1.0 - smoothstep(0.04, 0.10, abs(q.x))) * (1.0 - smoothstep(0.22, 0.34, abs(q.y)));
+  return blade * (h > 0.45 ? 1.0 : -1.0);
+}
+
 void main() {
   vec2 xz = vWorld.xz;
+  // Fine detail fades before it is too small to draw without shimmer.
+  float near = 1.0 - smoothstep(9.0, 22.0, vDepth);
+
   vec3 grass = mix(uShade, uGrass, smoothstep(0.3, 0.7, fbm2(xz * 0.45)));
   grass = mix(grass, uMoss, smoothstep(0.6, 0.78, fbm2(xz * 1.1 + 7.0)) * 0.7);
+  grass *= 1.0 + blades(xz) * 0.22 * near;
+
   float edge = uLane + (noise2(vec2(xz.y * 0.8, 3.0)) - 0.5) * 0.4;
-  float lane = smoothstep(edge + 0.1, edge - 0.1, abs(xz.x));
+  float across = abs(xz.x);
+  float lane = smoothstep(edge + 0.1, edge - 0.1, across);
   vec3 dirt = mix(uDirt * 0.72, uDirt, fbm2(xz * vec2(1.4, 0.45) + 3.0));
-  // A worn middle where feet go, and the odd flat stone.
-  dirt = mix(dirt, uDirt * 1.12, smoothstep(0.6, 0.1, abs(xz.x)) * 0.35);
-  dirt = mix(dirt, uDirt * 0.6, step(0.84, noise2(xz * 2.6)) * 0.5);
-  vec3 col = mix(grass, dirt, lane) * 0.6;
+  dirt *= 0.9 + 0.2 * noise2(xz * 14.0) * near + 0.1 * (1.0 - near);
+
+  // Flagstones down the middle, breaking up into earth towards the verges.
+  vec3 stone = paving(xz);
+  float laid = stone.x * smoothstep(edge - 0.02, edge - 0.45, across + (noise2(xz * 1.7) - 0.5) * 0.7);
+  vec3 flag = uDirt * (0.84 + 0.42 * stone.y) * (0.94 + 0.12 * noise2(xz * 8.0));
+  flag = mix(flag, vec3(dot(flag, vec3(0.333))), 0.35) * (1.0 + stone.z * 0.16);
+  vec3 path = mix(dirt * mix(1.0, 0.72, near), mix(dirt, flag, 0.4 + 0.6 * near), laid);
+  vec3 col = mix(grass, path, lane);
+
+  // A line of curb stones where lane meets grass.
+  vec2 curbAt = vec2((across - edge) * 7.0, xz.y * 4.2);
+  vec2 curbCell = vec2(floor(curbAt.y), sign(xz.x));
+  float curb = (1.0 - smoothstep(0.34, 0.46, abs(curbAt.x))) * (1.0 - smoothstep(0.36, 0.48, abs(fract(curbAt.y) - 0.5)));
+  col = mix(col, uDirt * (0.9 + 0.5 * hash12(curbCell)), curb * 0.75 * near);
+
+  // Petals and leaves blown into the gutters.
+  vec2 fall = xz * 7.0;
+  vec2 f = fract(fall) - 0.5 - (vec2(hash12(floor(fall) + 11.0), hash12(floor(fall) + 17.0)) - 0.5) * 0.6;
+  float seed = hash12(floor(fall));
+  float petal = step(0.9, seed) * (1.0 - smoothstep(0.10, 0.16, length(f * vec2(1.0, 1.9))));
+  float gutter = smoothstep(0.6, 0.05, abs(across - edge + 0.25));
+  col = mix(col, seed > 0.95 ? vec3(0.86, 0.30, 0.24) : vec3(0.92, 0.66, 0.30), petal * gutter * 0.85 * near);
+
+  col *= 0.6;
   for (int i = 0; i < 8; i++) {
     vec4 pool = uPools[i];
     vec2 d = xz - pool.xy;
     col += uLamp * pool.w * exp(-dot(d, d) / (pool.z * pool.z)) * 0.5;
+    // The stones are damp: a lantern's light streaks towards the viewer.
+    vec2 streak = vec2(d.x * 3.2, d.y - pool.z * 0.9);
+    col += uLamp * pool.w * exp(-dot(streak, streak) / (pool.z * pool.z * 1.6)) * laid * lane * stone.z * 0.55;
   }
   col = mix(col, uHaze, smoothstep(uHazeRange.x, uHazeRange.y, vDepth));
   gl_FragColor = vec4(col, 1.0);
@@ -365,6 +427,7 @@ function makeWillowWindMaterial(source: MeshToonMaterial, timeUniform: { value: 
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-willow-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -390,6 +453,7 @@ function makePineWindMaterial(source: MeshToonMaterial, timeUniform: { value: nu
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-pine-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -412,6 +476,7 @@ function makeRopeWindMaterial(source: MeshToonMaterial, timeUniform: { value: nu
   const mat = source.clone();
   mat.customProgramCacheKey = () => "street-rope-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader
@@ -441,6 +506,7 @@ function makeBannerWindMaterial(
   mat.side = DoubleSide;
   mat.customProgramCacheKey = () => "street-banner-wind";
   mat.onBeforeCompile = (shader) => {
+    paintToon(shader);
     shader.uniforms.uTime = timeUniform;
     shader.uniforms.uActive = activeUniform;
     shader.vertexShader = shader.vertexShader

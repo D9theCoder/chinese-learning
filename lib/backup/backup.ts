@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { LearningDatabase, db } from "@/lib/storage/db.client";
 import { learnerStoreNames, learnerStores, type LearnerStore } from "./stores";
+import { MAX_BACKUP_BYTES } from "./limits";
 
 const tables = learnerStoreNames;
 type RowsOf<S> = S extends { schema: infer T extends z.ZodType; optional: true }
@@ -38,7 +39,7 @@ export class BackupError extends Error {
   }
 }
 
-export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
+export { MAX_BACKUP_BYTES };
 
 export async function exportData(database: LearningDatabase = db) {
   const entries = await database.transaction("r", tables, () =>
