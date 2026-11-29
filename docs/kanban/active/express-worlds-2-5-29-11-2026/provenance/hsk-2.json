@@ -1,0 +1,825 @@
+{
+ "pictures": {
+  "hsk-2__r01__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: the entrance to a misty bamboo valley with a gate of lashed bamboo poles. Time and weather: misty sunrise, pale peach sky. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of mossy earth with bamboo leaves with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3521687899,
+   "width": 1536
+  },
+  "hsk-2__r01__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a stocky guardian golem built from bundled bamboo poles tied with red rope. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3499714413,
+   "width": 1536
+  },
+  "hsk-2__r01__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r01__boss"
+   ],
+   "seed": 1376081301,
+   "width": 1536
+  },
+  "hsk-2__r01__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: mossy earth with bamboo leaves. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 620926474,
+   "width": 1024
+  },
+  "hsk-2__r01__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall gate built from thick lashed bamboo poles with rope bindings and a thatched cap. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of misty sunrise, pale peach sky, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3972911157,
+   "width": 1536
+  },
+  "hsk-2__r01__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a bamboo guardhouse with a thatched roof. Top right: a small bamboo shrine. Bottom left: a dense bamboo grove. Bottom right: bundles of cut bamboo and rope coils. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of misty sunrise, pale peach sky, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2929658366,
+   "width": 2048
+  },
+  "hsk-2__r02__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a gorge with a giant wooden water wheel turning in white water. Time and weather: fresh morning light with water spray. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wet dark rocks and moss with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1208670042,
+   "width": 1536
+  },
+  "hsk-2__r02__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a golem made of a wooden water wheel with stone arms and splashing water hair. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3782311408,
+   "width": 1536
+  },
+  "hsk-2__r02__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r02__boss"
+   ],
+   "seed": 630949733,
+   "width": 1536
+  },
+  "hsk-2__r02__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: wet dark rocks and moss. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 479177423,
+   "width": 1024
+  },
+  "hsk-2__r02__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a giant wooden water wheel beside a waterfall with bamboo flumes. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of fresh morning light with water spray, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1966061108,
+   "width": 1536
+  },
+  "hsk-2__r02__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a stone and bamboo mill house. Top right: a bamboo water trough tower. Bottom left: ferns on wet rock. Bottom right: sacks of grain and a small millstone. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of fresh morning light with water spray, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 537923101,
+   "width": 2048
+  },
+  "hsk-2__r03__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a village of thatched bamboo stilt houses linked by rope walkways. Time and weather: warm hazy mid-morning. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of packed earth with straw with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2307131546,
+   "width": 1536
+  },
+  "hsk-2__r03__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a proud rooster spirit with straw-thatch feathers and a cinnabar comb. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1191605828,
+   "width": 1536
+  },
+  "hsk-2__r03__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r03__boss"
+   ],
+   "seed": 3191786250,
+   "width": 1536
+  },
+  "hsk-2__r03__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: packed earth with straw. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 200588940,
+   "width": 1024
+  },
+  "hsk-2__r03__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tall thatched stilt house with a wooden ladder and woven walls. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of warm hazy mid-morning, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3030477300,
+   "width": 1536
+  },
+  "hsk-2__r03__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small stilt cabin with a straw roof. Top right: a bamboo rope bridge walkway section. Bottom left: a banana plant cluster. Bottom right: drying racks of red chilies and woven baskets. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of warm hazy mid-morning, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3971616387,
+   "width": 2048
+  },
+  "hsk-2__r04__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: stepped green tea terraces up a mountainside under a blue sky. Time and weather: bright midday sun. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of terraced tea field soil with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2696879385,
+   "width": 1536
+  },
+  "hsk-2__r04__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a wise old clay teapot spirit with a long moustache of steam and a walking stick. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2191608010,
+   "width": 1536
+  },
+  "hsk-2__r04__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r04__boss"
+   ],
+   "seed": 3399885445,
+   "width": 1536
+  },
+  "hsk-2__r04__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: terraced tea field soil. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1872089925,
+   "width": 1024
+  },
+  "hsk-2__r04__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a tea drying pavilion with a curved roof on a stone terrace. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of bright midday sun, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2644147319,
+   "width": 1536
+  },
+  "hsk-2__r04__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a tea picker's cottage with a tiled roof. Top right: a stone tea stove with a kettle. Bottom left: rows of trimmed tea bushes. Bottom right: wide bamboo hats and tea baskets. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of bright midday sun, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3867084698,
+   "width": 2048
+  },
+  "hsk-2__r05__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a shady hollow with fallen logs and young bamboo shoots. Time and weather: dappled green shade. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of leaf litter and fallen bamboo with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1630651097,
+   "width": 1536
+  },
+  "hsk-2__r05__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a huge sleepy giant panda king wearing a crown of leaves, hugging a bamboo stalk. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 618021758,
+   "width": 1536
+  },
+  "hsk-2__r05__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r05__boss"
+   ],
+   "seed": 1359179498,
+   "width": 1536
+  },
+  "hsk-2__r05__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: leaf litter and fallen bamboo. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2028914438,
+   "width": 1024
+  },
+  "hsk-2__r05__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a huge hollow fallen tree trunk forming an archway covered in moss. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of dappled green shade, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1544856503,
+   "width": 1536
+  },
+  "hsk-2__r05__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a log cabin with a leaf roof. Top right: a nest platform of woven bamboo. Bottom left: young bamboo shoots. Bottom right: a basket of bamboo shoots and a wooden stool. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of dappled green shade, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 718604036,
+   "width": 2048
+  },
+  "hsk-2__r06__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a rope suspension bridge over a misty ravine in the rain. Time and weather: soft rainy afternoon, grey-green sky. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of rain-soaked planks and puddles with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4174619864,
+   "width": 1536
+  },
+  "hsk-2__r06__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: an old oil-paper umbrella spirit hopping on one leg with one big eye and a long tongue, cheeky not scary. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 356407779,
+   "width": 1536
+  },
+  "hsk-2__r06__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r06__boss"
+   ],
+   "seed": 647871514,
+   "width": 1536
+  },
+  "hsk-2__r06__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: rain-soaked wooden boards laid side by side. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 1097071555,
+   "width": 1024
+  },
+  "hsk-2__r06__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a long bamboo suspension bridge with rope rails over a ravine. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3321284022,
+   "width": 1536
+  },
+  "hsk-2__r06__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a rain shelter pavilion with a thatched roof. Top right: an umbrella maker's stall with open oil-paper umbrellas. Bottom left: broad wet taro leaves. Bottom right: a stand of closed oil-paper umbrellas and clay jars. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2757361895,
+   "width": 2048
+  },
+  "hsk-2__r07__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a reed marsh at night with a wooden boardwalk and swarms of fireflies. Time and weather: night, deep indigo with green fireflies. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark boardwalk planks over marsh water with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 962427672,
+   "width": 1536
+  },
+  "hsk-2__r07__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a tall elegant grey heron spirit with glowing firefly eyes and a reed staff. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3007926871,
+   "width": 1536
+  },
+  "hsk-2__r07__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r07__boss"
+   ],
+   "seed": 3174625397,
+   "width": 1536
+  },
+  "hsk-2__r07__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: dark weathered wooden boards laid side by side. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 1444474752,
+   "width": 1024
+  },
+  "hsk-2__r07__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a wooden boardwalk pavilion among tall reeds with hanging lamps. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of night, deep indigo with green fireflies, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 74979958,
+   "width": 1536
+  },
+  "hsk-2__r07__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a fisher's hut on stilts. Top right: a small moored sampan. Bottom left: tall reeds and lily pads. Bottom right: a fishing net on poles and a jar of fireflies. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of night, deep indigo with green fireflies, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1760559225,
+   "width": 2048
+  },
+  "hsk-2__r08__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: steep warm cliffs with vines, ledges and peach trees. Time and weather: golden hour on warm cliffs. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of ochre cliff rock with vines with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2862976990,
+   "width": 1536
+  },
+  "hsk-2__r08__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a mischievous golden monkey spirit juggling peaches, long tail, cheeky grin. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1157702334,
+   "width": 1536
+  },
+  "hsk-2__r08__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r08__boss"
+   ],
+   "seed": 3484184324,
+   "width": 1536
+  },
+  "hsk-2__r08__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: warm ochre rock with fine cracks. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. The whole picture is only this one surface material, evenly covered from edge to edge.",
+   "refs": [],
+   "seed": 2309038161,
+   "width": 1024
+  },
+  "hsk-2__r08__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a rock arch on a cliff draped with vines and a peach tree on top. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of golden hour on warm cliffs, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2541809328,
+   "width": 1536
+  },
+  "hsk-2__r08__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a cliff ledge shrine. Top right: a wooden lookout platform. Bottom left: a peach tree heavy with fruit. Bottom right: a basket spilling ripe peaches and a rope ladder. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of golden hour on warm cliffs, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2983203541,
+   "width": 2048
+  },
+  "hsk-2__r09__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a bamboo grove where flutes hang from branches and sway in the wind. Time and weather: breezy evening, soft coral sky. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of soft grass with bamboo leaves with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1798000670,
+   "width": 1536
+  },
+  "hsk-2__r09__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a lanky spirit made of a giant bamboo flute with finger-hole eyes and flowing red tassels. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3816171786,
+   "width": 1536
+  },
+  "hsk-2__r09__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r09__boss"
+   ],
+   "seed": 1409885035,
+   "width": 1536
+  },
+  "hsk-2__r09__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: soft grass with bamboo leaves. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2665100306,
+   "width": 1024
+  },
+  "hsk-2__r09__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a giant bamboo flute rack under a curved roof with many hanging flutes. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Cool, slightly dim colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1443770736,
+   "width": 1536
+  },
+  "hsk-2__r09__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a flute teacher's cottage. Top right: a stone seat with a music stand. Bottom left: slender swaying bamboo. Bottom right: a table of carved bamboo flutes with red tassels. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Cool, slightly dim colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2105152075,
+   "width": 2048
+  },
+  "hsk-2__r10__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a tall waterfall behind a small stone shrine with steps in blue mist. Time and weather: cool blue mist. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of wet mossy stone with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2344821492,
+   "width": 1536
+  },
+  "hsk-2__r10__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: an ancient turtle spirit carrying a tiny shrine on its mossy shell. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3125046343,
+   "width": 1536
+  },
+  "hsk-2__r10__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r10__boss"
+   ],
+   "seed": 339132543,
+   "width": 1536
+  },
+  "hsk-2__r10__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: wet mossy stone. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3720079735,
+   "width": 1024
+  },
+  "hsk-2__r10__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a small stone shrine with a curved roof before a tall waterfall. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3068543898,
+   "width": 1536
+  },
+  "hsk-2__r10__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a monk's hut with a tiled roof. Top right: stone incense burner. Bottom left: orchids on mossy rock. Bottom right: prayer ribbons on a wooden frame and a bronze bell. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1968053539,
+   "width": 2048
+  },
+  "hsk-2__r11__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a glen of giant glowing mushrooms at twilight. Time and weather: glowing twilight, teal and violet. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of dark soil with glowing moss with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 1246625076,
+   "width": 1536
+  },
+  "hsk-2__r11__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a motherly mushroom spirit with a wide spotted cap like a hat and a shawl. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 473130995,
+   "width": 1536
+  },
+  "hsk-2__r11__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r11__boss"
+   ],
+   "seed": 2408811536,
+   "width": 1536
+  },
+  "hsk-2__r11__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: dark soil with glowing moss. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Cool, slightly dim colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3401645364,
+   "width": 1024
+  },
+  "hsk-2__r11__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a giant mushroom with a little door and glowing windows. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of glowing twilight, teal and violet, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2003344474,
+   "width": 1536
+  },
+  "hsk-2__r11__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a mushroom-cap cottage. Top right: a mushroom gathering shed. Bottom left: a cluster of small glowing mushrooms. Bottom right: a woven basket of mushrooms and a lantern. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of glowing twilight, teal and violet, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3118734781,
+   "width": 2048
+  },
+  "hsk-2__r12__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a basket weavers' yard with split bamboo, half-woven baskets and drying frames. Time and weather: warm morning. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of swept earth with bamboo shavings with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3551501109,
+   "width": 1536
+  },
+  "hsk-2__r12__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a golem woven entirely from bamboo baskets with a basket helmet. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 769359214,
+   "width": 1536
+  },
+  "hsk-2__r12__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r12__boss"
+   ],
+   "seed": 4161625824,
+   "width": 1536
+  },
+  "hsk-2__r12__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: swept earth with bamboo shavings. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4081959409,
+   "width": 1024
+  },
+  "hsk-2__r12__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a large open weaving pavilion hung with baskets. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of warm morning, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4002085467,
+   "width": 1536
+  },
+  "hsk-2__r12__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a weaver's house with woven bamboo walls. Top right: a bamboo splitting bench. Bottom left: a clump of golden bamboo. Bottom right: stacks of woven baskets and coils of split bamboo. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of warm morning, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 929765982,
+   "width": 2048
+  },
+  "hsk-2__r13__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a high grassy ridge with many traditional kites flying. Time and weather: clear windy blue sky. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of windswept grass on a ridge with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 304170229,
+   "width": 1536
+  },
+  "hsk-2__r13__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a long colourful centipede dragon kite spirit with round segmented body and a friendly painted face. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2343335642,
+   "width": 1536
+  },
+  "hsk-2__r13__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r13__boss"
+   ],
+   "seed": 1671959183,
+   "width": 1536
+  },
+  "hsk-2__r13__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: windswept grass on a ridge. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 3828798898,
+   "width": 1024
+  },
+  "hsk-2__r13__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a kite maker's tower with colourful kites on poles. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 788800923,
+   "width": 1536
+  },
+  "hsk-2__r13__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a hilltop hut with prayer streamers. Top right: a kite workbench. Bottom left: wind-blown grass tufts. Bottom right: spools of kite string and painted kite frames. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4223736512,
+   "width": 2048
+  },
+  "hsk-2__r14__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: an autumn bamboo grove with yellow leaves falling. Time and weather: autumn afternoon, amber light. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of fallen yellow bamboo leaves with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 991580534,
+   "width": 1536
+  },
+  "hsk-2__r14__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a friendly-faced straw scarecrow spirit with a woven hat and patched cloth coat. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1309362260,
+   "width": 1536
+  },
+  "hsk-2__r14__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r14__boss"
+   ],
+   "seed": 389085952,
+   "width": 1536
+  },
+  "hsk-2__r14__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: fallen yellow bamboo leaves. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2153232507,
+   "width": 1024
+  },
+  "hsk-2__r14__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a wooden harvest gate among golden bamboo. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of autumn afternoon, amber light, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 104804376,
+   "width": 1536
+  },
+  "hsk-2__r14__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a woodcutter's cabin. Top right: a straw stack shed. Bottom left: yellow-leaved bamboo. Bottom right: a wheelbarrow of leaves and a rake. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of autumn afternoon, amber light, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 4043576281,
+   "width": 2048
+  },
+  "hsk-2__r15__backdrop": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. A scenic background painting for a level of the game, set in Bamboo Reach: a mountain summit pavilion above a sea of clouds at sunrise. Time and weather: sunrise above a sea of clouds. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Composition: the main landmark stands in the middle of the upper half; the lower third is a calm, flat, open stretch of summit stone paving with nothing standing on it, kept free for game characters; scenery frames the left and right sides; seen from a slightly raised viewpoint with a clear horizon. No people, no characters. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 4204039862,
+   "width": 1536
+  },
+  "hsk-2__r15__boss": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single boss monster character for a cute game: a grumpy majestic wind-chime spirit with a bronze bell body and long swaying bamboo chime arms. Chibi proportions with a big head and large expressive eyes, fierce determined angry eyebrows, a bold standing pose, facing the viewer. The full body is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. No aura. Accent colours from: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3900457952,
+   "width": 1536
+  },
+  "hsk-2__r15__boss_calm": {
+   "height": 1536,
+   "prompt": "Edit <Picture 1>. Keep exactly the same character with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: its mood is now calm, friendly and happy, with soft closed smiling eyes and a warm smile; its body, pose, and everything it holds or carries stay exactly where they are.",
+   "refs": [
+    "out:hsk-2__r15__boss"
+   ],
+   "seed": 2358622063,
+   "width": 1536
+  },
+  "hsk-2__r15__ground": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: summit stone paving. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Muted colours, so that game sprites placed on it stand out. Soft, warm colours. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2536287288,
+   "width": 1024
+  },
+  "hsk-2__r15__landmark": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a grand multi-tier summit pavilion with bronze wind chimes. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The object itself stays clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3350327256,
+   "width": 1536
+  },
+  "hsk-2__r15__props": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a summit temple house. Top right: a stone lantern pavilion. Bottom left: a twisted summit pine. Bottom right: a large frame of bronze wind chimes. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Soft, warm colours. The objects stay clearly lit and readable, with nothing painted behind. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1034818375,
+   "width": 2048
+  },
+  "hsk-2__shared__clutter": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a small cluster of mossy river rocks. Top right: a tuft of green mountain grass. Bottom left: a small patch of white and red wild flowers. Bottom right: a scatter of pale pebbles and fallen bamboo leaves. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even dark grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1040973489,
+   "width": 2048
+  },
+  "hsk-2__shared__extras": {
+   "height": 2048,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A game sprite sheet of exactly four separate objects in a two by two grid, one object centred in each quarter of the picture, with wide empty gaps so that no object touches another or the edges. Top left: a short fence section of lashed bamboo poles. Top right: a small stone lamp with a bamboo cap. Bottom left: a round green shrub. Bottom right: a stack of bamboo baskets. All four are drawn in the same slightly raised three-quarter view and painting style. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. There are no grid lines. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of soft daylight, while the objects stay clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 1451917438,
+   "width": 2048
+  },
+  "hsk-2__shared__marker_off": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of a bent bamboo pole holding an unlit, dull bamboo tube lamp. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3456762740,
+   "width": 1024
+  },
+  "hsk-2__shared__marker_on": {
+   "height": 1024,
+   "prompt": "Edit <Picture 1>. Keep exactly the same object with the identical design, colours, size, position and framing, and the same flat plain background. Change only this: the bamboo tube lamp now glows brightly with warm golden light.",
+   "refs": [
+    "out:hsk-2__shared__marker_off"
+   ],
+   "seed": 1784025861,
+   "width": 1024
+  },
+  "hsk-2__shared__pad": {
+   "height": 1024,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one flat round stepping stone made of pale river stone bound with lashed split bamboo: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 2629893125,
+   "width": 1024
+  },
+  "hsk-2__shared__path": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: round green and tan bamboo canes lashed side by side, with thin dark gaps between them. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing lies on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2875138245,
+   "width": 1024
+  },
+  "hsk-2__shared__platform": {
+   "height": 1536,
+   "prompt": "Hand painted 2.5D art for a cute mobile adventure game: confident clean dark outlines, soft cel shading with warm rim light, chunky rounded readable shapes, tidy detail, rich harmonious colour. Copy only the painting style of <Picture 1> (outline weight and soft shading), never its subject, objects or colours. A single isolated game sprite of one large round raised arena platform made of pale river stone bound with lashed split bamboo, with a carved rim and a flat empty top face that appears as a wide ellipse. Slightly raised three-quarter view. The whole object is visible and centred with a wide empty margin on every side. The background is one completely flat, plain, even light grey colour with no gradient, no floor, no cast shadow and no scenery. Colour palette: fresh bamboo greens, cinnabar red accents, straw thatch, pale river stone, soft mist. Colour mood of soft daylight, while the object itself stays clearly lit and readable. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [
+    "style.png"
+   ],
+   "seed": 3232568843,
+   "width": 1536
+  },
+  "hsk-2__shared__water": {
+   "height": 1024,
+   "prompt": "A close-up painting of a plain ground surface for a hand painted game: a calm jade-green mountain stream with gentle clear ripples. The camera looks straight down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the picture, spread unevenly and naturally, with flat even lighting. Nothing floats on it. Soft painted brush shapes, low contrast. There is absolutely no text, no letters, no numbers, no writing and no calligraphy anywhere; every sign, banner, tag, scroll, dial and stone is blank.",
+   "refs": [],
+   "seed": 2149725407,
+   "width": 1024
+  }
+ },
+ "tools": [
+  "ComfyUI, minimax_h3_image_pruned_int8_convrot.safetensors (MiniMax-H3-Image Community License), Qwen3-VL 32B int8 text encoder"
+ ]
+}
