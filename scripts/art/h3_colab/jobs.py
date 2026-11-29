@@ -101,14 +101,13 @@ def sheet(name: str, items: tuple, palette: str, light: str, refs: list[str]) ->
 
 
 def texture(name: str, subject: str, extra: str) -> dict:
-    # Asking for a "tileable texture" got a picture of copied tiles, and a world palette
-    # that names sails or roof tiles got them painted in. Ask for one plain surface.
+    # Every extra noun gets painted. "A tileable texture" drew copied tiles, a world
+    # palette drew sails, a list of blank things drew dials, and "sprites placed on it"
+    # drew a figure standing there. Name the material and nothing else.
     prompt = (
-        f"A close-up painting of a plain ground surface for a hand painted game: {subject}. The camera looks straight "
-        f"down from directly above and the surface fills the whole picture from edge to edge, like a floor seen from "
-        f"overhead. Quiet, fine, irregular detail of the surface material only, all of it tiny compared with the "
-        f"picture, spread unevenly and naturally, with flat even lighting. {extra} Soft painted brush shapes, low "
-        f"contrast. {NO_TEXT}"
+        f"A flat painted texture of {subject}, seen straight from above and filling the whole square picture from edge "
+        f"to edge. Only fine, small, irregular detail of the material itself, spread unevenly, with flat even lighting. "
+        f"{extra} Soft painted brush shapes, low contrast. An empty surface."
     )
     return job(name, prompt, 1024, "plate")
 
@@ -155,14 +154,14 @@ def boss(prefix: str, creature: str, palette: str, refs: list[str]) -> list[dict
 def shared(world_id: str, refs: list[str]) -> list[dict]:
     world = WORLDS[world_id]
     prefix = f"{world_id}__shared"
-    jobs = [texture(f"{prefix}__water", world["water"], "Nothing floats on it.")]
+    jobs = [texture(f"{prefix}__water", world["water"], "")]
     if world_id == "hsk-1":
         return jobs
     light = "soft daylight"
     tones = world.get("tones", world["palette"])
     off, on = world["marker"]
     jobs += [
-        texture(f"{prefix}__path", world["path"], "Nothing lies on it."),
+        texture(f"{prefix}__path", world["path"], ""),
         single(
             f"{prefix}__pad",
             f"one flat round stepping stone made of {world['stone']}: a low thick circular disc whose flat, plain, empty top face appears as a wide ellipse",
@@ -191,7 +190,7 @@ def chapter(world_id: str, row: tuple, refs: list[str]) -> list[dict]:
     if prefix == "hsk-1__r01":
         return jobs
     jobs += [
-        texture(f"{prefix}__ground", ground, f"Muted colours, so that game sprites placed on it stand out. {floor_mood(light)}"),
+        texture(f"{prefix}__ground", ground, f"Muted, calm colours. {floor_mood(light)}"),
         single(f"{prefix}__landmark", landmark, tones, light, 1536, refs),
         sheet(f"{prefix}__props", (house, hut, plant, prop), tones, light, refs),
         *boss(prefix, creature, world["palette"], refs),
