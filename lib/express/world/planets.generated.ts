@@ -12,7 +12,7 @@ export interface ExpressPlanets {
       id: string;
       hskLevel: number;
       title: string;
-      status: "published" | "locked";
+      status: "published" | "preview" | "locked";
       bookIds: string[];
       artId: string;
       /**
@@ -24,7 +24,7 @@ export interface ExpressPlanets {
       id: string;
       hskLevel: number;
       title: string;
-      status: "published" | "locked";
+      status: "published" | "preview" | "locked";
       bookIds: string[];
       artId: string;
       /**

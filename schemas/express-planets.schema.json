@@ -17,7 +17,7 @@
           "id": { "type": "string", "pattern": "^hsk-[1-9][0-9]?$" },
           "hskLevel": { "type": "integer", "minimum": 1, "maximum": 99 },
           "title": { "type": "string", "minLength": 1, "maxLength": 60 },
-          "status": { "enum": ["published", "locked"] },
+          "status": { "enum": ["published", "preview", "locked"] },
           "bookIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },
           "artId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
           "wordListPath": { "type": "string", "minLength": 1, "description": "Optional: a word list defining which words count as this HSK level. Unused while the book's own words are kept as taught." }

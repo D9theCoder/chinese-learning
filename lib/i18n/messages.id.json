@@ -1416,5 +1416,9 @@
   "This study content could not be opened right now. Try reloading the page.": "Materi belajar ini tidak dapat dibuka saat ini. Coba muat ulang halaman.",
   "This lesson or item could not be found in your course materials.": "Pelajaran atau item ini tidak ditemukan dalam materi kursus Anda.",
   "Your lessons could not be loaded right now. Check your connection and try reloading.": "Pelajaran Anda tidak dapat dimuat saat ini. Periksa koneksi Anda lalu coba muat ulang.",
-  "Provinces, from the first region up": "Provinsi, dari wilayah pertama ke atas"
+  "Provinces, from the first region up": "Provinsi, dari wilayah pertama ke atas",
+  "Lessons coming later": "Pelajaran segera hadir",
+  "{title}, lessons coming later": "{title}, pelajaran hadir nanti",
+  "This world has no lessons yet. Look around; they are coming later.": "Dunia ini belum punya pelajaran. Lihat-lihat dulu; pelajarannya hadir nanti.",
+  "Explore {title}": "Jelajahi {title}"
 }

@@ -9,7 +9,7 @@ const shape = (nodes: ReturnType<typeof regionNodes>) =>
   nodes.map((node) => (node.kind === "level" ? `L${node.index}` : node.kind === "assessment" ? `A${node.index}` : "BOSS")).join(" ");
 
 describe("planet configuration", () => {
-  it("publishes HSK 1 from the mounted book and locks the rest", () => {
+  it("publishes HSK 1 from the mounted book, previews HSK 2 to 5 and locks the rest", () => {
     const planets = buildPlanets(configs, catalog.books);
     const hsk1 = planets[0];
     expect(hsk1).toMatchObject({ id: "hsk-1", status: "published", bookIds: ["dc2-ec1"] });
@@ -17,7 +17,7 @@ describe("planet configuration", () => {
     expect(hsk1.regions[0]).toMatchObject({ id: "hsk-1-r01", lessonId: "dc2-ec1-l01", order: 1, lessonNumber: 1 });
     expect(hsk1.regions[14]).toMatchObject({ id: "hsk-1-r15", lessonId: "dc2-ec1-l15" });
     for (const locked of planets.slice(1)) {
-      expect(locked.status).toBe("locked");
+      expect(locked.status).toBe(locked.id === "hsk-6" ? "locked" : "preview");
       expect(locked.regions).toEqual([]);
     }
   });

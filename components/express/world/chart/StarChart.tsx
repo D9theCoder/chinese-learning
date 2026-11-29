@@ -154,16 +154,24 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
             const spot = layout.slots[slot];
             const isCurrent = planet.id === currentId;
             const open = isPlanetOpen(planet);
+            // A preview world is walked through like any other; its lessons come later.
+            const preview = planet.status === "preview";
             const labelOffset = isCurrent ? layout.frame / 2 + 3 : spot.size / 2 + 6;
             const place: CSSProperties = { left: pct(spot.x, layout.width), top: pct(spot.y, layout.height) };
             return (
               <li key={planet.id} className="pointer-events-none absolute inset-0">
-                {open ? (
+                {open || preview ? (
                   <Link
-                    href="/express"
+                    href={preview ? `/express/${planet.id}` : "/express"}
                     transitionTypes={["world-in"]}
                     onClick={isCurrent ? onTravel : undefined}
-                    aria-label={isCurrent ? t("{title}, you are here", { title: planet.title }) : planet.title}
+                    aria-label={
+                      isCurrent
+                        ? t("{title}, you are here", { title: planet.title })
+                        : preview
+                          ? t("{title}, lessons coming later", { title: planet.title })
+                          : planet.title
+                    }
                     aria-current={isCurrent ? "location" : undefined}
                     className={cn(
                       "pointer-events-auto absolute block -translate-1/2 rounded-full transition-transform duration-500 ease-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow",
@@ -207,7 +215,7 @@ function Stage({ layout, className, planets, currentId, traveling, onTravel, onL
                     {planet.title}
                   </p>
                   <p className="m-0 mt-1 text-(length:--type-micro) text-on-night-muted">
-                    {isCurrent ? t("You are here") : open ? "" : t("Coming later")}
+                    {isCurrent ? t("You are here") : open ? "" : preview ? t("Lessons coming later") : t("Coming later")}
                   </p>
                 </div>
               </li>

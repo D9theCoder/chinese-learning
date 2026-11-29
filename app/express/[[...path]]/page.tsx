@@ -5,6 +5,9 @@ import { RegionScreen } from "@/components/express/world/region/RegionScreen";
 import { StarChart } from "@/components/express/world/chart/StarChart";
 import { Landing } from "@/components/express/world/landing/Landing";
 import { WorldPlayerRoute } from "@/components/express/world/player/WorldPlayerRoute";
+import { PreviewLanding } from "@/components/express/world/preview/PreviewLanding";
+import { PreviewRegion } from "@/components/express/world/preview/PreviewRegion";
+import { PreviewStage } from "@/components/express/world/preview/PreviewStage";
 import { WorldLoading } from "@/components/express/world/stage/WorldStageHost";
 import { getExpressSource } from "@/lib/express/catalog.server";
 import { createExpressService } from "@/lib/express/projection.server";
@@ -12,6 +15,7 @@ import { categoryLabels, type GrammarCategory } from "@/lib/express/types";
 import { isExpressPagePath, isStarChartPath, isWorldPlayerPath, parseWorldPath, resolveExpressEntry } from "@/lib/express/routes";
 import { readRegionContent } from "@/lib/express/world/content.server";
 import { regionKey } from "@/lib/express/world/planets";
+import { PREVIEW_LEVELS, previewChapter } from "@/lib/express/world/preview";
 import planetFile from "@/lib/express/world/planets.json";
 import { text } from "@/lib/corpus/content";
 
@@ -26,6 +30,10 @@ export async function generateMetadata({ params, searchParams }: {
     if (!planet) return { title: "Express Learn" };
     if (world.kind === "planet" || planet.status === "locked") {
       return { title: `${planet.title} · Express Learn` };
+    }
+    if (planet.status === "preview") {
+      const chapter = previewChapter(world.planetId, world.order);
+      return { title: `${chapter?.title ?? planet.title} · ${planet.title} · Express Learn` };
     }
     if (world.kind === "region") {
       try {
@@ -113,6 +121,23 @@ export default async function Page({ params, searchParams }: {
   if (entry.kind === "redirect") redirect(entry.href);
   if (entry.kind === "map") {
     return <WorldScreen key={`world:${path.join("/")}`}><Landing planetId={entry.planetId} /></WorldScreen>;
+  }
+  // A preview world has its scenes but no lessons: its screens never touch the corpus.
+  const previewPath = parseWorldPath(path);
+  const preview = previewPath && planetFile.planets.find((planet) => planet.id === previewPath.planetId && planet.status === "preview");
+  if (previewPath && preview) {
+    if (previewPath.kind === "planet") {
+      return <WorldScreen key={`world:${path.join("/")}`}><PreviewLanding planetId={preview.id} title={preview.title} /></WorldScreen>;
+    }
+    const levels = previewPath.kind === "level" ? previewPath.index <= PREVIEW_LEVELS : previewPath.kind !== "assessment" || previewPath.index === 1;
+    if (!previewChapter(preview.id, previewPath.order) || !levels) notFound();
+    return (
+      <WorldScreen key={`world:${path.join("/")}`}>
+        {previewPath.kind === "region"
+          ? <PreviewRegion planetId={preview.id} order={previewPath.order} />
+          : <PreviewStage route={previewPath} />}
+      </WorldScreen>
+    );
   }
   if (isWorldPlayerPath(path)) {
     const world = parseWorldPath(path);

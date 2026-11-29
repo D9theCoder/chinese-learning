@@ -4,7 +4,7 @@
  * and free of PixiJS and three.js. The files are packed by
  * `scripts/art/h3_colab/pack_chapters.py`.
  */
-export const paintedPlanets: ReadonlySet<string> = new Set(["hsk-1"]);
+export const paintedPlanets: ReadonlySet<string> = new Set(["hsk-1", "hsk-2", "hsk-3", "hsk-4", "hsk-5"]);
 
 /** `hsk-1-r03` or `r03` -> `r03`; null for a key that names no chapter. */
 export const chapterOf = (key: string) => /(?:^|-)(r\d{2,3})$/.exec(key)?.[1] ?? null;
