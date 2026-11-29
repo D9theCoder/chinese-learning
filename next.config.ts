@@ -67,6 +67,12 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        // Express world art keeps its file names between releases, so it is never immutable:
+        // reused for an hour, then served from cache for a week while it revalidates.
+        source: "/world/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
