@@ -62,6 +62,20 @@ assets and the shaders too (for blender + three js)". That is the script-built
 Blender models and the three.js shaders and scenes of the default 3D world. One
 item per commit, rendered and checked before reporting.
 
+Done: the toon surface, the Lantern Haven kit, the street paving, the country
+map, the planets (and their stills), the Gate Lantern (and its stills), the boss
+effects, the evening sky and the trail ground. Checked with software WebGL, phone
+and desktop, light theme and reduced motion, with the types, lint, unit tests and
+13 Express browser tests passing. The co-worker has not reviewed the renders, and
+nothing was tried on a real phone or GPU. The Gate Lantern's triangle budget was
+raised from 10,000 to 20,000 (18,500 used).
+
+Left alone: the A Zhu and Xiao Deng Blender models. Their shipped pictures are
+crops of generated turnaround art and the app loads neither model, so more detail
+there would not be seen. (`render_cast_stills.py` and `pack_cast_stills.py` can
+still render both, at other sizes; running them without `boss` would replace the
+generated pictures.)
+
 ## Performance work owed
 
 Branch `perf/performance-optimization` holds the earlier performance pass. Still
@@ -76,3 +90,10 @@ to do before it is called verified:
 - Re-measure against `master` (temporary worktree `scratchpad/perf/base`), then
   remove it and the subagent worktrees (keep their branches).
 - Impeccable detector on changed UI files, its update notice and closing sentence.
+- Measure what the added 3D detail costs, against the commit before it
+  (`e89112b~1`). Drawn every frame: the sea, the pond, the planets, the boss and
+  its effects. Paid on each repaint of the cached trail (scrolling, hopping,
+  lighting a lantern): the ground, mound and path shaders, the tufts and the
+  toon mottling. Painted or baked once: the sky and the street.
+- Model downloads grew: the kit 648 KB to 1,177 KB (gzip 137 to 343), the Gate
+  Lantern 224 KB to 752 KB (gzip 94 to 232). Check the load on a phone network.
