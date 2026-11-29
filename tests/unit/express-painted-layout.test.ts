@@ -14,6 +14,7 @@ import {
 import { ribbonPositions, samplePath, SQUASH, walkedPositions } from "@/components/express/world/stage/painted/path";
 import type { WorldNodeRecord } from "@/lib/storage/db.client";
 import { regionProgress } from "@/lib/express/world/progress";
+import { previewProgress } from "@/lib/express/world/preview";
 import { buildTrail, type Trail } from "@/lib/express/world/trail";
 
 const frame = (w: number, h: number, ax = 0.5, ay = 0.96, lights?: [number, number][]) => ({ w, h, ax, ay, lights });
@@ -226,5 +227,42 @@ describe("painted path", () => {
       expect(pair[1]).toBeCloseTo(points[1].y);
       expect(pair[3]).toBeCloseTo(points[1].y);
     }
+  });
+});
+
+describe("a chapter's own landmark", () => {
+  // As pack_chapters.py sizes it. A preview trail has one shadow duel, a lesson
+  // chapter two, so their first bends turn opposite ways.
+  const frames: Frames = { ...FRAMES, gate: frame(200, 215, 0.5, 0.9) };
+  const shapes = {
+    lessons: () => regionProgress("hsk-1-r04", 6, new Map()),
+    preview: () => previewProgress("hsk-2", 4),
+  };
+  const sizes = { phone: [360, 412], desktop: [1095, 1225] } as const;
+  const asked = (["phone", "desktop"] as const).flatMap((layout) =>
+    sizes[layout].flatMap((width) => (["lessons", "preview"] as const).map((shape) => ({ layout, width, shape }))),
+  );
+
+  it.each(asked)("stands whole on the stage, clear of the stops: $shape, $layout $width px", ({ layout, width, shape }) => {
+    const model = buildTrail({ planetId: "hsk-2", order: 4, progress: shapes[shape](), levelTitles: new Map(), session: null, t: (key) => key });
+    const desktop = layout === "desktop";
+    const route = desktop ? model.desktop : model.phone;
+    const plan: PlanInput = {
+      regionKey: "hsk-2-r04",
+      desktop,
+      width,
+      height: route.height,
+      floor: desktop ? Math.max(route.height, 743) : route.height,
+      points: route.points.map((point) => ({ x: (point.x / 100) * width, y: point.y })),
+      stops: stopsOf(model),
+      frames,
+    };
+    const gate = planTrail(plan).gate;
+    expect(gate).not.toBeNull();
+    const box = spriteBox(frames.gate!, gate!.x, gate!.y, gate!.scale);
+    expect(box.x0).toBeGreaterThanOrEqual(0);
+    expect(box.x1).toBeLessThanOrEqual(width);
+    const solid = { x0: box.x0 + 4, y0: box.y0 + 3, x1: box.x1 - 4, y1: box.y1 };
+    expect(keepOut(plan).filter((other) => overlaps(solid, other))).toEqual([]);
   });
 });

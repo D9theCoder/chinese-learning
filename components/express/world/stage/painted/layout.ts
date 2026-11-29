@@ -180,20 +180,53 @@ const CHAPTER_LANDMARK: Landmark = {
 
 const landmarkFor = (input: PlanInput) => LANDMARKS[input.regionKey] ?? CHAPTER_LANDMARK;
 
+/** Half the road's width, as far as a landmark has to stand off it. */
+const ROAD_CLEAR = 18;
+
+/** Whether the straight road between two stops runs under the box. */
+function onRoad(box: Box, points: readonly Point[]): boolean {
+  return points.slice(1).some((to, index) => {
+    const from = points[index]!;
+    return Array.from({ length: 17 }, (_, step) => step / 16).some((part) => {
+      const x = from.x + (to.x - from.x) * part;
+      const y = from.y + (to.y - from.y) * part;
+      return x > box.x0 - ROAD_CLEAR && x < box.x1 + ROAD_CLEAR && y > box.y0 && y < box.y1;
+    });
+  });
+}
+
 function planGate(input: PlanInput, keep: readonly Box[]): Placed | null {
   const landmark = landmarkFor(input);
   const first = input.points[0];
   const frame = input.frames[landmark.name];
   if (!first || !frame) return null;
   const toward = landmark.through || first.x < input.width / 2 ? 1 : -1;
-  for (const spot of input.desktop ? landmark.desktop : landmark.phone) {
-    // Where there is little ground below, the gate climbs to keep its feet in view.
-    const y = Math.min(first.y + spot.dy, input.floor - 8);
-    const gate = { name: landmark.name, x: first.x + toward * spot.dx, y, scale: spot.scale };
+  const spots = input.desktop ? landmark.desktop : landmark.phone;
+  // Where there is little ground below, the gate climbs to keep its feet in view.
+  const placed = (x: number, dy: number, scale: number) => ({ name: landmark.name, x, y: Math.min(first.y + dy, input.floor - 8), scale });
+  // The frame's corners are empty: only its middle must stay off the stops.
+  const solidOf = (box: Box) => ({ x0: box.x0 + 4, y0: box.y0 + 3, x1: box.x1 - 4, y1: box.y1 });
+  const clear = (box: Box) => !keep.some((other) => overlaps(solidOf(box), other));
+  // A chapter's landmark is what tells it apart, so it is always shown whole.
+  const whole = (box: Box) => landmark.through || (box.x0 >= 0 && box.x1 <= input.width);
+  for (const spot of spots) {
+    const gate = placed(first.x + toward * spot.dx, spot.dy, spot.scale);
     const box = spriteBox(frame, gate.x, gate.y, gate.scale);
-    // The frame's corners are empty: only its middle must stay off the stops.
-    const solid = { x0: box.x0 + 4, y0: box.y0 + 3, x1: box.x1 - 4, y1: box.y1 };
-    if (!keep.some((other) => overlaps(solid, other))) return gate;
+    if (whole(box) && clear(box)) return gate;
+  }
+  if (landmark.through) return null;
+  // No composed spot fits this trail's bends: take the clear one nearest the first
+  // choice, shrinking only when nothing fits.
+  const wanted = first.x + toward * spots[0]!.dx;
+  const columns = Array.from({ length: Math.floor(input.width / 8) + 1 }, (_, i) => i * 8).sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted));
+  for (const size of [1, 0.8, 0.65, 0.5]) {
+    for (const dy of [...spots.map((spot) => spot.dy), -40, -110]) {
+      for (const x of columns) {
+        const gate = placed(x, dy, spots[0]!.scale * size);
+        const box = spriteBox(frame, gate.x, gate.y, gate.scale);
+        if (whole(box) && clear(box) && !onRoad(solidOf(box), input.points)) return gate;
+      }
+    }
   }
   return null;
 }
