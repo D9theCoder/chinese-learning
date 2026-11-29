@@ -80,6 +80,12 @@ float fbm3(vec3 p) {
   }
   return sum;
 }
+float fbm3Low(vec3 p) {
+  return 0.57 * noise3(p) + 0.29 * noise3(p * 2.03 + 17.1) + 0.14 * noise3(p * 4.12 + 51.9);
+}
+float tone(vec3 c) {
+  return dot(c, vec3(0.299, 0.587, 0.114));
+}
 vec3 spinY(vec3 v, float a) {
   float c = cos(a);
   float s = sin(a);
@@ -109,31 +115,61 @@ void main() {
   if (abs(dy2) < abs(dy.x)) dy.x = dy2;
   vec3 albedo = textureGrad(uMap, uv, dx, dy).rgb;
 
+  // Relief: the map's light and dark read as height, so ranges catch a low sun.
+  // East and north on the surface, brought back from the planet's frame to the view.
+  vec3 east = normalize(vec3(-q.z, 0.0, q.x) + vec3(1e-4, 0.0, 0.0));
+  vec3 north = cross(east, q);
+  vec3 eastView = spinY(east, -uSpin) * uOrient;
+  vec3 northView = spinY(north, -uSpin) * uOrient;
+  vec2 step_ = vec2(1.0 / 512.0, 1.0 / 256.0);
+  float here = tone(albedo);
+  float riseEast = tone(textureGrad(uMap, uv + vec2(step_.x, 0.0), dx, dy).rgb) - here;
+  float riseNorth = tone(textureGrad(uMap, uv + vec2(0.0, step_.y), dx, dy).rgb) - here;
+  vec3 bumped = normalize(n - (eastView * riseEast + northView * riseNorth) * 1.6 * z);
+
   // Painterly light: a soft terminator with a faint two-tone step.
   float ndl = dot(n, L);
-  float day = smoothstep(-0.2, 0.55, ndl);
-  float band = smoothstep(0.02, 0.1, ndl);
+  float bumpedLight = dot(bumped, L);
+  float day = smoothstep(-0.2, 0.55, bumpedLight);
+  float band = smoothstep(0.02, 0.1, bumpedLight);
   float light = mix(day, band, 0.22);
   float ambient = mix(0.06, 0.2, uLocked);
   vec3 col = albedo * (ambient + 1.02 * light);
+  // The low sun warms the ground along the line between day and night.
+  float dusk = exp(-pow((ndl - 0.08) * 4.5, 2.0));
+  col += albedo * vec3(0.55, 0.24, 0.06) * dusk * 0.7;
+  // Open water glints: where the map is cool and not bright.
+  float water = smoothstep(0.02, 0.16, (albedo.g + albedo.b) * 0.5 - albedo.r) * (1.0 - smoothstep(0.42, 0.7, here));
+  float shine = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);
+  col += vec3(1.0, 0.93, 0.8) * (pow(shine, 60.0) * 0.5 + pow(shine, 12.0) * 0.1) * water * (1.0 - uLocked);
 
-  // Clouds drift a little faster than the ground.
+  // Clouds drift a little faster than the ground, casting their shadow on it.
   vec3 cq = spinY(body, uSpin * 1.3 + 0.7);
-  float cloud = smoothstep(0.47, 0.72, fbm3(cq * 3.1 + vec3(0.0, uTime * 0.012, 0.0))) * uClouds;
-  col = mix(col, vec3(0.98, 0.97, 0.94) * (ambient + 1.05 * light), cloud * 0.85);
+  vec3 drift = vec3(0.0, uTime * 0.012, 0.0);
+  float cloud = smoothstep(0.47, 0.72, fbm3(cq * 3.1 + drift)) * uClouds;
+  vec3 sunward = spinY(normalize(body + (uOrient * L) * 0.05), uSpin * 1.3 + 0.7);
+  float overhead = smoothstep(0.47, 0.72, fbm3Low(sunward * 3.1 + drift)) * uClouds;
+  col *= 1.0 - 0.34 * overhead * (1.0 - cloud) * light;
+  // Thin high wisps drawn out along the latitudes.
+  float wisp = smoothstep(0.58, 0.86, fbm3Low(cq * vec3(3.4, 11.0, 3.4) - drift * 2.0)) * uClouds;
+  vec3 cloudLit = mix(vec3(0.98, 0.97, 0.94), vec3(1.0, 0.78, 0.58), dusk) * (ambient + 1.05 * light);
+  col = mix(col, cloudLit, max(cloud * 0.85, wisp * 0.4));
 
-  // Warm lights in the towns on the night side.
+  // Warm lights in the towns on the night side, and the roads between them.
   float night = 1.0 - smoothstep(-0.3, 0.08, ndl);
   float towns = smoothstep(0.54, 0.7, fbm3(q * 4.6 + 3.1));
   vec2 cell = uv * vec2(240.0, 120.0);
   float seed = hash13(vec3(floor(cell), 7.0));
   float spark = step(0.86, seed) * (1.0 - smoothstep(0.12, 0.42, length(fract(cell) - 0.5)));
+  float road = 1.0 - smoothstep(0.0, 0.03, abs(noise3(q * 17.0) - 0.5));
   float flicker = 0.75 + 0.25 * sin(uTime * 2.1 + seed * 40.0);
-  col += vec3(1.0, 0.66, 0.3) * spark * towns * night * flicker * uLights * (1.0 - cloud) * (1.0 - uLocked * 0.6);
+  col += vec3(1.0, 0.66, 0.3) * (spark * flicker + road * 0.22) * towns * night * uLights * (1.0 - cloud) * (1.0 - uLocked * 0.6);
 
-  // Atmosphere: brightest on the lit limb.
+  // Atmosphere: a soft veil toward the limb and a bright thin line on its lit side.
   float fres = pow(1.0 - z, 2.4);
   col += uAtmos * fres * (0.1 + 0.85 * smoothstep(-0.35, 0.6, ndl));
+  float edgeLine = smoothstep(0.93, 0.995, r) * smoothstep(-0.1, 0.5, ndl);
+  col += mix(uAtmos, vec3(1.0), 0.55) * edgeLine * 0.42;
 
   // A planet still to come sits in eclipse, desaturated but recognisable.
   float lum = dot(col, vec3(0.299, 0.587, 0.114));
@@ -142,7 +178,10 @@ void main() {
   // Halo past the limb, on the lit side.
   vec2 rimDir = p / max(r, 1e-4);
   float litRim = smoothstep(-0.55, 0.7, dot(rimDir, normalize(L.xy + 1e-4)) * length(L.xy) + L.z * 0.35);
-  float haloA = exp(-max(r - 1.0, 0.0) * 7.0) * (0.12 + 0.55 * litRim) * (1.0 - 0.5 * uLocked) * (1.0 - disc);
+  float beyond = max(r - 1.0, 0.0);
+  // A tight bright shell with a wide faint one outside it.
+  float haloA = (exp(-beyond * 16.0) * 0.75 + exp(-beyond * 3.6) * 0.3) * (0.14 + 0.6 * litRim) * (1.0 - 0.5 * uLocked) * (1.0 - disc);
+  haloA *= smoothstep(0.0, 0.25, uExtent - r);
   vec4 acc = vec4(uAtmos * haloA, haloA);
   acc = vec4(col, 1.0) * disc + acc * (1.0 - disc);
 
