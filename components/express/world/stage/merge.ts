@@ -43,8 +43,9 @@ export function mergeStatic(root: Object3D, moving: ReadonlySet<Object3D>, dispo
   const toRoot = new Matrix4().copy(root.matrixWorld).invert();
   const batches = new Map<string, Mesh<BufferGeometry, Material>[]>();
   const visit = (object: Object3D) => {
-    // A hidden group stays as it is: moving its meshes to the root would show them.
-    if (moving.has(object) || !object.visible) return;
+    // A hidden group below the root stays as it is: moving its meshes up would show them.
+    // The root itself may be hidden (the boss merges inside its spare face).
+    if (moving.has(object) || (object !== root && !object.visible)) return;
     for (const child of object.children) visit(child);
     const mesh = object as Mesh<BufferGeometry, Material> & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
     if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || mesh.children.length) return;
