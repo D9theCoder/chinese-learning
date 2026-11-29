@@ -37,17 +37,19 @@ LANTERN_FIRST = ("gate", "house", "house2", "stall", "willow", "bamboo", "bridge
 
 
 def seamless(tile: Image.Image, margin: int = 96) -> Image.Image:
-    """Fade the tile's edges into a half-offset copy, whose own edges wrap exactly."""
+    """Fade the tile's edges into a half-shifted copy, whose own edges wrap exactly.
+
+    One axis at a time: a copy shifted on both has its middle seams inside the
+    other axis's edge band, which showed as hard lines in the water.
+    """
     pixels = np.asarray(tile, dtype=np.float32)
-    height, width = pixels.shape[:2]
-    offset = np.roll(pixels, (height // 2, width // 2), axis=(0, 1))
-
-    def edge(length: int) -> np.ndarray:
+    for axis in (1, 0):
+        length = pixels.shape[axis]
         at = np.arange(length)
-        return np.clip(1.0 - np.minimum(at, length - 1 - at) / margin, 0.0, 1.0)
-
-    weight = np.maximum(edge(height)[:, None], edge(width)[None, :])[..., None]
-    return Image.fromarray((pixels * (1 - weight) + offset * weight).round().astype(np.uint8))
+        weight = np.clip(1.0 - np.minimum(at, length - 1 - at) / margin, 0.0, 1.0)
+        weight = weight[None, :, None] if axis == 1 else weight[:, None, None]
+        pixels = pixels * (1 - weight) + np.roll(pixels, length // 2, axis=axis) * weight
+    return Image.fromarray(pixels.round().astype(np.uint8))
 
 
 def calm(tile: Image.Image, keep: float = 0.4, radius: int = 40) -> Image.Image:
