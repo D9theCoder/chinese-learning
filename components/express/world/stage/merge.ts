@@ -1,5 +1,33 @@
-import { AdditiveBlending, Matrix4, Mesh, type BufferGeometry, type Material, type Object3D } from "three";
+import {
+  AdditiveBlending,
+  CustomBlending,
+  Matrix4,
+  Mesh,
+  OneFactor,
+  SrcAlphaFactor,
+  ZeroFactor,
+  type BufferGeometry,
+  type Material,
+  type Object3D,
+} from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+/**
+ * Blending for a glow: it adds its colour and leaves the picture's opacity as
+ * it was. A cached still has see-through holes where a live backdrop (the sea)
+ * shows; plain additive blending would fill a glow's whole square with black there.
+ */
+export const GLOW_BLENDING = {
+  blending: CustomBlending,
+  blendSrc: SrcAlphaFactor,
+  blendDst: OneFactor,
+  blendSrcAlpha: ZeroFactor,
+  blendDstAlpha: OneFactor,
+} as const;
+
+/** Only adds light, so it looks the same in whatever order it is drawn. */
+const addsLight = (material: Material) =>
+  material.blending === AdditiveBlending || (material.blending === CustomBlending && material.blendDst === OneFactor);
 
 /**
  * Draws still scenery in about as few calls as it has materials. A region lays
@@ -8,7 +36,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
  *
  * Subtrees in `moving` are left alone, and so is anything whose look depends on
  * being its own draw: instanced or skinned meshes, material lists, blended
- * (non-additive) surfaces and mirrored transforms.
+ * surfaces (other than glows) and mirrored transforms.
  */
 export function mergeStatic(root: Object3D, moving: ReadonlySet<Object3D>, disposables: { dispose(): void }[]) {
   root.updateMatrixWorld(true);
@@ -20,7 +48,7 @@ export function mergeStatic(root: Object3D, moving: ReadonlySet<Object3D>, dispo
     const mesh = object as Mesh<BufferGeometry, Material> & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
     if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || mesh.children.length || !mesh.visible) return;
     const material = mesh.material;
-    if (Array.isArray(material) || (material.transparent && material.blending !== AdditiveBlending)) return;
+    if (Array.isArray(material) || (material.transparent && !addsLight(material))) return;
     if (mesh.matrixWorld.determinant() < 0) return;
     const { geometry } = mesh;
     const key = [material.uuid, mesh.renderOrder, geometry.index ? "indexed" : "plain", Object.keys(geometry.attributes).sort()].join("|");

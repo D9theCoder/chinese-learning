@@ -1,5 +1,4 @@
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   CatmullRomCurve3,
@@ -36,7 +35,7 @@ import {
 } from "./ge-chan-puppet";
 import { loadModel, NOISE, outline, seeded, UV_VERTEX } from "./kit";
 import { contactShadows, makeMound, makeMoundMaterial, makePond, makeTufts, MEADOW_FRAGMENT, meadowUniforms } from "./meadow";
-import { mergeStatic } from "./merge";
+import { GLOW_BLENDING, mergeStatic } from "./merge";
 import { createStillCache } from "./still-cache";
 import { buildCountry, type Country } from "./country";
 import { paintedFor } from "./painted/art";
@@ -541,7 +540,7 @@ export function createDiorama(renderer: WebGLRenderer, canvas: HTMLCanvasElement
       fragmentShader: GLOW_FRAGMENT,
       uniforms: { uColor: { value: new Color("#ffb35c") }, uStrength: { value: 0.9 } },
       transparent: true,
-      blending: AdditiveBlending,
+      ...GLOW_BLENDING,
       depthWrite: false,
     });
     disposables.push(glowMaterial);
