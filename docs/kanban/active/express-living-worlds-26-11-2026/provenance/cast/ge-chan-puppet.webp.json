@@ -1,6 +1,36 @@
 {
-  "prompt": "10-part layered 2D anime-chibi puppet atlas segmented and inpainted from Antigravity image-generator front-anchor.png (Honkai-chibi proportions, mint bob, leaf sprouts, navy/gold Chinese jacket, pleated skirt with mint lattice hem, red lantern-seal charm, brush, green Mary Janes) for natural hierarchical 2D animation in three.js.",
-  "model": "antigravity-image-generator + scripts/art/pack_ge_chan_puppet.py",
-  "date": "2026-11-27",
-  "purpose": "Shipped 2D layered puppet atlas for live animated Ge-chan across LevelClear, Practice, and the 3D region trail."
+  "prompt": "Repaint the chibi girl character from the reference image into crisp, clean 2D anime cel-shaded game illustration style, strictly preserving the exact character design, colours, front-facing symmetrical pose, chibi body proportions, framing, centered position, and full-body scale within the 3:4 frame with nothing cropped. Render in clean 2D anime cel art: crisp thin dark line art, clean flat base colours, one hard-edged cel shadow tone, small sharp hard-edged anime highlights, and detailed 2D anime emerald-green eyes with crisp upper and lower eyelashes, sharp white highlights, and thin green eyebrows under her bangs. Completely flat 2D illustration with no 3D rendering, no soft airbrushed gradients, and no painterly shading. Keep every exact detail from the reference: two green leaf ears with pale veins on top of her head, fluffy mint-green bob hair, gentle closed-mouth smile, white mandarin collar under a dark navy blue jacket with thin gold trim, two gold frog clasps, and wide gold cuffs, a wooden paintbrush with a red-tipped white bristle brush held in her right hand (viewer's left), a white pleated skirt with a mint-green square border pattern along the hem, a red square charm with gold seal markings and a red tassel hanging at her left hip (viewer's right), bare legs, and dark green strap shoes. Place the character on a completely solid, uniform, flat pure magenta (#FF00FF) background with zero gradients, no floor, no cast shadow, no scenery, no text, and zero magenta colour spill, rim light, or purple tint anywhere on the character's line art, skin, hair, or clothing.",
+  "model": "Antigravity gemini-4-hydrogen generate_image + scripts/art/pack_cel_cast.py",
+  "edits": {
+    "ge-chan-blink.png": {
+      "prompt": "Edit this picture. The girl is now asleep, both eyes shut. Draw each shut eye as one smooth dark curve shaped like the letter U, bowing downward like a little smile: both ends of the curve are higher than its middle. Short lashes hang below the outer end. No irises, no eye whites, and no upward arches. The mouth stays the same small closed smile. Keep everything else exactly the same: hair and the strands over the eyes, face outline, leaf ears, clothes, brush, red charm, line art, flat cel colours, size, position, framing, and the flat solid magenta background. Do not move, rescale or redraw the character.",
+      "model": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder, on Colab L4 (scripts/art/qwen_colab)",
+      "seed": 303,
+      "registration": "scaled x0.9970 y0.9925, moved +0.50,+0.00 px onto ge-chan-base.png"
+    },
+    "ge-chan-happy.png": {
+      "prompt": "Edit this picture. Give the girl a very happy face: both eyes closed in joyful upward arcs, the middle of each arc higher than its two ends, and a wide open smiling mouth with a dark outline, a warm red-pink inside and a small tongue. Keep everything else exactly the same: hair and the strands over the eyes, face outline, leaf ears, clothes, brush, red charm, line art, flat cel colours, size, position, framing, and the flat solid magenta background. Do not move, rescale or redraw the character.",
+      "model": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder, on Colab L4 (scripts/art/qwen_colab)",
+      "seed": 101,
+      "registration": "scaled x1.0010 y0.9940, moved +0.00,-3.00 px onto ge-chan-base.png"
+    },
+    "ge-chan-surprised.png": {
+      "prompt": "Edit this picture. Give the girl a surprised face: both eyes opened wider and rounder, with smaller green irises and more white showing around them, and both eyebrows raised higher. The mouth stays the same small closed smile. Keep everything else exactly the same: hair and the strands over the eyes, face outline, leaf ears, clothes, brush, red charm, line art, flat cel colours, size, position, framing, and the flat solid magenta background. Do not move, rescale or redraw the character.",
+      "model": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder, on Colab L4 (scripts/art/qwen_colab)",
+      "seed": 303,
+      "registration": "scaled x0.9960 y0.9885, moved +0.00,+0.50 px onto ge-chan-base.png"
+    },
+    "ge-chan-talk.png": {
+      "prompt": "Edit ONLY the mouth of the chibi anime girl in the provided image so that her small closed smile is replaced by a small round open talking mouth (\"o\" / oval talking shape with a clean dark outline, muted coral-pink/red interior, and tiny hint of tongue/upper highlight matching clean 2D anime cel art style). Change NOTHING ELSE AT ALL: keep her exact same eyes, eyelashes, eyebrows, hair, leaf ears, face shape, skin tone, subtle blush/shadows, line art weight and color, navy and gold Chinese-style jacket, white pleated skirt with green grid pattern, red wooden charm with tassel, wooden paintbrush in her right hand, legs, green shoes, exact pose, exact size, exact pixel position and framing within the 3:4 portrait canvas, and the exact same completely solid flat pure magenta (#FF00FF) background.",
+      "model": "Antigravity gemini-4-hydrogen generate_image"
+    },
+    "ge-chan-worried.png": {
+      "prompt": "Edit this picture. Give the girl a worried face: the inner ends of both eyebrows raised, the upper eyelids slightly lowered over the same green irises, and a small wavy worried mouth. Keep everything else exactly the same: hair and the strands over the eyes, face outline, leaf ears, clothes, brush, red charm, line art, flat cel colours, size, position, framing, and the flat solid magenta background. Do not move, rescale or redraw the character.",
+      "model": "ComfyUI, Qwen-Image 2.1 bf16 (Qwen Research License), qwen3vl_8b_heretic-Q4_K_M text encoder, on Colab L4 (scripts/art/qwen_colab)",
+      "seed": 101,
+      "registration": "scaled x1.0005 y0.9935, moved -0.25,-3.00 px onto ge-chan-base.png"
+    }
+  },
+  "date": "2026-11-30",
+  "purpose": "Layered 2D puppet atlas and face atlas for the live Ge-chan on the trail and the stage"
 }

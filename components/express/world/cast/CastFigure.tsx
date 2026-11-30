@@ -11,11 +11,10 @@ import {
 } from "@/components/express/world/stage/planet-anchors";
 
 /**
- * The cast as stills (`public/world/cast/`): Ge-chan's 2D stills and layered
- * puppet are packed from generated Honkai-chibi illustrations
- * (`scripts/art/pack_ge_chan_puppet.py`), while other cast stills are rendered
- * in Blender (`scripts/art/render_cast_stills.py`); per-still provenance lives
- * in docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
+ * The cast as stills (`public/world/cast/`), anime cel drawings packed with
+ * Ge-chan's layered puppet by `scripts/art/pack_cel_cast.py`; per-still
+ * provenance lives in
+ * docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/.
  * `bust` is head and shoulders (chat bubbles), `full` the standing figure
  * (tips, the player, celebrations). When `live` is given for Ge-chan, the
  * element also registers as a world-stage figure anchor so the one WebGL canvas

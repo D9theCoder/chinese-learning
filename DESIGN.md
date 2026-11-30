@@ -697,13 +697,13 @@ CI with no design check. The owner's review found:
 **Art and motion.** Bosses and scenery are painted raster art, one set per chapter
 (owner, 2026-11-29; see Express living worlds). Planets are 3D globes, and the supporting
 cast are stills. Ge-chan is a 2D layered anime-chibi puppet (owner direction
-2026-11-27: "lets just use 2d instead of 3d"), packed from the co-worker's illustration
-and expression sheet, animated by PixiJS on painted trails and maps and by three.js on the level-clear and
+2026-11-27: "lets just use 2d instead of 3d") in anime cel art (owner, 2026-11-30),
+packed from one generated drawing and its expression edits, animated by PixiJS on painted trails and maps and by three.js on the level-clear and
 practice screens.
 Flat screens show them as
 stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
 `bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
-picture). The stills are the co-worker's generated turnarounds (provenance in
+picture). The stills are generated cel drawings (provenance in
 `docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`).
 
 The only SVG art left in the world is interface art, one item per call and per
