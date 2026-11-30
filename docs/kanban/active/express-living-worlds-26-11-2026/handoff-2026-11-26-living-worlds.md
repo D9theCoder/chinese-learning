@@ -75,3 +75,10 @@ normal planet like earth or fictional snow planet, not a complete space ecosyste
   rendered and animated inside the 3D world stage and region trail so the illustration quality
   stays crisp and natural while the planets, skies, town street, region diorama, and bosses
   remain 3D three.js.
+
+## Owner update (2026-11-30): the 3D diorama, street and bosses are gone
+
+The painted world (see `../express-painted-world-29-11-2026/`) replaced the 3D region
+diorama, the lesson street and the 3D bosses, and the code and models for them were
+removed on 2026-11-30. The star chart's planets stay 3D globes, and Ge-chan stays the
+2D puppet.

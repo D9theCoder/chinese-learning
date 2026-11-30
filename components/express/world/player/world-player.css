@@ -74,7 +74,7 @@
   padding: 12px 16px 16px;
 }
 /* A duel, boss or level-clear screen keeps every word on a plate or the paper
-   card, and the 3D boss or Ge-chan is painted on the sky behind the page: no
+   card, and the boss or Ge-chan is painted on the sky behind the page: no
    dusk wash over them. */
 .world-player[data-paper-phase],
 .world-player[data-completed="true"] {

@@ -22,7 +22,7 @@ import { cn } from "cn";
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
 // Matches Tailwind's `--breakpoint-lg: 1040px` in app/styles/tokens.css so the
-// 3D diorama, scroll target, and HTML stops swap layouts at the exact same width.
+// painted scene, scroll target, and HTML stops swap layouts at the exact same width.
 const DESKTOP_QUERY = "(min-width: 1040px)";
 
 /**
@@ -31,13 +31,13 @@ const DESKTOP_QUERY = "(min-width: 1040px)";
  * and the wide screen's diagonal (`lib/express/world/trail.ts`). Stops are
  * links in order from the first level up.
  *
- * On a planet with a diorama (owner, 2026-11-26) the world stage lays the
- * region's 3D ground under this trail: a stone pad under every link, the path
- * between them, Ge-chan standing on the next stop and the boss on its
+ * On a planet with painted art (owner, 2026-11-29) the world stage lays the
+ * chapter's painted ground under this trail: a stone pad under every link, the
+ * path between them, Ge-chan standing on the next stop and the boss on its
  * platform. The links here are the pads' hit areas, each with a small badge,
- * and every label sits on an opaque plaque. Without WebGL, or on a planet
- * without a diorama, the trail draws itself flat: raised tiles, the route,
- * the boss's portrait (a still of its 3D model) and Ge-chan beside the next stop.
+ * and every label sits on an opaque plaque. Without WebGL, on a planet without
+ * painted art, or when the art cannot load, the trail draws itself flat: raised
+ * tiles, the route, the boss's still and Ge-chan beside the next stop.
  */
 export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; planetId: string; regionKey: string }) {
   const t = useT();
@@ -57,7 +57,7 @@ export function Trail({ trail, planetId, regionKey }: { trail: TrailModel; plane
     if (point) box.scrollTop = Math.max(0, point.y - box.clientHeight * 0.55);
   }, [trail.phone, trail.desktop, anchorIndex]);
 
-  // The world stage lays the region's 3D ground under this trail (its pads under these links).
+  // The world stage lays the chapter's ground under this trail (its pads under these links).
   useEffect(() => {
     const element = stage.current;
     const box = scroller.current;
@@ -149,7 +149,7 @@ function Route({ layout, trail, className }: { layout: TrailLayout; trail: Trail
 }
 
 const tileSize = (stop: TrailStop) => (stop.kind === "boss" ? "size-24" : stop.next ? "size-17" : "size-15");
-/** Over a 3D pad the link is the pad's top, seen at an angle; over the boss, the boss himself. */
+/** Over a painted pad the link is the pad's top, seen at an angle; over the boss, the boss himself. */
 const padSize = (stop: TrailStop) => (stop.kind === "boss" ? "h-32 w-24" : "h-12 w-17");
 
 function Stop({
@@ -241,7 +241,7 @@ function Label({ stop, side, className }: { stop: TrailStop; side: LabelSide; cl
         boss ? "w-30" : side === "below" ? "w-32" : "w-max max-w-40",
         side === "below" ? "" : "top-1/2 -translate-y-1/2",
         sides[side],
-        // Over the ground (3D or the flat backdrop's bright horizon) every label sits on an opaque plaque.
+        // Over the ground (painted or the flat backdrop's bright horizon) every label sits on an opaque plaque.
         "rounded-lg bg-night px-2.5 py-1.5 shadow-lg",
         side === "below" && "mt-1",
         className,

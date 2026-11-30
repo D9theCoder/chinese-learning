@@ -455,60 +455,37 @@ in line with this section; **where they still differ, this section wins**.
   apply to it; the v1 lesson still holds: no saturated blue-to-purple wash, keep it
   low-contrast navy, the planet's own hue and gold dust.
 - **Ground level inside a planet.** A region is a place on the planet's surface, not
-  space: its own biome (Lantern Haven: a dusk river town of paper lanterns; the other
-  planets each get theirs), sky, fog, light and drifting particles, rendered with
-  three.js. The region path is a winding Duolingo-style road of big round raised stage
-  pads through that scene, Ge-chan (2D layered anime-chibi puppet, updated 2026-11-27) standing on the current pad, lanterns
-  lighting along the road as stages clear, and the boss on a raised arena at the end.
-  Level, duel and boss screens stand inside the planet's living town street at dusk
-  (owner direction 2026-11-27, superseding the earlier still-backdrop rule), with
-  gentle motion kept mostly to the framing edges while the center column stays calm
-  behind Hanzi; reduced motion holds the street still.
-  As built (`components/express/world/stage/diorama.ts`): the world stage lays the
-  region as a little 3D world under the trail's links. An orthographic camera pitched
-  about 35° down maps each ground point to the exact screen point of the link above it,
-  so a stone pad sits under every stop and the scene scrolls with the page. The pad's
-  top shows its state: gold and glowing for the next stop, jade once done, plum for a
-  shadow duel, stone grey ahead. Each done stop's lantern post is lit, the walked path
-  is warm, and seeded scenery from the kit (houses, willows, pines, lantern strings,
-  rocks) keeps clear of the path, the links and their plaques. Ge-chan is a layered 2D
-  anime-chibi puppet counter-pitched upright toward the camera with a soft ground shadow;
-  the boss keeps a thin warm 3D rim. The boss is the Hello Gate Watch-Lantern
-  (`scripts/art/build_boss_hsk1.py`): fierce while the region stands, and once
-  beaten it stays upright and smiles, its core calm and its rope arms lowered
-  (`stage/boss-rig.ts`, posed by `lib/express/world/boss-pose.ts`). When the next stop has moved on since the last visit,
-  Ge-chan hops there pad by pad, and each stop she leaves lights its lantern as she
-  takes off: the paper warms from dark, flares past its glow and settles (0.7s), and
-  the walked path follows her feet. The boss arena's four lanterns stay dark until the
-  region is cleared and light together the first time the cleared region shows. Under
-  reduced motion, or with Celebrations off, everything shows lit at once. The links are the pads' hit areas, each with a small
-  badge (none on the next stop, where Ge-chan stands, or on the boss). Every label sits
-  on an opaque `night` plaque. Without WebGL, or on a planet without a kit, the trail
-  draws itself flat: raised tiles, the route, the boss's still (redeemed once
-  beaten; the ink-violet shadow on duel tiles, also the 3D duel badge) and Ge-chan's
-  still beside the next stop.
-  As built for lessons (`components/express/world/stage/street.ts`): levels, duels,
-  the boss and the arrival scene stand in a street of the planet's town at dusk,
-  built from the same kit. The camera is at eye level, its horizon on the sky's own
-  horizon line. Houses with lit windows run down both sides, lanterns hang on posts
-  and on strings high overhead, and a pavilion stands at the far end. The middle of
-  the frame, where the lesson sits, is the quiet lane fading into indigo haze. The
-  static street architecture (houses, roofs, ground, posts, trunks and point lights)
-  is baked once per planet and size with its depth buffer, and a lean live 3D layer
-  renders over it with real depth occlusion: swaying hanging lanterns on posts,
-  overhead strings and eaves, billowing cloth shop banners, wind-rippled willow
-  curtains and pine crowns, warm flickering lantern halos and windows, low drifting
-  lane mist, and edge-framing 3D fireflies. Every motion is a deterministic function
-  of the stage clock so `?worldClock=T` and reduced motion hold an exact resting
-  frame (with animation-only fireflies hidden at rest), and a hidden page pauses work.
+  space: its own chapter's painted ground, sky, light and drifting particles. The region
+  path is a winding Duolingo-style road of big round raised stage pads through that
+  scene, Ge-chan (2D layered anime-chibi puppet, updated 2026-11-27) standing on the
+  current pad, lanterns lighting along the road as stages clear, and the boss on a raised
+  arena at the end. Level, duel and boss screens stand on the chapter's painted backdrop
+  (owner, 2026-11-29), which breathes slowly and carries a few drifting motes while the
+  center column stays calm behind Hanzi; reduced motion holds it still.
+  As built (`components/express/world/stage/painted/`): a stone pad sits under every
+  trail link and the scene scrolls with the page. The pad's top shows its state: gold and
+  glowing for the next stop, jade once done, plum for a shadow duel, stone grey ahead.
+  Each done stop's lantern is lit and the walked path is warm. Ge-chan stands upright
+  with a soft ground shadow. The boss stands fierce on its platform and, once beaten,
+  calm (the chapter's two paintings). When the next stop has moved on since the last
+  visit, Ge-chan hops there pad by pad, and each stop she leaves lights its lantern as
+  she takes off: the lantern catches, flares and settles (0.7s), and the walked path
+  follows her feet. The boss arena's four lanterns stay dark until the region is cleared
+  and light together the first time the cleared region shows. Under reduced motion, or
+  with Celebrations off, everything shows lit at once. The links are the pads' hit areas,
+  each with a small badge (none on the next stop, where Ge-chan stands, or on the boss).
+  Every label sits on an opaque `night` plaque. Without WebGL, on a planet without
+  painted art, or when the art or its code cannot load, the trail draws itself flat:
+  raised tiles, the route, the boss's still (calm once beaten; the ink-violet shadow on
+  duel tiles, also the duel badge) and Ge-chan's still beside the next stop.
   Without a GPU (a software rasterizer such as SwiftShader or llvmpipe) the sky, the
-  street and the boss hold that resting frame too: there every canvas frame
-  recomposites the whole page on the CPU and starves input.
-  Text that would float over it (a taught word, a question, a paper's rules) sits on a
-  dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a soft blur).
-  The player's own wash is only a soft dusk behind the question column. The sky stays
-  the size of the screen while a long page (results, an answer key) scrolls over it.
-  Without WebGL, the lesson screens show the planet's static ground backdrop.
+  backdrop and the boss hold their resting frame: there every canvas frame recomposites
+  the whole page on the CPU and starves input.
+  Text that would float over a backdrop (a taught word, a question, a paper's rules)
+  sits on a dusk plate (`.world-plate`: `night-deep` at 80%, a faint `glow` hairline, a
+  soft blur). The player's own wash is only a soft dusk behind the question column. The
+  sky stays the size of the screen while a long page (results, an answer key) scrolls
+  over it. Without WebGL, the lesson screens show the planet's static ground backdrop.
 - **Every screen change animates** (React `<ViewTransition>` on route changes: the
   camera pulls back from the planet into the chart, dives into a planet, a stage pad
   grows into its level; reverse on back; a short crossfade under reduced motion).
@@ -523,10 +500,9 @@ in line with this section; **where they still differ, this section wins**.
   prompts, the matting and the packer. PixiJS draws the trail and the chapter map in the
   stage's one canvas; three.js draws the lesson backdrop and the boss boards in the same
   canvas. The star chart's planets stay 3D globes, and Ge-chan stays the 2D puppet.
-- **The earlier 3D Lantern Haven stays as a fallback** (`?art=3d`, and when painted art
-  cannot load). The 3D descriptions in this section describe that fallback; the painted
-  screens keep their states, motion and reduced-motion rules. Anything that glows or
-  drifts only while moving (motes, fireflies) is hidden at rest.
+- **There is no 3D fallback** (the earlier 3D Lantern Haven was removed on 2026-11-30).
+  A screen that cannot be painted draws itself flat. Anything that glows or drifts only
+  while moving (motes, fireflies) is hidden at rest.
 - **Worlds 2 to 5 are previews** until they have lessons: all 15 chapters open, each
   with six levels, one shadow duel and a boss. A stage shows its painted scene and one
   plain line, "Lessons coming later". No progress, scores or dialogue.
@@ -622,27 +598,25 @@ CI with no design check. The owner's review found:
   capitals' Voronoi cells on a rounded island with a swelling coast, and the
   strip under Continue stays sea.
 
-  The world stage paints the country in 3D as a mode of the region diorama
-  (`components/express/world/stage/country.ts`), using the same projection,
-  pads, road and Ge-chan:
-  - raised meadow provinces with a dark groove along every border;
-  - earth cliffs dropping to a dusk sea, with teal shallows, a line of surf
-    and swell rings;
-  - a capital plaza, lantern post and town in each province, with its own
-    countryside;
-  - the road joining the capitals, gold from each lit capital to the next.
+  The world stage paints the country
+  (`components/express/world/stage/painted/map.ts`) in the world's own art:
+  - one province per chapter, each with its own ground and a dark border;
+  - the island's earth edge dropping to the world's water;
+  - a capital pad, the chapter's landmark, a lantern and a little scenery in each
+    province;
+  - the road joining the capitals, warm as far as the learner has walked.
 
   Provinces show their state. A lit region's lantern burns. The region to
-  continue has a gold rim, and Ge-chan stands on its plaza. Regions not
-  reached yet are washed a little cooler under drifting mist.
+  continue has a gold rim, and Ge-chan stands on its pad. Regions not reached
+  yet are cooler and dimmer.
 
   Each capital is a named link with a numbered badge. Its name sits on an
   opaque plaque below it. Every plaque shows from 640px wide up (tablets and
   desktops; capitals in a row stay a plaque apart). A phone narrower than that
   shows only the current region and the one lit last, the rest on hover or
   focus, so plaques never cover each other. A click
-  anywhere in a province follows its link. Without WebGL (and until the 3D map
-  is ready) the map draws itself flat in SVG with Ge-chan standing at her capital.
+  anywhere in a province follows its link. Without WebGL (and until the painted
+  map is up) the map draws itself flat in SVG with Ge-chan standing at her capital.
   Top left: the planet chip (small planet art, the planet name, a chevron; opens
   the star chart) with "N of 15 lanterns lit" under it. Top right: Word list
   and Grammar as 44px icon buttons (labelled buttons on desktop). Bottom, in
@@ -667,9 +641,9 @@ CI with no design check. The owner's review found:
   screen; desktop: spread across the orbits.
 - **Region.** The region name (22px, 650) and one line ("2 of 5 levels done.
   Boss not beaten."), Ge-chan's hook (from data) once, then a **short trail**
-  climbing to the boss at the top. With WebGL it is the 3D region diorama
-  (Express living worlds above). Drawn flat (no WebGL, or until the diorama is
-  ready) it is a dotted path, solid `gold` over the finished part, and its
+  climbing to the boss at the top. With WebGL it is the painted trail
+  (Express living worlds above). Drawn flat (no WebGL, art that cannot load, or
+  until the painted trail is up) it is a dotted path, solid `gold` over the finished part, and its
   nodes are raised square tiles (`12px` corners): a finished
   level is paper (`on-night`) with its number and 1–3 `gold` stars (an
   unearned star is an outline); the next level is `gold` with a `glow` focus
@@ -679,7 +653,7 @@ CI with no design check. The owner's review found:
   (`#2a1416` ground, 2px `cinnabar` border, 5px `#8f2a27` edge) with its
   readiness line ("Not ready yet. Win a shadow duel at 75% to get ready." /
   "Ready"). Level titles come from data, one plain line each.
-- **Boss.** Intro, arena first: the 3D boss large on a faint cinnabar floor
+- **Boss.** Intro, arena first: the boss large on a faint cinnabar floor
   while its talisman shield forms card by card, then (0.9s on, rising in; at
   once when resuming, under reduced motion or with Celebrations off) its name and
   taunt from the story (`#e2665e` italic), "12 questions. Beat it with 75% or
@@ -722,41 +696,39 @@ CI with no design check. The owner's review found:
 
 **Art and motion.** Bosses and scenery are painted raster art, one set per chapter
 (owner, 2026-11-29; see Express living worlds). Planets are 3D globes, and the supporting
-cast are 3D models. Ge-chan is a 2D layered anime-chibi puppet (owner direction
+cast are stills. Ge-chan is a 2D layered anime-chibi puppet (owner direction
 2026-11-27: "lets just use 2d instead of 3d"), packed from the co-worker's illustration
-and expression sheet, animated in three.js over 3D scenes and by PixiJS over painted ones.
-Flat screens show them as 3D-style
+and expression sheet, animated by PixiJS on painted trails and maps and by three.js on the level-clear and
+practice screens.
+Flat screens show them as
 stills through `CastFigure` (`components/express/world/cast/`: `variant` `full` |
 `bust`; `mood` `neutral` | `cheer` | `worried`, played as motion on the same
 picture). The stills are the co-worker's generated turnarounds (provenance in
-`docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`), kept
-over Blender renders of the models, which read worse at these sizes.
+`docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast/`).
 
 The only SVG art left in the world is interface art, one item per call and per
 commit (CLAUDE.md "Complex SVG work"), in traceable folders under
 `components/express/world/art/`, each with a README listing its parts, layers
 and motion: today that is `frames/brush-ring/` (computed from a width profile,
 not drawn by hand). Colours inside the art are palette literals, not variables.
-The boss fight's shield and reveal effects are 3D, not SVG (see below). The
+The boss fight's shield and reveal effects are drawn by three.js, not SVG (see below). The
 characters' stills are images, and each boss's still is its chapter's painting.
 
-The boss is 3D (owner direction 2026-11-26): the Hello Gate Watch-Lantern
-(`scripts/art/build_boss_hsk1.py`). On duel and boss screens the world stage
-paints it in its one canvas at the square `BossStage` marks
-(`components/express/world/stage/boss.ts`), with its own idle clock, so it
-bobs, pulses and swings its bells while the sky behind the paper holds still.
-A duel shows its ink-violet shadow with a lavender rim. The talisman shield
-and the reveal's beats are drawn in the boss's own scene
-(`stage/boss-fx3d.ts`): a hit is a white brush slash across the boss with a
-burst of gold sparks while it is knocked back and its core flashes, a partial
-hit a thinner gold slash glancing off its upper right, a whiff a grey swish
-past its left as it dodges right. These short effects play even on a software
-renderer, where the boss otherwise holds its rest pose; under reduced motion,
-Celebrations off or a held clock they show their settled picture. Until the
-stage paints the boss, and without WebGL, the square shows the boss's still
-(fierce, redeemed or shadow), which jolts and dodges on the beats instead
-(`boss/boss-stage.css`), with no shield. Paper screens drop the player's dusk wash so it does not dim the
-boss; their words all sit on plates or the paper card.
+Each chapter's boss is a painting (owner, 2026-11-29; HSK 1's first is the Hello Gate
+Watch-Lantern). On duel and boss screens the world stage paints it in its one canvas at
+the square `BossStage` marks (`components/express/world/stage/boss.ts`): the fierce and
+calm paintings on two flat boards with their own idle clock, so the boss bobs and sways
+while the sky behind the paper holds still. A duel shows the chapter's ink-violet shadow
+painting. The talisman shield and the reveal's beats are drawn in the boss's own scene
+(`stage/boss-fx3d.ts`): a hit is a white brush slash across the boss with a burst of gold
+sparks while it is knocked back and flashes, a partial hit a thinner gold slash glancing
+off its upper right, a whiff a grey swish past its left as it dodges right. These short
+effects play even on a software renderer, where the boss otherwise holds its rest pose;
+under reduced motion, Celebrations off or a held clock they show their settled picture.
+Until the stage paints the boss, and without WebGL, the square shows the boss's still
+(fierce, calm or shadow), which jolts and dodges on the beats instead
+(`boss/boss-stage.css`), with no shield. Paper screens drop the player's dusk wash so it
+does not dim the boss; their words all sit on plates or the paper card.
 
 The six planets are 3D globes (owner direction 2026-11-26), painted by the
 world stage in its one canvas at the boxes of `PlanetGlobe` anchors

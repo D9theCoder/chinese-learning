@@ -226,40 +226,5 @@ export function globeFor(planetId: string): GlobeLook {
   return globes[planetId] ?? globes["hsk-1"];
 }
 
-/**
- * A planet's regions as a 3D diorama: the co-worker's kit of pads, houses,
- * trees and lanterns (`public/world/models/`, built by `scripts/art/`), the
- * mascot and the region boss, and the ground they stand on. A planet without
- * a kit shows its regions as the flat trail.
- */
-export type RegionKit = {
-  kit: string;
-  mascot: string;
-  boss: string;
-  /** Ground colours, sRGB hex: grass, its shadowed patches, moss, the path and its walked part. */
-  ground: { grass: string; shade: string; moss: string; dirt: string; walked: string };
-  /** The dusk light over the region. */
-  light: { sky: string; ground: string; sun: string };
-  /**
-   * The lesson street's evening (sRGB hex): sky and ground fill, the low sun
-   * behind the far end, lantern light, and the haze the far houses sink into.
-   */
-  street: { sky: string; ground: string; sun: string; lamp: string; haze: string };
-};
-
-export const regionKits: Record<string, RegionKit> = {
-  "hsk-1": {
-    kit: "/world/models/lantern-haven-kit.glb",
-    mascot: "/world/cast/ge-chan-puppet.json",
-    boss: "/world/models/boss-hsk1.glb",
-    ground: { grass: "#4f9459", shade: "#3a7550", moss: "#86b562", dirt: "#9a7650", walked: "#e8c27a" },
-    light: { sky: "#ffd9a8", ground: "#1f3d3a", sun: "#ffe2b0" },
-    street: { sky: "#5570a8", ground: "#2b3a30", sun: "#ffb870", lamp: "#ffb35c", haze: "#1d2b47" },
-  },
-};
-
-/** Whether a planet's screens are drawn on the stage: from its 3D models or its painted art. */
-export const hasDiorama = (planetId: string) => planetId in regionKits || paintedPlanets.has(planetId);
-
-/** Whether a planet has 3D models to draw with, or to fall back to. */
-export const hasModels = (planetId: string) => planetId in regionKits;
+/** Whether a planet's trails and map are drawn on the stage: it has painted art. Others show the flat trail. */
+export const hasDiorama = (planetId: string) => paintedPlanets.has(planetId);

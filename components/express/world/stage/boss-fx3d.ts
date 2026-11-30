@@ -189,8 +189,6 @@ export type BossEffects = {
   stopReaction(): void;
   /** The current reaction for the boss's recoil or dodge: kind and progress 0 to 1, or null. */
   reaction(now: number, live: boolean): { kind: ReactionKind; progress: number } | null;
-  /** The latest card burn's age in ms, for the boss's flame flare, or null. */
-  burnAge(now: number): number | null;
   /**
    * Poses everything at `now` (ms) on the boss clock `time`; `live` false
    * shows the settled picture. `pixels` is the boss square's size in device
@@ -359,11 +357,6 @@ export function createBossEffects(): BossEffects {
       beat = null;
     },
     reaction: reactionAt,
-    burnAge(now) {
-      let latest: number | null = null;
-      for (const start of burns.values()) latest = latest === null ? start : Math.max(latest, start);
-      return latest === null ? null : now - latest;
-    },
     update(now, time, liveNow, pixels) {
       sparkMaterial.uniforms.uSize.value = pixels * 0.13;
       // The ring turns slowly on the boss clock; cards bob a little apart.

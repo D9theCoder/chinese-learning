@@ -1,6 +1,7 @@
 /**
- * Pure pose computation for the 3D Gate Lantern boss and its procedural
- * talisman shield ring.
+ * Pure pose computation for the boss on a duel or boss screen and its talisman
+ * shield ring. The painted boss shows `face`; `flame`, `ropes` and `bells`
+ * posed the retired 3D Gate Lantern, and nothing draws them now.
  *
  * Deferred-feedback invariant: this module never receives whether an answer
  * was right or wrong, so active-paper poses are structurally identical for

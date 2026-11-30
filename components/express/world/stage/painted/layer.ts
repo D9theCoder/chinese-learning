@@ -1,10 +1,7 @@
 import { Container, RenderTexture, Sprite } from "pixi.js";
 import type { WebGLRenderer } from "three";
-import type { DioramaLayer } from "../diorama";
-import { chapterOf } from "@/lib/express/world/art";
-import { hasModels } from "../biomes";
+import { chapterOf, paintedPlanets } from "@/lib/express/world/art";
 import { currentDiorama, dioramaFailed, markDioramaFailed, type DioramaSpec } from "../planet-anchors";
-import { markPaintedFailed, paintedPlanet } from "./art";
 import { loadMapPack, loadTrailPack, unloadPack, type MapPack, type TrailPack } from "./assets";
 import { createBrushes, type Brushes } from "./brushes";
 import { createGeChan } from "./ge-chan";
@@ -14,7 +11,7 @@ import { paintedHost, type Crop, type PaintedHost } from "./pixi-host";
 import { buildScene, type Scene } from "./scene";
 import { releaseSoftDot } from "./soft";
 import { advanceHop, advanceIgnition, anchorKey, clearedKey, hopDone, hopPose, planHop, planIgnitions, signatureOf, type Hop, type Ignition } from "./state";
-import type { PaintedGeChan } from "./types";
+import type { DioramaLayer, PaintedGeChan } from "./types";
 
 /** How many chapters' art stays loaded: the one shown and the last few. */
 const KEPT_PACKS = 3;
@@ -57,7 +54,7 @@ const remember = (key: string, value: string) => {
 
 /**
  * A region's trail or a planet's map in painted 2.5D, drawn by PixiJS into the stage's canvas.
- * It answers to the same shape as the 3D diorama. The scene is painted into an
+ * The scene is painted into an
  * offscreen picture the size of the trail's scroller, whose top is faded into
  * the sky, and that picture is laid over the sky whole, so it fades in and out
  * as one.
@@ -91,11 +88,10 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
    */
   const gpu = <T,>(work: () => T): T => (core ? core.host.run(work) : work());
 
-  /** Painted art that cannot load: Lantern Haven's 3D scene takes over, another world's screens draw flat. */
+  /** Painted art that cannot load: the planet's screens draw flat. */
   const fail = (planetId: string, message: string, error: unknown) => {
     console.warn(message, error);
-    if (hasModels(planetId)) markPaintedFailed();
-    else markDioramaFailed(planetId);
+    markDioramaFailed(planetId);
     onChange();
   };
 
@@ -143,7 +139,7 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
   /** The screen asking for paint, unless its planet draws flat. */
   const spec = () => {
     const asked = currentDiorama();
-    if (!asked || !paintedPlanet(asked.planetId) || dioramaFailed(asked.planetId)) return null;
+    if (!asked || !paintedPlanets.has(asked.planetId) || dioramaFailed(asked.planetId)) return null;
     if (!broken) return asked;
     markDioramaFailed(asked.planetId);
     return null;

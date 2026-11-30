@@ -28,8 +28,9 @@ active handoff in `docs/kanban/active/`). Icons and small UI glyphs stay SVG.
 UK, South Korea and the US for the model and its outputs: raise it again before
 publishing or public hosting); the prompts, matting and packing are in
 `scripts/art/h3_colab/`. PixiJS draws the trails and chapter maps into three.js's
-WebGL context, so never destroy the PixiJS renderer. The earlier 3D Lantern Haven
-(`?art=3d`) is a fallback; rules 1 and 2 apply only to it and to the 3D planets.
+WebGL context, so never destroy the PixiJS renderer, and send every PixiJS call that
+touches the GPU through `painted/pixi-host.ts`. There is no 3D fallback (the earlier
+3D Lantern Haven was removed on 2026-11-30); rules 1 and 2 apply only to the 3D planets.
 
 1. **The co-worker draws the concepts** for 3D work. The Neon co-worker (Antigravity
    `gemini-4-neon`) generates concept sheets and raster plates with its image tool.

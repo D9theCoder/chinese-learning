@@ -70,10 +70,10 @@ export function useStageStatus() {
 }
 
 /**
- * A region's diorama (owner, 2026-11-26: a winding stage path in the
- * planet's own 3D world). The trail registers its box, its scroller and its
- * stops; the stage lays a ground-level scene under them so each 3D pad sits
- * beneath its link, and reads the boxes every frame to follow scrolling.
+ * A trail or map for the stage to paint (owner, 2026-11-26: a winding stage
+ * path in the planet's own world). The screen registers its box, its scroller
+ * and its stops; the stage lays a ground-level scene under them so each pad
+ * sits beneath its link, and reads the boxes every frame to follow scrolling.
  */
 export type DioramaStop = {
   kind: "level" | "duel" | "boss";
@@ -123,9 +123,28 @@ export function clearDiorama(element: HTMLElement) {
 export const currentDiorama = () => diorama;
 
 /**
- * Planets whose region models failed to load (offline on a first visit, say).
+ * Fetches the layer that draws trails and maps, the first time one asks for it.
+ * The stage calls the returned function every frame. If the code cannot be
+ * fetched, each screen that asks is marked failed and draws itself flat; a
+ * reload tries afresh.
+ */
+export function dioramaLoader(load: () => Promise<void>) {
+  let state: "idle" | "asked" | "failed" = "idle";
+  return () => {
+    if (!diorama || state === "asked") return;
+    if (state === "failed") return markDioramaFailed(diorama.planetId);
+    state = "asked";
+    load().catch(() => {
+      state = "failed";
+      if (diorama) markDioramaFailed(diorama.planetId);
+    });
+  };
+}
+
+/**
+ * Planets whose painted art failed to load (offline on a first visit, say).
  * Their trails draw themselves flat for the rest of the session, and the stage
- * stops asking for the models again; a reload tries afresh.
+ * stops asking for the art again; a reload tries afresh.
  */
 const failedDioramas = new Set<string>();
 const failedListeners = new Set<() => void>();
@@ -201,11 +220,10 @@ export function useStreetOverride() {
 }
 
 /**
- * The boss on a duel or boss screen (owner, 2026-11-26: richer bosses, in
- * 3D). `BossStage` marks a square with an empty anchor; the world stage paints
- * the 3D boss there in its one canvas and reports which anchors it is
- * painting, so the screen shows the boss's still until then (loading, no
- * WebGL, a model that failed) and never an empty box.
+ * The boss on a duel or boss screen. `BossStage` marks a square with an empty
+ * anchor; the world stage paints the boss there in its one canvas and reports
+ * which anchors it is painting, so the screen shows the boss's still until then
+ * (loading, no WebGL, art that failed) and never an empty box.
  */
 export type BossAnchorSpec = {
   planetId: string;
