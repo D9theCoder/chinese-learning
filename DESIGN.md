@@ -755,7 +755,7 @@ a win or 3 stars, worried on a loss, 1 star or an unready boss. Motion (idle
 float and blink, cloud, mist or dust drift, ring turn, lamp flicker, beams,
 sweeps and sheens, cheer hop, worried flinch, the shield's burning cards and
 the hit effects) runs only under `prefers-reduced-motion: no-preference` and
-Celebrations on; the resting picture never shows animation-only parts
+Celebrations on (A-zhu, a single still, also sways slowly; owner, 2026-11-30); the resting picture never shows animation-only parts
 (sparkles, glints, halos). Still owed: a boss design per HSK planet beyond
 HSK 1 (the regions of a planet share its boss).
 

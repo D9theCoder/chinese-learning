@@ -140,5 +140,6 @@ Steps (tick when done):
 - Cast repaint (anime cel, owner 2026-11-30): done. Ge-chan's four expression edits
   were made with Qwen-Image 2.1 on Colab (Qwen Research License; the owner allowed it
   while the app is unpublished), and the owner approved installing her. Her charm seal
-  still has made-up characters.
+  still has made-up characters. A-zhu's T-pose is replaced by a natural pose with a
+  slow CSS sway (Qwen, seed 101). Xiao Deng stays as is.
 - Lessons and dialogue for worlds 2 to 5.

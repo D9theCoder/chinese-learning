@@ -422,6 +422,8 @@ def fit(im: Image.Image, size, margin_x: int, top: int, bottom: int) -> Image.Im
 def note(provenance: Path, name: str, source: dict, purpose: str, edits: dict | None = None) -> None:
     """Provenance of one shipped picture: what made its source, and any edit that shows in it."""
     record = {"prompt": source["prompt"], "model": f"{source['model']} + scripts/art/pack_cel_cast.py"}
+    if "seed" in source:
+        record["seed"] = source["seed"]
     if edits:
         record["edits"] = edits
     record |= {"date": DATE, "purpose": purpose}
