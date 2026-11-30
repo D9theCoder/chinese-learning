@@ -76,6 +76,9 @@ there would not be seen. (`render_cast_stills.py` and `pack_cast_stills.py` can
 still render both, at other sizes; running them without `boss` would replace the
 generated pictures.)
 
+2026-11-30: those scripts, the other Blender builders and the unused HSK 1 boss
+stills were deleted with the owner's approval.
+
 ## Performance work owed
 
 Branch `perf/performance-optimization` holds the earlier performance pass. Still
