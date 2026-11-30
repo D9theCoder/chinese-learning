@@ -20,3 +20,6 @@ export function softDot(): Texture {
   }
   return glow;
 }
+
+/** Frees the dot's copy on the GPU; call it inside the host's `run`. The next draw uploads it again. */
+export const releaseSoftDot = () => glow?.source.unload();

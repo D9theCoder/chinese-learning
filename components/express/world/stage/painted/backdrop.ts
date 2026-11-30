@@ -2,7 +2,7 @@
  * A chapter's painted backdrop behind its levels, shadow duels and boss: the
  * square painting laid over the sky to cover the screen, with a slow breath
  * and a few drifting motes while motion is allowed. Drawn by three.js in the
- * stage's canvas; it stands in for the 3D lesson street (`street.ts`).
+ * stage's canvas.
  */
 import type { Rgb } from "../biomes";
 import {

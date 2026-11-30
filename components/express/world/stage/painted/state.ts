@@ -1,7 +1,6 @@
 /**
  * What the painted trail shows for the learner's progress, and how it moves
- * from one resting picture to the next. Pure; the 3D diorama (`diorama.ts`) is
- * the behaviour this follows, down to the keys it remembers by.
+ * from one resting picture to the next. Pure.
  */
 import type { DioramaSpec, DioramaStop } from "../planet-anchors";
 import { GE_CHAN, type Frames, type Point, type TrailPlan } from "./layout";

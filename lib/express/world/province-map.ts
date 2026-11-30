@@ -4,7 +4,7 @@
  * province, its capital the link, and a road joins the capitals in order.
  *
  * Pure layout, shared by the HTML links, the flat drawing and the world
- * stage's 3D map. Capitals sit on a snake through a grid, region 1 at the
+ * stage's painted map. Capitals sit on a snake through a grid, region 1 at the
  * bottom left; provinces are the capitals' Voronoi cells clipped to a rounded
  * island; borders wobble, keyed by edge so neighbours share every point; the
  * coast swells into bays and capes along one continuous field. Output x is a
@@ -16,7 +16,7 @@ export type MapPoint = { x: number; y: number };
 export type ProvinceLayout = {
   /** Total height in px. */
   height: number;
-  /** One per region, in order: where its link and the 3D capital stand. */
+  /** One per region, in order: where its link and the painted capital stand. */
   capitals: MapPoint[];
   /** One closed outline per region (the last point joins the first). */
   provinces: MapPoint[][];

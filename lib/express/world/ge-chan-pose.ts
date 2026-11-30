@@ -1,7 +1,7 @@
 import type { Stars } from "./stars";
 
 /**
- * Pure state and face-atlas timing for Ge-chan's 3D chibi rig.
+ * Pure state and face-atlas timing for Ge-chan's chibi rig.
  *
  * Keeps clip selection, star-scaled celebrations, deterministic blinking and
  * talk lip-flap testable without WebGL.

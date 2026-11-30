@@ -20,21 +20,21 @@ const DESKTOP_QUERY = "(min-width: 1040px)";
 // keep their names (owner, 2026-11-27: hide names only on a small screen).
 const NAMED_QUERY = "(min-width: 640px)";
 
-/** True when the map draws itself flat: no WebGL, no 3D kit for the planet, or its models failed. */
+/** True when the map draws itself flat: no WebGL, no painted art for the planet, or its art failed. */
 export function useFlatMap(planetId: string) {
   const status = useStageStatus();
-  const modelsFailed = useDioramaFailed(planetId);
-  return status === "failed" || !hasDiorama(planetId) || modelsFailed;
+  const artFailed = useDioramaFailed(planetId);
+  return status === "failed" || !hasDiorama(planetId) || artFailed;
 }
 
 /**
  * The planet as a map of one country (owner, 2026-11-27): each region is a
  * province, its capital the link, and a road joins the capitals in order.
- * On a planet with a 3D kit the world stage paints the country under these
+ * On a planet with painted art the world stage paints the country under these
  * links: raised provinces in a dusk sea, the road, a capital pad and lantern
  * in each, Ge-chan standing in the province to continue, and mist over the
  * ones not reached yet. Without WebGL the map draws itself flat, and the flat
- * drawing also shows until the 3D map is ready. Every province is one link
+ * drawing also shows until the painted map is ready. Every province is one link
  * named by its region and state; clicking anywhere in a province follows it.
  */
 export function ProvinceMap({
@@ -164,7 +164,7 @@ export function ProvinceMap({
           <>
             <FlatMap layout={layouts.phone} regions={regions} className="lg:hidden" hideWhenPainted={!flat} />
             <FlatMap layout={layouts.desktop} regions={regions} className="hidden lg:block" hideWhenPainted={!flat} />
-            {/* Ge-chan at her capital wherever the map is drawn flat: always without WebGL, and until the 3D Ge-chan stands there. */}
+            {/* Ge-chan at her capital wherever the map is drawn flat: always without WebGL, and until the painted Ge-chan stands there. */}
             <GeChanAt
               phone={layouts.phone.capitals[anchor]}
               desktop={layouts.desktop.capitals[anchor]}
@@ -202,7 +202,7 @@ export function ProvinceMap({
                       data-icon-host=""
                       className="absolute inset-0 grid place-items-center rounded-[50%] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-glow"
                     >
-                      {/* Ge-chan stands in the province to continue: it carries no badge over the 3D map. */}
+                      {/* Ge-chan stands in the province to continue: it carries no badge over the painted map. */}
                       {current && !flat ? null : (
                         <span
                           aria-hidden="true"
@@ -254,7 +254,7 @@ export function ProvinceMap({
  * The flat map's Ge-chan, standing just beside her capital's badge (to its
  * left near the east coast). On the flat map she is kept shorter than a map row
  * (80px, 96px on desktop) so her head stays clear of the name plaque in the
- * province above; before the 3D map paints she keeps the puppet's size.
+ * province above; before the painted map is up she keeps the puppet's size.
  */
 function GeChanAt({
   phone,
@@ -302,7 +302,7 @@ const provinceFill: Record<LandingRegion["state"], string> = {
 /**
  * The country drawn flat: provinces in their state's colour, the coast, and
  * the road (gold from each lit capital to the next). Shown without WebGL, and
- * until the 3D map is painted.
+ * until the painted map is up.
  */
 function FlatMap({
   layout,

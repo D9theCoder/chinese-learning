@@ -2,9 +2,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   LinearMipmapLinearFilter,
   Mesh,
   MeshBasicMaterial,
@@ -17,19 +15,13 @@ import {
   SRGBColorSpace,
   TextureLoader,
   WebGLRenderTarget,
-  type Material,
-  type MeshToonMaterial,
   type Texture,
   type WebGLRenderer,
 } from "three";
-import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
-import { bossArt } from "@/lib/express/world/art";
+import { bossArt, paintedPlanets } from "@/lib/express/world/art";
 import { bossPose, type BossPose } from "@/lib/express/world/boss-pose";
-import { regionKits } from "./biomes";
 import { createBossEffects } from "./boss-fx3d";
-import { animateBoss, mergeBoss, rigBoss, setBossPose, type BossRig } from "./boss-rig";
-import { loadModel, outline } from "./kit";
-import { paintedPlanet } from "./painted/art";
+import { animateBoss, setBossPose, type BossRig } from "./boss-rig";
 import { currentBossAnchors, setBossPainted, type BossAnchorSpec } from "./planet-anchors";
 
 /**
@@ -59,19 +51,6 @@ export type BossLayer = {
   dispose(): void;
 };
 
-/** The shadow duel's palette (Neon's design notes): ink-violet, amethyst metal, a lavender glow. */
-const SHADOW: Record<string, string> = {
-  boss_cinnabar: "#1e1c36",
-  boss_gold: "#5b4a8a",
-  boss_gold_deep: "#463a6e",
-  boss_lacquer: "#2b2446",
-  boss_lacquer_red: "#2b2446",
-  boss_roof_slate: "#171528",
-  boss_talisman_paper: "#4a4270",
-  boss_talisman_seal: "#8f72d4",
-  boss_brow_dark: "#0e0c1a",
-};
-
 const COMPOSITE_VERTEX = /* glsl */ `
 uniform vec4 uRect;
 varying vec2 vUv;
@@ -92,21 +71,12 @@ void main() {
 }
 `;
 
-/**
- * The pose a screen's boss holds: at rest, redeemed, or having survived the
- * paper; on a paper, guarding its shield (its flame flaring as a card burns).
- */
-function poseFor(spec: BossAnchorSpec, burnAge: number | null): BossPose {
+/** The pose a screen's boss holds: at rest, redeemed, having survived the paper, or guarding its shield on one. */
+function poseFor(spec: BossAnchorSpec): BossPose {
   if (spec.pose === "defeated") return bossPose({ phase: "pass", total: 0, answered: 0, defeated: true });
   if (spec.pose === "triumphant") return bossPose({ phase: "fail", total: 0, answered: 0, defeated: false });
   if (spec.shield) {
-    return bossPose({
-      phase: spec.intro ? "intro" : "active",
-      total: spec.shield.count,
-      answered: spec.shield.cracked,
-      sinceAnswerMs: burnAge,
-      defeated: false,
-    });
+    return bossPose({ phase: spec.intro ? "intro" : "active", total: spec.shield.count, answered: spec.shield.cracked, defeated: false });
   }
   return bossPose({ phase: "rest", total: 0, answered: 0, defeated: false });
 }
@@ -116,8 +86,8 @@ type Built = {
   holder: Group;
   rig: BossRig;
   disposables: { dispose(): void }[];
-  /** The painted boss's two faces, which flash on a hit; null for the 3D one. */
-  painted: MeshBasicMaterial[] | null;
+  /** The two paintings' materials, which flash on a hit. */
+  materials: MeshBasicMaterial[];
 };
 
 /** One boss: each chapter has its own, and its shadow. */
@@ -134,14 +104,6 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
   const camera = new PerspectiveCamera(28, 1, 0.1, 50);
   camera.position.set(0, 0.86, 4.2);
   camera.lookAt(0, 0.8, 0);
-  scene.add(new HemisphereLight(new Color("#aebbe0"), new Color("#3a2a24"), 1.2));
-  const key = new DirectionalLight(new Color("#ffe6c4"), 2.2);
-  key.position.set(-2, 3, 4);
-  scene.add(key);
-  const rim = new DirectionalLight(new Color("#ffd27a"), 1.6);
-  rim.position.set(2.5, 2, -3);
-  scene.add(rim);
-
   // The talisman shield, the reveal's slashes and sparks.
   const effects = createBossEffects();
   scene.add(effects.group);
@@ -195,23 +157,21 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
   };
 
   /** The built boss takes the scene from the last one. */
-  const place = (next: Built, shadow: boolean) => {
+  const place = (next: Built) => {
     scene.add(next.holder);
     const previous = built;
     built = next;
     if (previous) teardown(previous);
-    rim.color.set(shadow ? "#8f72d4" : "#ffd27a");
-    rim.intensity = shadow ? 2.4 : 1.6;
     lastSpec = "";
     onChange();
   };
 
   /**
-   * A chapter's painted boss: its fierce and calm paintings on two flat
-   * boards that bob and sway as the 3D boss does, under the same shield and
-   * reveal effects. A duel shows the shadow painting.
+   * A chapter's boss: its fierce and calm paintings on two flat boards that
+   * bob and sway under the shield and reveal effects. A duel shows the shadow
+   * painting.
    */
-  const buildPainted = async (spec: BossAnchorSpec, key: string) => {
+  const build = async (spec: BossAnchorSpec, key: string) => {
     building = key;
     const loader = new TextureLoader();
     const load = async (url: string) => {
@@ -247,75 +207,11 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       root.add(mesh);
       return mesh;
     });
-    const rig: BossRig = {
-      root,
-      restY: 0,
-      restYaw: 0,
-      pose: poseFor(spec, null),
-      faces: { fierce, friendly: calm },
-      ember: null,
-      core: null,
-      bells: [],
-      ropes: [],
-    };
+    const rig: BossRig = { root, restY: 0, restYaw: 0, pose: poseFor(spec), faces: { fierce, friendly: calm } };
     setBossPose(rig, rig.pose);
     const holder = new Group();
     holder.add(root);
-    place({ key, holder, rig, painted: materials, disposables: [geometry, ...materials, ...textures] }, spec.shadow);
-  };
-
-  const build = async (spec: BossAnchorSpec, key: string) => {
-    if (paintedPlanet(spec.planetId)) return buildPainted(spec, key);
-    const kit = regionKits[spec.planetId];
-    if (!kit) return;
-    building = key;
-    let model: GLTF;
-    try {
-      model = await loadModel(kit.boss);
-    } catch {
-      if (building === key) building = null;
-      // The screen keeps the boss's still; nothing asks for the model again this session.
-      failed.add(key);
-      onChange();
-      return;
-    }
-    if (disposed || building !== key) return;
-    building = null;
-    const disposables: { dispose(): void }[] = [];
-    const root = model.scene.clone();
-    // The model cache shares materials with the region's diorama: this boss owns its own.
-    const owned = new Map<Material, Material>();
-    root.traverse((object) => {
-      const mesh = object as Mesh;
-      if (!mesh.isMesh) return;
-      const source = mesh.material as Material;
-      let own = owned.get(source);
-      if (!own) {
-        own = source.clone();
-        owned.set(source, own);
-        disposables.push(own);
-        const hex = spec.shadow ? SHADOW[own.name] : undefined;
-        if (hex) (own as MeshToonMaterial).color.set(hex);
-      }
-      mesh.material = own;
-    });
-    const rig = rigBoss(root, poseFor(spec, null), disposables);
-    if (spec.shadow) {
-      for (const glow of [rig.ember, rig.core]) {
-        if (!glow) continue;
-        glow.color.set("#dcc4ff");
-        glow.emissive.set("#9f7aea");
-      }
-      // A lavender rim, so the shadow never sinks into the dusk street.
-      disposables.push(outline(root, 0.014, "#8f72d4"));
-    } else {
-      disposables.push(outline(root, 0.004, "#3a1618"));
-    }
-    mergeBoss(rig, disposables);
-    // The rig bobs and sways the model about its own origin; the holder stays put.
-    const holder = new Group();
-    holder.add(root);
-    place({ key, holder, rig, painted: null, disposables }, spec.shadow);
+    place({ key, holder, rig, materials, disposables: [geometry, ...materials, ...textures] });
   };
 
   /** The first anchor that is on the page and has a size (a hidden layout's measures zero). */
@@ -348,7 +244,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
         size,
       };
       const key = keyOf(spec);
-      if ((!paintedPlanet(spec.planetId) && !regionKits[spec.planetId]) || failed.has(key)) {
+      if (!paintedPlanets.has(spec.planetId) || failed.has(key)) {
         markPainted(null);
         return false;
       }
@@ -375,7 +271,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       const specKey = `${spec.pose}:${spec.intro ? "intro" : ""}:${shieldKey}`;
       if (specKey !== lastSpec) {
         lastSpec = specKey;
-        setBossPose(built.rig, poseFor(spec, effects.burnAge(now)));
+        setBossPose(built.rig, poseFor(spec));
         changed = true;
       }
       const boxKey = `${anchor.x.toFixed(1)},${anchor.y.toFixed(1)},${anchor.size.toFixed(1)}`;
@@ -392,13 +288,11 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
       const pixels = Math.max(2, Math.round(anchor.size * Math.min(dpr, 2)));
       if (target.width !== pixels || target.height !== pixels) target.setSize(pixels, pixels);
       const now = performance.now();
-      // While a card burns the flame flares (the pose follows the burn's age).
-      if (live && effects.busy(now)) setBossPose(built.rig, poseFor(anchor.spec, effects.burnAge(now)));
       animateBoss(built.rig, time);
-      // A reveal beat: a hit knocks the boss back with a flash of its core,
+      // A reveal beat: a hit knocks the boss back with a flash,
       // a partial hit less so, and a whiff makes it dodge aside.
       const beat = effects.reaction(now, live);
-      for (const material of built.painted ?? []) material.color.setScalar(1);
+      for (const material of built.materials) material.color.setScalar(1);
       built.holder.position.set(0, 0, 0);
       built.holder.rotation.set(0, 0, 0);
       if (beat) {
@@ -412,9 +306,7 @@ export function createBossLayer(renderer: WebGLRenderer, canvas: HTMLCanvasEleme
           built.holder.rotation.x = -0.2 * strength * k;
           built.holder.rotation.z = 0.06 * strength * Math.sin(beat.progress * 18) * (1 - beat.progress);
           const flash = 2.4 * strength * (1 - beat.progress);
-          if (built.rig.core) built.rig.core.emissiveIntensity += flash;
-          if (built.rig.ember) built.rig.ember.emissiveIntensity += flash;
-          for (const material of built.painted ?? []) material.color.setScalar(1 + flash * 0.6);
+          for (const material of built.materials) material.color.setScalar(1 + flash * 0.6);
         }
       }
       effects.update(now, time, live, pixels);

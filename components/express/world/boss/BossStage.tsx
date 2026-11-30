@@ -11,9 +11,9 @@ export type BossPoseName = "idle" | "defeated" | "triumphant";
 /**
  * The boss on its stage: the boss itself (or its shadow in a duel), its
  * talisman shield on a paper (one card per question, burned as each question
- * is left) and the reveal's beats. All of it is 3D, painted by the world stage
- * at this square (owner, 2026-11-26: richer bosses, in 3D;
- * `stage/boss.ts`, `stage/boss-fx3d.ts`): in the intro the cards form, a hit
+ * is left) and the reveal's beats. The world stage paints it at this square,
+ * the boss's paintings on two flat boards under cards and sparks drawn by
+ * three.js (`stage/boss.ts`, `stage/boss-fx3d.ts`): in the intro the cards form, a hit
  * slashes and knocks the boss back, a whiff swishes past as it dodges. Until
  * the stage paints it, and without WebGL, the square shows the boss's still,
  * which jolts and dodges on the beats instead (`boss-stage.css`). Everything

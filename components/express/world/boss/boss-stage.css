@@ -1,6 +1,6 @@
 /* The boss stage's reactions to the reveal's beats, for the boss's still only
- * (loading, no WebGL, a model that failed): a hit or partial hit jolts it, a
- * whiff makes it dodge. The painted 3D boss reacts in its own scene
+ * (loading, no WebGL, art that failed): a hit or partial hit jolts it, a
+ * whiff makes it dodge. The stage's boss reacts in its own scene
  * (`stage/boss.ts`), so these stop once `data-painted` is set. The two beats
  * are the same motion under two names, so the same outcome twice in a row
  * still replays. Reduced motion and Celebrations off show the boss still. */

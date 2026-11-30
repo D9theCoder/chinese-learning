@@ -76,6 +76,9 @@ there would not be seen. (`render_cast_stills.py` and `pack_cast_stills.py` can
 still render both, at other sizes; running them without `boss` would replace the
 generated pictures.)
 
+2026-11-30: those scripts, the other Blender builders and the unused HSK 1 boss
+stills were deleted with the owner's approval.
+
 ## Performance work owed
 
 Branch `perf/performance-optimization` holds the earlier performance pass. Still
@@ -97,3 +100,19 @@ to do before it is called verified:
   toon mottling. Painted or baked once: the sky and the street.
 - Model downloads grew: the kit 648 KB to 1,177 KB (gzip 137 to 343), the Gate
   Lantern 224 KB to 752 KB (gzip 94 to 232). Check the load on a phone network.
+
+## PixiJS stays; the 3D path is gone (owner, 2026-11-30)
+
+- The owner kept PixiJS. Every PixiJS call that touches the GPU now goes through
+  `painted/pixi-host.ts`, which resets both libraries' state around it. This fixes the
+  black sky seen when reaching the chapter map by tapping with reduced motion.
+  `tests/e2e/mobile-express-handoff.spec.ts` compares tapped-to screens with direct
+  loads, with motion on and off.
+- Ge-chan's puppet structure is written once (`lib/express/world/ge-chan-structure.ts`)
+  and read by both renderers.
+- The earlier 3D Lantern Haven is removed: its scene, lesson street, chapter-map code,
+  four GLB models (2.4 MB) and the `?art` switch. A screen that cannot be painted, or
+  whose code cannot be fetched, draws itself flat. The 3D descriptions and performance
+  notes above are history.
+- Still in the repo, now without a user, pending the owner's decision: the Blender
+  scripts in `scripts/art/` and a few stills and a face atlas under `public/world/`.

@@ -1,10 +1,11 @@
 import { Assets, Container, Rectangle, Sprite, Texture } from "pixi.js";
 import { faceAtTime, GE_CHAN_ATLAS_UV, type GeChanExpression, type GeChanFaceCell } from "@/lib/express/world/ge-chan-pose";
+import { GE_CHAN_PUPPET, GE_CHAN_ROOT, jointPivot, type GeChanJoint, type GeChanNode } from "@/lib/express/world/ge-chan-structure";
 import { evaluatePuppetPose, type GeChanPuppetManifest } from "../ge-chan-puppet";
 import type { PaintedGeChan } from "./types";
 
-// The same layered puppet as the 3D stage (`ge-chan-puppet.ts`): its parts, its
-// face atlas and its pose function, hung on PixiJS containers instead.
+// The same layered puppet as the three.js stage (`ge-chan-puppet.ts`): one
+// structure, manifest, face atlas and pose function, built of PixiJS containers.
 
 const MANIFEST = "/world/cast/ge-chan-puppet.json";
 /** Ge-chan's height on the trail, in CSS px. */
@@ -42,15 +43,9 @@ export async function createGeChan(): Promise<PaintedGeChan> {
     sprite.tint = TINT;
     return sprite;
   };
-  const part = (name: string, pivot: Point = manifest.parts[name].pivot) => {
+  const part = (name: string, pivot: Point) => {
     const { atlas: [x, y, width, height], refBbox } = manifest.parts[name];
     return boxed(cut(atlas, x, y, width, height), refBbox, pivot);
-  };
-  const joint = (parent: Point, at: Point, ...children: Container[]) => {
-    const container = new Container();
-    container.position.set(at[0] - parent[0], at[1] - parent[1]);
-    container.addChild(...children);
-    return container;
   };
 
   const cells = new Map<GeChanFaceCell, Texture>();
@@ -64,46 +59,44 @@ export async function createGeChan(): Promise<PaintedGeChan> {
     return texture;
   };
 
-  const { feet, bodyPivot, headPivot, parts } = manifest;
-  const legR = joint(feet, parts.leg_r.pivot, part("leg_r"));
-  const legL = joint(feet, parts.leg_l.pivot, part("leg_l"));
-  const armR = joint(bodyPivot, parts.arm_r_brush.pivot, part("arm_r_brush"));
-  const armL = joint(bodyPivot, parts.arm_l.pivot, part("arm_l"));
-  const charm = joint(bodyPivot, parts.charm.pivot, part("charm"));
-  const sproutL = joint(headPivot, parts.sprout_l.pivot, part("sprout_l"));
-  const sproutR = joint(headPivot, parts.sprout_r.pivot, part("sprout_r"));
-  const eyes = boxed(cell(IDLE.eyes), manifest.eyeBox, headPivot);
-  const mouth = boxed(cell(IDLE.mouth), manifest.mouthBox, headPivot);
-  // Draw order is child order: arms behind the jacket, the fringe over the face.
-  const head = joint(bodyPivot, headPivot, sproutL, sproutR, part("head_base", headPivot), eyes, mouth, part("bangs_front", headPivot));
-  const body = joint(feet, bodyPivot, armR, armL, part("torso_skirt", bodyPivot), charm, head);
-
   const rig = new Container();
-  rig.addChild(legR, legL, body);
+  const joints: { container: Container; baseY: number; spec: GeChanJoint }[] = [];
+  const face: Partial<Record<"eyes" | "mouth", Sprite>> = {};
+  // Draw order is child order, as the structure lists it.
+  const add = (parent: Container, pivot: Point, node: GeChanNode) => {
+    if ("joint" in node) {
+      const container = new Container();
+      const at = jointPivot(manifest, node);
+      container.position.set(at[0] - pivot[0], at[1] - pivot[1]);
+      parent.addChild(container);
+      joints.push({ container, baseY: container.position.y, spec: node });
+      for (const child of node.children) add(container, at, child);
+    } else if ("part" in node) {
+      parent.addChild(part(node.part, pivot));
+    } else {
+      const eyes = node.face === "eyes";
+      const sprite = boxed(cell(eyes ? IDLE.eyes : IDLE.mouth), eyes ? manifest.eyeBox : manifest.mouthBox, pivot);
+      face[node.face] = sprite;
+      parent.addChild(sprite);
+    }
+  };
+  for (const node of GE_CHAN_PUPPET) add(rig, manifest.feet, node);
+
   const sized = new Container();
   sized.scale.set(HEIGHT / manifest.heightPx);
   sized.addChild(rig);
   const view = new Container();
   view.addChild(sized);
 
-  // The pose function speaks the 3D stage's units, y up and counterclockwise.
+  // The pose speaks world units, y up and counterclockwise.
   const px = manifest.heightPx / manifest.worldHeight;
-  const bodyY = body.position.y;
-  const headY = head.position.y;
   const apply = (pose: Pose) => {
-    rig.position.y = -pose.rootY * px;
-    rig.scale.set(pose.rootScaleX, pose.rootScaleY);
-    body.position.y = bodyY - pose.bodyY * px;
-    body.rotation = -pose.bodyRot;
-    head.position.y = headY - pose.headY * px;
-    head.rotation = -pose.headRot;
-    armR.rotation = -pose.armRRot;
-    armL.rotation = -pose.armLRot;
-    sproutL.rotation = -pose.sproutLRot;
-    sproutR.rotation = -pose.sproutRRot;
-    charm.rotation = -pose.charmRot;
-    legR.rotation = -pose.legRRot;
-    legL.rotation = -pose.legLRot;
+    rig.position.y = -pose[GE_CHAN_ROOT.lift] * px;
+    rig.scale.set(pose[GE_CHAN_ROOT.scaleX], pose[GE_CHAN_ROOT.scaleY]);
+    for (const { container, baseY, spec } of joints) {
+      container.position.y = baseY - (spec.lift ? pose[spec.lift] * px : 0);
+      container.rotation = -pose[spec.turn];
+    }
   };
 
   let progress: number | null = null;
@@ -127,14 +120,17 @@ export async function createGeChan(): Promise<PaintedGeChan> {
           ? evaluatePuppetPose(HOP.clip, progress * HOP_PERIOD, animated)
           : evaluatePuppetPose(expression.clip, time, animated),
       );
-      const face = faceAtTime(expression, time, animated);
-      eyes.texture = cell(face.eyes);
-      mouth.texture = cell(face.mouth);
+      const cells = faceAtTime(expression, time, animated);
+      face.eyes!.texture = cell(cells.eyes);
+      face.mouth!.texture = cell(cells.mouth);
     },
     destroy() {
       view.destroy({ children: true });
-      // The cuts only: the sheets belong to the asset cache.
+      // The cuts only: the sheets belong to the asset cache, which keeps the
+      // images. Their copies on the GPU go with the stage.
       for (const texture of owned) texture.destroy(false);
+      atlas.source.unload();
+      faces.source.unload();
     },
   };
 }

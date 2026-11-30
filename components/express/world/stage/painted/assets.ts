@@ -3,13 +3,21 @@
  * chapter's own sheet and ground, or, for a landing map, the world's map sheet
  * and water.
  */
-import { Assets, type Spritesheet, type Texture } from "pixi.js";
+import { Assets, type Spritesheet, type Texture, type TextureSource } from "pixi.js";
 import { chapterArt, sharedArt } from "@/lib/express/world/art";
 import type { Frame, Frames } from "./layout";
 
 export type Sheet = { textures: Readonly<Record<string, Texture>> };
 
-type Pack = { sheet: Sheet; frames: Frames; path: Texture; urls: string[] };
+type Pack = {
+  sheet: Sheet;
+  frames: Frames;
+  path: Texture;
+  urls: string[];
+  /** The textures only this pack draws with, and those the world's other packs use too. */
+  own: TextureSource[];
+  shared: TextureSource[];
+};
 export type TrailPack = Pack & { ground: Texture };
 export type MapPack = Pack & { water: Texture };
 
@@ -56,7 +64,7 @@ export async function loadTrailPack(planetId: string, chapter: string): Promise<
   ]);
   repeating(path);
   mipmapped([ground]);
-  return { ...join(common, sheet), ground, path, urls };
+  return { ...join(common, sheet), ground, path, urls, own: [sheet.textureSource, ground.source], shared: [common.textureSource, path.source] };
 }
 
 export async function loadMapPack(planetId: string): Promise<MapPack> {
@@ -70,7 +78,15 @@ export async function loadMapPack(planetId: string): Promise<MapPack> {
   ]);
   repeating(path);
   mipmapped([water]);
-  return { ...join(common, sheet), water, path, urls };
+  return { ...join(common, sheet), water, path, urls, own: [sheet.textureSource, water.source], shared: [common.textureSource, path.source] };
 }
 
-export const unloadPack = (pack: Pack) => void Assets.unload(pack.urls);
+/**
+ * Lets a pack go; call it inside the host's `run`. The GPU copies go at once.
+ * The asset cache destroys the files later, outside the host, with nothing of
+ * theirs left on the GPU.
+ */
+export function unloadPack(pack: Pack) {
+  for (const source of pack.own) source.unload();
+  void Assets.unload(pack.urls);
+}

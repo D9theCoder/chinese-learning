@@ -137,10 +137,9 @@ Steps (tick when done):
   reviewed the renders.
 - Check the MiniMax licence territories before the site or repository is made
   public (the Vercel login removed, or access given to others).
-- Cast repaint: the owner picked anime cel over painted and soft-render looks
-  (2026-11-30). A-zhu and Xiao Deng's stills are in. Ge-chan is not: she waits on
-  blink, happy, surprised and worried edits (brief in
-  `express-art-inbox/cast-cel/edits-brief.md`), then
-  `scripts/art/pack_cel_cast.py ge-chan`, checked on the trail and on the live
-  figure of the level-clear and practice screens.
+- Cast repaint (anime cel, owner 2026-11-30): done. Ge-chan's four expression edits
+  were made with Qwen-Image 2.1 on Colab (Qwen Research License; the owner allowed it
+  while the app is unpublished), and the owner approved installing her. Her charm seal
+  still has made-up characters. A-zhu's T-pose is replaced by a natural pose with a
+  slow CSS sway (Qwen, seed 101). Xiao Deng stays as is.
 - Lessons and dialogue for worlds 2 to 5.

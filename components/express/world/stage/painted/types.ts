@@ -36,3 +36,19 @@ export type AtmosphereSpec = {
   /** The lit lanterns' centres, each with the ground point under it. */
   lanterns: readonly { x: number; y: number; ground: number }[];
 };
+
+/** What the stage asks of the layer that draws trails and chapter maps. */
+export type DioramaLayer = {
+  /** Reads the trail's boxes; true when the scene moved, was rebuilt or left. */
+  measure(): boolean;
+  /** Advances the hop, the fade and the characters; true while anything is moving. */
+  step(dt: number): boolean;
+  draw(time: number): void;
+  settle(): void;
+  setMotion(allowed: boolean): void;
+  resize(width: number, height: number, dpr: number): void;
+  /** Repaints the cached scenery after the WebGL context comes back. */
+  restore(): void;
+  active(): boolean;
+  dispose(): void;
+};
