@@ -143,4 +143,9 @@ Steps (tick when done):
   `express-art-inbox/cast-cel/edits-brief.md`), then
   `scripts/art/pack_cel_cast.py ge-chan`, checked on the trail and on the live
   figure of the level-clear and practice screens.
+  2026-11-30: the four edits exist, made with Qwen-Image 2.1 on Colab (Qwen
+  Research License; the owner allowed it while the app is unpublished). They are
+  in `express-art-inbox/cast-cel/` with `notes-expressions.json`, previews are in
+  its `preview/` folder, and they await the owner's approval before installing.
+  Nothing in `public/world/` has changed.
 - Lessons and dialogue for worlds 2 to 5.

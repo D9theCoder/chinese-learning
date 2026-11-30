@@ -5,9 +5,10 @@ A-zhu and Xiao Deng stills (owner direction 2026-11-30).
         [--art DIR] [--out public/world] [--provenance DIR] [--debug DIR]
 
 The art directory holds the generated pictures on a flat magenta background:
-`ge-chan-base.png`, `a-zhu.png`, `xiao-deng.png`, a `notes-*.json` with their
-prompts, and Ge-chan's expression edits of the base picture, any of
-`ge-chan-{blink,happy,surprised,worried,talk}.png`.
+`ge-chan-base.png`, `a-zhu.png`, `xiao-deng.png`, Ge-chan's expression edits of
+the base picture (any of `ge-chan-{blink,happy,surprised,worried,talk}.png`), and
+`notes-*.json` files giving each picture's prompt and model:
+{"model": ..., "files": {"<name>.png": {"prompt": ..., "model": ...}}}.
 
 The face is never cut out of the head. `head_base` keeps the neutral face as it
 was painted, the resting cells are empty, and every other face cell holds only the
@@ -30,6 +31,11 @@ REPO = Path(__file__).resolve().parents[2]
 ART = Path("/home/kevin/coding/express-art-inbox/cast-cel")
 PROVENANCE = REPO / "docs/kanban/active/express-living-worlds-26-11-2026/provenance/cast"
 DATE = "2026-11-30"
+# The pictures that the first notes file lists under the generator's own names.
+NOTED_AS = {"ge-chan-base.png": "ge_cel_1.png", "ge-chan-talk.png": "ge_cel_1_talk.png",
+            "a-zhu.png": "zhu_cel.png", "xiao-deng.png": "deng_cel.png"}
+# That file names only the image tool; this is the worker model that drove it.
+DROVE = {"notes-2026-11-30.json": "Antigravity gemini-4-hydrogen generate_image"}
 
 REF = (896, 1200)
 ANCHOR_BBOX = (136, 60, 759, 1146)  # where the puppet's pivots expect the figure
@@ -37,9 +43,10 @@ FEET = (448.0, 1144.0)
 BODY_PIVOT = (448.0, 930.0)
 HEAD_PIVOT = (448.0, 636.0)
 EYE_BOX = (256, 380, 640, 572)  # 384x192, one atlas cell at native size
-MOUTH_BOX = (376, 572, 520, 644)  # 2:1 like a cell
+MOUTH_BOX = (352, 532, 544, 628)  # 2:1 like a cell
 EYE_REGION = (250, 396, 646, 570)
-MOUTH_REGION = (390, 576, 506, 638)
+# The wide open mouth reaches up between the eyes, so below MOUTH_BOX's top this column is the mouth's.
+MOUTH_REGION = (392, 534, 504, 628)
 CELL = (384, 192)
 
 CELLS = {
@@ -158,10 +165,9 @@ def disc(x: float, y: float, radius: float) -> list[tuple[float, float]]:
     return [(x + radius * math.cos(i / 24 * math.tau), y + radius * math.sin(i / 24 * math.tau)) for i in range(24)]
 
 
-def largest(mask: np.ndarray) -> np.ndarray:
-    """The largest connected patch of a small mask."""
+def patches(mask: np.ndarray):
+    """The connected patches of a small mask, each a list of (y, x)."""
     left = set(zip(*(axis.tolist() for axis in np.nonzero(mask))))
-    best: list = []
     while left:
         patch = [left.pop()]
         for y, x in patch:
@@ -169,11 +175,20 @@ def largest(mask: np.ndarray) -> np.ndarray:
                 if near in left:
                     left.remove(near)
                     patch.append(near)
-        best = max(best, patch, key=len)
-    out = np.zeros(mask.shape, dtype=bool)
-    if best:
-        out[tuple(np.array(best).T)] = True
+        yield patch
+
+
+def filled(shape, pixels) -> np.ndarray:
+    """A mask with the listed (y, x) pixels set."""
+    out = np.zeros(shape, dtype=bool)
+    if pixels:
+        out[tuple(np.array(pixels).T)] = True
     return out
+
+
+def largest(mask: np.ndarray) -> np.ndarray:
+    """The largest connected patch of a small mask."""
+    return filled(mask.shape, max(patches(mask), key=len, default=[]))
 
 
 def segment(figure: Image.Image) -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
@@ -270,10 +285,7 @@ def face_cells(base: Image.Image, edits: dict[str, Image.Image]) -> tuple[Image.
         changed[name] = (np.abs(pixels - flat)[..., :3].max(axis=-1) > 26) & solid
         report[name] = [round(float(v), 2) for v in offset]
 
-    def mask_for(box, names):
-        union = np.zeros(solid.shape, dtype=bool)
-        for name in names:
-            union |= changed[name] & region(box)
+    def feathered(union):
         if not union.any():
             return np.zeros(solid.shape, dtype=np.float32)
         im = Image.fromarray((union * 255).astype(np.uint8))
@@ -282,11 +294,27 @@ def face_cells(base: Image.Image, edits: dict[str, Image.Image]) -> tuple[Image.
         out = np.asarray(im, dtype=np.float32) / 255.0
         return np.clip(out * 1.35, 0, 1) * solid
 
-    eye_mask = mask_for(EYE_REGION, [n for n in matched if n != "talk"])
-    mouth_mask = mask_for(MOUTH_REGION, list(matched))
-    eye_mask[yy >= MOUTH_BOX[1] + 2] = 0
-    if np.minimum(eye_mask, mouth_mask).max() > 0.02:
-        raise SystemExit("the eye and mouth patches overlap")
+    def mouth_of(name):
+        """One edit's changes in the mouth's column, without eye corners that only reach into it."""
+        window = changed[name] & region((EYE_BOX[0], MOUTH_REGION[1], EYE_BOX[2], MOUTH_REGION[3]))
+        inside = [pixel for patch in patches(window)
+                  if all(MOUTH_REGION[0] <= x < MOUTH_REGION[2] for _, x in patch) for pixel in patch]
+        return filled(solid.shape, inside)
+
+    eye_union = np.zeros(solid.shape, dtype=bool)
+    for name in matched:
+        if name != "talk":
+            eye_union |= changed[name] & region(EYE_REGION)
+    eye_mask = feathered(eye_union)
+    mouths = (xx >= MOUTH_REGION[0]) & (xx < MOUTH_REGION[2]) & (yy >= MOUTH_BOX[1])
+    eye_mask[mouths] = 0
+    # Each mouth cell covers only what its own picture changes.
+    mouth_masks = {}
+    for name in matched:
+        mouth_masks[name] = feathered(mouth_of(name))
+        mouth_masks[name][~mouths] = 0
+        if np.minimum(eye_mask, mouth_masks[name]).max() > 0.02:
+            raise SystemExit("the eye and mouth patches overlap")
 
     atlas = Image.new("RGBA", (CELL[0] * 4, CELL[1] * 4), (0, 0, 0, 0))
     cells = {}
@@ -298,7 +326,7 @@ def face_cells(base: Image.Image, edits: dict[str, Image.Image]) -> tuple[Image.
         x, y = column * CELL[0], row * CELL[1]
         # The resting face is already on head_base, so a resting cell stays empty.
         if source is not None:
-            patch = part(matched[source], (eye_mask if eyes else mouth_mask) * (flat[..., 3] / 255.0))
+            patch = part(matched[source], (eye_mask if eyes else mouth_masks[source]) * (flat[..., 3] / 255.0))
             tile = Image.fromarray(patch[box[1]:box[3], box[0]:box[2]].round().astype(np.uint8), "RGBA")
             atlas.paste(resize(tile, CELL), (x, y))
         cells[name] = {
@@ -391,31 +419,46 @@ def fit(im: Image.Image, size, margin_x: int, top: int, bottom: int) -> Image.Im
     return out
 
 
-def note(provenance: Path, name: str, prompt: str, purpose: str) -> None:
-    (provenance / f"{name}.webp.json").write_text(json.dumps({
-        "prompt": prompt, "model": "Antigravity gemini-4-hydrogen generate_image + scripts/art/pack_cel_cast.py",
-        "date": DATE, "purpose": purpose,
-    }, indent=2, ensure_ascii=False) + "\n")
+def note(provenance: Path, name: str, source: dict, purpose: str, edits: dict | None = None) -> None:
+    """Provenance of one shipped picture: what made its source, and any edit that shows in it."""
+    record = {"prompt": source["prompt"], "model": f"{source['model']} + scripts/art/pack_cel_cast.py"}
+    if edits:
+        record["edits"] = edits
+    record |= {"date": DATE, "purpose": purpose}
+    (provenance / f"{name}.webp.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
 
 
-def prompts(art: Path) -> dict[str, str]:
-    """Generated file name -> the prompt it was made from."""
+def notes(art: Path):
+    """Looks up a picture's prompt and model; refuses to pack one that has none recorded."""
     found = {}
     for path in sorted(art.glob("notes-*.json")):
-        for name, entry in json.loads(path.read_text())["files"].items():
-            if entry.get("prompt"):
-                found[name] = entry["prompt"].replace(str(Path.home()), "~")
-    return found
+        listed = json.loads(path.read_text())
+        for name, entry in listed["files"].items():
+            model = entry.get("model") or DROVE.get(path.name) or listed.get("model") or listed.get("tool_model")
+            if entry.get("prompt") and model and entry.get("status", "ok") == "ok":
+                kept = {"prompt": entry["prompt"].replace(str(Path.home()), "~"), "model": model}
+                kept |= {key: entry[key] for key in ("seed", "registration") if key in entry}
+                found[name] = kept
+
+    def of(file: str) -> dict:
+        entry = found.get(file) or found.get(NOTED_AS.get(file, ""))
+        if not entry:
+            raise SystemExit(f"{file}: no prompt and model in {art}/notes-*.json")
+        return entry
+
+    return of
 
 
-def pack_ge_chan(art: Path, out: Path, provenance: Path, debug: Path | None, said: dict[str, str]) -> None:
+def pack_ge_chan(art: Path, out: Path, provenance: Path, debug: Path | None, said) -> None:
+    source = said("ge-chan-base.png")
     keyed = key_magenta(art / "ge-chan-base.png")
     place = placement(keyed)
     base = place(keyed)
-    edits = {}
+    edits, made = {}, {}
     for name in ("blink", "happy", "surprised", "worried", "talk"):
         path = art / f"ge-chan-{name}.png"
         if path.exists():
+            made[name] = said(path.name)
             edits[name] = place(key_magenta(path))
 
     parts = {}
@@ -475,19 +518,24 @@ def pack_ge_chan(art: Path, out: Path, provenance: Path, debug: Path | None, sai
     bust_crop = resize(bust_crop, (round(bust_crop.width * k), round(bust_crop.height * k)))
     bust = Image.new("RGBA", (606, 636), (0, 0, 0, 0))
     bust.alpha_composite(bust_crop, ((606 - bust_crop.width) // 2, 636 - bust_crop.height))
+    def showing(*names):
+        """The edits whose pixels show in a picture with these face cells."""
+        used = sorted({face["used"][cell] for cell in names} - {"neutral"})
+        return {f"ge-chan-{edit}.png": made[edit] for edit in used}
+
     stills = {
-        "ge-chan-full": (full, "2x full-body still, rest pose"),
-        "ge-chan-bust": (bust, "2x head-and-shoulders still for dialogue and tip cards"),
-        "ge-chan-full-cheer": (fit(compose(parts, atlas, face["cells"], **CHEER), (606, 1040), 24, 24, 18), "2x cheering still"),
-        "ge-chan-full-worried": (fit(compose(parts, atlas, face["cells"], **WORRIED), (606, 1040), 24, 24, 18), "2x worried still"),
+        "ge-chan-full": (full, "2x full-body still, rest pose", {}),
+        "ge-chan-bust": (bust, "2x head-and-shoulders still for dialogue and tip cards", {}),
+        "ge-chan-full-cheer": (fit(compose(parts, atlas, face["cells"], **CHEER), (606, 1040), 24, 24, 18),
+                               "2x cheering still", showing(CHEER["eyes"], CHEER["mouth"])),
+        "ge-chan-full-worried": (fit(compose(parts, atlas, face["cells"], **WORRIED), (606, 1040), 24, 24, 18),
+                                 "2x worried still", showing(WORRIED["eyes"], WORRIED["mouth"])),
     }
-    base_prompt = said.get("ge_cel_1.png", "")
-    for name, (im, purpose) in stills.items():
+    for name, (im, purpose, shows) in stills.items():
         save_still(im, out / f"cast/{name}.webp")
-        note(provenance, name, base_prompt, purpose)
-    asked = " | ".join(f"{k}: {v}" for k, v in said.items() if k.startswith("ge_cel_1_") or k.startswith("ge-chan-"))
-    note(provenance, "ge-chan-puppet", f"{base_prompt} | expression edits: {asked}",
-         "Layered 2D puppet atlas and face atlas for the live Ge-chan on the trail and the stage")
+        note(provenance, name, source, purpose, shows)
+    note(provenance, "ge-chan-puppet", source,
+         "Layered 2D puppet atlas and face atlas for the live Ge-chan on the trail and the stage", showing(*CELLS))
 
     if debug:
         debug.mkdir(parents=True, exist_ok=True)
@@ -500,13 +548,13 @@ def pack_ge_chan(art: Path, out: Path, provenance: Path, debug: Path | None, sai
             compose(parts, atlas, face["cells"], **pose).save(debug / f"{name}.png")
 
 
-def pack_still(name: str, source: str, art: Path, out: Path, provenance: Path, said: dict[str, str]) -> None:
+def pack_still(name: str, art: Path, out: Path, provenance: Path, said) -> None:
     full_size, bust_height = {"a-zhu": ((280, 520), 294), "xiao-deng": ((360, 384), 378)}[name]
     full = fit(key_magenta(art / f"{name}.png"), full_size, 2, 1, 1)
     save_still(full, out / f"cast/{name}-full.webp")
     # The bust is the top of the full figure.
     save_still(full.crop((0, 0, full_size[0], bust_height)), out / f"cast/{name}-bust.webp")
-    note(provenance, name, said.get(source, ""), "Full and bust stills")
+    note(provenance, name, said(f"{name}.png"), "Full and bust stills")
 
 
 def main() -> None:
@@ -519,12 +567,12 @@ def main() -> None:
     args = parser.parse_args()
     for folder in (args.out / "cast", args.out / "models", args.provenance):
         folder.mkdir(parents=True, exist_ok=True)
-    said = prompts(args.art)
+    said = notes(args.art)
     for name in args.cast or ["ge-chan", "a-zhu", "xiao-deng"]:
         if name == "ge-chan":
             pack_ge_chan(args.art, args.out, args.provenance, args.debug, said)
         else:
-            pack_still(name, {"a-zhu": "zhu_cel.png", "xiao-deng": "deng_cel.png"}[name], args.art, args.out, args.provenance, said)
+            pack_still(name, args.art, args.out, args.provenance, said)
         print("packed", name)
 
 
