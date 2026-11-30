@@ -133,8 +133,11 @@ export async function createGeChan(): Promise<PaintedGeChan> {
     },
     destroy() {
       view.destroy({ children: true });
-      // The cuts only: the sheets belong to the asset cache.
+      // The cuts only: the sheets belong to the asset cache, which keeps the
+      // images. Their copies on the GPU go with the stage.
       for (const texture of owned) texture.destroy(false);
+      atlas.source.unload();
+      faces.source.unload();
     },
   };
 }

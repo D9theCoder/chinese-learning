@@ -12,6 +12,7 @@ import { planTrail } from "./layout";
 import { buildMapScene, mapStands, type MapPlan } from "./map";
 import { paintedHost, type Crop, type PaintedHost } from "./pixi-host";
 import { buildScene, type Scene } from "./scene";
+import { releaseSoftDot } from "./soft";
 import { advanceHop, advanceIgnition, anchorKey, clearedKey, hopDone, hopPose, planHop, planIgnitions, signatureOf, type Hop, type Ignition } from "./state";
 import type { PaintedGeChan } from "./types";
 
@@ -83,6 +84,13 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
   /** The renderer or Ge-chan would not start, so no screen can be painted. */
   let broken = false;
 
+  /**
+   * Runs work that touches the GPU through PixiJS (resizing, uploading changed
+   * geometry, unloading, destroying) inside the host's guard on the context
+   * three.js shares.
+   */
+  const gpu = <T,>(work: () => T): T => (core ? core.host.run(work) : work());
+
   /** Painted art that cannot load: Lantern Haven's 3D scene takes over, another world's screens draw flat. */
   const fail = (planetId: string, message: string, error: unknown) => {
     console.warn(message, error);
@@ -128,7 +136,7 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
       if (packs.size <= KEPT_PACKS) return;
       if (key === built?.key || key === leaving?.key) continue;
       packs.delete(key);
-      unloadPack(loaded.pack);
+      gpu(() => unloadPack(loaded.pack));
     }
   };
 
@@ -158,11 +166,13 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
 
   const drop = (old: Built) => {
     delete old.spec.element.dataset.diorama;
-    picture.removeChildren();
-    old.scene.destroy();
+    gpu(() => {
+      picture.removeChildren();
+      old.scene.destroy();
+    });
   };
 
-  const pose = (current: Built) => current.scene.pose(current.hop, current.hop && hopPose(current.hop, current.stands), current.ignitions);
+  const pose = (current: Built) => gpu(() => current.scene.pose(current.hop, current.hop && hopPose(current.hop, current.stands), current.ignitions));
 
   const build = (next: DioramaSpec, desktop: boolean, width: number, floor: number, signature: string, ready: Core, key: string, loaded: Loaded) => {
     const layout = desktop ? next.desktop : next.phone;
@@ -284,7 +294,7 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
       const top = Math.round(Math.max(0, crop.top) * dpr);
       const w = Math.max(1, Math.round(Math.min(canvasRect.width, crop.right) * dpr) - left);
       const h = Math.max(1, Math.round(Math.min(canvasRect.height, crop.bottom) * dpr) - top);
-      target!.resize(w, h);
+      gpu(() => target!.resize(w, h));
       shown!.position.set(left, top);
       for (const layer of [current.scene.ground, current.scene.stand]) {
         layer.position.set(x * dpr - left, y * dpr - top);
@@ -330,8 +340,12 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
       if (!core || !current || !target || !shown) return;
       // Motion off with the clock past zero is the frozen screenshot clock: the actors
       // pose at that second, as the stage's figures do. Reduced motion draws at zero.
-      current.scene.update(time, motion || time > 0);
-      core.host.paint(picture, target);
+      const { host } = core;
+      host.run(() => {
+        // The boss's mesh uploads as it moves.
+        current.scene.update(time, motion || time > 0);
+        host.paint(picture, target!);
+      });
       shown.alpha = alpha;
       core.host.draw(shown, crop);
       if (current === built) current.spec.element.dataset.diorama = "ready";
@@ -360,16 +374,23 @@ export function createPaintedDiorama(three: WebGLRenderer, canvas: HTMLCanvasEle
     active: () => Boolean(built || leaving || spec()),
     dispose() {
       disposed = true;
-      if (built) drop(built);
-      if (leaving) drop(leaving);
-      built = leaving = null;
-      core?.geChan.destroy();
-      core?.brushes.destroy();
-      for (const loaded of packs.values()) unloadPack(loaded.pack);
-      packs.clear();
-      for (const sprite of [shown, dusk, groundFade, edgeFade]) sprite?.destroy();
-      target?.destroy(true);
-      picture.destroy();
+      gpu(() => {
+        if (built) drop(built);
+        if (leaving) drop(leaving);
+        built = leaving = null;
+        core?.geChan.destroy();
+        core?.brushes.destroy();
+        for (const { pack } of packs.values()) {
+          // The renderer is never destroyed, so free what it holds on the GPU.
+          for (const source of pack.shared) source.unload();
+          unloadPack(pack);
+        }
+        packs.clear();
+        releaseSoftDot();
+        for (const sprite of [shown, dusk, groundFade, edgeFade]) sprite?.destroy();
+        target?.destroy(true);
+        picture.destroy();
+      });
       core = null;
     },
   };
