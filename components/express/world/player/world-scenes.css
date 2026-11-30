@@ -79,6 +79,10 @@
   width: 100%;
   height: auto;
 }
+/* Ge-chan's face sits low in her bust, under the hair and leaf ears: lift it to the circle's middle. */
+.world-chat-avatar .world-cast-figure[data-cast="ge-chan"] {
+  margin-top: -9px;
+}
 .world-chat-initial {
   align-self: center;
   font-size: var(--type-section);
