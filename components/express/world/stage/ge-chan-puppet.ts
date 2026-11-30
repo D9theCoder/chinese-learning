@@ -23,6 +23,15 @@ import {
   type GeChanEyes,
   type GeChanMouth,
 } from "@/lib/express/world/ge-chan-pose";
+import {
+  GE_CHAN_PUPPET,
+  GE_CHAN_ROOT,
+  jointPivot,
+  type GeChanJoint,
+  type GeChanJointName,
+  type GeChanNode,
+  type GeChanPose,
+} from "@/lib/express/world/ge-chan-structure";
 
 /**
  * Ge-chan's 2D layered anime-chibi puppet (Spine/Live2D-style hierarchical rig).
@@ -63,34 +72,12 @@ export type GeChanPuppetAssets = {
   faceTexture: Texture;
 };
 
-type PoseState = {
-  rootY: number;
-  rootScaleX: number;
-  rootScaleY: number;
-  bodyY: number;
-  bodyRot: number;
-  headY: number;
-  headRot: number;
-  armRRot: number;
-  armLRot: number;
-  sproutLRot: number;
-  sproutRRot: number;
-  charmRot: number;
-  legRRot: number;
-  legLRot: number;
-};
+type PoseState = GeChanPose;
 
 export type GeChanPuppet = {
   root: Group;
-  body: Group;
-  head: Group;
-  armR: Group;
-  armL: Group;
-  sproutL: Group;
-  sproutR: Group;
-  charm: Group;
-  legR: Group;
-  legL: Group;
+  /** Every joint of the structure, with how the pose moves it. */
+  joints: readonly { group: Group; baseY: number; spec: GeChanJoint }[];
   eyesMap: Texture;
   mouthMap: Texture;
   expression: GeChanExpression;
@@ -103,6 +90,10 @@ export type GeChanPuppet = {
   clipTime: number;
   lastTime: number | null;
 };
+
+/** How far joints and layers sit in front of their parent, so the perspective camera sees them apart. */
+const JOINT_DEPTH: Partial<Record<GeChanJointName, number>> = { legR: -0.018, legL: -0.018, armR: -0.008, armL: -0.008, charm: 0.01, head: 0.02, sproutL: -0.004, sproutR: -0.004 };
+const LAYER_DEPTH: Readonly<Record<string, number>> = { face_eyes: 0.006, face_mouth: 0.006, bangs_front: 0.012 };
 
 const DEG = Math.PI / 180;
 const BLEND_DURATION = 0.22;
@@ -488,22 +479,12 @@ export function evaluatePuppetPose(clip: GeChanClip, time: number, animated: boo
 }
 
 function applyPose(puppet: GeChanPuppet, pose: PoseState) {
-  puppet.root.position.y = pose.rootY;
-  puppet.root.scale.set(pose.rootScaleX, pose.rootScaleY, 1);
-
-  puppet.body.position.y = puppet.body.userData.baseY + pose.bodyY;
-  puppet.body.rotation.z = pose.bodyRot;
-
-  puppet.head.position.y = puppet.head.userData.baseY + pose.headY;
-  puppet.head.rotation.z = pose.headRot;
-
-  puppet.armR.rotation.z = pose.armRRot;
-  puppet.armL.rotation.z = pose.armLRot;
-  puppet.sproutL.rotation.z = pose.sproutLRot;
-  puppet.sproutR.rotation.z = pose.sproutRRot;
-  puppet.charm.rotation.z = pose.charmRot;
-  puppet.legR.rotation.z = pose.legRRot;
-  puppet.legL.rotation.z = pose.legLRot;
+  puppet.root.position.y = pose[GE_CHAN_ROOT.lift];
+  puppet.root.scale.set(pose[GE_CHAN_ROOT.scaleX], pose[GE_CHAN_ROOT.scaleY], 1);
+  for (const { group, baseY, spec } of puppet.joints) {
+    group.position.y = baseY + (spec.lift ? pose[spec.lift] : 0);
+    group.rotation.z = pose[spec.turn];
+  }
 }
 
 /** Instantiates a fresh hierarchical 2D Ge-chan puppet sharing the cached atlas textures. */
@@ -534,116 +515,36 @@ export function createGeChanPuppet(
   const root = new Group();
   root.name = "GeChanPuppet";
 
-  const addPart = (parent: Group, name: string, z: number, renderOrder: number, pivotPx?: readonly [number, number]) => {
-    const spec = manifest.parts[name];
-    const piv = pivotPx ?? spec.pivot;
-    const geom = makeAtlasPlane(manifest, spec, scale, piv[0], piv[1]);
-    disposables.push(geom);
-    const mesh = new Mesh(geom, bodyMat);
-    mesh.name = name;
-    mesh.position.z = z;
-    mesh.renderOrder = renderOrder;
+  const joints: { group: Group; baseY: number; spec: GeChanJoint }[] = [];
+  // Draw order follows the structure's list, depth first.
+  let order = 0;
+  const add = (parent: Group, pivot: readonly [number, number], node: GeChanNode) => {
+    if ("joint" in node) {
+      const group = new Group();
+      const at = jointPivot(manifest, node);
+      const [x, y] = toWorld(at[0], at[1]);
+      const [px, py] = toWorld(pivot[0], pivot[1]);
+      group.position.set(x - px, y - py, JOINT_DEPTH[node.joint] ?? 0);
+      parent.add(group);
+      joints.push({ group, baseY: y - py, spec: node });
+      for (const child of node.children) add(group, at, child);
+      return;
+    }
+    const geometry = "part" in node
+      ? makeAtlasPlane(manifest, manifest.parts[node.part], scale, pivot[0], pivot[1])
+      : makeFacePlane(node.face === "eyes" ? manifest.eyeBox : manifest.mouthBox, pivot, scale);
+    disposables.push(geometry);
+    const mesh = new Mesh(geometry, "part" in node ? bodyMat : node.face === "eyes" ? eyesMat : mouthMat);
+    mesh.name = "part" in node ? node.part : `face_${node.face}`;
+    mesh.position.z = LAYER_DEPTH[mesh.name] ?? 0;
+    mesh.renderOrder = ++order;
     parent.add(mesh);
-    return mesh;
   };
-
-  // Legs (attached directly to root at hip pivots so feet stay planted while torso breathes)
-  const legR = new Group();
-  const [lrx, lry] = toWorld(manifest.parts.leg_r.pivot[0], manifest.parts.leg_r.pivot[1]);
-  legR.position.set(lrx, lry, -0.018);
-  addPart(legR, "leg_r", 0, 1);
-  root.add(legR);
-
-  const legL = new Group();
-  const [llx, lly] = toWorld(manifest.parts.leg_l.pivot[0], manifest.parts.leg_l.pivot[1]);
-  legL.position.set(llx, lly, -0.018);
-  addPart(legL, "leg_l", 0, 1);
-  root.add(legL);
-
-  // Body (pelvis pivot)
-  const body = new Group();
-  const [bx, by] = toWorld(manifest.bodyPivot[0], manifest.bodyPivot[1]);
-  body.position.set(bx, by, 0);
-  body.userData.baseY = by;
-  root.add(body);
-
-  // Arms behind torso jacket so shoulders rotate smoothly from behind the drawn jacket seam
-  const armR = new Group();
-  const [arx, ary] = toWorld(manifest.parts.arm_r_brush.pivot[0], manifest.parts.arm_r_brush.pivot[1]);
-  armR.position.set(arx - bx, ary - by, -0.008);
-  addPart(armR, "arm_r_brush", 0, 2);
-  body.add(armR);
-
-  const armL = new Group();
-  const [alx, aly] = toWorld(manifest.parts.arm_l.pivot[0], manifest.parts.arm_l.pivot[1]);
-  armL.position.set(alx - bx, aly - by, -0.008);
-  addPart(armL, "arm_l", 0, 2);
-  body.add(armL);
-
-  // Torso + pleated skirt
-  addPart(body, "torso_skirt", 0, 3, manifest.bodyPivot);
-
-  // Red lantern-seal charm in front of pleated skirt
-  const charm = new Group();
-  const [cx, cy] = toWorld(manifest.parts.charm.pivot[0], manifest.parts.charm.pivot[1]);
-  charm.position.set(cx - bx, cy - by, 0.010);
-  addPart(charm, "charm", 0, 4);
-  body.add(charm);
-
-  // Head (neck pivot, child of body)
-  const head = new Group();
-  const [hx, hy] = toWorld(manifest.headPivot[0], manifest.headPivot[1]);
-  head.position.set(hx - bx, hy - by, 0.020);
-  head.userData.baseY = hy - by;
-  body.add(head);
-
-  // Sprouts behind mint crown
-  const sproutL = new Group();
-  const [slx, sly] = toWorld(manifest.parts.sprout_l.pivot[0], manifest.parts.sprout_l.pivot[1]);
-  sproutL.position.set(slx - hx, sly - hy, -0.004);
-  addPart(sproutL, "sprout_l", 0, 5);
-  head.add(sproutL);
-
-  const sproutR = new Group();
-  const [srx, sry] = toWorld(manifest.parts.sprout_r.pivot[0], manifest.parts.sprout_r.pivot[1]);
-  sproutR.position.set(srx - hx, sry - hy, -0.004);
-  addPart(sproutR, "sprout_r", 0, 5);
-  head.add(sproutR);
-
-  // Head base (mint bob + clean warm peach face)
-  addPart(head, "head_base", 0, 6, manifest.headPivot);
-
-  // Animated face decals (eyes + mouth) layered cleanly under bangs_front
-  const eyeGeom = makeFacePlane(manifest.eyeBox, manifest.headPivot, scale);
-  const mouthGeom = makeFacePlane(manifest.mouthBox, manifest.headPivot, scale);
-  disposables.push(eyeGeom, mouthGeom);
-
-  const eyesMesh = new Mesh(eyeGeom, eyesMat);
-  eyesMesh.name = "face_eyes";
-  eyesMesh.position.z = 0.006;
-  eyesMesh.renderOrder = 7;
-  head.add(eyesMesh);
-
-  const mouthMesh = new Mesh(mouthGeom, mouthMat);
-  mouthMesh.name = "face_mouth";
-  mouthMesh.position.z = 0.006;
-  mouthMesh.renderOrder = 7;
-  head.add(mouthMesh);
-
-  // Mint bangs & cheek-framing hair strands layered cleanly ON TOP of eyes & blush
-  addPart(head, "bangs_front", 0.012, 8, manifest.headPivot);
+  for (const node of GE_CHAN_PUPPET) add(root, manifest.feet, node);
 
   const puppet: GeChanPuppet = {
     root,
-    body,
-    head,
-    armR,
-    armL,
-    sproutL,
-    sproutR,
-    charm,
-    legR,
-    legL,
+    joints,
     eyesMap,
     mouthMap,
     expression: initial,
