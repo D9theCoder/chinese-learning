@@ -294,7 +294,10 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
   React.useEffect(() => {
     const current = state.current;
     let idle = 0;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // A phone that has seen the reveal only pours ink on a long press, which starts the
+    // download itself, so an ordinary visit does not parse three.js.
+    const pressOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches && revealSeen();
+    if (!pressOnly && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       idle = window.requestIdleCallback
         ? window.requestIdleCallback(() => void loadStage(), { timeout: 2500 })
         : window.setTimeout(() => void loadStage(), 1200);
@@ -336,6 +339,7 @@ export function useInkCarve(parts: React.RefObject<InkCarveParts>) {
       if (event.pointerType !== "touch") return;
       // A quick tap navigates at once; a press that lasts plays the carve from the finger.
       window.clearTimeout(current.holdTimer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) void loadStage();
       const origin = { x: event.clientX, y: event.clientY };
       current.holdTimer = window.setTimeout(() => {
         current.holdTimer = 0;

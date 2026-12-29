@@ -150,7 +150,6 @@
 .tutor-tool[data-slot="button"] { color: var(--muted-foreground); }
 .tutor-tool[data-slot="button"] svg { width: 19px; height: 19px; }
 .tutor-tool[data-slot="button"]:hover { color: var(--primary); }
-.tutor-lang[data-slot="button"] { font-size: var(--type-label); font-weight: 700; }
 
 .tutor-suggestion[data-slot="button"] {
   width: 100%;

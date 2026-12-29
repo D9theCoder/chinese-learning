@@ -6,7 +6,6 @@ import {
   countMissedSourceItems,
   queueAllowance,
   rankQueue,
-  withExerciseMisses,
   writingCardId,
   writingReserve,
   type QueueSignals,
@@ -14,7 +13,7 @@ import {
 } from "@/lib/review/auto-queue";
 import { lessonIdFor } from "@/lib/corpus/ids";
 import { cardMeaning, meaningChoices } from "@/lib/review/choices";
-import { enrollGrammar, enrollGrammarBatch } from "@/lib/review/fsrs";
+import { enrollGrammarBatch } from "@/lib/review/fsrs";
 import { db, type ReviewCard } from "@/lib/storage/db.client";
 
 const word = (id: string, hanzi: string, lessonNumber: number): QueueWord => ({ id, hanzi, lessonId: lessonIdFor(lessonNumber), meaning: hanzi });
@@ -96,7 +95,7 @@ describe("rankQueue", () => {
 
   it("accepts a list of missed exercise source item ids with the same miss weight and 3-miss cap", () => {
     expect(countMissedSourceItems(["c", "d", "c", "c", "c"])).toEqual({ c: 4, d: 1 });
-    const nextSignals = withExerciseMisses(signals({ studiedLessons: new Set(["dc2-ec1-l01"]) }), ["c", "c", "c", "c", "d"]);
+    const nextSignals = signals({ studiedLessons: new Set(["dc2-ec1-l01"]), missedExercises: ["c", "c", "c", "c", "d"] });
     const picks = rankQueue(words, nextSignals, new Set());
     expect(picks.map((pick) => [pick.word.id, pick.reason, pick.score])).toEqual([
       ["c", "exerciseMissed", 15],
@@ -168,8 +167,8 @@ describe("meaningChoices and grammar cards", () => {
   it("enrolls grammar cards with grammar:<pointId>:recognition ids", async () => {
     await db.reviewCards.clear();
     expect(
-      await enrollGrammar({ id: "dc2-ec1-l01-g01", topicZh: "您好！", explanationEn: "Polite greeting" }, "rev-1"),
-    ).toBe(true);
+      await enrollGrammarBatch([{ id: "dc2-ec1-l01-g01", topicZh: "您好！", explanationEn: "Polite greeting" }], "rev-1"),
+    ).toEqual(["grammar:dc2-ec1-l01-g01:recognition"]);
     expect(
       await enrollGrammarBatch(
         [

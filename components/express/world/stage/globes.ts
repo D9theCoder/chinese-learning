@@ -344,6 +344,14 @@ const phaseOf = (planetId: string) => {
   return (h / 997) * Math.PI * 2;
 };
 
+/** One drawn frame of a planet's light turning to the sun: how far it turns, and
+ * the ease for the next frame. The swing was tuned per thirtieth of a second, so
+ * `beats` counts those and it takes as long at any frame rate. */
+export const swingLight = (ease: number, beats: number) => ({
+  turn: 1 - Math.pow(1 - ease, beats),
+  ease: Math.min(1, ease + 0.08 * beats),
+});
+
 export type GlobeLayer = {
   /** Reads every anchor's box; true when a globe appeared, left or moved. */
   measure(): boolean;
@@ -596,8 +604,6 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
     },
     draw(time) {
       if (!globes.length) return;
-      // The light's swing was tuned per thirtieth of a second: count those, so it
-      // takes as long at any frame rate.
       const now = performance.now();
       const beats = Math.min(3, (now - drawnAt) * 0.03);
       drawnAt = now;
@@ -620,8 +626,9 @@ export function createGlobeLayer(renderer: WebGLRenderer, canvas: HTMLCanvasElem
         // Behind a landing's path the ring stays quiet.
         (uniforms.uRing.value as number[])[2] = (globe.look.ring?.opacity ?? 0);
         uniforms.uAlpha.value = globe.alpha;
-        globe.light.lerp(SUN, motion ? 1 - Math.pow(1 - globe.lightEase, beats) : 1);
-        globe.lightEase = Math.min(1, globe.lightEase + 0.08 * beats);
+        const swing = swingLight(globe.lightEase, beats);
+        globe.light.lerp(SUN, motion ? swing.turn : 1);
+        globe.lightEase = swing.ease;
         (uniforms.uLight.value as Vector3).copy(globe.light).lerp(ECLIPSE, globe.locked).normalize();
         globe.mesh.position.set(at.x, height - at.y, 0);
         const size = at.r * 2 * EXTENT;

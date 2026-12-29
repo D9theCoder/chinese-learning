@@ -2,22 +2,21 @@ import { Rating, State, type Grade } from "ts-fsrs";
 import type { ReviewCard, ReviewHistory } from "@/lib/storage/db.client";
 import { scheduler } from "@/lib/review/fsrs";
 
-const day = 24 * 60 * 60 * 1000;
-
-function startOfDay(time: number) {
+/** Midnight `offset` calendar days from `time`. Days are counted on the calendar,
+ * never as 24 hours: a clock change makes one of them 23 or 25 hours long. */
+function startOfDay(time: number, offset = 0) {
   const date = new Date(time);
-  date.setHours(0, 0, 0, 0);
-  return date.getTime();
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + offset).getTime();
 }
 
 /** Due counts for today (including anything overdue) and the following days. */
 export function dueForecast(cards: readonly ReviewCard[], now: number, days = 7) {
-  const today = startOfDay(now);
-  const counts = Array.from({ length: days }, (_, index) => ({ start: today + index * day, count: 0 }));
+  const counts = Array.from({ length: days }, (_, index) => ({ start: startOfDay(now, index), count: 0 }));
   for (const card of cards) {
     if (card.suspended) continue;
-    const index = card.due <= now ? 0 : Math.floor((startOfDay(card.due) - today) / day);
-    if (index >= 0 && index < days) counts[index].count++;
+    const dueDay = startOfDay(Math.max(card.due, now));
+    const bar = counts.find(({ start }) => start === dueDay);
+    if (bar) bar.count++;
   }
   return counts;
 }
@@ -42,13 +41,9 @@ export function memoryStages(cards: readonly ReviewCard[]) {
 /** Consecutive days with at least one rating, ending today or yesterday. */
 export function reviewStreak(logs: readonly Pick<ReviewHistory, "reviewedAt">[], now: number) {
   const days = new Set(logs.map((log) => startOfDay(Date.parse(log.reviewedAt))));
-  let cursor = startOfDay(now);
-  if (!days.has(cursor)) cursor -= day;
+  const first = days.has(startOfDay(now)) ? 0 : 1;
   let streak = 0;
-  while (days.has(cursor)) {
-    streak++;
-    cursor -= day;
-  }
+  while (days.has(startOfDay(now, -first - streak))) streak++;
   return streak;
 }
 

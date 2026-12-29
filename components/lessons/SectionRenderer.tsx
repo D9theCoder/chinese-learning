@@ -353,31 +353,7 @@ function CharacterWritingSection({ section, translations, learning, returnTo }: 
   );
 }
 
-function PracticeActivitySection({ section, translations, learning }: Props) {
-  return (
-    <SourceContent
-      context={section.title?.en ?? section.title?.zh ?? section.id}
-      pronunciation
-      presentation={learning ? "learning" : "source"}
-      value={section.content}
-      translations={translations}
-    />
-  );
-}
-
-function SummarySection({ section, translations, learning }: Props) {
-  return (
-    <SourceContent
-      context={section.title?.en ?? section.title?.zh ?? section.id}
-      pronunciation
-      presentation={learning ? "learning" : "source"}
-      value={section.content}
-      translations={translations}
-    />
-  );
-}
-
-function OtherSection({ section, translations, learning }: Props) {
+function PlainSection({ section, translations, learning }: Props) {
   return (
     <SourceContent
       context={section.title?.en ?? section.title?.zh ?? section.id}
@@ -396,9 +372,9 @@ const renderers = {
   grammar: GrammarSection,
   exercise: ExerciseSection,
   character_writing: CharacterWritingSection,
-  classroom_activity: PracticeActivitySection,
-  summary: SummarySection,
-  other: OtherSection,
+  classroom_activity: PlainSection,
+  summary: PlainSection,
+  other: PlainSection,
 } satisfies Record<Section["type"], (props: Props) => ReactNode>;
 
 export function SectionRenderer(props: Props) {

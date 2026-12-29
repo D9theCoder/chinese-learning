@@ -3,12 +3,22 @@ import { expectRevealed, setReaderLayout } from "./support";
 
 // Textbook content the app hides (lib/lessons/hidden-sections.ts): the four-tone
 // chants, pair and group activities, and every "class activity" label.
-// Paged mode keeps inactive slides in the DOM as `hidden`, so the text is read
-// with textContent (which includes them) rather than innerText.
+// Paged mode mounts a slide when it is first opened and keeps it in the DOM as
+// `hidden`, so every slide is opened first and the text is then read with
+// textContent (which includes hidden slides) rather than innerText.
 async function readerText(page: Page, lesson: number, layout: "Paged" | "Full page") {
   await page.goto(`/lessons/${lesson}`);
   await expectRevealed(page);
   await setReaderLayout(page, layout);
+  if (layout === "Paged") {
+    const pager = page.getByRole("navigation", { name: "Slide navigation" });
+    const slides = Number(/of (\d+)/.exec((await pager.textContent()) ?? "")?.[1]);
+    expect(slides, `lesson ${lesson} slides`).toBeGreaterThan(5);
+    for (let slide = 2; slide <= slides; slide++) {
+      await pager.getByRole("button", { name: "Next", exact: true }).click();
+      await expect(pager).toContainText(`Slide ${slide} of ${slides}`);
+    }
+  }
   const prefix = `dc2-ec1-l${String(lesson).padStart(2, "0")}-s`;
   const sections = await page.locator(`[data-section-id^="${prefix}"]`).count();
   // Positive control: the reader really rendered the lesson's sections.

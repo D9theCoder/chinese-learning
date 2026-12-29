@@ -10,7 +10,7 @@ const marks: Record<string, Tone> = {
 };
 const vowels = "aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
 const syllable = new RegExp(
-  `(?:[zcs]h|[bpmfdtnlgkhjqxrwy])?[${vowels}]+(?:ng|n|r)?(?![${vowels}])`,
+  `(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])?[${vowels}]+(?:ng|n|r)?(?![${vowels}])`,
   "uy",
 );
 

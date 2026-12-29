@@ -637,15 +637,3 @@ export function FinishScene({ outcome }: { outcome: "cleared" | "out" }) {
     </svg>
   );
 }
-
-export function ComingSoonArt() {
-  return (
-    <svg className="block w-full h-auto [aspect-ratio:120_/_72] quiz-mode-art" data-art="soon" viewBox="0 0 120 72" aria-hidden="true">
-      <rect x="22" y="10" width="76" height="52" rx="8" className="art-gap" />
-      <circle cx="60" cy="36" r="13" className="art-soon-glow" />
-      <text x="60" y="45" textAnchor="middle" className="art-glyph" lang="zh-Hans">
-        新
-      </text>
-    </svg>
-  );
-}

@@ -34,17 +34,6 @@ export function latestCompletedWritingAttempt(
   return latest;
 }
 
-/** Derives status from the latest completed attempt for one Han character. */
-export function getCharacterWritingStatus(
-  character: string,
-  attempts: readonly WritingAttempt[],
-): WritingStatus {
-  const latest = latestCompletedWritingAttempt(
-    attempts.filter((attempt) => attempt.character === character),
-  );
-  return statusFromAttempt(latest);
-}
-
 function statusFromAttempt(
   attempt: WritingAttempt | undefined,
 ): WritingStatus {

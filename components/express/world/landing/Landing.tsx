@@ -24,7 +24,7 @@ const ground = "relative flex-1 overflow-hidden text-on-night";
  * The planet landing (`/express`): the planet as a map of one country, each
  * region a province (owner, 2026-11-27), with Ge-chan standing in the one to
  * continue and one big Continue. Only the planet chip, Word list and Grammar
- * sit in the corners (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §3).
+ * sit in the corners.
  */
 export function Landing({ planetId }: { planetId: string }) {
   const t = useT();

@@ -1,16 +1,6 @@
 /* Styles owned by components/exercises. Imported right after base.css (see app/globals.css),
    before the shared primitives in ui.css, so the cascade matches the former base.css order. */
 
-.exercise-runner .exercise-item {
-  margin: 0 0 20px;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.exercise-actions [data-slot="button"] {
-  height: auto;
-  min-height: 44px;
-}
 
 /* Listening item: the play control is a raised, pressable tile in the same
    3px-edge language as ChoiceTile and the syllable tiles (no pill). */

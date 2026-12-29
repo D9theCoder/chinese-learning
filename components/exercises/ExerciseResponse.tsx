@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState } from "react";
-import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -51,8 +50,7 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
   async function save() {
     draft.cancel();
     try {
-      await db.exerciseAttempts.put(ungradedAttempt(exerciseId, session.identity.current, { [itemId]: answerRef.current }));
-      session.markSubmitted();
+      await session.submit((identity) => ungradedAttempt(exerciseId, identity, { [itemId]: answerRef.current }));
       setNotice({ text: t("Response saved. This exercise is ungraded."), failed: false });
     } catch {
       setNotice({ text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true });

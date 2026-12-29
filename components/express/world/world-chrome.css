@@ -1,4 +1,4 @@
-/* Express world v2 chrome (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §2).
+/* Express world v2 chrome.
  * `<html data-world>` (set from the path before first paint, then by AppShell) turns the app
  * frame into a game frame: the header and the tutor are not rendered, only the
  * main navigation stays, in its dark form, and the content fills the area edge

@@ -15,15 +15,6 @@
       "cliAliasRewrite": false
     },
     {
-      "name": "badge",
-      "path": "components/ui/badge.tsx",
-      "registryItem": "@shadcn/badge",
-      "registryPath": "registry/new-york-v4/ui/badge.tsx",
-      "registrySourceSha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
-      "installedSha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
-      "cliAliasRewrite": false
-    },
-    {
       "name": "button",
       "path": "components/ui/button.tsx",
       "registryItem": "@shadcn/button",

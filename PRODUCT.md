@@ -43,7 +43,7 @@ Make the supplied textbook corpus usable for canonical reading and lookup alongs
 
 **Textbook lessons (`/lessons`) is the book:** grouped by configured HSK level (the loaded book under **HSK 1** and configured later levels as locked "coming later" entries), the learner reads and looks things up across the complete canonical lesson in source order, paged one slide at a time by default or as a single scrolling full page, with source exercises shown as printed and linked out for practice rather than carrying answer forms.
 
-**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—the **Express world** (planets, regions, levels, assessments and bosses) with **Word list** and **Grammar** beside it—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets. Its original brief and phased plan are in [Express Learn implementation plan](docs/kanban/completed/express-learn-plan.md).
+**Express Learn (`/express`) is the single interactive learning page:** anything stepped, checked, stamped, or scored lives here—the **Express world** (planets, regions, levels, assessments and bosses) with **Word list** and **Grammar** beside it—designed for a thumb on a phone, one small task at a time, with tapping, choosing, and instant feedback instead of long pages or multi-field homework worksheets.
 
 ## Positioning
 
@@ -178,9 +178,7 @@ These counts describe available records, not 334 independently usable sentences.
 
 Requested on 2026-10-14; implementation authorized on 2026-10-15; expanded on
 2026-11-15 (Decision 6) to become the single interactive learning surface across
-four entry paths while preserving canonical source boundaries. Original
-baseline validation is recorded in
-[Express acceptance](docs/kanban/completed/express-acceptance.md).
+four entry paths while preserving canonical source boundaries.
 
 - **By lesson:** lists the 15 mounted lessons in numeric order and plays a
   lesson's sections and exercises step-by-step on a phone, reading and writing
@@ -279,8 +277,7 @@ history is local to the browser and excluded from transferable learner backups.
 
 IndexedDB version 5 adds the new stores without replacing earlier learner data.
 Backups accept optional new records and review metadata while retaining support
-for older exports. The design and implementation contract is documented in
-[Connected study plan](docs/kanban/completed/connected-study-plan.md).
+for older exports.
 
 ## Mobile navigation
 
@@ -360,8 +357,7 @@ the defaults.
 
 ## Express world, 2026-11-17
 
-Owner decisions (handoff `docs/kanban/completed/express-revamp-17-11-2026/express-revamp-00-overview.md`,
-D1 to D10 and G1 to G9) that replace the four Express paths with one world.
+Owner decisions (D1 to D10 and G1 to G9) that replace the four Express paths with one world.
 The world is what `/express` serves; the earlier classic hub, lesson runner,
 and `config.yaml` switch have been retired. Old `/express/lessons` bookmarks
 redirect to `/express` or the matching region (`/express/hsk-1/rNN`), while

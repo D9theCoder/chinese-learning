@@ -98,14 +98,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="app-layout m-auto flex max-w-[1320px]">
         <SlidingGroup as="nav" className="desktop-nav" aria-label={t("Main navigation")}>
           {desktopDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
+            <Link key={item.href} href={item.href} prefetch aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
           ))}
           <Separator className="my-3 md:mx-3.5 md:my-2.5 md:data-[orientation=horizontal]:w-auto" />
           {desktopToolDestinations.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
+            <Link key={item.href} href={item.href} prefetch aria-current={current(item)} data-icon-host="">
               <Icon name={item.icon} />
               {t(item.label)}
             </Link>
@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <SlidingGroup as="nav" ref={nav} className="bottom-nav" aria-label={t("Mobile navigation")}>
         {mobileDestinations.map((item) => (
-          <Link key={item.href} href={item.href} aria-current={current(item)} data-icon-host="">
+          <Link key={item.href} href={item.href} prefetch aria-current={current(item)} data-icon-host="">
             <Icon name={item.icon} />
             <span>{t(item.label)}</span>
           </Link>

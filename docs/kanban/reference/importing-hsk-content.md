@@ -459,13 +459,13 @@ Allowed section types are `phonetics`, `vocabulary`, `text`, `grammar`,
   server round trip. Writing and `other` tasks never use a correctness score;
   they remain self-rated. The authoring workflow and AI-agent PDF extraction
   guide are in
-  [the answer-key handoff](../ongoing/exercise-answer-key-handoff.md).
+  [the answer-key guide](exercise-answer-key-guide.md).
 - The 2026-10-18 private key import supplies 22 exercises across chapters 1–15;
   chapter 16 is excluded. Complete key-page frames with explicitly marked
   answer spans can supply typed blanks, but cannot establish absent word banks,
   ordering tokens, images, or audio. Exact selected-answer strings must match
   the existing option labels, including printed pinyin. Preserve the bare key
-  and label mapping in [per-lesson evidence](../../evidence/answer-keys/README.md).
+  and label mapping in the per-lesson evidence (`docs/evidence/answer-keys/` at commit `a8889a3`).
 - Writing sections use structures such as `practice_characters` (objects with
   `character` and optional source information), `strokes`, and
   `stroke_order_rules`. Copy actual printed material, not generated diagrams.
@@ -747,6 +747,5 @@ any of those acceptance results.
 - [ ] Actual validation results and remaining browser/device limitations recorded.
 
 Related references: [Repository guidelines](../../../AGENTS.md),
-[Product constraints](../../../PRODUCT.md), [Corpus reconciliation](corpus-reconciliation.md),
-[Express curation](express-curation.md), and
-[Express implementation plan](../completed/express-learn-plan.md).
+[Product constraints](../../../PRODUCT.md), [Corpus reconciliation](corpus-reconciliation.md), and
+[Express curation](express-curation.md).

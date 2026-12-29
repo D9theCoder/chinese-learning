@@ -14,7 +14,7 @@ export type ExerciseAttemptSession = {
   status: "loading" | "ready" | "failed";
   identity: RefObject<ActiveAttempt>;
   startDraft(): ActiveAttempt;
-  markSubmitted(): void;
+  submit(finished: (identity: AttemptIdentity) => ExerciseAttempt): Promise<void>;
 };
 
 /**
@@ -42,8 +42,17 @@ export function useExerciseAttempt(
     identity.current = next;
     return next;
   }
-  function markSubmitted() {
-    identity.current = { ...identity.current, submitted: true };
+  /** Stores a finished attempt. It counts as submitted while it is still being
+   * written, so an edit made meanwhile starts a new draft instead of replacing it. */
+  async function submit(finished: (identity: AttemptIdentity) => ExerciseAttempt) {
+    const open = identity.current;
+    identity.current = { ...open, submitted: true };
+    try {
+      await db.exerciseAttempts.put(finished(open));
+    } catch (error) {
+      if (identity.current.id === open.id) identity.current = open;
+      throw error;
+    }
   }
 
   useEffect(() => {
@@ -74,7 +83,7 @@ export function useExerciseAttempt(
     };
   }, [exerciseId]);
 
-  return { ...load, identity, startDraft, markSubmitted };
+  return { ...load, identity, startDraft, submit };
 }
 
 /**

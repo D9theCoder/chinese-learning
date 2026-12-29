@@ -6,8 +6,7 @@ release acceptance remain outside the completed work.
 
 ## EZ Chinese, round two, 2026-11-16
 
-Built on `feat/ez-chinese` from
-`docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md` (packages A to H). This
+Built on `feat/ez-chinese` (packages A to H). This
 section supersedes the copybook entry below where they differ.
 
 - **Brand and header.** The product is EZ Chinese with the Ge-chan mark; from
@@ -224,7 +223,7 @@ are kept as the record of what was verified at the time.
   166 scoring units. The 72 unkeyed exercises and 31 phonetics records remain
   unchanged. Keys and annotated frames are source-backed; no absent word banks,
   ordering tokens, pinyin, audio, images, or derived answers were invented.
-  [Per-lesson evidence](../../evidence/answer-keys/README.md) records source
+  Per-lesson evidence (`docs/evidence/answer-keys/` at commit `a8889a3`) records source
   locations, AI transcription review, edition limits, and remaining blockers.
   Local recording and on-device recognition never upload audio, and cloud
   recognition is refused. All exercise sections have canonical IDs and support
@@ -235,7 +234,7 @@ are kept as the record of what was verified at the time.
   correctness. Editing starts a separate draft. Numbered item labels and the
   prefilled table example are retained. Production score/save/reload and an
   exact Settings backup/restore round trip, final automated gates, and device
-  limitations are recorded in [answer-key acceptance](../../evidence/answer-keys/README.md#verification).
+  limitations are recorded in `docs/evidence/answer-keys/README.md` at commit `a8889a3`.
 - Initial scoring-pipeline acceptance on 2026-10-18, before the key import:
   248 unit/component tests, corpus
   validation, TypeScript, ESLint, and the production build pass. Playwright ran
@@ -430,13 +429,13 @@ Node.js 22.23.2, 2026-10-14:
 - Service-worker version rollover across two deployed builds is unverified.
 - Corpus answer-key authoring, image assets, source listening audio, and cloud
   sync are not implemented. The authoring contract and AI extraction guide are
-  in [the answer-key handoff](../ongoing/exercise-answer-key-handoff.md). Source
+  in [the answer-key guide](exercise-answer-key-guide.md). Source
   corrections and missing audio/diagrams require their own source workflow. Automatic speaking comparison depends on a
   browser's on-device Mandarin language pack; real-device microphone,
   permission, and language-pack acceptance remain unrun.
 - Browser exports are the backup mechanism; no guarantee against storage eviction.
 
-See [mobile acceptance](../completed/mobile-acceptance.md) for the separate device checklist.
+See [mobile acceptance](mobile-acceptance.md) for the separate device checklist.
 
 ## Dependency audit
 
@@ -454,6 +453,6 @@ hosting on 2026-10-15. The Vercel project requires Vercel Authentication for all
 deployments. Explicitly enabled previews accept their Vercel deployment
 hostnames. Production has a separate opt-in and custom hostname allowlist for
 `chinese.kevinpurnomo.my.id`; other remote corpus access remains blocked. Public textbook
-distribution is outside the authorization. See [private Vercel hosting](../completed/vercel-deployment.md).
+distribution is outside the authorization. See [private Vercel hosting](vercel-deployment.md).
 Source-wide revisions are retained for a process lifetime; restart on intentional
 corpus changes. No source anomalies were silently corrected.

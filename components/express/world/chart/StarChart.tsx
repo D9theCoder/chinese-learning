@@ -28,7 +28,7 @@ const ground = "relative flex-1 overflow-hidden text-on-night";
  * The star chart (`/express/chart`): the travel screen between planets. Fine
  * gold orbits, the current planet in its brush ring with "You are here",
  * and the planets still to come as dark discs that explain themselves and
- * never navigate (docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md §4).
+ * never navigate.
  * Choosing the current planet zooms into it, then opens its landing.
  */
 export function StarChart({ currentPlanetId }: { currentPlanetId: string }) {
