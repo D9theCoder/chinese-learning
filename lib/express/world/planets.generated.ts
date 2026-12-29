@@ -1,4 +1,4 @@
-/* Generated from the Express JSON Schemas. Run npm run corpus:types. */
+/* Generated from the Express JSON Schemas. Run bun run corpus:types. */
 
 /**
  * Planet configuration for Express Learn. One planet per HSK level; its regions derive from the mounted books.

@@ -5,7 +5,7 @@ const port = process.env.PLAYWRIGHT_PORT ?? "3000";
 const baseURL = `http://127.0.0.1:${port}`;
 // The tap-through comparison draws for minutes in software WebGL and starves the tests
 // beside it, so it runs after them. Playwright skips it when one of them fails; run it
-// alone with: npm run test:e2e -- --project=mobile-chromium-handoff --no-deps
+// alone with: bun run test:e2e --project=mobile-chromium-handoff --no-deps
 const handoff = /mobile-express-handoff\.spec\.ts/;
 
 export default defineConfig({
@@ -36,7 +36,7 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: `npm run start -- --port ${port}`,
+    command: `bun run start --port ${port}`,
     url: `${baseURL}/api/health`,
     reuseExistingServer: false,
     timeout: 60000,

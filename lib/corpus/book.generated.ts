@@ -1,4 +1,4 @@
-/* Generated from canonical JSON Schemas. Run npm run corpus:types. */
+/* Generated from canonical JSON Schemas. Run bun run corpus:types. */
 
 export interface BookMetadata {
   schema_version: string;

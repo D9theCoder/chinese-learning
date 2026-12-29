@@ -251,6 +251,8 @@ describe("ExpressWordWords", () => {
     expect(screen.getByText("hello")).toBeTruthy();
 
     // Flag a word and filter by Flagged.
+    // The button stays off until the saved marks are read.
+    await waitFor(() => expect((screen.getByRole("button", { name: "Flag 你好" }) as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(screen.getByRole("button", { name: "Flag 你好" }));
     await waitFor(() => expect(screen.getByRole("tab", { name: "Flagged (1)" })).toBeTruthy());
     chooseFilter("Flagged (1)");

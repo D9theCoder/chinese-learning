@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Narrow, static UI-foundation policy for feature code.
  *
@@ -38,7 +38,7 @@
  * from opaque expressions, computed/class-based typography overrides, and
  * implicit native widget semantics.
  *
- * Usage: node scripts/check-ui-foundation.mjs
+ * Usage: bun scripts/check-ui-foundation.mjs
  */
 import { readFile, readdir } from "node:fs/promises";
 import { posix, relative, resolve, sep } from "node:path";
@@ -104,8 +104,8 @@ const PIXEL_LITERAL = /(?:^|[\s_/])(?:\d+(?:\.\d+)?|\.\d+)px(?:$|[\s_/])/i;
 const HELP = `UI foundation check (static, narrow)
 
 Usage:
-  node scripts/check-ui-foundation.mjs
-  node scripts/check-ui-foundation.mjs --help
+  bun scripts/check-ui-foundation.mjs
+  bun scripts/check-ui-foundation.mjs --help
 
 Scope:
   app/** and components/**, excluding components/ui/**

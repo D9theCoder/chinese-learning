@@ -1,6 +1,6 @@
 import { loadBank, loadCorpus, validateChapter } from "./quiz-bank.mjs";
 
-// Usage: node scripts/check-quiz-bank.mjs [lessonNumber...]
+// Usage: bun scripts/check-quiz-bank.mjs [lessonNumber...]
 const only = process.argv.slice(2).map(Number);
 const corpus = await loadCorpus(process.env.CHINESE_CORPUS_ROOT || ".");
 const chapters = (await loadBank()).filter(({ lesson }) => only.length === 0 || only.includes(lesson));

@@ -89,7 +89,7 @@ are kept as the record of what was verified at the time.
 ## Implemented
 
 - Next.js 16.4.0 App Router, React 19, strict TypeScript, Tailwind 4, Radix/shadcn
-  primitives, pinned npm dependencies, ESLint, Vitest, and Playwright.
+  primitives, Bun 1.4 (runtime and pinned dependencies), ESLint, Vitest, and Playwright.
 - Confirmed Impeccable product context and code-first preference. The selected
   bilingual exhibition direction uses a deep teal shell, original Chinese/pinyin,
   English labels, and one primary study action.

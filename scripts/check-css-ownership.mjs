@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Single-owner policy for shared UI primitives.
  *
@@ -8,7 +8,7 @@
  * subject, and feature components must use the shared components instead of
  * the raw class names or a hand-rolled progressbar.
  *
- * Usage: node scripts/check-css-ownership.mjs
+ * Usage: bun scripts/check-css-ownership.mjs
  */
 import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";

@@ -156,12 +156,12 @@ equivalent for the exercise.
 ### Phase D — validate
 
 ```bash
-npm run corpus:check
+bun run corpus:check
 python3 tests/test_lookup.py
-npm test
-npm run typecheck
-npm run lint
-npm run build
+bun run test
+bun run typecheck
+bun run lint
+bun run build
 ```
 
 `corpus:check` is the gate. Fix every reported error; do not relax the validator
@@ -407,8 +407,8 @@ For each lesson, hand back:
 - Every item and table answer maps to a real blank/cell.
 - `answer_provenance` is present and truthful.
 - Item IDs are stable and unique; existing IDs unchanged.
-- `npm run corpus:check` passes with zero errors.
-- `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` pass.
+- `bun run corpus:check` passes with zero errors.
+- `bun run test`, `bun run typecheck`, `bun run lint`, and `bun run build` pass.
 - Browser spot-check confirms per-item inputs, check/score, save, reload, and
   export/restore.
 - Source view shows no key before submission.

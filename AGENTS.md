@@ -21,17 +21,17 @@ The owner's decisions win. A decision the owner makes in the current conversatio
 
 ## Build, Test, and Development Commands
 
-Requires Node.js 22.22.2+, Python 3, and Python `jsonschema`.
+Requires Bun 1.4.4+, Python 3, and Python `jsonschema`. `bunfig.toml` makes every `bun run` command use Bun, including tools that ask for Node.js; use `bun run test`, not `bun test` (Bun's own runner).
 
-- `npm ci`: install pinned dependencies.
-- `npm run dev`: serve development on `127.0.0.1:3000`.
-- `npm run build && npm run start`: validate corpus, build with webpack, and serve production. The service worker is enabled in production only; development serves the app without it.
-- `npm run lint` / `npm run typecheck`: run ESLint and strict TypeScript checks.
-- `npm test`: run Vitest unit, component and property tests.
-- `npm run prove`: prove arithmetic and routing invariants with Z3 (install instructions in `scripts/prove-invariants.py`). It stops when the source it models changes: check the model, then update the quoted code.
+- `bun ci`: install pinned dependencies.
+- `bun run dev`: serve development on `127.0.0.1:3000`.
+- `bun run build && bun run start`: validate corpus, build with webpack, and serve production. The service worker is enabled in production only; development serves the app without it.
+- `bun run lint` / `bun run typecheck`: run ESLint and strict TypeScript checks.
+- `bun run test`: run Vitest unit, component and property tests.
+- `bun run prove`: prove arithmetic and routing invariants with Z3 (install instructions in `scripts/prove-invariants.py`). It stops when the source it models changes: check the model, then update the quoted code.
 - `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
-- `npm run corpus:check`: validate source and reconcile indexes on a temporary copy, then validate the authored Express content (`npm run express:content` runs only that part).
-- `npm run corpus:types` / `npm run hanzi:prepare`: regenerate application types/validators and local stroke assets.
+- `bun run corpus:check`: validate source and reconcile indexes on a temporary copy, then validate the authored Express content (`bun run express:content` runs only that part).
+- `bun run corpus:types` / `bun run hanzi:prepare`: regenerate application types/validators and local stroke assets.
 - `python3 scripts/prepare-hanzi-font.py` (needs Python `fonttools` and `brotli`): rebuild the Kai Hanzi font subset. Run it whenever corpus or interface Hanzi change, including authored study aids; characters outside the subset fall back to the system font.
 
 ## Coding Style & Naming Conventions
@@ -40,7 +40,7 @@ Match existing two-space indentation, double quotes, and semicolons in TypeScrip
 
 ## Testing Guidelines
 
-Use `*.test.ts` under `tests/unit/`, `fast-check` properties under `tests/properties/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. For every bug fix, add a property that states what the bug broke, see it fail first, and add a line to the ledger in `docs/invariants.md`; `await` every `fc.assert`. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
+Use `*.test.ts` under `tests/unit/`, `fast-check` properties under `tests/properties/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. For every bug fix, add a property that states what the bug broke, see it fail first, and add a line to the ledger in `docs/invariants.md`; `await` every `fc.assert`. After building, run `bun run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
 
 ## Commit & Pull Request Guidelines
 

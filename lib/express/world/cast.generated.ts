@@ -1,4 +1,4 @@
-/* Generated from the Express JSON Schemas. Run npm run corpus:types. */
+/* Generated from the Express JSON Schemas. Run bun run corpus:types. */
 
 /**
  * The app-written cast of Express Learn. Ge-chan is the protagonist. Authored for Express only; the Lessons reader keeps the book's characters.

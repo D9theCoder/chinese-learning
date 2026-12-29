@@ -1,7 +1,7 @@
 # Hub glyph licenses
 
 `hub-glyphs.generated.ts` embeds outlines from two fonts, both under the SIL Open
-Font License 1.1. Regenerate with `node scripts/generate-hub-glyphs.mjs`.
+Font License 1.1. Regenerate with `bun scripts/generate-hub-glyphs.mjs`.
 
 - **Zhi Mang Xing** (brush marks): google/fonts commit b12c22f, `ofl/zhimangxing`.
 - **Kaiyuan Small Seal** (seal marks): frankslin/kaiyuan-small-seal-font commit 9743369,

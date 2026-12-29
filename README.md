@@ -20,12 +20,13 @@ generation commands, and the current multi-book integration requirements.
 
 ## Run locally
 
-Requires Node.js **22.22.2 or newer**, Python 3, and Python `jsonschema`.
-Dependencies are pinned in `package.json` and `package-lock.json`.
+Requires [Bun](https://bun.sh) **1.4.4 or newer**, Python 3, and Python `jsonschema`.
+Dependencies are pinned in `package.json` and `bun.lock`. `bunfig.toml` makes
+every `bun run` command use Bun, including tools that ask for Node.js.
 
 ```bash
-npm ci
-npm run dev
+bun ci
+bun run dev
 ```
 
 Open <http://127.0.0.1:3000>. The corpus is read from this repository root.
@@ -36,8 +37,8 @@ Use the production build for the installed app; the service worker is disabled i
 development:
 
 ```bash
-npm run build
-npm run start
+bun run build
+bun run start
 ```
 
 The build first validates the corpus and reconciles generated indexes on a temporary
@@ -142,8 +143,8 @@ AI-suggested, because the books print no key.
 ## Generated application assets
 
 ```bash
-npm run corpus:types
-npm run hanzi:prepare
+bun run corpus:types
+bun run hanzi:prepare
 ```
 
 These generate application types, standalone validators, and selected local stroke
@@ -164,22 +165,22 @@ their [attribution](public/phonetics/syllables/ATTRIBUTION.md) and
 ## Checks
 
 ```bash
-npm run lint
-npm run typecheck
-npm run test
+bun run lint
+bun run typecheck
+bun run test
 python3 tests/test_lookup.py
-npm run build
-npx playwright install chromium
-npm run test:e2e -- --project=api --project=mobile-chromium
+bun run build
+bun run playwright install chromium
+bun run test:e2e --project=api --project=mobile-chromium
 ```
 
-`npm run test` includes the property tests in `tests/properties/`. The optional
-`npm run prove` proves a few invariants for every input with the Z3 solver;
+`bun run test` includes the property tests in `tests/properties/`. The optional
+`bun run prove` proves a few invariants for every input with the Z3 solver;
 `scripts/prove-invariants.py` says how to install it. See
 [docs/invariants.md](docs/invariants.md) for what is proved, what is only tested,
 and which test covers each past bug.
 
-Both `lint` and `build` run `npm run ui:check`: upstream shadcn registry-integrity
+Both `lint` and `build` run `bun run ui:check`: upstream shadcn registry-integrity
 checks plus the AST-based feature-component policy. Feature code must use the
 owned `Button`, `Input`, Radix-backed `Select`, `Textarea`, and dialog/tab/checkbox
 primitives instead of raw controls or hand-rolled widget roles. `NativeSelect`
@@ -204,17 +205,17 @@ browser and required host libraries first. See
 
 ## Maintenance scripts
 
-- `npm run assets:icons` regenerates `public/icons/icon.svg` and the 192/512 PNG
+- `bun run assets:icons` regenerates `public/icons/icon.svg` and the 192/512 PNG
   icons with origin sidecars from the attributed character geometry.
-- `npm run assets:hub-glyphs` bakes the hub-tile brush and seal marks into
+- `bun run assets:hub-glyphs` bakes the hub-tile brush and seal marks into
   `components/ui/hub-glyphs.generated.ts`, caching the pinned OFL font sources
   under `node_modules/.cache/hub-glyphs`.
-- `npm run quiz:context -- <lesson>` prints the chapter vocabulary, source
+- `bun run quiz:context <lesson>` prints the chapter vocabulary, source
   sentences, allowed earlier words and characters, and answer spellings for quiz
   authoring.
-- `npm run quiz:merge -- <lesson> <patch.json> [--dry]` merges authored quiz
+- `bun run quiz:merge <lesson> <patch.json> [--dry]` merges authored quiz
   items into `lib/quiz/bank/l<lesson>.json`; `--dry` validates without writing.
-- `npm run perf:measure -- [output.json]` samples pages, taps between screens, and APIs
+- `bun run perf:measure [output.json]` samples pages, taps between screens, and APIs
   against a running production server (`PERF_BASE_URL`, default
   `http://127.0.0.1:3100`) and writes a JSON report.
 

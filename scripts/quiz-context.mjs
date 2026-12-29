@@ -1,9 +1,9 @@
 import { answerForms, chapterScope, loadCorpus } from "./quiz-bank.mjs";
 
 // Prints the material a quiz author may use for one chapter.
-// Usage: node scripts/quiz-context.mjs <lessonNumber>
+// Usage: bun scripts/quiz-context.mjs <lessonNumber>
 const lesson = Number(process.argv[2]);
-if (!Number.isInteger(lesson)) { console.error("Usage: node scripts/quiz-context.mjs <lessonNumber>"); process.exit(1); }
+if (!Number.isInteger(lesson)) { console.error("Usage: bun scripts/quiz-context.mjs <lessonNumber>"); process.exit(1); }
 const corpus = await loadCorpus(process.env.CHINESE_CORPUS_ROOT || ".");
 const scope = chapterScope(corpus, lesson);
 const line = (entry) => `${entry.id} | ${entry.hanzi} | ${entry.pinyin} | ${entry.part_of_speech.join(", ")} | ${entry.definitions.en} | ${entry.group}`;

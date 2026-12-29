@@ -1,4 +1,4 @@
-/* Generated from canonical JSON Schemas. Run npm run corpus:types. */
+/* Generated from canonical JSON Schemas. Run bun run corpus:types. */
 
 export interface AppendixRecord {
   schema_version: string;
@@ -19,8 +19,7 @@ export interface AppendixRecord {
   };
   completeness: "complete" | "partial";
   verification: {
-    status:
-      "unreviewed" | "machine_checked" | "needs_review" | "human_verified";
+    status: "unreviewed" | "machine_checked" | "needs_review" | "human_verified";
     source_origin: "textbook" | "editorial" | "generated";
     issues?: string[];
   };

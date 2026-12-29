@@ -14,4 +14,4 @@ tone unless the lesson prints a tone mark.
 
 File names, sizes, and SHA-256 digests are recorded in
 lib/phonetics/syllable-manifest.json. Regenerate with
-`node scripts/prepare-phonetic-syllables.mjs`.
+`bun scripts/prepare-phonetic-syllables.mjs`.

@@ -1,5 +1,5 @@
 // Validates the authored Express world content (content/express/**), the
-// planet config and the cast. Run by `npm run corpus:check` and `npm run build`.
+// planet config and the cast. Run by `bun run corpus:check` and `bun run build`.
 //
 // `validateContent(inputs)` is pure so tests can feed it fixtures; `loadInputs`
 // reads the real files. Vocabulary scope (D6) is enforced by segmenting every

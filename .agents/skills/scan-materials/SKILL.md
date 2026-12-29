@@ -170,7 +170,7 @@ book:
 2. Follow [references/after-extraction.md](references/after-extraction.md):
    the repo's index builder and validator discover every manifest book, so
    register first, then run `python3 scripts/build_indexes.py .`,
-   `python3 scripts/validate_corpus.py .` and `npm run express:build`. The last
+   `python3 scripts/validate_corpus.py .` and `bun run express:build`. The last
    one is required: the Express catalog is pinned to a hash of the manifest,
    books, schemas and indexes, so any corpus change fails the app until it is
    rebuilt. The app's reader, progress IDs,

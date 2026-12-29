@@ -10,7 +10,7 @@ models; if that source changes the script stops and asks for the model to be
 checked again. Install the solver outside the project and run:
 
     pip install --target /tmp/z3 z3-solver
-    PYTHONPATH=/tmp/z3 npm run prove
+    PYTHONPATH=/tmp/z3 bun run prove
 """
 import re
 import sys

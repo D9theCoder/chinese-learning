@@ -3,9 +3,9 @@
 What must always be true in this app, how each statement was checked, and what
 happened to every bug fixed so far. Written 2026-12-29.
 
-- Property tests: `tests/properties/`, run by `npm test` (13 files).
-- Proofs: `scripts/prove-invariants.py`, run by `npm run prove` (needs the Z3
-  solver, see the top of the script). It is not part of `npm test`.
+- Property tests: `tests/properties/`, run by `bun run test` (13 files).
+- Proofs: `scripts/prove-invariants.py`, run by `bun run prove` (needs the Z3
+  solver, see the top of the script). It is not part of `bun run test`.
 
 How strong each check is:
 
@@ -210,6 +210,7 @@ automatic check exists.
 | 3f214de | Linked item not scrolled to | P lessons: "open the slide that holds the record"; C: `mobile-source-navigation` |
 | c1fa8fc | Missing art asked for again and again | P stage: "asks for its code once"; C: `express-painted-layer` tests |
 | c1fa8fc | Seams, clipped names, landmarks off stage | P stage: "covers any screen"; C: `express-painted-layout` tests |
+| f9c4337 | Every page failed in the development server | C: `instrumentation` test |
 | a8889a3 | PixiJS calls left three.js drawing from old state | C: `mobile-express-handoff` |
 | a8889a3 | Face off centre in the chat avatar | C: none (CSS) |
 

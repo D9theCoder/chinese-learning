@@ -336,7 +336,7 @@ Shield, and Skip power-ups.
 - Situational multiple choice and fill-in sentences are app-authored practice
   data in `lib/quiz/bank/lNN.json`, marked `provenance: app-authored` and keyed
   to canonical vocabulary and sentence IDs. They are not textbook answer keys.
-  `npm run quiz:check` (part of `build`) rejects any Han character not taught by
+  `bun run quiz:check` (part of `build`) rejects any Han character not taught by
   that chapter or earlier, any tone-marked pinyin, and answers that do not
   spell their vocabulary entry. Sentences matching a source sentence exactly
   link it, and then show its printed pinyin and supplied English instead of the
@@ -388,8 +388,8 @@ interactive practice inline via **Practise this**.
   cast (`content/express/cast.json`) replaces the book's characters in Express.
 - **Vocabulary scope.** A region's authored text and items may use only words
   taught in its own lesson or an earlier lesson of the same planet, plus its
-  cast names and an explicit per-region allowlist. `npm run corpus:check` (and
-  so `npm run build`) enforces this with `scripts/validate-express-content.mjs`,
+  cast names and an explicit per-region allowlist. `bun run corpus:check` (and
+  so `bun run build`) enforces this with `scripts/validate-express-content.mjs`,
   together with answer keys, node structure, boss and assessment pool size and
   cast references.
 - **Scoring.** Every item in an assessment or boss is scored; levels use the

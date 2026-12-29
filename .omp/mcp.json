@@ -3,9 +3,8 @@
   "mcpServers": {
     "shadcn": {
       "type": "stdio",
-      "command": "npx",
+      "command": "bunx",
       "args": [
-        "-y",
         "shadcn@latest",
         "mcp"
       ]

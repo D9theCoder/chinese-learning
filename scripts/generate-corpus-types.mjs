@@ -20,7 +20,7 @@ for (const name of ["manifest", "book", "lesson", "appendix"]) {
   const output = await compile(schema, schema.title, {
     unknownAny: true,
     bannerComment:
-      "/* Generated from canonical JSON Schemas. Run npm run corpus:types. */",
+      "/* Generated from canonical JSON Schemas. Run bun run corpus:types. */",
   });
   await writeFile(`lib/corpus/${name}.generated.ts`, output);
 }
@@ -36,7 +36,7 @@ for (const [schemaName, output] of [
     `lib/express/world/${output}.generated.ts`,
     await compile(schema, schema.title, {
       unknownAny: true,
-      bannerComment: "/* Generated from the Express JSON Schemas. Run npm run corpus:types. */",
+      bannerComment: "/* Generated from the Express JSON Schemas. Run bun run corpus:types. */",
     }),
   );
 }

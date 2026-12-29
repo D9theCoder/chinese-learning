@@ -11,7 +11,7 @@ function scan(files: Record<string, string>): string[] {
   const dir = mkdtempSync(join(tmpdir(), "scan-ui-"));
   dirs.push(dir);
   for (const [name, source] of Object.entries(files)) writeFileSync(join(dir, name), source);
-  return JSON.parse(execFileSync("node", [scanner, dir], { encoding: "utf8" })) as string[];
+  return JSON.parse(execFileSync("bun", [scanner, dir], { encoding: "utf8" })) as string[];
 }
 
 afterEach(() => {

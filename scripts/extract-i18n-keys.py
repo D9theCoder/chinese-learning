@@ -24,7 +24,7 @@ labels = root / "lib" / "quiz" / "labels.ts"
 for m in re.finditer(r':\s*' + literal, labels.read_text()):
     keys.add(m.group(1))
 # Literals translated at render time (table labels, ternaries, setter messages).
-scan = subprocess.run(["node", str(root / "scripts" / "scan-ui-literals.mjs"), "components", "lib"], cwd=root, capture_output=True, text=True, check=True)
+scan = subprocess.run(["bun", str(root / "scripts" / "scan-ui-literals.mjs"), "components", "lib"], cwd=root, capture_output=True, text=True, check=True)
 keys.update(json.loads(scan.stdout))
 # Data-driven labels translated at render time.
 extra = Path(__file__).resolve().parent / "i18n-extra-keys.json"
