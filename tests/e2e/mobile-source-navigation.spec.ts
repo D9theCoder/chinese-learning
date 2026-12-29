@@ -26,6 +26,8 @@ test("late fragment resolution highlights exact words and sentences and reveals 
 });
 
 test("search submissions avoid server navigation and never refetch the previous term", async ({ page }) => {
+  // Without the on-device index every search goes to the server.
+  await page.route("**/api/corpus/search/index*", (route) => route.abort());
   await page.goto("/vocabulary");
   await expectRevealed(page);
   const requests: string[] = [];

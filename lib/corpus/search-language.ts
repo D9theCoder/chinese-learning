@@ -17,6 +17,10 @@ export function detectSearchLanguage(term: string): SearchLanguage {
   return "all";
 }
 
+/** The pause before typing is searched. Browsers limit how often the address may
+ * change, so even an instant search does not follow a held-down key. */
+export const typingPause = (instant: boolean) => (instant ? 50 : 300);
+
 /** Searching as you type starts at one Han character or two Latin letters. */
 export function searchableAsYouType(term: string) {
   const value = term.trim();

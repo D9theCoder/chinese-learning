@@ -94,66 +94,60 @@ test("select menus and search tabs preserve preferences, character context, and 
   const phoneViewport = page.viewportSize()!;
   await page.setViewportSize({ width: 1280, height: 900 });
   const field = page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
-  const searched = (language: string, term: string) =>
-    page.waitForResponse((value) => {
-      const url = new URL(value.url());
-      return url.pathname === "/api/corpus/search" && url.searchParams.get("kind") === "all" &&
-        url.searchParams.get("language") === language && url.searchParams.get("q") === term;
-    });
+  // Results come from the device once the index is there; the address shows the settled term.
+  const serverSearches: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/corpus/search" && url.searchParams.get("kind") === "all") serverSearches.push(url.search);
+  });
+  const search = async (term: string) => {
+    await field.fill(term);
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe(term);
+  };
   const word = page.getByRole("button", { name: /^学习, .*open details$/ });
   // The language is detected from the term: plain letters search pinyin and English.
-  let response = searched("all", "xuexi");
-  await field.fill("xuexi");
-  expect((await response).ok()).toBe(true);
+  await search("xuexi");
   await expect(word).toBeVisible();
-  response = searched("hanzi", "学习");
-  await field.fill("学习");
-  expect((await response).ok()).toBe(true);
+  await search("学习");
   await expect(word).toBeVisible();
-  response = searched("pinyin", "xuéxí");
-  await field.fill("xuéxí");
-  expect((await response).ok()).toBe(true);
+  await search("xuéxí");
   await expect(word).toBeVisible();
-  response = searched("all", "study");
-  await field.fill("study");
-  expect((await response).ok()).toBe(true);
+  await search("study");
   await expect(word).toBeVisible();
 
   // The manual override lives in the filter popover.
   await page.getByRole("button", { name: "Search filters", exact: true }).click();
   const filters = page.getByRole("dialog", { name: "Search filters" });
-  response = searched("english", "study");
   await filters.getByRole("tab", { name: "English", exact: true }).click();
-  expect((await response).ok()).toBe(true);
+  await expect.poll(() => new URL(page.url()).searchParams.get("language")).toBe("english");
+  await expect(word).toHaveCount(1);
   await filters.getByRole("tab", { name: "Auto", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(filters).toBeHidden();
 
   // Result tabs carry counts; grammar results are cards without field labels.
   const tabs = page.getByRole("tablist", { name: "Search in" });
-  response = searched("all", "S+V+O");
-  await field.fill("S+V+O");
-  expect((await response).ok()).toBe(true);
+  await search("S+V+O");
   await tabs.getByRole("tab", { name: /^Grammar \d+$/ }).click();
   await expect(page.locator('.search-result[data-result="grammar"]').first()).toBeVisible();
   await expect(page.getByText("Lesson number", { exact: false })).toHaveCount(0);
   await expect(page.getByText(/^\d+ results?$/)).toBeVisible();
 
-  response = searched("all", "Class begins");
-  await field.fill("Class begins");
-  expect((await response).ok()).toBe(true);
+  await search("Class begins");
   await tabs.getByRole("tab", { name: /^Sentences \d+$/ }).click();
   await expect(page.locator('.search-result[data-result="sentence"]').first()).toBeVisible();
 
   // All groups every kind of result.
-  response = searched("hanzi", "你");
-  await field.fill("你");
-  expect((await response).ok()).toBe(true);
+  await search("你");
   await tabs.getByRole("tab", { name: /^All \d+$/ }).click();
   for (const group of ["Vocabulary", "Grammar", "Sentences"])
     await expect(
       page.locator(".search-group-title").filter({ hasText: group }),
     ).toBeVisible();
+  const before = serverSearches.length;
+  await search("老师");
+  await expect(page.getByRole("button", { name: /^老师, .*open details$/ }).first()).toBeVisible();
+  expect(serverSearches).toHaveLength(before);
 
   await page.setViewportSize(phoneViewport);
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");

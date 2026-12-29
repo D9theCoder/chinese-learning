@@ -15,6 +15,7 @@ import {
   Texture,
   TextureLoader,
 } from "three";
+import { geChanArt } from "@/lib/express/world/art";
 import {
   faceAtTime,
   GE_CHAN_ATLAS_UV,
@@ -97,7 +98,7 @@ const LAYER_DEPTH: Readonly<Record<string, number>> = { face_eyes: 0.006, face_m
 
 const DEG = Math.PI / 180;
 const BLEND_DURATION = 0.22;
-const PUPPET_MANIFEST_URL = "/world/cast/ge-chan-puppet.json";
+const PUPPET_MANIFEST_URL: string = geChanArt.manifest;
 
 const textureLoader = new TextureLoader();
 let cachedAssets: Promise<GeChanPuppetAssets> | null = null;

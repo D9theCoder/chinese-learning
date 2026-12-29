@@ -119,6 +119,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
               className="mt-5 w-full justify-between!"
             >
               <Link
+                prefetch
                 href={
                   recent && recent !== "unavailable" && recent.id === "lesson"
                     ? resumeStudyHref(recent.href)

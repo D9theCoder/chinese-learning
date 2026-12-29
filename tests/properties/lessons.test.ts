@@ -3,7 +3,7 @@ import * as fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildLessonSlides, findSlideForFragment, findSlideForSection } from "@/components/lessons/lesson-slides";
 import { findRecord } from "@/lib/corpus/content";
-import { stableJson } from "@/lib/corpus/helpers";
+import { stableJson } from "@/lib/corpus/stable-json";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
 import { applyOverlay } from "@/lib/corpus/localize";
 import { createRepository } from "@/lib/corpus/repository";

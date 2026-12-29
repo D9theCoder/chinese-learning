@@ -1,20 +1,12 @@
 import type { Language } from "@/lib/i18n";
-import { bookIdOf, lessonNumberOf, lessonRank } from "./ids";
-import type { createRepository, IndexEntry } from "./repository";
-import { SEARCH_KINDS, type IndexKind, type SearchLanguage, type SearchScope } from "./search-options";
+import { bookIdOf, lessonNumberOf } from "./ids";
+import type { createRepository } from "./repository";
+import { searchBooks, searchPrepared, type BookDocuments, type SearchRequest } from "./search-index";
+import { SEARCH_KINDS, type IndexKind } from "./search-options";
 
 export type CorpusRepository = Awaited<ReturnType<typeof createRepository>>;
 
-export type LibrarySearch = {
-  scope: SearchScope;
-  query: string;
-  /** Search one lesson only. */
-  lessonId?: string;
-  limit?: number;
-  language?: SearchLanguage;
-  wholeWord?: boolean;
-  locale?: Language;
-};
+export type LibrarySearch = SearchRequest & { locale?: Language };
 
 /**
  * Every mounted textbook behind one reader. A record resolves in the book its
@@ -42,41 +34,26 @@ export function createLibrary(repositories: readonly CorpusRepository[]) {
     return (await Promise.all(repositories.map((repository) => repository.listLessons(locale)))).flat();
   }
 
-  /** Results of every book, in book and lesson order. When they pass the limit,
-   * each kind and book gets an equal share, so one book cannot crowd out the rest. */
-  async function search({
-    scope,
-    query,
-    lessonId,
-    limit = 30,
-    language = "all",
-    wholeWord = false,
-    locale = "en",
-  }: LibrarySearch) {
-    const bounded = Math.min(50, Math.max(1, limit));
-    const lessonNumber = lessonId === undefined ? undefined : (lessonNumberOf(lessonId) ?? undefined);
-    const owner = lessonId === undefined ? null : repositoryOf(lessonId);
-    const searched = lessonId === undefined ? repositories : owner && lessonNumber ? [owner] : [];
-    const kinds: readonly IndexKind[] = scope === "all" ? SEARCH_KINDS : [scope];
-    const groups = await Promise.all(
-      kinds.flatMap((kind) =>
-        searched.map(async (repository) => {
-          const entries = await repository.search(kind, query, lessonNumber, bounded, language, wholeWord, locale);
-          return (entries as IndexEntry[]).map((entry) => (scope === "all" ? { ...entry, index_type: kind } : entry));
-        }),
+  async function search({ locale = "en", ...request }: LibrarySearch) {
+    const prepared = new Map(
+      await Promise.all(
+        repositories.flatMap((repository) =>
+          SEARCH_KINDS.map(async (kind) => [`${repository.book.id}:${kind}`, await repository.searchIndex(kind, locale)] as const),
+        ),
       ),
     );
-    const merged: IndexEntry[] = [];
-    for (let position = 0; merged.length < bounded; position++) {
-      let added = false;
-      for (const entries of groups)
-        if (position < entries.length && merged.length < bounded) {
-          merged.push(entries[position]);
-          added = true;
-        }
-      if (!added) break;
-    }
-    return merged.sort((a, b) => lessonRank(a.id) - lessonRank(b.id) || a.id.localeCompare(b.id));
+    return searchBooks(repositories.map(({ book }) => book.id), request, (bookId, kind, query, options) =>
+      searchPrepared(prepared.get(`${bookId}:${kind}`) ?? [], kind, query, options),
+    );
+  }
+  /** Every book's search documents, for a browser that searches on its own. */
+  async function searchDocuments(locale: Language = "en"): Promise<BookDocuments[]> {
+    return Promise.all(
+      repositories.map(async (repository) => {
+        const [vocabulary, grammar, sentences] = await Promise.all(SEARCH_KINDS.map((kind) => repository.searchDocuments(kind, locale)));
+        return { bookId: repository.book.id, documents: { vocabulary, grammar, sentences } };
+      }),
+    );
   }
 
   /** Every practice character once, with its source words from all books. */
@@ -104,6 +81,7 @@ export function createLibrary(repositories: readonly CorpusRepository[]) {
     getAppendix,
     listLessons,
     search,
+    searchDocuments,
     listCharacters,
     index,
     // Every repository of one library reads the same corpus revision.

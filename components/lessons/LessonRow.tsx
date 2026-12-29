@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
 import { ListCard } from "@/components/ui/list-card";
 import { cn } from "cn";
+import { prefetchPage } from "@/lib/navigation/prefetch-page";
 
 /** Card shell shared by the lesson catalog and the appendix list on /lessons. */
 export function LessonEntry({ className, ...props }: ComponentProps<typeof ListCard>) {
@@ -20,9 +24,16 @@ export function LessonEntry({ className, ...props }: ComponentProps<typeof ListC
 export const lessonRowArrowClass =
   "flex-none text-muted-foreground transition-colors duration-(--motion-feedback) ease-(--motion-ease-out) group-hover:text-primary group-focus-visible:text-primary";
 
-export function LessonRow({ className, ...props }: ComponentProps<typeof Link>) {
+/** Loads its lesson as soon as a finger, pointer or focus reaches the row. */
+export function LessonRow({ className, href, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
+  const router = useRouter();
+  const loadAhead = () => prefetchPage(router, href);
   return (
     <Link
+      href={href}
+      onPointerDown={loadAhead}
+      onPointerEnter={loadAhead}
+      onFocus={loadAhead}
       data-lesson-row=""
       data-icon-host=""
       className={cn(

@@ -1,4 +1,5 @@
 import { Assets, Container, Rectangle, Sprite, Texture } from "pixi.js";
+import { geChanArt } from "@/lib/express/world/art";
 import { faceAtTime, GE_CHAN_ATLAS_UV, type GeChanExpression, type GeChanFaceCell } from "@/lib/express/world/ge-chan-pose";
 import { GE_CHAN_PUPPET, GE_CHAN_ROOT, jointPivot, type GeChanJoint, type GeChanNode } from "@/lib/express/world/ge-chan-structure";
 import { evaluatePuppetPose, type GeChanPuppetManifest } from "../ge-chan-puppet";
@@ -7,7 +8,6 @@ import type { PaintedGeChan } from "./types";
 // The same layered puppet as the three.js stage (`ge-chan-puppet.ts`): one
 // structure, manifest, face atlas and pose function, built of PixiJS containers.
 
-const MANIFEST = "/world/cast/ge-chan-puppet.json";
 /** Ge-chan's height on the trail, in CSS px. */
 const HEIGHT = 96;
 /** A warm touch so the clean illustration sits in the dusk light. */
@@ -22,7 +22,7 @@ type Pose = ReturnType<typeof evaluatePuppetPose>;
 type Point = readonly [number, number];
 
 export async function createGeChan(): Promise<PaintedGeChan> {
-  const response = await fetch(MANIFEST);
+  const response = await fetch(geChanArt.manifest);
   if (!response.ok) throw new Error(`Failed to load puppet manifest (${response.status})`);
   const manifest = (await response.json()) as GeChanPuppetManifest;
   // The art is several times its size on screen: mipmaps keep it from shimmering.

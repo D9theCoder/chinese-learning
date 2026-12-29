@@ -7,7 +7,7 @@ test.use({ serviceWorkers: "block" });
 test("cached search survives reload and clearing it preserves learner preferences", async ({ page }) => {
   await page.goto("/vocabulary?kind=vocabulary&q=nimen");
   await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();
-  await page.route("**/api/corpus/search?**", (route) => route.abort());
+  await page.route(/\/api\/corpus\/search/, (route) => route.abort());
   await page.reload();
   await expect(page.getByRole("button", { name: /^你们, .*open details$/ })).toBeVisible();
   await page.goto("/settings?section=reading");

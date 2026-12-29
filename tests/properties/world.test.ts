@@ -216,7 +216,8 @@ describe("the boss's shield", () => {
       }
       expect(Number.isInteger(pose.cards) && pose.cards >= 0).toBe(true);
       if (Number.isInteger(total) && Number.isInteger(answered) && total >= 0 && answered >= 0 && answered <= total && phase === "active") {
-        expect(pose.cards).toBe(total - answered);
+        // `+ 0`: the double generator also makes -0, which is the same count.
+        expect(pose.cards).toBe(total - answered + 0);
         expect(pose.burning === null).toBe(!(answered > 0 && since !== null && since >= 0 && since < CARD_BURN_MS));
       }
     }), { numRuns: 3000 });

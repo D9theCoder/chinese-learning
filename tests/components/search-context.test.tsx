@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SearchPage } from "@/components/vocabulary/SearchPage";
+import { loadBrowserSearch } from "@/lib/corpus/browser-search.client";
 import { clearSourceCache } from "@/lib/storage/source-cache";
 
 const nav = vi.hoisted(() => ({
@@ -24,6 +25,8 @@ function stubSearch() {
     vi.fn(
       (url: string) =>
         new Promise<Response>((resolve) => {
+          // The search index never arrives here: these tests are about the server's answers.
+          if (url.startsWith("/api/corpus/search/index")) return;
           const q = new URL(url, "http://app.test").searchParams.get("q") ?? "";
           calls.push({ q, resolve });
         }),
@@ -84,6 +87,7 @@ describe("URL-backed source search", () => {
     nav.params = new URLSearchParams("q=学习");
     const urls: string[] = [];
     vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url.startsWith("/api/corpus/search/index")) return new Response("", { status: 503 });
       urls.push(url);
       return ok([]);
     }));
@@ -97,7 +101,7 @@ describe("URL-backed source search", () => {
 
   it("shows grammar results as cards without field labels and counts them in tabs", async () => {
     nav.params = new URLSearchParams("q=marker");
-    vi.stubGlobal("fetch", vi.fn(async () => ok([grammarEntry("marker one")])));
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => url.startsWith("/api/corpus/search/index") ? new Response("", { status: 503 }) : ok([grammarEntry("marker one")])));
     render(<SearchPage />);
     expect(await screen.findByText("1 result")).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Grammar 1" })).toBeTruthy();
@@ -134,5 +138,23 @@ describe("URL-backed source search", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(calls).toHaveLength(2));
     expect(calls[1].q).toBe("ni");
+  });
+
+  it("answers from this device once the index is here, without asking the server", async () => {
+    const entry = { ...grammarEntry("marker one"), id: "dc2-ec1-l04-g001", topic_zh: "想" };
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      urls.push(url);
+      return ok([{ bookId: "dc2-ec1", documents: { vocabulary: [], grammar: [{ entry, extras: {} }], sentences: [] } }]);
+    }));
+    const { rerender } = render(<SearchPage />);
+    await waitFor(() => expect(urls).toHaveLength(1));
+    await act(() => loadBrowserSearch("en"));
+    nav.params = new URLSearchParams("q=marker");
+    rerender(<SearchPage />);
+    // In the same render: no skeleton, no request.
+    expect(screen.getByText("1 result")).toBeTruthy();
+    expect(screen.getByRole("tab", { name: "Grammar 1" })).toBeTruthy();
+    expect(urls).toHaveLength(1);
   });
 });

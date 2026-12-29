@@ -2,7 +2,8 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { memoize, resolveInsideRoot, stableJson } from "@/lib/corpus/helpers";
+import { memoize, resolveInsideRoot } from "@/lib/corpus/helpers";
+import { stableJson } from "@/lib/corpus/stable-json";
 
 describe("shared corpus helpers", () => {
   it("memoizes pending loads per key and evicts failures", async () => {

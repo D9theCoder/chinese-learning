@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { computeCorpusRevision } from "@/lib/corpus/version.server";
 import { corpusRevision, repositoryFor } from "@/lib/corpus/repository.server";
-import { memoize, stableJson } from "@/lib/corpus/helpers";
+import { memoize } from "@/lib/corpus/helpers";
+import { stableJson } from "@/lib/corpus/stable-json";
 import type { Language } from "@/lib/i18n";
 import type { ExpressCatalog } from "./types";
 

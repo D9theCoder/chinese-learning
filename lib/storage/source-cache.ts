@@ -2,13 +2,17 @@
 import Dexie, { type EntityTable } from "dexie";
 import { readLanguage } from "@/lib/i18n";
 
+/** Within this time a copy is not even checked; after it, it is shown and refreshed behind the screen. */
 const FRESH_MS = 5 * 60 * 1000;
+/** New code may expect other fields, so a copy saved by another release waits for the server. */
+const RELEASE = process.env.NEXT_PUBLIC_APP_RELEASE ?? "";
 const RETAIN_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 100;
 const MAX_BYTES = 10 * 1024 * 1024;
 type CachedSource = {
   url: string; body: string; revision: string; expressRevision?: string;
   savedAt: number; accessedAt: number; bytes: number;
+  release?: string;
 };
 class SourceCache extends Dexie {
   responses!: EntityTable<CachedSource, "url">;
@@ -71,7 +75,7 @@ function responseFrom(entry: CachedSource) {
 export async function cachedSource(url: string, options: { refresh?: boolean } = {}): Promise<Response> {
   const parsed = new URL(url, window.location.origin);
   if (parsed.origin !== window.location.origin ||
-      !/^\/api\/corpus\/(?:search|express(?:\/[^?#]*)?)$/u.test(parsed.pathname)) {
+      !/^\/api\/corpus\/(?:search(?:\/index)?|express(?:\/[^?#]*)?)$/u.test(parsed.pathname)) {
     throw new Error("Only Search and Express source responses can be cached");
   }
   // Responses differ by language, so the language is part of the cache key.
@@ -92,26 +96,33 @@ export async function cachedSource(url: string, options: { refresh?: boolean } =
     cached = undefined;
     await sourceCache.responses.delete(key).catch(() => {});
   }
-  if (!options.refresh && cached && (Date.now() - cached.savedAt < FRESH_MS || !navigator.onLine)) {
+  if (!options.refresh && cached && (cached.release === RELEASE || !navigator.onLine)) {
     void sourceCache.responses.update(key, { accessedAt: Date.now() }).catch(() => {});
+    if (navigator.onLine && Date.now() - cached.savedAt >= FRESH_MS)
+      void request(key, { diskGeneration }).catch(() => {});
     return responseFrom(cached);
   }
-  const requestKey = `${options.refresh ? "refresh:" : ""}${key}`;
-  let request = pending.get(requestKey);
-  if (!request) {
+  return request(key, { diskGeneration, fallback: options.refresh ? undefined : cached });
+}
+
+/** Asks the server and saves the answer; `fallback` is shown if the server cannot be reached. */
+async function request(key: string, { diskGeneration, fallback }: { diskGeneration: number; fallback?: CachedSource }): Promise<Response> {
+  const requestKey = `${fallback ? "" : "refresh:"}${key}`;
+  let shared = pending.get(requestKey);
+  if (!shared) {
     const startedGeneration = generation;
-    request = (async () => {
+    shared = (async () => {
       let response: Response;
       try { response = await fetch(key, { cache: "no-store" }); }
       catch (error) {
-        if (cached && !options.refresh && startedGeneration === generation && Date.now() - cached.savedAt <= RETAIN_MS) {
+        if (fallback && startedGeneration === generation && Date.now() - fallback.savedAt <= RETAIN_MS) {
           // A clear or revision invalidation in another tab also revokes this
           // request's in-memory fallback. Re-read the row before serving it.
-          const fallback = await sourceCache.transaction("r", sourceCache.responses, sourceCache.metadata, async () => {
+          const saved = await sourceCache.transaction("r", sourceCache.responses, sourceCache.metadata, async () => {
             if (((await sourceCache.metadata.get("generation"))?.generation ?? 0) !== diskGeneration) return undefined;
             return sourceCache.responses.get(key);
           }).catch(() => undefined);
-          if (fallback && Date.now() - fallback.savedAt <= RETAIN_MS) return responseFrom(fallback);
+          if (saved && Date.now() - saved.savedAt <= RETAIN_MS) return responseFrom(saved);
         }
         throw error;
       }
@@ -129,15 +140,15 @@ export async function cachedSource(url: string, options: { refresh?: boolean } =
         const bytes = new TextEncoder().encode(body).byteLength;
         await store({ url: key, body, bytes, revision: envelope.corpus_revision,
           expressRevision: typeof envelope.express_revision === "string" ? envelope.express_revision : undefined,
-          savedAt: Date.now(), accessedAt: Date.now() }, diskGeneration).catch(() => {});
+          savedAt: Date.now(), accessedAt: Date.now(), release: RELEASE }, diskGeneration).catch(() => {});
       }
       return response;
     })();
-    pending.set(requestKey, request);
-    const current = request;
+    pending.set(requestKey, shared);
+    const current = shared;
     void current.finally(() => { if (pending.get(requestKey) === current) pending.delete(requestKey); }).catch(() => {});
   }
   // Each consumer owns its response body; cancelling one consumer does not
   // abort another consumer's shared source request.
-  return (await request).clone();
+  return (await shared).clone();
 }

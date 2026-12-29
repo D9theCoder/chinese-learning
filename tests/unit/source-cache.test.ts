@@ -14,7 +14,7 @@ describe("disposable persistent source cache", () => {
   it("does not resurrect fallback content cleared by another tab while fetching", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
     await cachedSource(url);
-    await sourceCache.responses.update(key, { savedAt: Date.now() - 6 * 60 * 1000 });
+    await sourceCache.responses.update(key, { release: "older" });
     let reject!: (error: Error) => void;
     const fetcher = vi.fn(() => new Promise<Response>((_, fail) => { reject = fail; }));
     vi.stubGlobal("fetch", fetcher);
@@ -73,6 +73,30 @@ describe("disposable persistent source cache", () => {
     await expect(cachedSource(url, { refresh: true })).rejects.toThrow("offline");
     await sourceCache.responses.update(key, { savedAt: Date.now() - 8 * 24 * 60 * 60 * 1000 });
     await expect(cachedSource(url)).rejects.toThrow("offline");
+  });
+  it("shows a saved copy at once and refreshes it behind the screen", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
+    await cachedSource(url);
+    const savedAt = Date.now() - 6 * 60 * 1000;
+    await sourceCache.responses.update(key, { savedAt });
+    let resolve!: (response: Response) => void;
+    const fetcher = vi.fn(() => new Promise<Response>((done) => { resolve = done; }));
+    vi.stubGlobal("fetch", fetcher);
+    expect((await (await cachedSource(url)).json()).corpus_revision).toBe("revision-a");
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+    resolve(envelope("revision-b"));
+    await waitFor(async () => expect((await sourceCache.responses.get(key))?.revision).toBe("revision-b"));
+    expect((await (await cachedSource(url)).json()).corpus_revision).toBe("revision-b");
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+  it("waits for the server when another release saved the copy, but still has it offline", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));
+    await cachedSource(url);
+    await sourceCache.responses.update(key, { release: "older" });
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
+    expect((await (await cachedSource(url)).json()).corpus_revision).toBe("revision-a");
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope("revision-b"))));
+    expect((await (await cachedSource(url)).json()).corpus_revision).toBe("revision-b");
   });
   it("does not mask authentication failures or persist errors", async () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(envelope())));

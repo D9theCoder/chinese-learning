@@ -87,8 +87,11 @@ may use separate storage from browser tabs, so export/restore when moving record
 - Set reading preferences and export/restore a local backup in Settings.
 
 Uncached Search/Express material and server-rendered lessons need a connection.
-Search and Express reuse successful responses for five minutes, then revalidate;
-network failures can use retained responses for up to seven days. The separate
+Search downloads one compact index (about 200 KB compressed) and then answers on
+the device; the server answers until the index is ready. Search and Express reuse
+successful responses for five minutes. An older copy is shown at once and
+refreshed behind it, unless it came from another release of the app; without a
+connection, retained responses work for up to seven days. The separate
 IndexedDB cache holds at most 100 responses or 10 MiB and discards mismatched
 corpus/curation revisions when new responses arrive. Settings clears cached study
 content without deleting progress or backups. Cached content can remain readable
