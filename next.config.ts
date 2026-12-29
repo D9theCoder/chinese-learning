@@ -40,6 +40,8 @@ const withSerwist = withSerwistInit({
 });
 const config: NextConfig = {
   poweredByHeader: false,
+  // Saved source copies are trusted only by the release that saved them (lib/storage/source-cache.ts).
+  env: { NEXT_PUBLIC_APP_RELEASE: revision.slice(0, 16) },
   reactStrictMode: true,
   experimental: {
     agentUpgrade: "security",

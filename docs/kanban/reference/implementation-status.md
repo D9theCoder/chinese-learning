@@ -254,7 +254,9 @@ are kept as the record of what was verified at the time.
   The removed bulk-download system remains absent. Owner-approved on 2026-10-18:
   Search and Express persist successful responses in a separate, disposable
   IndexedDB cache (100 responses/10 MiB, five-minute freshness, seven-day maximum
-  fallback). Changed source/curation revisions evict old responses. Requests are
+  fallback). Since 2026-12-29 an older copy from the same release is shown while
+  it refreshes, and Search answers on the device from `/api/corpus/search/index`
+  with the server's own code (`lib/corpus/search-index.ts`). Changed source/curation revisions evict old responses. Requests are
   deduplicated, explicit retry bypasses cache, and Settings clears source data
   without modifying learner records. Server-rendered lessons and uncached routes
   still need a connection; cached content can remain readable after sign-out.

@@ -13,8 +13,6 @@ import { applyOverlay, type Overlay } from "./localize";
 import { createValidator } from "./schema-validation";
 import {
   characters,
-  strings,
-  normalizePinyin,
   object,
   records,
   text,
@@ -22,15 +20,14 @@ import {
 } from "./content";
 import {
   buildPinyinLexicon,
-  compactPinyin,
-  compactPinyinQuery,
   derivePinyin,
   type PinyinLexicon,
 } from "./pinyin";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
 import { bookIdOf, lessonBookId, lessonNumberOf } from "./ids";
 import { readAnswerKey, type AnswerKey } from "@/lib/exercises/answer-key";
-import { memoize, resolveInsideRoot, stableJson } from "./helpers";
+import { memoize, resolveInsideRoot } from "./helpers";
+import { compareEntries, interleave, prepareEntry, searchPrepared, type IndexEntry, type PreparedEntry, type SearchDocument } from "./search-index";
 
 /** A lesson entry that teaches a character, as Writing lists it. */
 export type CharacterSource = {
@@ -57,56 +54,6 @@ export type LessonSummary = Pick<
   vocabularyCount: number;
   verificationStatuses: string[];
 };
-/** Search scopes: one index, or every index merged. */
-export type IndexEntry = Record<string, unknown> & {
-  id: string;
-  lesson_number: number;
-  section_id: string;
-};
-type SourceOccurrence = Pick<
-  IndexEntry,
-  "id" | "lesson_number" | "section_id"
-> & {
-  /** Lesson title from the source index, for readable occurrence labels. */
-  lesson_title?: string;
-};
-export type VocabularySearchEntry = IndexEntry & {
-  source_occurrences: SourceOccurrence[];
-};
-
-/** Matches the query only when it is not part of a longer letter or digit run. */
-function wholeWordPattern(query: string) {
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u");
-}
-
-function vocabularySearchKey(entry: IndexEntry) {
-  return [
-    "hanzi",
-    "pinyin",
-    "definitions",
-    "part_of_speech",
-    "measure_words",
-  ]
-    .map((field) =>
-      Object.hasOwn(entry, field)
-        ? `${field}:${stableJson(entry[field])}`
-        : `${field}:<missing>`,
-    )
-    .join("|");
-}
-
-type SearchValue = { lower: string; pinyin?: string; compact?: string };
-type PreparedEntry = {
-  entry: IndexEntry;
-  values: Record<SearchLanguage, SearchValue[]>;
-  groupKey: string;
-};
-
-function compareEntries(a: IndexEntry, b: IndexEntry) {
-  return a.lesson_number - b.lesson_number || a.id.localeCompare(b.id);
-}
-
 // Repository instances own immutable source snapshots, never learner state.
 function freezeSource<T>(value: T): T {
   if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
@@ -128,122 +75,6 @@ function indexRecords(value: unknown, items: Map<string, SourceObject>) {
   const record = object(value);
   if (typeof record.id === "string" && !items.has(record.id)) items.set(record.id, record);
   for (const child of Object.values(value)) indexRecords(child, items);
-}
-
-function groupVocabularyOccurrences(
-  entries: PreparedEntry[],
-  limit: number,
-): VocabularySearchEntry[] {
-  const grouped = new Map<string, VocabularySearchEntry>();
-  for (const { entry, groupKey: key } of entries) {
-    const occurrence: SourceOccurrence = {
-      id: entry.id,
-      lesson_number: entry.lesson_number,
-      section_id: entry.section_id,
-      lesson_title: text(entry.lesson_title) ?? undefined,
-    };
-    const existing = grouped.get(key);
-    if (existing) {
-      existing.source_occurrences.push(occurrence);
-    } else {
-      grouped.set(key, { ...entry, source_occurrences: [occurrence] });
-    }
-  }
-  return [...grouped.values()].slice(0, limit);
-}
-
-const SEARCH_FIELDS: Record<IndexKind, Record<SearchLanguage, string[]>> = {
-  vocabulary: {
-    all: ["hanzi", "pinyin", "definitions", "alt_en"],
-    hanzi: ["hanzi"],
-    pinyin: ["pinyin"],
-    english: ["definitions.en", "alt_en"],
-  },
-  grammar: {
-    all: [
-      "topic_zh",
-      "topic_pinyin",
-      "topic_en",
-      "explanation_zh",
-      "explanation_en",
-      "examples.hanzi",
-      "examples.pinyin",
-      "examples.translation",
-      "alt_en",
-    ],
-    hanzi: ["topic_zh", "explanation_zh", "examples.hanzi"],
-    pinyin: ["topic_pinyin", "topic_en", "examples.pinyin"],
-    english: ["topic_en", "explanation_en", "examples.translation", "alt_en"],
-  },
-  sentences: {
-    all: ["hanzi", "speaker", "pinyin", "translation", "alt_en"],
-    hanzi: ["hanzi", "speaker"],
-    pinyin: ["pinyin"],
-    english: ["translation", "alt_en"],
-  },
-};
-
-function prepareEntry(
-  kind: IndexKind,
-  entry: IndexEntry,
-  extras: Record<string, unknown> = {},
-): PreparedEntry {
-  const source: IndexEntry = { ...entry, ...extras };
-  const fields = new Map<string, { value: SearchValue; isPinyin: boolean }[]>();
-  const values: PreparedEntry["values"] = {
-    all: [],
-    hanzi: [],
-    pinyin: [],
-    english: [],
-  };
-  for (const language of ["all", "hanzi", "pinyin", "english"] as const) {
-    for (const field of SEARCH_FIELDS[kind][language]) {
-      let prepared = fields.get(field);
-      if (!prepared) {
-        const sourceValues = field.startsWith("examples.")
-          ? records(source.examples).map((example) =>
-              text(example[field.slice("examples.".length)]),
-            )
-          : field === "definitions.en"
-            ? [text(object(source.definitions).en)]
-            : field === "definitions"
-              ? Object.values(object(source.definitions)).map((value) => text(value))
-              : field === "alt_en"
-                ? strings(source.alt_en).map((value) => text(value))
-                : [text(source[field])];
-        prepared = [];
-        for (const value of sourceValues) {
-          if (value === undefined) continue;
-          const isPinyin =
-            field === "pinyin" ||
-            field === "topic_pinyin" ||
-            field === "examples.pinyin" ||
-            (field === "topic_en" &&
-              /[\u0300\u0301\u0304\u030c]/u.test(value.normalize("NFD")));
-          prepared.push({
-            value: {
-              lower: value.toLocaleLowerCase(),
-              pinyin: isPinyin ? normalizePinyin(value) : undefined,
-              compact: isPinyin ? compactPinyin(value) : undefined,
-            },
-            isPinyin,
-          });
-        }
-        fields.set(field, prepared);
-      }
-      for (const { value, isPinyin } of prepared)
-        if (
-          (language !== "pinyin" || isPinyin) &&
-          (language !== "english" || !isPinyin)
-        )
-          values[language].push(value);
-    }
-  }
-  return {
-    entry,
-    values,
-    groupKey: kind === "vocabulary" ? vocabularySearchKey(entry) : "",
-  };
 }
 
 export async function createRepository(
@@ -416,6 +247,7 @@ export async function createRepository(
   }
   const rawIndexes = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
   const indexCache = new Map<string, Promise<readonly IndexEntry[]>>();
+  const documentLists = new Map<string, Promise<SearchDocument[]>>();
   const preparedIndexes = new Map<string, Promise<PreparedEntry[]>>();
   function rawIndex(kind: IndexKind): Promise<readonly IndexEntry[]> {
     return memoize(rawIndexes, kind, async () =>
@@ -505,19 +337,6 @@ export async function createRepository(
     extras.alt_en = alt.filter((value) => typeof value === "string");
     return extras;
   }
-  function searchIndex(kind: IndexKind, locale: Language = "en") {
-    return memoize(preparedIndexes, `${locale}:${kind}`, async () => {
-      const originals = await index(kind, "en");
-      const localized = await index(kind, locale);
-      return (
-        await Promise.all(
-          localized.map(async (entry, position) =>
-            prepareEntry(kind, entry, await searchExtras(kind, entry, originals[position], locale)),
-          ),
-        )
-      ).sort((a, b) => compareEntries(a.entry, b.entry));
-    });
-  }
   function sectionRecordIds(lesson: LessonCorpus) {
     let sections = recordIds.get(lesson);
     if (!sections) {
@@ -532,55 +351,6 @@ export async function createRepository(
     }
     return sections;
   }
-  async function searchKind(
-    kind: IndexKind,
-    query: string,
-    lessonNumber: number | undefined,
-    limit: number,
-    language: SearchLanguage,
-    wholeWord: boolean,
-    locale: Language,
-  ) {
-    const normalized = query.trim().normalize("NFC").toLocaleLowerCase();
-    const normalizedPinyin = normalizePinyin(query.trim());
-    const compactQuery = compactPinyinQuery(query);
-    const whole = wholeWord && normalized.length > 0;
-    const wholeLower = whole ? wholeWordPattern(normalized) : null;
-    const wholePinyin = whole ? wholeWordPattern(normalizedPinyin) : null;
-    const matches = (await searchIndex(kind, locale)).filter(
-      ({ entry, values }) =>
-        (lessonNumber === undefined || entry.lesson_number === lessonNumber) &&
-        values[language].some(
-          (value) =>
-            (value.lower.includes(normalized) &&
-              (!wholeLower || wholeLower.test(value.lower))) ||
-            (value.pinyin !== undefined &&
-              value.pinyin.includes(normalizedPinyin) &&
-              (!wholePinyin || wholePinyin.test(value.pinyin))) ||
-            // Loose pinyin: tone digits, spaces and apostrophes do not matter.
-            (!whole &&
-              compactQuery !== undefined &&
-              value.compact?.includes(compactQuery)),
-        ),
-    );
-    // A search result must resolve to its canonical record and section.
-    const checked = await Promise.all(
-      matches.map(async (prepared) => {
-        const { entry } = prepared;
-        const lesson = await getLesson(entry.lesson_number);
-        return lesson &&
-          sectionRecordIds(lesson).get(entry.section_id)?.has(entry.id)
-          ? prepared
-          : null;
-      }),
-    );
-    const canonicalMatches = checked.filter(
-      (entry): entry is PreparedEntry => entry !== null,
-    );
-    if (kind === "vocabulary") return groupVocabularyOccurrences(canonicalMatches, limit);
-    const page = canonicalMatches.slice(0, limit).map(({ entry }) => entry);
-    return kind === "sentences" ? page.map((entry) => withLearningTranslation(entry, locale)) : page;
-  }
   /** Adds the app-authored learning translation to a sentence result, under its
    * own field so it is never presented as the source's translation. */
   function withLearningTranslation<T extends Record<string, unknown>>(entry: T, locale: Language): T {
@@ -589,6 +359,29 @@ export async function createRepository(
     const aids = getLessonTranslations(entry.lesson_id, locale);
     const aid = aids[hanzi] ?? aids[`${hanzi} ${text(entry.pinyin) ?? ""}`.trim()];
     return typeof aid === "string" ? { ...entry, learning_translation: aid } : entry;
+  }
+  /** Everything a search reads, in lesson order. A record that does not resolve to
+   * its canonical section is left out, so no result can lead nowhere. */
+  function searchDocuments(kind: IndexKind, locale: Language = "en") {
+    return memoize(documentLists, `${locale}:${kind}`, async () => {
+      const originals = await index(kind, "en");
+      const documents = await Promise.all(
+        (await index(kind, locale)).map(async (entry, position): Promise<SearchDocument | null> => {
+          const lesson = await getLesson(entry.lesson_number);
+          if (!lesson || !sectionRecordIds(lesson).get(entry.section_id)?.has(entry.id)) return null;
+          return {
+            entry: kind === "sentences" ? withLearningTranslation(entry, locale) : entry,
+            extras: await searchExtras(kind, entry, originals[position], locale),
+          };
+        }),
+      );
+      return documents.filter((document) => document !== null).sort((a, b) => compareEntries(a.entry, b.entry));
+    });
+  }
+  function searchIndex(kind: IndexKind, locale: Language = "en") {
+    return memoize(preparedIndexes, `${locale}:${kind}`, async () =>
+      (await searchDocuments(kind, locale)).map((document) => prepareEntry(kind, document)),
+    );
   }
   async function search(
     scope: SearchScope,
@@ -600,25 +393,14 @@ export async function createRepository(
     locale: Language = "en",
   ) {
     const bounded = Math.min(50, Math.max(1, limit));
-    const searchIn = (kind: IndexKind) =>
-      searchKind(kind, query, lessonNumber, bounded, language, wholeWord, locale);
+    const searchIn = async (kind: IndexKind) =>
+      searchPrepared(await searchIndex(kind, locale), kind, query, { lessonNumber, limit: bounded, language, wholeWord });
     if (scope !== "all") return searchIn(scope);
-    const groups = await Promise.all(
-      SEARCH_KINDS.map(async (kind) => [kind, await searchIn(kind)] as const),
-    );
     // Tag each merged entry with its index so the reader can present it.
-    // Interleave the indexes so one kind or early lessons cannot crowd out the rest.
-    const merged: ((typeof groups)[number][1][number] & { index_type: IndexKind })[] = [];
-    for (let position = 0; merged.length < bounded; position++) {
-      let added = false;
-      for (const [kind, entries] of groups)
-        if (position < entries.length && merged.length < bounded) {
-          merged.push({ ...entries[position], index_type: kind });
-          added = true;
-        }
-      if (!added) break;
-    }
-    return merged.sort(compareEntries);
+    const groups = await Promise.all(
+      SEARCH_KINDS.map(async (kind) => (await searchIn(kind)).map((entry) => ({ ...entry, index_type: kind }))),
+    );
+    return interleave(groups, bounded).sort(compareEntries);
   }
   /**
    * Every practice character in the vocabulary index, in lesson order, with
@@ -680,6 +462,8 @@ export async function createRepository(
     listLessons,
     index,
     search,
+    searchDocuments,
+    searchIndex,
     listCharacters,
     envelope,
     /** Pinyin of Chinese text from printed vocabulary pinyin, if any resolves. */

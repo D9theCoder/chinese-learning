@@ -9,9 +9,11 @@ import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/storage/db.client";
 import { summarizeReviewCards } from "@/lib/review/summary";
 import { summarizePractice } from "@/lib/writing/practice-stats";
+import { useUrlDraft } from "@/lib/navigation/use-url-draft";
 import { isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
-import { useT } from "@/lib/i18n/LanguageProvider";
-import { searchableAsYouType } from "@/lib/corpus/search-language";
+import { useLanguage, useT } from "@/lib/i18n/LanguageProvider";
+import { loadBrowserSearch } from "@/lib/corpus/browser-search.client";
+import { searchableAsYouType, typingPause } from "@/lib/corpus/search-language";
 import { rememberSearch } from "@/lib/storage/recent-searches";
 import { useAppPreferences } from "@/lib/storage/preferences";
 
@@ -28,19 +30,17 @@ function typingTarget(target: EventTarget | null) {
  */
 export function HeaderSearch() {
   const t = useT();
+  const { language } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const onSearch = pathname === "/vocabulary";
   const urlTerm = onSearch ? (params.get("q") ?? "") : "";
-  const [term, setTerm] = useState(urlTerm);
-  const [lastUrlTerm, setLastUrlTerm] = useState(urlTerm);
+  const { draft: term, setDraft: setTerm, willWrite } = useUrlDraft(urlTerm);
+  const [instant, setInstant] = useState(false);
   const field = useRef<HTMLInputElement>(null);
-  // Follow the search page's URL when it changes underneath the field.
-  if (urlTerm !== lastUrlTerm) {
-    setLastUrlTerm(urlTerm);
-    setTerm(urlTerm);
-  }
+  /** Focus means a search is coming: have it on this device by the first letter. */
+  const prepare = () => void loadBrowserSearch(language).then(() => setInstant(true), () => {});
   useEffect(() => {
     const focus = (event: KeyboardEvent) => {
       if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || typingTarget(event.target)) return;
@@ -61,12 +61,15 @@ export function HeaderSearch() {
   }
   // On the search page the results follow as you type, after a short pause.
   useEffect(() => {
-    if (!onSearch || term === urlTerm || (term.trim() && !searchableAsYouType(term))) return;
-    const timer = setTimeout(() => window.history.replaceState(null, "", searchHref(term)), 300);
+    if (!onSearch || term.trim() === urlTerm.trim() || (term.trim() && !searchableAsYouType(term))) return;
+    const timer = setTimeout(() => {
+      willWrite(term.trim());
+      window.history.replaceState(null, "", searchHref(term));
+    }, typingPause(instant));
     return () => clearTimeout(timer);
     // searchHref reads the live URL; the effect only needs the typed term.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onSearch, term, urlTerm]);
+  }, [onSearch, term, urlTerm, instant, willWrite]);
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     rememberSearch(term);
@@ -84,6 +87,7 @@ export function HeaderSearch() {
           type="search"
           name="q"
           value={term}
+          onFocus={prepare}
           onChange={(event) => setTerm(event.target.value)}
           placeholder={t("Search words, grammar, sentences")}
           aria-label={t("Search words, grammar, sentences")}

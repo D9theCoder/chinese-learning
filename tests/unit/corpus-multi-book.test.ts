@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { mkdtemp, cp, rm, writeFile, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { createRepository, type VocabularySearchEntry } from "@/lib/corpus/repository";
+import { createRepository } from "@/lib/corpus/repository";
+import type { VocabularySearchEntry } from "@/lib/corpus/search-index";
 
 // The generated indexes span every manifest book, and lesson numbers repeat
 // between books, so a repository must only see entries from its own book.

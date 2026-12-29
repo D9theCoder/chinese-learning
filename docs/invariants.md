@@ -92,6 +92,7 @@ Refuted and left as they are:
 | Hiding takes out only what is listed and never changes the source | Proved (all lessons) |
 | The id index answers exactly as a search through the lesson does | Proved (all records) |
 | A translation never changes Chinese or pinyin | Proved (all lessons) |
+| Search on the device gives the same results as the server, in the same order | Tested, random searches in both languages |
 | Paging mounts only opened slides, shows one, and keeps what was typed | Tested |
 
 ### Learner records and time
@@ -212,6 +213,7 @@ automatic check exists.
 | c1fa8fc | Seams, clipped names, landmarks off stage | P stage: "covers any screen"; C: `express-painted-layout` tests |
 | a8889a3 | PixiJS calls left three.js drawing from old state | C: `mobile-express-handoff` |
 | a8889a3 | Face off centre in the chat avatar | C: none (CSS) |
+| 2026-12-29 | A late address change replaced letters typed after it | C: `url-draft` tests, random typing |
 
 ## Adding to this
 

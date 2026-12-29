@@ -4,5 +4,6 @@ export const corpusUrl = {
   audio: (sectionId: string) => `/api/corpus/audio/${encodeURIComponent(sectionId)}`,
   characters: "/api/corpus/characters",
   flags: "/api/corpus/flags",
+  searchIndex: "/api/corpus/search/index",
   search: (query: URLSearchParams) => `/api/corpus/search?${query}`,
 };

@@ -56,8 +56,9 @@ canonical corpus remains separate from all learner and application data.
 Personal, private browser use and an installable PWA. Owner-approved on
 2026-10-18: speed takes priority over the previous online-only restriction.
 Search and Express may persist previously fetched source responses on the device.
-Fresh responses are reused for five minutes; older responses are revalidated,
-with network-failure fallback for up to seven days. The cache is bounded to 100
+Fresh responses are reused for five minutes; older responses from the same
+release are shown at once and refreshed behind the screen, with network-failure
+fallback for up to seven days. Search runs on the device once its index has loaded. The cache is bounded to 100
 responses and 10 MiB, uses source/curation revisions for invalidation, and can be
 cleared in Settings without deleting learner records. Cached content can remain
 readable after sign-out; server authentication still protects new requests.

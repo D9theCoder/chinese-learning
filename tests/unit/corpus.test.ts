@@ -4,9 +4,8 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import {
   createRepository,
-  type VocabularySearchEntry,
-  type IndexEntry,
 } from "@/lib/corpus/repository";
+import type { IndexEntry, VocabularySearchEntry } from "@/lib/corpus/search-index";
 import {
   validateLesson,
   validateAppendix,

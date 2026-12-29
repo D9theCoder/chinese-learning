@@ -1,7 +1,7 @@
 "use client";
 import { mergeWordSenses } from "@/lib/corpus/word-senses";
 import { corpusUrl } from "@/lib/corpus/urls";
-import { useEffect, useRef, useState, type KeyboardEvent, type SubmitEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type SubmitEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
@@ -12,7 +12,7 @@ import {
   type SearchLanguage,
   type SearchScope,
 } from "@/lib/corpus/search-options";
-import { detectSearchLanguage, searchableAsYouType } from "@/lib/corpus/search-language";
+import { detectSearchLanguage, searchableAsYouType, typingPause } from "@/lib/corpus/search-language";
 import { object, records, text, type SourceObject } from "@/lib/corpus/content";
 import { VocabularyList } from "@/components/source/VocabularyList";
 import { Button } from "@/components/ui/button";
@@ -22,8 +22,10 @@ import { Icon } from "@/components/layout/Icon";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useUrlDraft } from "@/lib/navigation/use-url-draft";
 import { useScrollMemory } from "@/lib/ui/use-scroll-memory";
 import { useMediaQuery } from "@/lib/ui/use-media-query";
+import { useBrowserSearch } from "@/lib/corpus/browser-search.client";
 import { cachedSource } from "@/lib/storage/source-cache";
 import { clearRecentSearches, readRecentSearches, rememberSearch } from "@/lib/storage/recent-searches";
 import { db } from "@/lib/storage/db.client";
@@ -46,7 +48,6 @@ const languageLabels: Record<SearchLanguage | "auto", string> = {
 };
 const LANGUAGE_CHOICES = (["auto", ...searchLanguages] as const).map((value) => ({ value, label: languageLabels[value] }));
 const TABS: readonly SearchScope[] = ["all", ...SEARCH_KINDS];
-const typingDelay = 300;
 
 /** Language and match: set rarely, so they live behind one filter button. */
 function SearchFilters({
@@ -233,21 +234,32 @@ function SearchSurface() {
   const match = params.get("match") === "whole" ? "whole" : "contains";
   const selectedId = params.get("item");
   const currentRoute = params.toString() ? `${pathname}?${params}` : pathname;
-  const [draft, setDraft] = useState(term);
-  const [draftSource, setDraftSource] = useState(term);
+  const { draft, setDraft, willWrite } = useUrlDraft(term);
   const [attempt, setAttempt] = useState(0);
   const refreshRequest = useRef(false);
   const committed = useRef(term);
   // Each response is stored under the request that produced it, so a stale
   // or aborted response never appears for a different search.
   const requestKey = submitted ? `${language}|${match}|${term}|${attempt}` : "";
+  const browser = useBrowserSearch(uiLanguage);
+  // With the search on this device, the results are part of this very render.
+  const local = useMemo((): (Settled & { tabEntries: SourceObject[] | null }) | null => {
+    if (!browser || !submitted) return null;
+    const find = (scope: SearchScope, searchLanguage: SearchLanguage): SourceObject[] =>
+      browser.search({ scope, query: term, language: searchLanguage, wholeWord: match === "whole", limit: maxSearchLimit });
+    const found = find("all", language);
+    return {
+      key: requestKey,
+      results: found,
+      revision: browser.revision,
+      failed: false,
+      alternative: !found.length && languageOverride && languageOverride !== "all" ? find("all", "all").length : 0,
+      tabEntries: tab === "all" ? null : find(tab, language).map((entry) => ({ ...entry, index_type: tab })),
+    };
+  }, [browser, submitted, requestKey, term, tab, language, languageOverride, match]);
   const [settled, setSettled] = useState<Settled | null>(null);
   const [dock, setDock] = useState<HTMLElement | null>(null);
-  if (draftSource !== term) {
-    setDraftSource(term);
-    setDraft(term);
-  }
-  const current = settled?.key === requestKey ? settled : null;
+  const current = local ?? (settled?.key === requestKey ? settled : null);
   const busy = submitted && current === null;
   const results = current?.results ?? [];
   const revision = current?.revision ?? "";
@@ -273,13 +285,14 @@ function SearchSurface() {
       if (draft.trim()) next.set("q", draft);
       else next.delete("q");
       next.delete("item");
+      willWrite(next.get("q") ?? "");
       window.history.replaceState(null, "", next.size ? `${pathname}?${next}` : pathname);
-    }, typingDelay);
+    }, typingPause(browser !== null));
     return () => clearTimeout(timer);
-  }, [draft, term, pathname]);
+  }, [draft, term, pathname, browser, willWrite]);
 
   useEffect(() => {
-    if (!submitted) return;
+    if (!submitted || browser) return;
     const controller = new AbortController();
     const request = (searchLanguage: SearchLanguage) =>
       cachedSource(
@@ -308,13 +321,13 @@ function SearchSurface() {
     }
     void load();
     return () => controller.abort();
-  }, [submitted, requestKey, language, languageOverride, match, term, tStable, uiLanguage]);
+  }, [submitted, requestKey, language, languageOverride, match, term, tStable, uiLanguage, browser]);
   // The All request interleaves kinds under one cap; a chosen tab fetches its
   // own kind so it can list up to the full limit.
   const tabKey = submitted && tab !== "all" ? `${requestKey}|${tab}` : "";
   const [tabList, setTabList] = useState<{ key: string; entries: SourceObject[] } | null>(null);
   useEffect(() => {
-    if (!tabKey || tab === "all") return;
+    if (!tabKey || tab === "all" || browser) return;
     const controller = new AbortController();
     cachedSource(corpusUrl.search(new URLSearchParams({ kind: tab, language, match, q: term, limit: String(maxSearchLimit) })))
       .then(async (response) => {
@@ -326,8 +339,8 @@ function SearchSurface() {
         // The All results still show this tab's share.
       });
     return () => controller.abort();
-  }, [tabKey, tab, language, match, term]);
-  const tabEntries = tabList?.key === tabKey ? tabList.entries : null;
+  }, [tabKey, tab, language, match, term, browser]);
+  const tabEntries = local ? local.tabEntries : tabList?.key === tabKey ? tabList.entries : null;
   const busyList = submitted && current !== null && tab !== "all" && !current.failed && tabEntries === null && results.some((entry) => text(entry.index_type) === tab);
   useScrollMemory(submitted && !busy && !busyList);
 
