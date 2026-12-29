@@ -200,7 +200,7 @@ must review the pages.
 
 Repo documents this skill builds on (read when the references are not enough):
 `docs/kanban/reference/importing-hsk-content.md`,
-`docs/kanban/completed/exercise-answer-key-handoff.md` (§5 to §6),
+`docs/kanban/reference/exercise-answer-key-guide.md` (§5 to §6),
 `schemas/*.schema.json`, and `books/dc2-ec1/lessons/l04.json` as the model of a
 complete lesson.
 

@@ -8,8 +8,7 @@ interactive study in Express Learn beside a paged textbook reader. See [implemen
 for completed work and remaining release checks.
 
 [PRODUCT.md](PRODUCT.md) records the confirmed product context.
-[DESIGN.md](DESIGN.md) and `.impeccable/design.json` record the built visual system;
-the [review record](docs/kanban/completed/design-review.md) preserves its finish verdict.
+[DESIGN.md](DESIGN.md) and `.impeccable/design.json` record the built visual system.
 
 For contributions, read [AGENTS.md](AGENTS.md) and the
 [commit-message convention](docs/kanban/reference/commit-conventions.md). An optional editor
@@ -199,7 +198,7 @@ ungraded response persistence, explicit review, touch quizzes, saved progress, a
 backup export/restore. Chromium emulation is not physical-device acceptance.
 Set `PLAYWRIGHT_WEBKIT=1` to include the optional WebKit project; install its
 browser and required host libraries first. See
-[mobile acceptance](docs/kanban/completed/mobile-acceptance.md).
+[mobile acceptance](docs/kanban/reference/mobile-acceptance.md).
 
 ## Maintenance scripts
 
@@ -233,7 +232,7 @@ themselves.
 `vercel.json` installs the Python corpus validator at build time. Server traces
 include the private corpus and Express catalog inputs for page and API functions;
 these files remain outside `public/`. Deployment uploads exclude environment files
-and local tool configuration. See [private Vercel hosting](docs/kanban/completed/vercel-deployment.md).
+and local tool configuration. See [private Vercel hosting](docs/kanban/reference/vercel-deployment.md).
 The runtime dependency audit is clean; five development-tool findings remain documented
 in [implementation status](docs/kanban/reference/implementation-status.md#dependency-audit).
 

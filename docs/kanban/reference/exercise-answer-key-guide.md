@@ -6,11 +6,9 @@ This document also defines extraction rules for future supplied material.
 
 Related documents:
 
-- [Exercise scoring and speaking handoff](exercise-feature-handoff.md) — original
-  investigation and 0–100 design.
-- [Importing HSK content](../reference/importing-hsk-content.md) — canonical corpus rules and
+- [Importing HSK content](importing-hsk-content.md) — canonical corpus rules and
   the scoring field contract.
-- [Implementation status](../reference/implementation-status.md) — what shipped and what was
+- [Implementation status](implementation-status.md) — what shipped and what was
   verified.
 
 ## 1. TL;DR
@@ -34,7 +32,7 @@ were not invented. Lesson 5's unnumbered Hanzi cloze uses stable positional IDs;
 its UI sequence is editorial, not claimed printed numbering.
 
 Every exercise and phonetics record has a disposition in the
-[lesson evidence ledgers](../../evidence/answer-keys/README.md). They record the
+lesson evidence ledgers (`docs/evidence/answer-keys/` at commit `a8889a3`). They record the
 PDF hash, key-page locations, references retained for unkeyed exercises, and
 remaining blockers. Review is AI visual transcription, not owner/human sign-off;
 the key lacks a title page independently establishing its exact edition.
@@ -47,7 +45,7 @@ or correctness grading of open personal responses.
 
 Source of truth: `lib/exercises/types.ts`, `lib/exercises/scoring.ts`,
 `scripts/validate_corpus.py`, and the scoring contract in
-[importing-hsk-content.md](../reference/importing-hsk-content.md#other-section-types-assets-and-english-aids).
+[importing-hsk-content.md](importing-hsk-content.md#other-section-types-assets-and-english-aids).
 
 Exercise level:
 
@@ -184,8 +182,8 @@ For one lesson per exercise type:
 ### Phase F — evidence and status
 
 Record per-exercise evidence (PDF page/crop, provenance, reviewer, unresolved
-items) under `docs/evidence/answer-keys/`. Update
-[implementation-status.md](../reference/implementation-status.md) with what was authored and
+items) in a review ledger beside the active handoff in `docs/kanban/active/`. Update
+[implementation-status.md](implementation-status.md) with what was authored and
 what remains unkeyed.
 
 ## 6. AI-agent extraction guide
@@ -360,8 +358,8 @@ Never add a correctness score to `writing` or `other`.
 
 ### 6.6 Uncertainty and provenance
 
-Use a review ledger per lesson, for example
-`docs/evidence/answer-keys/l04.md`, with one row per exercise:
+Use a review ledger per lesson, with one row per exercise (example:
+`docs/evidence/answer-keys/l04.md` at commit `a8889a3`):
 
 | Field | Meaning |
 | --- | --- |
