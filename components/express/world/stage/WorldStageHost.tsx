@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Starfield } from "@/components/express/world/ui/Starfield";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { parseWorldPath } from "@/lib/express/routes";
-import { backdropArt, paintedPlanets } from "@/lib/express/world/art";
+import { backdropArt, paintedPlanets, screenArt } from "@/lib/express/world/art";
 import { motionAllowed } from "@/lib/express/world/motion";
 import { regionKey } from "@/lib/express/world/planets";
 import planetFile from "@/lib/express/world/planets.json";
@@ -31,6 +31,29 @@ export function sceneForPath(pathname: string | null): StageScene | null {
   return world.kind === "region"
     ? { kind: "ground", planetId: world.planetId }
     : { kind: "street", planetId: world.planetId, chapter: regionKey(world.order) };
+}
+
+/** The painted files a path will need, known before any stage code has loaded. */
+export function artForPath(pathname: string | null): string[] {
+  const scene = sceneForPath(pathname);
+  if (!scene || scene.kind === "chart" || !scene.planetId) return [];
+  const { planetId } = scene;
+  if (scene.kind === "street") return screenArt({ kind: "lesson", planetId, chapter: scene.chapter });
+  const world = parseWorldPath((pathname ?? "").split("/").filter(Boolean).slice(1));
+  return world?.kind === "region"
+    ? screenArt({ kind: "trail", planetId, chapter: regionKey(world.order) })
+    : screenArt({ kind: "map", planetId });
+}
+
+const requestedArt = new Set<string>();
+/** Puts the pictures in the browser's cache while the code that draws them is still loading. */
+function loadArtAhead(urls: readonly string[]) {
+  for (const url of urls) {
+    if (requestedArt.has(url)) continue;
+    requestedArt.add(url);
+    // Read to the end, or the browser may drop the download.
+    fetch(url).then((response) => response.arrayBuffer()).catch(() => requestedArt.delete(url));
+  }
 }
 
 /** True on a planet's landing (`/express` or `/express/<planet>`). */
@@ -64,6 +87,12 @@ export function WorldLoading() {
 export function WorldStageHost({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const routeScene = sceneForPath(pathname);
+  useEffect(() => {
+    const art = artForPath(pathname);
+    if (!art.length) return;
+    loadArtAhead(art);
+    void (art.length > 1 ? import("./painted/layer") : import("./painted/backdrop")).catch(() => {});
+  }, [pathname]);
   const override = useStreetOverride();
   if (!routeScene) return children;
   // The arrival scene plays on a planet's landing, in the planet's street.
