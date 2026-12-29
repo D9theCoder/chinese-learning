@@ -319,7 +319,7 @@ The owner's 2026-11-15 direction (its rules are folded into the sections below).
 
 The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun, never translated, and lives outside the i18n catalogue (`brandName` in `components/brand/BrandMark.tsx`). The repository, package and IndexedDB names keep their old names so learner records stay reachable.
 
-**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `npm run assets:icons`, inside the maskable safe circle.
+**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `bun run assets:icons`, inside the maskable safe circle.
 
 **Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
 
@@ -1252,7 +1252,7 @@ Requested by the owner so the whole product shares the quiz's bold character.
   `light` tone), `ListCard` (also the classic Express hub rows), `ResultBand`, `ChoiceTile`, and `Bubble` live in `components/ui` and are
   styled only in `app/styles/ui.css`, alongside the segmented frame. Feature stylesheets
   (`lessons.css`, `writing.css`, `reader.css`, `quiz.css`) may place them, never restyle
-  them; `npm run ui:ownership:check` (part of `lint`) fails when they do.
+  them; `bun run ui:ownership:check` (part of `lint`) fails when they do.
 - **Sliding indicator.** `SlidingGroup` and the shared `TabsList` render one decorative
   indicator that glides (420ms, `--motion-ease-glide`) to the selected option using
   transforms; the first paint is untransitioned, and the selected option paints its own
@@ -1388,7 +1388,7 @@ the previous build.
 
 - Font sizes from tokens use `text-(length:--type-label)`. `text-(--type-label)` is
   parsed as a color, and arbitrary sizes such as `text-[1.25rem]` fail
-  `npm run ui:foundation:check`. Colors from variables use `text-(color:--x)`.
+  `bun run ui:foundation:check`. Colors from variables use `text-(color:--x)`.
 - Radii, durations and similar tokens use the variable shorthand:
   `rounded-(--radius)`, `duration-(--motion-feedback)`. Prefer a named token
   (`rounded-card`, `text-on-night-muted`) from `app/styles/tokens.css` over a variable.
@@ -1432,7 +1432,7 @@ the previous build.
   `.source-prose`, `.hide-pinyin`, `.font-large` and `sr-only`.
 - Real CSS stays for keyframes, the theme-toggle sky, the `.reader` / `:has()` layout
   rules and the hub tile's `--hub-*` paint.
-- Ownership guards run in `npm run lint`: `.night-panel`, `.hub-tile`, `[data-segmented`,
+- Ownership guards run in `bun run lint`: `.night-panel`, `.hub-tile`, `[data-segmented`,
   `[data-slot="progress"]` and `[data-slot="list-card"]` are styled only in
   `app/styles/ui.css`; feature code uses `<NightPanel>`, `<HubTile>`, `<ListCard>`,
   `<Progress>`. `scripts/check-ui-foundation.mjs` rejects raw controls, font overrides,

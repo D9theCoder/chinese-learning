@@ -1,7 +1,7 @@
 // Inventories every syllable printed in lesson `contrasts` lists and bundles the matching
 // recorded clips from hugolpz/audio-cmn (CC BY-SA, Chen Wang), pinned to one commit.
-//   node scripts/prepare-phonetic-syllables.mjs --inventory   print the inventory only
-//   node scripts/prepare-phonetic-syllables.mjs               download clips, write the manifest and table
+//   bun scripts/prepare-phonetic-syllables.mjs --inventory   print the inventory only
+//   bun scripts/prepare-phonetic-syllables.mjs               download clips, write the manifest and table
 // Tone rule: a printed tone mark selects that tone; a bare syllable plays tone 1. Never guessed per item.
 // Multi-syllable words (no " — " separator) are not syllables and get no clip.
 import { createHash } from "node:crypto";

@@ -22,22 +22,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: "26.13.1"
-          cache: npm
+          bun-version-file: package.json
 
       - name: Install dependencies
-        run: npm ci
+        run: bun ci
 
       - name: UI foundation checks
-        run: npm run ui:foundation:check
+        run: bun run ui:foundation:check
 
       - name: Lint
-        run: npx eslint .
+        run: bun run eslint .
 
       - name: Typecheck
-        run: npm run typecheck
+        run: bun run typecheck
 
   unit-tests:
     name: unit-tests
@@ -46,38 +45,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: "26.13.1"
-          cache: npm
+          bun-version-file: package.json
 
       - name: Install dependencies
-        run: npm ci
+        run: bun ci
 
       - name: Unit and component tests
-        run: npm test
-
-  # Keeps the declared engines floor (package.json ">=22.22.2") under test.
-  unit-tests-node22:
-    name: unit-tests-node22
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22.22.2"
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Unit and component tests
-        run: npm test
+        run: bun run test
 
   python:
     name: python

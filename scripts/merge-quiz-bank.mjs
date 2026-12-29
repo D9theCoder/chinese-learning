@@ -3,13 +3,13 @@ import { resolve } from "node:path";
 import { bankDirectory, loadCorpus, validateChapter } from "./quiz-bank.mjs";
 
 // Merges authored additions into one chapter bank.
-// Usage: node scripts/merge-quiz-bank.mjs <lessonNumber> <patch.json> [--dry]
+// Usage: bun scripts/merge-quiz-bank.mjs <lessonNumber> <patch.json> [--dry]
 // Patch shape: { "difficulty": { "<existing id>": 1|2|3 },
 //   "multiple_choice": [ item without id ], "fill_blank": [ item without id ] }
 // Existing items keep their ids; new items get the next free number.
 const [lessonArg, patchPath, flag] = process.argv.slice(2);
 const lesson = Number(lessonArg);
-if (!Number.isInteger(lesson) || !patchPath) { console.error("Usage: node scripts/merge-quiz-bank.mjs <lesson> <patch.json> [--dry]"); process.exit(1); }
+if (!Number.isInteger(lesson) || !patchPath) { console.error("Usage: bun scripts/merge-quiz-bank.mjs <lesson> <patch.json> [--dry]"); process.exit(1); }
 const pad = String(lesson).padStart(2, "0");
 const file = resolve(bankDirectory, `l${pad}.json`);
 const bank = JSON.parse(await readFile(file, "utf8"));

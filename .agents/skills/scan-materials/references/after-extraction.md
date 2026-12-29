@@ -33,19 +33,19 @@ Keep `coverage` accurate. Do not change other fields of the manifest by hand.
 ```bash
 python3 scripts/build_indexes.py .     # generated/*.json, every entry carries book_id
 python3 scripts/validate_corpus.py .   # all books, global ids, page bounds, indexes
-npm run express:build                  # required, see below
+bun run express:build                  # required, see below
 ```
 
 **The Express catalog rebuild is not optional.** `generated/express-catalog.json`
 records a revision hash of `manifest.json`, every book file, the schemas and the
 generated indexes. Any change to those makes the app refuse the catalog
-("does not match the source revision") until `npm run express:build` is run, and
+("does not match the source revision") until `bun run express:build` is run, and
 the tests fail the same way. A book with no planet still builds; planets and
 grammar categories are curation (`lib/express/world/`), not extraction.
 
 `validate_corpus.py` bounds every page by that book's own `physical_page_count`,
 requires lesson and appendix files to match `book.json`, and makes every record id
-start with its lesson id. `npm run corpus:check` runs both on a temporary copy.
+start with its lesson id. `bun run corpus:check` runs both on a temporary copy.
 `check_book.py` stays useful before registration and for fast feedback on one book.
 
 Commit the regenerated `generated/*.json` and `reports/validation-report.json`
@@ -68,9 +68,9 @@ for Express, not extracted.
 Also run, when the schemas or the book's characters changed:
 
 ```bash
-npm run corpus:types
+bun run corpus:types
 python3 scripts/prepare-hanzi-font.py   # new Hanzi need the Kai subset rebuilt
-npm run typecheck && npm run lint && npm test
+bun run typecheck && bun run lint && bun run test
 ```
 
 ## 5. Review handoff

@@ -1,4 +1,4 @@
-/* Generated from the Express JSON Schemas. Run npm run corpus:types. */
+/* Generated from the Express JSON Schemas. Run bun run corpus:types. */
 
 export type Slug = string;
 export type CanonicalId = string;

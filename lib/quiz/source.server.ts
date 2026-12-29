@@ -29,7 +29,7 @@ async function openLocalizedQuizSource(language: Language): Promise<QuizSource> 
 }
 
 // App-authored question banks plus the canonical indexes they reference.
-// `npm run quiz:check` validates both before every build.
+// `bun run quiz:check` validates both before every build.
 async function openQuizSource(): Promise<QuizSource> {
   const appRoot = process.cwd();
   const repository = await getRepository();

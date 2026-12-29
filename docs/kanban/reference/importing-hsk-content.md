@@ -523,7 +523,7 @@ To add one more, register it in `manifest.json` and then do the steps below.
 | `lib/corpus/ids.ts` (`lessonBookIds`) | Canonical IDs, lesson addresses, flags, progress, and backups accept the listed books. HSK 1 keeps `/lessons/7`; other books use `/lessons/hsk2-course-l07` | Add the book ID to `lessonBookIds` |
 | `lib/lessons/books.ts` | Names a lesson with its level, such as "HSK 2 · Lesson 7" | Add the book's HSK level to `hskLevels` |
 | `scripts/build_indexes.py`, `scripts/validate_corpus.py`, `scripts/corpus_lookup.py` | Discover every manifest book; index entries carry `book_id` | None; keep `tests/test_multi_book.py` passing |
-| `schemas/lesson.schema.json`, `schemas/common.schema.json` | `lesson_number` runs 1–99; the validator bounds pages by each book's `physical_page_count` | Raise the 99 cap only for a book that needs it, then run `npm run corpus:types` |
+| `schemas/lesson.schema.json`, `schemas/common.schema.json` | `lesson_number` runs 1–99; the validator bounds pages by each book's `physical_page_count` | Raise the 99 cap only for a book that needs it, then run `bun run corpus:types` |
 | `lib/corpus/library.ts`, `repository.server.ts` | `getLibrary()` searches and resolves records across all books; `getRepository()` returns the first book, which the quiz uses | None |
 | `scripts/prepare-hanzi-data.mjs`, `scripts/prepare-hanzi-font.py` | Prepare characters of every manifest book | Run both after the import |
 | Textbook recordings | `app/api/corpus/audio/[sectionId]` streams the file that a section (or its listening exercise) names in `audio.asset_uri`. Files stay in the private, Git-ignored `assets/audio/<book-id>/lesson-NN/`; without them a text section uses the device voice | Copy the MP3 files to that folder on each machine |
@@ -584,16 +584,16 @@ entry alone does not classify grammar.
 
 ## 10. Regenerate derived files in the right order
 
-Run commands from the repository root. Prerequisites are Node.js 22.12+, pinned
-Node dependencies (`npm ci`), Python 3, and Python `jsonschema`.
+Run commands from the repository root. Prerequisites are Bun 1.4.4+, pinned
+dependencies (`bun ci`), Python 3, and Python `jsonschema`.
 
 ### Existing-source curation only
 
 After editing curation references without changing canonical corpus files:
 
 ```bash
-npm run express:build
-npm test -- tests/unit/express.test.ts tests/components/express.test.tsx
+bun run express:build
+bun run test tests/unit/express.test.ts tests/components/express.test.tsx
 ```
 
 Update intentional expectations when publishing previously Upcoming levels;
@@ -622,14 +622,14 @@ validator writes `reports/validation-report.json`; it does not create indexes.
 If schemas changed, regenerate app types and standalone validators:
 
 ```bash
-npm run corpus:types
+bun run corpus:types
 ```
 
 After the character-discovery fix, regenerate licensed stroke assets when the
 source adds characters:
 
 ```bash
-npm run hanzi:prepare
+bun run hanzi:prepare
 ```
 
 Inspect `public/hanzi-data/inventory.json` for supported and unsupported
@@ -640,13 +640,13 @@ payloads or reproductions of printed diagrams.
 Finally, rebuild Express after all source/schema/index/curation/aid changes:
 
 ```bash
-npm run express:build
-npm run corpus:check
+bun run express:build
+bun run corpus:check
 ```
 
 `corpus:check` rebuilds the three corpus indexes on a temporary copy, validates
 there, and compares the rebuilt indexes to the checked-in files. It does not
-update your working files or rebuild the Express catalog. `npm run build` runs
+update your working files or rebuild the Express catalog. `bun run build` runs
 this corpus check too, but does not run `express:build` automatically.
 
 For a separate corpus mount, export the absolute path for CLI commands; do not
@@ -660,10 +660,10 @@ python3 scripts/build_express_catalog.py \
   --corpus-root "$CHINESE_CORPUS_ROOT" \
   --app-root "$PWD" \
   --output generated/express-catalog.json
-npm run corpus:check
+bun run corpus:check
 ```
 
-`npm run express:build` defaults to the current directory for its corpus root;
+`bun run express:build` defaults to the current directory for its corpus root;
 it does **not** read `CHINESE_CORPUS_ROOT`. Use the explicit Python command above
 for a different mount. If the output is elsewhere, set
 `CHINESE_EXPRESS_CATALOG` to that path for the application. Never edit revision
@@ -680,12 +680,12 @@ For a new-book integration, run the relevant automated gates after completing
 the compatibility changes:
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
+bun run lint
+bun run typecheck
+bun run test
 python3 tests/test_lookup.py
-npm run corpus:check
-npm run build
+bun run corpus:check
+bun run build
 ```
 
 Use focused tests during development. Add meaningful checks that two books with
@@ -711,7 +711,7 @@ In the running application, verify:
    precaching. Remote hosting retains the required access control.
 
 For browser automation after building, the repository command is
-`npm run test:e2e`; it requires Playwright browsers and host libraries. Run it
+`bun run test:e2e`; it requires Playwright browsers and host libraries. Run it
 when browser integration is in scope, and report it separately from unit tests.
 Phone emulation does not establish physical-device audio or installed-PWA
 acceptance. This documentation change does not itself import content or establish
@@ -722,7 +722,7 @@ any of those acceptance results.
 | Symptom | Likely cause / next action |
 | --- | --- |
 | New book is absent from Express | Check manifest registration, book/lesson references, the selected corpus root, catalog rebuild, and server restart |
-| `corpus:check` passes but new material is absent from search | Check the book is in `manifest.json` and rebuild the indexes; rebuild the Express catalog (`npm run express:build`) and restart |
+| `corpus:check` passes but new material is absent from search | Check the book is in `manifest.json` and rebuild the indexes; rebuild the Express catalog (`bun run express:build`) and restart |
 | Index differs from rebuilt index | Rebuild deliberately in the source workflow and review the diff; editing a generated index directly is not an import |
 | A page is reported outside the book's pages, or lesson 100+ fails | Check `physical_page_count` in `book.json`; lesson numbers are capped at 99 in the lesson schema |
 | Express catalog integrity/revision error | Rebuild after source, schemas, indexes, curation, or aid modules changed; check the mount and catalog paths |
