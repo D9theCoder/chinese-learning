@@ -160,6 +160,7 @@ automatic check exists.
 | 00dbb10 | Old practice controls stayed for a new character | C: `stroke-practice` tests |
 | ac83906, d82f0c3 | Next.js security release | C: dependency version |
 | 7d05894 | Mixed translations | P study: "carry the same placeholders" |
+| f9c4337 | Stroke-data errors lost their Indonesian text | C: `i18n-errors` test |
 | 07a4792 | Inherited names read as translations; late language | P study: "treat only their own words as words"; C: `i18n.spec` |
 | 3393779 | Pinyin search missed spaces, digits and grammar | P pinyin: "finds a syllable by digits, marks or bare letters"; P lessons: "finds every word of the book" |
 | b03764e | Translation taken from another record with the same English | P lessons: "replace only the texts they name" |
