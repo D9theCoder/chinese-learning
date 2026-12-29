@@ -210,9 +210,9 @@ automatic check exists.
 | 3f214de | Linked item not scrolled to | P lessons: "open the slide that holds the record"; C: `mobile-source-navigation` |
 | c1fa8fc | Missing art asked for again and again | P stage: "asks for its code once"; C: `express-painted-layer` tests |
 | c1fa8fc | Seams, clipped names, landmarks off stage | P stage: "covers any screen"; C: `express-painted-layout` tests |
+| f9c4337 | Every page failed in the development server | C: `instrumentation` test |
 | a8889a3 | PixiJS calls left three.js drawing from old state | C: `mobile-express-handoff` |
 | a8889a3 | Face off centre in the chat avatar | C: none (CSS) |
-| f9c4337 | Every page failed in the development server | C: `instrumentation` test |
 
 ## Adding to this
 
