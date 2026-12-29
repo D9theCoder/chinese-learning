@@ -60,10 +60,5 @@ export function regionProgress(regionId: string, levelCount: number, records: Re
   return { nodes, levelsDone: levels.filter((view) => view.done).length, levelsTotal: levels.length, boss: status, cleared: status === "cleared" };
 }
 
-/** A planet is complete when every one of its regions is cleared. A planet with no regions is not complete. */
-export function planetComplete(clearedRegions: readonly boolean[]): boolean {
-  return clearedRegions.length > 0 && clearedRegions.every(Boolean);
-}
-
 /** Index rows by node id. */
 export const indexNodes = (rows: readonly WorldNodeRecord[]) => new Map(rows.map((row) => [row.id, row]));

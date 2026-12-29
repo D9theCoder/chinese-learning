@@ -7,7 +7,6 @@ import {
 import { exportData, importData } from "@/lib/backup/backup";
 import {
   deriveWritingProgress,
-  getCharacterWritingStatus,
   getWordWritingStatus,
   latestCompletedWritingAttempt,
 } from "@/lib/progress/writing";
@@ -60,8 +59,6 @@ describe("shared writing progress", () => {
     const attempts = [earlierPerfect, laterPracticed, incomplete];
 
     expect(latestCompletedWritingAttempt(attempts)).toEqual(laterPracticed);
-    expect(getCharacterWritingStatus("你", attempts)).toBe("practiced");
-    expect(getCharacterWritingStatus("好", attempts)).toBe("neutral");
   });
 
   it("breaks equal completion timestamps by attempt ID deterministically", () => {
@@ -74,7 +71,6 @@ describe("shared writing progress", () => {
       totalMistakes: 2,
     });
     expect(latestCompletedWritingAttempt([higherId, lowerId])).toEqual(higherId);
-    expect(getCharacterWritingStatus("你", [lowerId, higherId])).toBe("practiced");
   });
 
   it("aggregates a word only when every Han character is complete", () => {

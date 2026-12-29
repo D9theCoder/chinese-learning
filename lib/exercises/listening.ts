@@ -1,5 +1,3 @@
-import { tonePatterns, toneDistance, toneLabel, type Tone } from "@/lib/quiz/tones";
-
 /** How a listening item is heard: a bundled recording (bare pinyin syllables)
  * or the device voice reading Hanzi. Bare pinyin never goes to the device voice. */
 export type ListeningAudio =
@@ -57,21 +55,4 @@ export function listeningChoices(
   }));
   const answer = options.find((option) => option.label === target.label);
   return answer ? { options, answerId: answer.id } : null;
-}
-
-/** Tone listening: hear a syllable or word, pick its tones. Distractors are
- * other tone patterns of the same length, nearest first, so length never gives
- * the answer away. */
-export function toneListeningChoices(
-  tones: readonly Tone[],
-  random: () => number,
-  size = maxOptions,
-): ListeningChoices | null {
-  const distractors = tonePatterns(tones.length)
-    .filter((pattern) => toneDistance(pattern, tones) > 0)
-    .map((pattern) => ({ pattern, key: toneDistance(pattern, tones) + random() * 0.9 }))
-    .sort((a, b) => a.key - b.key)
-    .slice(0, Math.min(size, maxOptions) - 1)
-    .map(({ pattern }) => ({ label: toneLabel(pattern) }));
-  return listeningChoices({ label: toneLabel(tones) }, distractors, random, size);
 }

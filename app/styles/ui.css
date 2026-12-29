@@ -45,7 +45,6 @@
   color: var(--slide-fg);
 }
 .bottom-nav { --slide-fg: var(--primary); }
-.search-filters-dialog [data-slide-group] > .slide-indicator { display: none; }
 
 /* ---- Night panels and gold actions ------------------------------------
    The quiz's deep teal and lantern gold, promoted to a shared hero surface

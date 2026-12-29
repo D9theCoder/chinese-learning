@@ -5,7 +5,7 @@ import { exportData, importData, parseBackup } from "@/lib/backup/backup";
 import { readBackupStatus } from "@/lib/backup/status";
 import type { RegionContent } from "@/lib/express/world/items";
 import { bossPaper, assessmentPaper, resolvePaper } from "@/lib/express/world/papers";
-import { bossStatus, indexNodes, isPlanetOpen, markLevelDone, planetComplete, recordAttempt, regionProgress } from "@/lib/express/world/progress";
+import { bossStatus, indexNodes, isPlanetOpen, markLevelDone, recordAttempt, regionProgress } from "@/lib/express/world/progress";
 import { loadAttempts, loadNodes, loadSession, saveFinishedPaper, saveLevelDone, saveSession } from "@/lib/express/world/storage.client";
 import { scoreItem, type ItemResponse } from "@/lib/express/world/scoring";
 import { LearningDatabase } from "@/lib/storage/db.client";
@@ -74,10 +74,7 @@ describe("progress rules", () => {
     // A worse retry never un-clears the region.
     expect(bossStatus(recordAttempt(passed, { ...base, score: 10, finishedAt: now }))).toBe("cleared");
   });
-  it("completes a planet when every region is cleared, and opens only published planets", () => {
-    expect(planetComplete([true, true])).toBe(true);
-    expect(planetComplete([true, false])).toBe(false);
-    expect(planetComplete([])).toBe(false);
+  it("opens only published planets", () => {
     expect(isPlanetOpen({ status: "published" })).toBe(true);
     expect(isPlanetOpen({ status: "locked" })).toBe(false);
   });

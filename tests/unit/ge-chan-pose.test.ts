@@ -4,7 +4,6 @@ import {
   GE_CHAN_ATLAS_UV,
   geChanForClear,
   geChanForPractice,
-  geChanForTalk,
   isBlinkingAt,
 } from "@/lib/express/world/ge-chan-pose";
 
@@ -34,7 +33,7 @@ describe("ge-chan-pose", () => {
   });
 
   it("cycles talk mouths deterministically while animated and holds smile at rest", () => {
-    const talk = geChanForTalk();
+    const talk = { clip: "talk", eyes: "eye-neutral", mouth: "mouth-smile", blink: true, talk: true } as const;
     expect(faceAtTime(talk, 0, false)).toEqual({ eyes: "eye-neutral", mouth: "mouth-smile" });
     const samples = [0.05, 0.25, 0.45, 0.65].map((t) => faceAtTime(talk, t, true).mouth);
     expect(new Set(samples).size).toBeGreaterThanOrEqual(3);

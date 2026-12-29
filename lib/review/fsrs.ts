@@ -46,11 +46,6 @@ export async function enrollVocabularyBatch(sources: readonly VocabularySource[]
   });
 }
 
-/** Enrolls one grammar point. Resolves false when it was already enrolled. */
-export async function enrollGrammar(source: GrammarSource, corpusRevision: string) {
-  return (await enrollGrammarBatch([source], corpusRevision)).length > 0;
-}
-
 /** Enrolls grammar points as recognition cards; entries already enrolled are left untouched. */
 export async function enrollGrammarBatch(sources: readonly GrammarSource[], corpusRevision: string) {
   return db.transaction("rw", db.reviewCards, async () => {

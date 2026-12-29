@@ -164,18 +164,18 @@ export async function createExpressService(source: ExpressSource, language: Lang
     const members = new Set(catalog.grammar.filter((item) => item.bookId === options.book && item.category === options.category).map((item) => item.pointId));
     return paginate(catalog.records.filter((item) => item.bookId === options.book && members.has(item.itemId) && (!options.lesson || item.lessonNumber === options.lesson)), options, "grammar");
   }
-  async function grammarIndex(bookId?: string): Promise<GrammarIndexResponse> {
-    const book = requireBook(bookId ?? catalog.books[0]?.id);
+  /** Every classified grammar point of a book, grouped by category in catalog order. */
+  async function pointsByCategory<P>(bookId: string, extend: (point: GrammarIndexPoint, entry: Awaited<ReturnType<typeof project>>) => P) {
     const assignmentsById = new Map(
       catalog.grammar
-        .filter((item) => item.bookId === book.id)
+        .filter((item) => item.bookId === bookId)
         .map((item) => [item.pointId, item]),
     );
     const grammarLocators = catalog.records.filter(
-      (item) => item.bookId === book.id && item.kind === "grammar" && assignmentsById.has(item.itemId),
+      (item) => item.bookId === bookId && item.kind === "grammar" && assignmentsById.has(item.itemId),
     );
     const projected = await Promise.all(grammarLocators.map(project));
-    const pointsByCategory = new Map<typeof grammarCategories[number], GrammarIndexPoint[]>(
+    const points = new Map<typeof grammarCategories[number], P[]>(
       grammarCategories.map((category) => [category, []]),
     );
     for (const entry of projected) {
@@ -193,8 +193,8 @@ export async function createExpressService(source: ExpressSource, language: Lang
           : entry.english.text
             ? entry.english.provenance
             : "unavailable";
-      pointsByCategory.get(assignment.category)!.push({
-        bookId: book.id,
+      points.get(assignment.category)!.push(extend({
+        bookId: bookId,
         pointId: assignment.pointId,
         category: assignment.category,
         pattern: text(entry.record.topic_zh) ?? assignment.pointId,
@@ -205,14 +205,19 @@ export async function createExpressService(source: ExpressSource, language: Lang
         sectionId: entry.locator.sectionId,
         rationale: assignment.rationale,
         sourceHref: entry.sourceHref,
-      });
+      }, entry));
     }
+    return points;
+  }
+  async function grammarIndex(bookId?: string): Promise<GrammarIndexResponse> {
+    const book = requireBook(bookId ?? catalog.books[0]?.id);
+    const points = await pointsByCategory(book.id, (point) => point);
     return {
       bookId: book.id,
       groups: grammarCategories.map((category) => ({
         id: category,
         title: categoryLabels[category],
-        points: pointsByCategory.get(category) ?? [],
+        points: points.get(category) ?? [],
       })),
       unclassified: catalog.coverage.unclassified,
     };
@@ -384,54 +389,17 @@ export async function createExpressService(source: ExpressSource, language: Lang
       }),
     );
 
-    const assignmentsById = new Map(
-      catalog.grammar
-        .filter((item) => item.bookId === book.id)
-        .map((item) => [item.pointId, item]),
-    );
-    const grammarLocators = catalog.records.filter(
-      (item) => item.bookId === book.id && item.kind === "grammar" && assignmentsById.has(item.itemId),
-    );
-    const projected = await Promise.all(grammarLocators.map(project));
-    const pointsByCategory = new Map<typeof grammarCategories[number], WorldGrammarPoint[]>(
-      grammarCategories.map((category) => [category, []]),
-    );
-
-    for (const entry of projected) {
-      const assignment = assignmentsById.get(entry.locator.itemId);
-      if (!assignment) continue;
-      const topicEn = text(entry.record.topic_en);
-      const topicIsPinyin = Boolean(topicEn && hasToneMarks(topicEn));
-      const rawGloss = !topicIsPinyin && topicEn ? topicEn : entry.english.text;
-      const gloss = rawGloss
-        ? rawGloss.split(/(?<=[.!?])\s+/u)[0] ?? rawGloss
-        : null;
-      const glossProvenance =
-        !topicIsPinyin && topicEn
-          ? "source"
-          : entry.english.text
-            ? entry.english.provenance
-            : "unavailable";
-      const regionInfo = regionByLessonId.get(entry.locator.lessonId);
-      pointsByCategory.get(assignment.category)!.push({
-        bookId: book.id,
-        pointId: assignment.pointId,
-        category: assignment.category,
-        pattern: text(entry.record.topic_zh) ?? assignment.pointId,
-        gloss,
-        glossProvenance,
-        lessonNumber: entry.locator.lessonNumber,
-        lessonId: entry.locator.lessonId,
-        sectionId: entry.locator.sectionId,
-        rationale: assignment.rationale,
-        sourceHref: entry.sourceHref,
+    const points = await pointsByCategory(book.id, (point, entry): WorldGrammarPoint => {
+      const region = regionByLessonId.get(entry.locator.lessonId);
+      return {
+        ...point,
         entry,
         planetId: activePlanet.id,
-        regionId: regionInfo?.regionId ?? null,
-        regionOrder: regionInfo?.order ?? null,
-        regionTitle: regionInfo?.title ?? null,
-      });
-    }
+        regionId: region?.regionId ?? null,
+        regionOrder: region?.order ?? null,
+        regionTitle: region?.title ?? null,
+      };
+    });
 
     return {
       bookId: book.id,
@@ -440,7 +408,7 @@ export async function createExpressService(source: ExpressSource, language: Lang
       groups: grammarCategories.map((category) => ({
         id: category,
         title: categoryLabels[category],
-        points: pointsByCategory.get(category) ?? [],
+        points: points.get(category) ?? [],
       })),
       unclassified: catalog.coverage.unclassified,
     };
