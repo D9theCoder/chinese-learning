@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
 import { isHiddenSectionId, sectionTypeLabel } from "@/lib/lessons/hidden-sections";
@@ -20,6 +20,7 @@ import { Progress } from "@/components/ui/progress";
 import {
   DevicePronunciationProvider,
 } from "@/components/pronunciation/Pronunciation";
+import { prefetchPage, savesData } from "@/lib/navigation/prefetch-page";
 import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import { cn } from "cn";
@@ -65,6 +66,9 @@ function containsTranslation(
     );
   return false;
 }
+
+/** The lesson on screen settles first; then the next one loads behind it. */
+const NEXT_LESSON_DELAY = 3000;
 
 const PINYIN_FIELD = /"(?:pinyin|\w+_pinyin)":\s*"[^"\s]/u;
 const MEANING_FIELD = /"(?:translation|definitions|english)":\s*(?:"[^"\s]|\{)/u;
@@ -192,6 +196,12 @@ function LessonReaderContent({
   const currentSlide = slides[currentSlideIndex];
   const lastSlide = currentSlideIndex >= slides.length - 1;
   const nextLessonHref = lessonPath(lessonIdFor(lesson.lesson_number + 1, lesson.book_id));
+  const router = useRouter();
+  useEffect(() => {
+    if (!hasNextLesson || savesData()) return;
+    const timer = setTimeout(() => prefetchPage(router, nextLessonHref), NEXT_LESSON_DELAY);
+    return () => clearTimeout(timer);
+  }, [router, hasNextLesson, nextLessonHref]);
 
   async function saveSection(id: string, complete = false) {
     setActiveSectionId(id);

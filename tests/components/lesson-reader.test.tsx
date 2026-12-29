@@ -6,7 +6,9 @@ import { db } from "@/lib/storage/db.client";
 import { lessonSourceHref } from "@/lib/corpus/ids";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 
+const prefetch = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ prefetch }),
   useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 

@@ -88,7 +88,7 @@ export function LessonsHero({ lessons, levels }: LessonsHeroProps) {
           size="lg"
           className="flex-none max-[520px]:w-full max-[520px]:justify-between!"
         >
-          <Link href={`${lessonPath(target.id)}${resume ? "?resume=1" : ""}`}>
+          <Link prefetch href={`${lessonPath(target.id)}${resume ? "?resume=1" : ""}`}>
             {t(resume ? "Continue {lesson}" : "Start {lesson}", { lesson: lessonLabel(t, target.id) })}
             <Icon name="arrow" />
           </Link>

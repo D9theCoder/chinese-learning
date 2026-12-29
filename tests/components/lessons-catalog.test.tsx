@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { buildLessonLevels } from "@/lib/lessons/hsk-levels";
@@ -26,6 +26,9 @@ function makeLesson(id: string, lessonNumber: number, zh: string, en: string): L
     verificationStatuses: ["unreviewed"],
   };
 }
+
+const prefetch = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", async (original) => ({ ...(await original<typeof import("next/navigation")>()), useRouter: () => ({ prefetch }) }));
 
 const bookLessons = [
   makeLesson("dc2-ec1-l01", 1, "你好", "Hello"),
