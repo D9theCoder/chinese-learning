@@ -58,7 +58,7 @@ export function translate(catalog: Catalog | undefined, key: string, params?: Pa
   const text = catalog && Object.hasOwn(catalog, key) ? catalog[key] : key;
   if (!params) return text;
   return text.replace(/\{(\w+)\}/gu, (match, name: string) =>
-    name in params ? String(params[name]) : match,
+    Object.hasOwn(params, name) ? String(params[name]) : match,
   );
 }
 
