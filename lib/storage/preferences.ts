@@ -41,12 +41,16 @@ export type WritingGoal = (typeof writingGoals)[number];
 export const celebrationLevels = ["full", "subtle", "off"] as const;
 export type Celebrations = (typeof celebrationLevels)[number];
 
-/** Keys a backup may carry. "outline" is a retired writing toggle that older backups still contain. */
+/** Keys a backup carries; any other stored row stays on its device. "outline" is a
+ * retired writing toggle that older backups still contain, and "viewMode" and
+ * "lessonView" are what `readerLayout` was saved as before. */
 export const backupPreferenceIds = [
   "pinyin",
   "meanings",
   "fontSize",
   "readerLayout",
+  "viewMode",
+  "lessonView",
   "quiz-setup",
   "outline",
   "toneColors",

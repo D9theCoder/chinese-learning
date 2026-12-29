@@ -367,11 +367,6 @@ p {
   flex-shrink: 0;
   color: var(--primary);
 }
-.express-menu-icon svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 2px;
-}
 .express-menu-description > span {
   display: block;
 }
@@ -422,7 +417,6 @@ p {
   grid-column: 2;
   grid-row: 1 / -1;
 }
-.express-sentence p,
 .express-grammar-detail > p,
 .express-grammar-detail > h2 {
   margin: 0;
@@ -430,15 +424,8 @@ p {
 .express-utterance > div {
   min-width: 0;
 }
-.express-context > span {
-  display: block;
-  margin-bottom: 4px;
-}
 .express-grammar-examples h2 {
   margin: 24px 0 12px;
-}
-.express-grammar-example .source-fields {
-  margin-top: 14px;
 }
 .bottom-nav a {
   flex: 1 0 4em;
@@ -611,9 +598,6 @@ p {
 .toolbar select {
   max-width: 100%;
 }
-.section-heading h2 {
-  margin: 0;
-}
 .pronunciation-heading > :first-child {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -676,15 +660,6 @@ p {
 .study-alert-content [data-slot="button"] { margin-top: 10px; }
 /* All caught up: a quiet check in success ink beside the heading, not a
    celebration. Responsive: drops beside/above the words as space allows. */
-.alert-body {
-  min-width: 0;
-}
-.alert-body > :last-child {
-  margin-bottom: 0;
-}
-.alert-body > p {
-  margin-bottom: 10px;
-}
 .main-content > .study-empty { padding-block: 0; }
 .study-empty p {
   color: var(--muted-foreground);
@@ -862,15 +837,6 @@ p {
   font-weight: 600;
   margin-bottom: 7px;
 }
-.search-filters-dialog .search-tabs-list [data-slot="tabs-trigger"]:hover {
-  background: var(--muted);
-  color: var(--primary);
-}
-.learning-availability > summary {
-  min-height: 44px;
-  padding: 12px 0;
-  cursor: pointer;
-}
 .optional-practice > summary {
   min-height: 44px;
   padding: 12px 0;
@@ -934,18 +900,6 @@ p {
 }
 .source-group {
   margin: 18px 0;
-}
-.exercise-runner .exercise-item > legend {
-  padding: 0;
-  margin-bottom: 8px;
-  font-size: var(--type-label);
-  font-weight: 600;
-}
-.exercise-feedback.correct {
-  color: var(--success-text);
-}
-.exercise-feedback.wrong {
-  color: var(--error-text);
 }
 .source-fields {
   margin: 12px 0;
@@ -1215,7 +1169,6 @@ p {
 .writing-cue svg { flex: none; }
 /* The inline reading-list cue keeps the saved state's ink, but not the filled
    surface that belongs to badges and character chips. */
-.writing-status-key > summary,
 .express-tools > summary,
 .express-audio-setup > summary {
   min-height: 44px;
@@ -1228,11 +1181,9 @@ p {
   color: var(--primary);
 }
 .express-tools[open] > summary,
-.writing-status-key[open] > summary,
 .express-audio-setup[open] > summary { margin-bottom: 12px; }
 .writing-summary > .pronunciation-heading { flex: 1 1 calc(100% - 50px); min-width: 0; order: 0; }
 .pronunciation-columns .writing-cue { white-space: normal; }
-.sentence-writing > summary { min-height: 44px; cursor: pointer; padding: 10px 0; }
 .character-picker-grid .character-picker-option.study-state { background: var(--state-background); color: var(--state-foreground); }
 .character-picker-grid .character-picker-option[aria-selected="true"]:not(:focus-visible) { outline: 2px solid var(--selected-border); outline-offset: -2px; }
 .character-picker-grid .character-picker-option.study-flagged { border-color: var(--destructive); }
@@ -1514,8 +1465,4 @@ details[open] > *:not(summary) {
   padding: 2px 8px;
   font-size: var(--type-micro);
   font-weight: 550;
-}
-.status-warning {
-  color: var(--warning-text);
-  background: var(--warning-background);
 }

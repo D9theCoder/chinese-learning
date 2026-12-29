@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { LearningDatabase, db } from "@/lib/storage/db.client";
+import { backupPreferenceIds } from "@/lib/storage/preferences";
 import { learnerStoreNames, learnerStores, type LearnerStore } from "./stores";
 import { MAX_BACKUP_BYTES } from "./limits";
 
@@ -41,6 +42,13 @@ export class BackupError extends Error {
 
 export { MAX_BACKUP_BYTES };
 
+/** Drops settings that belong to one device. Import does it too, because files
+ * written before export did would otherwise fail validation as a whole. */
+function withoutDeviceSettings(rows: unknown): unknown {
+  if (!Array.isArray(rows)) return rows;
+  return rows.filter((row) => typeof row?.id !== "string" || (backupPreferenceIds as readonly string[]).includes(row.id));
+}
+
 export async function exportData(database: LearningDatabase = db) {
   const entries = await database.transaction("r", tables, () =>
     Promise.all(
@@ -48,7 +56,9 @@ export async function exportData(database: LearningDatabase = db) {
     ),
   );
   const exportedAt = new Date().toISOString();
-  const text = JSON.stringify({ schemaVersion: 1, exportedAt, records: Object.fromEntries(entries) }, null, 2);
+  const records = Object.fromEntries(entries);
+  records.preferences = withoutDeviceSettings(records.preferences);
+  const text = JSON.stringify({ schemaVersion: 1, exportedAt, records }, null, 2);
   return { text, exportedAt };
 }
 
@@ -56,7 +66,9 @@ export type ParsedBackup = z.infer<typeof backupSchema>;
 
 export function parseBackup(input: string): ParsedBackup {
   if (new TextEncoder().encode(input).length > MAX_BACKUP_BYTES) throw new BackupError("too-large");
-  return backupSchema.parse(JSON.parse(input));
+  const backup = JSON.parse(input);
+  if (backup?.records?.preferences) backup.records.preferences = withoutDeviceSettings(backup.records.preferences);
+  return backupSchema.parse(backup);
 }
 
 type BackupStorePreview = {

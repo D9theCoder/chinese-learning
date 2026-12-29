@@ -74,11 +74,6 @@ export function geChanForPractice(mood: "neutral" | "cheer" | "worried"): GeChan
   return { clip: "idle", eyes: "eye-neutral", mouth: "mouth-smile", blink: true };
 }
 
-/** Conversational talk loop for dialogue and tips. */
-export function geChanForTalk(): GeChanExpression {
-  return { clip: "talk", eyes: "eye-neutral", mouth: "mouth-smile", blink: true, talk: true };
-}
-
 const BLINK_PERIOD = 3.8;
 const BLINK_START = 2.95;
 const BLINK_DURATION = 0.14;

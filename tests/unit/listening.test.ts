@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listeningChoices, listeningPoints, toneListeningChoices } from "@/lib/exercises/listening";
+import { listeningChoices, listeningPoints } from "@/lib/exercises/listening";
 
 const seeded = (seed = 1) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -22,19 +22,5 @@ describe("listeningChoices", () => {
   });
   it("scores one point for a correct pick only", () => {
     expect([listeningPoints(true), listeningPoints(false)]).toEqual([1, 0]);
-  });
-});
-
-describe("toneListeningChoices", () => {
-  it("offers other tone patterns of the same length", () => {
-    const result = toneListeningChoices([2, 3], seeded())!;
-    expect(result.options).toHaveLength(4);
-    expect(result.options.find((option) => option.id === result.answerId)?.label).toBe("2nd + 3rd");
-    for (const option of result.options) expect(option.label.split(" + ")).toHaveLength(2);
-  });
-  it("works for a single syllable", () => {
-    const result = toneListeningChoices([4], seeded())!;
-    expect(result.options.map((option) => option.label)).toContain("4th");
-    expect(new Set(result.options.map((option) => option.label)).size).toBe(4);
   });
 });

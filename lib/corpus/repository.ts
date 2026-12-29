@@ -14,11 +14,11 @@ import { createValidator } from "./schema-validation";
 import {
   characters,
   strings,
-  findRecord,
   normalizePinyin,
   object,
   records,
   text,
+  type SourceObject,
 } from "./content";
 import {
   buildPinyinLexicon,
@@ -38,6 +38,14 @@ export type CharacterSource = {
   pinyin?: string;
   english?: string;
   lesson_number: number;
+};
+
+type CharacterEntry = {
+  character: string;
+  id: string;
+  hanzi: string;
+  pinyin?: string;
+  sources: CharacterSource[];
 };
 
 export type LessonSummary = Pick<
@@ -112,6 +120,13 @@ function collectRecordIds(value: unknown, ids: Set<string>) {
   const record = object(value);
   if (typeof record.id === "string") ids.add(record.id);
   for (const child of Object.values(value)) collectRecordIds(child, ids);
+}
+
+function indexRecords(value: unknown, items: Map<string, SourceObject>) {
+  if (value === null || typeof value !== "object") return;
+  const record = object(value);
+  if (typeof record.id === "string" && !items.has(record.id)) items.set(record.id, record);
+  for (const child of Object.values(value)) indexRecords(child, items);
 }
 
 function groupVocabularyOccurrences(
@@ -293,6 +308,17 @@ export async function createRepository(
       }
     });
   }
+  const itemsById = new WeakMap<LessonCorpus, Map<string, SourceObject>>();
+  /** Every record of a frozen lesson by ID; the first in source order wins, as in `findRecord`. */
+  function recordsOf(lesson: LessonCorpus) {
+    let items = itemsById.get(lesson);
+    if (!items) {
+      items = new Map();
+      indexRecords(lesson, items);
+      itemsById.set(lesson, items);
+    }
+    return items;
+  }
   const recordIds = new WeakMap<LessonCorpus, Map<string, Set<string>>>();
   async function getLesson(number: number, locale: Language = "en"): Promise<LessonCorpus | null> {
     const source = await getSourceLesson(number);
@@ -376,7 +402,7 @@ export async function createRepository(
   }
   async function getItem(id: string, locale: Language = "en") {
     const lesson = await lessonForId(id, locale);
-    return lesson ? findRecord(lesson, id) : null;
+    return lesson ? (recordsOf(lesson).get(id) ?? null) : null;
   }
   const rawIndexes = new Map<IndexKind, Promise<readonly IndexEntry[]>>();
   const indexCache = new Map<string, Promise<readonly IndexEntry[]>>();
@@ -400,7 +426,8 @@ export async function createRepository(
    * same record of the translated lesson, so identical English in two places
    * keeps its own translation. */
   async function localizeEntry(kind: IndexKind, entry: IndexEntry, locale: Language): Promise<IndexEntry> {
-    const record = findRecord(await getLesson(entry.lesson_number, locale), entry.id);
+    const lesson = await getLesson(entry.lesson_number, locale);
+    const record = lesson && recordsOf(lesson).get(entry.id);
     if (!record) return entry;
     const pick = (value: unknown, fallback: unknown) => text(value) ?? fallback;
     if (kind === "vocabulary")
@@ -588,14 +615,11 @@ export async function createRepository(
    * the first source entry plus every vocabulary occurrence. Search results are paged, so this
    * is the only complete character inventory the writing surface can use.
    */
-  async function listCharacters(locale: Language = "en") {
-    type CharacterEntry = {
-      character: string;
-      id: string;
-      hanzi: string;
-      pinyin?: string;
-      sources: CharacterSource[];
-    };
+  const characterLists = new Map<Language, Promise<readonly CharacterEntry[]>>();
+  function listCharacters(locale: Language = "en") {
+    return memoize(characterLists, locale, async () => freezeSource(await buildCharacters(locale)));
+  }
+  async function buildCharacters(locale: Language) {
     const byCharacter = new Map<string, CharacterEntry>();
     const entries = (await index("vocabulary", locale)).toSorted(compareEntries);
     for (const entry of entries) {

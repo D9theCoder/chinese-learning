@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { celebrationLevels, readPreference, savePreference, useAppPreferences, writingGoals, type Celebrations, type PreferenceId } from "@/lib/storage/preferences";
-import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/auto-queue.client";
+import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/queue-hints.client";
 import { difficultyLabels } from "@/lib/quiz/labels";
 import { quizDifficulties, quizLengths, quizLives } from "@/lib/quiz/types";
 import { MAX_BACKUP_BYTES } from "@/lib/backup/limits";

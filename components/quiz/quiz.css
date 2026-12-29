@@ -300,7 +300,6 @@
 .quiz-mode-art .art-rule { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; }
 .quiz-mode-art .art-word { fill: var(--foreground); font-size: 8.5px; font-family: var(--font-ui); font-weight: 600; }
 .quiz-mode-art .art-slide { transform-box: fill-box; transform-origin: center; transform: rotate(var(--rot)); }
-.quiz-mode-art .art-soon-glow { fill: rgb(227 181 79 / 0.16); }
 .quiz-mode-art[data-art="soon"] .art-glyph { fill: var(--quiz-gold); opacity: 0.85; }
 .quiz-mode-art .art-pitch { fill: var(--quiz-gold); }
 .quiz-mode-art .art-gap { fill: none; stroke: var(--quiz-on-night-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }

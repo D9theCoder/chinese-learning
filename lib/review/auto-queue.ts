@@ -53,15 +53,6 @@ export function countMissedSourceItems(missedIds: readonly string[]): Record<str
   return counts;
 }
 
-/** Attaches a list of source item ids missed in exercises to existing queue signals. */
-export function withExerciseMisses(signals: QueueSignals, missedExerciseIds: readonly string[]): QueueSignals {
-  if (!missedExerciseIds.length) return signals;
-  return {
-    ...signals,
-    missedExercises: [...(signals.missedExercises ?? []), ...missedExerciseIds],
-  };
-}
-
 /** Hanzi answers the learner missed in one exercise, kept until that exercise is passed. */
 export type ExerciseMiss = { exerciseId: string; texts: readonly string[] };
 

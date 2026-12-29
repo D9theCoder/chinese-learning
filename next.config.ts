@@ -44,6 +44,10 @@ const config: NextConfig = {
   experimental: {
     agentUpgrade: "security",
     optimizePackageImports: ["radix-ui"],
+    // Server-rendered pages depend only on the corpus and the language cookie, never on
+    // learner data, so the router may reuse a visited page. A language change still
+    // refetches: LanguageRefresh calls router.refresh(), which clears this cache.
+    staleTimes: { dynamic: 1800, static: 1800 },
   },
   outputFileTracingIncludes: {
     "/*": [

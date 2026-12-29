@@ -284,8 +284,10 @@ function scrambleQuestion(seed: ScrambleSeed, source: QuizSource, random: () => 
     .filter((entry) => /^\p{Script=Han}{1,3}$/u.test(entry.hanzi) && !own.has(entry.hanzi)), random).slice(0, scrambleDecoys[difficulty]);
   const tiles = shuffle([...seed.tiles.map((text) => ({ text, decoy: false })), ...decoys.map((entry) => ({ text: entry.hanzi, decoy: true }))], random);
   // A shuffle that lands on the answer would be solved before it starts.
+  // Moving the first real tile to the end breaks it; moving a decoy would not.
   const real = tiles.filter((tile) => !tile.decoy);
-  if (real.map((tile) => tile.text).join("") === hanOnly(seed.sentence) && seed.tiles.length > 1) tiles.push(tiles.shift()!);
+  if (real.map((tile) => tile.text).join("") === hanOnly(seed.sentence) && seed.tiles.length > 1)
+    tiles.push(...tiles.splice(tiles.indexOf(real[0]), 1));
   const seen = new Set<string>();
   const words = seed.words.filter((entry) => isDrillable(entry) && !seen.has(entry.id) && Boolean(seen.add(entry.id))).map(toWord);
   return { kind: "scramble", id: `scramble:${hanOnly(seed.sentence)}`, lessonNumber: seed.lesson, difficulty: scrambleTier(seed), tiles,

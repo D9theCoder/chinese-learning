@@ -313,13 +313,13 @@ The spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a ph
 
 ## One viewport first
 
-The owner's 2026-11-15 direction (built from `docs/kanban/completed/ui-revamp-15-11-2026/handoff-2026-11-15-ez-chinese.md`; its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. The Express world is the exception (owner, 2026-11-26): its screen transitions, living skies and 3D scenes, character motion and stage celebrations are expressive by design, each with a static resting frame under reduced motion (see Express living worlds). Sheets and dialogs enter on the vertical axis only.
+The owner's 2026-11-15 direction (its rules are folded into the sections below). A screen fits its job in one viewport before it asks for a scroll. Set-once preferences live in a popover or in Settings rather than in permanent toolbars; housekeeping lives in a sheet behind one control; a status is stated once per screen. Expressive motion is limited to the canvas confetti and the floating Ge-chan note (see Celebrations and Ge-chan's note), both off under reduced motion. The Express world is the exception (owner, 2026-11-26): its screen transitions, living skies and 3D scenes, character motion and stage celebrations are expressive by design, each with a static resting frame under reduced motion (see Express living worlds). Sheets and dialogs enter on the vertical axis only.
 
 ## Brand
 
 The product is **EZ Chinese** (as in "easy Chinese"); the name is a proper noun, never translated, and lives outside the i18n catalogue (`brandName` in `components/brand/BrandMark.tsx`). The repository, package and IndexedDB names keep their old names so learner records stay reachable.
 
-**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `npm run assets:icons`, inside the maskable safe circle. The source concepts live in `docs/kanban/completed/ui-revamp-15-11-2026/ez-chinese-logo/concept-b/`.
+**Mark: Ge-chan.** An original sprout-eared character peeking over a copybook practice cell, with a practice stroke and a cinnabar seal (`BrandMark`, SVG inlined, no request). It keeps its own brand colours in both themes; `ground="night"` adds a light sticker rim for dark grounds, and the header, which is `night` in both themes, always uses it. `variant="small"` (16 to 24px: favicon, PWA icons) keeps only the head and the cell outline, because guides, stroke and seal turn to noise below about 28px; `public/icons/*` are generated from it on the night ground by `npm run assets:icons`, inside the maskable safe circle.
 
 **Wordmark.** Live text beside the mark (`BrandWordmark`), so it scales with the learner's text size: **EZ** at weight 750 in grid green (`rule` on the night header, `selected-border` on paper), **Chinese** at weight 600 in the ground's ink. The mark is decorative inside the home link, whose accessible name is "EZ Chinese, home".
 
@@ -520,8 +520,7 @@ in line with this section; **where they still differ, this section wins**.
 
 The owner approved the v2 comp on 2026-11-17:
 [Express World v2 Mock-up](https://claude.ai/artifact/6Gm92dSfm7N7inZMMaNTfE)
-(ten screens; the spec is `docs/kanban/completed/express-world-v2-18-11-2026/express-world-v2-02-world-build.md`
-§11) and the world is built to it. **The v1 world (Stage C2: `world.css`, the
+(ten screens), and the world is built to it. **The v1 world (Stage C2: `world.css`, the
 `--world-*` palette, the orbit-card map, the Command Deck, `.world-tag`,
 `WorldCard`, the v1 planet and boss art) has been removed (#79).** Never
 reintroduce its colours, cards or layouts; extend the v2 screens and art
@@ -1151,8 +1150,6 @@ well as the stroke-data license.
 
 These product-specific compositions consume the shared primitives and current
 token frontmatter. The component-preview sidecar is an illustrative frame.
-[Express acceptance](docs/kanban/completed/express-acceptance.md) records implementation evidence
-and device-pronunciation limits.
 
 ### Quiz extension
 

@@ -269,6 +269,9 @@ const openAiChat: Adapter<ApiKeyCredential> = {
       }
       if (choice.finish_reason) stopReason = String(choice.finish_reason);
     }
+    const rest = split(null);
+    if (rest.reasoning) yield { type: "reasoning", kind: "raw", delta: rest.reasoning };
+    if (rest.text) yield { type: "text", delta: rest.text };
     if (stopReason === "length") yield { type: "notice", message: "The reply reached the model's length limit." };
     if (stopReason === "content_filter") yield { type: "notice", message: "The provider's content filter stopped the reply." };
     yield { type: "done", stopReason };
