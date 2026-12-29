@@ -30,7 +30,7 @@ import {
   scoredAttempt,
 } from "@/lib/exercises/attempts";
 import { missedAnswerTexts } from "@/lib/exercises/misses";
-import { recordExerciseMisses } from "@/lib/review/auto-queue.client";
+import { recordExerciseMisses } from "@/lib/review/queue-hints.client";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { AttemptGate, scoreTone } from "./AttemptGate";
 import { quietDraftReport, useAttemptDraft, type ExerciseAttemptSession, type Notice } from "./use-exercise-attempt";

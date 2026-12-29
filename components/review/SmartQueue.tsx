@@ -4,7 +4,8 @@ import { SparklesIcon, UndoIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { withdrawUnrated } from "@/lib/review/fsrs";
-import { autoQueueEnabled, fillReviewQueue, setAutoQueueEnabled, type QueueFill } from "@/lib/review/auto-queue.client";
+import { fillReviewQueue, type QueueFill } from "@/lib/review/auto-queue.client";
+import { autoQueueEnabled, setAutoQueueEnabled } from "@/lib/review/queue-hints.client";
 import type { QueueReason } from "@/lib/review/auto-queue";
 import { useT } from "@/lib/i18n/LanguageProvider";
 

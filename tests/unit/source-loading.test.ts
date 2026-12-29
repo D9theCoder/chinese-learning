@@ -14,7 +14,8 @@ vi.mock("@/lib/corpus/repository", async (importOriginal) => {
   return { ...actual, createRepository: vi.fn(actual.createRepository) };
 });
 
-beforeEach(() => { vi.resetModules(); vi.clearAllMocks(); });
+beforeEach(() => { vi.resetModules();
+    delete (globalThis as { corpusCache?: unknown }).corpusCache; vi.clearAllMocks(); });
 
 describe("source initialization recovery", () => {
   it("loads the corpus lazily and retries after a revision read failure", async () => {

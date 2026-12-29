@@ -207,7 +207,7 @@ browser and required host libraries first. See
   authoring.
 - `npm run quiz:merge -- <lesson> <patch.json> [--dry]` merges authored quiz
   items into `lib/quiz/bank/l<lesson>.json`; `--dry` validates without writing.
-- `npm run perf:measure -- [output.json]` samples pages, APIs, and IndexedDB reads
+- `npm run perf:measure -- [output.json]` samples pages, taps between screens, and APIs
   against a running production server (`PERF_BASE_URL`, default
   `http://127.0.0.1:3100`) and writes a JSON report.
 
